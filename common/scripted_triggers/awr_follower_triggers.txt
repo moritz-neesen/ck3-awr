@@ -5,7 +5,7 @@
 #   2:          Der Verwalter ist fällig         – Stadt
 #   3:          Der Kaplan ist fällig            – Tempel
 #   4:          alle da
-# Zwischen zwei Gefolgsleuten liegen mindestens 180 Tage (Flag awr_follower_cooldown).
+# Zwischen zwei Gefolgsleuten liegen mindestens 90 Tage (Flag awr_follower_cooldown).
 
 # Scope: Aurora beim Besuch einer Siedlung (root.location)
 awr_follower_due_here_trigger = {

@@ -24,7 +24,7 @@ awr_trigger_due_follower_event_effect = {
 # $STAGE$ = neue Stufe (1–4)
 awr_follower_joined_effect = {
 	set_variable = { name = awr_follower_stage value = $STAGE$ }
-	add_character_flag = { flag = awr_follower_cooldown days = 180 }
+	add_character_flag = { flag = awr_follower_cooldown days = 90 }
 	if = {
 		limit = { scope:awr_via_visit ?= flag:yes }
 		trigger_event = ep3_laamp_decision_event.1000
