@@ -1,0 +1,11 @@
+﻿# Alle Wege führen nach Rom – Änderungen an Vanilla-Provinzhistorie
+# Nur zusätzliche Datumseinträge, keine Kopie der Vanilla-Datei (history/provinces/k_lotharingia.txt).
+
+# Wied in der Grafschaft Sayn (Erzbischof Siegfried von Mainz, 20256).
+# Vanilla: holding = none. Bei uns ein Tempel, damit Siegfried eine Grafschaft mit Tempel
+# außerhalb seiner Hauptstadt hat (Bedingung für "Purchase Sacred Land", Norberts Kapitel III).
+2690 = {	#WIED
+	1066.1.1 = {
+		holding = church_holding
+	}
+}
