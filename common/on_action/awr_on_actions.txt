@@ -29,3 +29,43 @@ awr_on_game_start_after_lobby = {
 		}
 	}
 }
+
+# Schritt 6: Volljährigkeit (nach den Vanilla-Events zum 16. Geburtstag, die Erziehung und Kindheits-Traits vergeben)
+on_16th_birthday = {
+	on_actions = {
+		awr_on_16th_birthday
+	}
+}
+
+awr_on_16th_birthday = {
+	trigger = { character:awr_aurora ?= this }
+	effect = {
+		trigger_event = { id = awr_start.10 days = 5 }
+	}
+}
+
+# Schritt 6: Way of the Nomad beim ersten Aufenthalt in einer Nomaden-Grafschaft
+# on_travel_plan_movement feuert nur für Erwachsene, on_travel_plan_arrival auch für Kinder.
+on_travel_plan_movement = {
+	on_actions = {
+		awr_nomad_check_on_action
+	}
+}
+
+on_travel_plan_arrival = {
+	on_actions = {
+		awr_nomad_check_on_action
+	}
+}
+
+awr_nomad_check_on_action = {
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_met_the_steppe }
+		location.county.holder ?= { government_has_flag = government_is_nomadic }
+	}
+	effect = {
+		add_character_flag = awr_met_the_steppe
+		trigger_event = awr_start.11
+	}
+}

@@ -11,3 +11,12 @@
 
  awr_start.2.t:0 "Ein Licht erlischt"
  awr_start.2.desc:0 "Sergios Valerian, einst Graf von Neapel, ist im Kloster gestorben. Er ging in Frieden."
+
+ awr_start.10.t:0 "Sechzehn Winter"
+ awr_start.10.desc:0 "Vier Jahre sind vergangen, seit ich am Hafen von Neapel stand. Heute legt Leon mir das Schwert meines Vaters in die Hände, nicht mehr die stumpfe Übungsklinge.\n\n»Ihr habt gelernt, ein Lager zu führen, eine Linie zu halten und einen Rückzug zu befehlen, ohne dass er wie Flucht aussieht«, sagt er. »Mehr kann ich Euch nicht beibringen. Den Rest lehrt Euch der Krieg.«\n\nIch habe keine Geduld für die Ratschläge alter Männer. Aber diesen nehme ich an."
+ awr_start.10.a:0 "»Dann soll der Krieg mein Lehrer sein.«"
+
+ awr_start.11.t:0 "Fasziniert vom Steppenvolk"
+ awr_start.11.desc:0 "Das Gras reicht bis an die Steigbügel, und der Himmel ist größer als jedes Meer. Die Reiter hier leben im Sattel, ihre Kinder reiten, bevor sie laufen, und ihre Herden ziehen wie Wolken über das Land.\n\nSie fragen nicht nach meinem Namen und nicht nach meinem Gott. Sie fragen nur, wie weit mein Pferd an einem Tag kommt.\n\nZum ersten Mal seit Neapel fühlt sich ein Ort nicht fremd an."
+ awr_start.11.a:0 "»Lehrt mich, wie ihr lebt.«"
+

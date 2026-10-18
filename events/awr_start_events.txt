@@ -62,3 +62,100 @@ awr_start.2 = {
 		death = { death_reason = death_cancer }
 	}
 }
+
+# awr_start.10 – Sechzehn Winter: Volljährigkeit (5 Tage nach dem 16. Geburtstag)
+# Persönlichkeit fest auf Brave, Impatient, Ambitious; Erziehung fest auf Kriegsführung 4
+awr_start.10 = {
+	type = character_event
+	title = awr_start.10.t
+	desc = awr_start.10.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:awr_leon
+		animation = happiness
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_came_of_age }
+	}
+
+	immediate = {
+		add_character_flag = awr_came_of_age
+		every_courtier = {
+			limit = { has_character_flag = awr_follower_soldier }
+			save_scope_as = awr_leon
+		}
+	}
+
+	option = {
+		name = awr_start.10.a
+		# Persönlichkeit
+		remove_trait = lustful
+		remove_trait = chaste
+		remove_trait = gluttonous
+		remove_trait = temperate
+		remove_trait = greedy
+		remove_trait = generous
+		remove_trait = lazy
+		remove_trait = diligent
+		remove_trait = wrathful
+		remove_trait = calm
+		remove_trait = patient
+		remove_trait = arrogant
+		remove_trait = humble
+		remove_trait = deceitful
+		remove_trait = honest
+		remove_trait = craven
+		remove_trait = shy
+		remove_trait = gregarious
+		remove_trait = content
+		remove_trait = arbitrary
+		remove_trait = just
+		remove_trait = cynical
+		remove_trait = zealous
+		remove_trait = paranoid
+		remove_trait = trusting
+		remove_trait = compassionate
+		remove_trait = callous
+		remove_trait = sadistic
+		remove_trait = stubborn
+		remove_trait = fickle
+		remove_trait = eccentric
+		remove_trait = vengeful
+		remove_trait = forgiving
+		add_trait = brave
+		add_trait = impatient
+		add_trait = ambitious
+		# Erziehung
+		remove_any_education_traits_effect = yes
+		add_trait = education_martial_4
+	}
+}
+
+# awr_start.11 – Fasziniert vom Steppenvolk (erster Aufenthalt in einer Nomaden-Grafschaft)
+awr_start.11 = {
+	type = character_event
+	title = awr_start.11.t
+	desc = awr_start.11.desc
+	theme = travel
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = root.location.county.holder
+		animation = personality_honorable
+	}
+
+	trigger = { character:awr_aurora ?= this }
+
+	option = {
+		name = awr_start.11.a
+		add_trait = nomadic_philosophy
+	}
+}
