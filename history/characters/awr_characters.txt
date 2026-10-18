@@ -1,7 +1,7 @@
 ﻿# Alle Wege führen nach Rom – Custom-Charaktere aus den .ck3ruler-Dateien
 # Werte: diplomacy, martial, stewardship, intrigue, learning, prowess
 # (Reihenfolge im Ruler Designer: skill={ dip mar stew int learn prow })
-# Titel (Neapel für Sergios) und Startlage folgen in Schritt 4 und 5.
+# Titel (Neapel für Sergios) folgt in Schritt 4.
 
 #############################################
 # Lukas – Norbert von Salm
@@ -31,9 +31,22 @@ awr_norbert = {
 
 	1041.6.6 = {
 		birth = yes
+		effect = {
+			add_character_flag = has_scripted_appearance # festes Aussehen: gfx/portraits/portrait_modifiers/awr_characters.txt
+			add_character_flag = no_hat
+		}
 	}
 	1066.1.1 = {
-		employer = 20256 # vorläufig am Hof Erzbischof Siegfrieds von Mainz; Adventurer-Status folgt per Startevent
+		# Start als landloser Adventurer (Lager in Mainz), damit er beim Spielstart wählbar ist.
+		# Titel: d_laamp_awr_norbert in history/titles/awr_laamp_titles.txt. Muster: Henry of Skalitz.
+		effect = {
+			if = {
+				limit = { has_dlc_feature = roads_to_power }
+				change_government = landless_adventurer_government
+			}
+			add_character_flag = special_laamp_char
+			add_character_flag = do_not_generate_starting_family
+		}
 	}
 }
 

@@ -1,0 +1,15 @@
+﻿# Alle Wege führen nach Rom – Adventurer-Titel zum Spielstart
+# Muster: d_laamp_henry_of_skalitz in history/titles/01_laamp_titles.txt
+
+d_laamp_awr_norbert = { # Norbert von Salm
+	1066.1.1 = {
+		liege = 0
+		holder = awr_norbert
+		government = landless_adventurer_government
+		succession_laws = { landless_adventurer_succession_law }
+		effect = {
+			create_landless_adventurer_title_history_effect = yes
+			set_variable = { name = adventurer_creation_reason value = flag:historical }
+		}
+	}
+}

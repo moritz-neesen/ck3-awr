@@ -33,6 +33,7 @@ awr_salm = {
 	}
 }
 house_awr_salm = awr_salm
+d_laamp_awr_norbert = awr_salm
 
 awr_valerian = {
 	pattern = "pattern_horizontal_split_01.dds"

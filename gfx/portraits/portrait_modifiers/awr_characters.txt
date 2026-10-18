@@ -1,0 +1,55 @@
+﻿# Alle Wege führen nach Rom – feste Aussehen der Custom-Charaktere
+# Muster: gfx/portraits/portrait_modifiers/02_all_developer_characters.txt (Henry of Skalitz)
+# Hohe Priorität, damit Rüstung, Kronen und Situationskleidung Norberts Leintuch nicht überdecken.
+
+awr_characters_accessories = {
+	usage = game
+	selection_behavior = max
+	priority = 20
+
+	awr_norbert = {
+		dna_modifiers = {
+			# Frisur und Bart aus dem Ruler Designer
+			accessory = {
+				mode = add
+				gene = hairstyles
+				template = scripted_character_hairstyles_01
+				accessory = male_hair_mena_01
+			}
+			accessory = {
+				mode = add
+				gene = beards
+				template = scripted_character_beards_01
+				accessory = male_beard_western_06
+			}
+			# Immer nur das weiße Leintuch (Krankenhemd), kein Umhang, kein Hut
+			accessory = {
+				mode = add
+				gene = clothes
+				template = western_sickness
+				accessory = male_clothes_situational_western_bedchamber_01_common
+			}
+			accessory = {
+				mode = add
+				gene = cloaks
+				template = no_cloak
+				value = 0
+			}
+			accessory = {
+				mode = add
+				gene = headgear
+				template = no_headgear
+				value = 0
+			}
+		}
+		outfit_tags = { nightgown no_headgear }
+		weight = {
+			base = 0
+			modifier = {
+				add = 999
+				exists = this
+				character:awr_norbert ?= this
+			}
+		}
+	}
+}
