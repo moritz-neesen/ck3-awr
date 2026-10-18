@@ -23,6 +23,7 @@ awr_on_game_start_after_lobby = {
 				}
 				else = {
 					awr_vermaechtnis_effect = yes # Sergios von der KI gespielt: still ausführen
+					character:awr_aurora = { awr_aurora_start_gold_effect = yes }
 				}
 			}
 		}

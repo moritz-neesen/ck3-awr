@@ -1,7 +1,7 @@
 ﻿# Alle Wege führen nach Rom – Startevents
 namespace = awr_start
 
-# awr_start.1 – Das Vermächtnis (Spieler spielt Sergios, wechselt danach auf Aurora)
+# awr_start.1 – Das Vermächtnis, Teil 1: Sergios (Spieler spielt Sergios, wechselt danach auf Aurora)
 awr_start.1 = {
 	type = character_event
 	title = awr_start.1.t
@@ -17,9 +17,31 @@ awr_start.1 = {
 	}
 
 	option = {
-		name = awr_start.1.a # "Lux lucit in tenebris."
+		name = awr_start.1.a # "Gott gebe, dass sie mir eines Tages vergibt."
 		awr_vermaechtnis_effect = yes
 		set_player_character = character:awr_aurora
+		character:awr_aurora = { trigger_event = awr_start.3 }
+	}
+}
+
+# awr_start.3 – Das Vermächtnis, Teil 2: Aurora am Hafen
+awr_start.3 = {
+	type = character_event
+	title = awr_start.3.t
+	desc = awr_start.3.desc
+	theme = family
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = character:awr_sergios
+		animation = sick
+	}
+
+	option = {
+		name = awr_start.3.a # "Lux lucit in tenebris."
+		awr_aurora_start_gold_effect = yes
 	}
 }
 

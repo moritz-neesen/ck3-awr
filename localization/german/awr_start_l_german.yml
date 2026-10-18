@@ -2,8 +2,12 @@
  awr_aurora_camp_name:0 "Kompanie der Sonne"
 
  awr_start.1.t:0 "Das Vermächtnis"
- awr_start.1.desc:0 "Der Winter wird kommen, und [ROOT.Char.GetFirstName] wird ihn nicht mehr sehen. Die Ärzte schweigen, die Priester beten.\n\nNeapel war immer ein Licht zwischen Byzanz und Rom. Ein Graf ohne Sohn kann es nicht halten. So legt [ROOT.Char.GetFirstName] die Stadt in die Hände des Heiligen Vaters, für das Heil seiner Seele, und nimmt die Kutte.\n\nAm Hafen steht seine Tochter Aurora. Zwölf Jahre alt, eine Handvoll Getreuer, ein Name, der nichts mehr gilt. Sie weint nicht. Sie schwört nur, zurückzukehren."
- awr_start.1.a:0 "Lux lucit in tenebris."
+ awr_start.1.desc:0 "Der Winter wird kommen, und ich werde ihn nicht mehr sehen. Die Ärzte schweigen, die Priester beten.\n\nNeapel war immer ein Licht zwischen Byzanz und Rom. Doch ein Graf ohne Sohn kann es nicht halten. Die Normannen stehen vor Capua, und ein Mädchen von zwölf Jahren würden sie verschlingen.\n\nSo lege ich die Stadt in die Hände des Heiligen Vaters, für das Heil meiner Seele und für den Frieden meines Volkes. Ich nehme die Kutte. Und meine Tochter wird mich dafür hassen."
+ awr_start.1.a:0 "Gott gebe, dass sie mir eines Tages vergibt."
+
+ awr_start.3.t:0 "Am Hafen von Neapel"
+ awr_start.3.desc:0 "Die Banner des Papstes wehen über dem Castello. Mein Vater trägt jetzt die Kutte und senkt den Blick, wenn ich vorbeigehe.\n\nMir bleiben ein paar Getreue, ein Beutel Silber und ein Name, der nichts mehr gilt. Die Mägde flüstern, ich solle ins Kloster gehen wie er.\n\nNein. Ich werde nicht weinen. Ich werde gehen, so weit mich die Straßen tragen, und ich werde ein Heer finden. Und eines Tages kehre ich nach Neapel zurück."
+ awr_start.3.a:0 "Lux lucit in tenebris."
 
  awr_start.2.t:0 "Ein Licht erlischt"
  awr_start.2.desc:0 "Sergios Valerian, einst Graf von Neapel, ist im Kloster gestorben. Er ging in Frieden."

@@ -2,8 +2,12 @@
  awr_aurora_camp_name:0 "Company of the Sun"
 
  awr_start.1.t:0 "The Legacy"
- awr_start.1.desc:0 "Winter will come, and [ROOT.Char.GetFirstName] will not live to see it. The physicians are silent, the priests pray.\n\nNaples has always been a light between Byzantium and Rome. A count without a son cannot hold it. So [ROOT.Char.GetFirstName] places the city in the hands of the Holy Father, for the salvation of his soul, and takes the cowl.\n\nAt the harbour stands his daughter Aurora. Twelve years old, a handful of loyal followers, a name that no longer counts. She does not weep. She only swears to return."
- awr_start.1.a:0 "Lux lucit in tenebris."
+ awr_start.1.desc:0 "Winter will come, and I will not live to see it. The physicians are silent, the priests pray.\n\nNaples has always been a light between Byzantium and Rome. But a count without a son cannot hold it. The Normans stand before Capua, and they would devour a girl of twelve.\n\nSo I place the city in the hands of the Holy Father, for the salvation of my soul and the peace of my people. I take the cowl. And my daughter will hate me for it."
+ awr_start.1.a:0 "May God grant that she forgives me one day."
+
+ awr_start.3.t:0 "At the Harbour of Naples"
+ awr_start.3.desc:0 "The banners of the Pope fly over the castello. My father wears the cowl now and lowers his eyes when I pass.\n\nI am left with a few loyal followers, a purse of silver and a name that no longer counts. The maids whisper that I should go to a convent, like him.\n\nNo. I will not weep. I will go as far as the roads will carry me, and I will find an army. And one day I will return to Naples."
+ awr_start.3.a:0 "Lux lucit in tenebris."
 
  awr_start.2.t:0 "A Light Goes Out"
  awr_start.2.desc:0 "Sergios Valerian, once Count of Naples, has died in the monastery. He passed in peace."

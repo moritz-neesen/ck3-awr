@@ -59,3 +59,8 @@ awr_vermaechtnis_effect = {
 		days = { 30 90 }
 	}
 }
+
+# Startgold für Auroras Lager. Scope: Aurora
+awr_aurora_start_gold_effect = {
+	add_gold = 75
+}
