@@ -1,0 +1,32 @@
+﻿# Alle Wege führen nach Rom – Gefolgsleute für Aurora (siehe awr_follower_triggers.txt)
+
+# Scope: Aurora. Startet das Event des fälligen Gefolgsmanns.
+awr_trigger_due_follower_event_effect = {
+	if = {
+		limit = { NOT = { has_variable = awr_follower_stage } }
+		trigger_event = awr_follower.1
+	}
+	else_if = {
+		limit = { var:awr_follower_stage ?= 1 }
+		trigger_event = awr_follower.2
+	}
+	else_if = {
+		limit = { var:awr_follower_stage ?= 2 }
+		trigger_event = awr_follower.3
+	}
+	else_if = {
+		limit = { var:awr_follower_stage ?= 3 }
+		trigger_event = awr_follower.4
+	}
+}
+
+# Scope: Aurora. Nach jedem Gefolgsmann: Stufe setzen, Pause, ggf. zurück zum Hauptplatz.
+# $STAGE$ = neue Stufe (1–4)
+awr_follower_joined_effect = {
+	set_variable = { name = awr_follower_stage value = $STAGE$ }
+	add_character_flag = { flag = awr_follower_cooldown days = 180 }
+	if = {
+		limit = { scope:awr_via_visit ?= flag:yes }
+		trigger_event = ep3_laamp_decision_event.1000
+	}
+}

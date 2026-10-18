@@ -1,0 +1,21 @@
+﻿l_german:
+ awr_name_leon:0 "Leon"
+ awr_name_theophylaktos:0 "Theophylaktos"
+ awr_name_basileios:0 "Basileios"
+ awr_name_nikolaos:0 "Nikolaos"
+
+ awr_follower.1.t:0 "Ein Gesicht aus Neapel"
+ awr_follower.1.desc:0 "Am Tor der Garnison lehnt ein grauer Soldat an der Mauer. Als er das Wappen auf meinem Mantel sieht, die aufgehende Sonne auf Rot und Schwarz, richtet er sich auf.\n\n»Leon, Herrin. Ich habe zwanzig Jahre in der Garde Eures Vaters gedient.« Er spuckt aus. »Der Papst braucht keine alten Männer. Aber eine Tochter des Hauses Valerian mit einer Kompanie ohne Hauptmann, die braucht vielleicht einen.«\n\nEr kennt jede Straße zwischen Bari und Rom, und er weiß, wie man ein Lager versorgt, wenn der Winter kommt."
+ awr_follower.1.a:0 "»Dann lehrt mich, wie man eine Kompanie führt.«"
+
+ awr_follower.2.t:0 "Ein Freund in Schulden"
+ awr_follower.2.desc:0 "In der Taverne schuldet ein Mann dem Wirt drei Krüge und eine Erklärung. Ich kenne ihn: Theophylaktos, der Händler, der jeden Herbst Gewürze und Geschichten an den Hof meines Vaters brachte.\n\nSeine erste Karawane fiel Räubern in die Hände, die zweite einem Sturm vor Amalfi, die dritte einem Gläubiger aus Pisa. »Ein Missgeschick zu viel, Kind«, sagt er und lacht zu laut. »Aber ich kenne die Straßen bis Konstantinopel und zurück, und ich spreche mit jedem Zöllner in seiner Sprache.«"
+ awr_follower.2.a:0 "»Ich bezahle Eure Krüge. Ihr führt meine Wagen.«"
+
+ awr_follower.3.t:0 "Die Bücher des Grafen"
+ awr_follower.3.desc:0 "Im Kontor eines Tuchhändlers sitzt ein Mann über fremden Rechnungsbüchern, den ich seit meiner Kindheit kenne. Basileios führte die Bücher meines Vaters, dreißig Jahre lang, ohne dass ein Denar fehlte.\n\n»Die neuen Herren in Neapel zählen ihr Geld selbst«, sagt er ruhig und schließt das Buch. »Ich habe gehört, Eure Kompanie isst mehr, als sie verdient. Das lässt sich ändern.«"
+ awr_follower.3.a:0 "»Willkommen zurück im Dienst des Hauses Valerian.«"
+
+ awr_follower.4.t:0 "Der Beichtvater"
+ awr_follower.4.desc:0 "Im Schatten des Tempels erkenne ich die gebeugte Gestalt sofort. Vater Nikolaos, der Kaplan meines Vaters, der mich getauft und lesen gelehrt hat.\n\n»Ich war bei ihm, als er starb«, sagt er leise. »Er hat nach Euch gefragt. Bis zum Schluss.« Er legt mir die Hand auf die Schulter. »Ein Lager voller Soldaten braucht jemanden, der Wunden näht und Seelen tröstet. Wenn Ihr erlaubt, gehe ich mit Euch.«"
+ awr_follower.4.a:0 "»Erzählt mir von seinen letzten Tagen, Vater.«"

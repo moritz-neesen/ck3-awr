@@ -1,0 +1,288 @@
+﻿# Alle Wege führen nach Rom – Gefolgsleute für Aurora
+# Auslöser: Besuch einer Siedlung (zz_awr_laamp_decisions.txt) oder Rückfall kurz vor dem 16. Geburtstag (awr_follower.90)
+# Fortschritt und Orte: common/scripted_triggers/awr_follower_triggers.txt
+namespace = awr_follower
+
+#############################################
+# awr_follower.1 – Der alte Soldat (Burg)
+# Vormund (bis 16) und Second des Lagers
+#############################################
+awr_follower.1 = {
+	type = character_event
+	title = awr_follower.1.t
+	desc = awr_follower.1.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_follower
+		animation = personality_honorable
+	}
+
+	trigger = { NOT = { has_character_flag = awr_follower_1_joined } }
+
+	immediate = {
+		add_character_flag = awr_follower_1_joined
+		create_character = {
+			name = awr_name_leon
+			age = 52
+			gender = male
+			culture = root.culture
+			faith = root.faith
+			dynasty = none
+			location = root.location
+			employer = root
+			random_traits = no
+			diplomacy = 12
+			martial = 20
+			stewardship = 8
+			intrigue = 6
+			learning = 10
+			prowess = 16
+			trait = education_martial_4
+			trait = brave
+			trait = diligent
+			trait = stubborn
+			trait = loyal
+			trait = intellect_good_2
+			trait = logistician
+			save_scope_as = awr_follower
+		}
+		scope:awr_follower = { add_character_flag = awr_follower_soldier }
+	}
+
+	option = {
+		name = awr_follower.1.a
+		# Vormund, solange Aurora ein Kind ist
+		if = {
+			limit = { is_adult = no }
+			set_relation_guardian = scope:awr_follower
+		}
+		# Second des Lagers (ab Lagerstufe 1 verfügbar)
+		if = {
+			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_second_officer } }
+			appoint_court_position = {
+				recipient = scope:awr_follower
+				court_position = second_camp_officer
+			}
+		}
+		awr_follower_joined_effect = { STAGE = 1 }
+	}
+}
+
+#############################################
+# awr_follower.2 – Der Karawanenmeister (jede Siedlung, Taverne)
+# Alter Freund des Vaters, Händler mit einem Missgeschick zu viel
+#############################################
+awr_follower.2 = {
+	type = character_event
+	title = awr_follower.2.t
+	desc = awr_follower.2.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_follower
+		animation = shame
+	}
+
+	trigger = { NOT = { has_character_flag = awr_follower_2_joined } }
+
+	immediate = {
+		add_character_flag = awr_follower_2_joined
+		create_character = {
+			name = awr_name_theophylaktos
+			age = 47
+			gender = male
+			culture = root.culture
+			faith = root.faith
+			dynasty = none
+			location = root.location
+			employer = root
+			random_traits = no
+			diplomacy = 11
+			martial = 6
+			stewardship = 14
+			intrigue = 8
+			learning = 12
+			prowess = 7
+			trait = education_stewardship_3
+			trait = gregarious
+			trait = diligent
+			trait = greedy
+			trait = lifestyle_traveler
+			save_scope_as = awr_follower
+		}
+		scope:awr_follower = {
+			add_character_flag = awr_follower_caravan_master
+			add_trait_xp = { trait = lifestyle_traveler track = travel value = 80 }
+			add_trait_xp = { trait = lifestyle_traveler track = danger value = 50 }
+			learn_language = language_arabic
+			learn_language = language_latin
+			learn_language = language_italian
+		}
+	}
+
+	option = {
+		name = awr_follower.2.a
+		awr_follower_joined_effect = { STAGE = 2 }
+	}
+}
+
+#############################################
+# awr_follower.3 – Der Verwalter (Stadt)
+# Quartiermeister (sobald das Lager ein Vorratszelt hat)
+#############################################
+awr_follower.3 = {
+	type = character_event
+	title = awr_follower.3.t
+	desc = awr_follower.3.desc
+	theme = stewardship
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:awr_follower
+		animation = writing
+	}
+
+	trigger = { NOT = { has_character_flag = awr_follower_3_joined } }
+
+	immediate = {
+		add_character_flag = awr_follower_3_joined
+		create_character = {
+			name = awr_name_basileios
+			age = 56
+			gender = male
+			culture = root.culture
+			faith = root.faith
+			dynasty = none
+			location = root.location
+			employer = root
+			random_traits = no
+			diplomacy = 9
+			martial = 5
+			stewardship = 22
+			intrigue = 8
+			learning = 11
+			prowess = 4
+			trait = education_stewardship_4
+			trait = administrator
+			trait = diligent
+			trait = temperate
+			trait = just
+			save_scope_as = awr_follower
+		}
+		scope:awr_follower = { add_character_flag = awr_follower_steward }
+	}
+
+	option = {
+		name = awr_follower.3.a
+		if = {
+			limit = {
+				OR = {
+					domicile ?= { has_domicile_parameter = camp_unlocks_quartermaster_officer }
+					has_perk = local_inspection_perk
+				}
+			}
+			appoint_court_position = {
+				recipient = scope:awr_follower
+				court_position = quartermaster_camp_officer
+			}
+		}
+		awr_follower_joined_effect = { STAGE = 3 }
+	}
+}
+
+#############################################
+# awr_follower.4 – Der Kaplan (Tempel)
+# Gelehrter und Leibarzt
+#############################################
+awr_follower.4 = {
+	type = character_event
+	title = awr_follower.4.t
+	desc = awr_follower.4.desc
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:awr_follower
+		animation = prayer
+	}
+
+	trigger = { NOT = { has_character_flag = awr_follower_4_joined } }
+
+	immediate = {
+		add_character_flag = awr_follower_4_joined
+		create_character = {
+			name = awr_name_nikolaos
+			age = 61
+			gender = male
+			culture = root.culture
+			faith = root.faith
+			dynasty = none
+			location = root.location
+			employer = root
+			random_traits = no
+			diplomacy = 10
+			martial = 3
+			stewardship = 8
+			intrigue = 7
+			learning = 18
+			prowess = 3
+			trait = education_learning_3
+			trait = compassionate
+			trait = patient
+			trait = humble
+			trait = lifestyle_physician
+			save_scope_as = awr_follower
+		}
+		scope:awr_follower = {
+			add_character_flag = awr_follower_chaplain
+			add_trait_xp = { trait = lifestyle_physician value = 50 }
+			learn_language = language_latin
+		}
+	}
+
+	option = {
+		name = awr_follower.4.a
+		awr_follower_joined_effect = { STAGE = 4 }
+	}
+}
+
+#############################################
+# awr_follower.90 – Rückfall kurz vor dem 16. Geburtstag (versteckt)
+# Alle noch fehlenden Gefolgsleute kommen ins Lager, im Abstand von wenigen Tagen.
+#############################################
+awr_follower.90 = {
+	type = character_event
+	hidden = yes
+
+	trigger = { is_alive = yes }
+
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = awr_follower_1_joined } }
+			trigger_event = awr_follower.1
+		}
+		if = {
+			limit = { NOT = { has_character_flag = awr_follower_2_joined } }
+			trigger_event = { id = awr_follower.2 days = 3 }
+		}
+		if = {
+			limit = { NOT = { has_character_flag = awr_follower_3_joined } }
+			trigger_event = { id = awr_follower.3 days = 6 }
+		}
+		if = {
+			limit = { NOT = { has_character_flag = awr_follower_4_joined } }
+			trigger_event = { id = awr_follower.4 days = 9 }
+		}
+	}
+}

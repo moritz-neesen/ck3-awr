@@ -1,0 +1,37 @@
+﻿# Alle Wege führen nach Rom – Gefolgsleute für Aurora
+# Fortschritt: Variable awr_follower_stage auf Aurora
+#   (keine) = 0: Der alte Soldat ist fällig      – wartet an einer Burg
+#   1:          Der Karawanenmeister ist fällig  – jede Siedlung (Taverne)
+#   2:          Der Verwalter ist fällig         – Stadt
+#   3:          Der Kaplan ist fällig            – Tempel
+#   4:          alle da
+# Zwischen zwei Gefolgsleuten liegen mindestens 180 Tage (Flag awr_follower_cooldown).
+
+# Scope: Aurora beim Besuch einer Siedlung (root.location)
+awr_follower_due_here_trigger = {
+	character:awr_aurora ?= this
+	NOT = { has_character_flag = awr_follower_cooldown }
+	location = { has_holding = yes }
+	OR = {
+		AND = {
+			NOT = { has_variable = awr_follower_stage }
+			location = { has_holding_type = castle_holding }
+		}
+		AND = {
+			var:awr_follower_stage ?= 1
+		}
+		AND = {
+			var:awr_follower_stage ?= 2
+			location = { has_holding_type = city_holding }
+		}
+		AND = {
+			var:awr_follower_stage ?= 3
+			location = {
+				OR = {
+					has_holding_type = church_holding
+					has_holding_type = temple_citadel_holding
+				}
+			}
+		}
+	}
+}

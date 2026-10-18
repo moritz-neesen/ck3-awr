@@ -1,0 +1,21 @@
+﻿l_english:
+ awr_name_leon:0 "Leon"
+ awr_name_theophylaktos:0 "Theophylaktos"
+ awr_name_basileios:0 "Basileios"
+ awr_name_nikolaos:0 "Nikolaos"
+
+ awr_follower.1.t:0 "A Face from Naples"
+ awr_follower.1.desc:0 "At the garrison gate, a grey soldier leans against the wall. When he sees the arms on my cloak, the rising sun on red and black, he straightens up.\n\n“Leon, my lady. I served twenty years in your father's guard.” He spits. “The Pope has no need of old men. But a daughter of House Valerian with a company and no captain might.”\n\nHe knows every road between Bari and Rome, and he knows how to keep a camp fed when winter comes."
+ awr_follower.1.a:0 "“Then teach me how to lead a company.”"
+
+ awr_follower.2.t:0 "A Friend in Debt"
+ awr_follower.2.desc:0 "In the tavern, a man owes the innkeeper three jugs and an explanation. I know him: Theophylaktos, the merchant who brought spices and stories to my father's court every autumn.\n\nHis first caravan fell to brigands, the second to a storm off Amalfi, the third to a creditor from Pisa. “One misfortune too many, child,” he says, laughing too loudly. “But I know the roads to Constantinople and back, and I speak to every toll-keeper in his own tongue.”"
+ awr_follower.2.a:0 "“I'll pay for your jugs. You'll lead my wagons.”"
+
+ awr_follower.3.t:0 "The Count's Ledgers"
+ awr_follower.3.desc:0 "In a cloth merchant's counting house sits a man I have known since childhood, bent over someone else's ledgers. Basileios kept my father's books for thirty years, and not one denarius ever went missing.\n\n“The new masters of Naples count their own money,” he says calmly, closing the book. “I hear your company eats more than it earns. That can be changed.”"
+ awr_follower.3.a:0 "“Welcome back to the service of House Valerian.”"
+
+ awr_follower.4.t:0 "The Confessor"
+ awr_follower.4.desc:0 "In the shadow of the temple I recognise the stooped figure at once. Father Nikolaos, my father's chaplain, who baptised me and taught me to read.\n\n“I was with him when he died,” he says quietly. “He asked for you. Until the very end.” He places a hand on my shoulder. “A camp full of soldiers needs someone to stitch wounds and comfort souls. If you allow it, I will go with you.”"
+ awr_follower.4.a:0 "“Tell me of his last days, Father.”"
