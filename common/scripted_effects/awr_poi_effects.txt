@@ -1,7 +1,9 @@
 ﻿# Alle Wege führen nach Rom – eigener POI-Zähler für Aurora (Kapitel I)
 # Hauptweg: on_visit der POI-Typen -> visiting_poi_effect (Override in zz_awr_visiting_poi_effect.txt)
 #           -> awr_poi_count_effect. Das Spiel erkennt dort selbst den Erstbesuch.
-# Jede Provinz zählt nur einmal (Liste awr_poi_list). Ergebnis: Variable awr_poi_visited auf Aurora.
+# Jede Provinz zählt nur einmal (Liste awr_poi_list). Ergebnis auf Aurora:
+#   awr_poi_points  = Punkte für Kapitel I (major 2, mittel 1, minor 0; Ziel 25)
+#   awr_poi_visited = Anzahl besuchter POIs
 # Ausweichweg (zurzeit auskommentiert): awr_poi_tracker_effect über Reise-On-Actions und Puls awr_start.20.
 
 # Scope: der besuchende Charakter. $PROVINCE$ = besuchte Provinz
@@ -22,10 +24,21 @@ awr_poi_count_effect = {
 		}
 		if = {
 			limit = { NOT = { has_variable = awr_poi_visited } }
-			set_variable = { name = awr_poi_visited value = 1 }
+			set_variable = { name = awr_poi_visited value = 0 }
 		}
-		else = {
-			change_variable = { name = awr_poi_visited add = 1 }
+		if = {
+			limit = { NOT = { has_variable = awr_poi_points } }
+			set_variable = { name = awr_poi_points value = 0 }
+		}
+		change_variable = { name = awr_poi_visited add = 1 } # Anzahl besuchter POIs (nur zur Info)
+		# Punkte für Kapitel I: major 2, mittel 1, minor 0
+		if = {
+			limit = { $PROVINCE$ = { awr_poi_major_trigger = yes } }
+			change_variable = { name = awr_poi_points add = 2 }
+		}
+		else_if = {
+			limit = { $PROVINCE$ = { awr_poi_medium_trigger = yes } }
+			change_variable = { name = awr_poi_points add = 1 }
 		}
 	}
 }

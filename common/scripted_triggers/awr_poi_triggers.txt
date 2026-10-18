@@ -31,3 +31,42 @@ awr_province_is_poi_trigger = {
 		}
 	}
 }
+
+# Gewichtung für Kapitel I (Scope: Provinz)
+# major = 2 Punkte, mittel = 1 Punkt, minor = 0 Punkte. Eine Provinz zählt mit ihrem höchsten Gewicht.
+
+# major: Kaiser-Hauptstädte, Grand Cities, Wunder, Halikarnassos, Alexandria, große Kathedralen, Legenden-Hauptstädte
+awr_poi_major_trigger = {
+	OR = {
+		this = province:2575 # Rom
+		this = province:496 # Konstantinopel
+		this = province:4828 # Bagdad
+		this = province:747 # Halikarnassos
+		this = province:6053 # Alexandria
+		has_building_with_flag = { flag = travel_point_of_interest_wonder }
+		has_travel_point_of_interest = poi_grand_cathedral
+		has_travel_point_of_interest = poi_legend_capitals
+		AND = {
+			has_travel_point_of_interest = poi_capitals
+			barony.holder.primary_title ?= { tier >= tier_empire }
+		}
+	}
+}
+
+# mittel: alle übrigen POI-Typen außer Mauerabschnitten, Schlachtfeldern und Erholungsorten
+awr_poi_medium_trigger = {
+	OR = {
+		has_travel_point_of_interest = poi_capitals # Königs-Hauptstadt
+		has_building_with_flag = { flag = travel_point_of_interest_martial } # Mauern und Festungen (nicht die Abschnitte)
+		has_travel_point_of_interest = poi_special_buildings_learning
+		has_travel_point_of_interest = poi_special_buildings_religious
+		has_travel_point_of_interest = poi_special_buildings_diplomatic
+		has_travel_point_of_interest = poi_special_buildings_economic
+		has_travel_point_of_interest = poi_standalone_holy_site
+		has_travel_point_of_interest = poi_natural_feature
+		has_travel_point_of_interest = poi_mandala_capital
+		has_travel_point_of_interest = poi_silk_road_node
+		has_travel_point_of_interest = poi_buried_saint
+	}
+}
+# minor (0 Punkte): alles andere, also nur Mauerabschnitte (martial_minor), Schlachtfelder, Erholungsorte
