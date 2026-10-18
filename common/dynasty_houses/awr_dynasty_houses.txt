@@ -1,0 +1,13 @@
+﻿# Alle Wege führen nach Rom – Gründerhäuser der eigenen Dynastien
+
+house_awr_salm = {
+	prefix = "dynnp_von"
+	name = "dynn_awr_Salm"
+	dynasty = awr_salm
+}
+
+house_awr_valerian = {
+	name = "dynn_awr_Valerian"
+	dynasty = awr_valerian
+	motto = dynn_awr_Valerian_motto
+}

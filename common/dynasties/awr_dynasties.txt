@@ -1,0 +1,14 @@
+﻿# Alle Wege führen nach Rom – eigene Dynastien
+# Wappen: common/coat_of_arms/coat_of_arms/awr_coas.txt (gleicher Schlüssel)
+
+awr_salm = {
+	prefix = "dynnp_von"
+	name = "dynn_awr_Salm"
+	culture = "franconian"
+}
+
+awr_valerian = {
+	name = "dynn_awr_Valerian"
+	culture = "greek"
+	motto = dynn_awr_Valerian_motto
+}
