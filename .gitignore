@@ -1,0 +1,19 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+*~
+
+# Editoren
+.idea/
+.vscode/
+*.swp
+*.bak
+
+# Paradox-Logs, falls jemand versehentlich welche hier ablegt
+logs/
+*.log
+
+# Lokale .mod-Datei mit absolutem Pfad gehört nicht ins Repo
+*.mod
+!descriptor.mod
