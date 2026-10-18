@@ -5,7 +5,7 @@ namespace = awr_follower
 
 #############################################
 # awr_follower.1 – Der alte Soldat (Burg)
-# Vormund (bis 16) und Second des Lagers
+# Vormund (bis 16) und Second des Lagers, Commander-Trait Organizer
 #############################################
 awr_follower.1 = {
 	type = character_event
@@ -48,7 +48,7 @@ awr_follower.1 = {
 			trait = stubborn
 			trait = loyal
 			trait = intellect_good_2
-			trait = logistician
+			trait = organizer
 			save_scope_as = awr_follower
 		}
 		scope:awr_follower = { add_character_flag = awr_follower_soldier }
@@ -69,6 +69,7 @@ awr_follower.1 = {
 				court_position = second_camp_officer
 			}
 		}
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
 		awr_follower_joined_effect = { STAGE = 1 }
 	}
 }
@@ -131,6 +132,7 @@ awr_follower.2 = {
 
 	option = {
 		name = awr_follower.2.a
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
 		awr_follower_joined_effect = { STAGE = 2 }
 	}
 }
@@ -198,6 +200,7 @@ awr_follower.3 = {
 				court_position = quartermaster_camp_officer
 			}
 		}
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
 		awr_follower_joined_effect = { STAGE = 3 }
 	}
 }
@@ -257,6 +260,7 @@ awr_follower.4 = {
 
 	option = {
 		name = awr_follower.4.a
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
 		awr_follower_joined_effect = { STAGE = 4 }
 	}
 }

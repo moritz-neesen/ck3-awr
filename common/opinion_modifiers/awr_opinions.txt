@@ -1,0 +1,5 @@
+﻿# Alle Wege führen nach Rom – Meinungsmodifikatoren
+# Alte Treue zum Haus Valerian: Gefolgsleute aus Neapel gegenüber Aurora (dauerhaft)
+awr_old_loyalty_opinion = {
+	opinion = 20
+}
