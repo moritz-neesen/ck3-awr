@@ -160,7 +160,7 @@ awr_start.11 = {
 	}
 }
 
-# awr_start.20 – POI-Puls für die junge Aurora (versteckt, alle 3 Tage bis 16)
+# awr_start.20 – POI-Puls für die junge Aurora (versteckt, alle 2 Tage bis 16)
 # on_travel_plan_movement feuert nur für Erwachsene; als Kind prüfen wir unterwegs selbst.
 awr_start.20 = {
 	type = character_event
@@ -186,6 +186,6 @@ awr_start.20 = {
 			add_character_flag = awr_met_the_steppe
 			trigger_event = awr_start.11
 		}
-		trigger_event = { id = awr_start.20 days = 3 }
+		trigger_event = { id = awr_start.20 days = 2 }
 	}
 }

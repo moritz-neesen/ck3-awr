@@ -32,7 +32,7 @@ awr_vermaechtnis_effect = {
 		# Rückfall: fehlende Gefolgsleute kurz vor dem 16. Geburtstag (1.5.1070)
 		trigger_event = { id = awr_follower.90 days = 1300 }
 		# POI-Zähler als Kind (Kapitel I)
-		trigger_event = { id = awr_start.20 days = 3 }
+		trigger_event = { id = awr_start.20 days = 2 }
 	}
 	scope:awr_aurora_title ?= {
 		set_variable = { name = adventurer_creation_reason value = flag:succession }
