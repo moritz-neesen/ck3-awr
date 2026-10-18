@@ -1,0 +1,30 @@
+﻿# Alle Wege führen nach Rom – On-Actions
+# Vanilla-On-Actions werden nur über "on_actions = { ... }" ergänzt (Listen werden zusammengeführt).
+# Einen eigenen "effect"-Block in einer Vanilla-On-Action würde den Vanilla-Effekt ersetzen.
+
+on_game_start_after_lobby = {
+	on_actions = {
+		awr_on_game_start_after_lobby
+	}
+}
+
+awr_on_game_start_after_lobby = {
+	effect = {
+		# Schritt 5: Das Vermächtnis – Sergios gibt Neapel an den Papst, Aurora wird Adventurer.
+		character:awr_sergios ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					has_title = title:c_napoli
+				}
+				if = {
+					limit = { is_ai = no }
+					trigger_event = awr_start.1 # Spieler (Moritz) wählt die Option und wechselt auf Aurora
+				}
+				else = {
+					awr_vermaechtnis_effect = yes # Sergios von der KI gespielt: still ausführen
+				}
+			}
+		}
+	}
+}

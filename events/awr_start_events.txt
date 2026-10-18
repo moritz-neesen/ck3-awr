@@ -1,0 +1,42 @@
+﻿# Alle Wege führen nach Rom – Startevents
+namespace = awr_start
+
+# awr_start.1 – Das Vermächtnis (Spieler spielt Sergios, wechselt danach auf Aurora)
+awr_start.1 = {
+	type = character_event
+	title = awr_start.1.t
+	desc = awr_start.1.desc
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = sick
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = worry
+	}
+
+	option = {
+		name = awr_start.1.a # "Lux lucit in tenebris."
+		awr_vermaechtnis_effect = yes
+		set_player_character = character:awr_aurora
+	}
+}
+
+# awr_start.2 – Sergios stirbt im Kloster (versteckt; Aurora bekommt eine Nachricht)
+awr_start.2 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		character:awr_aurora ?= {
+			send_interface_message = {
+				type = event_generic_neutral
+				title = awr_start.2.t
+				desc = awr_start.2.desc
+				left_icon = root
+			}
+		}
+		death = { death_reason = death_cancer }
+	}
+}
