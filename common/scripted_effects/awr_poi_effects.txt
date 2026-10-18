@@ -1,26 +1,24 @@
 ﻿# Alle Wege führen nach Rom – eigener POI-Zähler für Aurora (Kapitel I)
-# Anders als Vanilla (poi_visited) zählt jeder POI nur einmal, und der Zähler läuft schon ab 12.
-# Ergebnis: Variable awr_poi_visited auf Aurora; besuchte Provinzen in der Liste awr_poi_list.
-# Auslöser: on_travel_plan_movement (ab 16), on_travel_plan_arrival, und als Kind alle 2 Tage awr_start.20.
+# Hauptweg: on_visit der POI-Typen -> visiting_poi_effect (Override in zz_awr_visiting_poi_effect.txt)
+#           -> awr_poi_count_effect. Das Spiel erkennt dort selbst den Erstbesuch.
+# Jede Provinz zählt nur einmal (Liste awr_poi_list). Ergebnis: Variable awr_poi_visited auf Aurora.
+# Ausweichweg (zurzeit auskommentiert): awr_poi_tracker_effect über Reise-On-Actions und Puls awr_start.20.
 
-# Scope: Aurora
-awr_poi_tracker_effect = {
+# Scope: der besuchende Charakter. $PROVINCE$ = besuchte Provinz
+awr_poi_count_effect = {
 	if = {
 		limit = {
 			character:awr_aurora ?= this
-			government_has_flag = government_is_landless_adventurer
-			exists = location
-			location = { awr_province_is_poi_trigger = yes }
 			NOT = {
 				is_target_in_variable_list = {
 					name = awr_poi_list
-					target = location
+					target = $PROVINCE$
 				}
 			}
 		}
 		add_to_variable_list = {
 			name = awr_poi_list
-			target = location
+			target = $PROVINCE$
 		}
 		if = {
 			limit = { NOT = { has_variable = awr_poi_visited } }
@@ -29,5 +27,17 @@ awr_poi_tracker_effect = {
 		else = {
 			change_variable = { name = awr_poi_visited add = 1 }
 		}
+	}
+}
+
+# Ausweichweg: prüft die aktuelle Provinz mit der nachgebauten Vanilla-Bedingung. Scope: Aurora
+awr_poi_tracker_effect = {
+	if = {
+		limit = {
+			government_has_flag = government_is_landless_adventurer
+			exists = location
+			location = { awr_province_is_poi_trigger = yes }
+		}
+		awr_poi_count_effect = { PROVINCE = location }
 	}
 }

@@ -49,14 +49,14 @@ awr_on_16th_birthday = {
 on_travel_plan_movement = {
 	on_actions = {
 		awr_nomad_check_on_action
-		awr_poi_on_action
+		# awr_poi_on_action # Ausweichweg für den POI-Zähler, zurzeit aus (Zählung über on_visit)
 	}
 }
 
 on_travel_plan_arrival = {
 	on_actions = {
 		awr_nomad_check_on_action
-		awr_poi_on_action
+		# awr_poi_on_action # Ausweichweg für den POI-Zähler, zurzeit aus (Zählung über on_visit)
 	}
 }
 
