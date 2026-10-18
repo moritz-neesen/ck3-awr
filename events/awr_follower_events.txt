@@ -21,7 +21,10 @@ awr_follower.1 = {
 		animation = personality_honorable
 	}
 
-	trigger = { NOT = { has_character_flag = awr_follower_1_joined } }
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_follower_1_joined }
+	}
 
 	immediate = {
 		add_character_flag = awr_follower_1_joined
@@ -92,7 +95,10 @@ awr_follower.2 = {
 		animation = shame
 	}
 
-	trigger = { NOT = { has_character_flag = awr_follower_2_joined } }
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_follower_2_joined }
+	}
 
 	immediate = {
 		add_character_flag = awr_follower_2_joined
@@ -155,7 +161,10 @@ awr_follower.3 = {
 		animation = writing
 	}
 
-	trigger = { NOT = { has_character_flag = awr_follower_3_joined } }
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_follower_3_joined }
+	}
 
 	immediate = {
 		add_character_flag = awr_follower_3_joined
@@ -223,7 +232,10 @@ awr_follower.4 = {
 		animation = prayer
 	}
 
-	trigger = { NOT = { has_character_flag = awr_follower_4_joined } }
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_follower_4_joined }
+	}
 
 	immediate = {
 		add_character_flag = awr_follower_4_joined
@@ -273,7 +285,10 @@ awr_follower.90 = {
 	type = character_event
 	hidden = yes
 
-	trigger = { is_alive = yes }
+	trigger = {
+		character:awr_aurora ?= this
+		is_alive = yes
+	}
 
 	immediate = {
 		if = {
