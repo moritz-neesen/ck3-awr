@@ -1,0 +1,33 @@
+﻿# Alle Wege führen nach Rom – Points of Interest für Auroras Kapitel I
+# Bedingung kopiert aus points_of_interest_tracker_effect (common/scripted_effects/07_dlc_ep3_scripted_effects.txt, CK3 1.20.1.1)
+
+# Scope: Provinz
+awr_province_is_poi_trigger = {
+	save_temporary_scope_as = awr_province_temp
+	OR = {
+		# Building flags
+		has_any_point_of_interest_flag = yes
+		# Holy sites with an enshrined artifact but no religious POI building
+		has_travel_point_of_interest = poi_standalone_holy_site
+		# Capitals
+		AND = {
+			province_owner.top_liege.capital_province ?= this
+			province_owner.top_liege ?= { highest_held_title_tier >= tier_kingdom }
+		}
+		# Grand Cities
+		this = province:4828 #Baghdad
+		this = province:2575 #Rome
+		this = province:496 #Constantinople
+		# Points of interest
+		this = province:747 # Halikarnassos
+		this = province:6053 # Alexandria
+		# Legend stuff
+		any_legend = {
+			legend_owner.capital_province ?= scope:awr_province_temp
+			OR = {
+				legend_quality = illustrious
+				legend_quality = mythical
+			}
+		}
+	}
+}

@@ -159,3 +159,33 @@ awr_start.11 = {
 		add_trait = nomadic_philosophy
 	}
 }
+
+# awr_start.20 – POI-Puls für die junge Aurora (versteckt, alle 3 Tage bis 16)
+# on_travel_plan_movement feuert nur für Erwachsene; als Kind prüfen wir unterwegs selbst.
+awr_start.20 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		character:awr_aurora ?= this
+		is_alive = yes
+		is_adult = no
+	}
+
+	immediate = {
+		if = {
+			limit = { is_travelling = yes }
+			awr_poi_tracker_effect = yes
+		}
+		# auch die erste Nomaden-Grafschaft als Kind erkennen
+		if = {
+			limit = {
+				NOT = { has_character_flag = awr_met_the_steppe }
+				location.county.holder ?= { government_has_flag = government_is_nomadic }
+			}
+			add_character_flag = awr_met_the_steppe
+			trigger_event = awr_start.11
+		}
+		trigger_event = { id = awr_start.20 days = 3 }
+	}
+}

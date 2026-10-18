@@ -49,12 +49,14 @@ awr_on_16th_birthday = {
 on_travel_plan_movement = {
 	on_actions = {
 		awr_nomad_check_on_action
+		awr_poi_on_action
 	}
 }
 
 on_travel_plan_arrival = {
 	on_actions = {
 		awr_nomad_check_on_action
+		awr_poi_on_action
 	}
 }
 
@@ -68,4 +70,10 @@ awr_nomad_check_on_action = {
 		add_character_flag = awr_met_the_steppe
 		trigger_event = awr_start.11
 	}
+}
+
+# Kapitel I: eigener POI-Zähler (awr_poi_effects.txt)
+awr_poi_on_action = {
+	trigger = { character:awr_aurora ?= this }
+	effect = { awr_poi_tracker_effect = yes }
 }

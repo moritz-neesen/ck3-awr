@@ -1,0 +1,33 @@
+﻿# Alle Wege führen nach Rom – eigener POI-Zähler für Aurora (Kapitel I)
+# Anders als Vanilla (poi_visited) zählt jeder POI nur einmal, und der Zähler läuft schon ab 12.
+# Ergebnis: Variable awr_poi_visited auf Aurora; besuchte Provinzen in der Liste awr_poi_list.
+# Auslöser: on_travel_plan_movement (ab 16), on_travel_plan_arrival, und als Kind alle 3 Tage awr_start.20.
+
+# Scope: Aurora
+awr_poi_tracker_effect = {
+	if = {
+		limit = {
+			character:awr_aurora ?= this
+			government_has_flag = government_is_landless_adventurer
+			exists = location
+			location = { awr_province_is_poi_trigger = yes }
+			NOT = {
+				is_target_in_variable_list = {
+					name = awr_poi_list
+					target = location
+				}
+			}
+		}
+		add_to_variable_list = {
+			name = awr_poi_list
+			target = location
+		}
+		if = {
+			limit = { NOT = { has_variable = awr_poi_visited } }
+			set_variable = { name = awr_poi_visited value = 1 }
+		}
+		else = {
+			change_variable = { name = awr_poi_visited add = 1 }
+		}
+	}
+}
