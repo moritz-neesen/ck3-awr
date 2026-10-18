@@ -118,7 +118,7 @@ awr_aurora = {
 	# vom Grundwert ab (Test 18.10.: 7/10/6/7/7/10 ergab Grundwerte 5/8/5/5/5/8).
 	# Ziel im Spiel: Grundwerte 7/10/6/7/7/10, mit Traits 11/15/11/11/11/11.
 	diplomacy = 9
-	martial = 12
+	martial = 13 # Test 19.10.: hier zieht das Spiel 3 ab
 	stewardship = 8
 	intrigue = 9
 	learning = 9
