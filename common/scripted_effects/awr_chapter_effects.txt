@@ -54,12 +54,24 @@ awr_aurora_chapter_5_complete_effect = {
 # Mathilde, Kapitel I–III. Scope: Besitzer (Mathilde oder ihr Erbe)
 awr_mathilde_chapter_1_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.11 TOAST = awr_chapter_toast_mathilde_1 PRESTIGE = 300 }
+	random_owned_story = {
+		limit = { story_type = awr_story_mathilde }
+		awr_story_mathilde_update_display_effect = yes
+	}
 }
 awr_mathilde_chapter_2_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.12 TOAST = awr_chapter_toast_mathilde_2 PRESTIGE = 400 }
+	random_owned_story = {
+		limit = { story_type = awr_story_mathilde }
+		awr_story_mathilde_update_display_effect = yes
+	}
 }
 awr_mathilde_chapter_3_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 3 NEXT = 4 EVENT = awr_chapter.13 TOAST = awr_chapter_toast_mathilde_3 PRESTIGE = 500 }
+	random_owned_story = {
+		limit = { story_type = awr_story_mathilde }
+		awr_story_mathilde_update_display_effect = yes
+	}
 }
 
 # Spielstart: Geschichte erstellen. Scope: Charakter. $TYPE$ = Typ der Geschichte
@@ -70,10 +82,26 @@ awr_create_chapter_story_effect = {
 	}
 }
 
-# Scope: Geschichte. Speichert den Papst (Oberhaupt des Glaubens des Besitzers) für die Anzeige.
-awr_story_update_pope_effect = {
+# Scope: Geschichte (awr_story_mathilde). Porträt je Kapitel:
+#   Kapitel I:  Haupterbe (awr_heir), Kapitel II: Papst (awr_pope), sonst keines.
+# Das GUI zeigt ein Porträt nur, wenn die Variable existiert.
+awr_story_mathilde_update_display_effect = {
 	if = {
-		limit = { exists = story_owner.faith.religious_head }
+		limit = {
+			var:awr_chapter = 1
+			exists = story_owner.primary_heir
+		}
+		set_variable = { name = awr_heir value = story_owner.primary_heir }
+	}
+	else_if = {
+		limit = { has_variable = awr_heir }
+		remove_variable = awr_heir
+	}
+	if = {
+		limit = {
+			var:awr_chapter = 2
+			exists = story_owner.faith.religious_head
+		}
 		set_variable = { name = awr_pope value = story_owner.faith.religious_head }
 	}
 	else_if = {

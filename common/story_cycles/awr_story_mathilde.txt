@@ -5,7 +5,7 @@
 #   awr_hold_months = Monate, die das Finale-Ziel ununterbrochen erfüllt ist (nur im Finale, Ziel 120)
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer (für Grundstein und Sieg-Text)
 #   awr_goal_days = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60)
-#   awr_pope      = aktueller Papst (Anzeige)
+#   awr_heir / awr_pope = Porträt in Kapitel I (Haupterbe) / Kapitel II (Papst)
 # Stirbt Mathilde, übernimmt ihr Spieler-Erbe die Geschichte.
 # Erstellt in awr_on_game_start_after_lobby.
 
@@ -31,6 +31,10 @@ awr_story_mathilde = {
 	visualization = {
 		custom_string_key = "AWR_STORY_MATHILDE_INFO"
 		character = {
+			variable_name = "awr_heir"
+			label = "AWR_STORY_HEIR"
+		}
+		character = {
 			variable_name = "awr_pope"
 			label = "AWR_STORY_POPE"
 		}
@@ -53,7 +57,7 @@ awr_story_mathilde = {
 		set_variable = { name = awr_chapter value = 1 }
 		set_variable = { name = awr_goal_days value = 0 }
 		awr_story_add_owner_effect = yes # awr_founder, Liste awr_owners
-		awr_story_update_pope_effect = yes
+		awr_story_mathilde_update_display_effect = yes
 		awr_log_effect = { MSG = "Geschichte Mathilde erstellt" }
 	}
 
@@ -74,12 +78,12 @@ awr_story_mathilde = {
 		}
 	}
 
-	# Anzeige: aktueller Papst
+	# Anzeige: Porträt je Kapitel (Kapitel I Haupterbe, Kapitel II Papst)
 	effect_group = {
 		days = 30
 		triggered_effect = {
 			trigger = { exists = story_owner }
-			effect = { awr_story_update_pope_effect = yes }
+			effect = { awr_story_mathilde_update_display_effect = yes }
 		}
 	}
 

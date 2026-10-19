@@ -24,6 +24,7 @@
  awr_story_mathilde:0 "Die Gräfin von Canossa"
  awr_story_mathilde_desc:0 "Kaiser und Papst werben um Mathilde, denn wer sie hat, hat die Straße nach Rom. Doch Mathilde will keine Figur im Spiel der Mächtigen sein."
  AWR_STORY_MATHILDE_INFO:0 "[Story.GetOwner.Custom('AwrMathildeChapterGoal')]"
+ AWR_STORY_HEIR:0 "Dein Haupterbe"
  AWR_STORY_POPE:0 "Der Heilige Vater"
 
  awr_mathilde_chapter_1_info:0 "#T Kapitel I · Die Erbin#!\nSichere die Nachfolge: Dein Haupterbe muss aus deiner eigenen Dynastie stammen. Dafür braucht es eine #V matrilineare#! Ehe.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
