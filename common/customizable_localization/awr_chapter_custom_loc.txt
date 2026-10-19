@@ -31,9 +31,24 @@ AwrAuroraChapterGoal = {
 
 AwrMathildeChapterGoal = {
 	type = character
+	# Kapitel I: mit Status zum Haupterben (Warnung, wenn nicht aus der eigenen Dynastie)
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 1 }
+			awr_mathilde_chapter_1_goal_trigger = yes
+		}
+		localization_key = awr_mathilde_chapter_1_info_ok
+	}
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 1 }
+			NOT = { exists = primary_heir }
+		}
+		localization_key = awr_mathilde_chapter_1_info_no_heir
+	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 1 } }
-		localization_key = awr_mathilde_chapter_1_info
+		localization_key = awr_mathilde_chapter_1_info_warn
 	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 2 } }

@@ -28,6 +28,9 @@
  AWR_STORY_POPE:0 "Der Heilige Vater"
 
  awr_mathilde_chapter_1_info:0 "#T Kapitel I · Die Erbin#!\nSichere die Nachfolge: Dein Haupterbe muss aus deiner eigenen Dynastie stammen. Dafür braucht es eine #V matrilineare#! Ehe.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
+ awr_mathilde_chapter_1_info_ok:0 "$awr_mathilde_chapter_1_info$\n\n@check_icon! #P Dein Haupterbe gehört zu deiner Dynastie.#!"
+ awr_mathilde_chapter_1_info_no_heir:0 "$awr_mathilde_chapter_1_info$\n\n@warning_icon! #X Du hast keinen Haupterben.#!"
+ awr_mathilde_chapter_1_info_warn:0 "$awr_mathilde_chapter_1_info$\n\n@warning_icon! #X Dein Haupterbe gehört nicht zu deiner Dynastie!#!"
  awr_mathilde_chapter_2_info:0 "#T Kapitel II · Canossa#!\nMach den Papst zu deiner Marionette (Klerikale Herrscher-Marionette).\nIst der Papst ein anderer Spieler, genügt ein #V starker Hook#! auf ihn, oder er ist dein #V Freund#! oder #V Liebhaber#!.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
  awr_mathilde_chapter_3_info:0 "#T Kapitel III · Italia#!\nHalte das #V Kaiserreich Italien#! und vereine Italien mit der Entscheidung #V Unify Italy#!.\nHat schon jemand das Römische Reich wiederhergestellt, ist dieser Weg verschlossen. Dann schließt du das Kapitel ab, indem du selbst #V Kaiserin von Rom#! wirst."
  awr_mathilde_chapter_4_info:0 "#T Kapitel IV · Finale: Omnes viae Romam ducunt#!\nWerde Kaiserin des #V Römischen Reiches#! und halte die #V Stadt Rom#!, zehn Jahre ohne Unterbrechung. Gleich, wer das Reich wiederhergestellt hat: Du kannst es auch erobern oder erben. Und andere können es dir nehmen.\n\nDas Finale schließt du immer selbst ab. Wer es zuerst schafft, gewinnt die Partie."

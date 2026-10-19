@@ -28,6 +28,9 @@
  AWR_STORY_POPE:0 "The Holy Father"
 
  awr_mathilde_chapter_1_info:0 "#T Chapter I · The Heiress#!\nSecure the succession: your primary heir must belong to your own dynasty. This needs a #V matrilineal#! marriage.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_mathilde_chapter_1_info_ok:0 "$awr_mathilde_chapter_1_info$\n\n@check_icon! #P Your primary heir belongs to your dynasty.#!"
+ awr_mathilde_chapter_1_info_no_heir:0 "$awr_mathilde_chapter_1_info$\n\n@warning_icon! #X You have no primary heir.#!"
+ awr_mathilde_chapter_1_info_warn:0 "$awr_mathilde_chapter_1_info$\n\n@warning_icon! #X Your primary heir does not belong to your dynasty!#!"
  awr_mathilde_chapter_2_info:0 "#T Chapter II · Canossa#!\nMake the Pope your puppet (Clerical Ruler Puppet).\nIf the Pope is another player, a #V strong hook#! on him is enough, or he is your #V friend#! or #V lover#!.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
  awr_mathilde_chapter_3_info:0 "#T Chapter III · Italia#!\nHold the #V Empire of Italy#! and unify Italy with the decision #V Unify Italy#!.\nIf someone has already restored the Roman Empire, this path is closed. Then you complete the chapter by becoming #V Roman Empress#! yourself."
  awr_mathilde_chapter_4_info:0 "#T Chapter IV · Finale: Omnes viae Romam ducunt#!\nBecome Empress of the #V Roman Empire#! and hold the #V city of Rome#!, ten years without a break. No matter who restored the empire: you can also conquer or inherit it. And others can take it from you.\n\nYou always complete the finale yourself. Whoever does it first wins the game."
