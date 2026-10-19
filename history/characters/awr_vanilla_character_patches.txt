@@ -1,30 +1,101 @@
-﻿# Alle Wege führen nach Rom – Ergänzungen an Vanilla-Spielercharakteren
-# Nur ein Datumseintrag je Charakter: höhere Grundgesundheit 7 (Standard 5), wie Henry of Skalitz.
-# ACHTUNG, ungetestet: Falls CK3 Charakter-Historie nicht zusammenführt, sondern den ganzen
-# Vanilla-Eintrag ersetzt, verlieren diese Charaktere Name, Dynastie usw.
-# Prüfen: logs/database_conflicts.log (Eintrag "Overriding entry ... 7060" o. Ä.) und im Spiel,
-# ob Otto, Mathilde, Nizar und Nikephoros normal aussehen. Wenn nicht: Datei löschen.
+﻿# Alle Wege führen nach Rom – Overrides of vanilla player characters
+# Purpose: base health 7 (default 5), like Henry of Skalitz.
+#
+# Mechanism (new in 1.20, see docs/override_rules.md):
+#   history_override_priority = 1 makes this definition win over vanilla (priority 0).
+#   The engine replaces ONLY the base attributes and the date of birth.
+#   Date entries of vanilla and of this file are ADDED together.
+# Rules for this file:
+#   - Copy ALL base attributes of the vanilla entry (name, dynasty, skills, traits, parents ...).
+#     A base attribute that is not here can be lost.
+#   - Copy the birth date entry. Do NOT copy other date entries (they would apply twice).
+#   - Source: game/history/characters/<culture>.txt, game version 1.20.1.1.
+#     After a game update, compare again.
 
-7060 = { # Otto von Meißen (Robert)
-	1066.1.2 = {
-		health = 7
+7060 = { # Otto von Meißen (Robert) – vanilla: franconian.txt
+	history_override_priority = 1
+	name = "Otto"
+	dynasty = 216
+	martial = 5
+	diplomacy = 6
+	intrigue = 5
+	stewardship = 7
+	rite = roman_rite
+	culture = franconian
+	trait = calm
+	trait = deceitful
+	trait = education_intrigue_1
+	father = 7313
+	mother = 20264
+	health = 7 # AWR
+	1027.1.1 = {
+		birth = "1027.1.1"
 	}
 }
 
-7757 = { # Mathilde von Tuskien (Marco)
-	1066.1.2 = {
-		health = 7
+7757 = { # Mathilde von Tuszien (Marco) – vanilla: italian.txt
+	history_override_priority = 1
+	name = "Matilda"
+	dna = 7757_duchess_matilda
+	female = yes
+	dynasty_house = house_canossa
+	martial = 6
+	diplomacy = 9
+	intrigue = 9
+	stewardship = 10
+	learning = 12
+	prowess = 6
+	disallow_random_traits = yes
+	rite = roman_rite
+	culture = "italian"
+	trait = diligent
+	trait = calm
+	trait = zealous
+	trait = education_learning_3
+	sexuality = heterosexual
+	father = 7756
+	mother = 7755
+	health = 7 # AWR
+	1046.3.1 = {
+		birth = yes
+		effect = { # Copy of vanilla. If it runs twice, the flags stay the same.
+			add_character_flag = has_scripted_appearance
+			add_character_flag = do_not_generate_starting_family
+		}
 	}
 }
 
-41706 = { # Abu Mansur al-Nizar (Chaos)
-	1066.1.2 = {
-		health = 7
+41706 = { # Abu Mansur al-Nizar (Chaos) – vanilla: egyptian.txt
+	history_override_priority = 1
+	name = "Abu_Mansur_al-Nizar"
+	dynasty = 589
+	martial = 4
+	diplomacy = 5
+	intrigue = 3
+	stewardship = 4
+	rite = ismaili
+	culture = "egyptian"
+	trait = zealous
+	trait = wrathful
+	trait = education_learning_2
+	trait = sayyid
+	father = 3096
+	health = 7 # AWR
+	1045.1.1 = {
+		birth = "1045.1.1"
 	}
 }
 
-1740 = { # Nikephoros Botaneiates (Alin)
-	1066.1.2 = {
-		health = 7
+1740 = { # Nikephoros Botaneiates (Alin) – vanilla: greek.txt
+	history_override_priority = 1
+	name = "Nikephoros"
+	dynasty = 631
+	rite = byzantine_rite
+	culture = "greek"
+	trait = ambitious
+	father = 90033
+	health = 7 # AWR
+	1002.1.1 = {
+		birth = "1002.1.1"
 	}
 }
