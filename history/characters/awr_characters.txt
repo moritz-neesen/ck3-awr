@@ -7,6 +7,7 @@
 # Lukas – Norbert von Salm
 #############################################
 awr_norbert = {
+	health = 7 # höhere Grundgesundheit wie bei Henry of Skalitz (Standard 5)
 	name = "Norbert"
 	dynasty_house = house_awr_salm
 	dna = awr_norbert_dna
@@ -102,6 +103,7 @@ awr_sergios_wife = {
 # Moritz – Aurora Valerian (spielbar nach dem Startevent)
 #############################################
 awr_aurora = {
+	health = 7 # höhere Grundgesundheit wie bei Henry of Skalitz (Standard 5)
 	name = "Aurora"
 	female = yes
 	dynasty_house = house_awr_valerian

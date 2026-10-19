@@ -1,0 +1,30 @@
+﻿# Alle Wege führen nach Rom – Ergänzungen an Vanilla-Spielercharakteren
+# Nur ein Datumseintrag je Charakter: höhere Grundgesundheit 7 (Standard 5), wie Henry of Skalitz.
+# ACHTUNG, ungetestet: Falls CK3 Charakter-Historie nicht zusammenführt, sondern den ganzen
+# Vanilla-Eintrag ersetzt, verlieren diese Charaktere Name, Dynastie usw.
+# Prüfen: logs/database_conflicts.log (Eintrag "Overriding entry ... 7060" o. Ä.) und im Spiel,
+# ob Otto, Mathilde, Nizar und Nikephoros normal aussehen. Wenn nicht: Datei löschen.
+
+7060 = { # Otto von Meißen (Robert)
+	1066.1.2 = {
+		health = 7
+	}
+}
+
+7757 = { # Mathilde von Tuskien (Marco)
+	1066.1.2 = {
+		health = 7
+	}
+}
+
+41706 = { # Abu Mansur al-Nizar (Chaos)
+	1066.1.2 = {
+		health = 7
+	}
+}
+
+1740 = { # Nikephoros Botaneiates (Alin)
+	1066.1.2 = {
+		health = 7
+	}
+}
