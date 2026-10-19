@@ -1,19 +1,5 @@
 ﻿# Alle Wege führen nach Rom – Effekte für das Kapitel-System
 
-# Scope: Geschichte (awr_story_aurora). Kopiert Auroras POI-Punkte auf die Geschichte (für den Balken).
-awr_story_sync_poi_points_effect = {
-	story_owner ?= {
-		if = {
-			limit = { has_variable = awr_poi_points }
-			save_temporary_scope_value_as = { name = awr_owner_poi_points value = var:awr_poi_points }
-		}
-	}
-	if = {
-		limit = { exists = scope:awr_owner_poi_points }
-		set_variable = { name = awr_poi_points value = scope:awr_owner_poi_points }
-	}
-}
-
 # Scope: Charakter, der ein Kapitel abschließt. Meldung an alle anderen Spieler.
 # $TOAST$ = Loc-Key der Meldung; im Text verfügbar: awr_chapter_owner
 awr_chapter_announce_effect = {
@@ -27,7 +13,7 @@ awr_chapter_announce_effect = {
 	}
 }
 
-# Aurora, Kapitel I abschließen. Scope: Aurora
+# Aurora, Kapitel I abschließen. Scope: Besitzer der Geschichte (Aurora oder ihr Erbe)
 awr_aurora_chapter_1_complete_effect = {
 	if = {
 		limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 } }

@@ -3,7 +3,8 @@
 # Variablen auf der Geschichte:
 #   awr_chapter     = aktuelles Kapitel (1 = Wandering the World, 2 = An Army to My Name, ...)
 #   awr_goal_days   = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60)
-#   awr_poi_points  = Kopie von Auroras POI-Punkten (für den Balken; Quelle bleibt die Variable auf Aurora)
+#   awr_poi_points  = POI-Punkte für Kapitel I (Ziel 50), awr_poi_visited, Liste awr_poi_list
+# Stirbt Aurora, übernimmt ihr Spieler-Erbe die Geschichte (mit Kapitel und Punkten).
 # Erstellt in awr_vermaechtnis_aurora_effect (Spielstart).
 
 awr_story_aurora = {
@@ -27,7 +28,7 @@ awr_story_aurora = {
 		basic_counter = {
 			variable_name = "awr_poi_points"
 			min = 0
-			max = 25
+			max = 50
 			label = "AWR_STORY_POI_POINTS"
 			tooltip = "AWR_STORY_POI_POINTS_TT"
 		}
@@ -40,7 +41,6 @@ awr_story_aurora = {
 		set_variable = { name = awr_chapter value = 1 }
 		set_variable = { name = awr_goal_days value = 0 }
 		set_variable = { name = awr_poi_points value = 0 }
-		awr_story_sync_poi_points_effect = yes
 		awr_log_effect = { MSG = "Geschichte Aurora erstellt" }
 	}
 
@@ -49,15 +49,15 @@ awr_story_aurora = {
 	}
 
 	on_owner_death = {
-		end_story = yes # Aurora tot = Game Over für Moritz
-	}
-
-	# POI-Punkte für den Balken abgleichen (Sicherheitsnetz; der Zähler gleicht auch sofort ab)
-	effect_group = {
-		days = 30
-		triggered_effect = {
-			trigger = { exists = story_owner }
-			effect = { awr_story_sync_poi_points_effect = yes }
+		# Spieler-Erbe übernimmt die Geschichte; ohne Erben endet sie
+		if = {
+			limit = { exists = story_owner.player_heir }
+			story_owner.player_heir = { save_scope_as = awr_story_heir }
+			make_story_owner = scope:awr_story_heir
+			awr_log_effect = { MSG = "Geschichte Aurora geht an den Erben (scope awr_story_heir)" }
+		}
+		else = {
+			end_story = yes
 		}
 	}
 

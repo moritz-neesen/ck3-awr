@@ -9,11 +9,14 @@ awr_has_story_chapter_trigger = {
 	}
 }
 
-# Aurora, Kapitel I – Wandering the World: 25 POI-Punkte. Scope: Aurora
+# Aurora, Kapitel I – Wandering the World: 50 POI-Punkte (auf der Geschichte). Scope: Besitzer
 awr_aurora_chapter_1_goal_trigger = {
 	custom_tooltip = {
 		text = awr_aurora_chapter_1_goal_tt
-		has_variable = awr_poi_points
-		var:awr_poi_points >= 25
+		any_owned_story = {
+			story_type = awr_story_aurora
+			has_variable = awr_poi_points
+			var:awr_poi_points >= 50
+		}
 	}
 }

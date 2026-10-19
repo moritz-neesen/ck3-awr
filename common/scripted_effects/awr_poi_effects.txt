@@ -1,16 +1,17 @@
 ﻿# Alle Wege führen nach Rom – eigener POI-Zähler für Aurora (Kapitel I)
 # Hauptweg: on_visit der POI-Typen -> visiting_poi_effect (Override in zz_awr_visiting_poi_effect.txt)
 #           -> awr_poi_count_effect. Das Spiel erkennt dort selbst den Erstbesuch.
-# Jede Provinz zählt nur einmal (Liste awr_poi_list). Ergebnis auf Aurora:
-#   awr_poi_points  = Punkte für Kapitel I (major 2, mittel 1, minor 0; Ziel 25)
+# Jede Provinz zählt nur einmal (Liste awr_poi_list). Ergebnis auf der Geschichte awr_story_aurora:
+#   awr_poi_points  = Punkte für Kapitel I (major 2, mittel 1, minor 0; Ziel 50)
 #   awr_poi_visited = Anzahl besuchter POIs
 # Ausweichweg (zurzeit auskommentiert): awr_poi_tracker_effect über Reise-On-Actions und Puls awr_start.20.
 
-# Scope: der besuchende Charakter. $PROVINCE$ = besuchte Provinz
+# Scope: der besuchende Charakter. $PROVINCE$ = besuchte Provinz (als gespeicherter Scope übergeben)
+# Zählt nur für den Besitzer von awr_story_aurora (Aurora oder ihr Erbe). Alle Werte liegen auf der Geschichte.
 awr_poi_count_effect = {
-	if = {
+	random_owned_story = {
 		limit = {
-			character:awr_aurora ?= this
+			story_type = awr_story_aurora
 			NOT = {
 				is_target_in_variable_list = {
 					name = awr_poi_list
@@ -44,11 +45,6 @@ awr_poi_count_effect = {
 		save_temporary_scope_value_as = { name = awr_dbg_poi_points value = var:awr_poi_points }
 		save_temporary_scope_value_as = { name = awr_dbg_poi_visited value = var:awr_poi_visited }
 		awr_log_effect = { MSG = "POI gezählt (awr_dbg_poi_points / awr_dbg_poi_visited)" }
-		# Balken in Auroras Kapitel-Geschichte sofort aktualisieren
-		random_owned_story = {
-			limit = { story_type = awr_story_aurora }
-			set_variable = { name = awr_poi_points value = scope:awr_dbg_poi_points }
-		}
 	}
 }
 
@@ -60,6 +56,7 @@ awr_poi_tracker_effect = {
 			exists = location
 			location = { awr_province_is_poi_trigger = yes }
 		}
-		awr_poi_count_effect = { PROVINCE = location }
+		location = { save_scope_as = awr_poi_location }
+		awr_poi_count_effect = { PROVINCE = scope:awr_poi_location }
 	}
 }
