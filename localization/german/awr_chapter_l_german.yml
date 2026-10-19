@@ -8,7 +8,6 @@
  AWR_STORY_POI_POINTS_TT:0 "Punkte für Kapitel I. Jeder Ort zählt nur beim ersten Besuch.\n$BULLET_WITH_TAB$Große Wunder (Rom, Konstantinopel, Bagdad, Weltwunder, große Kathedralen, legendäre Hauptstädte): #V 2#!\n$BULLET_WITH_TAB$Andere Sehenswürdigkeiten: #V 1#!\n$BULLET_WITH_TAB$Kleine Orte: #V 0#!"
 
  awr_aurora_chapter_1_info:0 "#T Kapitel I · Wandering the World#!\nZieh durch die Welt und sieh ihre Wunder. Ziel: #V 50#! Punkte.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
- awr_aurora_chapter_2_info:0 "#T Kapitel II · An Army to My Name#!\nStell ein Heer von mehr als #V 3000#! Mann auf."
  awr_chapter_info_unknown:0 "Die Geschichte geht weiter …"
 
  awr_aurora_chapter_1_decision:0 "Kapitel I: Wandering the World"
@@ -78,3 +77,47 @@
  awr_finale_roman_emperor_tt:0 "Du bist Kaiser(in) des Römischen Reiches (gleich, wer es wiederhergestellt hat)"
  awr_finale_rome_city_tt:0 "Die Stadt #V Rom#! gehört zu deinem Reich"
  awr_finale_hold_tt:0 "Das Ziel ist seit #V 10#! Jahren ununterbrochen erfüllt"
+
+ # Aurora, Kapitel II–V
+ awr_aurora_chapter_2_info:0 "#T Kapitel II · An Army to My Name#!\nStell ein Heer auf: #V 4000#! Heeresstärke. Das ist auch die Truppenstärke, die ein Großer Eroberer braucht.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
+ awr_aurora_chapter_3_info:0 "#T Kapitel III · The Throne of Grass#!\nWerde ein #V Großer Eroberer#! und erobere ein #V Königreich in der Steppe#!.\nTipp: Erobere Land von einem Nomaden, dann übernimmst du seine Lebensweise.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
+ awr_aurora_chapter_4_info:0 "#T Kapitel IV · Now they bow to me#!\nWerde der #V Größte aller Khane#!.\n\nDas Kapitel schließt ab, sobald die Steppe dich so nennt."
+ awr_aurora_chapter_5_info:0 "#T Kapitel V · Finale: Pax Mundi#!\n#V Reformiere das Große Khaganat#! und halte #V Rom#! und #V Neapel#!, zehn Jahre ohne Unterbrechung. Andere können sie dir nehmen.\n\nDas Finale schließt du immer selbst ab. Wer es zuerst schafft, gewinnt die Partie."
+
+ awr_aurora_chapter_2_decision:0 "Kapitel II: An Army to My Name"
+ awr_aurora_chapter_2_decision_desc:0 "Ein Name ohne Schwerter ist nur ein Wort. Ich brauche ein Heer, das mir folgt, nicht meinem Vater und nicht dem Papst."
+ awr_aurora_chapter_2_decision_tooltip:0 "Schließe das zweite Kapitel deiner Geschichte ab."
+ awr_aurora_chapter_2_decision_confirm:0 "Sie folgen mir"
+ awr_aurora_chapter_2_goal_tt:0 "Deine Heeresstärke beträgt mindestens #V 4000#!"
+
+ awr_aurora_chapter_3_decision:0 "Kapitel III: The Throne of Grass"
+ awr_aurora_chapter_3_decision_desc:0 "Kein Thron aus Stein, kein Palast. Ein Zelt, ein Pferd, und Gras bis zum Horizont. Hier fragt niemand nach meinem Vater."
+ awr_aurora_chapter_3_decision_tooltip:0 "Schließe das dritte Kapitel deiner Geschichte ab."
+ awr_aurora_chapter_3_decision_confirm:0 "Das Gras gehört mir"
+ awr_aurora_chapter_3_goal_conqueror_tt:0 "Du (oder ein Vorfahre in deiner Geschichte) bist ein #V Großer Eroberer#! geworden"
+ awr_aurora_chapter_3_goal_steppe_tt:0 "Du hältst einen Titel mindestens auf #V Königsebene#!, dessen Hauptstadt in der #V Steppe#! liegt"
+
+ awr_aurora_chapter_4_decision:0 "Kapitel IV: Now they bow to me"
+ awr_aurora_chapter_4_decision_desc:0 "Khane, Fürsten und Prinzen knien vor meinem Zelt. Das Mädchen vom Hafen von Neapel ist die Herrin der Steppe."
+ awr_aurora_chapter_4_decision_tooltip:0 "Schließe das vierte Kapitel deiner Geschichte ab."
+ awr_aurora_chapter_4_decision_confirm:0 "Sie knien"
+ awr_aurora_chapter_4_goal_tt:0 "Du (oder ein Vorfahre in deiner Geschichte) bist der #V Größte aller Khane#! geworden"
+
+ awr_aurora_chapter_5_decision:0 "Finale: Pax Mundi"
+ awr_aurora_chapter_5_decision_desc:0 "Ich habe geschworen, nach Neapel zurückzukehren. Ich kehre zurück, mit der ganzen Steppe hinter mir. Und Rom wird lernen, was es heißt, sich zu verneigen."
+ awr_aurora_chapter_5_decision_tooltip:0 "Vollende deine Geschichte und gewinne die Partie."
+ awr_aurora_chapter_5_decision_confirm:0 "Pax Mundi"
+ awr_aurora_finale_reform_tt:0 "Du (oder ein Vorfahre in deiner Geschichte) hast das #V Große Khaganat reformiert#!"
+ awr_finale_naples_tt:0 "Die Stadt #V Neapel#! gehört zu deinem Reich"
+ AWR_STORY_HOLD_MONTHS_TT_AURORA:0 "Monate, in denen das Große Khaganat reformiert ist und #V Rom#! und #V Neapel#! ununterbrochen zu deinem Reich gehören. Fällt eins davon weg, beginnt der Zähler von vorn. Ziel: #V 120#! Monate."
+
+ awr_chapter.2.t:0 "Ein Heer"
+ awr_chapter.2.desc:0 "Am Morgen stehen sie in Reihen vor dem Lager: Söldner, Bauern, Verbannte, alte Männer aus der Garde meines Vaters. Leon geht die Reihen ab und nickt.\n\nSie rufen nicht den Namen Valerian. Sie rufen meinen.\n\nIm Osten, sagt man, gibt es Land, das niemandem gehört, der es halten kann."
+ awr_chapter.2.a:0 "Dann holen wir es uns."
+ awr_chapter.3.t:0 "Der Thron aus Gras"
+ awr_chapter.3.desc:0 "Der Wind kommt über das Gras, und er riecht nach Pferden und Rauch. Die Häuptlinge sitzen um mein Feuer und warten, was ich sage.\n\nSie haben nie von Neapel gehört. Sie kennen nur, was sie sehen: eine Frau, die sie geschlagen hat.\n\nDas genügt."
+ awr_chapter.3.a:0 "Die Steppe gehört mir."
+
+ awr_chapter_toast_aurora_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: An Army to My Name"
+ awr_chapter_toast_aurora_3:0 "$awr_chapter_toast_who$ hat Kapitel III abgeschlossen: The Throne of Grass"
+ awr_chapter_toast_aurora_4:0 "$awr_chapter_toast_who$ hat Kapitel IV abgeschlossen: Now they bow to me"

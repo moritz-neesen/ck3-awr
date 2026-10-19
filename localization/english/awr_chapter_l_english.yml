@@ -8,7 +8,6 @@
  AWR_STORY_POI_POINTS_TT:0 "Points for Chapter I. Each place counts only on the first visit.\n$BULLET_WITH_TAB$Great wonders (Rome, Constantinople, Baghdad, world wonders, great cathedrals, legendary capitals): #V 2#!\n$BULLET_WITH_TAB$Other points of interest: #V 1#!\n$BULLET_WITH_TAB$Minor places: #V 0#!"
 
  awr_aurora_chapter_1_info:0 "#T Chapter I · Wandering the World#!\nTravel the world and see its wonders. Goal: #V 50#! points.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
- awr_aurora_chapter_2_info:0 "#T Chapter II · An Army to My Name#!\nRaise an army of more than #V 3000#! soldiers."
  awr_chapter_info_unknown:0 "The story continues …"
 
  awr_aurora_chapter_1_decision:0 "Chapter I: Wandering the World"
@@ -78,3 +77,47 @@
  awr_finale_roman_emperor_tt:0 "You are Emperor of the Roman Empire (no matter who restored it)"
  awr_finale_rome_city_tt:0 "The city of #V Rome#! is part of your realm"
  awr_finale_hold_tt:0 "The goal has been fulfilled without a break for #V 10#! years"
+
+ # Aurora, chapters II–V
+ awr_aurora_chapter_2_info:0 "#T Chapter II · An Army to My Name#!\nRaise an army: #V 4000#! military strength. That is also the troop strength a Great Conqueror needs.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_aurora_chapter_3_info:0 "#T Chapter III · The Throne of Grass#!\nBecome a #V Great Conqueror#! and conquer a #V kingdom in the steppe#!.\nTip: conquer land from a nomad, then you take on their way of life.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_aurora_chapter_4_info:0 "#T Chapter IV · Now they bow to me#!\nBecome the #V Greatest of All Khans#!.\n\nThe chapter ends as soon as the steppe calls you so."
+ awr_aurora_chapter_5_info:0 "#T Chapter V · Finale: Pax Mundi#!\n#V Reform the Great Khaganate#! and hold #V Rome#! and #V Naples#!, ten years without a break. Others can take them from you.\n\nYou always complete the finale yourself. Whoever does it first wins the game."
+
+ awr_aurora_chapter_2_decision:0 "Chapter II: An Army to My Name"
+ awr_aurora_chapter_2_decision_desc:0 "A name without swords is only a word. I need an army that follows me, not my father and not the Pope."
+ awr_aurora_chapter_2_decision_tooltip:0 "Complete the second chapter of your story."
+ awr_aurora_chapter_2_decision_confirm:0 "They follow me"
+ awr_aurora_chapter_2_goal_tt:0 "Your military strength is at least #V 4000#!"
+
+ awr_aurora_chapter_3_decision:0 "Chapter III: The Throne of Grass"
+ awr_aurora_chapter_3_decision_desc:0 "No throne of stone, no palace. A tent, a horse, and grass to the horizon. Here nobody asks about my father."
+ awr_aurora_chapter_3_decision_tooltip:0 "Complete the third chapter of your story."
+ awr_aurora_chapter_3_decision_confirm:0 "The grass is mine"
+ awr_aurora_chapter_3_goal_conqueror_tt:0 "You (or an ancestor in your story) became a #V Great Conqueror#!"
+ awr_aurora_chapter_3_goal_steppe_tt:0 "You hold a title of at least #V kingdom#! rank whose capital is in the #V steppe#!"
+
+ awr_aurora_chapter_4_decision:0 "Chapter IV: Now they bow to me"
+ awr_aurora_chapter_4_decision_desc:0 "Khans, lords and princes kneel before my tent. The girl from the harbour of Naples is the mistress of the steppe."
+ awr_aurora_chapter_4_decision_tooltip:0 "Complete the fourth chapter of your story."
+ awr_aurora_chapter_4_decision_confirm:0 "They kneel"
+ awr_aurora_chapter_4_goal_tt:0 "You (or an ancestor in your story) became the #V Greatest of All Khans#!"
+
+ awr_aurora_chapter_5_decision:0 "Finale: Pax Mundi"
+ awr_aurora_chapter_5_decision_desc:0 "I swore to return to Naples. I return, with the whole steppe behind me. And Rome will learn what it means to bow."
+ awr_aurora_chapter_5_decision_tooltip:0 "Complete your story and win the game."
+ awr_aurora_chapter_5_decision_confirm:0 "Pax Mundi"
+ awr_aurora_finale_reform_tt:0 "You (or an ancestor in your story) #V reformed the Great Khaganate#!"
+ awr_finale_naples_tt:0 "The city of #V Naples#! is part of your realm"
+ AWR_STORY_HOLD_MONTHS_TT_AURORA:0 "Months in which the Great Khaganate is reformed and #V Rome#! and #V Naples#! are part of your realm without a break. If either is lost, the counter starts again. Goal: #V 120#! months."
+
+ awr_chapter.2.t:0 "An Army"
+ awr_chapter.2.desc:0 "In the morning they stand in rows before the camp: mercenaries, peasants, exiles, old men from my father's guard. Leon walks the rows and nods.\n\nThey do not call the name Valerian. They call mine.\n\nIn the east, they say, there is land that belongs to nobody who can hold it."
+ awr_chapter.2.a:0 "Then we take it."
+ awr_chapter.3.t:0 "The Throne of Grass"
+ awr_chapter.3.desc:0 "The wind comes over the grass, and it smells of horses and smoke. The chieftains sit around my fire and wait for what I say.\n\nThey have never heard of Naples. They know only what they see: a woman who has beaten them.\n\nThat is enough."
+ awr_chapter.3.a:0 "The steppe is mine."
+
+ awr_chapter_toast_aurora_2:0 "$awr_chapter_toast_who$ has completed Chapter II: An Army to My Name"
+ awr_chapter_toast_aurora_3:0 "$awr_chapter_toast_who$ has completed Chapter III: The Throne of Grass"
+ awr_chapter_toast_aurora_4:0 "$awr_chapter_toast_who$ has completed Chapter IV: Now they bow to me"

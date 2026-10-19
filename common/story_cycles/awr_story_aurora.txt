@@ -1,10 +1,14 @@
 ﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Aurora (Moritz)
 # Muster: story_hasan (ep3_story_cycle_hasan_sabbah.txt). Siehe docs/research_chapter_system.md
+# Kapitel: 1 Wandering the World, 2 An Army to My Name, 3 The Throne of Grass,
+#          4 Now they bow to me, 5 Finale Pax Mundi, 99 = vollendet
 # Variablen auf der Geschichte:
-#   awr_chapter     = aktuelles Kapitel (1 = Wandering the World, 2 = An Army to My Name, ...)
-#   awr_goal_days   = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60)
+#   awr_chapter     = aktuelles Kapitel
+#   awr_goal_days   = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
 #   awr_poi_points  = POI-Punkte für Kapitel I (Ziel 50), awr_poi_visited, Liste awr_poi_list
-# Stirbt Aurora, übernimmt ihr Spieler-Erbe die Geschichte (mit Kapitel und Punkten).
+#   awr_hold_months = Finale: Monate mit Rom und Neapel im Reich (Ziel 120)
+#   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
+# Stirbt Aurora, übernimmt ihr Spieler-Erbe die Geschichte.
 # Erstellt in awr_vermaechtnis_aurora_effect (Spielstart).
 
 awr_story_aurora = {
@@ -20,7 +24,19 @@ awr_story_aurora = {
 		reference = "gfx/interface/illustrations/event_scenes/ep2_travel_hills.dds"
 	}
 	background = {
+		trigger = { scope:story = { var:awr_chapter = 2 } }
 		reference = "gfx/interface/illustrations/event_scenes/ep3_campfire.dds"
+	}
+	background = {
+		trigger = { scope:story = { var:awr_chapter = 3 } }
+		reference = "gfx/interface/illustrations/event_scenes/ep2_travel_steppe.dds"
+	}
+	background = {
+		trigger = { scope:story = { var:awr_chapter = 4 } }
+		reference = "gfx/interface/illustrations/event_scenes/fp1_throneroom_tribal.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/ep3_city_gate.dds"
 	}
 
 	visualization = {
@@ -32,8 +48,19 @@ awr_story_aurora = {
 			label = "AWR_STORY_POI_POINTS"
 			tooltip = "AWR_STORY_POI_POINTS_TT"
 		}
+		basic_counter = {
+			variable_name = "awr_hold_months"
+			min = 0
+			max = 120
+			label = "AWR_STORY_HOLD_MONTHS"
+			tooltip = "AWR_STORY_HOLD_MONTHS_TT_AURORA"
+		}
 		decisions = {
 			awr_aurora_chapter_1_decision
+			awr_aurora_chapter_2_decision
+			awr_aurora_chapter_3_decision
+			awr_aurora_chapter_4_decision
+			awr_aurora_chapter_5_decision
 		}
 	}
 
@@ -53,7 +80,16 @@ awr_story_aurora = {
 		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
 	}
 
-	# Automatischer Kapitelabschluss: Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
+	# Finale: Monate zählen, in denen Grundstein erreicht ist und Rom und Neapel im Reich sind
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_track_finale_effect = { FINALE = 5 GOAL = awr_aurora_finale_goal_trigger } }
+		}
+	}
+
+	# Automatischer Kapitelabschluss (nicht für das Finale): Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
 	effect_group = {
 		days = 30
 		trigger = {
@@ -70,8 +106,46 @@ awr_story_aurora = {
 					change_variable = { name = awr_goal_days add = 30 }
 					if = {
 						limit = { var:awr_goal_days >= 60 }
-						awr_log_effect = { MSG = "Kapitel I Aurora: automatischer Abschluss" }
 						story_owner = { awr_aurora_chapter_1_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 2
+					story_owner = { awr_aurora_chapter_2_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_aurora_chapter_2_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 3
+					story_owner = { awr_aurora_chapter_3_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_aurora_chapter_3_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 4
+					story_owner = { awr_aurora_chapter_4_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_aurora_chapter_4_complete_effect = yes }
 					}
 				}
 			}

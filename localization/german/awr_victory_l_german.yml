@@ -13,3 +13,14 @@
  awr_victory.2.desc_mathilde:0 "Boten bringen die Nachricht aus dem Süden, und in den Hallen wird es still.\n\nZehn Jahre lang hat [awr_victor.GetTitledFirstName] den Thron der Caesaren gehalten. Die Frau, die man für eine Figur im Spiel der Mächtigen hielt, hat das Spiel gewonnen.\n\nAlle Wege führen nach Rom, und an ihrem Ende sitzt Mathilde von Canossa."
  awr_victory.2.desc_mathilde_heir:0 "Boten bringen die Nachricht aus dem Süden, und in den Hallen wird es still.\n\nWas [awr_founder.GetFirstName] von Canossa begann, hat [awr_victor.GetTitledFirstName] vollendet. Zehn Jahre hält das Haus Canossa den Thron der Caesaren.\n\nAlle Wege führen nach Rom, und Canossa hat sie alle genommen."
  awr_victory.2.a_mathilde:0 "Canossa hat gesiegt."
+
+ # Aurora – Sieger
+ awr_victory.1.desc_aurora:0 "Die Glocken von Rom läuten, weil ich es befohlen habe. Auf den Straßen von Neapel stehen Reiter aus der Steppe, und am Hafen, wo ein zwölfjähriges Mädchen einst geschworen hat, weht mein Banner.\n\nZehn Jahre halte ich beide Städte. Der Papst, der meinem Vater die Stadt nahm, ist Staub. Ich bin geblieben.\n\nLux lucit in tenebris."
+ awr_victory.1.a_aurora:0 "Ich bin heimgekehrt."
+ awr_victory.1.desc_aurora_heir:0 "Die Glocken von Rom läuten, und in Neapel weht das Banner der aufgehenden Sonne.\n\n[awr_founder.GetFirstName] stand einst als Mädchen am Hafen, ohne Land, mit einer Handvoll Getreuer, und schwor, zurückzukehren. Sie ritt bis an das Ende der Welt. Ich habe ihren Schwur erfüllt.\n\nZehn Jahre halten wir Rom und Neapel. Das Haus Valerian ist heimgekehrt."
+ awr_victory.1.a_aurora_heir:0 "Für [awr_founder.GetFirstName]. Lux lucit in tenebris."
+
+ # Aurora – alle anderen
+ awr_victory.2.desc_aurora:0 "Boten bringen die Nachricht, und ihre Pferde sind zu Tode geritten.\n\nZehn Jahre lang hat [awr_victor.GetTitledFirstName] Rom und Neapel gehalten, mit der ganzen Steppe hinter sich. Das Mädchen, das man am Hafen von Neapel zurückließ, ist zurückgekehrt, und die Welt hat sich vor ihr verneigt."
+ awr_victory.2.desc_aurora_heir:0 "Boten bringen die Nachricht, und ihre Pferde sind zu Tode geritten.\n\nWas [awr_founder.GetFirstName] am Hafen von Neapel schwor, hat [awr_victor.GetTitledFirstName] vollendet. Zehn Jahre halten die Erben der Steppe Rom und Neapel.\n\nDas Haus Valerian ist heimgekehrt, und die Welt hat sich verneigt."
+ awr_victory.2.a_aurora:0 "Die Steppe hat gesiegt."

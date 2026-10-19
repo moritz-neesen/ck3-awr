@@ -1,0 +1,375 @@
+﻿# Alle Wege führen nach Rom – Override von mpo_gok_world_conquest_decision ("Reform the Great Khaganate")
+# Quelle: game/common/decisions/dlc_decisions/mpo/mpo_decisions.txt, Zeilen 4247–4612 (Version 1.20.1.1)
+# Einzige Änderung: Zeile mit "AWR" im effect (globale Variable awr_gok_reformed = wer reformiert hat).
+# LIOS-Override per Dateiname zz_ (siehe docs/override_rules.md). Nach jedem Patch mit Vanilla vergleichen!
+
+mpo_gok_world_conquest_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/mpo_decision_great_khan.dds"
+	}
+	decision_group_type = nomad_major
+	desc = mpo_gok_world_conquest_decision_desc
+
+	cooldown = { years = 5 }
+	
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 36
+		hegemony = 36
+	}
+	sort_order = 300
+
+	is_shown = {
+		any_owned_story = {
+			story_type = story_greatest_of_khans
+		}
+		is_playable_character = yes
+		has_mpo_dlc_trigger = yes
+		exists = global_var:greatest_of_khans_title
+		exists = global_var:first_gok.dynasty
+	}
+
+	is_valid = {
+		NOT = {
+			current_year >= global_var:gok_empire_crumble_date
+		}
+		dynasty = global_var:first_gok.dynasty
+		global_var:greatest_of_khans_title = {
+			holder = root
+		}
+		is_independent_ruler = yes
+		government_has_flag = government_is_nomadic
+		has_realm_law = nomadic_authority_5
+		#Legitimace is hamstrung a bit if you don't own legends
+		trigger_if = {
+			limit = {
+				has_dlc_feature = legends
+				is_ai = no
+			}
+			legitimacy_level >= 5
+		}
+		trigger_else_if = {
+			limit = {
+				NOT = { has_dlc_feature = legends }
+				is_ai = yes
+			}
+			legitimacy_level >= 3
+		}
+		trigger_else = {
+			legitimacy_level >= 4
+		}
+		
+		trigger_if = {
+			limit = {
+				is_ai = no
+			}
+			prestige_level >= 5
+		}
+		trigger_else = {
+			prestige_level >= 4
+		}
+		
+		highest_held_title_tier >= tier_empire
+
+		OR = {
+			sub_realm_size >= mpo_gok_world_conquest_target_counties
+			save_temporary_scope_value_as = {
+				name = temp_gok_tributaries
+				value = sub_realm_with_tributaries_size
+			}
+			
+			custom_tooltip = {
+				text = gok_world_conquest_tributary_req
+				sub_realm_with_tributaries_size >= mpo_gok_world_conquest_target_counties_tributaries
+			}
+		}
+		
+		#AI cheat a little because they lack intent
+		trigger_if = {
+			limit = {
+				is_ai = no
+			}
+			custom_tooltip = {
+				text = greatest_of_khans_obedience_req_tt
+				NOT = {
+					any_powerful_vassal = {
+						government_has_flag = government_is_nomadic
+						obedience_target = root
+						is_obedient = no
+						is_ai = yes
+					}
+				}
+			}
+		}
+		trigger_else = {
+			NOT = {
+				any_powerful_vassal = {
+					is_ai = yes
+					government_has_flag = government_is_nomadic
+					has_dread_level_towards = {
+						target = root
+						level < 1
+					}
+					AND = {
+						obedience_target = root
+						is_obedient = no
+						is_ai = yes
+					}
+					opinion = {
+						target = root
+						value <= 50
+					}
+				}
+			}
+		}
+	}
+	
+	is_valid_showing_failures_only = {
+		is_at_war = no
+		is_landed = yes
+		is_adult = yes
+		trigger_if = {
+			limit = {
+				is_ai = no
+			}
+			is_available = yes
+		}
+		trigger_else = {
+			is_imprisoned = no
+			is_incapable = no
+			is_alive = yes
+			NOT = { has_trait = infirm }
+		}
+	}
+
+	cost = {
+		prestige = {
+			value = 5000
+		}
+		gold = {
+			value = 5000
+			if = {
+				limit = { is_ai = no }
+				#Realm size
+				if = {
+					limit = { root.realm_size >= 3000 }
+					multiply = 3
+				}
+				else_if = {
+					limit = { root.realm_size >= 2500 }
+					multiply = 2.5
+				}
+				else_if = {
+					limit = { root.realm_size >= 2000 }
+					multiply = 2
+				}
+				else_if = {
+					limit = { root.realm_size >= 1500 }
+					multiply = 1.5
+				}
+			}
+		}
+	}
+
+	effect = {
+		# AWR: dauerhafte Markierung für Auroras Finale (Vanilla hinterlässt keine)
+		hidden_effect = {
+			set_global_variable = { name = awr_gok_reformed value = root }
+		}
+		save_scope_value_as = {
+			name = gok_empire_crumble_date
+			value = global_var:gok_empire_crumble_date
+		}
+		save_scope_as = actor
+		save_scope_as = gok
+
+		gok_final_decision_list_setup = yes
+
+		#SHOW GENERAL EFFECTS THAT HAPPEN REGARDLESS OF OPTION CHOICE
+
+		custom_tooltip = gok_reform_never_available_again_tt
+		
+		custom_tooltip = gok_reform_invalides_gok_stuff_tt
+		custom_tooltip = gok_lose_succession_protection_tt
+		custom_tooltip = gok_avoid_timing_out_tt
+		
+		show_as_tooltip = {
+			gok_world_conquest_generic_rewards_effect = yes
+		}
+		custom_tooltip = gok_remain_nomadic_tt
+		if = {
+			limit = {
+				has_dlc_feature = admin_gov
+			}
+			custom_tooltip = gok_choose_government_switch_tt
+		}
+		else = {
+			custom_tooltip = gok_choose_government_switch_no_admin_tt
+		}
+		#SHOW SUPER NOMADIC EFFECTS
+		custom_description_no_bullet = {
+			text = gok_gov_if_super_nomadic_tt
+		}
+		custom_tooltip = gok_super_nomad_dread_and_gold_tt
+		custom_tooltip = gok_counties_become_nomad_counties_tt
+		custom_tooltip = gok_new_nomad_counties_lose_development_tt
+		custom_tooltip = gok_other_counties_lose_development_tt
+		custom_tooltip = gok_non_nomads_become_nomad_tt
+		custom_tooltip = gok_city_state_creation
+
+		#SHOW GOVERNMENT CHANGE EFFECTS
+		custom_description_no_bullet = {
+			text = gok_gov_switch_options_tt
+		}
+		show_as_tooltip = {
+			nomad_domicile_refund_effect = yes
+			nomad_convert_herds_to_gold_special_troops_effect = yes
+			gok_upgrade_realm_and_government_effect = yes
+		}
+		#Gain innovations if ya need em
+		if = {
+			limit = {
+				culture = {
+					NOT = {
+						has_cultural_era_or_later = culture_era_early_medieval
+					}
+				}
+			}
+			ordered_realm_county = {
+				order_by = development_level
+				limit = {
+					culture = {
+						has_cultural_era_or_later = culture_era_early_medieval
+						save_temporary_scope_as = realm_culture
+						NOT = {
+							this = root.culture
+						}
+					}
+					root.culture = {
+						can_get_innovation_from = scope:realm_culture
+						
+					}
+				}
+				culture = {save_scope_as = realm_culture_1 }
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					NOT = {
+						has_cultural_era_or_later = culture_era_high_medieval
+					}
+				}
+			}
+			ordered_realm_county = {
+				order_by = development_level
+				limit = {
+					trigger_if = {
+						limit = {
+							exists = scope:realm_culture_1
+						}
+						NOT = {
+							culture = scope:realm_culture_1
+						}
+					}
+					
+					culture = {
+						NOT = {
+							this = root.culture
+						}
+						has_cultural_era_or_later = culture_era_high_medieval
+						save_temporary_scope_as = realm_culture
+					}
+					root.culture = {
+						can_get_innovation_from = scope:realm_culture
+						
+					}
+				}
+				culture = { save_scope_as = realm_culture_2 }
+			}
+		}
+		if = {
+			limit = {
+				culture = {
+					NOT = {
+						has_cultural_era_or_later = culture_era_late_medieval
+					}
+				}
+			}
+			ordered_realm_county = {
+				order_by = development_level
+				limit = {
+					culture = {
+						trigger_if = {
+							limit = {
+								exists = scope:realm_culture_1
+							}
+							NOT = {
+								this = scope:realm_culture_1
+							}
+						}
+						trigger_if = {
+							limit = {
+								exists = scope:realm_culture_2
+							}
+							NOT = {
+								this = scope:realm_culture_2
+							}
+						}
+						NOT = {
+							this = root.culture
+						}
+						has_cultural_era_or_later = culture_era_late_medieval
+						save_temporary_scope_as = realm_culture
+					}
+					root.culture = {
+						can_get_innovation_from = scope:realm_culture
+						
+					}
+				}
+				culture = { save_scope_as = realm_culture_3 }
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:realm_culture_1
+				exists = scope:realm_culture_2
+				exists = scope:realm_culture_3
+			}
+			custom_tooltip = gok_3_innovation_gain
+		}
+		else_if = {
+			limit = {
+				exists = scope:realm_culture_1
+				exists = scope:realm_culture_2
+			}
+			custom_tooltip = gok_2_innovation_gain
+		}
+		else_if = {
+			limit = {
+				exists = scope:realm_culture_1
+			}
+			custom_tooltip = gok_1_innovation_gain
+		} 
+		#Fires event that lets you choose new government type
+		trigger_event = {
+			id = mpo_greatest_of_khans.0030
+			days = 1
+		}
+	}
+
+	ai_potential = {
+		any_owned_story = {
+			story_type = story_greatest_of_khans
+		}
+		sub_realm_size >= mpo_gok_world_conquest_target_counties
+		is_independent_ruler = yes
+	}
+
+	ai_will_do = {
+		base = 100
+	}
+}

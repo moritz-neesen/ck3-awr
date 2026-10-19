@@ -37,6 +37,20 @@ awr_aurora_chapter_1_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.1 TOAST = awr_chapter_toast_aurora_1 PRESTIGE = 300 }
 }
 
+awr_aurora_chapter_2_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.2 TOAST = awr_chapter_toast_aurora_2 PRESTIGE = 400 }
+}
+awr_aurora_chapter_3_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 3 NEXT = 4 EVENT = awr_chapter.3 TOAST = awr_chapter_toast_aurora_3 PRESTIGE = 500 }
+}
+# Kapitel IV schließt "still" ab: awr_chapter.4 ist versteckt (Vanilla zeigt schon die großen Khan-Events)
+awr_aurora_chapter_4_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 4 NEXT = 5 EVENT = awr_chapter.4 TOAST = awr_chapter_toast_aurora_4 PRESTIGE = 600 }
+}
+awr_aurora_chapter_5_complete_effect = {
+	awr_finale_complete_effect = { TYPE = awr_story_aurora CHAPTER = 5 }
+}
+
 # Mathilde, Kapitel I–III. Scope: Besitzer (Mathilde oder ihr Erbe)
 awr_mathilde_chapter_1_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.11 TOAST = awr_chapter_toast_mathilde_1 PRESTIGE = 300 }

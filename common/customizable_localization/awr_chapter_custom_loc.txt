@@ -12,6 +12,18 @@ AwrAuroraChapterGoal = {
 		localization_key = awr_aurora_chapter_2_info
 	}
 	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 3 } }
+		localization_key = awr_aurora_chapter_3_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 4 } }
+		localization_key = awr_aurora_chapter_4_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 5 } }
+		localization_key = awr_aurora_chapter_5_info
+	}
+	text = {
 		fallback = yes
 		localization_key = awr_chapter_info_unknown
 	}

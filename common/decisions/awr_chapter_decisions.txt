@@ -131,3 +131,107 @@ awr_mathilde_chapter_4_decision = {
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }
+
+# Aurora, Kapitel II
+awr_aurora_chapter_2_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_negative.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 2 }
+	}
+
+	is_valid = {
+		awr_aurora_chapter_2_goal_trigger = yes
+	}
+
+	effect = {
+		awr_aurora_chapter_2_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Aurora, Kapitel III
+awr_aurora_chapter_3_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 3 }
+	}
+
+	is_valid = {
+		awr_aurora_chapter_3_goal_trigger = yes
+	}
+
+	effect = {
+		awr_aurora_chapter_3_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Aurora, Kapitel IV
+awr_aurora_chapter_4_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_hold_triumph.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 4 }
+	}
+
+	is_valid = {
+		awr_aurora_chapter_4_goal_trigger = yes
+	}
+
+	effect = {
+		awr_aurora_chapter_4_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Aurora, Kapitel Finale (V) – nur von Hand
+awr_aurora_chapter_5_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_roman_restoration.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 5 }
+	}
+
+	is_valid = {
+		awr_aurora_chapter_5_goal_trigger = yes
+	}
+
+	effect = {
+		awr_aurora_chapter_5_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

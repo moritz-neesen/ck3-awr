@@ -13,3 +13,14 @@
  awr_victory.2.desc_mathilde:0 "Messengers bring the news from the south, and the halls fall silent.\n\nFor ten years [awr_victor.GetTitledFirstName] has held the throne of the Caesars. The woman they took for a piece in the game of the powerful has won the game.\n\nAll roads lead to Rome, and at their end sits Matilda of Canossa."
  awr_victory.2.desc_mathilde_heir:0 "Messengers bring the news from the south, and the halls fall silent.\n\nWhat [awr_founder.GetFirstName] of Canossa began, [awr_victor.GetTitledFirstName] has completed. For ten years the House of Canossa has held the throne of the Caesars.\n\nAll roads lead to Rome, and Canossa has taken them all."
  awr_victory.2.a_mathilde:0 "Canossa has won."
+
+ # Aurora – victor
+ awr_victory.1.desc_aurora:0 "The bells of Rome ring because I ordered it. Riders from the steppe stand in the streets of Naples, and at the harbour, where a twelve-year-old girl once swore an oath, my banner flies.\n\nFor ten years I have held both cities. The Pope who took the city from my father is dust. I remained.\n\nLux lucit in tenebris."
+ awr_victory.1.a_aurora:0 "I have come home."
+ awr_victory.1.desc_aurora_heir:0 "The bells of Rome ring, and over Naples flies the banner of the rising sun.\n\n[awr_founder.GetFirstName] once stood at the harbour as a girl, without land, with a handful of faithful followers, and swore to return. She rode to the end of the world. I have kept her oath.\n\nFor ten years we have held Rome and Naples. The House of Valerian has come home."
+ awr_victory.1.a_aurora_heir:0 "For [awr_founder.GetFirstName]. Lux lucit in tenebris."
+
+ # Aurora – everyone else
+ awr_victory.2.desc_aurora:0 "Messengers bring the news, and their horses are ridden to death.\n\nFor ten years [awr_victor.GetTitledFirstName] has held Rome and Naples, with the whole steppe behind her. The girl they left behind at the harbour of Naples has returned, and the world has bowed to her."
+ awr_victory.2.desc_aurora_heir:0 "Messengers bring the news, and their horses are ridden to death.\n\nWhat [awr_founder.GetFirstName] swore at the harbour of Naples, [awr_victor.GetTitledFirstName] has completed. For ten years the heirs of the steppe have held Rome and Naples.\n\nThe House of Valerian has come home, and the world has bowed."
+ awr_victory.2.a_aurora:0 "The steppe has won."

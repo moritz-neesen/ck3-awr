@@ -90,6 +90,50 @@ awr_mathilde_chapter_3_goal_trigger = {
 	}
 }
 
+# Aurora, Kapitel II – An Army to My Name: Heeresstärke 4000 (wie "Great Conqueror"). Scope: Besitzer
+awr_aurora_chapter_2_goal_trigger = {
+	custom_tooltip = {
+		text = awr_aurora_chapter_2_goal_tt
+		current_military_strength >= 4000
+	}
+}
+
+# Aurora, Kapitel III – The Throne of Grass. Scope: Besitzer
+# (a) "Become a Great Conqueror" (Flag had_laamp_conq_decision) – sie oder ein Vorfahre in der Geschichte
+# (b) Titel mindestens Königsebene mit Hauptstadt in der Steppe (world_steppe)
+awr_aurora_chapter_3_goal_trigger = {
+	custom_tooltip = {
+		text = awr_aurora_chapter_3_goal_conqueror_tt
+		any_owned_story = {
+			story_type = awr_story_aurora
+			any_in_list = {
+				variable = awr_owners
+				has_character_flag = had_laamp_conq_decision
+			}
+		}
+	}
+	custom_tooltip = {
+		text = awr_aurora_chapter_3_goal_steppe_tt
+		any_held_title = {
+			OR = {
+				tier = tier_kingdom
+				tier = tier_empire
+				tier = tier_hegemony
+			}
+			is_landless_type_title = no
+			title_capital_county.title_province ?= { geographical_region = world_steppe }
+		}
+	}
+}
+
+# Aurora, Kapitel IV – Now they bow to me: "Become the Greatest of All Khans" (global_var:first_gok). Scope: Besitzer
+awr_aurora_chapter_4_goal_trigger = {
+	custom_tooltip = {
+		text = awr_aurora_chapter_4_goal_tt
+		awr_story_line_did_trigger = { TYPE = awr_story_aurora GLOBAL = first_gok }
+	}
+}
+
 # ===== Finale (alle Spieler) =====
 # Grundstein (einmal) + Halten (10 Jahre am Stück). Zähler awr_hold_months auf der Geschichte,
 # läuft nur im Finale-Kapitel (awr_story_track_finale_effect).
@@ -128,4 +172,29 @@ awr_roman_finale_goal_trigger = {
 awr_mathilde_chapter_4_goal_trigger = {
 	awr_roman_finale_goal_trigger = yes
 	awr_finale_hold_trigger = { TYPE = awr_story_mathilde }
+}
+
+# Scope: Charakter. Gehört Neapel zu seinem Reich?
+awr_holds_naples_trigger = {
+	custom_tooltip = {
+		text = awr_finale_naples_tt
+		title:c_napoli.holder.top_liege ?= this
+	}
+}
+
+# Aurora, Finale Pax Mundi: Grundstein "Reform the Great Khaganate" (awr_gok_reformed, siehe zz_awr_mpo_decisions.txt)
+# und Rom und Neapel im Reich. Scope: Besitzer
+awr_aurora_finale_goal_trigger = {
+	custom_tooltip = {
+		text = awr_aurora_finale_reform_tt
+		awr_story_line_did_trigger = { TYPE = awr_story_aurora GLOBAL = awr_gok_reformed }
+	}
+	awr_holds_rome_trigger = yes
+	awr_holds_naples_trigger = yes
+}
+
+# Aurora, Finale (Kapitel V). Scope: Besitzer
+awr_aurora_chapter_5_goal_trigger = {
+	awr_aurora_finale_goal_trigger = yes
+	awr_finale_hold_trigger = { TYPE = awr_story_aurora }
 }
