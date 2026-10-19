@@ -76,7 +76,3 @@
  awr_finale_rome_tt:0 "Rom gehört seit #V 10#! Jahren ununterbrochen zu deinem Reich"
  AWR_STORY_ROME_MONTHS:0 "Rom gehalten (Monate)"
  AWR_STORY_ROME_MONTHS_TT:0 "Monate, die Rom ununterbrochen zu deinem Reich gehört. Verlierst du Rom, beginnt der Zähler von vorn."
- awr_chapter.14.t:0 "Omnes viae Romam ducunt"
- awr_chapter.14.desc:0 "Die Glocken von Sankt Peter läuten, und das Volk von Rom ruft meinen Namen. Kaiser und Könige haben vor Canossa gestanden. Nun stehen sie vor mir.\n\nDas Reich der Caesaren lebt wieder, und es trägt meine Krone."
- awr_chapter.14.a:0 "Alle Wege führen nach Rom, und Rom gehört mir."
- awr_chapter_toast_mathilde_4:0 "[awr_chapter_owner.GetShortUIName] vollendet ihre Geschichte und gewinnt: Omnes viae Romam ducunt!"

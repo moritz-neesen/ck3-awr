@@ -76,7 +76,3 @@
  awr_finale_rome_tt:0 "Rome has been part of your realm without a break for #V 10#! years"
  AWR_STORY_ROME_MONTHS:0 "Rome held (months)"
  AWR_STORY_ROME_MONTHS_TT:0 "Months that Rome has been part of your realm without a break. If you lose Rome, the counter starts again."
- awr_chapter.14.t:0 "Omnes viae Romam ducunt"
- awr_chapter.14.desc:0 "The bells of Saint Peter ring, and the people of Rome call my name. Emperors and kings have stood before Canossa. Now they stand before me.\n\nThe empire of the Caesars lives again, and it wears my crown."
- awr_chapter.14.a:0 "All roads lead to Rome, and Rome is mine."
- awr_chapter_toast_mathilde_4:0 "[awr_chapter_owner.GetShortUIName] completes her story and wins: Omnes viae Romam ducunt!"

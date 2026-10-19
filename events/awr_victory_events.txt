@@ -1,0 +1,80 @@
+﻿# Alle Wege führen nach Rom – Großes Sieg-Event (gleich für alle Finale)
+# Muster: Anno 1066 (zz_anno1066_victory_events.txt), Vollbild wie ep3_roman_restoration.0100
+# Ausgelöst von awr_victory_effect. scope:awr_victor = Sieger.
+# Text: je nach Geschichte des Siegers (triggered_desc), Rückfall allgemein.
+namespace = awr_victory
+
+# awr_victory.1 – für den Sieger
+awr_victory.1 = {
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/splash_icons/splash_byzantine.dds"
+	title = awr_victory.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_victor = { owns_story_of_type = awr_story_mathilde } }
+				desc = awr_victory.1.desc_mathilde
+			}
+			desc = awr_victory.1.desc_generic
+		}
+	}
+	theme = emperor
+	override_background = { reference = ep3_fullscreen_restore_rome }
+	left_portrait = {
+		character = scope:awr_victor
+		animation = personality_bold
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		awr_log_effect = { MSG = "Event awr_victory.1 (Sieger)" }
+	}
+
+	option = {
+		name = {
+			trigger = { scope:awr_victor = { owns_story_of_type = awr_story_mathilde } }
+			text = awr_victory.1.a_mathilde
+		}
+		name = {
+			trigger = { NOT = { scope:awr_victor = { owns_story_of_type = awr_story_mathilde } } }
+			text = awr_victory.1.a_generic
+		}
+	}
+}
+
+# awr_victory.2 – für alle anderen Spieler
+awr_victory.2 = {
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/splash_icons/splash_byzantine.dds"
+	title = awr_victory.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_victor = { owns_story_of_type = awr_story_mathilde } }
+				desc = awr_victory.2.desc_mathilde
+			}
+			desc = awr_victory.2.desc_generic
+		}
+	}
+	theme = emperor
+	override_background = { reference = ep3_fullscreen_restore_rome }
+	left_portrait = {
+		character = scope:awr_victor
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = root
+		animation = shock
+	}
+
+	immediate = {
+		play_music_cue = "mx_cue_epic_sacral_moment"
+		awr_log_effect = { MSG = "Event awr_victory.2 (andere Spieler)" }
+	}
+
+	option = {
+		name = awr_victory.2.a
+	}
+}

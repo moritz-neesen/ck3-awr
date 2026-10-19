@@ -87,7 +87,7 @@ awr_story_track_rome_effect = {
 }
 
 # Finale abschließen = Sieg. Scope: Besitzer. Kein automatischer Abschluss.
-#   $TYPE$, $CHAPTER$ = Finale-Kapitel, $EVENT$ = Sieg-Event für den Sieger, $TOAST$ = Meldung an alle anderen
+#   $TYPE$ = Typ der Geschichte, $CHAPTER$ = Finale-Kapitel
 awr_finale_complete_effect = {
 	if = {
 		limit = {
@@ -98,13 +98,25 @@ awr_finale_complete_effect = {
 			limit = { story_type = $TYPE$ }
 			set_variable = { name = awr_chapter value = 99 } # 99 = Geschichte vollendet
 		}
-		set_global_variable = { name = awr_victor value = this }
-		trigger_event = $EVENT$
-		awr_chapter_announce_effect = { TOAST = $TOAST$ }
-		awr_log_effect = { MSG = "FINALE: $TOAST$" }
+		awr_victory_effect = yes
+	}
+}
+
+# Großes Sieg-Event für alle (Muster: Anno 1066, anno1066_claim_victory_effect). Scope: Sieger
+# Sieger: awr_victory.1, alle anderen Spieler: awr_victory.2. Text je nach Geschichte des Siegers.
+awr_victory_effect = {
+	save_scope_as = awr_victor
+	set_global_variable = { name = awr_victor value = this }
+	awr_log_effect = { MSG = "SIEG (scope awr_victor)" }
+	hidden_effect = {
+		trigger_event = awr_victory.1
+		every_player = {
+			limit = { NOT = { this = scope:awr_victor } }
+			trigger_event = awr_victory.2
+		}
 	}
 }
 
 awr_mathilde_chapter_4_complete_effect = {
-	awr_finale_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 4 EVENT = awr_chapter.14 TOAST = awr_chapter_toast_mathilde_4 }
+	awr_finale_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 4 }
 }

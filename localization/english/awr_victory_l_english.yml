@@ -1,0 +1,11 @@
+﻿l_english:
+ awr_victory.1.t:0 "All Roads Lead to Rome"
+ awr_victory.1.desc_generic:0 "The bells ring in every church of the city, and the people of Rome call my name.\n\nMany reached for this crown. Only I held it."
+ awr_victory.1.desc_mathilde:0 "The bells of Saint Peter ring, and the people of Rome call my name. Emperors and kings have stood before Canossa. Now they stand before me.\n\nThe empire of the Caesars lives again, and it wears my crown. No German emperor, no Greek, no steppe took it from me."
+ awr_victory.1.a_generic:0 "Rome is mine."
+ awr_victory.1.a_mathilde:0 "All roads lead to Rome, and Rome is mine."
+
+ awr_victory.2.t:0 "All Roads Lead to Rome"
+ awr_victory.2.desc_generic:0 "Messengers bring the news, and the halls fall silent.\n\n[awr_victor.GetTitledFirstName] holds Rome. The claims are settled, the crowns given out. All that is left to us is to bow."
+ awr_victory.2.desc_mathilde:0 "Messengers bring the news from the south, and the halls fall silent.\n\n[awr_victor.GetTitledFirstName] has restored the empire of the Caesars. The woman they took for a piece in the game of the powerful has won the game.\n\nAll roads lead to Rome, and at their end sits Matilda of Canossa."
+ awr_victory.2.a:0 "So be it."
