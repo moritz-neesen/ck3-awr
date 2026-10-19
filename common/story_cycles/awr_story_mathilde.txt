@@ -92,7 +92,10 @@ awr_story_mathilde = {
 	# Automatischer Kapitelabschluss (nicht für das Finale): Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
 	effect_group = {
 		days = 30
-		trigger = { exists = story_owner }
+		trigger = {
+			exists = story_owner
+			story_owner = { is_ai = no } # Kapitel nur für Spieler
+		}
 		first_valid = {
 			triggered_effect = {
 				trigger = {

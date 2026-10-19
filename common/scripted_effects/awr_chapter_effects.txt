@@ -2,6 +2,7 @@
 
 # Scope: Charakter, der ein Kapitel abschließt. Meldung an alle anderen Spieler.
 # $TOAST$ = Loc-Key der Meldung; im Text verfügbar: awr_chapter_owner
+# Text: "Spielername (Figur) hat Kapitel X abgeschlossen: Name" – Figur ist der aktuelle Besitzer (auch ein Erbe).
 awr_chapter_announce_effect = {
 	save_scope_as = awr_chapter_owner
 	every_player = {

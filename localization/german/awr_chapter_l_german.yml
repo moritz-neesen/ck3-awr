@@ -21,7 +21,6 @@
  awr_chapter.1.desc:0 "Ich habe die Kuppeln gesehen, die Märkte, die Ruinen alter Kaiser. Ich habe in Herbergen geschlafen und unter freiem Himmel, und überall habe ich zugehört.\n\nDie Welt ist größer als Neapel. Aber sie ist nicht zu groß für mich.\n\nWas mir fehlt, ist ein Heer."
  awr_chapter.1.a:0 "Nun brauche ich Schwerter."
 
- awr_chapter_toast_aurora_1:0 "[awr_chapter_owner.GetShortUIName] beendet Kapitel I: Wandering the World"
 
  awr_story_mathilde:0 "Die Gräfin von Canossa"
  awr_story_mathilde_desc:0 "Kaiser und Papst werben um Mathilde, denn wer sie hat, hat die Straße nach Rom. Doch Mathilde will keine Figur im Spiel der Mächtigen sein."
@@ -63,9 +62,6 @@
  awr_chapter.13.desc:0 "Von den Alpen bis zur Meerenge von Messina wehen meine Banner. Lombarden, Römer, Normannen, sie alle nennen mich Kaiserin.\n\nNur eines fehlt noch. Rom war einmal mehr als Italien."
  awr_chapter.13.a:0 "Alle Wege führen nach Rom."
 
- awr_chapter_toast_mathilde_1:0 "[awr_chapter_owner.GetShortUIName] beendet Kapitel I: Die Erbin"
- awr_chapter_toast_mathilde_2:0 "[awr_chapter_owner.GetShortUIName] beendet Kapitel II: Canossa"
- awr_chapter_toast_mathilde_3:0 "[awr_chapter_owner.GetShortUIName] beendet Kapitel III: Italia"
 
  awr_mathilde_chapter_4_decision:0 "Finale: Omnes viae Romam ducunt"
  awr_mathilde_chapter_4_decision_desc:0 "Rom war die Herrin der Welt, und Rom wird es wieder sein. Nicht unter einem deutschen Kaiser, nicht unter einem Griechen, sondern unter mir."
@@ -76,3 +72,9 @@
  awr_finale_rome_tt:0 "Rom gehört seit #V 10#! Jahren ununterbrochen zu deinem Reich"
  AWR_STORY_ROME_MONTHS:0 "Rom gehalten (Monate)"
  AWR_STORY_ROME_MONTHS_TT:0 "Monate, die Rom ununterbrochen zu deinem Reich gehört. Verlierst du Rom, beginnt der Zähler von vorn."
+
+ awr_chapter_toast_who:0 "[awr_chapter_owner.PlayerName] ([awr_chapter_owner.GetShortUIName])"
+ awr_chapter_toast_aurora_1:0 "$awr_chapter_toast_who$ hat Kapitel I abgeschlossen: Wandering the World"
+ awr_chapter_toast_mathilde_1:0 "$awr_chapter_toast_who$ hat Kapitel I abgeschlossen: Die Erbin"
+ awr_chapter_toast_mathilde_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: Canossa"
+ awr_chapter_toast_mathilde_3:0 "$awr_chapter_toast_who$ hat Kapitel III abgeschlossen: Italia"
