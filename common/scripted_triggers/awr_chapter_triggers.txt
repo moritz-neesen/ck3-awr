@@ -1,0 +1,19 @@
+﻿# Alle Wege führen nach Rom – Bedingungen für das Kapitel-System
+# Die Kapitelziele stehen hier, damit Entscheidung und automatische Prüfung dieselbe Bedingung nutzen.
+
+# Scope: Charakter. Hat er eine Geschichte vom Typ $TYPE$ im Kapitel $CHAPTER$?
+awr_has_story_chapter_trigger = {
+	any_owned_story = {
+		story_type = $TYPE$
+		var:awr_chapter = $CHAPTER$
+	}
+}
+
+# Aurora, Kapitel I – Wandering the World: 25 POI-Punkte. Scope: Aurora
+awr_aurora_chapter_1_goal_trigger = {
+	custom_tooltip = {
+		text = awr_aurora_chapter_1_goal_tt
+		has_variable = awr_poi_points
+		var:awr_poi_points >= 25
+	}
+}

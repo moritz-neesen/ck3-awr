@@ -1,0 +1,29 @@
+﻿# Alle Wege führen nach Rom – Kapitel-Entscheidungen
+# Gruppe awr_chapters. Nur für Spieler, nur das aktuelle Kapitel ist sichtbar.
+# Ziele in common/scripted_triggers/awr_chapter_triggers.txt, Abschluss in awr_chapter_effects.txt
+
+# Aurora, Kapitel I – Wandering the World
+awr_aurora_chapter_1_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }
+	}
+
+	is_valid = {
+		awr_aurora_chapter_1_goal_trigger = yes
+	}
+
+	effect = {
+		awr_aurora_chapter_1_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

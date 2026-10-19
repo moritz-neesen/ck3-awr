@@ -1,0 +1,7 @@
+﻿# Alle Wege führen nach Rom – eigene Entscheidungsgruppe für die Kapitel aller Spieler
+# Loc: decision_group_type_awr_chapters. sort_order 350 = über allen Vanilla-Gruppen außer Eiden (400).
+awr_chapters = {
+	sort_order = 350
+	gui_tags = { big_button }
+	important_decision_group = yes # Action-Hinweis, sobald ein Kapitel abschließbar ist
+}

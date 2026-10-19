@@ -1,0 +1,24 @@
+﻿l_german:
+ decision_group_type_awr_chapters:0 "Kapitel"
+
+ awr_story_aurora:0 "Die Valerianische Erbin"
+ awr_story_aurora_desc:0 "Neapel gehört dem Papst, der Vater trägt die Kutte. Aurora hat ein paar Getreue, einen Namen und einen Schwur."
+ AWR_STORY_AURORA_INFO:0 "[Story.GetOwner.Custom('AwrAuroraChapterGoal')]"
+ AWR_STORY_POI_POINTS:0 "Gesehene Wunder der Welt"
+ AWR_STORY_POI_POINTS_TT:0 "Punkte für Kapitel I. Jeder Ort zählt nur beim ersten Besuch.\n$BULLET_WITH_TAB$Große Wunder (Rom, Konstantinopel, Bagdad, Weltwunder, große Kathedralen, legendäre Hauptstädte): #V 2#!\n$BULLET_WITH_TAB$Andere Sehenswürdigkeiten: #V 1#!\n$BULLET_WITH_TAB$Kleine Orte: #V 0#!"
+
+ awr_aurora_chapter_1_info:0 "#T Kapitel I · Wandering the World#!\nZieh durch die Welt und sieh ihre Wunder. Ziel: #V 25#! Punkte.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
+ awr_aurora_chapter_2_info:0 "#T Kapitel II · An Army to My Name#!\nStell ein Heer von mehr als #V 3000#! Mann auf."
+ awr_chapter_info_unknown:0 "Die Geschichte geht weiter …"
+
+ awr_aurora_chapter_1_decision:0 "Kapitel I: Wandering the World"
+ awr_aurora_chapter_1_decision_desc:0 "Die Straßen der Welt sind lang. Wer ein Reich will, muss es zuerst gesehen haben: die Kuppeln von Konstantinopel, die Ruinen Roms, die Märkte von Bagdad."
+ awr_aurora_chapter_1_decision_tooltip:0 "Schließe das erste Kapitel deiner Geschichte ab."
+ awr_aurora_chapter_1_decision_confirm:0 "Ich habe genug gesehen"
+ awr_aurora_chapter_1_goal_tt:0 "Mindestens #V 25#! Punkte für gesehene Wunder der Welt (zurzeit #V [ROOT.Char.MakeScope.Var('awr_poi_points').GetValue|0]#!)"
+
+ awr_chapter.1.t:0 "Die Welt gesehen"
+ awr_chapter.1.desc:0 "Ich habe die Kuppeln gesehen, die Märkte, die Ruinen alter Kaiser. Ich habe in Herbergen geschlafen und unter freiem Himmel, und überall habe ich zugehört.\n\nDie Welt ist größer als Neapel. Aber sie ist nicht zu groß für mich.\n\nWas mir fehlt, ist ein Heer."
+ awr_chapter.1.a:0 "Nun brauche ich Schwerter."
+
+ awr_chapter_toast_aurora_1:0 "[awr_chapter_owner.GetShortUIName] beendet Kapitel I: Wandering the World"

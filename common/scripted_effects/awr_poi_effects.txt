@@ -44,6 +44,11 @@ awr_poi_count_effect = {
 		save_temporary_scope_value_as = { name = awr_dbg_poi_points value = var:awr_poi_points }
 		save_temporary_scope_value_as = { name = awr_dbg_poi_visited value = var:awr_poi_visited }
 		awr_log_effect = { MSG = "POI gezählt (awr_dbg_poi_points / awr_dbg_poi_visited)" }
+		# Balken in Auroras Kapitel-Geschichte sofort aktualisieren
+		random_owned_story = {
+			limit = { story_type = awr_story_aurora }
+			set_variable = { name = awr_poi_points value = scope:awr_dbg_poi_points }
+		}
 	}
 }
 

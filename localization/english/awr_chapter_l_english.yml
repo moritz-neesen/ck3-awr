@@ -1,0 +1,24 @@
+﻿l_english:
+ decision_group_type_awr_chapters:0 "Chapters"
+
+ awr_story_aurora:0 "The Valerian Heiress"
+ awr_story_aurora_desc:0 "Naples belongs to the Pope, her father wears the cowl. Aurora has a few faithful followers, a name and an oath."
+ AWR_STORY_AURORA_INFO:0 "[Story.GetOwner.Custom('AwrAuroraChapterGoal')]"
+ AWR_STORY_POI_POINTS:0 "Wonders of the World Seen"
+ AWR_STORY_POI_POINTS_TT:0 "Points for Chapter I. Each place counts only on the first visit.\n$BULLET_WITH_TAB$Great wonders (Rome, Constantinople, Baghdad, world wonders, great cathedrals, legendary capitals): #V 2#!\n$BULLET_WITH_TAB$Other points of interest: #V 1#!\n$BULLET_WITH_TAB$Minor places: #V 0#!"
+
+ awr_aurora_chapter_1_info:0 "#T Chapter I · Wandering the World#!\nTravel the world and see its wonders. Goal: #V 25#! points.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_aurora_chapter_2_info:0 "#T Chapter II · An Army to My Name#!\nRaise an army of more than #V 3000#! soldiers."
+ awr_chapter_info_unknown:0 "The story continues …"
+
+ awr_aurora_chapter_1_decision:0 "Chapter I: Wandering the World"
+ awr_aurora_chapter_1_decision_desc:0 "The roads of the world are long. Who wants an empire must first see it: the domes of Constantinople, the ruins of Rome, the markets of Baghdad."
+ awr_aurora_chapter_1_decision_tooltip:0 "Complete the first chapter of your story."
+ awr_aurora_chapter_1_decision_confirm:0 "I have seen enough"
+ awr_aurora_chapter_1_goal_tt:0 "At least #V 25#! points for wonders of the world seen (now #V [ROOT.Char.MakeScope.Var('awr_poi_points').GetValue|0]#!)"
+
+ awr_chapter.1.t:0 "The World Seen"
+ awr_chapter.1.desc:0 "I have seen the domes, the markets, the ruins of old emperors. I have slept in inns and under the open sky, and everywhere I have listened.\n\nThe world is larger than Naples. But it is not too large for me.\n\nWhat I lack is an army."
+ awr_chapter.1.a:0 "Now I need swords."
+
+ awr_chapter_toast_aurora_1:0 "[awr_chapter_owner.GetShortUIName] completes Chapter I: Wandering the World"

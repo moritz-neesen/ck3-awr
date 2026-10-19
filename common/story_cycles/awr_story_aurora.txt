@@ -1,0 +1,88 @@
+﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Aurora (Moritz)
+# Muster: story_hasan (ep3_story_cycle_hasan_sabbah.txt). Siehe docs/research_chapter_system.md
+# Variablen auf der Geschichte:
+#   awr_chapter     = aktuelles Kapitel (1 = Wandering the World, 2 = An Army to My Name, ...)
+#   awr_goal_days   = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60)
+#   awr_poi_points  = Kopie von Auroras POI-Punkten (für den Balken; Quelle bleibt die Variable auf Aurora)
+# Erstellt in awr_vermaechtnis_aurora_effect (Spielstart).
+
+awr_story_aurora = {
+	visible = yes
+
+	icon = {
+		reference = "gfx/interface/icons/story_cycles/bow_steppe.dds"
+	}
+
+	# Hintergrund je Kapitel, erster gültiger zählt
+	background = {
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
+		reference = "gfx/interface/illustrations/event_scenes/ep2_travel_hills.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/ep3_campfire.dds"
+	}
+
+	visualization = {
+		custom_string_key = "AWR_STORY_AURORA_INFO"
+		basic_counter = {
+			variable_name = "awr_poi_points"
+			min = 0
+			max = 25
+			label = "AWR_STORY_POI_POINTS"
+			tooltip = "AWR_STORY_POI_POINTS_TT"
+		}
+		decisions = {
+			awr_aurora_chapter_1_decision
+		}
+	}
+
+	on_setup = {
+		set_variable = { name = awr_chapter value = 1 }
+		set_variable = { name = awr_goal_days value = 0 }
+		set_variable = { name = awr_poi_points value = 0 }
+		awr_story_sync_poi_points_effect = yes
+		awr_log_effect = { MSG = "Geschichte Aurora erstellt" }
+	}
+
+	on_end = {
+		awr_log_effect = { MSG = "Geschichte Aurora beendet" }
+	}
+
+	on_owner_death = {
+		end_story = yes # Aurora tot = Game Over für Moritz
+	}
+
+	# POI-Punkte für den Balken abgleichen (Sicherheitsnetz; der Zähler gleicht auch sofort ab)
+	effect_group = {
+		days = 30
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_sync_poi_points_effect = yes }
+		}
+	}
+
+	# Automatischer Kapitelabschluss: Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
+	effect_group = {
+		days = 30
+		trigger = { exists = story_owner }
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 1
+					story_owner = { awr_aurora_chapter_1_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						awr_log_effect = { MSG = "Kapitel I Aurora: automatischer Abschluss" }
+						story_owner = { awr_aurora_chapter_1_complete_effect = yes }
+					}
+				}
+			}
+		}
+		fallback = {
+			set_variable = { name = awr_goal_days value = 0 }
+		}
+	}
+}
