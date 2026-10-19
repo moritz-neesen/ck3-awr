@@ -18,13 +18,13 @@
 	dynasty = 216
 	martial = 5
 	diplomacy = 6
-	intrigue = 5
+	intrigue = 12 # AWR, vanilla 5. With traits: 12 + 8 + 4 + 1 = 25
 	stewardship = 7
 	rite = roman_rite
 	culture = franconian
 	trait = calm
 	trait = deceitful
-	trait = education_intrigue_1
+	trait = education_intrigue_4 # AWR, vanilla education_intrigue_1
 	father = 7313
 	mother = 20264
 	health = 7 # AWR
