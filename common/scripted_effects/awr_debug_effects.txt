@@ -1,0 +1,8 @@
+﻿# Alle Wege führen nach Rom – Debug-Ausgaben
+# Schreibt eine Zeile mit Präfix "AWR" ins Log (game.log) und listet die aktuellen Scopes
+# (inklusive gespeicherter Werte wie awr_dbg_*). Suchen mit: grep AWR game.log
+# Zum Abschalten den Inhalt von awr_log_effect auskommentieren.
+awr_log_effect = {
+	debug_log = "AWR: $MSG$"
+	debug_log_scopes = yes
+}

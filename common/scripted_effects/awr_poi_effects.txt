@@ -40,6 +40,10 @@ awr_poi_count_effect = {
 			limit = { $PROVINCE$ = { awr_poi_medium_trigger = yes } }
 			change_variable = { name = awr_poi_points add = 1 }
 		}
+		$PROVINCE$ = { save_temporary_scope_as = awr_dbg_poi_province }
+		save_temporary_scope_value_as = { name = awr_dbg_poi_points value = var:awr_poi_points }
+		save_temporary_scope_value_as = { name = awr_dbg_poi_visited value = var:awr_poi_visited }
+		awr_log_effect = { MSG = "POI gezählt (awr_dbg_poi_points / awr_dbg_poi_visited)" }
 	}
 }
 

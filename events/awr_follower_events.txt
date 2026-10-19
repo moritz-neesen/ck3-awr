@@ -291,6 +291,7 @@ awr_follower.90 = {
 	}
 
 	immediate = {
+		awr_log_effect = { MSG = "Rückfall vor dem 16. Geburtstag: fehlende Gefolgsleute" }
 		if = {
 			limit = { NOT = { has_character_flag = awr_follower_1_joined } }
 			trigger_event = awr_follower.1

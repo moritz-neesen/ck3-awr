@@ -2,6 +2,7 @@
 
 # Scope: Aurora. Startet das Event des fälligen Gefolgsmanns.
 awr_trigger_due_follower_event_effect = {
+	awr_log_effect = { MSG = "Siedlungsbesuch: Gefolgsmann fällig" }
 	if = {
 		limit = { NOT = { has_variable = awr_follower_stage } }
 		trigger_event = awr_follower.1
@@ -24,6 +25,8 @@ awr_trigger_due_follower_event_effect = {
 # $STAGE$ = neue Stufe (1–4)
 awr_follower_joined_effect = {
 	set_variable = { name = awr_follower_stage value = $STAGE$ }
+	save_temporary_scope_value_as = { name = awr_dbg_follower_stage value = var:awr_follower_stage }
+	awr_log_effect = { MSG = "Gefolgsmann beigetreten, neue Stufe $STAGE$" }
 	add_character_flag = { flag = awr_follower_cooldown days = 90 }
 	if = {
 		limit = { scope:awr_via_visit ?= flag:yes }

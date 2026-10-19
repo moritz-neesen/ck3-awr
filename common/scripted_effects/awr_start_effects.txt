@@ -45,6 +45,7 @@ awr_vermaechtnis_aurora_effect = {
 	scope:awr_aurora_title ?= {
 		set_variable = { name = adventurer_creation_reason value = flag:succession }
 	}
+	awr_log_effect = { MSG = "Vermächtnis Teil 1: Auroras Lager erstellt (scope awr_aurora_title)" }
 
 }
 
@@ -69,6 +70,7 @@ awr_vermaechtnis_sergios_effect = {
 		resolve_title_and_vassal_change = scope:awr_change
 	}
 
+	awr_log_effect = { MSG = "Vermächtnis Teil 2: Neapel an den Papst (scope awr_pope)" }
 	# Sergios geht ins Kloster
 	add_trait = devoted
 	scope:awr_pope ?= { add_courtier = scope:awr_sergios }
@@ -81,4 +83,5 @@ awr_vermaechtnis_sergios_effect = {
 # Startgold für Auroras Lager. Scope: Aurora
 awr_aurora_start_gold_effect = {
 	add_gold = 75
+	awr_log_effect = { MSG = "Aurora: 75 Startgold" }
 }
