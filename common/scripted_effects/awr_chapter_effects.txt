@@ -66,3 +66,45 @@ awr_story_update_pope_effect = {
 		remove_variable = awr_pope
 	}
 }
+
+# Scope: Geschichte. Zählt die Monate, die Rom ununterbrochen zum Reich des Besitzers gehört (ab Finale-Kapitel).
+# $FINALE$ = Nummer des Finale-Kapitels
+awr_story_track_rome_effect = {
+	if = {
+		limit = { var:awr_chapter = $FINALE$ }
+		if = {
+			limit = { NOT = { has_variable = awr_rome_months } }
+			set_variable = { name = awr_rome_months value = 0 }
+		}
+		if = {
+			limit = { story_owner = { awr_holds_rome_trigger = yes } }
+			change_variable = { name = awr_rome_months add = 1 }
+		}
+		else = {
+			set_variable = { name = awr_rome_months value = 0 }
+		}
+	}
+}
+
+# Finale abschließen = Sieg. Scope: Besitzer. Kein automatischer Abschluss.
+#   $TYPE$, $CHAPTER$ = Finale-Kapitel, $EVENT$ = Sieg-Event für den Sieger, $TOAST$ = Meldung an alle anderen
+awr_finale_complete_effect = {
+	if = {
+		limit = {
+			awr_has_story_chapter_trigger = { TYPE = $TYPE$ CHAPTER = $CHAPTER$ }
+			NOT = { exists = global_var:awr_victor }
+		}
+		random_owned_story = {
+			limit = { story_type = $TYPE$ }
+			set_variable = { name = awr_chapter value = 99 } # 99 = Geschichte vollendet
+		}
+		set_global_variable = { name = awr_victor value = this }
+		trigger_event = $EVENT$
+		awr_chapter_announce_effect = { TOAST = $TOAST$ }
+		awr_log_effect = { MSG = "FINALE: $TOAST$" }
+	}
+}
+
+awr_mathilde_chapter_4_complete_effect = {
+	awr_finale_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 4 EVENT = awr_chapter.14 TOAST = awr_chapter_toast_mathilde_4 }
+}

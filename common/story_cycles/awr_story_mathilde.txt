@@ -1,7 +1,8 @@
 ﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Mathilde von Tuszien (Marco)
 # Aufbau wie awr_story_aurora. Siehe docs/research_mathilde.md
 # Variablen auf der Geschichte:
-#   awr_chapter   = aktuelles Kapitel (1 Die Erbin, 2 Canossa, 3 Italia, 4 = Finale offen)
+#   awr_chapter   = aktuelles Kapitel (1 Die Erbin, 2 Canossa, 3 Italia, 4 Finale, 99 = vollendet)
+#   awr_rome_months = Monate, die Rom ununterbrochen im Reich ist (nur im Finale, Ziel 120)
 #   awr_goal_days = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60)
 #   awr_pope      = aktueller Papst (Anzeige)
 # Stirbt Mathilde, übernimmt ihr Spieler-Erbe die Geschichte.
@@ -36,6 +37,14 @@ awr_story_mathilde = {
 			awr_mathilde_chapter_1_decision
 			awr_mathilde_chapter_2_decision
 			awr_mathilde_chapter_3_decision
+			awr_mathilde_chapter_4_decision
+		}
+		basic_counter = {
+			variable_name = "awr_rome_months"
+			min = 0
+			max = 120
+			label = "AWR_STORY_ROME_MONTHS"
+			tooltip = "AWR_STORY_ROME_MONTHS_TT"
 		}
 	}
 
@@ -62,6 +71,15 @@ awr_story_mathilde = {
 		}
 	}
 
+	# Finale: Monate mit Rom im Reich zählen
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_track_rome_effect = { FINALE = 4 } }
+		}
+	}
+
 	# Anzeige: aktueller Papst
 	effect_group = {
 		days = 30
@@ -71,7 +89,7 @@ awr_story_mathilde = {
 		}
 	}
 
-	# Automatischer Kapitelabschluss: Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
+	# Automatischer Kapitelabschluss (nicht für das Finale): Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
 	effect_group = {
 		days = 30
 		trigger = { exists = story_owner }
