@@ -1,16 +1,24 @@
 ﻿# Alle Wege führen nach Rom – Effekte zum Spielstart
 
-# Das Vermächtnis. Scope: Sergios (character:awr_sergios)
-# 1. Aurora wird Adventurer (eigenes Lager in Neapel) und bekommt einen Anspruch auf Neapel.
-# 2. Neapel geht an den Papst.
-# 3. Sergios wird Mönch (Devoted), geht an den Hof des Papstes und stirbt nach 1–3 Monaten.
+# Das Vermächtnis. Scope jeweils: Sergios (character:awr_sergios)
+# Zwei Teile, weil der Spieler VOR dem Verlust von Neapel auf Aurora wechseln muss.
+# Sonst ist der Spieler-Charakter Sergios landlos -> Game Over (Test 19.10.).
+#   awr_vermaechtnis_aurora_effect:  Aurora wird Adventurer (Lager in Neapel) mit Anspruch auf Neapel
+#   (dann im Event: set_player_character = Aurora)
+#   awr_vermaechtnis_sergios_effect: Neapel an den Papst, Sergios wird Mönch und stirbt nach 1–3 Monaten
 # Muster für das Lager: create_landless_adventurer_title_effect in 07_dlc_ep3_scripted_effects.txt
+
+# Beide Teile hintereinander (KI-Pfad, kein Spielerwechsel nötig)
 awr_vermaechtnis_effect = {
+	awr_vermaechtnis_aurora_effect = yes
+	awr_vermaechtnis_sergios_effect = yes
+}
+
+awr_vermaechtnis_aurora_effect = {
 	save_scope_as = awr_sergios
 	character:awr_aurora = { save_scope_as = awr_aurora }
-	faith.religious_head ?= { save_scope_as = awr_pope }
 
-	# 1. Aurora: Lager und Anspruch
+	# Aurora: Lager und Anspruch
 	scope:awr_aurora = {
 		create_adventurer_title = {
 			name = awr_aurora_camp_name
@@ -38,7 +46,13 @@ awr_vermaechtnis_effect = {
 		set_variable = { name = adventurer_creation_reason value = flag:succession }
 	}
 
-	# 2. Neapel an den Papst
+}
+
+awr_vermaechtnis_sergios_effect = {
+	save_scope_as = awr_sergios
+	faith.religious_head ?= { save_scope_as = awr_pope }
+
+	# Neapel an den Papst
 	if = {
 		limit = { exists = scope:awr_pope }
 		create_title_and_vassal_change = {
@@ -55,7 +69,7 @@ awr_vermaechtnis_effect = {
 		resolve_title_and_vassal_change = scope:awr_change
 	}
 
-	# 3. Sergios geht ins Kloster
+	# Sergios geht ins Kloster
 	add_trait = devoted
 	scope:awr_pope ?= { add_courtier = scope:awr_sergios }
 	trigger_event = {

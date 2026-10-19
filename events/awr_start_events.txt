@@ -18,8 +18,10 @@ awr_start.1 = {
 
 	option = {
 		name = awr_start.1.a # "Gott gebe, dass sie mir eines Tages vergibt."
-		awr_vermaechtnis_effect = yes
+		# Reihenfolge wichtig: erst Auroras Lager, dann Spielerwechsel, erst danach verliert Sergios Neapel
+		awr_vermaechtnis_aurora_effect = yes
 		set_player_character = character:awr_aurora
+		awr_vermaechtnis_sergios_effect = yes
 		character:awr_aurora = { trigger_event = awr_start.3 }
 	}
 }
