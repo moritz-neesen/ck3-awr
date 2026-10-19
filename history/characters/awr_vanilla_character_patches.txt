@@ -87,13 +87,28 @@
 }
 
 1740 = { # Nikephoros Botaneiates (Alin) – vanilla: greek.txt
+	# Vanilla sets only "ambitious"; skills and other traits are random.
+	# AWR: fixed values, so that Alin always gets good martial and intrigue.
+	#   Martial:  10 + 6 (edu 3) + 1 (ambitious) + 2 (brave) = 19
+	#   Intrigue:  6 + 1 (ambitious) + 4 (deceitful) + 5 (schemer) = 16
 	history_override_priority = 1
 	name = "Nikephoros"
 	dynasty = 631
 	rite = byzantine_rite
 	culture = "greek"
-	trait = ambitious
 	father = 90033
+	disallow_random_traits = yes # AWR
+	diplomacy = 6 # AWR
+	martial = 10 # AWR
+	stewardship = 6 # AWR
+	intrigue = 6 # AWR
+	learning = 5 # AWR
+	prowess = 8 # AWR
+	trait = ambitious
+	trait = deceitful # AWR
+	trait = brave # AWR
+	trait = education_martial_3 # AWR
+	trait = schemer # AWR
 	health = 7 # AWR
 	1002.1.1 = {
 		birth = "1002.1.1"
