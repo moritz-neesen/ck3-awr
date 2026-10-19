@@ -68,21 +68,49 @@ awr_story_update_pope_effect = {
 	}
 }
 
-# Scope: Geschichte. Zählt die Monate, die Rom ununterbrochen zum Reich des Besitzers gehört (ab Finale-Kapitel).
-# $FINALE$ = Nummer des Finale-Kapitels
-awr_story_track_rome_effect = {
+# Scope: Geschichte. Merkt sich den aktuellen Besitzer (Liste awr_owners; beim ersten Mal auch awr_founder).
+awr_story_add_owner_effect = {
+	if = {
+		limit = { NOT = { has_variable = awr_founder } }
+		set_variable = { name = awr_founder value = story_owner }
+	}
+	if = {
+		limit = {
+			NOT = { is_target_in_variable_list = { name = awr_owners target = story_owner } }
+		}
+		add_to_variable_list = { name = awr_owners target = story_owner }
+	}
+}
+
+# Scope: Geschichte. Bei Tod des Besitzers: Spieler-Erbe übernimmt, sonst endet die Geschichte.
+awr_story_owner_death_effect = {
+	if = {
+		limit = { exists = story_owner.player_heir }
+		story_owner.player_heir = { save_scope_as = awr_story_heir }
+		make_story_owner = scope:awr_story_heir
+		awr_story_add_owner_effect = yes
+		awr_log_effect = { MSG = "Geschichte geht an den Erben (scope awr_story_heir)" }
+	}
+	else = {
+		end_story = yes
+	}
+}
+
+# Scope: Geschichte. Finale-Zähler: Monate, in denen das Finale-Ziel ununterbrochen erfüllt ist.
+#   $FINALE$ = Nummer des Finale-Kapitels, $GOAL$ = Scripted Trigger für Grundstein + Halten (Scope Besitzer)
+awr_story_track_finale_effect = {
 	if = {
 		limit = { var:awr_chapter = $FINALE$ }
 		if = {
-			limit = { NOT = { has_variable = awr_rome_months } }
-			set_variable = { name = awr_rome_months value = 0 }
+			limit = { NOT = { has_variable = awr_hold_months } }
+			set_variable = { name = awr_hold_months value = 0 }
 		}
 		if = {
-			limit = { story_owner = { awr_holds_rome_trigger = yes } }
-			change_variable = { name = awr_rome_months add = 1 }
+			limit = { story_owner = { $GOAL$ = yes } }
+			change_variable = { name = awr_hold_months add = 1 }
 		}
 		else = {
-			set_variable = { name = awr_rome_months value = 0 }
+			set_variable = { name = awr_hold_months value = 0 }
 		}
 	}
 }
@@ -98,17 +126,20 @@ awr_finale_complete_effect = {
 		random_owned_story = {
 			limit = { story_type = $TYPE$ }
 			set_variable = { name = awr_chapter value = 99 } # 99 = Geschichte vollendet
+			save_scope_as = awr_victory_story
 		}
 		awr_victory_effect = yes
 	}
 }
 
-# Großes Sieg-Event für alle (Muster: Anno 1066, anno1066_claim_victory_effect). Scope: Sieger
-# Sieger: awr_victory.1, alle anderen Spieler: awr_victory.2. Text je nach Geschichte des Siegers.
+# Großes Sieg-Event für alle (Muster: Anno 1066). Scope: Sieger. Vorher scope:awr_victory_story setzen.
+# Sieger: awr_victory.1, alle anderen Spieler: awr_victory.2.
+# Text je nach Geschichte (story_type) und ob Startfigur oder Nachfahre gewinnt (scope:awr_founder).
 awr_victory_effect = {
 	save_scope_as = awr_victor
+	scope:awr_victory_story.var:awr_founder ?= { save_scope_as = awr_founder }
 	set_global_variable = { name = awr_victor value = this }
-	awr_log_effect = { MSG = "SIEG (scope awr_victor)" }
+	awr_log_effect = { MSG = "SIEG (scope awr_victor, awr_victory_story, awr_founder)" }
 	hidden_effect = {
 		trigger_event = awr_victory.1
 		every_player = {

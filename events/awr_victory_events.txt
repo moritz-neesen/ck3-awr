@@ -1,7 +1,11 @@
-﻿# Alle Wege führen nach Rom – Großes Sieg-Event (gleich für alle Finale)
+﻿# Alle Wege führen nach Rom – Großes Sieg-Event (Vollbild, gleiche Grafik für alle Finale)
 # Muster: Anno 1066 (zz_anno1066_victory_events.txt), Vollbild wie ep3_roman_restoration.0100
-# Ausgelöst von awr_victory_effect. scope:awr_victor = Sieger.
-# Text: je nach Geschichte des Siegers (triggered_desc), Rückfall allgemein.
+# Ausgelöst von awr_victory_effect.
+#   scope:awr_victor         = Sieger
+#   scope:awr_victory_story  = seine Geschichte (story_type bestimmt den Text)
+#   scope:awr_founder        = Startfigur der Geschichte (= Sieger, oder ein Vorfahre)
+# Für jede Geschichte gibt es zwei Texte: Startfigur gewinnt / Nachfahre gewinnt.
+# Neue Geschichte: je zwei triggered_desc und zwei Optionsnamen in beiden Events ergänzen.
 namespace = awr_victory
 
 # awr_victory.1 – für den Sieger
@@ -12,11 +16,18 @@ awr_victory.1 = {
 	title = awr_victory.1.t
 	desc = {
 		first_valid = {
+			# Mathilde
 			triggered_desc = {
-				trigger = { scope:awr_victor = { owns_story_of_type = awr_story_mathilde } }
+				trigger = {
+					scope:awr_victory_story = { story_type = awr_story_mathilde }
+					scope:awr_founder ?= scope:awr_victor
+				}
 				desc = awr_victory.1.desc_mathilde
 			}
-			desc = awr_victory.1.desc_generic
+			triggered_desc = {
+				trigger = { scope:awr_victory_story = { story_type = awr_story_mathilde } }
+				desc = awr_victory.1.desc_mathilde_heir
+			}
 		}
 	}
 	theme = emperor
@@ -32,13 +43,20 @@ awr_victory.1 = {
 	}
 
 	option = {
+		# Mathilde
 		name = {
-			trigger = { scope:awr_victor = { owns_story_of_type = awr_story_mathilde } }
+			trigger = {
+				scope:awr_victory_story = { story_type = awr_story_mathilde }
+				scope:awr_founder ?= scope:awr_victor
+			}
 			text = awr_victory.1.a_mathilde
 		}
 		name = {
-			trigger = { NOT = { scope:awr_victor = { owns_story_of_type = awr_story_mathilde } } }
-			text = awr_victory.1.a_generic
+			trigger = {
+				scope:awr_victory_story = { story_type = awr_story_mathilde }
+				NOT = { scope:awr_founder ?= scope:awr_victor }
+			}
+			text = awr_victory.1.a_mathilde_heir
 		}
 	}
 }
@@ -51,11 +69,18 @@ awr_victory.2 = {
 	title = awr_victory.2.t
 	desc = {
 		first_valid = {
+			# Mathilde
 			triggered_desc = {
-				trigger = { scope:awr_victor = { owns_story_of_type = awr_story_mathilde } }
+				trigger = {
+					scope:awr_victory_story = { story_type = awr_story_mathilde }
+					scope:awr_founder ?= scope:awr_victor
+				}
 				desc = awr_victory.2.desc_mathilde
 			}
-			desc = awr_victory.2.desc_generic
+			triggered_desc = {
+				trigger = { scope:awr_victory_story = { story_type = awr_story_mathilde } }
+				desc = awr_victory.2.desc_mathilde_heir
+			}
 		}
 	}
 	theme = emperor
@@ -75,6 +100,10 @@ awr_victory.2 = {
 	}
 
 	option = {
-		name = awr_victory.2.a
+		# Mathilde
+		name = {
+			trigger = { scope:awr_victory_story = { story_type = awr_story_mathilde } }
+			text = awr_victory.2.a_mathilde
+		}
 	}
 }

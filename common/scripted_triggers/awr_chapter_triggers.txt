@@ -54,42 +54,78 @@ awr_mathilde_chapter_2_goal_trigger = {
 	}
 }
 
-# Mathilde, Kapitel III – Italia: Kaiserreich Italien und "Unify Italy" selbst genommen. Scope: Besitzer
-awr_mathilde_chapter_3_goal_trigger = {
-	custom_tooltip = {
-		text = awr_mathilde_chapter_3_goal_title_tt
-		has_title = title:e_italy
-	}
-	custom_tooltip = {
-		text = awr_mathilde_chapter_3_goal_unify_tt
-		exists = global_var:flag_unified_italian_empire
-		global_var:flag_unified_italian_empire = this
-	}
-}
-
-# Finale: Rom 10 Jahre gehalten (Zähler awr_rome_months auf der Geschichte $TYPE$). Scope: Besitzer
-awr_finale_rome_trigger = {
-	custom_tooltip = {
-		text = awr_finale_rome_tt
-		any_owned_story = {
-			story_type = $TYPE$
-			has_variable = awr_rome_months
-			var:awr_rome_months >= 120
+# Hat der Besitzer oder ein früherer Besitzer seiner Geschichte $TYPE$ etwas getan,
+# das Vanilla als globale Variable $GLOBAL$ = <Charakter> speichert? Scope: Besitzer
+# (Liste awr_owners auf der Geschichte, siehe awr_story_add_owner_effect)
+awr_story_line_did_trigger = {
+	exists = global_var:$GLOBAL$
+	any_owned_story = {
+		story_type = $TYPE$
+		is_target_in_variable_list = {
+			name = awr_owners
+			target = global_var:$GLOBAL$
 		}
 	}
 }
 
-# Scope: Charakter. Gehört Rom zu seinem Reich?
-awr_holds_rome_trigger = {
-	title:c_roma.holder.top_liege ?= this
+# Mathilde, Kapitel III – Italia. Scope: Besitzer
+# Kaiserreich Italien + "Unify Italy" (sie oder ihre Vorfahrin in der Geschichte),
+# ODER sie hält schon das Römische Reich (dann ist "Unify Italy" gesperrt).
+awr_mathilde_chapter_3_goal_trigger = {
+	OR = {
+		AND = {
+			custom_tooltip = {
+				text = awr_mathilde_chapter_3_goal_title_tt
+				has_title = title:e_italy
+			}
+			custom_tooltip = {
+				text = awr_mathilde_chapter_3_goal_unify_tt
+				awr_story_line_did_trigger = { TYPE = awr_story_mathilde GLOBAL = flag_unified_italian_empire }
+			}
+		}
+		custom_tooltip = {
+			text = awr_finale_roman_emperor_tt
+			has_title = title:h_roman_empire
+		}
+	}
 }
 
-# Mathilde, Finale – Omnes viae Romam ducunt. Scope: Besitzer
-awr_mathilde_chapter_4_goal_trigger = {
+# ===== Finale (alle Spieler) =====
+# Grundstein (einmal) + Halten (10 Jahre am Stück). Zähler awr_hold_months auf der Geschichte,
+# läuft nur im Finale-Kapitel (awr_story_track_finale_effect).
+
+# Scope: Charakter. Gehört die Stadt Rom zu seinem Reich?
+awr_holds_rome_trigger = {
 	custom_tooltip = {
-		text = awr_mathilde_chapter_4_goal_restore_tt
-		exists = global_var:flag_restored_roman_empire
-		global_var:flag_restored_roman_empire = this
+		text = awr_finale_rome_city_tt
+		title:c_roma.holder.top_liege ?= this
 	}
-	awr_finale_rome_trigger = { TYPE = awr_story_mathilde }
+}
+
+# Zähler: Ziel 10 Jahre gehalten. Scope: Besitzer
+awr_finale_hold_trigger = {
+	custom_tooltip = {
+		text = awr_finale_hold_tt
+		any_owned_story = {
+			story_type = $TYPE$
+			has_variable = awr_hold_months
+			var:awr_hold_months >= 120
+		}
+	}
+}
+
+# Römisches Finale (Robert, Mathilde, Alin): Kaiser(in) von Rom und Stadt Rom im Reich. Scope: Besitzer
+# Gleich, wer das Reich wiederhergestellt hat: auch Übernahme durch Krieg oder Erbe zählt.
+awr_roman_finale_goal_trigger = {
+	custom_tooltip = {
+		text = awr_finale_roman_emperor_tt
+		has_title = title:h_roman_empire
+	}
+	awr_holds_rome_trigger = yes
+}
+
+# Mathilde, Finale (Kapitel IV). Scope: Besitzer
+awr_mathilde_chapter_4_goal_trigger = {
+	awr_roman_finale_goal_trigger = yes
+	awr_finale_hold_trigger = { TYPE = awr_story_mathilde }
 }

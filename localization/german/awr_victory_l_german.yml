@@ -1,11 +1,15 @@
 ﻿l_german:
+ # Titel für alle Sieg-Events
  awr_victory.1.t:0 "Alle Wege führen nach Rom"
- awr_victory.1.desc_generic:0 "Die Glocken läuten in allen Kirchen der Stadt, und das Volk von Rom ruft meinen Namen.\n\nViele haben nach dieser Krone gegriffen. Nur ich habe sie gehalten."
- awr_victory.1.desc_mathilde:0 "Die Glocken von Sankt Peter läuten, und das Volk von Rom ruft meinen Namen. Kaiser und Könige haben vor Canossa gestanden. Nun stehen sie vor mir.\n\nDas Reich der Caesaren lebt wieder, und es trägt meine Krone. Kein deutscher Kaiser, kein Grieche, keine Steppe hat es mir genommen."
- awr_victory.1.a_generic:0 "Rom gehört mir."
- awr_victory.1.a_mathilde:0 "Alle Wege führen nach Rom, und Rom gehört mir."
-
  awr_victory.2.t:0 "Alle Wege führen nach Rom"
- awr_victory.2.desc_generic:0 "Boten bringen die Nachricht, und in den Hallen wird es still.\n\n[awr_victor.GetTitledFirstName] hält Rom. Die Ansprüche sind entschieden, die Kronen verteilt. Uns bleibt nur, uns zu verneigen."
- awr_victory.2.desc_mathilde:0 "Boten bringen die Nachricht aus dem Süden, und in den Hallen wird es still.\n\n[awr_victor.GetTitledFirstName] hat das Reich der Caesaren wiederhergestellt. Die Frau, die man für eine Figur im Spiel der Mächtigen hielt, hat das Spiel gewonnen.\n\nAlle Wege führen nach Rom, und an seinem Ende sitzt Mathilde von Canossa."
- awr_victory.2.a:0 "So sei es."
+
+ # Mathilde – Sieger
+ awr_victory.1.desc_mathilde:0 "Die Glocken von Sankt Peter läuten, und das Volk von Rom ruft meinen Namen. Kaiser und Könige haben vor Canossa gestanden. Nun stehen sie vor mir.\n\nZehn Jahre habe ich den Thron der Caesaren gehalten, gegen Deutsche, Griechen und Ungläubige. Das Reich lebt wieder, und es trägt meine Krone."
+ awr_victory.1.a_mathilde:0 "Alle Wege führen nach Rom, und Rom gehört mir."
+ awr_victory.1.desc_mathilde_heir:0 "Die Glocken von Sankt Peter läuten. Das Volk ruft meinen Namen, doch ich höre einen anderen: [awr_founder.GetFirstName] von Canossa.\n\nSie wollte keine Figur im Spiel der Mächtigen sein. Sie hat das Haus Canossa gerettet und Italien den Weg nach Rom gezeigt. Ich bin diesen Weg zu Ende gegangen.\n\nZehn Jahre halten wir den Thron der Caesaren. Das Erbe ist vollendet."
+ awr_victory.1.a_mathilde_heir:0 "Für [awr_founder.GetFirstName], und für Canossa."
+
+ # Mathilde – alle anderen
+ awr_victory.2.desc_mathilde:0 "Boten bringen die Nachricht aus dem Süden, und in den Hallen wird es still.\n\nZehn Jahre lang hat [awr_victor.GetTitledFirstName] den Thron der Caesaren gehalten. Die Frau, die man für eine Figur im Spiel der Mächtigen hielt, hat das Spiel gewonnen.\n\nAlle Wege führen nach Rom, und an ihrem Ende sitzt Mathilde von Canossa."
+ awr_victory.2.desc_mathilde_heir:0 "Boten bringen die Nachricht aus dem Süden, und in den Hallen wird es still.\n\nWas [awr_founder.GetFirstName] von Canossa begann, hat [awr_victor.GetTitledFirstName] vollendet. Zehn Jahre hält das Haus Canossa den Thron der Caesaren.\n\nAlle Wege führen nach Rom, und Canossa hat sie alle genommen."
+ awr_victory.2.a_mathilde:0 "Canossa hat gesiegt."

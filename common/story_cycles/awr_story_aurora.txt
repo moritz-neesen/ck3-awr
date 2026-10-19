@@ -41,6 +41,7 @@ awr_story_aurora = {
 		set_variable = { name = awr_chapter value = 1 }
 		set_variable = { name = awr_goal_days value = 0 }
 		set_variable = { name = awr_poi_points value = 0 }
+		awr_story_add_owner_effect = yes # awr_founder, Liste awr_owners
 		awr_log_effect = { MSG = "Geschichte Aurora erstellt" }
 	}
 
@@ -49,16 +50,7 @@ awr_story_aurora = {
 	}
 
 	on_owner_death = {
-		# Spieler-Erbe übernimmt die Geschichte; ohne Erben endet sie
-		if = {
-			limit = { exists = story_owner.player_heir }
-			story_owner.player_heir = { save_scope_as = awr_story_heir }
-			make_story_owner = scope:awr_story_heir
-			awr_log_effect = { MSG = "Geschichte Aurora geht an den Erben (scope awr_story_heir)" }
-		}
-		else = {
-			end_story = yes
-		}
+		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
 	}
 
 	# Automatischer Kapitelabschluss: Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)

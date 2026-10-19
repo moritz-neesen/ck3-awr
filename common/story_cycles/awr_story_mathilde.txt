@@ -2,7 +2,8 @@
 # Aufbau wie awr_story_aurora. Siehe docs/research_mathilde.md
 # Variablen auf der Geschichte:
 #   awr_chapter   = aktuelles Kapitel (1 Die Erbin, 2 Canossa, 3 Italia, 4 Finale, 99 = vollendet)
-#   awr_rome_months = Monate, die Rom ununterbrochen im Reich ist (nur im Finale, Ziel 120)
+#   awr_hold_months = Monate, die das Finale-Ziel ununterbrochen erfüllt ist (nur im Finale, Ziel 120)
+#   awr_founder, Liste awr_owners = Startfigur und alle Besitzer (für Grundstein und Sieg-Text)
 #   awr_goal_days = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60)
 #   awr_pope      = aktueller Papst (Anzeige)
 # Stirbt Mathilde, übernimmt ihr Spieler-Erbe die Geschichte.
@@ -40,17 +41,18 @@ awr_story_mathilde = {
 			awr_mathilde_chapter_4_decision
 		}
 		basic_counter = {
-			variable_name = "awr_rome_months"
+			variable_name = "awr_hold_months"
 			min = 0
 			max = 120
-			label = "AWR_STORY_ROME_MONTHS"
-			tooltip = "AWR_STORY_ROME_MONTHS_TT"
+			label = "AWR_STORY_HOLD_MONTHS"
+			tooltip = "AWR_STORY_HOLD_MONTHS_TT_ROMAN"
 		}
 	}
 
 	on_setup = {
 		set_variable = { name = awr_chapter value = 1 }
 		set_variable = { name = awr_goal_days value = 0 }
+		awr_story_add_owner_effect = yes # awr_founder, Liste awr_owners
 		awr_story_update_pope_effect = yes
 		awr_log_effect = { MSG = "Geschichte Mathilde erstellt" }
 	}
@@ -60,23 +62,15 @@ awr_story_mathilde = {
 	}
 
 	on_owner_death = {
-		if = {
-			limit = { exists = story_owner.player_heir }
-			story_owner.player_heir = { save_scope_as = awr_story_heir }
-			make_story_owner = scope:awr_story_heir
-			awr_log_effect = { MSG = "Geschichte Mathilde geht an den Erben (scope awr_story_heir)" }
-		}
-		else = {
-			end_story = yes
-		}
+		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
 	}
 
-	# Finale: Monate mit Rom im Reich zählen
+	# Finale: Monate zählen, in denen sie Kaiserin von Rom ist und die Stadt Rom hält
 	effect_group = {
 		months = 1
 		triggered_effect = {
 			trigger = { exists = story_owner }
-			effect = { awr_story_track_rome_effect = { FINALE = 4 } }
+			effect = { awr_story_track_finale_effect = { FINALE = 4 GOAL = awr_roman_finale_goal_trigger } }
 		}
 	}
 
