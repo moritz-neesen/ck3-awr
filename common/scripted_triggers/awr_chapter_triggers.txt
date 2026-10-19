@@ -20,3 +20,49 @@ awr_aurora_chapter_1_goal_trigger = {
 		}
 	}
 }
+
+# Mathilde, Kapitel I – Die Erbin: Haupterbe aus der eigenen Dynastie. Scope: Besitzer
+awr_mathilde_chapter_1_goal_trigger = {
+	custom_tooltip = {
+		text = awr_mathilde_chapter_1_goal_tt
+		exists = dynasty
+		primary_heir.dynasty ?= dynasty
+	}
+}
+
+# Mathilde, Kapitel II – Canossa. Scope: Besitzer
+# KI-Papst: Klerikale Herrscher-Marionette (external_theological_agent_puppet).
+# Spieler-Papst (kann keine Marionette sein): starker Hook, Liebhaber oder Freund.
+awr_mathilde_chapter_2_goal_trigger = {
+	exists = faith.religious_head
+	trigger_if = {
+		limit = { faith.religious_head = { is_ai = yes } }
+		custom_tooltip = {
+			text = awr_mathilde_chapter_2_goal_ai_tt
+			puppet:external_theological_agent_puppet ?= faith.religious_head
+		}
+	}
+	trigger_else = {
+		custom_tooltip = {
+			text = awr_mathilde_chapter_2_goal_player_tt
+			OR = {
+				has_strong_hook = faith.religious_head
+				has_relation_lover = faith.religious_head
+				has_relation_friend = faith.religious_head
+			}
+		}
+	}
+}
+
+# Mathilde, Kapitel III – Italia: Kaiserreich Italien und "Unify Italy" selbst genommen. Scope: Besitzer
+awr_mathilde_chapter_3_goal_trigger = {
+	custom_tooltip = {
+		text = awr_mathilde_chapter_3_goal_title_tt
+		has_title = title:e_italy
+	}
+	custom_tooltip = {
+		text = awr_mathilde_chapter_3_goal_unify_tt
+		exists = global_var:flag_unified_italian_empire
+		global_var:flag_unified_italian_empire = this
+	}
+}

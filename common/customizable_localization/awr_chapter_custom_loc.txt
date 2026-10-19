@@ -16,3 +16,27 @@ AwrAuroraChapterGoal = {
 		localization_key = awr_chapter_info_unknown
 	}
 }
+
+AwrMathildeChapterGoal = {
+	type = character
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 1 } }
+		localization_key = awr_mathilde_chapter_1_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 2 } }
+		localization_key = awr_mathilde_chapter_2_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 3 } }
+		localization_key = awr_mathilde_chapter_3_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 4 } }
+		localization_key = awr_mathilde_chapter_4_info
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_chapter_info_unknown
+	}
+}

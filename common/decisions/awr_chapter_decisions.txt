@@ -27,3 +27,81 @@ awr_aurora_chapter_1_decision = {
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }
+
+# Mathilde, Kapitel I
+awr_mathilde_chapter_1_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 1 }
+	}
+
+	is_valid = {
+		awr_mathilde_chapter_1_goal_trigger = yes
+	}
+
+	effect = {
+		awr_mathilde_chapter_1_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Mathilde, Kapitel II
+awr_mathilde_chapter_2_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_shape_the_christian_church.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 2 }
+	}
+
+	is_valid = {
+		awr_mathilde_chapter_2_goal_trigger = yes
+	}
+
+	effect = {
+		awr_mathilde_chapter_2_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Mathilde, Kapitel III
+awr_mathilde_chapter_3_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_roman_restoration.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 3 }
+	}
+
+	is_valid = {
+		awr_mathilde_chapter_3_goal_trigger = yes
+	}
+
+	effect = {
+		awr_mathilde_chapter_3_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

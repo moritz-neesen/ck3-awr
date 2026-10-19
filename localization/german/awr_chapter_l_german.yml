@@ -22,3 +22,47 @@
  awr_chapter.1.a:0 "Nun brauche ich Schwerter."
 
  awr_chapter_toast_aurora_1:0 "[awr_chapter_owner.GetShortUIName] beendet Kapitel I: Wandering the World"
+
+ awr_story_mathilde:0 "Die Gräfin von Canossa"
+ awr_story_mathilde_desc:0 "Kaiser und Papst werben um Mathilde, denn wer sie hat, hat die Straße nach Rom. Doch Mathilde will keine Figur im Spiel der Mächtigen sein."
+ AWR_STORY_MATHILDE_INFO:0 "[Story.GetOwner.Custom('AwrMathildeChapterGoal')]"
+ AWR_STORY_POPE:0 "Der Heilige Vater"
+
+ awr_mathilde_chapter_1_info:0 "#T Kapitel I · Die Erbin#!\nSichere die Nachfolge: Dein Haupterbe muss aus deiner eigenen Dynastie stammen. Dafür braucht es eine #V matrilineare#! Ehe.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
+ awr_mathilde_chapter_2_info:0 "#T Kapitel II · Canossa#!\nMach den Papst zu deiner Marionette (Klerikale Herrscher-Marionette).\nIst der Papst ein anderer Spieler, genügt ein #V starker Hook#! auf ihn, oder er ist dein #V Freund#! oder #V Liebhaber#!.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
+ awr_mathilde_chapter_3_info:0 "#T Kapitel III · Italia#!\nHalte das #V Kaiserreich Italien#! und vereine Italien mit der Entscheidung #V Unify Italy#!.\nVorsicht: Stellt jemand vorher das Römische Reich wieder her, ist dieser Weg verschlossen."
+ awr_mathilde_chapter_4_info:0 "#T Finale · Omnes viae Romam ducunt#!\nStelle das Römische Reich wieder her und halte Rom zehn Jahre lang."
+
+ awr_mathilde_chapter_1_decision:0 "Kapitel I: Die Erbin"
+ awr_mathilde_chapter_1_decision_desc:0 "Ein Land ohne Erben ist eine Beute. Canossa soll nicht an das Haus eines Mannes fallen, den ich nicht gewählt habe."
+ awr_mathilde_chapter_1_decision_tooltip:0 "Schließe das erste Kapitel deiner Geschichte ab."
+ awr_mathilde_chapter_1_decision_confirm:0 "Das Haus Canossa lebt"
+ awr_mathilde_chapter_1_goal_tt:0 "Dein Haupterbe gehört zu deiner eigenen Dynastie"
+
+ awr_mathilde_chapter_2_decision:0 "Kapitel II: Canossa"
+ awr_mathilde_chapter_2_decision_desc:0 "Der Kaiser hat Heere. Ich habe den Stuhl Petri. Wer den Papst führt, führt die Christenheit."
+ awr_mathilde_chapter_2_decision_tooltip:0 "Schließe das zweite Kapitel deiner Geschichte ab."
+ awr_mathilde_chapter_2_decision_confirm:0 "Der Heilige Vater hört auf mich"
+ awr_mathilde_chapter_2_goal_ai_tt:0 "Der Papst ist deine Klerikale Herrscher-Marionette"
+ awr_mathilde_chapter_2_goal_player_tt:0 "Du hast einen starken Hook auf den Papst, oder er ist dein Freund oder Liebhaber"
+
+ awr_mathilde_chapter_3_decision:0 "Kapitel III: Italia"
+ awr_mathilde_chapter_3_decision_desc:0 "Von den Alpen bis nach Sizilien, ein Land, eine Krone. Meine Krone."
+ awr_mathilde_chapter_3_decision_tooltip:0 "Schließe das dritte Kapitel deiner Geschichte ab."
+ awr_mathilde_chapter_3_decision_confirm:0 "Italia ist eins"
+ awr_mathilde_chapter_3_goal_title_tt:0 "Du hältst das Kaiserreich Italien"
+ awr_mathilde_chapter_3_goal_unify_tt:0 "Du hast Italien mit #V Unify Italy#! vereint"
+
+ awr_chapter.11.t:0 "Das Haus Canossa"
+ awr_chapter.11.desc:0 "Das Kind schreit in der Wiege, und die Ammen lachen. Ein Erbe, der meinen Namen trägt.\n\nKein Gottfried, kein Lothringer wird Canossa erben. Was meine Väter gebaut haben, bleibt in meinem Blut.\n\nNun kann ich nach Rom blicken."
+ awr_chapter.11.a:0 "Mein Blut, mein Land."
+ awr_chapter.12.t:0 "Der Stuhl Petri"
+ awr_chapter.12.desc:0 "Der Heilige Vater dankt mir für meine Treue. Er nennt mich Tochter der Kirche, und wenn ich spreche, schreibt er.\n\nSoll der Kaiser im Schnee vor meiner Burg stehen. Die Kirche steht hinter mir."
+ awr_chapter.12.a:0 "Gott will es, und ich auch."
+ awr_chapter.13.t:0 "Italia"
+ awr_chapter.13.desc:0 "Von den Alpen bis zur Meerenge von Messina wehen meine Banner. Lombarden, Römer, Normannen, sie alle nennen mich Kaiserin.\n\nNur eines fehlt noch. Rom war einmal mehr als Italien."
+ awr_chapter.13.a:0 "Alle Wege führen nach Rom."
+
+ awr_chapter_toast_mathilde_1:0 "[awr_chapter_owner.GetShortUIName] beendet Kapitel I: Die Erbin"
+ awr_chapter_toast_mathilde_2:0 "[awr_chapter_owner.GetShortUIName] beendet Kapitel II: Canossa"
+ awr_chapter_toast_mathilde_3:0 "[awr_chapter_owner.GetShortUIName] beendet Kapitel III: Italia"

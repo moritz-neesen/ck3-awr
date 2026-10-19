@@ -13,18 +13,56 @@ awr_chapter_announce_effect = {
 	}
 }
 
-# Aurora, Kapitel I abschließen. Scope: Besitzer der Geschichte (Aurora oder ihr Erbe)
-awr_aurora_chapter_1_complete_effect = {
+# Allgemein: Kapitel abschließen. Scope: Besitzer der Geschichte
+#   $TYPE$ = Typ der Geschichte, $CHAPTER$ = abzuschließendes Kapitel, $NEXT$ = nächstes Kapitel
+#   $EVENT$ = Kapitel-Event, $TOAST$ = Loc-Key der Meldung an die anderen Spieler, $PRESTIGE$ = Belohnung
+awr_chapter_complete_effect = {
 	if = {
-		limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 } }
+		limit = { awr_has_story_chapter_trigger = { TYPE = $TYPE$ CHAPTER = $CHAPTER$ } }
 		random_owned_story = {
-			limit = { story_type = awr_story_aurora }
-			set_variable = { name = awr_chapter value = 2 }
+			limit = { story_type = $TYPE$ }
+			set_variable = { name = awr_chapter value = $NEXT$ }
 			set_variable = { name = awr_goal_days value = 0 }
 		}
-		add_prestige = 300 # kleine Belohnung
-		trigger_event = awr_chapter.1
-		awr_chapter_announce_effect = { TOAST = awr_chapter_toast_aurora_1 }
-		awr_log_effect = { MSG = "Kapitel I Aurora abgeschlossen, Kapitel jetzt 2" }
+		add_prestige = $PRESTIGE$
+		trigger_event = $EVENT$
+		awr_chapter_announce_effect = { TOAST = $TOAST$ }
+		awr_log_effect = { MSG = "Kapitel abgeschlossen: $TOAST$" }
+	}
+}
+
+# Aurora, Kapitel I. Scope: Besitzer (Aurora oder ihr Erbe)
+awr_aurora_chapter_1_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.1 TOAST = awr_chapter_toast_aurora_1 PRESTIGE = 300 }
+}
+
+# Mathilde, Kapitel I–III. Scope: Besitzer (Mathilde oder ihr Erbe)
+awr_mathilde_chapter_1_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.11 TOAST = awr_chapter_toast_mathilde_1 PRESTIGE = 300 }
+}
+awr_mathilde_chapter_2_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.12 TOAST = awr_chapter_toast_mathilde_2 PRESTIGE = 400 }
+}
+awr_mathilde_chapter_3_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 3 NEXT = 4 EVENT = awr_chapter.13 TOAST = awr_chapter_toast_mathilde_3 PRESTIGE = 500 }
+}
+
+# Spielstart: Geschichte erstellen. Scope: Charakter. $TYPE$ = Typ der Geschichte
+awr_create_chapter_story_effect = {
+	if = {
+		limit = { NOT = { owns_story_of_type = $TYPE$ } }
+		create_story = { type = $TYPE$ }
+	}
+}
+
+# Scope: Geschichte. Speichert den Papst (Oberhaupt des Glaubens des Besitzers) für die Anzeige.
+awr_story_update_pope_effect = {
+	if = {
+		limit = { exists = story_owner.faith.religious_head }
+		set_variable = { name = awr_pope value = story_owner.faith.religious_head }
+	}
+	else_if = {
+		limit = { has_variable = awr_pope }
+		remove_variable = awr_pope
 	}
 }

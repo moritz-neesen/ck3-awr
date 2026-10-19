@@ -22,3 +22,47 @@
  awr_chapter.1.a:0 "Now I need swords."
 
  awr_chapter_toast_aurora_1:0 "[awr_chapter_owner.GetShortUIName] completes Chapter I: Wandering the World"
+
+ awr_story_mathilde:0 "The Countess of Canossa"
+ awr_story_mathilde_desc:0 "Emperor and Pope court Matilda, for whoever has her has the road to Rome. But Matilda does not want to be a piece in the game of the powerful."
+ AWR_STORY_MATHILDE_INFO:0 "[Story.GetOwner.Custom('AwrMathildeChapterGoal')]"
+ AWR_STORY_POPE:0 "The Holy Father"
+
+ awr_mathilde_chapter_1_info:0 "#T Chapter I · The Heiress#!\nSecure the succession: your primary heir must belong to your own dynasty. This needs a #V matrilineal#! marriage.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_mathilde_chapter_2_info:0 "#T Chapter II · Canossa#!\nMake the Pope your puppet (Clerical Ruler Puppet).\nIf the Pope is another player, a #V strong hook#! on him is enough, or he is your #V friend#! or #V lover#!.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_mathilde_chapter_3_info:0 "#T Chapter III · Italia#!\nHold the #V Empire of Italy#! and unify Italy with the decision #V Unify Italy#!.\nCareful: if someone restores the Roman Empire first, this path is closed."
+ awr_mathilde_chapter_4_info:0 "#T Finale · Omnes viae Romam ducunt#!\nRestore the Roman Empire and hold Rome for ten years."
+
+ awr_mathilde_chapter_1_decision:0 "Chapter I: The Heiress"
+ awr_mathilde_chapter_1_decision_desc:0 "A land without an heir is prey. Canossa shall not fall to the house of a man I did not choose."
+ awr_mathilde_chapter_1_decision_tooltip:0 "Complete the first chapter of your story."
+ awr_mathilde_chapter_1_decision_confirm:0 "The House of Canossa lives"
+ awr_mathilde_chapter_1_goal_tt:0 "Your primary heir belongs to your own dynasty"
+
+ awr_mathilde_chapter_2_decision:0 "Chapter II: Canossa"
+ awr_mathilde_chapter_2_decision_desc:0 "The Emperor has armies. I have the Chair of Peter. Who guides the Pope guides Christendom."
+ awr_mathilde_chapter_2_decision_tooltip:0 "Complete the second chapter of your story."
+ awr_mathilde_chapter_2_decision_confirm:0 "The Holy Father listens to me"
+ awr_mathilde_chapter_2_goal_ai_tt:0 "The Pope is your Clerical Ruler Puppet"
+ awr_mathilde_chapter_2_goal_player_tt:0 "You have a strong hook on the Pope, or he is your friend or lover"
+
+ awr_mathilde_chapter_3_decision:0 "Chapter III: Italia"
+ awr_mathilde_chapter_3_decision_desc:0 "From the Alps to Sicily, one land, one crown. My crown."
+ awr_mathilde_chapter_3_decision_tooltip:0 "Complete the third chapter of your story."
+ awr_mathilde_chapter_3_decision_confirm:0 "Italia is one"
+ awr_mathilde_chapter_3_goal_title_tt:0 "You hold the Empire of Italy"
+ awr_mathilde_chapter_3_goal_unify_tt:0 "You unified Italy with #V Unify Italy#!"
+
+ awr_chapter.11.t:0 "The House of Canossa"
+ awr_chapter.11.desc:0 "The child cries in the cradle, and the nurses laugh. An heir who carries my name.\n\nNo Godfrey, no Lotharingian will inherit Canossa. What my fathers built stays in my blood.\n\nNow I can look to Rome."
+ awr_chapter.11.a:0 "My blood, my land."
+ awr_chapter.12.t:0 "The Chair of Peter"
+ awr_chapter.12.desc:0 "The Holy Father thanks me for my loyalty. He calls me daughter of the Church, and when I speak, he writes.\n\nLet the Emperor stand in the snow before my castle. The Church stands behind me."
+ awr_chapter.12.a:0 "God wills it, and so do I."
+ awr_chapter.13.t:0 "Italia"
+ awr_chapter.13.desc:0 "From the Alps to the Strait of Messina my banners fly. Lombards, Romans, Normans, all of them call me Empress.\n\nOnly one thing is missing. Rome was once more than Italy."
+ awr_chapter.13.a:0 "All roads lead to Rome."
+
+ awr_chapter_toast_mathilde_1:0 "[awr_chapter_owner.GetShortUIName] completes Chapter I: The Heiress"
+ awr_chapter_toast_mathilde_2:0 "[awr_chapter_owner.GetShortUIName] completes Chapter II: Canossa"
+ awr_chapter_toast_mathilde_3:0 "[awr_chapter_owner.GetShortUIName] completes Chapter III: Italia"

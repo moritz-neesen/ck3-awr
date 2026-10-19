@@ -10,6 +10,14 @@ on_game_start_after_lobby = {
 
 awr_on_game_start_after_lobby = {
 	effect = {
+		# Schritt 7: Kapitel-Geschichten (Aurora bekommt ihre im Vermächtnis)
+		character:7757 ?= {
+			if = {
+				limit = { is_alive = yes }
+				awr_create_chapter_story_effect = { TYPE = awr_story_mathilde }
+			}
+		}
+
 		# Schritt 5: Das Vermächtnis – Sergios gibt Neapel an den Papst, Aurora wird Adventurer.
 		character:awr_sergios ?= {
 			if = {

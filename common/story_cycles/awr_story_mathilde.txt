@@ -1,0 +1,123 @@
+﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Mathilde von Tuszien (Marco)
+# Aufbau wie awr_story_aurora. Siehe docs/research_mathilde.md
+# Variablen auf der Geschichte:
+#   awr_chapter   = aktuelles Kapitel (1 Die Erbin, 2 Canossa, 3 Italia, 4 = Finale offen)
+#   awr_goal_days = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60)
+#   awr_pope      = aktueller Papst (Anzeige)
+# Stirbt Mathilde, übernimmt ihr Spieler-Erbe die Geschichte.
+# Erstellt in awr_on_game_start_after_lobby.
+
+awr_story_mathilde = {
+	visible = yes
+
+	icon = {
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+
+	background = {
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
+		reference = "gfx/interface/illustrations/event_scenes/ep2_wedding_ceremony_western.dds"
+	}
+	background = {
+		trigger = { scope:story = { var:awr_chapter = 2 } }
+		reference = "gfx/interface/illustrations/event_scenes/church.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/fp2_throneroom.dds"
+	}
+
+	visualization = {
+		custom_string_key = "AWR_STORY_MATHILDE_INFO"
+		character = {
+			variable_name = "awr_pope"
+			label = "AWR_STORY_POPE"
+		}
+		decisions = {
+			awr_mathilde_chapter_1_decision
+			awr_mathilde_chapter_2_decision
+			awr_mathilde_chapter_3_decision
+		}
+	}
+
+	on_setup = {
+		set_variable = { name = awr_chapter value = 1 }
+		set_variable = { name = awr_goal_days value = 0 }
+		awr_story_update_pope_effect = yes
+		awr_log_effect = { MSG = "Geschichte Mathilde erstellt" }
+	}
+
+	on_end = {
+		awr_log_effect = { MSG = "Geschichte Mathilde beendet" }
+	}
+
+	on_owner_death = {
+		if = {
+			limit = { exists = story_owner.player_heir }
+			story_owner.player_heir = { save_scope_as = awr_story_heir }
+			make_story_owner = scope:awr_story_heir
+			awr_log_effect = { MSG = "Geschichte Mathilde geht an den Erben (scope awr_story_heir)" }
+		}
+		else = {
+			end_story = yes
+		}
+	}
+
+	# Anzeige: aktueller Papst
+	effect_group = {
+		days = 30
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_update_pope_effect = yes }
+		}
+	}
+
+	# Automatischer Kapitelabschluss: Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
+	effect_group = {
+		days = 30
+		trigger = { exists = story_owner }
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 1
+					story_owner = { awr_mathilde_chapter_1_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_mathilde_chapter_1_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 2
+					story_owner = { awr_mathilde_chapter_2_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_mathilde_chapter_2_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 3
+					story_owner = { awr_mathilde_chapter_3_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_mathilde_chapter_3_complete_effect = yes }
+					}
+				}
+			}
+		}
+		fallback = {
+			set_variable = { name = awr_goal_days value = 0 }
+		}
+	}
+}

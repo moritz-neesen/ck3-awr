@@ -20,3 +20,63 @@ awr_chapter.1 = {
 		name = awr_chapter.1.a
 	}
 }
+
+# awr_chapter.11 – Mathilde, Kapitel I abgeschlossen
+awr_chapter.11 = {
+	type = character_event
+	title = awr_chapter.11.t
+	desc = awr_chapter.11.desc
+	theme = marriage
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.11 (Mathilde)" }
+	}
+
+	option = {
+		name = awr_chapter.11.a
+	}
+}
+
+# awr_chapter.12 – Mathilde, Kapitel II abgeschlossen
+awr_chapter.12 = {
+	type = character_event
+	title = awr_chapter.12.t
+	desc = awr_chapter.12.desc
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.12 (Mathilde)" }
+	}
+
+	option = {
+		name = awr_chapter.12.a
+	}
+}
+
+# awr_chapter.13 – Mathilde, Kapitel III abgeschlossen
+awr_chapter.13 = {
+	type = character_event
+	title = awr_chapter.13.t
+	desc = awr_chapter.13.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.13 (Mathilde)" }
+	}
+
+	option = {
+		name = awr_chapter.13.a
+	}
+}
