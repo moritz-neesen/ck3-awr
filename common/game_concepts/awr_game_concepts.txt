@@ -1,0 +1,14 @@
+﻿# Alle Wege führen nach Rom – eigene Begriffe (blaue Hover-Tooltips, Nutzung: [awr_wonder|E])
+# Loc: game_concept_<key> und game_concept_<key>_desc (siehe game/common/game_concepts/_game_concepts.info)
+
+# Wunder der Welt: Points of Interest für Auroras Kapitel I
+awr_wonder = {
+	alias = { awr_wonders }
+	parent = point_of_interest
+}
+
+# Große Wunder zählen doppelt (awr_poi_major_trigger)
+awr_great_wonder = {
+	alias = { awr_great_wonders }
+	parent = awr_wonder
+}

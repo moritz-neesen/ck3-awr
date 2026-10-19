@@ -5,16 +5,16 @@
  awr_story_aurora_desc:0 "Neapel gehört dem Papst, der Vater trägt die Kutte. Aurora hat ein paar Getreue, einen Namen und einen Schwur."
  AWR_STORY_AURORA_INFO:0 "[Story.GetOwner.Custom('AwrAuroraChapterGoal')]"
  AWR_STORY_POI_POINTS:0 "Gesehene Wunder der Welt"
- AWR_STORY_POI_POINTS_TT:0 "Punkte für Kapitel I. Jeder Ort zählt nur beim ersten Besuch.\n$BULLET_WITH_TAB$Große Wunder (Rom, Konstantinopel, Bagdad, Weltwunder, große Kathedralen, legendäre Hauptstädte): #V 2#!\n$BULLET_WITH_TAB$Andere Sehenswürdigkeiten: #V 1#!\n$BULLET_WITH_TAB$Kleine Orte: #V 0#!"
+ AWR_STORY_POI_POINTS_TT:0 "Jedes [awr_wonder|E], das du siehst, zählt einmal. [awr_great_wonders|E] zählen doppelt."
 
- awr_aurora_chapter_1_info:0 "#T Kapitel I · Wandering the World#!\nZieh durch die Welt und sieh ihre Wunder. Ziel: #V 50#! Punkte.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
+ awr_aurora_chapter_1_info:0 "#T Kapitel I · Wandering the World#!\nZieh durch die Welt und sieh ihre [Concept('awr_wonder','Wunder')|E]: #V 50#!. [awr_great_wonders|E] zählen doppelt.\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
  awr_chapter_info_unknown:0 "Die Geschichte geht weiter …"
 
  awr_aurora_chapter_1_decision:0 "Kapitel I: Wandering the World"
- awr_aurora_chapter_1_decision_desc:0 "Die Straßen der Welt sind lang. Wer ein Reich will, muss es zuerst gesehen haben: die Kuppeln von Konstantinopel, die Ruinen Roms, die Märkte von Bagdad."
+ awr_aurora_chapter_1_decision_desc:0 "Die Straßen der Welt sind lang. Wer ein Reich will, muss es zuerst gesehen haben: die Kuppeln von Konstantinopel, die Ruinen Roms, die Märkte von Bagdad.\n\nJedes [awr_wonder|E], das ich sehe, bringt mich meinem Ziel näher."
  awr_aurora_chapter_1_decision_tooltip:0 "Schließe das erste Kapitel deiner Geschichte ab."
  awr_aurora_chapter_1_decision_confirm:0 "Ich habe genug gesehen"
- awr_aurora_chapter_1_goal_tt:0 "Mindestens #V 50#! Punkte für gesehene Wunder der Welt (siehe Geschichte im Situations-Fenster)"
+ awr_aurora_chapter_1_goal_tt:0 "Du hast #V 50#! [awr_wonders|E] gesehen ([awr_great_wonders|E] zählen doppelt)"
 
  awr_chapter.1.t:0 "Die Welt gesehen"
  awr_chapter.1.desc:0 "Ich habe die Kuppeln gesehen, die Märkte, die Ruinen alter Kaiser. Ich habe in Herbergen geschlafen und unter freiem Himmel, und überall habe ich zugehört.\n\nDie Welt ist größer als Neapel. Aber sie ist nicht zu groß für mich.\n\nWas mir fehlt, ist ein Heer."
@@ -125,3 +125,11 @@
  awr_chapter_toast_aurora_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: An Army to My Name"
  awr_chapter_toast_aurora_3:0 "$awr_chapter_toast_who$ hat Kapitel III abgeschlossen: The Throne of Grass"
  awr_chapter_toast_aurora_4:0 "$awr_chapter_toast_who$ hat Kapitel IV abgeschlossen: Now they bow to me"
+
+ # Begriffe (Game Concepts)
+ game_concept_awr_wonder:0 "Wunder der Welt"
+ game_concept_awr_wonders:0 "Wunder der Welt"
+ game_concept_awr_wonder_desc:0 "Ein Wunder der Welt ist ein [point_of_interest|E], das du mit eigenen Augen siehst. Jedes Wunder zählt nur einmal, beim ersten Besuch.\n\n[awr_great_wonders|E] zählen doppelt.\n\nGewöhnliche Orte zählen nicht: einzelne Mauerabschnitte, alte Schlachtfelder und Orte der Erholung."
+ game_concept_awr_great_wonder:0 "Großes Wunder"
+ game_concept_awr_great_wonders:0 "Große Wunder"
+ game_concept_awr_great_wonder_desc:0 "Die größten Sehenswürdigkeiten der bekannten Welt:\n$BULLET_WITH_TAB$Rom, Konstantinopel, Bagdad, Alexandria und Halikarnassos\n$BULLET_WITH_TAB$Weltwunder\n$BULLET_WITH_TAB$große Kathedralen\n$BULLET_WITH_TAB$legendäre Hauptstädte und die Hauptstädte von Kaisern\n\nEin Großes Wunder zählt doppelt."

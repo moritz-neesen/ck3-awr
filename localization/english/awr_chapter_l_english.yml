@@ -5,16 +5,16 @@
  awr_story_aurora_desc:0 "Naples belongs to the Pope, her father wears the cowl. Aurora has a few faithful followers, a name and an oath."
  AWR_STORY_AURORA_INFO:0 "[Story.GetOwner.Custom('AwrAuroraChapterGoal')]"
  AWR_STORY_POI_POINTS:0 "Wonders of the World Seen"
- AWR_STORY_POI_POINTS_TT:0 "Points for Chapter I. Each place counts only on the first visit.\n$BULLET_WITH_TAB$Great wonders (Rome, Constantinople, Baghdad, world wonders, great cathedrals, legendary capitals): #V 2#!\n$BULLET_WITH_TAB$Other points of interest: #V 1#!\n$BULLET_WITH_TAB$Minor places: #V 0#!"
+ AWR_STORY_POI_POINTS_TT:0 "Each [awr_wonder|E] you see counts once. [awr_great_wonders|E] count double."
 
- awr_aurora_chapter_1_info:0 "#T Chapter I · Wandering the World#!\nTravel the world and see its wonders. Goal: #V 50#! points.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_aurora_chapter_1_info:0 "#T Chapter I · Wandering the World#!\nTravel the world and see its [awr_wonders|E]: #V 50#!. [awr_great_wonders|E] count double.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
  awr_chapter_info_unknown:0 "The story continues …"
 
  awr_aurora_chapter_1_decision:0 "Chapter I: Wandering the World"
- awr_aurora_chapter_1_decision_desc:0 "The roads of the world are long. Who wants an empire must first see it: the domes of Constantinople, the ruins of Rome, the markets of Baghdad."
+ awr_aurora_chapter_1_decision_desc:0 "The roads of the world are long. Who wants an empire must first see it: the domes of Constantinople, the ruins of Rome, the markets of Baghdad.\n\nEvery [awr_wonder|E] I see brings me closer to my goal."
  awr_aurora_chapter_1_decision_tooltip:0 "Complete the first chapter of your story."
  awr_aurora_chapter_1_decision_confirm:0 "I have seen enough"
- awr_aurora_chapter_1_goal_tt:0 "At least #V 50#! points for wonders of the world seen (see the story in the Situations window)"
+ awr_aurora_chapter_1_goal_tt:0 "You have seen #V 50#! [awr_wonders|E] ([awr_great_wonders|E] count double)"
 
  awr_chapter.1.t:0 "The World Seen"
  awr_chapter.1.desc:0 "I have seen the domes, the markets, the ruins of old emperors. I have slept in inns and under the open sky, and everywhere I have listened.\n\nThe world is larger than Naples. But it is not too large for me.\n\nWhat I lack is an army."
@@ -125,3 +125,11 @@
  awr_chapter_toast_aurora_2:0 "$awr_chapter_toast_who$ has completed Chapter II: An Army to My Name"
  awr_chapter_toast_aurora_3:0 "$awr_chapter_toast_who$ has completed Chapter III: The Throne of Grass"
  awr_chapter_toast_aurora_4:0 "$awr_chapter_toast_who$ has completed Chapter IV: Now they bow to me"
+
+ # Begriffe (Game Concepts)
+ game_concept_awr_wonder:0 "Wonder of the World"
+ game_concept_awr_wonders:0 "Wonders of the World"
+ game_concept_awr_wonder_desc:0 "A Wonder of the World is a [point_of_interest|E] that you see with your own eyes. Each wonder counts only once, on your first visit.\n\n[awr_great_wonders|E] count double.\n\nOrdinary places do not count: single wall sections, old battlefields and places of rest."
+ game_concept_awr_great_wonder:0 "Great Wonder"
+ game_concept_awr_great_wonders:0 "Great Wonders"
+ game_concept_awr_great_wonder_desc:0 "The greatest sights of the known world:\n$BULLET_WITH_TAB$Rome, Constantinople, Baghdad, Alexandria and Halicarnassus\n$BULLET_WITH_TAB$world wonders\n$BULLET_WITH_TAB$great cathedrals\n$BULLET_WITH_TAB$legendary capitals and the capitals of emperors\n\nA Great Wonder counts double."
