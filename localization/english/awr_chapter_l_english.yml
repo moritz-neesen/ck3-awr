@@ -30,7 +30,7 @@
  awr_mathilde_chapter_1_info:0 "#T Chapter I · The Heiress#!\nSecure the succession: your primary heir must belong to your own dynasty. This needs a #V matrilineal#! marriage.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
  awr_mathilde_chapter_2_info:0 "#T Chapter II · Canossa#!\nMake the Pope your puppet (Clerical Ruler Puppet).\nIf the Pope is another player, a #V strong hook#! on him is enough, or he is your #V friend#! or #V lover#!.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
  awr_mathilde_chapter_3_info:0 "#T Chapter III · Italia#!\nHold the #V Empire of Italy#! and unify Italy with the decision #V Unify Italy#!.\nCareful: if someone restores the Roman Empire first, this path is closed."
- awr_mathilde_chapter_4_info:0 "#T Chapter IV · Finale: Omnes viae Romam ducunt#!\nRestore the Roman Empire and hold Rome for #V 10#! years without a break. Not before the year #V 1100#!.\n\nYou always complete the finale yourself. Whoever does it first wins the game."
+ awr_mathilde_chapter_4_info:0 "#T Chapter IV · Finale: Omnes viae Romam ducunt#!\nRestore the Roman Empire and hold Rome for #V 10#! years without a break.\n\nYou always complete the finale yourself. Whoever does it first wins the game."
 
  awr_mathilde_chapter_1_decision:0 "Chapter I: The Heiress"
  awr_mathilde_chapter_1_decision_desc:0 "A land without an heir is prey. Canossa shall not fall to the house of a man I did not choose."
@@ -68,7 +68,6 @@
  awr_mathilde_chapter_4_decision_tooltip:0 "Complete your story and win the game."
  awr_mathilde_chapter_4_decision_confirm:0 "All roads lead to Rome"
  awr_mathilde_chapter_4_goal_restore_tt:0 "You restored the Roman Empire"
- awr_finale_date_tt:0 "It is the year #V 1100#! or later"
  awr_finale_rome_tt:0 "Rome has been part of your realm without a break for #V 10#! years"
  AWR_STORY_ROME_MONTHS:0 "Rome held (months)"
  AWR_STORY_ROME_MONTHS_TT:0 "Months that Rome has been part of your realm without a break. If you lose Rome, the counter starts again."

@@ -67,14 +67,6 @@ awr_mathilde_chapter_3_goal_trigger = {
 	}
 }
 
-# Finale (alle Spieler): frühestens 1100. Scope: Besitzer
-awr_finale_date_trigger = {
-	custom_tooltip = {
-		text = awr_finale_date_tt
-		current_year >= 1100
-	}
-}
-
 # Finale: Rom 10 Jahre gehalten (Zähler awr_rome_months auf der Geschichte $TYPE$). Scope: Besitzer
 awr_finale_rome_trigger = {
 	custom_tooltip = {
@@ -94,7 +86,6 @@ awr_holds_rome_trigger = {
 
 # Mathilde, Finale – Omnes viae Romam ducunt. Scope: Besitzer
 awr_mathilde_chapter_4_goal_trigger = {
-	awr_finale_date_trigger = yes
 	custom_tooltip = {
 		text = awr_mathilde_chapter_4_goal_restore_tt
 		exists = global_var:flag_restored_roman_empire
