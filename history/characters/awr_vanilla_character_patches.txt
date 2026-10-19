@@ -66,20 +66,29 @@
 }
 
 41706 = { # Abu Mansur al-Nizar (Chaos) – vanilla: egyptian.txt
+	# Vanilla: skills 4/5/3/4, traits zealous, wrathful, education_learning_2, sayyid; rest random.
+	# AWR: fixed values, so that Chaos always gets good martial and intrigue.
+	#   Martial:   5 + 6 (edu 3) + 3 (intelligent) + 2 (zealous) + 3 (wrathful) = 19
+	#   Intrigue: 10 + 3 (intelligent) + 4 (deceitful) - 1 (wrathful) = 16
 	history_override_priority = 1
 	name = "Abu_Mansur_al-Nizar"
 	dynasty = 589
-	martial = 4
-	diplomacy = 5
-	intrigue = 3
-	stewardship = 4
 	rite = ismaili
 	culture = "egyptian"
+	father = 3096
+	disallow_random_traits = yes # AWR
+	diplomacy = 6 # AWR, vanilla 5
+	martial = 5 # AWR, vanilla 4
+	stewardship = 6 # AWR, vanilla 4
+	intrigue = 10 # AWR, vanilla 3
+	learning = 7 # AWR
+	prowess = 8 # AWR
 	trait = zealous
 	trait = wrathful
-	trait = education_learning_2
+	trait = deceitful # AWR
+	trait = education_martial_3 # AWR, vanilla education_learning_2
+	trait = intellect_good_2 # AWR, Intelligent
 	trait = sayyid
-	father = 3096
 	health = 7 # AWR
 	1045.1.1 = {
 		birth = "1045.1.1"
