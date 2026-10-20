@@ -216,8 +216,8 @@ awr_nikephoros_chapter_1_goal_trigger = {
 	}
 }
 
-# Scope: Besitzer. Wertung erreicht (>= 40), aber (noch) nicht mächtig – andere Familien sind stärker
+# Scope: Besitzer. Wertung erreicht (Vanilla-Define NHouse POWERFUL_HOUSE_MINIMUM_POWER), aber (noch) nicht mächtig – andere Familien sind stärker
 awr_nikephoros_house_power_enough_trigger = {
 	exists = house
-	house.house_power_score >= 40
+	house.house_power_score >= define:NHouse|POWERFUL_HOUSE_MINIMUM_POWER # Vanilla-Define, zurzeit 40
 }

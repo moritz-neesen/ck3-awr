@@ -28,7 +28,7 @@ awr_story_nikephoros = {
 		basic_counter = {
 			variable_name = "awr_house_power"
 			min = 0
-			max = 40
+			max = 40 # = NHouse POWERFUL_HOUSE_MINIMUM_POWER (common/defines/00_defines.txt); hier ist kein Define möglich
 			label = "AWR_STORY_HOUSE_POWER"
 			tooltip = "AWR_STORY_HOUSE_POWER_TT"
 		}
