@@ -133,3 +133,27 @@
  game_concept_awr_great_wonder:0 "Great Wonder"
  game_concept_awr_great_wonders:0 "Great Wonders"
  game_concept_awr_great_wonder_desc:0 "The greatest sights of the known world:\n$BULLET_WITH_TAB$Rome, Constantinople, Baghdad, Alexandria and Halicarnassus\n$BULLET_WITH_TAB$world wonders\n$BULLET_WITH_TAB$great cathedrals\n$BULLET_WITH_TAB$legendary capitals and the capitals of emperors\n\nA Great Wonder counts double."
+ 
+ # Nikephoros
+ awr_story_nikephoros:0 "The Strategos of the East"
+ awr_story_nikephoros_desc:0 "In the east the Seljuks gather, in the south the Fatimids. In Constantinople courtiers quarrel over a weak emperor. The empire will not be saved in the palaces but on the battlefield. And whoever saves it is owed the purple."
+ AWR_STORY_NIKEPHOROS_INFO:0 "[Story.GetOwner.Custom('AwrNikephorosChapterGoal')]"
+ AWR_STORY_HOUSE_POWER:0 "Powerful Family Rating"
+ AWR_STORY_HOUSE_POWER_TT:0 "The [powerful_family_rating|E] of your house. From #V 40#! it can become a [powerful_family|E], if it is among the #V 5#! strongest [noble_families|E] of the realm."
+
+ awr_nikephoros_chapter_1_info:0 "#T Chapter I · The House of Botaneiates#!\nMake your house a [powerful_family|E]. This needs a [powerful_family_rating|E] of #V 40#! and a place among the #V 5#! strongest [noble_families|E].\n\nHow the rating rises:\n$BULLET_WITH_TAB$#V Each#! [governorship|E] held by your family: #V +40%#! on everything. Help relatives with [influence|E] and #V $request_governorship_interaction$#!.\n$BULLET_WITH_TAB$A seat on the emperor's [council|E]: #V +15#!\n$BULLET_WITH_TAB$A #V "+M+"#! in your [estate|E]: #V +10#! to #V +60#!\n$BULLET_WITH_TAB$Your [influence_level|E]: #V +5#! per level\n$BULLET_WITH_TAB$The [perk|E] #V Heart of the Family#!: #V +10#!\n$BULLET_WITH_TAB$Each member of your house in the realm: #V +3#!\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_nikephoros_chapter_1_info_ok:0 "$awr_nikephoros_chapter_1_info$\n\n@check_icon! #P Your house is a [powerful_family|E].#!"
+ awr_nikephoros_chapter_1_info_top5:0 "$awr_nikephoros_chapter_1_info$\n\n@warning_icon! #X Your rating is high enough, but #V 5#! other families are stronger.#!"
+ awr_nikephoros_chapter_1_info_low:0 "$awr_nikephoros_chapter_1_info$\n\n@warning_icon! #X Your [powerful_family_rating|E] is below #V 40#!.#!"
+
+ awr_nikephoros_chapter_1_decision:0 "Chapter I: The House of Botaneiates"
+ awr_nikephoros_chapter_1_decision_desc:0 "The purple does not go to the bravest, but to the one with the most people behind him. Before I reach for the throne, my house must be one that nobody in Constantinople can ignore."
+ awr_nikephoros_chapter_1_decision_tooltip:0 "Complete the first chapter of your story."
+ awr_nikephoros_chapter_1_decision_confirm:0 "They know our name"
+ awr_nikephoros_chapter_1_goal_tt:0 "Your house is a [powerful_family|E] or a [dominant_family|E]"
+
+ awr_chapter.21.t:0 "The House of Botaneiates"
+ awr_chapter.21.desc:0 "The messengers from the capital now greet me first. Where petitioners once stood before my tent, envoys of the great houses stand now, and they bring gifts.\n\nIn Constantinople they speak our name in one breath with the Doukai and the Komnenoi. The emperor is old. The question is no longer whether I reach for the purple, but when."
+ awr_chapter.21.a:0 "The time is near."
+
+ awr_chapter_toast_nikephoros_1:0 "$awr_chapter_toast_who$ has completed Chapter I: The House of Botaneiates"

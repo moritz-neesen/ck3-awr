@@ -198,3 +198,26 @@ awr_aurora_chapter_5_goal_trigger = {
 	awr_aurora_finale_goal_trigger = yes
 	awr_finale_hold_trigger = { TYPE = awr_story_aurora }
 }
+
+
+# ===== Nikephoros =====
+# Kapitel I – Das Haus Botaneiates: das eigene Haus ist eine mächtige (oder dominante) Familie. Scope: Besitzer
+# Vanilla: Familienmachtwertung >= 40 (NHouse POWERFUL_HOUSE_MINIMUM_POWER) und unter den 5 stärksten Adelsfamilien
+awr_nikephoros_chapter_1_goal_trigger = {
+	custom_tooltip = {
+		text = awr_nikephoros_chapter_1_goal_tt
+		exists = house
+		house = {
+			OR = {
+				is_powerful_family = yes
+				is_dominant_family = yes
+			}
+		}
+	}
+}
+
+# Scope: Besitzer. Wertung erreicht (>= 40), aber (noch) nicht mächtig – andere Familien sind stärker
+awr_nikephoros_house_power_enough_trigger = {
+	exists = house
+	house.house_power_score >= 40
+}

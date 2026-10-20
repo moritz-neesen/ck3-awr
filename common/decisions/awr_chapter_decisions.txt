@@ -235,3 +235,30 @@ awr_aurora_chapter_5_decision = {
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }
+
+
+# Nikephoros, Kapitel I – Das Haus Botaneiates
+awr_nikephoros_chapter_1_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 1 }
+	}
+
+	is_valid = {
+		awr_nikephoros_chapter_1_goal_trigger = yes
+	}
+
+	effect = {
+		awr_nikephoros_chapter_1_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

@@ -1,0 +1,91 @@
+﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Nikephoros Botaneiates (Alin)
+# Kapitel: 1 Das Haus Botaneiates, 2 Purpur, 3 Theodosische Grenzen, 4 Finale Basileus Rhomaion, 99 = vollendet
+# Zurzeit gebaut: Kapitel I. Siehe docs/research_nikephoros.md
+# Variablen auf der Geschichte:
+#   awr_chapter      = aktuelles Kapitel
+#   awr_goal_days    = Tage, die das Kapitelziel ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
+#   awr_house_power  = Familienmachtwertung des Hauses (Vanilla-Wert house_power_score), Anzeige Kapitel I
+#   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
+# Erstellt in awr_on_game_start_after_lobby.
+
+awr_story_nikephoros = {
+	visible = yes
+
+	icon = {
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+
+	background = {
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
+		reference = "gfx/interface/illustrations/event_scenes/ep3_byzantine_throne_room.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/ep3_constantinople.dds"
+	}
+
+	visualization = {
+		custom_string_key = "AWR_STORY_NIKEPHOROS_INFO"
+		basic_counter = {
+			variable_name = "awr_house_power"
+			min = 0
+			max = 40
+			label = "AWR_STORY_HOUSE_POWER"
+			tooltip = "AWR_STORY_HOUSE_POWER_TT"
+		}
+		decisions = {
+			awr_nikephoros_chapter_1_decision
+		}
+	}
+
+	on_setup = {
+		set_variable = { name = awr_chapter value = 1 }
+		set_variable = { name = awr_goal_days value = 0 }
+		awr_story_add_owner_effect = yes # awr_founder, Liste awr_owners
+		awr_story_nikephoros_update_display_effect = yes
+		awr_log_effect = { MSG = "Geschichte Nikephoros erstellt" }
+	}
+
+	on_end = {
+		awr_log_effect = { MSG = "Geschichte Nikephoros beendet" }
+	}
+
+	on_owner_death = {
+		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
+	}
+
+	# Anzeige: Familienmachtwertung monatlich
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_nikephoros_update_display_effect = yes }
+		}
+	}
+
+	# Automatischer Kapitelabschluss (nicht für das Finale): Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
+	effect_group = {
+		days = 30
+		trigger = {
+			exists = story_owner
+			story_owner = { is_ai = no } # Kapitel nur für Spieler
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 1
+					story_owner = { awr_nikephoros_chapter_1_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_nikephoros_chapter_1_complete_effect = yes }
+					}
+				}
+			}
+		}
+		fallback = {
+			set_variable = { name = awr_goal_days value = 0 }
+		}
+	}
+}

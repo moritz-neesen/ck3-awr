@@ -132,3 +132,25 @@ awr_chapter.13 = {
 	}
 }
 
+
+
+# awr_chapter.21 – Nikephoros, Kapitel I abgeschlossen (Das Haus Botaneiates)
+awr_chapter.21 = {
+	type = character_event
+	title = awr_chapter.21.t
+	desc = awr_chapter.21.desc
+	theme = administrative
+	override_background = { reference = estate }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.21 (Nikephoros Kapitel I)" }
+	}
+
+	option = {
+		name = awr_chapter.21.a
+	}
+}

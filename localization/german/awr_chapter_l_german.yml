@@ -133,3 +133,27 @@
  game_concept_awr_great_wonder:0 "Großes Wunder"
  game_concept_awr_great_wonders:0 "Große Wunder"
  game_concept_awr_great_wonder_desc:0 "Die größten Sehenswürdigkeiten der bekannten Welt:\n$BULLET_WITH_TAB$Rom, Konstantinopel, Bagdad, Alexandria und Halikarnassos\n$BULLET_WITH_TAB$Weltwunder\n$BULLET_WITH_TAB$große Kathedralen\n$BULLET_WITH_TAB$legendäre Hauptstädte und die Hauptstädte von Kaisern\n\nEin Großes Wunder zählt doppelt."
+ 
+ # Nikephoros
+ awr_story_nikephoros:0 "Der Stratege des Ostens"
+ awr_story_nikephoros_desc:0 "Im Osten sammeln sich die Seldschuken, im Süden die Fatimiden. In Konstantinopel streiten Höflinge um einen schwachen Kaiser. Das Reich wird nicht in den Palästen gerettet, sondern auf dem Schlachtfeld. Und wer es rettet, dem gebührt der Purpur."
+ AWR_STORY_NIKEPHOROS_INFO:0 "[Story.GetOwner.Custom('AwrNikephorosChapterGoal')]"
+ AWR_STORY_HOUSE_POWER:0 "Familienmachtwertung"
+ AWR_STORY_HOUSE_POWER_TT:0 "Die [powerful_family_rating|E] deines Hauses. Ab #V 40#! kann es eine [powerful_family|E] werden, wenn es zu den #V 5#! stärksten [Concept('noble_family','Adelsfamilien')|E] des Reiches gehört."
+
+ awr_nikephoros_chapter_1_info:0 "#T Kapitel I · Das Haus Botaneiates#!\nMach dein Haus zu einer [powerful_family|E]. Dafür braucht es eine [powerful_family_rating|E] von #V 40#! und einen Platz unter den #V 5#! stärksten [Concept('noble_family','Adelsfamilien')|E].\n\nSo steigt die Wertung:\n$BULLET_WITH_TAB$#V Jedes#! [governorship|E] in der Hand deiner Familie: #V +40 %#! auf alles. Hilf Verwandten mit [influence|E] und #V $request_governorship_interaction$#!.\n$BULLET_WITH_TAB$Ein Platz im [council|E] des Kaisers: #V +15#!\n$BULLET_WITH_TAB$Ein #V "+M+"#! in deinem [estate|E]: #V +10#! bis #V +60#!\n$BULLET_WITH_TAB$Deine [influence_level|E]: #V +5#! je Stufe\n$BULLET_WITH_TAB$Der [perk|E] #V Herz der Familie#!: #V +10#!\n$BULLET_WITH_TAB$Jedes Mitglied deines Hauses im Reich: #V +3#!\n\nIst das Ziel #V 60#! Tage lang erfüllt, schließt das Kapitel von selbst ab."
+ awr_nikephoros_chapter_1_info_ok:0 "$awr_nikephoros_chapter_1_info$\n\n@check_icon! #P Dein Haus ist eine [powerful_family|E].#!"
+ awr_nikephoros_chapter_1_info_top5:0 "$awr_nikephoros_chapter_1_info$\n\n@warning_icon! #X Deine Wertung reicht, aber #V 5#! andere Familien sind stärker.#!"
+ awr_nikephoros_chapter_1_info_low:0 "$awr_nikephoros_chapter_1_info$\n\n@warning_icon! #X Deine [powerful_family_rating|E] liegt unter #V 40#!.#!"
+
+ awr_nikephoros_chapter_1_decision:0 "Kapitel I: Das Haus Botaneiates"
+ awr_nikephoros_chapter_1_decision_desc:0 "Der Purpur fällt nicht dem Tapfersten zu, sondern dem, hinter dem die meisten stehen. Bevor ich nach dem Thron greife, muss mein Haus eines sein, an dem in Konstantinopel niemand vorbeikommt."
+ awr_nikephoros_chapter_1_decision_tooltip:0 "Schließe das erste Kapitel deiner Geschichte ab."
+ awr_nikephoros_chapter_1_decision_confirm:0 "Man kennt unseren Namen"
+ awr_nikephoros_chapter_1_goal_tt:0 "Dein Haus ist eine [powerful_family|E] oder eine [dominant_family|E]"
+
+ awr_chapter.21.t:0 "Das Haus Botaneiates"
+ awr_chapter.21.desc:0 "Die Boten aus der Hauptstadt grüßen mich jetzt zuerst. Wo früher Bittsteller vor meinem Zelt standen, stehen nun Gesandte der großen Häuser, und sie bringen Geschenke.\n\nIn Konstantinopel spricht man unseren Namen in einem Atemzug mit den Doukas und den Komnenen. Der Kaiser ist alt. Die Frage ist nicht mehr, ob ich nach dem Purpur greife, sondern wann."
+ awr_chapter.21.a:0 "Die Zeit ist nah."
+
+ awr_chapter_toast_nikephoros_1:0 "$awr_chapter_toast_who$ hat Kapitel I abgeschlossen: Das Haus Botaneiates"

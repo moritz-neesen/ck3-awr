@@ -17,6 +17,12 @@ awr_on_game_start_after_lobby = {
 				awr_create_chapter_story_effect = { TYPE = awr_story_mathilde }
 			}
 		}
+		character:1740 ?= { # Nikephoros Botaneiates (Alin)
+			if = {
+				limit = { is_alive = yes }
+				awr_create_chapter_story_effect = { TYPE = awr_story_nikephoros }
+			}
+		}
 
 		# Schritt 5: Das Vermächtnis – Sergios gibt Neapel an den Papst, Aurora wird Adventurer.
 		character:awr_sergios ?= {

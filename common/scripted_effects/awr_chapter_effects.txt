@@ -194,3 +194,21 @@ awr_victory_effect = {
 awr_mathilde_chapter_4_complete_effect = {
 	awr_finale_complete_effect = { TYPE = awr_story_mathilde CHAPTER = 4 }
 }
+
+
+# ===== Nikephoros =====
+# Scope: Geschichte. Familienmachtwertung des Hauses für den Balken (Vanilla-Wert house_power_score).
+awr_story_nikephoros_update_display_effect = {
+	if = {
+		limit = { exists = story_owner.house }
+		set_variable = { name = awr_house_power value = story_owner.house.house_power_score }
+	}
+	else = {
+		set_variable = { name = awr_house_power value = 0 }
+	}
+}
+
+# Kapitel I. Scope: Besitzer (Nikephoros oder sein Erbe)
+awr_nikephoros_chapter_1_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_nikephoros CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.21 TOAST = awr_chapter_toast_nikephoros_1 PRESTIGE = 300 }
+}

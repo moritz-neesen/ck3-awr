@@ -67,3 +67,31 @@ AwrMathildeChapterGoal = {
 		localization_key = awr_chapter_info_unknown
 	}
 }
+
+
+AwrNikephorosChapterGoal = {
+	type = character
+	# Kapitel I: Status zur Familie
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 1 }
+			awr_nikephoros_chapter_1_goal_trigger = yes
+		}
+		localization_key = awr_nikephoros_chapter_1_info_ok
+	}
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 1 }
+			awr_nikephoros_house_power_enough_trigger = yes
+		}
+		localization_key = awr_nikephoros_chapter_1_info_top5
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 1 } }
+		localization_key = awr_nikephoros_chapter_1_info_low
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_chapter_info_unknown
+	}
+}
