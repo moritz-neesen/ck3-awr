@@ -7,7 +7,7 @@
  AWR_STORY_POI_POINTS:0 "Wonders of the World Seen"
  AWR_STORY_POI_POINTS_TT:0 "Each [awr_wonder|E] you see counts once. [awr_great_wonders|E] count double."
 
- awr_aurora_chapter_1_info:0 "#T Chapter I · Wandering the World#!\nTravel the world and see its [awr_wonders|E]: #V 50#!. [awr_great_wonders|E] count double.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_aurora_chapter_1_info:0 "#T Chapter I · Wandering the World#!\nTravel the world and see its [awr_wonders|E]: #V 50#!. [awr_great_wonders|E] count double.\n\n#weak If the goal stays fulfilled for 60 days, the chapter ends by itself.#!"
  awr_chapter_info_unknown:0 "The story continues …"
 
  awr_aurora_chapter_1_decision:0 "Chapter I: Wandering the World"
@@ -27,11 +27,11 @@
  AWR_STORY_HEIR:0 "Your Primary Heir"
  AWR_STORY_POPE:0 "The Holy Father"
 
- awr_mathilde_chapter_1_info:0 "#T Chapter I · The Heiress#!\nSecure the [succession|E]: your [primary_heir|E] must belong to your own [dynasty|E]. This needs a [matrilineal|E] [marriage|E].\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_mathilde_chapter_1_info:0 "#T Chapter I · The Heiress#!\nSecure the [succession|E]: your [primary_heir|E] must belong to your own [dynasty|E]. This needs a [matrilineal|E] [marriage|E].\n\n#weak If the goal stays fulfilled for 60 days, the chapter ends by itself.#!"
  awr_mathilde_chapter_1_info_ok:0 "$awr_mathilde_chapter_1_info$\n\n@check_icon! #P Your [primary_heir|E] belongs to your [dynasty|E].#!"
  awr_mathilde_chapter_1_info_no_heir:0 "$awr_mathilde_chapter_1_info$\n\n@warning_icon! #X You have no [primary_heir|E].#!"
  awr_mathilde_chapter_1_info_warn:0 "$awr_mathilde_chapter_1_info$\n\n@warning_icon! #X Your [primary_heir|E] does not belong to your [dynasty|E]!#!"
- awr_mathilde_chapter_2_info:0 "#T Chapter II · Canossa#!\nMake the [head_of_faith|E] your [external_clerical_puppet|E].\nIf the [head_of_faith|E] is another player, a [strong_hook|E] on him is enough, or he is your [friend|E] or [lover|E].\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_mathilde_chapter_2_info:0 "#T Chapter II · Canossa#!\nMake the [head_of_faith|E] your [external_clerical_puppet|E].\nIf the [head_of_faith|E] is another player, a [strong_hook|E] on him is enough, or he is your [friend|E] or [lover|E].\n\n#weak If the goal stays fulfilled for 60 days, the chapter ends by itself.#!"
  awr_mathilde_chapter_3_info:0 "#T Chapter III · Italia#!\nHold the [empire|E] #V [GetTitleByKey('e_italy').GetName]#! and unify Italy with the [decision|E] #V $unify_italian_empire_decision$#!.\nIf someone has already restored the #V [GetTitleByKey('h_roman_empire').GetName]#!, this path is closed. Then you complete the chapter by becoming Empress of the #V [GetTitleByKey('h_roman_empire').GetName]#! yourself."
  awr_mathilde_chapter_4_info:0 "#T Chapter IV · Finale: Omnes viae Romam ducunt#!\nBecome Empress of the #V [GetTitleByKey('h_roman_empire').GetName]#! and hold the city of #V Rome#! in your [realm|E], ten years without a break. No matter who restored the empire: you can also conquer or inherit it. And others can take it from you.\n\nYou always complete the finale yourself. Whoever does it first wins the game."
 
@@ -83,8 +83,8 @@
  awr_finale_hold_tt:0 "The goal has been fulfilled without a break for #V 10#! years"
 
  # Aurora, chapters II–V
- awr_aurora_chapter_2_info:0 "#T Chapter II · An Army to My Name#!\nRaise an army: your [Concept('army','armies')|E] need a strength of #V 4000#!. The [decision|E] #V Become a Great Conqueror#! asks for the same.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
- awr_aurora_chapter_3_info:0 "#T Chapter III · The Throne of Grass#!\nBecome a #V Great Conqueror#! and conquer a [kingdom|E] in [the_great_steppe|E].\nTip: if you take the land of a [nomad|E], you take on their way of life.\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
+ awr_aurora_chapter_2_info:0 "#T Chapter II · An Army to My Name#!\nRaise an army: your [Concept('army','armies')|E] need a strength of #V 4000#!. The [decision|E] #V Become a Great Conqueror#! asks for the same.\n\n#weak If the goal stays fulfilled for 60 days, the chapter ends by itself.#!"
+ awr_aurora_chapter_3_info:0 "#T Chapter III · The Throne of Grass#!\nBecome a #V Great Conqueror#! and conquer a [kingdom|E] in [the_great_steppe|E].\nTip: if you take the land of a [nomad|E], you take on their way of life.\n\n#weak If the goal stays fulfilled for 60 days, the chapter ends by itself.#!"
  awr_aurora_chapter_4_info:0 "#T Chapter IV · Now they bow to me#!\nBecome the mistress of [the_great_steppe|E] with the [decision|E] #V $mpo_become_greatest_of_khans_decision$#!.\n\nThe chapter ends as soon as the steppe calls you so."
  awr_aurora_chapter_5_info:0 "#T Chapter V · Finale: Pax Mundi#!\n#V $mpo_gok_world_conquest_decision$#! and hold the cities of #V Rome#! and #V [GetTitleByKey('c_napoli').GetName]#! in your [realm|E], ten years without a break. Others can take them from you.\n\nYou always complete the finale yourself. Whoever does it first wins the game."
 
@@ -141,10 +141,11 @@
  AWR_STORY_HOUSE_POWER:0 "Powerful Family Rating"
  AWR_STORY_HOUSE_POWER_TT:0 "The [powerful_family_rating|E] of your house. From [GetDefine('NHouse','POWERFUL_HOUSE_MINIMUM_POWER')|V0] it can become a [powerful_family|E], if it is among the [GetDefine('NHouse','POWERFUL_HOUSE_MAX_COUNT')|V0] strongest [noble_families|E] of the realm."
 
- awr_nikephoros_chapter_1_info:0 "#T Chapter I · The House of Botaneiates#!\nMake your house a [powerful_family|E]. This needs a [powerful_family_rating|E] of [GetDefine('NHouse','POWERFUL_HOUSE_MINIMUM_POWER')|V0] and a place among the [GetDefine('NHouse','POWERFUL_HOUSE_MAX_COUNT')|V0] strongest [noble_families|E].\n\nHow the rating rises:\n$BULLET_WITH_TAB$#V Each#! [governorship|E] held by your family: #V +40%#! on everything. Help relatives with [influence|E] and #V $request_governorship_interaction$#!.\n$BULLET_WITH_TAB$A seat on the emperor's [council|E]: #V +15#!\n$BULLET_WITH_TAB$A #V "+M+"#! in your [estate|E]: #V +10#! to #V +60#!\n$BULLET_WITH_TAB$Your [influence_level|E]: #V +5#! per level\n$BULLET_WITH_TAB$The [perk|E] #V Heart of the Family#!: #V +10#!\n$BULLET_WITH_TAB$Each member of your house in the realm: #V +3#!\n\nIf the goal stays fulfilled for #V 60#! days, the chapter ends by itself."
- awr_nikephoros_chapter_1_info_ok:0 "$awr_nikephoros_chapter_1_info$\n\n@check_icon! #P Your house is a [powerful_family|E].#!"
- awr_nikephoros_chapter_1_info_top5:0 "$awr_nikephoros_chapter_1_info$\n\n@warning_icon! #X Your rating is high enough, but [GetDefine('NHouse','POWERFUL_HOUSE_MAX_COUNT')|V0] other families are stronger.#!"
- awr_nikephoros_chapter_1_info_low:0 "$awr_nikephoros_chapter_1_info$\n\n@warning_icon! #X Your [powerful_family_rating|E] is below [GetDefine('NHouse','POWERFUL_HOUSE_MINIMUM_POWER')|V0].#!"
+ awr_nikephoros_chapter_1_head:0 "#T Chapter I · The House of Botaneiates#!"
+ awr_nikephoros_chapter_1_info:0 "Make your house a [powerful_family|E]. This needs a [powerful_family_rating|E] of at least #V [GetDefine('NHouse','POWERFUL_HOUSE_MINIMUM_POWER')|V0]#! and a place among the #V [GetDefine('NHouse','POWERFUL_HOUSE_MAX_COUNT')|V0]#! strongest [noble_families|E].\n\n#bold How the rating rises#!\n$BULLET_WITH_TAB$#P +40%#! per [governorship|E] held by your family #weak ($request_governorship_interaction$, [influence|E])#!\n$BULLET_WITH_TAB$#P +15#! per family member on the emperor's [council|E]\n$BULLET_WITH_TAB$#P +10 to +60#! for a $market_01_domicile_building$ in your [estate|E]\n$BULLET_WITH_TAB$#P +5#! per [influence_level|E]\n$BULLET_WITH_TAB$#P +10#! from the [perk|E] #high Heart of the Family#!\n$BULLET_WITH_TAB$#P +3#! per member of your house in the realm\n\n#weak If the goal stays fulfilled for 60 days, the chapter ends by itself.#!"
+ awr_nikephoros_chapter_1_info_ok:0 "$awr_nikephoros_chapter_1_head$\n@check_icon! #P Your house is a [powerful_family|E].#!\n\n$awr_nikephoros_chapter_1_info$"
+ awr_nikephoros_chapter_1_info_top5:0 "$awr_nikephoros_chapter_1_head$\n@warning_icon! #X Your rating is high enough, but [GetDefine('NHouse','POWERFUL_HOUSE_MAX_COUNT')|V0] other families are stronger.#!\n\n$awr_nikephoros_chapter_1_info$"
+ awr_nikephoros_chapter_1_info_low:0 "$awr_nikephoros_chapter_1_head$\n@warning_icon! #X Your [powerful_family_rating|E] is below [GetDefine('NHouse','POWERFUL_HOUSE_MINIMUM_POWER')|V0].#!\n\n$awr_nikephoros_chapter_1_info$"
 
  awr_nikephoros_chapter_1_decision:0 "Chapter I: The House of Botaneiates"
  awr_nikephoros_chapter_1_decision_desc:0 "The purple does not go to the bravest, but to the one with the most people behind him. Before I reach for the throne, my house must be one that nobody in Constantinople can ignore."
