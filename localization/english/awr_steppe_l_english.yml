@@ -1,0 +1,39 @@
+﻿l_english:
+ # Steppe romance (events/awr_steppe_events.txt)
+ awr_steppe.1.t:0 "A Rider of the Steppe"
+ awr_steppe.1.desc:0 "The grass reaches to the stirrups, and the sky is wider than any sea. The riders here live in the saddle, their children ride before they walk.\n\nOne of them has ridden beside our column since we crossed the ford. [awr_rider.GetFirstName] is his name, as old as I am. He laughs at our horses, and then he shows me how to pick an arrow off the ground at full gallop.\n\nHe does not ask my name, nor my god. He only asks how far we still want to go."
+ awr_steppe.1.a:0 "“Ride with us for a while.”"
+
+ awr_steppe.2.t:0 "Words in the Grass"
+ awr_steppe.2.desc:0 "In the evening at the fire, [awr_rider.GetFirstName] points at things and says their names: horse, fire, sky, wind. I repeat them, and he laughs when I stress them wrong.\n\nHe knows the steppe as I knew the alleys of Naples. If I want to understand these people, I must first learn their [language|E]."
+ awr_steppe.2.a:0 "“Again. Slower.”"
+
+ awr_steppe.3.t:0 "The Language of the Grass"
+ awr_steppe.3.desc:0 "Today I argued with an old herdsman about the weather, and he did not notice that I am a stranger.\n\n[awr_rider.GetFirstName] watched and grinned. Now I understand what they say, and also what they do not say. The steppe is not an empty land. It is a realm without walls."
+ awr_steppe.3.a:0 "“Teach me how you live.”"
+
+ awr_steppe.4.t:0 "Too Many Words"
+ awr_steppe.4.desc:0 "The words will not stay. What I learn in the evening is gone in the morning, and [awr_rider.GetFirstName] laughs when I call the horse a pot.\n\nMaybe later, when we ride less and sit more."
+ awr_steppe.4.a:0 "“We will try again.”"
+
+ awr_steppe.5.t:0 "After the Battle"
+ awr_steppe.5.desc:0 "We have won. In the melee [awr_rider.GetFirstName] was always at my side, and when my horse fell, he stood over me until the others came. He paid for it: a cut across his arm.\n\nNow we sit at the fire, and I bind his wound. He looks at me and says nothing. The others are long asleep."
+ awr_steppe.5.a:0 "I stay until the fire dies."
+ awr_steppe.5.b:0 "“You are my best friend. Let it stay that way.”"
+
+ awr_steppe.6.t:0 "A Bond Under the Sky"
+ awr_steppe.6.desc:0 "[awr_rider.GetFirstName] stands before my tent with a horse on a rein, as is the custom of his people.\n\nA prince would be a wiser choice, say the old men of my father. But no prince has ridden with me through the steppe. If I take him, then so that our children carry my name: a [matrilineal|E] [marriage|E]."
+ awr_steppe.6.a:0 "“Yes. Under this sky and before these witnesses.”"
+ awr_steppe.6.b:0 "“Not yet. Ask me again when the grass is green.”"
+
+ awr_steppe.7.t:0 "The Bow in the Cradle"
+ awr_steppe.7.desc:0 "Our child sleeps, still red and wrinkled. [awr_rider.GetFirstName] kneels beside the cradle and lays a small bow in it: his father's bow, he says, and his father's father's.\n\nI think of the harbour of Naples, of the girl without land. She did not know that out there, beyond all the mountains, someone was waiting for her."
+ awr_steppe.7.a:0 "“My heart rides with you.”"
+
+ awr_lover_steppe_battle:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] became lovers at the campfire in the night after a won [battle|E]."
+ awr_friend_steppe_battle:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] fought side by side and have been friends ever since."
+ awr_soulmate_steppe_bow:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] became soulmates when he laid his bow in the cradle of their first child."
+
+ awr_nomadic_fascination_modifier:0 "Fascination of the Steppe"
+ awr_nomadic_fascination_modifier_desc:0 "I want to speak this language."
+ awr_steppe_bond_opinion:0 "Companion from the Steppe"

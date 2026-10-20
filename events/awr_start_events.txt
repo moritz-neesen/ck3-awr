@@ -142,30 +142,6 @@ awr_start.10 = {
 	}
 }
 
-# awr_start.11 – Fasziniert vom Steppenvolk (erster Aufenthalt in einer Nomaden-Grafschaft)
-awr_start.11 = {
-	type = character_event
-	title = awr_start.11.t
-	desc = awr_start.11.desc
-	theme = travel
-	left_portrait = {
-		character = root
-		animation = admiration
-	}
-	right_portrait = {
-		character = root.location.county.holder
-		animation = personality_honorable
-	}
-
-	trigger = { character:awr_aurora ?= this }
-
-	option = {
-		name = awr_start.11.a
-		add_trait = nomadic_philosophy
-		awr_log_effect = { MSG = "Way of the Nomad erhalten" }
-	}
-}
-
 # awr_start.20 – POI-Puls für die junge Aurora (versteckt, alle 2 Tage bis 16)
 # on_travel_plan_movement feuert nur für Erwachsene; als Kind prüfen wir unterwegs selbst.
 awr_start.20 = {
@@ -190,7 +166,7 @@ awr_start.20 = {
 				location.county.holder ?= { government_has_flag = government_is_nomadic }
 			}
 			add_character_flag = awr_met_the_steppe
-			trigger_event = awr_start.11
+			trigger_event = awr_steppe.1
 		}
 		trigger_event = { id = awr_start.20 days = 2 }
 	}

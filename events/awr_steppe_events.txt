@@ -1,0 +1,263 @@
+﻿# Alle Wege führen nach Rom – Steppen-Romanze (Aurora und der junge Steppenreiter)
+# Kette:
+#   .1 Erster Aufenthalt in einer Nomaden-Grafschaft (awr_nomad_check_on_action): Begegnung, er schließt sich an
+#   .2 21–35 Tage später: verstärktes Sprach-Komplott gegen ihn (awr_nomadic_fascination_modifier)
+#   .3 Komplott gelungen (learn_language_success): Weg der Nomaden
+#   .4 Komplott gescheitert (learn_language_failure): neuer Versuch
+#   .5 Gewonnene Schlacht, er kämpft mit (on_combat_end_winner), beide ab 18: Liebhaber
+#   .6 30–60 Tage später: Hochzeit (matrilinear)
+#   .7 Erstes gemeinsames Kind (on_birth_mother): Seelengefährten
+# Bedingungen: common/scripted_triggers/awr_steppe_triggers.txt, Effekte: awr_steppe_effects.txt
+namespace = awr_steppe
+
+# .1 – Ein Reiter der Steppe
+awr_steppe.1 = {
+	type = character_event
+	title = awr_steppe.1.t
+	desc = awr_steppe.1.desc
+	theme = travel
+	override_background = { reference = mpo_travel_steppe }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = personality_bold
+	}
+
+	trigger = { character:awr_aurora ?= this }
+
+	immediate = {
+		awr_steppe_create_rider_effect = yes
+	}
+
+	option = {
+		name = awr_steppe.1.a # "Reite eine Weile mit uns."
+		trigger_event = { id = awr_steppe.2 days = { 21 35 } }
+		awr_log_effect = { MSG = "awr_steppe.1: Reiter schließt sich an, awr_steppe.2 in 21-35 Tagen" }
+	}
+}
+
+# .2 – Worte im Gras
+awr_steppe.2 = {
+	type = character_event
+	title = awr_steppe.2.t
+	desc = awr_steppe.2.desc
+	theme = learning
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = happiness
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		awr_steppe_rider_present_trigger = yes
+		NOT = { has_character_flag = awr_steppe_language_done }
+	}
+
+	immediate = {
+		var:awr_steppe_rider = { save_scope_as = awr_rider }
+	}
+
+	option = {
+		name = awr_steppe.2.a
+		awr_steppe_start_language_effect = yes
+	}
+}
+
+# .3 – Komplott gelungen: Weg der Nomaden
+awr_steppe.3 = {
+	type = character_event
+	title = awr_steppe.3.t
+	desc = awr_steppe.3.desc
+	theme = travel
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = laugh
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_steppe_language_done }
+	}
+
+	immediate = {
+		add_character_flag = awr_steppe_language_done
+		var:awr_steppe_rider ?= { save_scope_as = awr_rider }
+	}
+
+	option = {
+		name = awr_steppe.3.a
+		if = {
+			limit = { NOT = { has_trait = nomadic_philosophy } }
+			add_trait = nomadic_philosophy
+		}
+		awr_log_effect = { MSG = "awr_steppe.3: Weg der Nomaden erhalten" }
+	}
+}
+
+# .4 – Komplott gescheitert: neuer Versuch nach der Wartezeit des Komplotts (2 Monate)
+awr_steppe.4 = {
+	type = character_event
+	title = awr_steppe.4.t
+	desc = awr_steppe.4.desc
+	theme = learning
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = laugh
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		awr_steppe_rider_present_trigger = yes
+	}
+
+	immediate = {
+		var:awr_steppe_rider = { save_scope_as = awr_rider }
+	}
+
+	option = {
+		name = awr_steppe.4.a
+		trigger_event = { id = awr_steppe.2 days = 61 }
+	}
+}
+
+# .5 – Nach der Schlacht: Liebhaber (beide ab 18)
+awr_steppe.5 = {
+	type = character_event
+	title = awr_steppe.5.t
+	desc = awr_steppe.5.desc
+	theme = martial
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = pain
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		age >= 18
+		awr_steppe_rider_present_trigger = yes
+		var:awr_steppe_rider = { age >= 18 }
+	}
+
+	immediate = {
+		var:awr_steppe_rider = { save_scope_as = awr_rider }
+	}
+
+	option = { # Liebhaber
+		name = awr_steppe.5.a
+		set_relation_lover = {
+			target = scope:awr_rider
+			reason = awr_lover_steppe_battle
+		}
+		trigger_event = { id = awr_steppe.6 days = { 30 60 } }
+		awr_log_effect = { MSG = "awr_steppe.5: Liebhaber, awr_steppe.6 in 30-60 Tagen" }
+	}
+
+	option = { # Freund, die Romanze endet hier
+		name = awr_steppe.5.b
+		set_relation_friend = {
+			target = scope:awr_rider
+			reason = awr_friend_steppe_battle
+		}
+		awr_log_effect = { MSG = "awr_steppe.5: nur Freund, Romanze endet" }
+	}
+}
+
+# .6 – Hochzeit (matrilinear), sonst neuer Versuch nach einem Jahr
+awr_steppe.6 = {
+	type = character_event
+	title = awr_steppe.6.t
+	desc = awr_steppe.6.desc
+	theme = marriage
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = love
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = love
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		is_married = no
+		awr_steppe_rider_present_trigger = yes
+		has_relation_lover = var:awr_steppe_rider
+		var:awr_steppe_rider = { is_married = no }
+	}
+
+	immediate = {
+		var:awr_steppe_rider = { save_scope_as = awr_rider }
+	}
+
+	option = { # Hochzeit
+		name = awr_steppe.6.a
+		marry_matrilineal = scope:awr_rider
+		awr_log_effect = { MSG = "awr_steppe.6: matrilineare Hochzeit mit dem Reiter" }
+	}
+
+	option = { # Noch nicht
+		name = awr_steppe.6.b
+		trigger_event = { id = awr_steppe.6 days = 365 }
+	}
+}
+
+# .7 – Der Bogen in der Wiege: Seelengefährten
+awr_steppe.7 = {
+	type = character_event
+	title = awr_steppe.7.t
+	desc = awr_steppe.7.desc
+	theme = family
+	override_background = { reference = bp2_nursery }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = admiration
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		awr_steppe_rider_present_trigger = yes
+		is_spouse_of = var:awr_steppe_rider
+		NOT = { has_relation_soulmate = var:awr_steppe_rider }
+	}
+
+	immediate = {
+		var:awr_steppe_rider = { save_scope_as = awr_rider }
+	}
+
+	option = {
+		name = awr_steppe.7.a
+		set_relation_soulmate = {
+			target = scope:awr_rider
+			reason = awr_soulmate_steppe_bow
+		}
+		awr_log_effect = { MSG = "awr_steppe.7: Seelengefährten" }
+	}
+}

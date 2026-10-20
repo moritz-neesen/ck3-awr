@@ -79,8 +79,8 @@ awr_nomad_check_on_action = {
 	}
 	effect = {
 		add_character_flag = awr_met_the_steppe
-		awr_log_effect = { MSG = "Erste Nomaden-Grafschaft (Reise), awr_start.11" }
-		trigger_event = awr_start.11
+		awr_log_effect = { MSG = "Erste Nomaden-Grafschaft (Reise), awr_steppe.1" }
+		trigger_event = awr_steppe.1 # Steppen-Romanze, Teil 1
 	}
 }
 
@@ -88,4 +88,70 @@ awr_nomad_check_on_action = {
 awr_poi_on_action = {
 	trigger = { character:awr_aurora ?= this }
 	effect = { awr_poi_tracker_effect = yes }
+}
+
+# ===== Steppen-Romanze (events/awr_steppe_events.txt) =====
+# Sprach-Komplott gegen den Reiter gelungen / gescheitert (Vanilla: learn_language_scheme.txt)
+learn_language_success = {
+	on_actions = { awr_steppe_language_success }
+}
+learn_language_failure = {
+	on_actions = { awr_steppe_language_failure }
+}
+awr_steppe_language_success = {
+	trigger = {
+		character:awr_aurora ?= this
+		scope:target ?= { has_character_flag = awr_steppe_rider }
+	}
+	effect = {
+		trigger_event = awr_steppe.3
+	}
+}
+awr_steppe_language_failure = {
+	trigger = {
+		character:awr_aurora ?= this
+		scope:target ?= { has_character_flag = awr_steppe_rider }
+	}
+	effect = {
+		trigger_event = awr_steppe.4
+	}
+}
+
+# Gewonnene Schlacht mit dem Reiter an ihrer Seite -> Liebhaber (awr_steppe.5). Root = siegreiche Seite
+on_combat_end_winner = {
+	on_actions = { awr_steppe_battle_won }
+}
+awr_steppe_battle_won = {
+	trigger = {
+		any_side_commander = { this = character:awr_aurora }
+		character:awr_aurora = { awr_steppe_lover_ready_trigger = yes }
+		OR = {
+			any_side_knight = { has_character_flag = awr_steppe_rider }
+			any_side_commander = { has_character_flag = awr_steppe_rider }
+		}
+	}
+	effect = {
+		character:awr_aurora = {
+			add_character_flag = awr_steppe_lover_done
+			trigger_event = { id = awr_steppe.5 days = 1 }
+		}
+	}
+}
+
+# Erstes gemeinsames Kind -> Seelengefährten (awr_steppe.7). Root = Mutter
+on_birth_mother = {
+	on_actions = { awr_steppe_first_child }
+}
+awr_steppe_first_child = {
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_steppe_soulmate_done }
+		exists = var:awr_steppe_rider
+		scope:real_father ?= var:awr_steppe_rider
+		is_spouse_of = var:awr_steppe_rider
+	}
+	effect = {
+		add_character_flag = awr_steppe_soulmate_done
+		trigger_event = { id = awr_steppe.7 days = 7 }
+	}
 }

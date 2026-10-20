@@ -1,0 +1,39 @@
+﻿l_german:
+ # Steppen-Romanze (events/awr_steppe_events.txt)
+ awr_steppe.1.t:0 "Ein Reiter der Steppe"
+ awr_steppe.1.desc:0 "Das Gras reicht bis an die Steigbügel, und der Himmel ist größer als jedes Meer. Die Reiter hier leben im Sattel, ihre Kinder reiten, bevor sie laufen.\n\nEiner von ihnen reitet neben unserem Zug her, seit wir die Furt überquert haben. [awr_rider.GetFirstName] heißt er, so alt wie ich. Er lacht über unsere Pferde, und dann zeigt er mir, wie man im Galopp einen Pfeil vom Boden aufhebt.\n\nEr fragt nicht nach meinem Namen und nicht nach meinem Gott. Er fragt nur, wie weit wir noch wollen."
+ awr_steppe.1.a:0 "»Reite eine Weile mit uns.«"
+
+ awr_steppe.2.t:0 "Worte im Gras"
+ awr_steppe.2.desc:0 "Abends am Feuer zeigt [awr_rider.GetFirstName] auf die Dinge und nennt ihre Namen: Pferd, Feuer, Himmel, Wind. Ich spreche sie nach, und er lacht, wenn ich sie falsch betone.\n\nEr kennt die Steppe, wie ich die Gassen von Neapel kannte. Wenn ich diese Menschen verstehen will, muss ich zuerst ihre [language|E] lernen."
+ awr_steppe.2.a:0 "»Noch einmal. Langsamer.«"
+
+ awr_steppe.3.t:0 "Die Sprache des Grases"
+ awr_steppe.3.desc:0 "Heute habe ich mit einem alten Hirten über das Wetter gestritten, und er hat nicht gemerkt, dass ich eine Fremde bin.\n\n[awr_rider.GetFirstName] hat zugesehen und gegrinst. Ich verstehe jetzt, was sie sagen, und auch, was sie nicht sagen. Die Steppe ist kein leeres Land. Sie ist ein Reich ohne Mauern."
+ awr_steppe.3.a:0 "»Lehrt mich, wie ihr lebt.«"
+
+ awr_steppe.4.t:0 "Zu viele Worte"
+ awr_steppe.4.desc:0 "Die Wörter wollen nicht bleiben. Was ich am Abend gelernt habe, ist am Morgen fort, und [awr_rider.GetFirstName] lacht, wenn ich das Pferd einen Topf nenne.\n\nVielleicht später, wenn wir weniger reiten und mehr sitzen."
+ awr_steppe.4.a:0 "»Wir versuchen es wieder.«"
+
+ awr_steppe.5.t:0 "Nach der Schlacht"
+ awr_steppe.5.desc:0 "Wir haben gesiegt. Im Getümmel war [awr_rider.GetFirstName] immer an meiner Seite, und als mein Pferd stürzte, stand er über mir, bis die anderen kamen. Er hat dafür bezahlt: ein Schnitt quer über den Arm.\n\nJetzt sitzen wir am Feuer, und ich verbinde ihm die Wunde. Er sieht mich an und sagt nichts. Die anderen schlafen längst."
+ awr_steppe.5.a:0 "Ich bleibe, bis das Feuer erlischt."
+ awr_steppe.5.b:0 "»Du bist mein bester Freund. Lass es dabei.«"
+
+ awr_steppe.6.t:0 "Ein Bund unter dem Himmel"
+ awr_steppe.6.desc:0 "[awr_rider.GetFirstName] steht vor meinem Zelt, mit einem Pferd am Zügel, wie es bei seinem Volk der Brauch ist.\n\nEin Fürst wäre eine klügere Wahl, sagen die alten Männer meines Vaters. Aber kein Fürst ist mit mir durch die Steppe geritten. Wenn ich ihn nehme, dann so, dass unsere Kinder meinen Namen tragen: eine [Concept('matrilineal','matrilineare')|E] [marriage|E]."
+ awr_steppe.6.a:0 "»Ja. Unter diesem Himmel und vor diesen Zeugen.«"
+ awr_steppe.6.b:0 "»Noch nicht. Frag mich wieder, wenn das Gras grün ist.«"
+
+ awr_steppe.7.t:0 "Der Bogen in der Wiege"
+ awr_steppe.7.desc:0 "Unser Kind schläft, noch rot und runzlig. [awr_rider.GetFirstName] kniet neben der Wiege und legt einen kleinen Bogen hinein: den Bogen seines Vaters, sagt er, und dessen Vaters.\n\nIch denke an den Hafen von Neapel, an das Mädchen ohne Land. Es hat nicht gewusst, dass es dort draußen, hinter allen Bergen, jemanden gibt, der auf es wartet."
+ awr_steppe.7.a:0 "»Mein Herz reitet mit dir.«"
+
+ awr_lover_steppe_battle:0 "[CHARACTER.GetShortUIName|U] und [TARGET_CHARACTER.GetShortUIName] wurden in der Nacht nach einer gewonnenen [battle|E] am Lagerfeuer ein Liebespaar."
+ awr_friend_steppe_battle:0 "[CHARACTER.GetShortUIName|U] und [TARGET_CHARACTER.GetShortUIName] haben Seite an Seite gekämpft und sind seither Freunde."
+ awr_soulmate_steppe_bow:0 "[CHARACTER.GetShortUIName|U] und [TARGET_CHARACTER.GetShortUIName] wurden Seelengefährten, als er seinen Bogen in die Wiege ihres ersten Kindes legte."
+
+ awr_nomadic_fascination_modifier:0 "Faszination der Steppe"
+ awr_nomadic_fascination_modifier_desc:0 "Diese Sprache will ich können."
+ awr_steppe_bond_opinion:0 "Gefährte aus der Steppe"

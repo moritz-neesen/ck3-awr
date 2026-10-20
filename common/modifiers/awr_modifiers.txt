@@ -1,0 +1,8 @@
+﻿# Alle Wege führen nach Rom – eigene Modifier
+
+# Steppen-Romanze, Event awr_steppe.2: verstärkt Auroras Sprach-Komplott gegen den Steppenreiter
+awr_nomadic_fascination_modifier = {
+	icon = learning_positive
+	scheme_success_chance = 30
+	scheme_phase_duration = major_scheme_phase_duration_bonus_value # -40 Tage je Phase
+}

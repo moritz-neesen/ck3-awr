@@ -1,0 +1,27 @@
+﻿# Alle Wege führen nach Rom – Steppen-Romanze (Aurora und der Reiter)
+# Der Reiter: Variable awr_steppe_rider auf Aurora, Flag awr_steppe_rider auf ihm.
+# Romanze (Liebhaber, Hochzeit, Seelengefährten) erst, wenn beide mindestens 18 sind.
+
+# Scope: Aurora. Lebt der Reiter noch und ist bei ihr?
+awr_steppe_rider_present_trigger = {
+	exists = var:awr_steppe_rider
+	var:awr_steppe_rider = {
+		is_alive = yes
+		is_imprisoned = no
+	}
+}
+
+# Scope: Aurora. Bereit für das Liebhaber-Event (awr_steppe.5)?
+awr_steppe_lover_ready_trigger = {
+	is_ai = no
+	is_alive = yes
+	age >= 18
+	has_character_flag = awr_steppe_language_done
+	NOT = { has_character_flag = awr_steppe_lover_done }
+	awr_steppe_rider_present_trigger = yes
+	var:awr_steppe_rider = {
+		age >= 18
+		NOT = { has_relation_lover = root }
+		NOT = { is_spouse_of = root }
+	}
+}

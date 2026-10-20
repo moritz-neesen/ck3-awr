@@ -3,3 +3,8 @@
 awr_old_loyalty_opinion = {
 	opinion = 20
 }
+
+# Steppen-Romanze: Der Reiter und Aurora
+awr_steppe_bond_opinion = {
+	opinion = 25
+}
