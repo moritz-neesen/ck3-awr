@@ -71,3 +71,32 @@ Emperor must not be at war, no active diarchy.
 `candidate_score, influence, investment_cap, governor, governorship, governor_efficiency, noble_family,
 powerful_family, dominant_family, estate, co_emperor, appointment, military_career, civilian_career, theme,
 admin_confirmation, scheme, claim, liege, title, realm, decision`
+
+## 6. Powerful family rating (house_power_score)
+Source: `common/script_values/07_ep3_values.txt` (`house_power_score`, scope = house), defines `NHouse`.
+- Powerful: rating ≥ **40** (`POWERFUL_HOUSE_MINIMUM_POWER`) **and** among the top **5** noble families of the realm
+  (`POWERFUL_HOUSE_MAX_COUNT`, the emperor's house does not count and is always powerful).
+- Dominant: controls a large part of the realm (`dominant_family_threshold_value = 0.25`).
+
+| Part | Value |
+|---|---|
+| Each house member in the realm | +3 |
+| House head's influence level | +5 per level |
+| Each house member on the emperor's council | +15 |
+| House member is Favored Minister (court position) | +10 |
+| House head does not follow the state rite | −25 |
+| Estate building **Market** level 1–6 (`market_01`…`market_06`) | +10 … +60 |
+| Estate building temple crypt 6 (catacombs) | + per dynasty prestige level |
+| Estate located in the imperial capital (Constantinople) | +10 |
+| House head has the **imperial** theme administration (`admin_theme_imperial`) | +10 |
+| Perk **Heart of the Family** (`familial_familiar_perk`, diplomacy, Family tree) | +10 |
+| Dynasty legacy "Power is a Ladder" (administrative legacy 3) | +15 |
+| Mass arrests (decision) | −15 |
+| Leads a confederation | +10 per member house |
+| **Multiplier:** each governorship held by a house member | × (1 + 0.4 per governorship) |
+| Imperial house | +100 (after the multiplier) |
+| Status challenged by others | − 5 % per challenge |
+| Lowborn | −100 |
+
+Main levers for Nikephoros: more governorships for house members (multiplier), council seat (+15), market in the estate,
+influence level, the perk, family members in the realm (marriages, children).
