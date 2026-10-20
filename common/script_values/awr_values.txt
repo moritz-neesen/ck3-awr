@@ -1,0 +1,65 @@
+﻿# Alle Wege führen nach Rom – eigene Script-Werte
+
+# ===== Aufschlüsselung der Familienmachtwertung (für den Balken in Nikephoros' Geschichte) =====
+# Nachbau der Hauptposten aus Vanillas house_power_score (common/script_values/07_ep3_values.txt, 1.20.1.1).
+# Scope: Haus. Die Gesamtzahl kommt immer direkt von Vanilla; diese Posten dienen nur der Anzeige.
+# Nach Patches mit Vanilla vergleichen.
+
+# Lebende Hausmitglieder: +3 je Mitglied
+awr_hp_members_value = {
+	value = 0
+	every_house_member = { add = 3 }
+}
+
+# Einflussstufe des Hausoberhaupts: +5 je Stufe (nicht bei Verdienst-Regierungen)
+awr_hp_influence_value = {
+	value = 0
+	if = {
+		limit = {
+			exists = house_head
+			house_head = {
+				NOT = { government_has_flag = government_has_merit }
+				influence_level >= 1
+			}
+		}
+		add = {
+			value = house_head.influence_level
+			multiply = 5
+		}
+	}
+}
+
+# Hausmitglieder im Rat des obersten Lehnsherrn: +15 je Mitglied
+awr_hp_council_value = {
+	value = 0
+	save_temporary_scope_as = awr_hp_house
+	if = {
+		limit = { exists = house_head.top_liege }
+		add = {
+			house_head.top_liege = {
+				every_councillor = {
+					limit = {
+						exists = house
+						house = scope:awr_hp_house
+					}
+					add = 15
+				}
+			}
+		}
+	}
+}
+
+# Statthaltertümer: Multiplikator-Anteil, +0,4 je Statthaltertum eines Hausmitglieds
+awr_hp_governorship_mult_value = {
+	value = 0
+	every_house_member = {
+		limit = {
+			is_landed = yes
+			government_has_mechanic = administrative
+			top_liege != this
+			highest_held_title_tier >= main_administrative_tier
+			house.house_head.top_liege ?= top_liege
+		}
+		add = 0.4
+	}
+}

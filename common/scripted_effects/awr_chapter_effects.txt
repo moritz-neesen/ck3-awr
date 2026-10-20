@@ -201,7 +201,45 @@ awr_mathilde_chapter_4_complete_effect = {
 awr_story_nikephoros_update_display_effect = {
 	if = {
 		limit = { exists = story_owner.house }
-		set_variable = { name = awr_house_power value = story_owner.house.house_power_score }
+		story_owner.house = {
+			save_temporary_scope_value_as = { name = awr_hp_total value = house_power_score }
+			save_temporary_scope_value_as = { name = awr_hp_members value = awr_hp_members_value }
+			save_temporary_scope_value_as = { name = awr_hp_influence value = awr_hp_influence_value }
+			save_temporary_scope_value_as = { name = awr_hp_council value = awr_hp_council_value }
+			save_temporary_scope_value_as = { name = awr_hp_mult value = awr_hp_governorship_mult_value }
+		}
+		set_variable = { name = awr_house_power value = scope:awr_hp_total }
+		set_variable = { name = awr_hp_members value = scope:awr_hp_members }
+		set_variable = { name = awr_hp_influence value = scope:awr_hp_influence }
+		set_variable = { name = awr_hp_council value = scope:awr_hp_council }
+		# Vanilla: Gesamt = Summe × (1 + 0,4 je Statthaltertum) (+ seltene Posten danach)
+		# Anteil Statthaltertümer = Gesamt − Gesamt / (1 + Multiplikator); Rest = alle übrigen Posten
+		set_variable = {
+			name = awr_hp_base
+			value = {
+				value = scope:awr_hp_total
+				divide = {
+					value = 1
+					add = scope:awr_hp_mult
+				}
+			}
+		}
+		set_variable = {
+			name = awr_hp_governorships
+			value = {
+				value = scope:awr_hp_total
+				subtract = var:awr_hp_base
+			}
+		}
+		set_variable = {
+			name = awr_hp_other
+			value = {
+				value = var:awr_hp_base
+				subtract = scope:awr_hp_members
+				subtract = scope:awr_hp_influence
+				subtract = scope:awr_hp_council
+			}
+		}
 	}
 	else = {
 		set_variable = { name = awr_house_power value = 0 }
