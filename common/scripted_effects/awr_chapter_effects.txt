@@ -248,33 +248,51 @@ awr_story_nikephoros_update_display_effect = {
 
 # Scope: Geschichte. Kapitel I, monatlich:
 #   Status mächtige Familie zählen (awr_powerful_months), bei Verlust auf 0.
-#   Erster Monat mit Status: Event awr_nikephoros.1 "Aufstieg".
-#   Ab 12 Monaten und bedroht (einmal je Amtszeit): Event awr_nikephoros.2 "Rising through the Ranks".
+#   awr_nikephoros.1 "Rising through the Ranks": erster Monat mit Status.
+#     Höchstens alle 5 Jahre (Variable awr_rise_cooldown), damit ein Wert, der um die Schwelle schwankt,
+#     das Event nicht ständig auslöst.
+#   awr_nikephoros.2 "Rivals never rest": Status seit mind. 12 Monaten UND seit mind. 2 Monaten am Stück bedroht
+#     (awr_threat_months), einmal je Phase als mächtige Familie (awr_rank_threat_fired),
+#     höchstens alle 3 Jahre (awr_threat_cooldown).
 #   36 Monate: Kapitel schließt ab (nur Spieler).
 awr_story_nikephoros_chapter_1_monthly_effect = {
 	if = {
 		limit = { story_owner = { awr_house_is_powerful_trigger = yes } }
 		change_variable = { name = awr_powerful_months add = 1 }
+		# Bedrohung zählen (Hysterese: erst nach 2 Monaten am Stück)
+		if = {
+			limit = { story_owner = { awr_nikephoros_rank_threatened_trigger = yes } }
+			change_variable = { name = awr_threat_months add = 1 }
+		}
+		else = {
+			set_variable = { name = awr_threat_months value = 0 }
+		}
+		# Rising through the Ranks
 		if = {
 			limit = {
 				var:awr_powerful_months = 1
+				NOT = { has_variable = awr_rise_cooldown }
 				story_owner = { is_ai = no }
 			}
+			set_variable = { name = awr_rise_cooldown value = yes years = 5 }
 			story_owner = { trigger_event = awr_nikephoros.1 }
 		}
+		# Rivals never rest
 		if = {
 			limit = {
 				var:awr_powerful_months >= 12
 				var:awr_powerful_months < 36
+				has_variable = awr_threat_months
+				var:awr_threat_months >= 2
 				NOT = { has_variable = awr_rank_threat_fired }
-				story_owner = {
-					is_ai = no
-					awr_nikephoros_rank_threatened_trigger = yes
-				}
+				NOT = { has_variable = awr_threat_cooldown }
+				story_owner = { is_ai = no }
 			}
 			set_variable = { name = awr_rank_threat_fired value = yes }
+			set_variable = { name = awr_threat_cooldown value = yes years = 3 }
 			story_owner = { trigger_event = awr_nikephoros.2 }
 		}
+		# Kapitel geschafft
 		if = {
 			limit = {
 				var:awr_powerful_months >= 36
@@ -285,6 +303,7 @@ awr_story_nikephoros_chapter_1_monthly_effect = {
 	}
 	else = {
 		set_variable = { name = awr_powerful_months value = 0 }
+		set_variable = { name = awr_threat_months value = 0 }
 		if = {
 			limit = { has_variable = awr_rank_threat_fired }
 			remove_variable = awr_rank_threat_fired

@@ -7,7 +7,9 @@
 #   awr_house_power  = Familienmachtwertung des Hauses (Vanilla-Wert house_power_score), Anzeige Kapitel I
 #   awr_hp_*         = Aufschlüsselung der Wertung (Tooltip)
 #   awr_powerful_months = Monate am Stück als mächtige Familie (Kapitel I: Ziel 36 = 3 Jahre)
-#   Flags auf der Geschichte: awr_rank_threat_fired (Bedrohungs-Event in dieser Amtszeit schon gezeigt)
+#   awr_threat_months   = Monate am Stück mit bedrohtem Status
+#   awr_rank_threat_fired = "Rivals never rest" in dieser Phase schon gezeigt
+#   awr_rise_cooldown (5 Jahre), awr_threat_cooldown (3 Jahre) = Sperren gegen wiederholte Events
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
 # Erstellt in awr_on_game_start_after_lobby.
 

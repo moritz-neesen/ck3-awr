@@ -1,10 +1,10 @@
 ﻿# Alle Wege führen nach Rom – Events für Nikephoros (Alin), Kapitel I "Das Haus Botaneiates"
 # Ausgelöst von awr_story_nikephoros_chapter_1_monthly_effect (awr_chapter_effects.txt)
-#   .1 Das Haus wird zum ersten Mal (bzw. wieder) mächtige Familie
-#   .2 Rising through the Ranks: Status seit mind. 12 Monaten, aber bedroht (einmal je Amtszeit)
+#   .1 "Rising through the Ranks": das Haus wird mächtige Familie (höchstens alle 5 Jahre)
+#   .2 "Rivals never rest": Status seit mind. 12 Monaten, seit 2 Monaten bedroht (einmal je Phase, höchstens alle 3 Jahre)
 namespace = awr_nikephoros
 
-# .1 – Aufstieg
+# .1 – Rising through the Ranks
 awr_nikephoros.1 = {
 	type = character_event
 	title = awr_nikephoros.1.t
@@ -26,7 +26,7 @@ awr_nikephoros.1 = {
 	}
 }
 
-# .2 – Rising through the Ranks
+# .2 – Rivals never rest
 awr_nikephoros.2 = {
 	type = character_event
 	title = awr_nikephoros.2.t
