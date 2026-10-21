@@ -190,7 +190,7 @@
  awr_nikephoros_chapter_2_goal_tt:0 "You hold the [title|E] #V [GetTitleByKey('e_byzantium').GetName]#! (or #V [GetTitleByKey('h_roman_empire').GetName]#!)"
 
  awr_chapter.22.t:0 "Purple"
- awr_chapter.22.desc:0 "The Hagia Sophia is full of incense, and the patriarch raises the crown above my head. Outside, the Greens and the Blues call my name as if they had never called another.\n\nYears ago I was a strategos at the border, one name among many. Now I am Emperor of the Romans. And the borders of the empire are smaller than they should be."
+ awr_chapter.22.desc:0 "The first night in the Great Palace. The corridors are too long, the servants too quiet, and on the table lie the purple boots that only one man in the empire may wear.\n\nYears ago I was a strategos at the border, one name among many. Now I am Emperor of the Romans. From the walls I look to the east, and the borders of the empire are smaller than they should be.\n\n#weak A [coronation|E] would strengthen your [legitimacy|E].#!"
  awr_chapter.22.a:0 "The empire will be great again."
 
  awr_chapter_toast_nikephoros_2:0 "$awr_chapter_toast_who$ has completed Chapter II: Purple"

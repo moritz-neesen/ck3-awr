@@ -155,16 +155,16 @@ awr_chapter.21 = {
 	}
 }
 
-# awr_chapter.22 – Nikephoros, Kapitel II abgeschlossen (Purpur)
+# awr_chapter.22 – Nikephoros, Kapitel II abgeschlossen (Purpur). Bewusst keine Krönung: die macht Vanilla (Aktivität Krönung)
 awr_chapter.22 = {
 	type = character_event
 	title = awr_chapter.22.t
 	desc = awr_chapter.22.desc
 	theme = emperor
-	override_background = { reference = ep3_constantinople }
+	override_background = { reference = ep3_byzantium_throneroom }
 	left_portrait = {
 		character = root
-		animation = personality_bold
+		animation = thinking
 	}
 
 	immediate = {

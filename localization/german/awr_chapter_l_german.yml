@@ -190,7 +190,7 @@
  awr_nikephoros_chapter_2_goal_tt:0 "Du hältst den [title|E] #V [GetTitleByKey('e_byzantium').GetName]#! (oder #V [GetTitleByKey('h_roman_empire').GetName]#!)"
 
  awr_chapter.22.t:0 "Purpur"
- awr_chapter.22.desc:0 "Die Hagia Sophia ist voller Weihrauch, und der Patriarch hebt die Krone über mein Haupt. Draußen rufen die Grünen und die Blauen meinen Namen, als hätten sie nie einen anderen gerufen.\n\nVor Jahren war ich ein Stratege an der Grenze, ein Name unter vielen. Nun bin ich der Kaiser der Rhomäer. Und die Grenzen des Reiches sind kleiner, als sie sein sollten."
+ awr_chapter.22.desc:0 "Die erste Nacht im Großen Palast. Die Gänge sind zu lang, die Diener zu leise, und auf dem Tisch liegen die purpurnen Stiefel, die nur einer im Reich tragen darf.\n\nVor Jahren war ich ein Stratege an der Grenze, ein Name unter vielen. Nun bin ich der Kaiser der Rhomäer. Von den Mauern aus sehe ich nach Osten, und die Grenzen des Reiches sind kleiner, als sie sein sollten.\n\n#weak Eine [coronation|E] würde deine [legitimacy|E] festigen.#!"
  awr_chapter.22.a:0 "Das Reich wird wieder groß sein."
 
  awr_chapter_toast_nikephoros_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: Purpur"
