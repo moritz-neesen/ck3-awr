@@ -199,6 +199,18 @@ awr_mathilde_chapter_4_complete_effect = {
 # ===== Nikephoros =====
 # Scope: Geschichte. Familienmachtwertung des Hauses für den Balken (Vanilla-Wert house_power_score).
 awr_story_nikephoros_update_display_effect = {
+	# Porträt des Kaisers in Kapitel II
+	if = {
+		limit = {
+			var:awr_chapter = 2
+			story_owner = { is_independent_ruler = no }
+		}
+		set_variable = { name = awr_emperor value = story_owner.top_liege }
+	}
+	else_if = {
+		limit = { has_variable = awr_emperor }
+		remove_variable = awr_emperor
+	}
 	if = {
 		limit = { exists = story_owner.house }
 		story_owner.house = {
@@ -314,4 +326,40 @@ awr_story_nikephoros_chapter_1_monthly_effect = {
 # Kapitel I. Scope: Besitzer (Nikephoros oder sein Erbe)
 awr_nikephoros_chapter_1_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_nikephoros CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.21 TOAST = awr_chapter_toast_nikephoros_1 PRESTIGE = 300 }
+}
+
+# Scope: Geschichte. Kapitel II, jährlich: steigende Chance auf Vanillas "Große Ambitionen".
+# Zählt nur Jahre, in denen die Hauptbedingungen erfüllt sind; Chance = 25 % je gezähltem Jahr (ab Jahr 4 sicher).
+# grand_ambitions.0001 prüft beim Auslösen selbst alle Bedingungen (inkl. 20 Jahre Abklingzeit).
+awr_story_nikephoros_grand_ambitions_effect = {
+	if = {
+		limit = {
+			story_owner = {
+				is_ai = no
+				awr_nikephoros_grand_ambitions_ready_trigger = yes
+			}
+		}
+		if = {
+			limit = { NOT = { has_variable = awr_ga_years } }
+			set_variable = { name = awr_ga_years value = 0 }
+		}
+		change_variable = { name = awr_ga_years add = 1 }
+		random = {
+			chance = {
+				value = var:awr_ga_years
+				multiply = 25
+			}
+			story_owner = { trigger_event = grand_ambitions.0001 }
+			awr_log_effect = { MSG = "Kapitel II: grand_ambitions.0001 ausgelöst (awr_ga_years)" }
+		}
+	}
+}
+
+# Kapitel II. Scope: Besitzer
+awr_nikephoros_chapter_2_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_nikephoros CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.22 TOAST = awr_chapter_toast_nikephoros_2 PRESTIGE = 400 }
+	random_owned_story = {
+		limit = { story_type = awr_story_nikephoros }
+		awr_story_nikephoros_update_display_effect = yes
+	}
 }

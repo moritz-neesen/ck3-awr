@@ -90,6 +90,25 @@ AwrNikephorosChapterGoal = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 1 } }
 		localization_key = awr_nikephoros_chapter_1_info_low
 	}
+	# Kapitel II: Status
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 2 }
+			awr_nikephoros_chapter_2_goal_trigger = yes
+		}
+		localization_key = awr_nikephoros_chapter_2_info_done
+	}
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 2 }
+			awr_house_is_powerful_trigger = yes
+		}
+		localization_key = awr_nikephoros_chapter_2_info_powerful
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 2 } }
+		localization_key = awr_nikephoros_chapter_2_info_weak
+	}
 	text = {
 		fallback = yes
 		localization_key = awr_chapter_info_unknown

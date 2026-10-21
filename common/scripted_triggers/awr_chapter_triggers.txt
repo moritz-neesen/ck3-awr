@@ -254,3 +254,44 @@ awr_nikephoros_rank_threatened_trigger = {
 		}
 	}
 }
+
+# Nikephoros, Kapitel II – Purpur: Kaiser in Konstantinopel (oder Kaiser von Rom). Scope: Besitzer
+awr_nikephoros_chapter_2_goal_trigger = {
+	custom_tooltip = {
+		text = awr_nikephoros_chapter_2_goal_tt
+		OR = {
+			has_title = title:e_byzantium
+			has_title = title:h_roman_empire
+		}
+	}
+}
+
+# Scope: Besitzer. Hauptbedingungen von Vanillas grand_ambitions.0001 (ep3_story_cycle_grand_ambitions_events.txt),
+# nur für den Zähler der steigenden Chance. Das Event prüft beim Auslösen selbst alle Bedingungen.
+awr_nikephoros_grand_ambitions_ready_trigger = {
+	house ?= {
+		house_head ?= root
+		OR = {
+			is_powerful_family = yes
+			is_dominant_family = yes
+		}
+	}
+	influence_level >= 3
+	top_liege != this
+	highest_held_title_tier >= tier_duchy
+	government_has_mechanic = administrative
+	top_liege ?= {
+		primary_title.tier >= tier_empire
+		government_has_mechanic = administrative
+		NOR = {
+			legitimacy_level >= 4
+			influence_level >= 4
+		}
+	}
+	NOT = { any_owned_story = { type = grand_ambitions_story_cycle } }
+	NOR = {
+		has_trait = humble
+		has_trait = content
+		has_trait = loyal
+	}
+}

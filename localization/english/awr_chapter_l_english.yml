@@ -174,3 +174,23 @@
  awr_nikephoros.2.a:0 "Let us show the court who he really is."
  awr_nikephoros.2.b:0 "Gold opens doors, and doors open ears."
  awr_nikephoros.2.c:0 "A Botaneiates waits."
+
+ # Nikephoros, chapter II
+ AWR_STORY_EMPEROR:0 "The Emperor"
+ awr_nikephoros_chapter_2_head:0 "#T Chapter II · Purple#!"
+ awr_nikephoros_chapter_2_info:0 "Ascend the throne in Constantinople.\n\n#bold Three roads to the throne#!\n$BULLET_WITH_TAB$#high Appointment:#! When the emperor dies, the candidate with the highest [candidate_score|E] succeeds him. Invest [influence|E] with #V $influence_candidacy_interaction$#!, sit on the [council|E] and gain the [perk|E] #V Dignitas#!.\n$BULLET_WITH_TAB$#high [co_emperor|E]:#! As [house_head|E] of a [powerful_family|E] you can ask the emperor: #V $request_co_emperor_interaction$#!.\n$BULLET_WITH_TAB$#high Coup:#! The [scheme|E] #V $depose$#! overthrows the emperor. For this, too, you must be [house_head|E] of a [powerful_family|E].\n\nAdditional opportunities may arise if the emperor's [legitimacy|E] and [influence_level|E] are low.\n\n#weak If the goal stays fulfilled for 60 days, the chapter ends by itself.#!"
+ awr_nikephoros_chapter_2_info_done:0 "$awr_nikephoros_chapter_2_head$\n@check_icon! #P You wear the purple.#!\n\n$awr_nikephoros_chapter_2_info$"
+ awr_nikephoros_chapter_2_info_powerful:0 "$awr_nikephoros_chapter_2_head$\n@check_icon! #P Your house is a [powerful_family|E]: all three roads are open to you.#!\n\n$awr_nikephoros_chapter_2_info$"
+ awr_nikephoros_chapter_2_info_weak:0 "$awr_nikephoros_chapter_2_head$\n@warning_icon! #X Your house is no longer a [powerful_family|E]: only the appointment is open to you.#!\n\n$awr_nikephoros_chapter_2_info$"
+
+ awr_nikephoros_chapter_2_decision:0 "Chapter II: Purple"
+ awr_nikephoros_chapter_2_decision_desc:0 "I defended the empire at its borders while they quarrelled in the palaces. Now it is time to put on the purple."
+ awr_nikephoros_chapter_2_decision_tooltip:0 "Complete the second chapter of your story."
+ awr_nikephoros_chapter_2_decision_confirm:0 "Basileus Rhomaion"
+ awr_nikephoros_chapter_2_goal_tt:0 "You hold the [title|E] #V [GetTitleByKey('e_byzantium').GetName]#! (or #V [GetTitleByKey('h_roman_empire').GetName]#!)"
+
+ awr_chapter.22.t:0 "Purple"
+ awr_chapter.22.desc:0 "The Hagia Sophia is full of incense, and the patriarch raises the crown above my head. Outside, the Greens and the Blues call my name as if they had never called another.\n\nYears ago I was a strategos at the border, one name among many. Now I am Emperor of the Romans. And the borders of the empire are smaller than they should be."
+ awr_chapter.22.a:0 "The empire will be great again."
+
+ awr_chapter_toast_nikephoros_2:0 "$awr_chapter_toast_who$ has completed Chapter II: Purple"

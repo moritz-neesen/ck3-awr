@@ -1,6 +1,6 @@
 ﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Nikephoros Botaneiates (Alin)
 # Kapitel: 1 Das Haus Botaneiates, 2 Purpur, 3 Theodosische Grenzen, 4 Finale Basileus Rhomaion, 99 = vollendet
-# Zurzeit gebaut: Kapitel I. Siehe docs/research_nikephoros.md
+# Zurzeit gebaut: Kapitel I und II. Siehe docs/research_nikephoros.md
 # Variablen auf der Geschichte:
 #   awr_chapter      = aktuelles Kapitel
 #   awr_goal_days    = Tage, die das Kapitelziel ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
@@ -10,6 +10,8 @@
 #   awr_threat_months   = Monate am Stück mit bedrohtem Status
 #   awr_rank_threat_fired = "Rivals never rest" in dieser Phase schon gezeigt
 #   awr_rise_cooldown (5 Jahre), awr_threat_cooldown (3 Jahre) = Sperren gegen wiederholte Events
+#   awr_emperor      = aktueller Kaiser (Porträt in Kapitel II)
+#   awr_ga_years     = Kapitel II: Jahre mit erfüllten Bedingungen für "Große Ambitionen" (Chance 25 % je Jahr)
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
 # Erstellt in awr_on_game_start_after_lobby.
 
@@ -44,8 +46,13 @@ awr_story_nikephoros = {
 			label = "AWR_STORY_POWERFUL_MONTHS"
 			tooltip = "AWR_STORY_POWERFUL_MONTHS_TT"
 		}
+		character = {
+			variable_name = "awr_emperor"
+			label = "AWR_STORY_EMPEROR"
+		}
 		decisions = {
 			awr_nikephoros_chapter_1_decision
+			awr_nikephoros_chapter_2_decision
 		}
 	}
 
@@ -81,5 +88,43 @@ awr_story_nikephoros = {
 		}
 	}
 
-	# Automatischer Kapitelabschluss für spätere Kapitel folgt hier (Kapitel I: siehe Monatsgruppe, 3 Jahre)
+	# Kapitel II: jährlich steigende Chance auf Vanillas "Große Ambitionen" (grand_ambitions.0001)
+	effect_group = {
+		years = 1
+		trigger = {
+			exists = story_owner
+			var:awr_chapter = 2
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { awr_story_nikephoros_grand_ambitions_effect = yes }
+		}
+	}
+
+	# Automatischer Kapitelabschluss (ab Kapitel II; Kapitel I: siehe Monatsgruppe, 3 Jahre)
+	effect_group = {
+		days = 30
+		trigger = {
+			exists = story_owner
+			story_owner = { is_ai = no } # Kapitel nur für Spieler
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 2
+					story_owner = { awr_nikephoros_chapter_2_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_nikephoros_chapter_2_complete_effect = yes }
+					}
+				}
+			}
+		}
+		fallback = {
+			set_variable = { name = awr_goal_days value = 0 }
+		}
+	}
 }

@@ -174,3 +174,23 @@
  awr_nikephoros.2.a:0 "Zeigen wir dem Hof, wer er wirklich ist."
  awr_nikephoros.2.b:0 "Gold öffnet Türen, und Türen öffnen Ohren."
  awr_nikephoros.2.c:0 "Ein Botaneiates wartet ab."
+
+ # Nikephoros, Kapitel II
+ AWR_STORY_EMPEROR:0 "Der Kaiser"
+ awr_nikephoros_chapter_2_head:0 "#T Kapitel II · Purpur#!"
+ awr_nikephoros_chapter_2_info:0 "Besteige den Thron in Konstantinopel.\n\n#bold Drei Wege zum Thron#!\n$BULLET_WITH_TAB$#high Ernennung:#! Stirbt der Kaiser, folgt ihm der Kandidat mit dem höchsten [candidate_score|E]. Investiere [influence|E] mit #V $influence_candidacy_interaction$#!, sitze im [council|E] und erwirb den [perk|E] #V Dignitas#!.\n$BULLET_WITH_TAB$#high [co_emperor|E]:#! Als [house_head|E] einer [powerful_family|E] kannst du den Kaiser bitten: #V $request_co_emperor_interaction$#!.\n$BULLET_WITH_TAB$#high Putsch:#! Das [scheme|E] #V $depose$#! stürzt den Kaiser. Auch dafür musst du [house_head|E] einer [powerful_family|E] sein.\n\nWeitere Gelegenheiten können sich ergeben, wenn die [legitimacy|E] des Kaisers und seine [influence_level|E] niedrig sind.\n\n#weak Ist das Ziel 60 Tage lang erfüllt, schließt das Kapitel von selbst ab.#!"
+ awr_nikephoros_chapter_2_info_done:0 "$awr_nikephoros_chapter_2_head$\n@check_icon! #P Du trägst den Purpur.#!\n\n$awr_nikephoros_chapter_2_info$"
+ awr_nikephoros_chapter_2_info_powerful:0 "$awr_nikephoros_chapter_2_head$\n@check_icon! #P Dein Haus ist eine [powerful_family|E]: Alle drei Wege stehen dir offen.#!\n\n$awr_nikephoros_chapter_2_info$"
+ awr_nikephoros_chapter_2_info_weak:0 "$awr_nikephoros_chapter_2_head$\n@warning_icon! #X Dein Haus ist keine [powerful_family|E] mehr: Nur die Ernennung steht dir offen.#!\n\n$awr_nikephoros_chapter_2_info$"
+
+ awr_nikephoros_chapter_2_decision:0 "Kapitel II: Purpur"
+ awr_nikephoros_chapter_2_decision_desc:0 "Ich habe das Reich an seinen Grenzen verteidigt, während in den Palästen gestritten wurde. Nun ist es Zeit, den Purpur anzulegen."
+ awr_nikephoros_chapter_2_decision_tooltip:0 "Schließe das zweite Kapitel deiner Geschichte ab."
+ awr_nikephoros_chapter_2_decision_confirm:0 "Basileus Rhomaion"
+ awr_nikephoros_chapter_2_goal_tt:0 "Du hältst den [title|E] #V [GetTitleByKey('e_byzantium').GetName]#! (oder #V [GetTitleByKey('h_roman_empire').GetName]#!)"
+
+ awr_chapter.22.t:0 "Purpur"
+ awr_chapter.22.desc:0 "Die Hagia Sophia ist voller Weihrauch, und der Patriarch hebt die Krone über mein Haupt. Draußen rufen die Grünen und die Blauen meinen Namen, als hätten sie nie einen anderen gerufen.\n\nVor Jahren war ich ein Stratege an der Grenze, ein Name unter vielen. Nun bin ich der Kaiser der Rhomäer. Und die Grenzen des Reiches sind kleiner, als sie sein sollten."
+ awr_chapter.22.a:0 "Das Reich wird wieder groß sein."
+
+ awr_chapter_toast_nikephoros_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: Purpur"
