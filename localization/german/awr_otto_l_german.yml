@@ -1,8 +1,8 @@
 ﻿l_german:
  # Alle Wege führen nach Rom – Otto von Meißen (Robert): Hilfe-Event, Modifier, Override-Texte
- awr_otto.1.t:0 "Schmutzige Wäsche"
+ awr_otto.1.t:0 "Leichen im Keller"
  awr_otto.1.desc:0 "Mein Spitzel legt mir eine Liste vor. Darauf stehen die Namen der Kurfürsten und der mächtigen Vasallen des Reiches, und neben jedem ist Platz für ein Geheimnis.\n\n„Der Erzbischof hat eine Nichte, die keine Nichte ist“, sagt er. „Und der Herzog hat seinem Bruder das Erbe nicht durch Zufall genommen.“\n\nEin Kaiser wird gewählt, nicht geboren. Und jede Stimme hat ihren Preis. Ich muss nur wissen, welchen."
  awr_otto.1.a:0 "Niemand ist immun gegen Druckmittel."
- awr_digging_for_dirt_modifier:0 "Schmutzige Wäsche"
+ awr_digging_for_dirt_modifier:0 "Leichen im Keller"
  awr_digging_for_dirt_modifier_desc:0 "Jeder hat etwas zu verbergen. Dieser Charakter weiß, wo er suchen muss.\n\n$EFFECT_LIST_BULLET$[councillor_task|E] #V [GetCouncilTaskType('task_find_secrets').GetName]#!:\n$TAB$#P +15 %#! zusätzliche Wahrscheinlichkeit, ein [secret|E] zu erfahren"
  awr_saxony_hook_requirement_tt:0 "Abhängig von der [crown_authority|E] des Kaisers: Bei #V [GetLaw('crown_authority_0').GetName]#! brauchst du kein Druckmittel. Bei #V [GetLaw('crown_authority_1').GetName]#! brauchst du irgendeinen [hook|E] auf den Kaiser. Bei #V [GetLaw('crown_authority_2').GetName]#! oder #V [GetLaw('crown_authority_3').GetName]#! brauchst du einen [strong_hook|E] auf ihn, den du einsetzen kannst."

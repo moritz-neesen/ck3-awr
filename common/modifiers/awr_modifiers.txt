@@ -7,7 +7,7 @@ awr_nomadic_fascination_modifier = {
 	scheme_phase_duration = major_scheme_phase_duration_bonus_value # -40 Tage je Phase
 }
 
-# Otto, Event awr_otto.1 "Schmutzige Wäsche": +15 % Chance, mit "Geheimnisse aufspüren" ein Geheimnis zu finden
+# Otto, Event awr_otto.1 "Leichen im Keller": +15 % Chance, mit "Geheimnisse aufspüren" ein Geheimnis zu finden
 # (Wert in zz_awr_spymaster_values.txt), dazu schnellere feindselige Komplotte (wie digging_for_secrets_modifier)
 awr_digging_for_dirt_modifier = {
 	icon = intrigue_positive

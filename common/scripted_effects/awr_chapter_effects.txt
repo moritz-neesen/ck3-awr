@@ -552,7 +552,7 @@ awr_otto_chapter_1_complete_effect = {
 		awr_story_otto_update_display_effect = yes
 	}
 }
-# Nach Kapitel II folgt der Hinweis "Schmutzige Wäsche" (awr_otto.1) für Kapitel III
+# Nach Kapitel II folgt der Hinweis "Leichen im Keller" (awr_otto.1) für Kapitel III
 awr_otto_chapter_2_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_otto CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.32 TOAST = awr_chapter_toast_otto_2 PRESTIGE = 400 }
 	random_owned_story = {

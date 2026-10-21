@@ -1,6 +1,6 @@
 ﻿# Alle Wege führen nach Rom – Override von spymaster_find_secrets_secret_discovery_chance
 # Vanilla: common/script_values/99_spymaster_values.txt. Vollständige Kopie, eine # AWR-Ergänzung:
-# +15 mit awr_digging_for_dirt_modifier (Otto, Event awr_otto.1 "Schmutzige Wäsche").
+# +15 mit awr_digging_for_dirt_modifier (Otto, Event awr_otto.1 "Leichen im Keller").
 # LIOS: zz_ lädt nach 99_spymaster_values.txt.
 
 spymaster_find_secrets_secret_discovery_chance = {

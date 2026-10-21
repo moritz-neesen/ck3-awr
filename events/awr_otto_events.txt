@@ -1,5 +1,5 @@
 ﻿# Alle Wege führen nach Rom – Events für Otto von Meißen (Robert)
-# .1 "Schmutzige Wäsche" / "Digging for Dirt": Hinweis zu Beginn von Kapitel III (Die Krone).
+# .1 "Leichen im Keller" / "Digging for Dirt": Hinweis zu Beginn von Kapitel III (Die Krone).
 #    Ausgelöst von awr_otto_chapter_2_complete_effect (20–40 Tage nach Kapitel II, nur einmal).
 namespace = awr_otto
 
@@ -24,7 +24,7 @@ awr_otto.1 = {
 	}
 
 	immediate = {
-		awr_log_effect = { MSG = "Event awr_otto.1 (Schmutzige Wäsche)" }
+		awr_log_effect = { MSG = "Event awr_otto.1 (Leichen im Keller)" }
 	}
 
 	option = { # "Niemand ist immun gegen Druckmittel."
