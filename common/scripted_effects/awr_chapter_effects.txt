@@ -199,6 +199,51 @@ awr_mathilde_chapter_4_complete_effect = {
 # ===== Nikephoros =====
 # Scope: Geschichte. Familienmachtwertung des Hauses für den Balken (Vanilla-Wert house_power_score).
 awr_story_nikephoros_update_display_effect = {
+	# Kapitel III: Fortschritt Theodosianische Grenzen, Porträt des Seldschuken-Sultans
+	if = {
+		limit = { var:awr_chapter = 3 }
+		story_owner = {
+			save_temporary_scope_value_as = { name = awr_theo_held value = awr_theodosian_held_value }
+			save_temporary_scope_value_as = { name = awr_theo_total value = awr_theodosian_total_value }
+		}
+		set_variable = { name = awr_theo_held value = scope:awr_theo_held }
+		set_variable = { name = awr_theo_total value = scope:awr_theo_total }
+		set_variable = {
+			name = awr_theo_pct
+			value = {
+				value = scope:awr_theo_held
+				multiply = 100
+				divide = {
+					value = scope:awr_theo_total
+					min = 1
+				}
+				floor = yes
+			}
+		}
+		if = {
+			limit = { any_ruler = { awr_seljuk_emperor_trigger = yes } }
+			ordered_ruler = {
+				limit = { awr_seljuk_emperor_trigger = yes }
+				order_by = realm_size
+				save_scope_as = awr_sultan
+			}
+			set_variable = { name = awr_seljuk value = scope:awr_sultan }
+		}
+		else_if = {
+			limit = { has_variable = awr_seljuk }
+			remove_variable = awr_seljuk
+		}
+	}
+	else = {
+		if = {
+			limit = { has_variable = awr_theo_pct }
+			remove_variable = awr_theo_pct
+		}
+		if = {
+			limit = { has_variable = awr_seljuk }
+			remove_variable = awr_seljuk
+		}
+	}
 	# Porträt des Kaisers in Kapitel II
 	if = {
 		limit = {
@@ -211,8 +256,12 @@ awr_story_nikephoros_update_display_effect = {
 		limit = { has_variable = awr_emperor }
 		remove_variable = awr_emperor
 	}
+	# Familienmacht: nur Kapitel I und II
 	if = {
-		limit = { exists = story_owner.house }
+		limit = {
+			var:awr_chapter <= 2
+			exists = story_owner.house
+		}
 		story_owner.house = {
 			save_temporary_scope_value_as = { name = awr_hp_total value = house_power_score }
 			save_temporary_scope_value_as = { name = awr_hp_members value = awr_hp_members_value }
@@ -253,8 +302,19 @@ awr_story_nikephoros_update_display_effect = {
 			}
 		}
 	}
-	else = {
+	else_if = {
+		limit = { var:awr_chapter <= 2 }
 		set_variable = { name = awr_house_power value = 0 }
+	}
+	else = {
+		if = {
+			limit = { has_variable = awr_house_power }
+			remove_variable = awr_house_power
+		}
+		if = {
+			limit = { has_variable = awr_powerful_months }
+			remove_variable = awr_powerful_months
+		}
 	}
 }
 
@@ -358,6 +418,15 @@ awr_story_nikephoros_grand_ambitions_effect = {
 # Kapitel II. Scope: Besitzer
 awr_nikephoros_chapter_2_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_nikephoros CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.22 TOAST = awr_chapter_toast_nikephoros_2 PRESTIGE = 400 }
+	random_owned_story = {
+		limit = { story_type = awr_story_nikephoros }
+		awr_story_nikephoros_update_display_effect = yes
+	}
+}
+
+# Kapitel III. Scope: Besitzer
+awr_nikephoros_chapter_3_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_nikephoros CHAPTER = 3 NEXT = 4 EVENT = awr_chapter.23 TOAST = awr_chapter_toast_nikephoros_3 PRESTIGE = 500 }
 	random_owned_story = {
 		limit = { story_type = awr_story_nikephoros }
 		awr_story_nikephoros_update_display_effect = yes

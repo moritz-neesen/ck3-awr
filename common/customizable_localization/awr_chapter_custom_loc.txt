@@ -109,6 +109,33 @@ AwrNikephorosChapterGoal = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 2 } }
 		localization_key = awr_nikephoros_chapter_2_info_weak
 	}
+	# Kapitel III: Status beider Ziele
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 3 }
+			awr_seljuk_empire_gone_trigger = yes
+			awr_theodosian_restored_trigger = yes
+		}
+		localization_key = awr_nikephoros_chapter_3_info_done
+	}
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 3 }
+			awr_seljuk_empire_gone_trigger = yes
+		}
+		localization_key = awr_nikephoros_chapter_3_info_seljuk
+	}
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 3 }
+			awr_theodosian_restored_trigger = yes
+		}
+		localization_key = awr_nikephoros_chapter_3_info_theo
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 3 } }
+		localization_key = awr_nikephoros_chapter_3_info_none
+	}
 	text = {
 		fallback = yes
 		localization_key = awr_chapter_info_unknown

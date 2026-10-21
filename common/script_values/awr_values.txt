@@ -80,3 +80,22 @@ awr_own_house_power_minus_5_value = {
 		subtract = 5
 	}
 }
+
+# Scope: Charakter. Grafschaften der Theodosianischen Grenzen (Vanilla-Region custom_theodosian_ere) in seinem Reich
+awr_theodosian_held_value = {
+	value = 0
+	every_county_in_region = {
+		region = custom_theodosian_ere
+		limit = { holder ?= { top_liege = root } }
+		add = 1
+	}
+}
+
+# Alle Grafschaften der Theodosianischen Grenzen
+awr_theodosian_total_value = {
+	value = 0
+	every_county_in_region = {
+		region = custom_theodosian_ere
+		add = 1
+	}
+}

@@ -1,6 +1,6 @@
 ﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Nikephoros Botaneiates (Alin)
-# Kapitel: 1 Das Haus Botaneiates, 2 Purpur, 3 Theodosische Grenzen, 4 Finale Basileus Rhomaion, 99 = vollendet
-# Zurzeit gebaut: Kapitel I und II. Siehe docs/research_nikephoros.md
+# Kapitel: 1 Das Haus Botaneiates, 2 Purpur, 3 Die heidnische Grenze, 4 Finale Basileus Rhomaion, 99 = vollendet
+# Zurzeit gebaut: Kapitel I bis III. Siehe docs/research_nikephoros.md
 # Variablen auf der Geschichte:
 #   awr_chapter      = aktuelles Kapitel
 #   awr_goal_days    = Tage, die das Kapitelziel ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
@@ -11,6 +11,8 @@
 #   awr_rank_threat_fired = "Rivals never rest" in dieser Phase schon gezeigt
 #   awr_rise_cooldown (5 Jahre), awr_threat_cooldown (3 Jahre) = Sperren gegen wiederholte Events
 #   awr_emperor      = aktueller Kaiser (Porträt in Kapitel II)
+#   awr_theo_held, awr_theo_total, awr_theo_pct = Kapitel III: Grafschaften der Theodosianischen Grenzen (Balken in %)
+#   awr_seljuk       = Kapitel III: stärkster Seldschuke mit Großreich (Porträt)
 #   awr_ga_years     = Kapitel II: Jahre mit erfüllten Bedingungen für "Große Ambitionen" (Chance 25 % je Jahr)
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
 # Erstellt in awr_on_game_start_after_lobby.
@@ -46,13 +48,25 @@ awr_story_nikephoros = {
 			label = "AWR_STORY_POWERFUL_MONTHS"
 			tooltip = "AWR_STORY_POWERFUL_MONTHS_TT"
 		}
+		basic_counter = {
+			variable_name = "awr_theo_pct"
+			min = 0
+			max = 100
+			label = "AWR_STORY_THEODOSIAN"
+			tooltip = "AWR_STORY_THEODOSIAN_TT"
+		}
 		character = {
 			variable_name = "awr_emperor"
 			label = "AWR_STORY_EMPEROR"
 		}
+		character = {
+			variable_name = "awr_seljuk"
+			label = "AWR_STORY_SULTAN"
+		}
 		decisions = {
 			awr_nikephoros_chapter_1_decision
 			awr_nikephoros_chapter_2_decision
+			awr_nikephoros_chapter_3_decision
 		}
 	}
 
@@ -119,6 +133,19 @@ awr_story_nikephoros = {
 					if = {
 						limit = { var:awr_goal_days >= 60 }
 						story_owner = { awr_nikephoros_chapter_2_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 3
+					story_owner = { awr_nikephoros_chapter_3_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_nikephoros_chapter_3_complete_effect = yes }
 					}
 				}
 			}

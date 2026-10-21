@@ -175,3 +175,24 @@ awr_chapter.22 = {
 		name = awr_chapter.22.a
 	}
 }
+
+# awr_chapter.23 – Nikephoros, Kapitel III abgeschlossen (Die heidnische Grenze). Leitet zum Finale (Rom) über.
+awr_chapter.23 = {
+	type = character_event
+	title = awr_chapter.23.t
+	desc = awr_chapter.23.desc
+	theme = emperor
+	override_background = { reference = ep3_hippodrome_track }
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.23 (Nikephoros Kapitel III)" }
+	}
+
+	option = {
+		name = awr_chapter.23.a
+	}
+}

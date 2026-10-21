@@ -190,7 +190,34 @@
  awr_nikephoros_chapter_2_goal_tt:0 "You hold the [title|E] #V [GetTitleByKey('e_byzantium').GetName]#! (or #V [GetTitleByKey('h_roman_empire').GetName]#!)"
 
  awr_chapter.22.t:0 "Purple"
- awr_chapter.22.desc:0 "The first night in the Great Palace. The corridors are too long, the servants too quiet, and on the table lie the purple boots that only one man in the empire may wear.\n\nYears ago I was a strategos at the border, one name among many. Now I am Emperor of the Romans. From the walls I look to the east, and the borders of the empire are smaller than they should be.\n\n#weak A [coronation|E] would strengthen your [legitimacy|E].#!"
- awr_chapter.22.a:0 "The empire will be great again."
+ awr_chapter.22.desc:0 "The first night in the Great Palace. The corridors are too long, the servants too quiet, and on the table lie the purple boots that only one man in the empire may wear.\n\nYears ago I was a strategos at the border, one name among many. Now I am Emperor of the Romans. From the walls I look to the east. Beyond the mountains of Anatolia the Seljuks are gathering, and in the south the Fatimids rule over cities that were once ours. As long as the heathens stand at our borders, the purple is only borrowed.\n\n#weak A [coronation|E] would strengthen your [legitimacy|E].#!"
+ awr_chapter.22.a:0 "Then I will take back what is ours."
 
  awr_chapter_toast_nikephoros_2:0 "$awr_chapter_toast_who$ has completed Chapter II: Purple"
+
+ AWR_STORY_THEODOSIAN:0 "Theodosian Borders"
+ AWR_STORY_THEODOSIAN_TT:0 "The share of [Concept('county','counties')|E] within the Theodosian Borders that you and your [vassals|E] hold: #V [Story.MakeScope.Var('awr_theo_held').GetValue|0] / [Story.MakeScope.Var('awr_theo_total').GetValue|0]#!"
+ AWR_STORY_SULTAN:0 "The Seljuk Sultan"
+ awr_nikephoros_chapter_3_head:0 "#T Chapter III · The Heathen Frontier#!"
+ awr_nikephoros_chapter_3_info:0 "Secure the borders of the empire against the heathens.\n\n#bold Goals#!\n$BULLET_WITH_TAB$The Seljuk Empire no longer exists. #weak No ruler of their dynasty holds an [empire|E].#!\n$BULLET_WITH_TAB$The Theodosian Borders are restored. #weak You and your [vassals|E] hold every [county|E] from Bulgaria and Greece across Anatolia to Syria, Palestine, Egypt and Cyrenaica.#!\n\n#bold Hint#!\nOnce you hold the whole region, the decision #V $retake_eastern_provinces_decision$#! is open to you. It strengthens your [legitimacy|E], your [influence|E] and your [dynasty|E]. It also fulfils the second goal.\n\n#weak If both goals stay fulfilled for 60 days, the chapter ends by itself.#!"
+ awr_nikephoros_chapter_3_seljuk_ok:0 "@check_icon! #P The Seljuk Empire has fallen.#!"
+ awr_nikephoros_chapter_3_seljuk_no:0 "@warning_icon! #X The Seljuks still rule an [empire|E].#!"
+ awr_nikephoros_chapter_3_theo_ok:0 "@check_icon! #P The Theodosian Borders are restored.#!"
+ awr_nikephoros_chapter_3_theo_no:0 "@warning_icon! #X Theodosian Borders: #V [Story.MakeScope.Var('awr_theo_held').GetValue|0] / [Story.MakeScope.Var('awr_theo_total').GetValue|0]#! [Concept('county','counties')|E]#!"
+ awr_nikephoros_chapter_3_info_done:0 "$awr_nikephoros_chapter_3_head$\n$awr_nikephoros_chapter_3_seljuk_ok$\n$awr_nikephoros_chapter_3_theo_ok$\n\n$awr_nikephoros_chapter_3_info$"
+ awr_nikephoros_chapter_3_info_seljuk:0 "$awr_nikephoros_chapter_3_head$\n$awr_nikephoros_chapter_3_seljuk_ok$\n$awr_nikephoros_chapter_3_theo_no$\n\n$awr_nikephoros_chapter_3_info$"
+ awr_nikephoros_chapter_3_info_theo:0 "$awr_nikephoros_chapter_3_head$\n$awr_nikephoros_chapter_3_seljuk_no$\n$awr_nikephoros_chapter_3_theo_ok$\n\n$awr_nikephoros_chapter_3_info$"
+ awr_nikephoros_chapter_3_info_none:0 "$awr_nikephoros_chapter_3_head$\n$awr_nikephoros_chapter_3_seljuk_no$\n$awr_nikephoros_chapter_3_theo_no$\n\n$awr_nikephoros_chapter_3_info$"
+
+ awr_nikephoros_chapter_3_decision:0 "Chapter III: The Heathen Frontier"
+ awr_nikephoros_chapter_3_decision_desc:0 "As long as the Seljuks stand in the east and the Fatimids rule in the south, the purple is only borrowed. I will take back what Theodosius left us."
+ awr_nikephoros_chapter_3_decision_tooltip:0 "Complete the third chapter of your story."
+ awr_nikephoros_chapter_3_decision_confirm:0 "The frontier holds"
+ awr_seljuk_empire_gone_tt:0 "No ruler of the Seljuk dynasty holds an [empire|E]"
+ awr_theodosian_restored_tt:0 "The Theodosian Borders are restored #weak (decision #V $retake_eastern_provinces_decision$#! or every [county|E] of the region in your [realm|E])#!"
+
+ awr_chapter.23.t:0 "The Heathen Frontier"
+ awr_chapter.23.desc:0 "In the Hippodrome the Greens and the Blues cheer as the spoils from the east pass by: the sultan's banners, gold from Antioch, captives from Alexandria.\n\nFrom the mountains of Armenia to the Nile, the banner of the Romans flies again. Theodosius would recognise his empire. But it was never only his empire. In the west lies the city whose name we still bear: Rome."
+ awr_chapter.23.a:0 "To the west."
+
+ awr_chapter_toast_nikephoros_3:0 "$awr_chapter_toast_who$ has completed Chapter III: The Heathen Frontier"

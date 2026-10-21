@@ -190,7 +190,34 @@
  awr_nikephoros_chapter_2_goal_tt:0 "Du hältst den [title|E] #V [GetTitleByKey('e_byzantium').GetName]#! (oder #V [GetTitleByKey('h_roman_empire').GetName]#!)"
 
  awr_chapter.22.t:0 "Purpur"
- awr_chapter.22.desc:0 "Die erste Nacht im Großen Palast. Die Gänge sind zu lang, die Diener zu leise, und auf dem Tisch liegen die purpurnen Stiefel, die nur einer im Reich tragen darf.\n\nVor Jahren war ich ein Stratege an der Grenze, ein Name unter vielen. Nun bin ich der Kaiser der Rhomäer. Von den Mauern aus sehe ich nach Osten, und die Grenzen des Reiches sind kleiner, als sie sein sollten.\n\n#weak Eine [coronation|E] würde deine [legitimacy|E] festigen.#!"
- awr_chapter.22.a:0 "Das Reich wird wieder groß sein."
+ awr_chapter.22.desc:0 "Die erste Nacht im Großen Palast. Die Gänge sind zu lang, die Diener zu leise, und auf dem Tisch liegen die purpurnen Stiefel, die nur einer im Reich tragen darf.\n\nVor Jahren war ich ein Stratege an der Grenze, ein Name unter vielen. Nun bin ich der Kaiser der Rhomäer. Von den Mauern aus sehe ich nach Osten. Hinter den Bergen Anatoliens sammeln sich die Seldschuken, und im Süden herrschen die Fatimiden über Städte, die einst uns gehörten. Solange die Heiden an unseren Grenzen stehen, ist der Purpur nur geliehen.\n\n#weak Eine [coronation|E] würde deine [legitimacy|E] festigen.#!"
+ awr_chapter.22.a:0 "Dann hole ich zurück, was unser ist."
 
  awr_chapter_toast_nikephoros_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: Purpur"
+
+ AWR_STORY_THEODOSIAN:0 "Theodosianische Grenzen"
+ AWR_STORY_THEODOSIAN_TT:0 "Der Anteil der [Concept('county','Grafschaften')|E] innerhalb der Theodosianischen Grenzen, die du und deine [vassals|E] halten: #V [Story.MakeScope.Var('awr_theo_held').GetValue|0] / [Story.MakeScope.Var('awr_theo_total').GetValue|0]#!"
+ AWR_STORY_SULTAN:0 "Der Sultan der Seldschuken"
+ awr_nikephoros_chapter_3_head:0 "#T Kapitel III · Die heidnische Grenze#!"
+ awr_nikephoros_chapter_3_info:0 "Sichere die Grenzen des Reiches gegen die Heiden.\n\n#bold Ziele#!\n$BULLET_WITH_TAB$Das Reich der Seldschuken existiert nicht mehr. #weak Kein Herrscher aus ihrem Geschlecht hält ein [empire|E].#!\n$BULLET_WITH_TAB$Die Theodosianischen Grenzen sind wiederhergestellt. #weak Du und deine [vassals|E] haltet jede [Concept('county','Grafschaft')|E] von Bulgarien und Griechenland über Anatolien bis Syrien, Palästina, Ägypten und die Kyrenaika.#!\n\n#bold Hinweis#!\nHältst du die ganze Region, steht dir die Entscheidung #V $retake_eastern_provinces_decision$#! offen. Sie stärkt deine [legitimacy|E], deinen [influence|E] und deine [dynasty|E]. Auch sie erfüllt das zweite Ziel.\n\n#weak Sind beide Ziele 60 Tage lang erfüllt, schließt das Kapitel von selbst ab.#!"
+ awr_nikephoros_chapter_3_seljuk_ok:0 "@check_icon! #P Das Reich der Seldschuken ist gefallen.#!"
+ awr_nikephoros_chapter_3_seljuk_no:0 "@warning_icon! #X Die Seldschuken herrschen noch über ein [empire|E].#!"
+ awr_nikephoros_chapter_3_theo_ok:0 "@check_icon! #P Die Theodosianischen Grenzen sind wiederhergestellt.#!"
+ awr_nikephoros_chapter_3_theo_no:0 "@warning_icon! #X Theodosianische Grenzen: #V [Story.MakeScope.Var('awr_theo_held').GetValue|0] / [Story.MakeScope.Var('awr_theo_total').GetValue|0]#! [Concept('county','Grafschaften')|E]#!"
+ awr_nikephoros_chapter_3_info_done:0 "$awr_nikephoros_chapter_3_head$\n$awr_nikephoros_chapter_3_seljuk_ok$\n$awr_nikephoros_chapter_3_theo_ok$\n\n$awr_nikephoros_chapter_3_info$"
+ awr_nikephoros_chapter_3_info_seljuk:0 "$awr_nikephoros_chapter_3_head$\n$awr_nikephoros_chapter_3_seljuk_ok$\n$awr_nikephoros_chapter_3_theo_no$\n\n$awr_nikephoros_chapter_3_info$"
+ awr_nikephoros_chapter_3_info_theo:0 "$awr_nikephoros_chapter_3_head$\n$awr_nikephoros_chapter_3_seljuk_no$\n$awr_nikephoros_chapter_3_theo_ok$\n\n$awr_nikephoros_chapter_3_info$"
+ awr_nikephoros_chapter_3_info_none:0 "$awr_nikephoros_chapter_3_head$\n$awr_nikephoros_chapter_3_seljuk_no$\n$awr_nikephoros_chapter_3_theo_no$\n\n$awr_nikephoros_chapter_3_info$"
+
+ awr_nikephoros_chapter_3_decision:0 "Kapitel III: Die heidnische Grenze"
+ awr_nikephoros_chapter_3_decision_desc:0 "Solange die Seldschuken im Osten stehen und die Fatimiden im Süden herrschen, ist der Purpur nur geliehen. Ich hole zurück, was Theodosius uns hinterließ."
+ awr_nikephoros_chapter_3_decision_tooltip:0 "Schließe das dritte Kapitel deiner Geschichte ab."
+ awr_nikephoros_chapter_3_decision_confirm:0 "Die Grenze steht"
+ awr_seljuk_empire_gone_tt:0 "Kein Herrscher aus dem Geschlecht der Seldschuken hält ein [empire|E]"
+ awr_theodosian_restored_tt:0 "Die Theodosianischen Grenzen sind wiederhergestellt #weak (Entscheidung #V $retake_eastern_provinces_decision$#! oder jede [Concept('county','Grafschaft')|E] der Region in deinem [realm|E])#!"
+
+ awr_chapter.23.t:0 "Die heidnische Grenze"
+ awr_chapter.23.desc:0 "Im Hippodrom jubeln die Grünen und die Blauen, als die Beute aus dem Osten an ihnen vorbeizieht: die Banner des Sultans, Gold aus Antiochia, Gefangene aus Alexandria.\n\nVon den Bergen Armeniens bis zum Nil weht wieder das Banner der Rhomäer. Theodosius würde sein Reich wiedererkennen. Doch es war nie nur sein Reich. Im Westen liegt die Stadt, nach der wir uns noch immer nennen: Rom."
+ awr_chapter.23.a:0 "Nach Westen."
+
+ awr_chapter_toast_nikephoros_3:0 "$awr_chapter_toast_who$ hat Kapitel III abgeschlossen: Die heidnische Grenze"

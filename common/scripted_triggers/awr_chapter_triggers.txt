@@ -295,3 +295,36 @@ awr_nikephoros_grand_ambitions_ready_trigger = {
 		has_trait = loyal
 	}
 }
+
+# Nikephoros, Kapitel III – Die heidnische Grenze
+# Seldschuken = Dynastie 7327 (Oghuz: Haus Seldschuk und seine Zweige Qiniq, Inaltiginid, Il-Arslanid). Scope: Charakter
+awr_seljuk_emperor_trigger = {
+	dynasty ?= dynasty:7327
+	highest_held_title_tier >= tier_empire
+}
+
+# Das Reich der Seldschuken existiert nicht mehr. Scope: beliebig
+awr_seljuk_empire_gone_trigger = {
+	custom_tooltip = {
+		text = awr_seljuk_empire_gone_tt
+		NOT = { any_ruler = { awr_seljuk_emperor_trigger = yes } }
+	}
+}
+
+# Theodosianische Grenzen: Vanilla-Entscheidung retake_eastern_provinces_decision (Marker: dauerhafter
+# Dynastie-Modifikator retaken_eastern_provinces_modifier) ODER volle Kontrolle der Region (Weg ohne e_byzantium,
+# z. B. als Kaiser von Rom). Scope: Besitzer
+awr_theodosian_restored_trigger = {
+	custom_tooltip = {
+		text = awr_theodosian_restored_tt
+		OR = {
+			dynasty ?= { has_dynasty_modifier = retaken_eastern_provinces_modifier }
+			completely_controls_region = custom_theodosian_ere
+		}
+	}
+}
+
+awr_nikephoros_chapter_3_goal_trigger = {
+	awr_seljuk_empire_gone_trigger = yes
+	awr_theodosian_restored_trigger = yes
+}
