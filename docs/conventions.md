@@ -1,6 +1,9 @@
 # AWR conventions for texts and scripts
 
 ## Texts (localization)
+- Every key exists in German **and** English, with a real translation in each language (also titles, chapter and event names).
+  Exceptions: proper names, Latin ("Pax Mundi", "Omnes viae Romam ducunt", mottos) and pure script expressions.
+  Check: `python3 tools/check_loc.py`
 - Use game concepts (blue hover tooltips) in all player-facing texts: tooltips, story texts, decision texts.
   - Prefer vanilla concepts: `[primary_heir|E]`, `[dynasty|E]`, `[head_of_faith|E]`, `[strong_hook|E]`, `[realm|E]`, `[decision|E]`, …
     List: `game/common/game_concepts/*.txt`, names in `game_concept_<key>`.
