@@ -29,3 +29,12 @@ Follows vanilla (checked in 1.20.1.1, for example `grand_ambitions.0001`, `story
 | Direct speech in events | As the speaker would talk: servants and subjects use "Ihr" to the character, lovers may use "du" | | |
 
 Never address the player with "du" in German UI texts.
+
+## German game concepts: grammar
+`[concept|E]` always shows the fixed vanilla text (mostly nominative singular), for example
+`hook` = "Druckmittel" (neuter), `strong_hook` = "Starkes Druckmittel", `lover` = "Affäre" (feminine),
+`nomad` = "Nomade", `the_great_steppe` = "Große Steppe", `powerful_family` = "mächtige Familie".
+Check gender and case of the concept text in `localization/german` before you write the article.
+If the sentence needs another form, use `[Concept('key','gebeugte Form')|E]`,
+for example `einer [Concept('powerful_family','mächtigen Familie')|E]`.
+
