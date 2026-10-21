@@ -1,0 +1,182 @@
+﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Otto von Meißen (Robert)
+# Kapitel: 1 Das Haus sichern, 2 Kurfürst, 3 Die Krone, 4 Investitur, 5 Finale Heilig und Römisch, 99 = vollendet
+# Siehe docs/research_otto.md
+# Variablen auf der Geschichte:
+#   awr_chapter       = aktuelles Kapitel
+#   awr_goal_days     = Tage, die das Kapitelziel ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
+#   awr_hold_months   = Finale: Monate, die das Finale-Ziel ununterbrochen erfüllt ist (Ziel 120)
+#   awr_heir          = Kapitel I: Haupterbe (Porträt)
+#   awr_saxon_duchies = Kapitel II: Herzogtümer für Sachsen unter voller Kontrolle (0–4)
+#   awr_emperor, awr_imperial_heir = Kapitel III: Kaiser und sein designierter Nachfolger (Porträts)
+#   awr_pope          = Kapitel IV: Papst (Porträt)
+#   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
+# Erstellt in awr_on_game_start_after_lobby (dort auch: Otto bekommt male_only_law).
+
+awr_story_otto = {
+	visible = yes
+
+	icon = {
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+
+	background = {
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
+		reference = "gfx/interface/illustrations/event_scenes/bedchamber.dds"
+	}
+	background = {
+		trigger = { scope:story = { var:awr_chapter = 2 } }
+		reference = "gfx/interface/illustrations/event_scenes/councilchamber.dds"
+	}
+	background = {
+		trigger = { scope:story = { var:awr_chapter = 3 } }
+		reference = "gfx/interface/illustrations/event_scenes/fp1_throneroom_nontribal.dds"
+	}
+	background = {
+		trigger = { scope:story = { var:awr_chapter = 4 } }
+		reference = "gfx/interface/illustrations/event_scenes/pam_papal_throne_room.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/fp2_throneroom.dds"
+	}
+
+	visualization = {
+		custom_string_key = "AWR_STORY_OTTO_INFO"
+		basic_counter = {
+			variable_name = "awr_saxon_duchies"
+			min = 0
+			max = 4
+			label = "AWR_STORY_SAXON_DUCHIES"
+			tooltip = "AWR_STORY_SAXON_DUCHIES_TT"
+		}
+		character = {
+			variable_name = "awr_heir"
+			label = "AWR_STORY_HEIR"
+		}
+		character = {
+			variable_name = "awr_emperor"
+			label = "AWR_STORY_EMPEROR"
+		}
+		character = {
+			variable_name = "awr_imperial_heir"
+			label = "AWR_STORY_IMPERIAL_HEIR"
+		}
+		character = {
+			variable_name = "awr_pope"
+			label = "AWR_STORY_POPE"
+		}
+		decisions = {
+			awr_otto_chapter_1_decision
+			awr_otto_chapter_2_decision
+			awr_otto_chapter_3_decision
+			awr_otto_chapter_4_decision
+			awr_otto_chapter_5_decision
+		}
+		basic_counter = {
+			variable_name = "awr_hold_months"
+			min = 0
+			max = 120
+			label = "AWR_STORY_HOLD_MONTHS"
+			tooltip = "AWR_STORY_HOLD_MONTHS_TT_ROMAN"
+		}
+	}
+
+	on_setup = {
+		set_variable = { name = awr_chapter value = 1 }
+		set_variable = { name = awr_goal_days value = 0 }
+		awr_story_add_owner_effect = yes # awr_founder, Liste awr_owners
+		awr_story_otto_update_display_effect = yes
+		awr_log_effect = { MSG = "Geschichte Otto erstellt" }
+	}
+
+	on_end = {
+		awr_log_effect = { MSG = "Geschichte Otto beendet" }
+	}
+
+	on_owner_death = {
+		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
+	}
+
+	# Finale: Monate zählen, in denen er Kaiser von Rom ist und die Stadt Rom hält
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_track_finale_effect = { FINALE = 5 GOAL = awr_roman_finale_goal_trigger } }
+		}
+	}
+
+	# Anzeige: Porträts und Zähler je Kapitel
+	effect_group = {
+		days = 30
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_otto_update_display_effect = yes }
+		}
+	}
+
+	# Automatischer Kapitelabschluss (nicht für das Finale): Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
+	effect_group = {
+		days = 30
+		trigger = {
+			exists = story_owner
+			story_owner = { is_ai = no } # Kapitel nur für Spieler
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 1
+					story_owner = { awr_otto_chapter_1_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_otto_chapter_1_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 2
+					story_owner = { awr_otto_chapter_2_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_otto_chapter_2_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 3
+					story_owner = { awr_otto_chapter_3_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_otto_chapter_3_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 4
+					story_owner = { awr_otto_chapter_4_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_otto_chapter_4_complete_effect = yes }
+					}
+				}
+			}
+		}
+		fallback = {
+			set_variable = { name = awr_goal_days value = 0 }
+		}
+	}
+}

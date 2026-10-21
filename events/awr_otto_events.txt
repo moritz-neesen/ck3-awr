@@ -1,0 +1,37 @@
+﻿# Alle Wege führen nach Rom – Events für Otto von Meißen (Robert)
+# .1 "Schmutzige Wäsche" / "Digging for Dirt": Hinweis zu Beginn von Kapitel III (Die Krone).
+#    Ausgelöst von awr_otto_chapter_2_complete_effect (20–40 Tage nach Kapitel II, nur einmal).
+namespace = awr_otto
+
+awr_otto.1 = {
+	type = character_event
+	title = awr_otto.1.t
+	desc = awr_otto.1.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = root.cp:councillor_spymaster
+		animation = scheme
+		trigger = { exists = root.cp:councillor_spymaster }
+	}
+
+	trigger = {
+		awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 3 }
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_otto.1 (Schmutzige Wäsche)" }
+	}
+
+	option = { # "Niemand ist immun gegen Druckmittel."
+		name = awr_otto.1.a
+		add_character_modifier = {
+			modifier = awr_digging_for_dirt_modifier
+			years = 10
+		}
+	}
+}

@@ -1,0 +1,8 @@
+﻿l_english:
+ # All Roads Lead to Rome – Otto of Meissen (Robert): help event, modifier, override texts
+ awr_otto.1.t:0 "Digging for Dirt"
+ awr_otto.1.desc:0 "My [spymaster|E] puts a list before me. On it are the names of the [prince_electors|E] and the powerful vassals of the empire, and next to each there is room for a secret.\n\n“The archbishop has a niece who is no niece,” he says. “And the duke did not take his brother's inheritance by chance.”\n\nAn emperor is elected, not born. And every vote has its price.\n\n#bold Hints#!\n$BULLET_WITH_TAB$Let your [spymaster|E] #V [GetCouncilTaskType('task_find_secrets').GetName]#!, among the electors and among your fellow vassals.\n$BULLET_WITH_TAB$A [secret|E] becomes a [hook|E] when you use it instead of exposing it.\n$BULLET_WITH_TAB$With a [hook|E] you force a vote (#V $force_vote_in_succession_election_interaction$#!) or someone to join your [faction|E] (#V $force_join_faction_interaction$#!)."
+ awr_otto.1.a:0 "Nobody is immune to leverage."
+ awr_digging_for_dirt_modifier:0 "Digging for Dirt"
+ awr_digging_for_dirt_modifier_desc:0 "Everyone has something to hide. This character knows where to look.\n\n$EFFECT_LIST_BULLET$[GetCouncilTaskType('task_find_secrets').GetName|V] [councillor_task|E]:\n$TAB$#P +15%#! additional chance of learning a [secret|E]"
+ awr_saxony_hook_requirement_tt:0 "Depending on the emperor's [crown_authority|E]: at #V [GetLaw('crown_authority_0').GetName]#! you need no leverage. At #V [GetLaw('crown_authority_1').GetName]#! you need any [hook|E] on the emperor. At #V [GetLaw('crown_authority_2').GetName]#! or #V [GetLaw('crown_authority_3').GetName]#! you need a [strong_hook|E] on him that you can use."

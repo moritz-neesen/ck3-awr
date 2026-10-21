@@ -340,3 +340,133 @@ awr_nikephoros_chapter_4_decision = {
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }
+
+# Otto, Kapitel I – Das Haus sichern
+awr_otto_chapter_1_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 1 }
+	}
+
+	is_valid = {
+		awr_otto_chapter_1_goal_trigger = yes
+	}
+
+	effect = {
+		awr_otto_chapter_1_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Otto, Kapitel II – Kurfürst
+awr_otto_chapter_2_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 2 }
+	}
+
+	is_valid = {
+		awr_otto_chapter_2_goal_trigger = yes
+	}
+
+	effect = {
+		awr_otto_chapter_2_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Otto, Kapitel III – Die Krone
+awr_otto_chapter_3_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_cerimonial_decision.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 3 }
+	}
+
+	is_valid = {
+		awr_otto_chapter_3_goal_trigger = yes
+	}
+
+	effect = {
+		awr_otto_chapter_3_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Otto, Kapitel IV – Investitur
+awr_otto_chapter_4_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_papal_petition.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 4 }
+	}
+
+	is_valid = {
+		awr_otto_chapter_4_goal_trigger = yes
+	}
+
+	effect = {
+		awr_otto_chapter_4_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Otto, Finale – Heilig und Römisch (kein automatischer Abschluss)
+awr_otto_chapter_5_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_roman_restoration.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 5 }
+	}
+
+	is_valid = {
+		awr_otto_chapter_5_goal_trigger = yes
+	}
+
+	effect = {
+		awr_otto_chapter_5_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

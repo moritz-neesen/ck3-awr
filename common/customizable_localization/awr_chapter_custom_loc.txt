@@ -146,3 +146,78 @@ AwrNikephorosChapterGoal = {
 		localization_key = awr_chapter_info_unknown
 	}
 }
+
+AwrOttoChapterGoal = {
+	type = character
+	# Kapitel I: Haupterbe
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 1 }
+			awr_otto_chapter_1_goal_trigger = yes
+		}
+		localization_key = awr_otto_chapter_1_info_ok
+	}
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 1 }
+			NOT = { exists = primary_heir }
+		}
+		localization_key = awr_otto_chapter_1_info_no_heir
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 1 } }
+		localization_key = awr_otto_chapter_1_info_warn
+	}
+	# Kapitel II: Kurstimme
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 2 }
+			awr_is_prince_elector_trigger = yes
+		}
+		localization_key = awr_otto_chapter_2_info_done
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 2 } }
+		localization_key = awr_otto_chapter_2_info_no
+	}
+	# Kapitel III: Kaiser / designierter Nachfolger
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 3 }
+			has_title = title:e_hre
+		}
+		localization_key = awr_otto_chapter_3_info_done
+	}
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 3 }
+			title:e_hre.holder.primary_heir ?= this
+		}
+		localization_key = awr_otto_chapter_3_info_heir
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 3 } }
+		localization_key = awr_otto_chapter_3_info_no
+	}
+	# Kapitel IV: Papst
+	text = {
+		trigger = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 4 }
+			awr_pope_puppet_trigger = yes
+		}
+		localization_key = awr_otto_chapter_4_info_done
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 4 } }
+		localization_key = awr_otto_chapter_4_info_no
+	}
+	# Finale
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 5 } }
+		localization_key = awr_otto_chapter_5_info
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_chapter_info_unknown
+	}
+}

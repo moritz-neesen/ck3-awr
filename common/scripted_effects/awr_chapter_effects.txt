@@ -437,3 +437,147 @@ awr_nikephoros_chapter_3_complete_effect = {
 awr_nikephoros_chapter_4_complete_effect = {
 	awr_finale_complete_effect = { TYPE = awr_story_nikephoros CHAPTER = 4 }
 }
+
+# ===== Otto =====
+# Scope: Geschichte. Porträts und Zähler je Kapitel. Das GUI zeigt ein Element nur, wenn die Variable existiert.
+awr_story_otto_update_display_effect = {
+	# Kapitel I: Haupterbe
+	if = {
+		limit = {
+			var:awr_chapter = 1
+			exists = story_owner.primary_heir
+		}
+		set_variable = { name = awr_heir value = story_owner.primary_heir }
+	}
+	else_if = {
+		limit = { has_variable = awr_heir }
+		remove_variable = awr_heir
+	}
+	# Kapitel II: Herzogtümer für Sachsen
+	if = {
+		limit = { var:awr_chapter = 2 }
+		set_variable = { name = awr_saxon_duchies value = 0 }
+		if = {
+			limit = { story_owner = { completely_controls = title:d_meissen } }
+			change_variable = { name = awr_saxon_duchies add = 1 }
+		}
+		if = {
+			limit = { story_owner = { completely_controls = title:d_lausitz } }
+			change_variable = { name = awr_saxon_duchies add = 1 }
+		}
+		if = {
+			limit = { story_owner = { completely_controls = title:d_anhalt } }
+			change_variable = { name = awr_saxon_duchies add = 1 }
+		}
+		if = {
+			limit = { story_owner = { completely_controls = title:d_thuringia } }
+			change_variable = { name = awr_saxon_duchies add = 1 }
+		}
+	}
+	else_if = {
+		limit = { has_variable = awr_saxon_duchies }
+		remove_variable = awr_saxon_duchies
+	}
+	# Kapitel III: Kaiser und designierter Nachfolger
+	if = {
+		limit = {
+			var:awr_chapter = 3
+			exists = title:e_hre.holder
+			NOT = { story_owner = title:e_hre.holder }
+		}
+		set_variable = { name = awr_emperor value = title:e_hre.holder }
+		if = {
+			limit = { exists = title:e_hre.holder.primary_heir }
+			set_variable = { name = awr_imperial_heir value = title:e_hre.holder.primary_heir }
+		}
+		else_if = {
+			limit = { has_variable = awr_imperial_heir }
+			remove_variable = awr_imperial_heir
+		}
+	}
+	else = {
+		if = {
+			limit = { has_variable = awr_emperor }
+			remove_variable = awr_emperor
+		}
+		if = {
+			limit = { has_variable = awr_imperial_heir }
+			remove_variable = awr_imperial_heir
+		}
+	}
+	# Kapitel IV: Papst
+	if = {
+		limit = {
+			var:awr_chapter = 4
+			exists = story_owner.faith.religious_head
+		}
+		set_variable = { name = awr_pope value = story_owner.faith.religious_head }
+	}
+	else_if = {
+		limit = { has_variable = awr_pope }
+		remove_variable = awr_pope
+	}
+}
+
+# Scope: beliebig. Sachsen (k_saxony) ersetzt Angria (d_angria) in der Vanilla-Kurfürstenliste.
+# Aufgerufen von "Erschafft das Kurfürstentum Sachsen" (zz_awr_middle_europe_decisions.txt).
+# hre_elector_1 … 7 auf e_hre sind die Anzeige-Variablen von Vanilla (hre_elector_list_save_effect).
+awr_saxony_elector_effect = {
+	if = {
+		limit = { is_target_in_global_variable_list = { name = hre_elector_list target = title:d_angria } }
+		remove_list_global_variable = { name = hre_elector_list target = title:d_angria }
+	}
+	if = {
+		limit = { NOT = { is_target_in_global_variable_list = { name = hre_elector_list target = title:k_saxony } } }
+		add_to_global_variable_list = { name = hre_elector_list target = title:k_saxony }
+	}
+	title:e_hre = {
+		if = { limit = { has_variable = hre_elector_1 } remove_variable = hre_elector_1 }
+		if = { limit = { has_variable = hre_elector_2 } remove_variable = hre_elector_2 }
+		if = { limit = { has_variable = hre_elector_3 } remove_variable = hre_elector_3 }
+		if = { limit = { has_variable = hre_elector_4 } remove_variable = hre_elector_4 }
+		if = { limit = { has_variable = hre_elector_5 } remove_variable = hre_elector_5 }
+		if = { limit = { has_variable = hre_elector_6 } remove_variable = hre_elector_6 }
+		if = { limit = { has_variable = hre_elector_7 } remove_variable = hre_elector_7 }
+	}
+	hre_elector_list_save_effect = yes
+	awr_log_effect = { MSG = "Kurfürstenliste: Sachsen ersetzt Angria" }
+}
+
+# Kapitel I–IV und Finale. Scope: Besitzer (Otto oder sein Erbe)
+awr_otto_chapter_1_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_otto CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.31 TOAST = awr_chapter_toast_otto_1 PRESTIGE = 300 }
+	random_owned_story = {
+		limit = { story_type = awr_story_otto }
+		awr_story_otto_update_display_effect = yes
+	}
+}
+# Nach Kapitel II folgt der Hinweis "Schmutzige Wäsche" (awr_otto.1) für Kapitel III
+awr_otto_chapter_2_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_otto CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.32 TOAST = awr_chapter_toast_otto_2 PRESTIGE = 400 }
+	random_owned_story = {
+		limit = { story_type = awr_story_otto }
+		awr_story_otto_update_display_effect = yes
+	}
+	trigger_event = {
+		id = awr_otto.1
+		days = { 20 40 }
+	}
+}
+awr_otto_chapter_3_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_otto CHAPTER = 3 NEXT = 4 EVENT = awr_chapter.33 TOAST = awr_chapter_toast_otto_3 PRESTIGE = 500 }
+	random_owned_story = {
+		limit = { story_type = awr_story_otto }
+		awr_story_otto_update_display_effect = yes
+	}
+}
+awr_otto_chapter_4_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_otto CHAPTER = 4 NEXT = 5 EVENT = awr_chapter.34 TOAST = awr_chapter_toast_otto_4 PRESTIGE = 600 }
+	random_owned_story = {
+		limit = { story_type = awr_story_otto }
+		awr_story_otto_update_display_effect = yes
+	}
+}
+awr_otto_chapter_5_complete_effect = {
+	awr_finale_complete_effect = { TYPE = awr_story_otto CHAPTER = 5 }
+}

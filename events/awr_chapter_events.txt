@@ -196,3 +196,97 @@ awr_chapter.23 = {
 		name = awr_chapter.23.a
 	}
 }
+
+# awr_chapter.31 – Otto, Kapitel I abgeschlossen (Das Haus sichern)
+awr_chapter.31 = {
+	type = character_event
+	title = awr_chapter.31.t
+	desc = awr_chapter.31.desc
+	theme = family
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = root.primary_heir
+		animation = newborn
+		trigger = { exists = root.primary_heir }
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.31 (Otto Kapitel I)" }
+	}
+
+	option = {
+		name = awr_chapter.31.a
+	}
+}
+
+# awr_chapter.32 – Otto, Kapitel II abgeschlossen (Kurfürst)
+awr_chapter.32 = {
+	type = character_event
+	title = awr_chapter.32.t
+	desc = awr_chapter.32.desc
+	theme = crown
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.32 (Otto Kapitel II)" }
+	}
+
+	option = {
+		name = awr_chapter.32.a
+	}
+}
+
+# awr_chapter.33 – Otto, Kapitel III abgeschlossen (Die Krone). Bewusst keine Krönung: die macht Vanilla.
+awr_chapter.33 = {
+	type = character_event
+	title = awr_chapter.33.t
+	desc = awr_chapter.33.desc
+	theme = crown
+	override_background = { reference = throne_room_west }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.33 (Otto Kapitel III)" }
+	}
+
+	option = {
+		name = awr_chapter.33.a
+	}
+}
+
+# awr_chapter.34 – Otto, Kapitel IV abgeschlossen (Investitur)
+awr_chapter.34 = {
+	type = character_event
+	title = awr_chapter.34.t
+	desc = awr_chapter.34.desc
+	theme = faith
+	override_background = { reference = pam_papal_throne_room_interior }
+	left_portrait = {
+		character = root
+		animation = personality_callous
+	}
+	right_portrait = {
+		character = root.faith.religious_head
+		animation = eyeroll
+		trigger = { exists = root.faith.religious_head }
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.34 (Otto Kapitel IV)" }
+	}
+
+	option = {
+		name = awr_chapter.34.a
+	}
+}

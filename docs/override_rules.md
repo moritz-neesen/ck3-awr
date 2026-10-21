@@ -1,4 +1,4 @@
-# CK3 override rules (game version 1.20.1.1)
+﻿# CK3 override rules (game version 1.20.1.1)
 
 This document tells how a mod changes vanilla content in CK3 1.20.
 It also tells which method the AWR mod uses for each change.
@@ -170,6 +170,8 @@ A copy that is not updated keeps the old vanilla behaviour without any error.
 | `common/decisions/dlc_decisions/ep_3/zz_awr_laamp_decisions.txt` | `visit_local_settlement_decision` | LIOS, full copy, `# AWR` markers | yes, `database_conflicts.log` |
 | `common/scripted_effects/zz_awr_visiting_poi_effect.txt` | `visiting_poi_effect` | LIOS, full copy, first line calls `awr_poi_count_effect` | yes, `database_conflicts.log` |
 | `common/decisions/dlc_decisions/mpo/zz_awr_mpo_decisions.txt` | `mpo_gok_world_conquest_decision` ("Reform the Great Khaganate") | LIOS, full copy, one `# AWR` line sets `global_var:awr_gok_reformed` | no, test needed |
+| `common/decisions/zz_awr_middle_europe_decisions.txt` | `establish_the_electorate_of_saxony_decision` ("Establish the Electorate of Saxony", disabled in vanilla) | LIOS, full copy of the Anno 1066 version, two `# AWR` lines (own loc key, `awr_saxony_elector_effect`) | no, test needed |
+| `common/script_values/zz_awr_spymaster_values.txt` | `spymaster_find_secrets_secret_discovery_chance` | LIOS, full copy, `# AWR` block: +15 with `awr_digging_for_dirt_modifier` | no, test needed |
 | `history/titles/awr_titles.txt` | `c_napoli` holder | Date merge, 1053.1.2 (vanilla 1053.1.1) | yes, in game |
 | `history/provinces/awr_provinces.txt` | Province 2690 (Wied) holding | Date merge | yes, in game |
 | `history/characters/awr_vanilla_character_patches.txt` | Characters 7060, 7757, 41706, 1740 (health 7) | `history_override_priority = 1`, base attributes and birth entry copied | **no, test needed** |

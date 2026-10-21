@@ -24,6 +24,14 @@ awr_on_game_start_after_lobby = {
 			}
 		}
 
+		character:7060 ?= { # Otto von Meißen (Robert): nur Männer erben (Kapitel I: ein eigener Sohn)
+			if = {
+				limit = { is_alive = yes }
+				add_realm_law_skip_effects = male_only_law
+				awr_create_chapter_story_effect = { TYPE = awr_story_otto }
+			}
+		}
+
 		# Schritt 5: Das Vermächtnis – Sergios gibt Neapel an den Papst, Aurora wird Adventurer.
 		character:awr_sergios ?= {
 			if = {

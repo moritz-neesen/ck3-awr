@@ -31,20 +31,25 @@ awr_mathilde_chapter_1_goal_trigger = {
 }
 
 # Mathilde, Kapitel II – Canossa. Scope: Besitzer
+awr_mathilde_chapter_2_goal_trigger = {
+	awr_pope_puppet_trigger = yes
+}
+
+# Papst als Marionette (Mathilde Kapitel II, Otto Kapitel IV). Scope: Besitzer
 # KI-Papst: Klerikale Herrscher-Marionette (external_theological_agent_puppet).
 # Spieler-Papst (kann keine Marionette sein): starker Hook, Liebhaber oder Freund.
-awr_mathilde_chapter_2_goal_trigger = {
+awr_pope_puppet_trigger = {
 	exists = faith.religious_head
 	trigger_if = {
 		limit = { faith.religious_head = { is_ai = yes } }
 		custom_tooltip = {
-			text = awr_mathilde_chapter_2_goal_ai_tt
+			text = awr_pope_puppet_ai_tt
 			puppet:external_theological_agent_puppet ?= faith.religious_head
 		}
 	}
 	trigger_else = {
 		custom_tooltip = {
-			text = awr_mathilde_chapter_2_goal_player_tt
+			text = awr_pope_puppet_player_tt
 			OR = {
 				has_strong_hook = faith.religious_head
 				has_relation_lover = faith.religious_head
@@ -333,4 +338,54 @@ awr_nikephoros_chapter_3_goal_trigger = {
 awr_nikephoros_chapter_4_goal_trigger = {
 	awr_roman_finale_goal_trigger = yes
 	awr_finale_hold_trigger = { TYPE = awr_story_nikephoros }
+}
+
+# ===== Otto (Robert) =====
+# Kapitel I – Das Haus sichern: Haupterbe ist ein eigener Sohn. Scope: Besitzer
+awr_otto_chapter_1_goal_trigger = {
+	custom_tooltip = {
+		text = awr_otto_chapter_1_goal_tt
+		primary_heir ?= {
+			is_male = yes
+			is_child_of = prev
+		}
+	}
+}
+
+# Kurfürst: hält einen Titel aus der Vanilla-Kurfürstenliste hre_elector_list (game_start.txt,
+# Sachsen ersetzt Angria über awr_saxony_elector_effect). Scope: Charakter
+awr_is_prince_elector_trigger = {
+	any_held_title = {
+		is_target_in_global_variable_list = {
+			name = hre_elector_list
+			target = this
+		}
+	}
+}
+
+# Kapitel II – Kurfürst. Scope: Besitzer
+awr_otto_chapter_2_goal_trigger = {
+	custom_tooltip = {
+		text = awr_otto_chapter_2_goal_tt
+		awr_is_prince_elector_trigger = yes
+	}
+}
+
+# Kapitel III – Die Krone. Scope: Besitzer
+awr_otto_chapter_3_goal_trigger = {
+	custom_tooltip = {
+		text = awr_otto_chapter_3_goal_tt
+		has_title = title:e_hre
+	}
+}
+
+# Kapitel IV – Investitur (gleiche Regel wie Mathilde). Scope: Besitzer
+awr_otto_chapter_4_goal_trigger = {
+	awr_pope_puppet_trigger = yes
+}
+
+# Finale – Heilig und Römisch. Scope: Besitzer
+awr_otto_chapter_5_goal_trigger = {
+	awr_roman_finale_goal_trigger = yes
+	awr_finale_hold_trigger = { TYPE = awr_story_otto }
 }

@@ -1,0 +1,130 @@
+﻿# Alle Wege führen nach Rom – Override von establish_the_electorate_of_saxony_decision
+# Vanilla: common/decisions/80_major_decisions_middle_europe.txt (dort mit "always = no" deaktiviert).
+# Inhalt: die Fassung aus Anno 1066 (Workshop 3786392293, zz_anno1066_decisions.txt), unverändert bis auf zwei # AWR-Zeilen:
+#   1. Eigener Loc-Key awr_saxony_hook_requirement_tt (statt anno1066_saxony_hook_requirement.tt)
+#   2. awr_saxony_elector_effect: Sachsen ersetzt Angria in der Kurfürstenliste hre_elector_list
+# Änderungen von Anno 1066 gegenüber Vanilla: nur Spieler, nur direkte Vasallen des Kaisers (nicht der Kaiser),
+# keine Polabia-Kulturbedingung, dafür Druckmittel-Staffel nach Lehnsautorität des Kaisers
+# (0: nichts, 1: irgendein Hook, 2–3: starker, einsetzbarer Hook).
+# LIOS: zz_ lädt nach 80_major_decisions_middle_europe.txt. Eintrag in database_conflicts.log ist gewollt.
+
+establish_the_electorate_of_saxony_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds"
+	}
+	decision_group_type = major
+
+	ai_check_interval = 0
+
+	desc = establish_the_electorate_of_saxony_decision_desc
+	selection_tooltip = establish_the_electorate_of_saxony_decision_tooltip
+
+	is_shown = {
+		# Nur Spieler. Ersetzt das "always = no" aus Vanilla.
+		is_ai = no
+		# Can't form Saxony if Saxony already formed.
+		NOT = {
+			is_target_in_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_formed_saxony
+			}
+		}
+		# Nur direkte Vasallen des Kaisers. Der Kaiser selbst ist
+		# ausgeschlossen.
+		liege = title:e_hre.holder
+		NOT = { has_title = title:e_hre }
+		# Und nur, wer ueberhaupt im betroffenen Gebiet sitzt.
+		# Direkt gegen die vier Herzogtuemer geprueft - k_sorbia taugt
+		# dafuer nicht, das existiert 1066 nicht als De-jure-Titel.
+		any_sub_realm_county = {
+			OR = {
+				duchy = title:d_meissen
+				duchy = title:d_lausitz
+				duchy = title:d_thuringia
+				duchy = title:d_anhalt
+			}
+		}
+	}
+
+	is_valid = {
+		# Avoid some funky tooltips.
+		highest_held_title_tier <= tier_kingdom
+		top_liege = { has_title = title:e_hre }
+		NOT = { has_title = title:e_hre }
+		custom_tooltip = {
+			text = polabia_held_or_nonexistent.tt
+			OR = {
+				has_title = title:k_sorbia
+				NOT = { exists = title:k_sorbia.holder }
+			}
+		}
+		completely_controls = title:d_meissen
+		completely_controls = title:d_lausitz
+		completely_controls = title:d_thuringia
+		completely_controls = title:d_anhalt
+		# Je staerker der Kaiser, desto mehr Druckmittel braucht es.
+		custom_tooltip = {
+			text = awr_saxony_hook_requirement_tt # AWR: eigener Loc-Key
+			trigger_if = {
+				limit = {
+					title:e_hre.holder = { has_realm_law = crown_authority_0 }
+				}
+				always = yes
+			}
+			trigger_else_if = {
+				limit = {
+					title:e_hre.holder = { has_realm_law = crown_authority_1 }
+				}
+				has_hook = title:e_hre.holder
+			}
+			trigger_else = {
+				has_strong_usable_hook = title:e_hre.holder
+			}
+		}
+	}
+
+	effect = {
+		hidden_effect = {
+			add_to_global_variable_list = {
+				name = unavailable_unique_decisions
+				target = flag:flag_formed_saxony
+			}
+			save_scope_as = founder
+			title:e_hre.holder = { save_scope_as = hre_emperor_scope }
+			trigger_event =  middle_europe_decisions.0017
+			awr_saxony_elector_effect = yes # AWR: Sachsen ersetzt Angria als Kurfürstentum
+		}
+		show_as_tooltip = {
+			create_kingdom_of_saxony_effect = { CHARACTER = root }
+		}
+	}
+
+	cost = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = no
+				}
+				add = 200
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = yes
+				}
+				add = 200
+			}
+		}
+	}
+
+	ai_potential = {
+		always = no
+	}
+
+	ai_will_do = {
+		base = 0
+	}
+}
