@@ -1,4 +1,4 @@
-# AWR conventions for texts and scripts
+﻿# AWR conventions for texts and scripts
 
 ## Texts (localization)
 - Every key exists in German **and** English, with a real translation in each language (also titles, chapter and event names).
@@ -15,3 +15,17 @@
 
 ## Files
 - UTF-8 with BOM. Own files start with `awr_`, overrides of vanilla objects with `zz_awr_` (see `override_rules.md`).
+
+## Text style (perspective and address)
+Follows vanilla (checked in 1.20.1.1, for example `grand_ambitions.0001`, `story_cycle_martial_lifestyle_warhorse_desc`, `CID_LIEGE`, `HOSTAGE_STORY_PRACTICAL_INFORMATION_STRING`).
+
+| Text | Perspective | German | English |
+|---|---|---|---|
+| Event texts (`desc`, titles, options) | Narrative, first person of the character. No game concepts, no `#V` numbers, no hints. | ich / mein | I / my |
+| Hints for events | In a `custom_tooltip` on the option | Ihr / Euer / Euch (capitalised) | you / your |
+| Story description and chapter goal (first sentence) | First person of the character | ich / mein | I / my |
+| Story window: hints, rules, status lines, labels, counter tooltips | Second person, as vanilla | Ihr / Euer / Euch (capitalised) | you / your |
+| Decisions: tooltips, goal conditions, game concepts, modifiers | Second person, as vanilla | Ihr / Euer / Euch (capitalised) | you / your |
+| Direct speech in events | As the speaker would talk: servants and subjects use "Ihr" to the character, lovers may use "du" | | |
+
+Never address the player with "du" in German UI texts.
