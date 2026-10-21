@@ -230,7 +230,7 @@
 
  # ===== Otto von Meißen (Robert) =====
  awr_story_otto:0 "Der Markgraf von Meißen"
- awr_story_otto_desc:0 "An der Grenze zu den Slawen halte ich seit Jahren die Mark für das Reich. Mein Dank: ein sechzehnjähriger Kaiser, der mich verachtet. Ohne Sohn endet mein Haus mit mir. Doch wenn ich sterbe, dann nicht als Markgraf."
+ awr_story_otto_desc:0 "An der Grenze zu den Slawen halte ich seit Jahren die Mark für das Reich. Mein Dank: ein sechzehnjähriger Kaiser, der mich verachtet. Gott hat mir drei Töchter geschenkt, und keine taugt zum Erben. Ohne Sohn endet mein Haus mit mir. Doch wenn ich sterbe, dann nicht als Markgraf."
  AWR_STORY_OTTO_INFO:0 "[Story.GetOwner.Custom('AwrOttoChapterGoal')]"
  AWR_STORY_SAXON_DUCHIES:0 "Herzogtümer für Sachsen"
  AWR_STORY_SAXON_DUCHIES_TT:0 "Wie viele der Herzogtümer #V [GetTitleByKey('d_meissen').GetName]#!, #V [GetTitleByKey('d_lausitz').GetName]#!, #V [GetTitleByKey('d_anhalt').GetName]#! und #V [GetTitleByKey('d_thuringia').GetName]#! ich vollständig kontrolliere. Ziel: #V 4#!."

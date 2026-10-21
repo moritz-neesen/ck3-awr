@@ -230,7 +230,7 @@
 
  # ===== Otto of Meissen (Robert) =====
  awr_story_otto:0 "The Margrave of Meissen"
- awr_story_otto_desc:0 "On the border with the Slavs, I have held the march for the empire for years. My thanks: a sixteen-year-old emperor who despises me. Without a son, my house ends with me. But if I die, I will not die a margrave."
+ awr_story_otto_desc:0 "On the border with the Slavs, I have held the march for the empire for years. My thanks: a sixteen-year-old emperor who despises me. God has given me three daughters, and not one of them is fit to inherit. Without a son, my house ends with me. But if I die, I will not die a margrave."
  AWR_STORY_OTTO_INFO:0 "[Story.GetOwner.Custom('AwrOttoChapterGoal')]"
  AWR_STORY_SAXON_DUCHIES:0 "Duchies for Saxony"
  AWR_STORY_SAXON_DUCHIES_TT:0 "How many of the duchies #V [GetTitleByKey('d_meissen').GetName]#!, #V [GetTitleByKey('d_lausitz').GetName]#!, #V [GetTitleByKey('d_anhalt').GetName]#! and #V [GetTitleByKey('d_thuringia').GetName]#! I completely control. Goal: #V 4#!."
