@@ -328,3 +328,9 @@ awr_nikephoros_chapter_3_goal_trigger = {
 	awr_seljuk_empire_gone_trigger = yes
 	awr_theodosian_restored_trigger = yes
 }
+
+# Nikephoros, Finale (Kapitel IV). Scope: Besitzer
+awr_nikephoros_chapter_4_goal_trigger = {
+	awr_roman_finale_goal_trigger = yes
+	awr_finale_hold_trigger = { TYPE = awr_story_nikephoros }
+}

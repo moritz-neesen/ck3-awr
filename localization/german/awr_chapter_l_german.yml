@@ -221,3 +221,9 @@
  awr_chapter.23.a:0 "Nach Westen."
 
  awr_chapter_toast_nikephoros_3:0 "$awr_chapter_toast_who$ hat Kapitel III abgeschlossen: Die heidnische Grenze"
+
+ awr_nikephoros_chapter_4_info:0 "#T Kapitel IV · Finale: Basileus Rhomaion#!\nWerde Kaiser des #V [GetTitleByKey('h_roman_empire').GetName]#! und halte die Stadt #V Rom#! in deinem [realm|E], zehn Jahre ohne Unterbrechung. Gleich, wer das Reich wiederhergestellt hat: Du kannst es auch erobern oder erben. Und andere können es dir nehmen.\n\n#bold Hinweis#!\nAls Kaiser in Konstantinopel kannst du das Reich mit der Entscheidung #V $restore_roman_empire_decision$#! selbst wiederherstellen. Dafür brauchst du die höchste [prestige_level|E] und die Kernlande von Italien, Sizilien, Dalmatien und Tunis. Den Osten hast du schon.\n\nDas Finale schließt du immer selbst ab. Wer es zuerst schafft, gewinnt die Partie."
+ awr_nikephoros_chapter_4_decision:0 "Finale: Basileus Rhomaion"
+ awr_nikephoros_chapter_4_decision_desc:0 "Theodosius hat das Reich unter seinen Söhnen geteilt. Seitdem sitzen in Rom Päpste und Barbaren auf dem Thron der Caesaren. Ich mache das Reich wieder eins."
+ awr_nikephoros_chapter_4_decision_tooltip:0 "Vollende deine Geschichte und gewinne die Partie."
+ awr_nikephoros_chapter_4_decision_confirm:0 "Ein Reich, ein Kaiser"

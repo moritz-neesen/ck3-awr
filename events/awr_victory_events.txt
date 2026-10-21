@@ -40,6 +40,18 @@ awr_victory.1 = {
 				trigger = { scope:awr_victory_story = { story_type = awr_story_aurora } }
 				desc = awr_victory.1.desc_aurora_heir
 			}
+			# Nikephoros
+			triggered_desc = {
+				trigger = {
+					scope:awr_victory_story = { story_type = awr_story_nikephoros }
+					scope:awr_founder ?= scope:awr_victor
+				}
+				desc = awr_victory.1.desc_nikephoros
+			}
+			triggered_desc = {
+				trigger = { scope:awr_victory_story = { story_type = awr_story_nikephoros } }
+				desc = awr_victory.1.desc_nikephoros_heir
+			}
 		}
 	}
 	theme = emperor
@@ -85,6 +97,21 @@ awr_victory.1 = {
 			}
 			text = awr_victory.1.a_aurora_heir
 		}
+		# Nikephoros
+		name = {
+			trigger = {
+				scope:awr_victory_story = { story_type = awr_story_nikephoros }
+				scope:awr_founder ?= scope:awr_victor
+			}
+			text = awr_victory.1.a_nikephoros
+		}
+		name = {
+			trigger = {
+				scope:awr_victory_story = { story_type = awr_story_nikephoros }
+				NOT = { scope:awr_founder ?= scope:awr_victor }
+			}
+			text = awr_victory.1.a_nikephoros_heir
+		}
 	}
 }
 
@@ -120,6 +147,18 @@ awr_victory.2 = {
 				trigger = { scope:awr_victory_story = { story_type = awr_story_aurora } }
 				desc = awr_victory.2.desc_aurora_heir
 			}
+			# Nikephoros
+			triggered_desc = {
+				trigger = {
+					scope:awr_victory_story = { story_type = awr_story_nikephoros }
+					scope:awr_founder ?= scope:awr_victor
+				}
+				desc = awr_victory.2.desc_nikephoros
+			}
+			triggered_desc = {
+				trigger = { scope:awr_victory_story = { story_type = awr_story_nikephoros } }
+				desc = awr_victory.2.desc_nikephoros_heir
+			}
 		}
 	}
 	theme = emperor
@@ -148,6 +187,11 @@ awr_victory.2 = {
 		name = {
 			trigger = { scope:awr_victory_story = { story_type = awr_story_aurora } }
 			text = awr_victory.2.a_aurora
+		}
+		# Nikephoros
+		name = {
+			trigger = { scope:awr_victory_story = { story_type = awr_story_nikephoros } }
+			text = awr_victory.2.a_nikephoros
 		}
 	}
 }

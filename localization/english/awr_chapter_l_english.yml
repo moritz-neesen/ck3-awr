@@ -221,3 +221,9 @@
  awr_chapter.23.a:0 "To the west."
 
  awr_chapter_toast_nikephoros_3:0 "$awr_chapter_toast_who$ has completed Chapter III: The Heathen Frontier"
+
+ awr_nikephoros_chapter_4_info:0 "#T Chapter IV · Finale: Basileus Rhomaion#!\nBecome Emperor of the #V [GetTitleByKey('h_roman_empire').GetName]#! and hold the city of #V Rome#! in your [realm|E], ten years without a break. No matter who restored the empire: you can also conquer or inherit it. And others can take it from you.\n\n#bold Hint#!\nAs emperor in Constantinople you can restore the empire yourself with the decision #V $restore_roman_empire_decision$#!. For this you need the highest [prestige_level|E] and the heartlands of Italy, Sicily, Dalmatia and Tunis. You already hold the east.\n\nYou always complete the finale yourself. Whoever does it first wins the game."
+ awr_nikephoros_chapter_4_decision:0 "Finale: Basileus Rhomaion"
+ awr_nikephoros_chapter_4_decision_desc:0 "Theodosius divided the empire between his sons. Since then, popes and barbarians have sat on the throne of the Caesars in Rome. I will make the empire one again."
+ awr_nikephoros_chapter_4_decision_tooltip:0 "Complete your story and win the game."
+ awr_nikephoros_chapter_4_decision_confirm:0 "One empire, one emperor"

@@ -136,6 +136,11 @@ AwrNikephorosChapterGoal = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 3 } }
 		localization_key = awr_nikephoros_chapter_3_info_none
 	}
+	# Finale
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 4 } }
+		localization_key = awr_nikephoros_chapter_4_info
+	}
 	text = {
 		fallback = yes
 		localization_key = awr_chapter_info_unknown

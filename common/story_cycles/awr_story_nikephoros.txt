@@ -1,8 +1,9 @@
 ﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Nikephoros Botaneiates (Alin)
 # Kapitel: 1 Das Haus Botaneiates, 2 Purpur, 3 Die heidnische Grenze, 4 Finale Basileus Rhomaion, 99 = vollendet
-# Zurzeit gebaut: Kapitel I bis III. Siehe docs/research_nikephoros.md
+# Alle Kapitel gebaut. Siehe docs/research_nikephoros.md
 # Variablen auf der Geschichte:
 #   awr_chapter      = aktuelles Kapitel
+#   awr_hold_months  = Finale: Monate, die das Finale-Ziel ununterbrochen erfüllt ist (Ziel 120)
 #   awr_goal_days    = Tage, die das Kapitelziel ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
 #   awr_house_power  = Familienmachtwertung des Hauses (Vanilla-Wert house_power_score), Anzeige Kapitel I
 #   awr_hp_*         = Aufschlüsselung der Wertung (Tooltip)
@@ -67,6 +68,14 @@ awr_story_nikephoros = {
 			awr_nikephoros_chapter_1_decision
 			awr_nikephoros_chapter_2_decision
 			awr_nikephoros_chapter_3_decision
+			awr_nikephoros_chapter_4_decision
+		}
+		basic_counter = {
+			variable_name = "awr_hold_months"
+			min = 0
+			max = 120
+			label = "AWR_STORY_HOLD_MONTHS"
+			tooltip = "AWR_STORY_HOLD_MONTHS_TT_ROMAN"
 		}
 	}
 
@@ -99,6 +108,15 @@ awr_story_nikephoros = {
 					awr_story_nikephoros_chapter_1_monthly_effect = yes
 				}
 			}
+		}
+	}
+
+	# Finale: Monate zählen, in denen er Kaiser von Rom ist und die Stadt Rom hält
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_track_finale_effect = { FINALE = 4 GOAL = awr_roman_finale_goal_trigger } }
 		}
 	}
 

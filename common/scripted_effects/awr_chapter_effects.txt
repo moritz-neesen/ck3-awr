@@ -432,3 +432,8 @@ awr_nikephoros_chapter_3_complete_effect = {
 		awr_story_nikephoros_update_display_effect = yes
 	}
 }
+
+# Finale (Kapitel IV) = Sieg. Scope: Besitzer
+awr_nikephoros_chapter_4_complete_effect = {
+	awr_finale_complete_effect = { TYPE = awr_story_nikephoros CHAPTER = 4 }
+}
