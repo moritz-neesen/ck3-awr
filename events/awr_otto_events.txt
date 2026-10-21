@@ -29,6 +29,7 @@ awr_otto.1 = {
 
 	option = { # "Niemand ist immun gegen Druckmittel."
 		name = awr_otto.1.a
+		custom_tooltip = awr_otto.1.hint_tt
 		add_character_modifier = {
 			modifier = awr_digging_for_dirt_modifier
 			years = 10

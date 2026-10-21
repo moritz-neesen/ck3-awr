@@ -5,7 +5,7 @@
  awr_steppe.1.a:0 "“Ride with us for a while.”"
 
  awr_steppe.2.t:0 "Words in the Grass"
- awr_steppe.2.desc:0 "In the evening at the fire, [awr_rider.GetFirstName] points at things and says their names: horse, fire, sky, wind. I repeat them, and he laughs when I stress them wrong.\n\nHe knows the steppe as I knew the alleys of Naples. If I want to understand these people, I must first learn their [language|E]."
+ awr_steppe.2.desc:0 "In the evening at the fire, [awr_rider.GetFirstName] points at things and says their names: horse, fire, sky, wind. I repeat them, and he laughs when I stress them wrong.\n\nHe knows the steppe as I knew the alleys of Naples. If I want to understand these people, I must first learn their language."
  awr_steppe.2.a:0 "“Again. Slower.”"
 
  awr_steppe.3.t:0 "The Language of the Grass"
@@ -22,7 +22,7 @@
  awr_steppe.5.b:0 "“You are my best friend. Let it stay that way.”"
 
  awr_steppe.6.t:0 "A Bond Under the Sky"
- awr_steppe.6.desc:0 "[awr_rider.GetFirstName] stands before my tent with a horse on a rein, as is the custom of his people.\n\nA prince would be a wiser choice, say the old men of my father. But no prince has ridden with me through the steppe. If I take him, then so that our children carry my name: a [matrilineal|E] [marriage|E]."
+ awr_steppe.6.desc:0 "[awr_rider.GetFirstName] stands before my tent with a horse on a rein, as is the custom of his people.\n\nA prince would be a wiser choice, say the old men of my father. But no prince has ridden with me through the steppe. If I take him, then so that our children carry my name and the House of Valerian lives on."
  awr_steppe.6.a:0 "“Yes. Under this sky and before these witnesses.”"
  awr_steppe.6.b:0 "“Not yet. Ask me again when the grass is green.”"
 

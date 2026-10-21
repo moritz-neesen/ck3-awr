@@ -165,12 +165,12 @@
  awr_nikephoros_chapter_1_goal_time_tt:0 "Your house has been a [powerful_family|E] without a break for #V 3#! years"
 
  awr_nikephoros.1.t:0 "Rising through the Ranks"
- awr_nikephoros.1.desc:0 "A messenger from the capital brings a seal I have only seen on the letters of the Doukai. The House of Botaneiates now counts among the [powerful_families|E] of the empire.\n\nBut in Constantinople nothing lasts. Who rises today is brought down tomorrow by those beneath him. Only if we hold on for #V three years#! will they take us seriously."
+ awr_nikephoros.1.desc:0 "A messenger from the capital brings a seal I have only seen on the letters of the Doukai. The House of Botaneiates now counts among the powerful families of the empire.\n\nBut in Constantinople nothing lasts. Who rises today is brought down tomorrow by those beneath him. Only if we hold on for three years will they take us seriously."
  awr_nikephoros.1.a:0 "Then we hold on."
 
  awr_nikephoros.2.t:0 "Rivals never rest"
- awr_nikephoros.2.desc_rival:0 "The guests at the emperor's banquet sit differently than last year. Where we once sat, [awr_rival.GetTitledFirstName] sits now, and the courtiers laugh at his jokes.\n\nHis house is rising, and the number of [powerful_families|E] is limited. If it overtakes us, we fall back, and everything starts again."
- awr_nikephoros.2.desc_low:0 "The guests at the emperor's banquet sit differently than last year. Our seat is further from the throne, and the courtiers greet us later.\n\nOur [powerful_family_rating|E] is just above the threshold. One governorship less, one relative less on the council, and we fall back."
+ awr_nikephoros.2.desc_rival:0 "The guests at the emperor's banquet sit differently than last year. Where we once sat, [awr_rival.GetTitledFirstName] sits now, and the courtiers laugh at his jokes.\n\nHis house is rising, and only a few houses can be powerful at once. If it overtakes us, we fall back, and everything starts again."
+ awr_nikephoros.2.desc_low:0 "The guests at the emperor's banquet sit differently than last year. Our seat is further from the throne, and the courtiers greet us later.\n\nOur standing at court is on thin ice. One governorship less, one relative less on the council, and we fall back."
  awr_nikephoros.2.a:0 "Let us show the court who he really is."
  awr_nikephoros.2.b:0 "Gold opens doors, and doors open ears."
  awr_nikephoros.2.c:0 "A Botaneiates waits."
@@ -190,7 +190,7 @@
  awr_nikephoros_chapter_2_goal_tt:0 "You hold the [title|E] #V [GetTitleByKey('e_byzantium').GetName]#! (or #V [GetTitleByKey('h_roman_empire').GetName]#!)"
 
  awr_chapter.22.t:0 "Purple"
- awr_chapter.22.desc:0 "The first night in the Great Palace. The corridors are too long, the servants too quiet, and on the table lie the purple boots that only one man in the empire may wear.\n\nYears ago I was a strategos at the border, one name among many. Now I am Emperor of the Romans. From the walls I look to the east. Beyond the mountains of Anatolia the Seljuks are gathering, and in the south the Fatimids rule over cities that were once ours. As long as the heathens stand at our borders, the purple is only borrowed.\n\n#weak A [coronation|E] would strengthen your [legitimacy|E].#!"
+ awr_chapter.22.desc:0 "The first night in the Great Palace. The corridors are too long, the servants too quiet, and on the table lie the purple boots that only one man in the empire may wear.\n\nYears ago I was a strategos at the border, one name among many. Now I am Emperor of the Romans. From the walls I look to the east. Beyond the mountains of Anatolia the Seljuks are gathering, and in the south the Fatimids rule over cities that were once ours. As long as the heathens stand at our borders, the purple is only borrowed."
  awr_chapter.22.a:0 "Then I will take back what is ours."
 
  awr_chapter_toast_nikephoros_2:0 "$awr_chapter_toast_who$ has completed Chapter II: Purple"
@@ -276,7 +276,7 @@
  awr_otto_chapter_3_decision_confirm:0 "Elected is elected"
  awr_otto_chapter_3_goal_tt:0 "You hold the [title|E] #V [GetTitleByKey('e_hre').GetName]#!"
  awr_chapter.33.t:0 "The Election"
- awr_chapter.33.desc:0 "The electors have voted. Some out of loyalty, some for gold. Most because I knew what they were hiding.\n\nNow I am emperor. But in Rome sits a man who believes that only he makes an emperor. As long as the Pope does not obey me, only half of the crown is mine.\n\n#weak A [coronation|E] would strengthen your [legitimacy|E].#!"
+ awr_chapter.33.desc:0 "The electors have voted. Some out of loyalty, some for gold. Most because I knew what they were hiding.\n\nNow I am emperor. But in Rome sits a man who believes that only he makes an emperor. As long as the Pope does not obey me, only half of the crown is mine."
  awr_chapter.33.a:0 "Then Rome it is."
  awr_chapter_toast_otto_3:0 "$awr_chapter_toast_who$ has completed Chapter III: The Crown"
 
@@ -298,3 +298,8 @@
  awr_otto_chapter_5_decision_desc:0 "Charlemagne wore the crown of Rome, and his heirs call themselves Roman without holding Rome. I will take the name and the city."
  awr_otto_chapter_5_decision_tooltip:0 "Complete your story and win the game."
  awr_otto_chapter_5_decision_confirm:0 "Holy and Roman"
+
+ # Hinweise in Event-Optionen (Event-Texte bleiben erzählend, Ich-Perspektive)
+ awr_coronation_hint_tt:0 "A [coronation|E] would strengthen your [legitimacy|E]."
+ awr_nikephoros.1.hint_tt:0 "Hold the status of a [powerful_family|E] for #V 3 years#! without a break, then the chapter ends."
+ awr_otto.1.hint_tt:0 "#bold Hints#!\n$BULLET_WITH_TAB$Let your [spymaster|E] #V [GetCouncilTaskType('task_find_secrets').GetName]#!, among the [prince_electors|E] and among your fellow vassals.\n$BULLET_WITH_TAB$A [secret|E] becomes a [hook|E] when you use it instead of exposing it.\n$BULLET_WITH_TAB$With a [hook|E] you force a vote (#V $force_vote_in_succession_election_interaction$#!) or someone to join your [faction|E] (#V $force_join_faction_interaction$#!)."

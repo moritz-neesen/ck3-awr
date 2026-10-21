@@ -5,7 +5,7 @@
  awr_steppe.1.a:0 "»Reite eine Weile mit uns.«"
 
  awr_steppe.2.t:0 "Worte im Gras"
- awr_steppe.2.desc:0 "Abends am Feuer zeigt [awr_rider.GetFirstName] auf die Dinge und nennt ihre Namen: Pferd, Feuer, Himmel, Wind. Ich spreche sie nach, und er lacht, wenn ich sie falsch betone.\n\nEr kennt die Steppe, wie ich die Gassen von Neapel kannte. Wenn ich diese Menschen verstehen will, muss ich zuerst ihre [language|E] lernen."
+ awr_steppe.2.desc:0 "Abends am Feuer zeigt [awr_rider.GetFirstName] auf die Dinge und nennt ihre Namen: Pferd, Feuer, Himmel, Wind. Ich spreche sie nach, und er lacht, wenn ich sie falsch betone.\n\nEr kennt die Steppe, wie ich die Gassen von Neapel kannte. Wenn ich diese Menschen verstehen will, muss ich zuerst ihre Sprache lernen."
  awr_steppe.2.a:0 "»Noch einmal. Langsamer.«"
 
  awr_steppe.3.t:0 "Die Sprache des Grases"
@@ -22,7 +22,7 @@
  awr_steppe.5.b:0 "»Du bist mein bester Freund. Lass es dabei.«"
 
  awr_steppe.6.t:0 "Ein Bund unter dem Himmel"
- awr_steppe.6.desc:0 "[awr_rider.GetFirstName] steht vor meinem Zelt, mit einem Pferd am Zügel, wie es bei seinem Volk der Brauch ist.\n\nEin Fürst wäre eine klügere Wahl, sagen die alten Männer meines Vaters. Aber kein Fürst ist mit mir durch die Steppe geritten. Wenn ich ihn nehme, dann so, dass unsere Kinder meinen Namen tragen: eine [Concept('matrilineal','matrilineare')|E] [marriage|E]."
+ awr_steppe.6.desc:0 "[awr_rider.GetFirstName] steht vor meinem Zelt, mit einem Pferd am Zügel, wie es bei seinem Volk der Brauch ist.\n\nEin Fürst wäre eine klügere Wahl, sagen die alten Männer meines Vaters. Aber kein Fürst ist mit mir durch die Steppe geritten. Wenn ich ihn nehme, dann so, dass unsere Kinder meinen Namen tragen und das Haus Valerian weiterlebt."
  awr_steppe.6.a:0 "»Ja. Unter diesem Himmel und vor diesen Zeugen.«"
  awr_steppe.6.b:0 "»Noch nicht. Frag mich wieder, wenn das Gras grün ist.«"
 

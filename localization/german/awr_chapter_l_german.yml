@@ -165,12 +165,12 @@
  awr_nikephoros_chapter_1_goal_time_tt:0 "Dein Haus ist seit #V 3#! Jahren ununterbrochen eine [powerful_family|E]"
 
  awr_nikephoros.1.t:0 "Aufstieg in die erste Reihe"
- awr_nikephoros.1.desc:0 "Ein Bote aus der Hauptstadt bringt ein Siegel, das ich bisher nur auf den Briefen der Doukas gesehen habe. Das Haus Botaneiates zählt nun zu den [Concept('powerful_family','mächtigen Familien')|E] des Reiches.\n\nDoch in Konstantinopel ist nichts von Dauer. Wer heute aufsteigt, wird morgen von denen gestürzt, die unter ihm stehen. Erst wenn wir uns #V drei Jahre#! halten, wird man uns ernst nehmen."
+ awr_nikephoros.1.desc:0 "Ein Bote aus der Hauptstadt bringt ein Siegel, das ich bisher nur auf den Briefen der Doukas gesehen habe. Das Haus Botaneiates zählt nun zu den mächtigen Familien des Reiches.\n\nDoch in Konstantinopel ist nichts von Dauer. Wer heute aufsteigt, wird morgen von denen gestürzt, die unter ihm stehen. Erst wenn wir uns drei Jahre halten, wird man uns ernst nehmen."
  awr_nikephoros.1.a:0 "Dann halten wir uns."
 
  awr_nikephoros.2.t:0 "Rivalen schlafen nie"
- awr_nikephoros.2.desc_rival:0 "Die Gäste beim Gastmahl des Kaisers sitzen anders als im letzten Jahr. Wo früher wir saßen, sitzt nun [awr_rival.GetTitledFirstName], und die Höflinge lachen über seine Scherze.\n\nSein Haus steigt, und die Zahl der [Concept('powerful_family','mächtigen Familien')|E] ist begrenzt. Wenn es uns überholt, fallen wir zurück, und alles beginnt von vorn."
- awr_nikephoros.2.desc_low:0 "Die Gäste beim Gastmahl des Kaisers sitzen anders als im letzten Jahr. Unser Platz ist weiter vom Thron entfernt, und die Höflinge grüßen uns später.\n\nUnsere [powerful_family_rating|E] liegt knapp über der Grenze. Ein Statthaltertum weniger, ein Verwandter weniger im Rat, und wir fallen zurück."
+ awr_nikephoros.2.desc_rival:0 "Die Gäste beim Gastmahl des Kaisers sitzen anders als im letzten Jahr. Wo früher wir saßen, sitzt nun [awr_rival.GetTitledFirstName], und die Höflinge lachen über seine Scherze.\n\nSein Haus steigt, und nur wenige Häuser können zugleich mächtig sein. Wenn es uns überholt, fallen wir zurück, und alles beginnt von vorn."
+ awr_nikephoros.2.desc_low:0 "Die Gäste beim Gastmahl des Kaisers sitzen anders als im letzten Jahr. Unser Platz ist weiter vom Thron entfernt, und die Höflinge grüßen uns später.\n\nUnser Ansehen am Hof steht auf dünnem Eis. Ein Statthalteramt weniger, ein Verwandter weniger im Rat, und wir fallen zurück."
  awr_nikephoros.2.a:0 "Zeigen wir dem Hof, wer er wirklich ist."
  awr_nikephoros.2.b:0 "Gold öffnet Türen, und Türen öffnen Ohren."
  awr_nikephoros.2.c:0 "Ein Botaneiates wartet ab."
@@ -190,7 +190,7 @@
  awr_nikephoros_chapter_2_goal_tt:0 "Du hältst den [title|E] #V [GetTitleByKey('e_byzantium').GetName]#! (oder #V [GetTitleByKey('h_roman_empire').GetName]#!)"
 
  awr_chapter.22.t:0 "Purpur"
- awr_chapter.22.desc:0 "Die erste Nacht im Großen Palast. Die Gänge sind zu lang, die Diener zu leise, und auf dem Tisch liegen die purpurnen Stiefel, die nur einer im Reich tragen darf.\n\nVor Jahren war ich ein Stratege an der Grenze, ein Name unter vielen. Nun bin ich der Kaiser der Rhomäer. Von den Mauern aus sehe ich nach Osten. Hinter den Bergen Anatoliens sammeln sich die Seldschuken, und im Süden herrschen die Fatimiden über Städte, die einst uns gehörten. Solange die Heiden an unseren Grenzen stehen, ist der Purpur nur geliehen.\n\n#weak Eine [coronation|E] würde deine [legitimacy|E] festigen.#!"
+ awr_chapter.22.desc:0 "Die erste Nacht im Großen Palast. Die Gänge sind zu lang, die Diener zu leise, und auf dem Tisch liegen die purpurnen Stiefel, die nur einer im Reich tragen darf.\n\nVor Jahren war ich ein Stratege an der Grenze, ein Name unter vielen. Nun bin ich der Kaiser der Rhomäer. Von den Mauern aus sehe ich nach Osten. Hinter den Bergen Anatoliens sammeln sich die Seldschuken, und im Süden herrschen die Fatimiden über Städte, die einst uns gehörten. Solange die Heiden an unseren Grenzen stehen, ist der Purpur nur geliehen."
  awr_chapter.22.a:0 "Dann hole ich zurück, was unser ist."
 
  awr_chapter_toast_nikephoros_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: Purpur"
@@ -276,7 +276,7 @@
  awr_otto_chapter_3_decision_confirm:0 "Gewählt ist gewählt"
  awr_otto_chapter_3_goal_tt:0 "Du hältst den [title|E] #V [GetTitleByKey('e_hre').GetName]#!"
  awr_chapter.33.t:0 "Die Wahl"
- awr_chapter.33.desc:0 "Die Kurfürsten haben gewählt. Einige aus Treue, einige für Gold. Die meisten, weil ich wusste, was sie verbergen.\n\nNun bin ich Kaiser. Doch in Rom sitzt ein Mann, der glaubt, dass erst er einen Kaiser macht. Solange der Papst nicht mir gehorcht, gehört mir die Krone nur zur Hälfte.\n\n#weak Eine [coronation|E] würde deine [legitimacy|E] festigen.#!"
+ awr_chapter.33.desc:0 "Die Kurfürsten haben gewählt. Einige aus Treue, einige für Gold. Die meisten, weil ich wusste, was sie verbergen.\n\nNun bin ich Kaiser. Doch in Rom sitzt ein Mann, der glaubt, dass erst er einen Kaiser macht. Solange der Papst nicht mir gehorcht, gehört mir die Krone nur zur Hälfte."
  awr_chapter.33.a:0 "Dann eben Rom."
  awr_chapter_toast_otto_3:0 "$awr_chapter_toast_who$ hat Kapitel III abgeschlossen: Die Krone"
 
@@ -298,3 +298,8 @@
  awr_otto_chapter_5_decision_desc:0 "Karl der Große trug die Krone Roms, und seine Erben nennen sich römisch, ohne Rom zu besitzen. Ich hole mir den Namen und die Stadt."
  awr_otto_chapter_5_decision_tooltip:0 "Vollende deine Geschichte und gewinne die Partie."
  awr_otto_chapter_5_decision_confirm:0 "Heilig und Römisch"
+
+ # Hinweise in Event-Optionen (Event-Texte bleiben erzählend, Ich-Perspektive)
+ awr_coronation_hint_tt:0 "Eine [coronation|E] würde deine [legitimacy|E] festigen."
+ awr_nikephoros.1.hint_tt:0 "Halte den Status einer [powerful_family|E] #V 3 Jahre#! am Stück, dann schließt das Kapitel ab."
+ awr_otto.1.hint_tt:0 "#bold Hinweise#!\n$BULLET_WITH_TAB$Lass deinen [spymaster|E] #V [GetCouncilTaskType('task_find_secrets').GetName]#!, bei den [prince_electors|E] und bei deinen Mitvasallen.\n$BULLET_WITH_TAB$Ein [secret|E] wird zum [hook|E], wenn du es nutzt, statt es zu verraten.\n$BULLET_WITH_TAB$Mit einem [hook|E] erzwingst du eine Stimme (#V $force_vote_in_succession_election_interaction$#!) oder einen Beitritt zu deiner [faction|E] (#V $force_join_faction_interaction$#!)."

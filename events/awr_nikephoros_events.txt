@@ -22,6 +22,7 @@ awr_nikephoros.1 = {
 
 	option = {
 		name = awr_nikephoros.1.a
+		custom_tooltip = awr_nikephoros.1.hint_tt
 		change_influence = minor_influence_gain
 	}
 }

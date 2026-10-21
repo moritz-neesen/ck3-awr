@@ -173,6 +173,7 @@ awr_chapter.22 = {
 
 	option = {
 		name = awr_chapter.22.a
+		custom_tooltip = awr_coronation_hint_tt
 	}
 }
 
@@ -262,6 +263,7 @@ awr_chapter.33 = {
 
 	option = {
 		name = awr_chapter.33.a
+		custom_tooltip = awr_coronation_hint_tt
 	}
 }
 
