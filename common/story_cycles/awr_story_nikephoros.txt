@@ -5,6 +5,9 @@
 #   awr_chapter      = aktuelles Kapitel
 #   awr_goal_days    = Tage, die das Kapitelziel ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
 #   awr_house_power  = Familienmachtwertung des Hauses (Vanilla-Wert house_power_score), Anzeige Kapitel I
+#   awr_hp_*         = Aufschlüsselung der Wertung (Tooltip)
+#   awr_powerful_months = Monate am Stück als mächtige Familie (Kapitel I: Ziel 36 = 3 Jahre)
+#   Flags auf der Geschichte: awr_rank_threat_fired (Bedrohungs-Event in dieser Amtszeit schon gezeigt)
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
 # Erstellt in awr_on_game_start_after_lobby.
 
@@ -32,6 +35,13 @@ awr_story_nikephoros = {
 			label = "AWR_STORY_HOUSE_POWER"
 			tooltip = "AWR_STORY_HOUSE_POWER_TT"
 		}
+		basic_counter = {
+			variable_name = "awr_powerful_months"
+			min = 0
+			max = 36
+			label = "AWR_STORY_POWERFUL_MONTHS"
+			tooltip = "AWR_STORY_POWERFUL_MONTHS_TT"
+		}
 		decisions = {
 			awr_nikephoros_chapter_1_decision
 		}
@@ -40,6 +50,7 @@ awr_story_nikephoros = {
 	on_setup = {
 		set_variable = { name = awr_chapter value = 1 }
 		set_variable = { name = awr_goal_days value = 0 }
+		set_variable = { name = awr_powerful_months value = 0 }
 		awr_story_add_owner_effect = yes # awr_founder, Liste awr_owners
 		awr_story_nikephoros_update_display_effect = yes
 		awr_log_effect = { MSG = "Geschichte Nikephoros erstellt" }
@@ -53,39 +64,20 @@ awr_story_nikephoros = {
 		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
 	}
 
-	# Anzeige: Familienmachtwertung monatlich
+	# Monatlich: Anzeige der Wertung; Kapitel I: Status zählen, Events, Abschluss nach 3 Jahren
 	effect_group = {
 		months = 1
 		triggered_effect = {
 			trigger = { exists = story_owner }
-			effect = { awr_story_nikephoros_update_display_effect = yes }
-		}
-	}
-
-	# Automatischer Kapitelabschluss (nicht für das Finale): Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
-	effect_group = {
-		days = 30
-		trigger = {
-			exists = story_owner
-			story_owner = { is_ai = no } # Kapitel nur für Spieler
-		}
-		first_valid = {
-			triggered_effect = {
-				trigger = {
-					var:awr_chapter = 1
-					story_owner = { awr_nikephoros_chapter_1_goal_trigger = yes }
-				}
-				effect = {
-					change_variable = { name = awr_goal_days add = 30 }
-					if = {
-						limit = { var:awr_goal_days >= 60 }
-						story_owner = { awr_nikephoros_chapter_1_complete_effect = yes }
-					}
+			effect = {
+				awr_story_nikephoros_update_display_effect = yes
+				if = {
+					limit = { var:awr_chapter = 1 }
+					awr_story_nikephoros_chapter_1_monthly_effect = yes
 				}
 			}
 		}
-		fallback = {
-			set_variable = { name = awr_goal_days value = 0 }
-		}
 	}
+
+	# Automatischer Kapitelabschluss für spätere Kapitel folgt hier (Kapitel I: siehe Monatsgruppe, 3 Jahre)
 }

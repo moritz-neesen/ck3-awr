@@ -246,6 +246,52 @@ awr_story_nikephoros_update_display_effect = {
 	}
 }
 
+# Scope: Geschichte. Kapitel I, monatlich:
+#   Status mächtige Familie zählen (awr_powerful_months), bei Verlust auf 0.
+#   Erster Monat mit Status: Event awr_nikephoros.1 "Aufstieg".
+#   Ab 12 Monaten und bedroht (einmal je Amtszeit): Event awr_nikephoros.2 "Rising through the Ranks".
+#   36 Monate: Kapitel schließt ab (nur Spieler).
+awr_story_nikephoros_chapter_1_monthly_effect = {
+	if = {
+		limit = { story_owner = { awr_house_is_powerful_trigger = yes } }
+		change_variable = { name = awr_powerful_months add = 1 }
+		if = {
+			limit = {
+				var:awr_powerful_months = 1
+				story_owner = { is_ai = no }
+			}
+			story_owner = { trigger_event = awr_nikephoros.1 }
+		}
+		if = {
+			limit = {
+				var:awr_powerful_months >= 12
+				var:awr_powerful_months < 36
+				NOT = { has_variable = awr_rank_threat_fired }
+				story_owner = {
+					is_ai = no
+					awr_nikephoros_rank_threatened_trigger = yes
+				}
+			}
+			set_variable = { name = awr_rank_threat_fired value = yes }
+			story_owner = { trigger_event = awr_nikephoros.2 }
+		}
+		if = {
+			limit = {
+				var:awr_powerful_months >= 36
+				story_owner = { is_ai = no }
+			}
+			story_owner = { awr_nikephoros_chapter_1_complete_effect = yes }
+		}
+	}
+	else = {
+		set_variable = { name = awr_powerful_months value = 0 }
+		if = {
+			limit = { has_variable = awr_rank_threat_fired }
+			remove_variable = awr_rank_threat_fired
+		}
+	}
+}
+
 # Kapitel I. Scope: Besitzer (Nikephoros oder sein Erbe)
 awr_nikephoros_chapter_1_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_nikephoros CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.21 TOAST = awr_chapter_toast_nikephoros_1 PRESTIGE = 300 }

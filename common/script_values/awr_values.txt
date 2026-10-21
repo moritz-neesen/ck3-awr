@@ -63,3 +63,20 @@ awr_hp_governorship_mult_value = {
 		add = 0.4
 	}
 }
+
+# ===== Nikephoros, Kapitel I: Bedrohung des Status =====
+# Scope: egal. Schwelle für "knapp über der Grenze": Vanilla-Schwelle + 5
+awr_powerful_threat_margin_value = {
+	value = define:NHouse|POWERFUL_HOUSE_MINIMUM_POWER
+	add = 5
+}
+
+# Scope: Charakter mit Haus. Eigene Wertung − 5 (Rivalen ab hier gelten als bedrohlich)
+awr_own_house_power_minus_5_value = {
+	value = 0
+	if = {
+		limit = { exists = house }
+		add = house.house_power_score
+		subtract = 5
+	}
+}

@@ -142,8 +142,8 @@
  AWR_STORY_HOUSE_POWER_TT:0 "The [powerful_family_rating|E] of your house. From #V [GetDefine('NHouse','POWERFUL_HOUSE_MINIMUM_POWER')|V0]#! it can become a [powerful_family|E], if it is among the #V [GetDefine('NHouse','POWERFUL_HOUSE_MAX_COUNT')|V0]#! strongest [noble_families|E] of the realm.\n\n#bold Breakdown#!\nLiving house members: [Story.MakeScope.Var('awr_hp_members').GetValue|+=1]\n[house_head|E]'s [influence_level|E]: [Story.MakeScope.Var('awr_hp_influence').GetValue|+=1]\nHouse members on the emperor's [council|E]: [Story.MakeScope.Var('awr_hp_council').GetValue|+=1]\n[governorships|E]: [Story.MakeScope.Var('awr_hp_governorships').GetValue|+=1]\nOther items #weak (estate, court position, perk, state rite …)#!: [Story.MakeScope.Var('awr_hp_other').GetValue|+=1]\n#bold Total: [Story.MakeScope.Var('awr_house_power').GetValue|V1]#!"
 
  awr_nikephoros_chapter_1_head:0 "#T Chapter I · The House of Botaneiates#!"
- awr_nikephoros_chapter_1_info:0 "Make your house a [powerful_family|E]. This needs a [powerful_family_rating|E] of at least #V [GetDefine('NHouse','POWERFUL_HOUSE_MINIMUM_POWER')|V0]#! and a place among the #V [GetDefine('NHouse','POWERFUL_HOUSE_MAX_COUNT')|V0]#! strongest [noble_families|E].\n\n#bold How the rating rises#!\n$BULLET_WITH_TAB$#P +40%#! per [governorship|E] held by your family #weak ($request_governorship_interaction$, [influence|E])#!\n$BULLET_WITH_TAB$#P +15#! per family member on the emperor's [council|E]\n$BULLET_WITH_TAB$#P +10 to +60#! for a $market_01_domicile_building$ in your [estate|E]\n$BULLET_WITH_TAB$#P +5#! per [influence_level|E]\n$BULLET_WITH_TAB$#P +10#! from the [perk|E] #high Heart of the Family#!\n$BULLET_WITH_TAB$#P +3#! per member of your house in the realm\n\n#weak If the goal stays fulfilled for 60 days, the chapter ends by itself.#!"
- awr_nikephoros_chapter_1_info_ok:0 "$awr_nikephoros_chapter_1_head$\n@check_icon! #P Your house is a [powerful_family|E].#!\n\n$awr_nikephoros_chapter_1_info$"
+ awr_nikephoros_chapter_1_info:0 "Make your house a [powerful_family|E]. This needs a [powerful_family_rating|E] of at least #V [GetDefine('NHouse','POWERFUL_HOUSE_MINIMUM_POWER')|V0]#! and a place among the #V [GetDefine('NHouse','POWERFUL_HOUSE_MAX_COUNT')|V0]#! strongest [noble_families|E]. Then hold the status for #V 3 years#! without a break.\n\n#bold How the rating rises#!\n$BULLET_WITH_TAB$#P +40%#! per [governorship|E] held by your family #weak ($request_governorship_interaction$, [influence|E])#!\n$BULLET_WITH_TAB$#P +15#! per family member on the emperor's [council|E]\n$BULLET_WITH_TAB$#P +10 to +60#! for a $market_01_domicile_building$ in your [estate|E]\n$BULLET_WITH_TAB$#P +5#! per [influence_level|E]\n$BULLET_WITH_TAB$#P +10#! from the [perk|E] #high Heart of the Family#!\n$BULLET_WITH_TAB$#P +3#! per member of your house in the realm\n\n#weak After 3 years as a Powerful Family the chapter ends by itself.#!"
+ awr_nikephoros_chapter_1_info_ok:0 "$awr_nikephoros_chapter_1_head$\n@check_icon! #P Your house is a [powerful_family|E]. Hold the status!#!\n\n$awr_nikephoros_chapter_1_info$"
  awr_nikephoros_chapter_1_info_top5:0 "$awr_nikephoros_chapter_1_head$\n@warning_icon! #X Your rating is high enough, but [GetDefine('NHouse','POWERFUL_HOUSE_MAX_COUNT')|V0] other families are stronger.#!\n\n$awr_nikephoros_chapter_1_info$"
  awr_nikephoros_chapter_1_info_low:0 "$awr_nikephoros_chapter_1_head$\n@warning_icon! #X Your [powerful_family_rating|E] is below [GetDefine('NHouse','POWERFUL_HOUSE_MINIMUM_POWER')|V0].#!\n\n$awr_nikephoros_chapter_1_info$"
 
@@ -158,3 +158,19 @@
  awr_chapter.21.a:0 "The time is near."
 
  awr_chapter_toast_nikephoros_1:0 "$awr_chapter_toast_who$ has completed Chapter I: The House of Botaneiates"
+
+ # Nikephoros, chapter I (3 years)
+ AWR_STORY_POWERFUL_MONTHS:0 "Powerful Family for (months)"
+ AWR_STORY_POWERFUL_MONTHS_TT:0 "Months in which your house has been a [powerful_family|E] without a break. If it loses the status, the counter starts again. After #V 36#! months the chapter is done."
+ awr_nikephoros_chapter_1_goal_time_tt:0 "Your house has been a [powerful_family|E] without a break for #V 3#! years"
+
+ awr_nikephoros.1.t:0 "A Name in Constantinople"
+ awr_nikephoros.1.desc:0 "A messenger from the capital brings a seal I have only seen on the letters of the Doukai. The House of Botaneiates now counts among the [powerful_families|E] of the empire.\n\nBut in Constantinople nothing lasts. Who rises today is brought down tomorrow by those beneath him. Only if we hold on for #V three years#! will they take us seriously."
+ awr_nikephoros.1.a:0 "Then we hold on."
+
+ awr_nikephoros.2.t:0 "Rising through the Ranks"
+ awr_nikephoros.2.desc_rival:0 "The guests at the emperor's banquet sit differently than last year. Where we once sat, [awr_rival.GetTitledFirstName] sits now, and the courtiers laugh at his jokes.\n\nHis house is rising, and the number of [powerful_families|E] is limited. If it overtakes us, we fall back, and everything starts again."
+ awr_nikephoros.2.desc_low:0 "The guests at the emperor's banquet sit differently than last year. Our seat is further from the throne, and the courtiers greet us later.\n\nOur [powerful_family_rating|E] is just above the threshold. One governorship less, one relative less on the council, and we fall back."
+ awr_nikephoros.2.a:0 "Let us show the court who he really is."
+ awr_nikephoros.2.b:0 "Gold opens doors, and doors open ears."
+ awr_nikephoros.2.c:0 "A Botaneiates waits."

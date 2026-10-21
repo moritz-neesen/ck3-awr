@@ -201,17 +201,29 @@ awr_aurora_chapter_5_goal_trigger = {
 
 
 # ===== Nikephoros =====
-# Kapitel I – Das Haus Botaneiates: das eigene Haus ist eine mächtige (oder dominante) Familie. Scope: Besitzer
-# Vanilla: Familienmachtwertung >= 40 (NHouse POWERFUL_HOUSE_MINIMUM_POWER) und unter den 5 stärksten Adelsfamilien
+# Scope: Besitzer. Ist das eigene Haus eine mächtige (oder dominante) Familie?
+awr_house_is_powerful_trigger = {
+	exists = house
+	house = {
+		OR = {
+			is_powerful_family = yes
+			is_dominant_family = yes
+		}
+	}
+}
+
+# Kapitel I – Das Haus Botaneiates: mächtige Familie und den Status 3 Jahre am Stück gehalten. Scope: Besitzer
 awr_nikephoros_chapter_1_goal_trigger = {
 	custom_tooltip = {
 		text = awr_nikephoros_chapter_1_goal_tt
-		exists = house
-		house = {
-			OR = {
-				is_powerful_family = yes
-				is_dominant_family = yes
-			}
+		awr_house_is_powerful_trigger = yes
+	}
+	custom_tooltip = {
+		text = awr_nikephoros_chapter_1_goal_time_tt
+		any_owned_story = {
+			story_type = awr_story_nikephoros
+			has_variable = awr_powerful_months
+			var:awr_powerful_months >= 36
 		}
 	}
 }
@@ -220,4 +232,25 @@ awr_nikephoros_chapter_1_goal_trigger = {
 awr_nikephoros_house_power_enough_trigger = {
 	exists = house
 	house.house_power_score >= define:NHouse|POWERFUL_HOUSE_MINIMUM_POWER # Vanilla-Define, zurzeit 40
+}
+
+# Scope: Besitzer (mächtige Familie). Ist der Status bedroht?
+#   Wertung höchstens 5 über der Schwelle, oder eine noch nicht mächtige Adelsfamilie
+#   im Reich liegt höchstens 5 unter der eigenen Wertung.
+awr_nikephoros_rank_threatened_trigger = {
+	exists = house
+	exists = top_liege
+	save_temporary_scope_as = awr_rank_owner
+	OR = {
+		house.house_power_score <= awr_powerful_threat_margin_value
+		top_liege = {
+			any_noble_family = {
+				holder.house ?= {
+					NOT = { this = scope:awr_rank_owner.house }
+					is_powerful_family = no
+					house_power_score >= scope:awr_rank_owner.awr_own_house_power_minus_5_value
+				}
+			}
+		}
+	}
 }
