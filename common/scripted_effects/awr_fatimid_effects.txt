@@ -20,6 +20,8 @@ awr_fatimid_crisis_setup_effect = {
 					multiply = -1
 				}
 			}
+			# Schatzkammer auf genau 50, auch wenn sie im Minus startet (Test: -200; Vanillas Schuldeneintrag 1060
+			# trifft bei Diwan offenbar die Schatzkammer)
 			if = {
 				limit = {
 					has_treasury = yes
@@ -28,6 +30,16 @@ awr_fatimid_crisis_setup_effect = {
 				remove_treasury = {
 					value = treasury
 					subtract = 50
+				}
+			}
+			else_if = {
+				limit = {
+					has_treasury = yes
+					treasury < 50
+				}
+				add_treasury = {
+					value = 50
+					subtract = treasury
 				}
 			}
 			add_character_modifier = {
