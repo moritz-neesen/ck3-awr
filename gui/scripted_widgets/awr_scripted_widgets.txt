@@ -1,0 +1,2 @@
+﻿# Alle Wege führen nach Rom – eigene HUD-Widgets (vom Spiel beim Start erzeugt, siehe Vanilla _scripted_widgets.info)
+gui/awr_story_banner.gui = awr_story_banner

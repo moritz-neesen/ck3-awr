@@ -303,3 +303,4 @@
  awr_coronation_hint_tt:0 "Eine [coronation|E] würde Eure [legitimacy|E] festigen."
  awr_nikephoros.1.hint_tt:0 "Haltet den Status einer [Concept('powerful_family','mächtigen Familie')|E] #V 3 Jahre#! am Stück, dann schließt das Kapitel ab."
  awr_otto.1.hint_tt:0 "#bold Hinweise#!\n$BULLET_WITH_TAB$Lasst Euren [spymaster|E] #V [GetCouncilTaskType('task_find_secrets').GetName]#!, bei den [prince_electors|E] und bei Euren Mitvasallen.\n$BULLET_WITH_TAB$Ein [secret|E] wird zum [hook|E], wenn Ihr es nutzt, statt es zu verraten.\n$BULLET_WITH_TAB$Mit einem [hook|E] erzwingt Ihr eine Stimme (#V $force_vote_in_succession_election_interaction$#!) oder einen Beitritt zu Eurer [faction|E] (#V $force_join_faction_interaction$#!)."
+ AWR_STORY_BANNER_TT:0 "#T [Story.GetName]#!\n\n[Story.GetCustomString]\n\n#I Klickt, um Eure Geschichte zu öffnen.#!"

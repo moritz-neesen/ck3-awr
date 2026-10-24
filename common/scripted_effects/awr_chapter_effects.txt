@@ -110,8 +110,17 @@ awr_story_mathilde_update_display_effect = {
 	}
 }
 
-# Scope: Geschichte. Merkt sich den aktuellen Besitzer (Liste awr_owners; beim ersten Mal auch awr_founder).
+# Scope: Geschichte. Merkt sich den aktuellen Besitzer (Liste awr_owners; beim ersten Mal auch awr_founder)
+# und schreibt die Geschichte in die Variable awr_story des Besitzers (Banner).
 awr_story_add_owner_effect = {
+	# Für das Banner unten rechts (gui/awr_story_banner.gui): Besitzer kennt seine Geschichte
+	save_scope_as = awr_this_story
+	story_owner ?= {
+		set_variable = {
+			name = awr_story
+			value = scope:awr_this_story
+		}
+	}
 	if = {
 		limit = { NOT = { has_variable = awr_founder } }
 		set_variable = { name = awr_founder value = story_owner }
