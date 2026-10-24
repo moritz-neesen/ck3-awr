@@ -1,4 +1,4 @@
-# Fatimid crisis 1066 (Nizar's background)
+﻿# Fatimid crisis 1066 (Nizar's background)
 
 Status: built on 2026-10-24, not tested in game.
 Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-Shidda, 1065–1072), Nasir al-Dawla ibn Hamdan.
@@ -20,12 +20,13 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
    Nasir al-Dawla: courtier of the Caliph, noble family title (`create_noble_family_effect`), marshal.
 2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the vanilla CB `fp3_zanj_rebellion_war`
    (event rebellion, target title `d_cairo`) and gets 3000 men for this war only: 1500 horse archers,
-   500 armored horsemen, 1000 mubarizun, in `c_sharkiya`. Nizar gets `.10`.
+   500 armored horsemen, 1000 mubarizun, 3 stacks of trebuchets, in `c_sharkiya`. Nizar gets `.10`.
 3. **`awr_fatimid.2` every 3 days (hidden, max. 3 years):** if Nasir controls Cairo (`county_controller`) or has
    war score ≥ 40 → `.3` for the Caliph.
 4. **`awr_fatimid.3` (Caliph, one option):** white peace (before the CB's victory effect can transfer titles),
-   vizierate with Nasir as diarch (swing 40), Rasad to the court of Baghdad, 90 % of gold to Nasir,
-   90 % of the treasury lost, prestige loss. Nizar gets `.11`.
+   vizierate with Nasir as diarch (swing 100, maximum), Rasad to the court of Baghdad, always −500 gold (to Nasir)
+   and −500 treasury, also into debt, prestige loss. Note: from swing 90 vanilla lets the diarch try to overthrow
+   the liege (`regents_can_try_to_overthrow_present_lieges`). Nizar gets `.11`.
 5. **3–5 weeks later, `awr_fatimid.4` (Caliph, one option):** `set_designated_heir` al-Majid (3098). Nizar gets `.12`
    (stress, −30 opinion of al-Majid).
 

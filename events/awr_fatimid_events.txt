@@ -55,6 +55,10 @@ awr_fatimid.1 = {
 					type = mubarizun
 					stacks = 10 # 1000
 				}
+				men_at_arms = { # Belagerung Kairos
+					type = trebuchet
+					stacks = 3
+				}
 				location = title:c_sharkiya.title_province
 				origin = title:c_sharkiya.title_province
 				uses_supply = no
@@ -169,7 +173,7 @@ awr_fatimid.3 = {
 		}
 		try_start_diarchy = vizierate
 		set_diarch = scope:awr_nasir
-		set_diarchy_swing = 40
+		set_diarchy_swing = 100 # Höchste Macht des Wesirs
 		set_variable = {
 			name = my_vizier
 			value = scope:awr_nasir
@@ -194,28 +198,12 @@ awr_fatimid.3 = {
 				}
 			}
 		}
-		# Die Truppen plündern Schatzkammer und Privatvermögen
+		# Die Truppen plündern immer 500 Gold und 500 aus der Schatzkammer – auch in die Schulden
+		remove_short_term_gold = 500
+		scope:awr_nasir = { add_gold = 500 }
 		if = {
-			limit = { gold > 0 }
-			save_scope_value_as = {
-				name = awr_loot
-				value = {
-					value = gold
-					multiply = 0.9
-				}
-			}
-			remove_short_term_gold = scope:awr_loot
-			scope:awr_nasir = { add_gold = scope:awr_loot }
-		}
-		if = {
-			limit = {
-				has_treasury = yes
-				treasury > 0
-			}
-			remove_treasury = {
-				value = treasury
-				multiply = 0.9
-			}
+			limit = { has_treasury = yes }
+			remove_treasury = 500
 		}
 		add_prestige = medium_prestige_loss
 		custom_tooltip = awr_fatimid.3.hint_tt
