@@ -68,6 +68,24 @@ awr_famine = {
 				awr_famine_ruler_start_effect = yes
 			}
 		}
+		# Betroffen, aber ohne Land in Ägypten (Nizars Reich wird dem Gebiet hinzugefügt, damit er die Katastrophe sieht).
+		# Keine Modifier, keine Hungersnot-Events in diesen Grafschaften. Reihenfolge: erste passende Gruppe gilt.
+		concerned = {
+			icon = "gfx/interface/icons/flat_icons/vassal.dds"
+			require_realm_in_sub_region = yes
+			auto_add_rulers = yes
+			map_color = rgb{ 200 200 160 }
+			is_character_valid = {
+				is_independent_ruler = no
+				highest_held_title_tier >= tier_county
+				NOT = {
+					any_held_title = {
+						tier = tier_county
+						target_is_de_jure_liege_or_above = title:k_egypt
+					}
+				}
+			}
+		}
 		affected_vassal = {
 			icon = "gfx/interface/icons/flat_icons/vassal.dds"
 			require_realm_in_sub_region = yes
@@ -110,8 +128,13 @@ awr_famine = {
 							vassal_opinion = -10
 							monthly_county_control_growth_factor = -0.25
 						}
+						county_modifier = {
+							tax_mult = -0.2
+							development_growth_factor = -0.25
+							county_opinion_add = -10
+						}
 					}
-					all = {
+					affected_vassal = {
 						county_modifier = {
 							tax_mult = -0.2
 							development_growth_factor = -0.25
@@ -147,8 +170,13 @@ awr_famine = {
 							vassal_opinion = -10
 							monthly_county_control_growth_factor = -0.25
 						}
+						county_modifier = {
+							tax_mult = -0.2
+							development_growth_factor = -0.25
+							county_opinion_add = -10
+						}
 					}
-					all = {
+					affected_vassal = {
 						county_modifier = {
 							tax_mult = -0.2
 							development_growth_factor = -0.25

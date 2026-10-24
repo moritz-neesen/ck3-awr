@@ -74,7 +74,10 @@ Own situation, built like vanilla `natural_disaster_flood` (`tgp_natural_disaste
   Uses the vanilla disaster window (`window_tgp_natural_disaster`): it shows the phases warning / impact / recovery
   (so both are defined, but unused), severity (`var:severity` = 2), fatalities (`var:fatalities` = 0), effects and the
   great project. It uses no river or epicentre data.
-  Area: all de jure counties of `k_egypt`; centre Cairo. Map effect "drought".
+  Area: all de jure counties of `k_egypt`, plus Nizar's realm (so that he sees the disaster: the vanilla window shows
+  only participants); centre Cairo. Map effect "drought". Participant groups: `affected_ruler` (the Caliph),
+  `concerned` (vassals without a county in `k_egypt`, e.g. Nizar: no modifiers, no events), `affected_vassal`.
+  Famine events only pick counties de jure in `k_egypt`.
 - No random impact events, no death rolls. While active (both phases):
   independent rulers in the area (the Caliph): −25 % income, −25 % levies, −10 vassal opinion, −25 % control growth;
   all participants' domain counties: −20 % tax, −25 % development growth, −10 county opinion.

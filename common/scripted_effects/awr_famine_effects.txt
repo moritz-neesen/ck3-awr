@@ -25,6 +25,21 @@ awr_famine_start_effect = {
 			}
 			situation_sub_region:disaster_area = {
 				add_dejure_title_to_sub_region = title:k_egypt
+				# Nizar (Chaos) soll die Katastrophe sehen: sein Reich gehört zum Gebiet, er ist in der Gruppe "concerned"
+				# (keine Modifier, keine Events in seinen Grafschaften). Das Vanilla-Fenster zeigt nur Teilnehmer.
+				character:41706 ?= {
+					if = {
+						limit = {
+							is_alive = yes
+							is_landed = yes
+						}
+						save_scope_as = awr_famine_nizar
+					}
+				}
+				if = {
+					limit = { exists = scope:awr_famine_nizar }
+					add_character_realm_to_sub_region = scope:awr_famine_nizar
+				}
 			}
 		}
 	}
@@ -143,10 +158,14 @@ awr_famine_pick_county_effect = {
 		situation_sub_region:disaster_area = {
 			random_situation_sub_region_county = {
 				limit = {
+					target_is_de_jure_liege_or_above = title:k_egypt
 					holder.top_liege ?= root
 					development_level > 0
 				}
-				alternative_limit = { development_level > 0 }
+				alternative_limit = {
+					target_is_de_jure_liege_or_above = title:k_egypt
+					development_level > 0
+				}
 				save_scope_as = awr_famine_county
 			}
 		}

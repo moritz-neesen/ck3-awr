@@ -72,3 +72,7 @@
  awr_famine.3.desc:0 "In den Gassen von [awr_famine_county.GetNameNoTierNoTooltip] kostet ein Laib Brot so viel wie früher ein Haus. Die Menschen verkaufen ihr Vieh, ihre Türen, ihre Kinder. Nur die Händler werden reich."
  awr_famine.3.a:0 "Setzt feste Preise und bezahlt die Händler."
  awr_famine.3.b:0 "Der Markt wird sich selbst helfen."
+ awr_famine_severity_type:0 "Schwere der Not:"
+ awr_famine_participant_group_concerned:0 "Besorgte"
+ awr_famine_participant_group_concerned_desc:0 "Vasallen des Kalifen außerhalb Ägyptens, die die Not verfolgen"
+ awr_famine_concerned:0 "Katastrophe: #weak Die große Not (außerhalb Ägyptens)#!"

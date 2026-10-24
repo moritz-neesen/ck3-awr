@@ -72,3 +72,7 @@
  awr_famine.3.desc:0 "In the alleys of [awr_famine_county.GetNameNoTierNoTooltip] a loaf of bread costs what a house once did. People sell their cattle, their doors, their children. Only the merchants grow rich."
  awr_famine.3.a:0 "Fix the prices and pay the merchants."
  awr_famine.3.b:0 "The market will help itself."
+ awr_famine_severity_type:0 "Hardship severity:"
+ awr_famine_participant_group_concerned:0 "Concerned"
+ awr_famine_participant_group_concerned_desc:0 "Vassals of the Caliph outside Egypt who follow the hardship"
+ awr_famine_concerned:0 "Disaster: #weak The Great Hardship (outside Egypt)#!"
