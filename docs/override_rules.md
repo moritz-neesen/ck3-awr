@@ -3,7 +3,7 @@
 This document tells how a mod changes vanilla content in CK3 1.20.
 It also tells which method the AWR mod uses for each change.
 
-Status: researched on 2026-10-19.
+Status: researched on 2026-10-19, section 5.1 added on 2026-10-24.
 - **[file]**: the rule is written in a vanilla `.info` file.
 - **[exe]**: the rule is visible in strings of `binaries/ck3.exe`.
 - **[test]**: we saw the rule in our own in-game tests.
@@ -145,6 +145,33 @@ Prefer these methods, because they do not break when vanilla changes:
 | Change a title holder | A date entry in `history/titles` one day after the vanilla date. |
 | Change the look of a character | Your own portrait modifier group with a weight trigger `character:<id> ?= this`. |
 | Add a change to a vanilla scripted effect | There is no merge. Use a `zz_` copy of the full effect and add a call to your own effect at the start. Mark each change with `# AWR`. |
+
+
+### 5.1 Pitfall: file-local definitions
+
+Some definitions are valid only in the file where they are written.
+A full-file copy keeps them. A single-entry override (a `zz_` file or an event with
+`id_override_priority`) does not see them, and the game gives an error or uses 0.
+
+| Definition | Where it is valid | What to do in a single-entry override |
+|---|---|---|
+| `@name = value` (script constant) | Only in its file. CK3 has no folder for global constants. | Copy each `@` line that the entry uses to the top of the `zz_` file. |
+| `scripted_effect name = { … }` or `scripted_trigger name = { … }` at the top level of an event file | Only in that event file. Global ones are in `common/scripted_effects/` and `common/scripted_triggers/`. | Copy each helper that the event uses into the override event file. Keep the same name. |
+
+How to find them before a merge:
+1. Search the source file for `^@` and for `^scripted_(effect|trigger) `.
+2. Search the copied entry for each name that you found.
+3. Copy only the names that the entry uses.
+
+In vanilla 1.20.1.1, 379 event files contain file-local scripted effects or triggers.
+Thus, check each event override for them.
+
+Example in AWR (Diwan merge):
+- `zz_awr_diwan_00_diarch_interactions.txt` has copies of `@ai_skill_diff_lower_threshold` and `@ai_skill_diff_upper_threshold`.
+- `events/awr_diwan_event_overrides.txt` has copies of the 5 `diarchy_1201_…` and `diarchy_mandates_…` helpers from `events/diarchy_events.txt`.
+
+Note for Stellaris modders: Stellaris also has file-local `@` constants (global ones are in
+`common/scripted_variables/`). File-local scripted effects and triggers are a CK3 (Jomini) feature.
 
 ---
 
