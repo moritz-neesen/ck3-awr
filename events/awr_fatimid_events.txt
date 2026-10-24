@@ -57,10 +57,10 @@ awr_fatimid.1 = {
 				}
 				men_at_arms = { # Belagerung Kairos
 					type = trebuchet
-					stacks = 3
+					stacks = 5 # 50 (Vanilla: 10 je Stack)
 				}
-				location = title:c_sharkiya.title_province
-				origin = title:c_sharkiya.title_province
+				location = title:c_cairo.title_province # direkt in Kairo
+				origin = title:c_cairo.title_province
 				uses_supply = no
 				inheritable = no
 				war = scope:awr_fatimid_war

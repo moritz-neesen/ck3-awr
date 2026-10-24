@@ -21,7 +21,7 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
    Nasir al-Dawla: courtier of the Caliph, noble family title (`create_noble_family_effect`), marshal.
 2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
    like vanilla `fp3_zanj_rebellion_war`, but white peace is possible – the vanilla CB forbids it; target title `d_cairo`) and gets 3000 men for this war only: 1500 horse archers,
-   500 armored horsemen, 1000 mubarizun, 3 stacks of trebuchets, in `c_sharkiya`. Nizar gets `.10`.
+   500 armored horsemen, 1000 mubarizun, 50 trebuchets (5 stacks), directly in Cairo (`c_cairo`). Nizar gets `.10`.
 3. **`awr_fatimid.2` every 3 days (hidden, max. 3 years):** if Nasir controls Cairo (`county_controller`) or has
    war score ≥ 40 → `.3` for the Caliph.
 4. **`awr_fatimid.3` (Caliph, one option):** white peace; one day later (`.5`, hidden, after the war has ended –
