@@ -11,11 +11,11 @@
 #  - Großprojekt: common/great_projects/types/awr_famine_projects.txt
 awr_famine = {
 	situation_group_type = natural_disasters
-	is_unique = yes
+	is_unique = no # mit is_unique lässt sich das Zentrum nicht setzen; Zugriff über global_var:awr_famine_situation
 	icon = {
 		reference = "gfx/interface/icons/situation_types/natural_disaster_generic.dds"
 	}
-	gui_window_name = window_tgp_natural_disaster # Vanilla-Katastrophenfenster (nutzt die Variablen severity und fatalities)
+	gui_window_name = window_awr_famine # Kopie des Vanilla-Katastrophenfensters (gui/window_awr_famine.gui)
 
 	sub_regions = {
 		disaster_area = {
@@ -36,19 +36,20 @@ awr_famine = {
 			list = awr_cancelled_great_projects
 			cancel_great_project = this
 		}
+		remove_global_variable ?= awr_famine_situation
 		awr_log_effect = { MSG = "Die große Not ist vorbei" }
 	}
 
 	on_monthly = {
 		if = {
 			limit = {
-				situation_current_phase = recovery
+				situation_current_phase = awr_famine_recovery
 				NOT = { has_variable = awr_famine_timer }
 			}
 			end_situation = yes
 		}
 		else_if = {
-			limit = { situation_current_phase = impact }
+			limit = { situation_current_phase = awr_famine_impact }
 			awr_famine_impact_monthly_effect = yes
 		}
 	}
@@ -98,24 +99,24 @@ awr_famine = {
 		}
 	}
 
-	start_phase = impact
+	start_phase = awr_famine_impact
 
 	phases = {
-		warning = { # nicht genutzt (nur für das Vanilla-Fenster)
+		awr_famine_warning = { # nicht genutzt (nur für das Vanilla-Fenster)
 			max_duration = { days = 1 }
 			icon = "gfx/interface/icons/icon_event_effect.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/desert.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/bp1_desert.dds"
 			future_phases = {
-				impact = {
+				awr_famine_impact = {
 					takeover_type = duration
 					takeover_duration = { days = 1 }
 				}
 			}
 		}
-		impact = { # Hungersnot, bis zum Aufstand der Truppen (awr_fatimid.5 wechselt zu recovery), höchstens 2 Jahre
+		awr_famine_impact = { # Hungersnot, bis zum Aufstand der Truppen (awr_fatimid.5 wechselt zu recovery), höchstens 2 Jahre
 			max_duration = { years = 2 }
 			icon = "gfx/interface/icons/situation_types/natural_disaster_generic.dds"
-			illustration = "gfx/interface/illustrations/event_scenes/fp4_condemned_village.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/desert_settlement.dds"
 			map_province_effect = drought
 			map_province_effect_intensity = 1.0
 			modifier_sets = {
@@ -144,13 +145,13 @@ awr_famine = {
 				}
 			}
 			future_phases = {
-				recovery = {
+				awr_famine_recovery = {
 					takeover_type = duration
 					takeover_duration = { years = 2 }
 				}
 			}
 		}
-		recovery = {
+		awr_famine_recovery = {
 			icon = "gfx/interface/icons/icon_great_project.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/bp3_riverside.dds"
 			map_province_effect = drought

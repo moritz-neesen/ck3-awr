@@ -4,7 +4,7 @@ awr_famine_project_in_recovery_trigger = {
 	scope:great_project.var:situation ?= {
 		custom_tooltip = {
 			text = situation_in_recovery
-			situation_current_phase = recovery
+			situation_current_phase = awr_famine_recovery
 		}
 	}
 }

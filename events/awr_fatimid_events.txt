@@ -232,11 +232,11 @@ awr_fatimid.5 = {
 		set_diarch = scope:awr_nasir
 		set_diarchy_swing = 100 # Höchste Macht: ab 80 nicht absetzbar, ab 95 Umsturzversuch möglich
 		# Die Hungersnot geht in die Linderung über (Großprojekt)
-		situation:awr_famine ?= {
+		global_var:awr_famine_situation ?= {
 			if = {
-				limit = { situation_current_phase = impact }
+				limit = { situation_current_phase = awr_famine_impact }
 				every_situation_sub_region = {
-					change_phase = { phase = recovery }
+					change_phase = { phase = awr_famine_recovery }
 				}
 			}
 		}

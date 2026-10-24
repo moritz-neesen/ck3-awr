@@ -71,9 +71,12 @@ Own situation, built like vanilla `natural_disaster_flood` (`tgp_natural_disaste
   holder; option a (AI always) pays up to 50 treasury: −1 development, 15 %. When the treasury is empty, the unpaid troops
   revolt (`awr_famine_trigger_revolt_effect`). The famine changes to **recovery** with Nasir's regency (`awr_fatimid.5`), or
   after 2 years at most (then the revolt is triggered as fallback).
-  Uses the vanilla disaster window (`window_tgp_natural_disaster`): it shows the phases warning / impact / recovery
-  (so both are defined, but unused), severity (`var:severity` = 2), fatalities (`var:fatalities` = 0), effects and the
-  great project. It uses no river or epicentre data.
+  Own window `gui/window_awr_famine.gui`: a copy of the vanilla disaster window (`window_tgp_natural_disaster`) with own
+  phase keys `awr_famine_warning` (unused) / `awr_famine_impact` / `awr_famine_recovery` (names "Niedriger Nil" /
+  "Hungersnot" / "Linderung" instead of the shared vanilla "Impact"), own effect and recommendation texts, modifiers
+  also visible in the famine phase. Shows severity (`var:severity` = 2) and fatalities (`var:fatalities` = 0).
+  Not unique (`is_unique = no`: a unique situation cannot set its centre); access via `global_var:awr_famine_situation`.
+  After game updates, compare the window with the vanilla file.
   Area: all de jure counties of `k_egypt`, plus Nizar's realm (so that he sees the disaster: the vanilla window shows
   only participants); centre Cairo. Map effect "drought". Participant groups: `affected_ruler` (the Caliph),
   `concerned` (vassals without a county in `k_egypt`, e.g. Nizar: no modifiers, no events), `affected_vassal`.

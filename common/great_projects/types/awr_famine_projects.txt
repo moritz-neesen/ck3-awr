@@ -7,7 +7,7 @@ great_project_awr_famine = {
 		reference = "gfx/interface/icons/great_projects/_default.dds"
 	}
 	illustration = {
-		reference = "gfx/interface/illustrations/event_scenes/fp4_condemned_village.dds"
+		reference = "gfx/interface/illustrations/event_scenes/market_east.dds"
 	}
 	name = {
 		desc = great_project_type_great_project_awr_famine

@@ -3,11 +3,15 @@
 # Spielstart: Hungersnot in Ägypten. Aufruf aus awr_fatimid_crisis_setup_effect.
 awr_famine_start_effect = {
 	if = {
-		limit = { NOT = { exists = situation:awr_famine } }
+		limit = { NOT = { exists = global_var:awr_famine_situation } }
 		start_situation = {
 			type = awr_famine
-			start_phase = impact
+			start_phase = awr_famine_impact
 			save_scope_as = awr_famine_situation
+		}
+		set_global_variable = {
+			name = awr_famine_situation
+			value = scope:awr_famine_situation
 		}
 		scope:awr_famine_situation ?= {
 			set_situation_center_province = title:c_cairo.title_province
@@ -154,7 +158,7 @@ awr_famine_trigger_revolt_effect = {
 
 # Scope: Kalif (Event-Root). Sucht eine Grafschaft im Notgebiet, bevorzugt in seinem Reich, mit Entwicklung > 0.
 awr_famine_pick_county_effect = {
-	situation:awr_famine ?= {
+	global_var:awr_famine_situation ?= {
 		situation_sub_region:disaster_area = {
 			random_situation_sub_region_county = {
 				limit = {

@@ -18,7 +18,7 @@ awr_famine.1 = {
 
 	trigger = {
 		is_alive = yes
-		situation:awr_famine ?= { situation_current_phase = impact }
+		global_var:awr_famine_situation ?= { situation_current_phase = awr_famine_impact }
 	}
 
 	immediate = {
@@ -54,7 +54,7 @@ awr_famine.2 = {
 
 	trigger = {
 		is_alive = yes
-		situation:awr_famine ?= { situation_current_phase = impact }
+		global_var:awr_famine_situation ?= { situation_current_phase = awr_famine_impact }
 	}
 
 	immediate = {
@@ -90,7 +90,7 @@ awr_famine.3 = {
 
 	trigger = {
 		is_alive = yes
-		situation:awr_famine ?= { situation_current_phase = impact }
+		global_var:awr_famine_situation ?= { situation_current_phase = awr_famine_impact }
 	}
 
 	immediate = {
