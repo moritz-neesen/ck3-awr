@@ -1,0 +1,76 @@
+﻿# Alle Wege führen nach Rom – Katastrophe "Die große Not" (common/situation/situations/awr_famine.txt)
+
+# Spielstart: Hungersnot in Ägypten. Aufruf aus awr_fatimid_crisis_setup_effect.
+awr_famine_start_effect = {
+	if = {
+		limit = { NOT = { exists = situation:awr_famine } }
+		start_situation = {
+			type = awr_famine
+			start_phase = impact
+			save_scope_as = awr_famine_situation
+		}
+		scope:awr_famine_situation ?= {
+			set_situation_center_province = title:c_cairo.title_province
+			set_variable = { # für Anzeigen im Stil der Vanilla-Katastrophen
+				name = severity
+				value = 2
+			}
+			set_variable = {
+				name = awr_famine_timer
+				years = 6 # bis 1072, wie die historische Krise
+			}
+			situation_sub_region:disaster_area = {
+				add_dejure_title_to_sub_region = title:k_egypt
+			}
+		}
+	}
+}
+
+# Scope: unabhängiger Herrscher, der der Katastrophe beitritt (on_join). Plant das Großprojekt in seiner Provinz im Gebiet.
+awr_famine_ruler_start_effect = {
+	save_scope_as = awr_famine_ruler
+	scope:situation ?= {
+		if = {
+			limit = { situation_center_province.county.holder.top_liege ?= scope:awr_famine_ruler }
+			situation_center_province = { save_scope_as = awr_famine_province }
+		}
+		else = {
+			situation_sub_region:disaster_area = {
+				random_situation_sub_region_county = {
+					limit = { holder.top_liege ?= scope:awr_famine_ruler }
+					title_province = { save_scope_as = awr_famine_province }
+				}
+			}
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:awr_famine_province
+			NOT = {
+				any_great_project = {
+					great_project_type = great_project_awr_famine
+					great_project_owner = scope:awr_famine_ruler
+				}
+			}
+		}
+		scope:awr_famine_province = {
+			plan_great_project = {
+				great_project_type = great_project_awr_famine
+				founder = scope:awr_famine_ruler
+				save_scope_as = awr_famine_project
+			}
+		}
+		scope:awr_famine_project ?= {
+			set_variable = {
+				name = situation
+				value = scope:situation
+			}
+			scope:situation = {
+				add_to_variable_list = {
+					name = great_projects
+					target = scope:awr_famine_project
+				}
+			}
+		}
+	}
+}

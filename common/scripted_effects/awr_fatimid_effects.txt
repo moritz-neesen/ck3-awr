@@ -1,6 +1,6 @@
 ﻿# Alle Wege führen nach Rom – Fatimiden-Krise 1066 (Kalif al-Mustansir, 3096)
 # Aufruf: awr_on_game_start_after_lobby (common/on_action/awr_on_actions.txt).
-# Ablauf: Schulden weg, Schatzkammer fast leer, "Die große Not", kein designierter Erbe,
+# Ablauf: Schulden weg, Schatzkammer fast leer, Katastrophe "Die große Not" (awr_famine), kein designierter Erbe,
 # Nasir al-Dawla wird Marschall mit Adelsfamilie und erhebt sich 5–10 Tage nach Spielstart (awr_fatimid.1).
 
 awr_fatimid_crisis_setup_effect = {
@@ -42,10 +42,8 @@ awr_fatimid_crisis_setup_effect = {
 					subtract = 50
 				}
 			}
-			add_character_modifier = {
-				modifier = awr_great_hardship_modifier
-				years = 6
-			}
+			# "Die große Not" als Katastrophe mit Großprojekt (common/situation/situations/awr_famine.txt)
+			awr_famine_start_effect = yes
 			# Vanilla designiert al-Majid (Eintrag 1060). Der Wesir erzwingt das später (awr_fatimid.4).
 			clear_designated_heir = yes
 			# Nasir al-Dawla: Marschall mit Adelsfamilie

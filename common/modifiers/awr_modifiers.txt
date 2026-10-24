@@ -14,13 +14,3 @@ awr_digging_for_dirt_modifier = {
 	hostile_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
 }
 
-# Fatimiden-Krise: "Die große Not" (al-Shidda al-Uzma, 1065–1072). Kalif al-Mustansir, 6 Jahre ab Spielstart
-# (awr_fatimid_crisis_setup_effect)
-awr_great_hardship_modifier = {
-	icon = county_modifier_development_negative
-	monthly_income_mult = -0.25
-	levy_size = -0.25
-	vassal_opinion = -10
-	monthly_county_control_growth_factor = -0.25
-	development_growth_factor = -0.25
-}

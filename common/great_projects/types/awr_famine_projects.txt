@@ -1,0 +1,382 @@
+﻿# Alle Wege führen nach Rom – Großprojekt "Linderung der Not" zur Katastrophe awr_famine
+# Aufbau wie Vanillas great_project_flood (00_natural_disasters.txt). Kosten fest: Pflichtbeiträge 100, freiwillige 60
+# (Gold oder, mit Schatzkammer, Schatzkammer) – erschwinglich, aber für einen bankrotten Kalifen oder kleine Vasallen
+# nicht nebenbei. Belohnungen wie Vanilla: Besitzer Legitimität, Statthalter Einfluss und Verwaltung, sonst Prestige/Frömmigkeit.
+great_project_awr_famine = {
+	icon = {
+		reference = "gfx/interface/icons/great_projects/_default.dds"
+	}
+	illustration = {
+		reference = "gfx/interface/illustrations/event_scenes/fp4_condemned_village.dds"
+	}
+	name = {
+		desc = great_project_type_great_project_awr_famine
+	}
+
+	is_shown = {
+		always = no # nur über awr_famine_ruler_start_effect geplant
+	}
+	can_start_planning = {
+		always = no
+	}
+	can_cancel = {
+		always = no
+	}
+	is_valid = {
+		exists = var:situation
+	}
+
+	construction_time = 90
+	contributor_cooldown = standard_contributor_cooldown_value
+
+	on_complete = {
+		# Die Not endet für das ganze Gebiet
+		scope:owner = {
+			add_legitimacy = medium_legitimacy_gain
+		}
+		var:situation ?= {
+			remove_variable = awr_famine_timer
+			end_situation = yes
+		}
+	}
+
+	allowed_contributor_filter = {
+		owner = yes
+		vassals = yes
+	}
+
+	is_important = yes
+	show_in_list = no
+	group = environmental_project
+
+	project_contributions = {
+		granaries = {
+			contributor_cooldown = natural_disaster_individual_contribution_cooldown_value
+			is_required = yes
+
+			context_allows_contributions = {
+				awr_famine_project_in_recovery_trigger = yes
+			}
+
+			contributor_is_valid = {
+				is_landless_adventurer = no
+			}
+
+			cost = {
+				gold = {
+					value = 0
+					if = {
+						limit = { has_treasury = no }
+						add = 100
+					}
+				}
+				treasury = {
+					value = 0
+					if = {
+						limit = { has_treasury = yes }
+						add = 100
+					}
+				}
+			}
+
+			on_contribution_funded = {
+				great_project_notify_contribution = yes
+			}
+
+			on_complete = {
+				send_interface_toast = {
+					type = msg_great_project_reward
+					left_icon = root
+					right_icon = scope:great_project.great_project_location.county
+					if = {
+						limit = { is_alive = yes }
+						natural_disaster_great_project_mandatory_investment_reward_effect = yes
+					}
+				}
+			}
+
+			ai_will_do = {
+				add = -25
+				if = { # Wer sonst?
+					limit = { this = top_liege }
+					add = 100
+				}
+				add = {
+					value = 0.75
+					multiply = ai_compassion
+				}
+				add = {
+					value = 0.5
+					multiply = ai_honor
+				}
+				add = {
+					value = -0.5
+					multiply = ai_greed
+				}
+				add = {
+					value = 0.25
+					multiply = ai_energy
+				}
+				if = {
+					limit = { is_at_war = yes }
+					multiply = 0
+				}
+			}
+
+			ai_check_interval_by_tier = {
+				barony = 0
+				county = 6
+				duchy = 3
+				kingdom = 1
+				empire = 1
+				hegemony = 1
+			}
+		}
+		canals = {
+			contributor_cooldown = natural_disaster_individual_contribution_cooldown_value
+			is_required = yes
+
+			context_allows_contributions = {
+				awr_famine_project_in_recovery_trigger = yes
+			}
+
+			contributor_is_valid = {
+				is_landless_adventurer = no
+			}
+
+			cost = {
+				gold = {
+					value = 0
+					if = {
+						limit = { has_treasury = no }
+						add = 100
+					}
+				}
+				treasury = {
+					value = 0
+					if = {
+						limit = { has_treasury = yes }
+						add = 100
+					}
+				}
+			}
+
+			on_contribution_funded = {
+				great_project_notify_contribution = yes
+			}
+
+			on_complete = {
+				send_interface_toast = {
+					type = msg_great_project_reward
+					left_icon = root
+					right_icon = scope:great_project.great_project_location.county
+					if = {
+						limit = { is_alive = yes }
+						natural_disaster_great_project_mandatory_investment_reward_effect = yes
+					}
+				}
+			}
+
+			ai_will_do = {
+				add = -25
+				if = { # Wer sonst?
+					limit = { this = top_liege }
+					add = 100
+				}
+				add = {
+					value = 0.75
+					multiply = ai_compassion
+				}
+				add = {
+					value = 0.5
+					multiply = ai_honor
+				}
+				add = {
+					value = -0.5
+					multiply = ai_greed
+				}
+				add = {
+					value = 0.25
+					multiply = ai_energy
+				}
+				if = {
+					limit = { is_at_war = yes }
+					multiply = 0
+				}
+			}
+
+			ai_check_interval_by_tier = {
+				barony = 0
+				county = 6
+				duchy = 3
+				kingdom = 1
+				empire = 1
+				hegemony = 1
+			}
+		}
+		byzantine_grain = {
+			contributor_cooldown = natural_disaster_individual_contribution_cooldown_value
+			is_required = no
+
+			context_allows_contributions = {
+				awr_famine_project_in_recovery_trigger = yes
+			}
+
+			contributor_is_valid = {
+				is_landless_adventurer = no
+			}
+
+			cost = {
+				gold = {
+					value = 0
+					if = {
+						limit = { has_treasury = no }
+						add = 60
+					}
+				}
+				treasury = {
+					value = 0
+					if = {
+						limit = { has_treasury = yes }
+						add = 60
+					}
+				}
+			}
+
+			on_contribution_funded = {
+				great_project_notify_contribution = yes
+			}
+
+			on_complete = {
+				send_interface_toast = {
+					type = msg_great_project_reward
+					left_icon = root
+					right_icon = scope:great_project.great_project_location.county
+					if = {
+						limit = { is_alive = yes }
+						natural_disaster_great_project_optional_investment_reward_effect = yes
+					}
+				}
+			}
+
+			ai_will_do = {
+				add = -25
+				if = { # Wer sonst?
+					limit = { this = top_liege }
+					add = 100
+				}
+				add = {
+					value = 0.75
+					multiply = ai_compassion
+				}
+				add = {
+					value = 0.5
+					multiply = ai_honor
+				}
+				add = {
+					value = -0.5
+					multiply = ai_greed
+				}
+				add = {
+					value = 0.25
+					multiply = ai_energy
+				}
+				if = {
+					limit = { is_at_war = yes }
+					multiply = 0
+				}
+			}
+
+			ai_check_interval_by_tier = {
+				barony = 0
+				county = 6
+				duchy = 3
+				kingdom = 1
+				empire = 1
+				hegemony = 1
+			}
+		}
+		soup_kitchens = {
+			contributor_cooldown = natural_disaster_individual_contribution_cooldown_value
+			is_required = no
+
+			context_allows_contributions = {
+				awr_famine_project_in_recovery_trigger = yes
+			}
+
+			contributor_is_valid = {
+				is_landless_adventurer = no
+			}
+
+			cost = {
+				gold = {
+					value = 0
+					if = {
+						limit = { has_treasury = no }
+						add = 60
+					}
+				}
+				treasury = {
+					value = 0
+					if = {
+						limit = { has_treasury = yes }
+						add = 60
+					}
+				}
+			}
+
+			on_contribution_funded = {
+				great_project_notify_contribution = yes
+			}
+
+			on_complete = {
+				send_interface_toast = {
+					type = msg_great_project_reward
+					left_icon = root
+					right_icon = scope:great_project.great_project_location.county
+					if = {
+						limit = { is_alive = yes }
+						natural_disaster_great_project_optional_investment_reward_effect = yes
+					}
+				}
+			}
+
+			ai_will_do = {
+				add = -25
+				if = { # Wer sonst?
+					limit = { this = top_liege }
+					add = 100
+				}
+				add = {
+					value = 0.75
+					multiply = ai_compassion
+				}
+				add = {
+					value = 0.5
+					multiply = ai_honor
+				}
+				add = {
+					value = -0.5
+					multiply = ai_greed
+				}
+				add = {
+					value = 0.25
+					multiply = ai_energy
+				}
+				if = {
+					limit = { is_at_war = yes }
+					multiply = 0
+				}
+			}
+
+			ai_check_interval_by_tier = {
+				barony = 0
+				county = 6
+				duchy = 3
+				kingdom = 1
+				empire = 1
+				hegemony = 1
+			}
+		}
+	}
+}

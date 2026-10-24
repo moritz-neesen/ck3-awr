@@ -10,12 +10,14 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 | `events/awr_fatimid_events.txt` | namespace `awr_fatimid`, events .1–.4, .10–.12 |
 | `history/characters/awr_characters.txt` | `awr_nasir_al_dawla` (al-Husayn, house_hamdan, imami, martial 14, maimed) |
 | `common/nicknames/awr_nicknames.txt` | `nick_awr_nasir_al_dawla` |
-| `common/modifiers/awr_modifiers.txt` | `awr_great_hardship_modifier` (6 years) |
+| `common/situation/situations/awr_famine.txt` | disaster "Die große Not" (situation) |
+| `common/great_projects/types/awr_famine_projects.txt` | great project "Linderung der Not" |
+| `common/scripted_effects/awr_famine_effects.txt`, `common/scripted_triggers/awr_famine_triggers.txt` | start, project planning, recovery check |
 | `localization/*/awr_fatimid_l_*.yml` | texts DE/EN |
 
 ## Sequence
 1. **Game start (after lobby), Caliph al-Mustansir (3096):** no debt (vanilla removes 1000 gold in 1060), no treasury debt either (raised to 0), at most 50 treasury,
-   modifier "Die große Not" (−25 % income and levies, −10 vassal opinion, slower control and development),
+   disaster "Die große Not" (`awr_famine`, see below),
    designated heir cleared. (No epidemic: removed after tests, too destructive.)
    Nasir al-Dawla: courtier of the Caliph, noble family title (duchy rank, `create_noble_family_effect`), marshal.
 2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
@@ -60,3 +62,25 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 - 2026-10-24: epidemic removed (too destructive, even at minor).
 - 2026-10-24: Caliph started with −200 treasury (vanilla debt entry of 1060 apparently hits the Diwan treasury). Fixed: like the gold,
   a negative treasury is raised to 0; a treasury above 50 is lowered to 50.
+
+## Disaster "Die große Not" (`awr_famine`)
+Own situation, built like vanilla `natural_disaster_flood` (`tgp_natural_disaster.txt`, no DLC check in the files).
+- Start at game start (`awr_famine_start_effect`), directly in phase **impact** (30 days), then **recovery**.
+  Area: all de jure counties of `k_egypt`; centre Cairo. Map effect "drought".
+- No random impact events, no death rolls. While active (both phases):
+  independent rulers in the area (the Caliph): −25 % income, −25 % levies, −10 vassal opinion, −25 % control growth;
+  all participants' domain counties: −20 % tax, −25 % development growth, −10 county opinion.
+- End: great project complete, or after **6 years** (variable `awr_famine_timer`, checked monthly in recovery).
+- Great project **"Linderung der Not"** (`great_project_awr_famine`), planned for the Caliph in Cairo on joining.
+  Contributions from the recovery phase on, by the owner and his vassals (e.g. Nizar):
+  | Contribution | Required | Cost (gold, or treasury if the contributor has one) |
+  |---|---|---|
+  | Open the granaries | yes | 100 |
+  | Repair dykes and canals | yes | 100 |
+  | Buy grain from Byzantium | no | 60 |
+  | Soup kitchens in Cairo | no | 60 |
+  Rewards (vanilla effects): owner legitimacy; governors influence and governance (+ more for optional ones);
+  others prestige and piety. When both required ones are funded, construction takes 90 days; then the disaster ends
+  and the owner gains medium legitimacy.
+
+- `run awr_famine_start.txt` – start the disaster (if none is running); `run awr_famine_end.txt` – end it.
