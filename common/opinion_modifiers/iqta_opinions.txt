@@ -1,0 +1,24 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+
+# Established hereditary rule without permission (iqta_claim_hereditary_rule_decision): a crime, as Establish House Fief
+iqta_hereditary_crime_opinion = {
+	opinion = -25
+	monthly_change = 0.05
+	decaying = yes
+	imprisonment_reason = yes
+	banish_reason = yes
+}
+
+# Won a war forcing a Clan house into the diwan (iqta_demand_iqta_cb)
+iqta_enforced_iqta_opinion = {
+	opinion = 15
+	decaying = yes
+	years = 10
+}
+
+# Granted hereditary rule by his liege (iqta_grant_hereditary_rule_interaction), as Granted Independence
+iqta_granted_hereditary_opinion = {
+	opinion = 30
+	decaying = yes
+	years = 10
+}

@@ -1,0 +1,85 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+# IQTA MOD on_actions
+# These append to the vanilla on_actions without replacing them.
+
+on_game_start_after_lobby = {
+	on_actions = {
+		iqta_game_start_adopt
+		iqta_game_start_caliph_naming
+		iqta_game_start_tax_display
+	}
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		iqta_caliph_naming_update
+		iqta_tax_display_refresh
+	}
+}
+
+quarterly_playable_pulse = {
+	on_actions = {
+		iqta_clan_realm_becomes_iqta
+	}
+}
+
+on_title_gain = {
+	on_actions = {
+		iqta_caliph_naming_update
+	}
+}
+
+on_title_lost = {
+	on_actions = { iqta_caliph_naming_update }
+}
+
+on_primary_title_change = {
+	on_actions = { iqta_caliph_naming_update }
+}
+
+# A Muslim / Arabic, Iranian, Turkic Clan realm of kingdom rank and up turns Iqta on its own, as if it had taken the
+# vanilla "Adopt Administrative Government" decision; its vassals follow by the vanilla rules.
+# At game start (even at war), and checked quarterly when not at war (not on title gain, which the conversion itself fires).
+iqta_game_start_adopt = {
+	effect = {
+		every_independent_ruler = {
+			limit = { iqta_clan_realm_can_become_iqta_trigger = yes } # at game start, even those at war
+			iqta_clan_realm_becomes_iqta_effect = yes
+		}
+	}
+}
+
+iqta_clan_realm_becomes_iqta = {
+	trigger = { iqta_clan_realm_should_become_iqta_trigger = yes }
+	effect = { iqta_clan_realm_becomes_iqta_effect = yes }
+}
+
+# Caliphate naming (see common/flavorization/iqta_caliphate_flavorization.txt)
+iqta_caliph_naming_update = {
+	trigger = { iqta_caliph_naming_relevant_trigger = yes }
+	effect = { iqta_caliph_naming_update_effect = yes }
+}
+
+iqta_game_start_caliph_naming = {
+	effect = {
+		title:d_sunni.holder ?= { iqta_caliph_naming_update_effect = yes }
+		title:d_shiite.holder ?= { iqta_caliph_naming_update_effect = yes }
+		title:h_dar_al_islam.holder ?= { iqta_caliph_naming_update_effect = yes }
+	}
+}
+
+# Tax jurisdiction shown in the character window (see iqta_tax_display_* in iqta_effects.txt):
+# re-link taxpayers to their collectors at game start and yearly, for Diwan rulers
+iqta_game_start_tax_display = {
+	effect = {
+		every_ruler = {
+			limit = { has_government = iqta_government }
+			iqta_tax_display_refresh_effect = yes
+		}
+	}
+}
+
+iqta_tax_display_refresh = {
+	trigger = { has_government = iqta_government }
+	effect = { iqta_tax_display_refresh_effect = yes }
+}

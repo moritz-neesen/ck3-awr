@@ -1,0 +1,23 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+# IQTA MOD: Diwan Authority - Iqta's own authority laws, a variant of Administrative Authority after Japan's Ritsuryo bureaucracy.
+diwan_authority = {
+	required_government_flag = { government_uses_diwan_authority }
+	default = diwan_authority_1
+	cumulative = yes
+	flag = realm_law
+}
+
+# The Byzantine provincial laws (governors' wars and border schemes), for Iqta
+iqta_province_war_law = {
+	required_government_flag = { government_uses_diwan_authority }
+	default = iqta_province_war_law_0
+	cumulative = yes
+	flag = admin_law
+}
+
+iqta_province_border_law = {
+	required_government_flag = { government_uses_diwan_authority }
+	default = iqta_province_border_law_0
+	cumulative = no
+	flag = admin_law
+}

@@ -1,0 +1,51 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+# Einzelüberschreibung (LIOS): nur die von Diwan geänderten Objekte aus Vanilla common/script_values/00_diarchy_values.txt
+# Vanilla-Stand 1.20.1.1. Nach Spiel-Updates mit der neuen Vanilla-Datei vergleichen.
+
+syphon_treasury_gold_gain_low = {
+	value = 0
+	# IQTA MOD: under Iqta the Vizier embezzles from the Treasury, so the sum is Treasury-sized
+	if = {
+		limit = { scope:recipient = { government_has_flag = government_is_iqta has_treasury = yes } }
+		add = scope:recipient.minor_treasury_value
+	}
+	else = {
+		add = scope:recipient.minor_gold_value
+	}
+}
+
+syphon_treasury_gold_gain_medium = {
+	value = 0
+	# IQTA MOD: under Iqta the Vizier embezzles from the Treasury, so the sum is Treasury-sized
+	if = {
+		limit = { scope:recipient = { government_has_flag = government_is_iqta has_treasury = yes } }
+		add = scope:recipient.medium_treasury_value
+	}
+	else = {
+		add = scope:recipient.medium_gold_value
+	}
+}
+
+syphon_treasury_gold_gain_high = {
+	value = 0
+	# IQTA MOD: under Iqta the Vizier embezzles from the Treasury, so the sum is Treasury-sized
+	if = {
+		limit = { scope:recipient = { government_has_flag = government_is_iqta has_treasury = yes } }
+		add = scope:recipient.major_treasury_value
+	}
+	else = {
+		add = scope:recipient.major_gold_value
+	}
+}
+
+syphon_treasury_gold_gain_very_high = {
+	value = 0
+	# IQTA MOD: under Iqta the Vizier embezzles from the Treasury, so the sum is Treasury-sized
+	if = {
+		limit = { scope:recipient = { government_has_flag = government_is_iqta has_treasury = yes } }
+		add = scope:recipient.monumental_treasury_value
+	}
+	else = {
+		add = scope:recipient.monumental_gold_value
+	}
+}

@@ -1,0 +1,16 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+# IQTA MOD: puppet actions for an external ruler puppet (added to external_ruler_puppet in pam_puppet_types.txt).
+# Paced on the puppeteer (5 years each), as vanilla Grant Independence.
+
+# A puppet Diwan ruler grants a governor hereditary rule
+puppet_action_iqta_grant_hereditary_rule = {
+	type = character_interaction
+	interaction = iqta_grant_hereditary_rule_interaction
+	is_enabled = {
+		custom_tooltip = {
+			text = iqta_puppet_grant_hereditary_cooldown_tt
+			NOT = { has_character_flag = iqta_puppet_grant_hereditary_cooldown }
+		}
+	}
+	is_important = yes
+}

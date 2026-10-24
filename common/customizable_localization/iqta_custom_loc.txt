@@ -1,0 +1,263 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+# IQTA MOD: the vanilla House Fief petition (Petition Liege) also serves Iqta governors asking for hereditary rule.
+# Character scope: the petitioner.
+IqtaHouseFiefName = {
+	type = character
+	text = {
+		trigger = { has_government = iqta_government }
+		localization_key = iqta_house_fief_name_iqta
+	}
+	text = {
+		trigger = { NOT = { has_government = iqta_government } }
+		localization_key = iqta_house_fief_name_japan
+	}
+}
+IqtaHouseFiefDecision = {
+	type = character
+	text = {
+		trigger = { has_government = iqta_government }
+		localization_key = iqta_house_fief_decision_iqta
+	}
+	text = {
+		trigger = { NOT = { has_government = iqta_government } }
+		localization_key = iqta_house_fief_decision_japan
+	}
+}
+# The holding asked for: "iqta" for an Iqta governor, "fief" otherwise (Japan)
+IqtaHouseFiefHolding = {
+	type = character
+	text = {
+		trigger = { has_government = iqta_government }
+		localization_key = iqta_house_fief_holding_iqta
+	}
+	text = {
+		trigger = { NOT = { has_government = iqta_government } }
+		localization_key = iqta_house_fief_holding_japan
+	}
+}
+
+# Tax jurisdiction line in the character window (character scope: the taxpayer).
+# Variables are set by iqta_tax_display_* (iqta_effects.txt).
+IqtaTaxCollectorLine = {
+	type = character
+	text = {
+		trigger = { exists = var:iqta_tax_collector }
+		localization_key = iqta_char_tax_collector_line
+	}
+	text = {
+		trigger = { NOT = { exists = var:iqta_tax_collector } }
+		localization_key = iqta_char_tax_collector_line_none
+	}
+}
+IqtaTaxDecreeLine = {
+	type = character
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_default_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_strict_taxation_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_jizya_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = iqta_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_iqta_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = ghazi_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_ghazi_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_deqhan_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = maguh_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_maguh_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = muqata_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_muqata_special_rights_tax_collector
+	}
+	text = {
+		trigger = {
+			iqta_has_any_decree_flag_trigger = no
+			NOT = { exists = var:iqta_tax_decree }
+		}
+		localization_key = iqta_char_tax_decree_line_none
+	}
+}
+
+# "Frontier under Ghazi Status" label of the combined administration + decree line (character scope)
+IqtaTaxCombinedAdmin = {
+	type = character
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_balanced }
+		localization_key = iqta_tax_combined_admin_kharaj
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_civilian }
+		localization_key = iqta_tax_combined_admin_waqf
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_military }
+		localization_key = iqta_tax_combined_admin_jund
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_frontier }
+		localization_key = iqta_tax_combined_admin_thughur
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_imperial }
+		localization_key = iqta_tax_combined_admin_khassa
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_naval }
+		localization_key = iqta_tax_combined_admin_ustul
+	}
+	text = {
+		trigger = {
+			NOR = {
+				vassal_contract_has_flag = admin_theme_balanced
+				vassal_contract_has_flag = admin_theme_civilian
+				vassal_contract_has_flag = admin_theme_military
+				vassal_contract_has_flag = admin_theme_frontier
+				vassal_contract_has_flag = admin_theme_imperial
+				vassal_contract_has_flag = admin_theme_naval
+			}
+		}
+		localization_key = iqta_tax_combined_admin_none
+	}
+}
+IqtaTaxCombinedDecree = {
+	type = character
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } }
+		localization_key = iqta_tax_combined_decree_default_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } }
+		localization_key = iqta_tax_combined_decree_strict_taxation_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_jizya_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = iqta_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_iqta_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = ghazi_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_ghazi_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_deqhan_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = maguh_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_maguh_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = muqata_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_muqata_special_rights_tax_collector
+	}
+	text = {
+		trigger = {
+			iqta_has_any_decree_flag_trigger = no
+			NOT = { exists = var:iqta_tax_decree }
+		}
+		localization_key = iqta_tax_combined_decree_none
+	}
+}
+
+# Large decree icon in the Diwan contract (character scope)
+IqtaTaxDecreeBigIcon = {
+	type = character
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_default_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_strict_taxation_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_jizya_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = iqta_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_iqta_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = ghazi_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_ghazi_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_deqhan_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = maguh_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_maguh_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = muqata_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_muqata_special_rights_tax_collector
+	}
+	text = {
+		trigger = {
+			iqta_has_any_decree_flag_trigger = no
+			NOT = { exists = var:iqta_tax_decree }
+		}
+		localization_key = iqta_tax_decree_big_icon_none
+	}
+}
+
+# Large administration icon in the Diwan contract (character scope)
+IqtaAdminBigIcon = {
+	type = character
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_balanced }
+		localization_key = iqta_admin_big_icon_kharaj
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_civilian }
+		localization_key = iqta_admin_big_icon_waqf
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_military }
+		localization_key = iqta_admin_big_icon_jund
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_frontier }
+		localization_key = iqta_admin_big_icon_thughur
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_imperial }
+		localization_key = iqta_admin_big_icon_khassa
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_naval }
+		localization_key = iqta_admin_big_icon_ustul
+	}
+	text = {
+		trigger = {
+			NOR = {
+				vassal_contract_has_flag = admin_theme_balanced
+				vassal_contract_has_flag = admin_theme_civilian
+				vassal_contract_has_flag = admin_theme_military
+				vassal_contract_has_flag = admin_theme_frontier
+				vassal_contract_has_flag = admin_theme_imperial
+				vassal_contract_has_flag = admin_theme_naval
+			}
+		}
+		localization_key = iqta_admin_big_icon_none
+	}
+}

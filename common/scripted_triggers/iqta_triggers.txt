@@ -1,0 +1,253 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+# IQTA MOD scripted triggers
+
+
+
+
+
+# Character scope. Clan unity succession and House Seniority are for the independent Iqta ruler;
+# Iqta governors (administrative mechanic, not independent) use Appointment Succession instead.
+iqta_clan_unity_succession_allowed_trigger = {
+	trigger_if = {
+		limit = { government_has_mechanic = administrative }
+		is_independent_ruler = yes
+	}
+}
+
+# Character scope. Holds one of the titles vanilla treats as the Caliphate.
+iqta_is_caliph_trigger = {
+	OR = {
+		has_title = title:d_sunni
+		has_title = title:d_shiite
+		has_title = title:h_dar_al_islam
+	}
+}
+
+# Character scope. Is or was a Caliph (needs a naming update).
+iqta_caliph_naming_relevant_trigger = {
+	OR = {
+		iqta_is_caliph_trigger = yes
+		has_character_flag = iqta_caliph_kingdom_flag
+		has_character_flag = iqta_caliph_empire_flag
+		has_character_flag = iqta_caliph_hegemony_flag
+	}
+}
+
+#############################################################
+# HEREDITARY RULE (an Iqta governor turned Clan)
+#############################################################
+
+# Character scope. A direct descendant (down to great-great-grandchildren) serves as an Iqta governor
+# (as any_descendants_are_governors for Ritsuryo).
+iqta_is_iqta_governor_trigger = {
+	government_has_flag = government_is_iqta
+	is_independent_ruler = no
+	is_landed = yes
+}
+iqta_any_descendant_is_governor_trigger = {
+	any_child = {
+		OR = {
+			iqta_is_iqta_governor_trigger = yes
+			any_child = {
+				OR = {
+					iqta_is_iqta_governor_trigger = yes
+					any_child = {
+						OR = {
+							iqta_is_iqta_governor_trigger = yes
+							any_child = { iqta_is_iqta_governor_trigger = yes }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+
+# Tax decree (clan tax slot obligation) scope: scope:vassal, scope:liege. DECREE = military / civil / any / clan.
+# Which Diwan provinces (governors) a decree may tax:
+#   military (Ghazi, Iqta): Military, Frontier, Naval, plus Balanced and Princely
+#   civil (Zakat, Dehqan, Maguh): Metropolitan, plus Balanced and Princely
+#   any (Muqata): every province
+#   clan (Jizya): no governor, Clan houses only
+# Clan and other non-administrative vassals always fit.
+iqta_tax_decree_fits_vassal_trigger = {
+	trigger_if = {
+		limit = { scope:vassal = { government_has_mechanic = administrative } }
+		custom_tooltip = {
+			text = iqta_tax_decree_$DECREE$_administration
+			scope:vassal = { iqta_tax_decree_fits_$DECREE$_trigger = yes }
+		}
+	}
+}
+iqta_tax_decree_fits_military_trigger = {
+	OR = {
+		vassal_contract_has_flag = admin_theme_balanced
+		vassal_contract_has_flag = admin_theme_imperial
+		vassal_contract_has_flag = admin_theme_military
+		vassal_contract_has_flag = admin_theme_frontier
+		vassal_contract_has_flag = admin_theme_naval
+	}
+}
+iqta_tax_decree_fits_civil_trigger = {
+	OR = {
+		vassal_contract_has_flag = admin_theme_balanced
+		vassal_contract_has_flag = admin_theme_imperial
+		vassal_contract_has_flag = admin_theme_civilian
+	}
+}
+iqta_tax_decree_fits_any_trigger = {
+	always = yes
+}
+iqta_tax_decree_fits_clan_trigger = {
+	always = no
+}
+
+# Character scope. An independent Clan ruler of a Muslim / Arabic, Iranian, Turkic realm of kingdom rank and up:
+# his realm turns Iqta (iqta_clan_realm_becomes_iqta_effect).
+iqta_clan_realm_should_become_iqta_trigger = {
+	iqta_clan_realm_can_become_iqta_trigger = yes
+	is_at_war = no # not in the middle of a war; checked again next quarter
+}
+
+# The same, at war or not (game start: every such realm starts as Diwan)
+iqta_clan_realm_can_become_iqta_trigger = {
+	is_independent_ruler = yes
+	is_landed = yes
+	iqta_is_clan_house_trigger = yes
+	highest_held_title_tier >= tier_kingdom
+	ep3_is_clan_inclined_trigger = yes
+}
+
+# Diwan Authority (common/laws/iqta_diwan_laws.txt)
+realm_law_use_diwan_authority = {
+	government_has_flag = government_uses_diwan_authority
+}
+
+# Character scope. A Clan house.
+iqta_is_clan_house_trigger = {
+	has_government = clan_government
+}
+
+
+# Enforce the Diwan (iqta_demand_iqta_cb): a fellow Clan house of the realm that could stand with the refusing house.
+# Character scope (the candidate). LIEGE = the ruler enforcing the Diwan, REBEL = the house that refused.
+iqta_enforce_clan_eligible_trigger = {
+	is_landed = yes
+	highest_held_title_tier > tier_barony
+	iqta_is_clan_house_trigger = yes
+	NOT = { this = $REBEL$ }
+	is_vassal_of = $LIEGE$
+	is_imprisoned = no
+	NOR = {
+		is_at_war_with = $REBEL$
+		is_at_war_with = $LIEGE$
+	}
+}
+
+# AI choice, after the vanilla rebels' call (war_for_imprison_effect, vassal_would_join_rebel_faction_* triggers):
+# friends and lovers of the house, and houses that hate the ruler, stand with it; the loyal and the cowed do not.
+iqta_enforce_would_rally_trigger = {
+	iqta_enforce_clan_eligible_trigger = { LIEGE = $LIEGE$ REBEL = $REBEL$ }
+	is_available_quick = {
+		ai = yes
+		incapable = no
+		imprisoned = no
+	}
+	NOR = {
+		opinion = {
+			target = $LIEGE$
+			value >= 80
+		}
+		dread_modified_ai_boldness = {
+			dreaded_character = $LIEGE$
+			value <= -50
+		}
+	}
+	OR = {
+		# Friends and lovers of the house (unless also of the ruler)
+		AND = {
+			OR = {
+				has_relation_lover = $REBEL$
+				has_relation_friend = $REBEL$
+			}
+			NOR = {
+				has_relation_lover = $LIEGE$
+				has_relation_friend = $LIEGE$
+			}
+		}
+		# Houses that hate the ruler and do not hate the house
+		AND = {
+			OR = {
+				opinion = {
+					target = $REBEL$
+					value >= -25
+				}
+				AND = {
+					has_game_rule = hard_difficulty
+					$LIEGE$ = { is_ai = no }
+					opinion = {
+						target = $REBEL$
+						value >= -50
+					}
+				}
+				AND = {
+					has_game_rule = very_hard_difficulty
+					$LIEGE$ = { is_ai = no }
+					opinion = {
+						target = $REBEL$
+						value >= -75
+					}
+				}
+			}
+			OR = {
+				opinion = {
+					target = $LIEGE$
+					value <= -40
+				}
+				AND = {
+					has_game_rule = hard_difficulty
+					$LIEGE$ = { is_ai = no }
+					opinion = {
+						target = $LIEGE$
+						value <= -20
+					}
+				}
+				AND = {
+					has_game_rule = very_hard_difficulty
+					$LIEGE$ = { is_ai = no }
+					opinion = {
+						target = $LIEGE$
+						value <= 0
+					}
+				}
+			}
+		}
+	}
+}
+
+# Tax jurisdiction decree of a taxpayer (character scope). The decree's contract flag (iqta_decree_*, set in
+# common/tax_slots/obligations/clan_tax_collector.txt) is the source; var:iqta_tax_decree is the fallback.
+iqta_has_any_decree_flag_trigger = {
+	OR = {
+		vassal_contract_has_flag = iqta_decree_default_tax_collector
+		vassal_contract_has_flag = iqta_decree_strict_taxation_tax_collector
+		vassal_contract_has_flag = iqta_decree_jizya_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_iqta_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_ghazi_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_deqhan_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_maguh_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_muqata_special_rights_tax_collector
+	}
+}
+
+iqta_tax_decree_is_trigger = {
+	OR = {
+		vassal_contract_has_flag = iqta_decree_$DECREE$
+		AND = {
+			iqta_has_any_decree_flag_trigger = no
+			var:iqta_tax_decree ?= flag:$DECREE$
+		}
+	}
+}
+

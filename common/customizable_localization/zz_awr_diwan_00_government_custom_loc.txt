@@ -1,0 +1,573 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+# Einzelüberschreibung (LIOS): nur die von Diwan geänderten Objekte aus Vanilla common/customizable_localization/00_government_custom_loc.txt
+# Vanilla-Stand 1.20.1.1. Nach Spiel-Updates mit der neuen Vanilla-Datei vergleichen.
+
+GetGovernmentAuthority = {
+	type = character
+
+	text = {
+		trigger = { realm_law_use_imperial_bureaucracy = yes }
+		localization_key = imperial_bureaucracy
+	}
+	text = {
+		trigger = { realm_law_use_tribal_authority = yes }
+		localization_key = tribal_authority
+	}
+	text = {
+		trigger = { realm_law_use_nomadic_authority = yes }
+		localization_key = nomadic_authority
+	}
+	text = {
+		trigger = { realm_law_use_celestial_bureaucracy = yes }
+		localization_key = celestial_bureaucracy
+	}
+	text = {
+		trigger = { realm_law_use_meritocratic_bureaucracy = yes }
+		localization_key = meritocratic_bureaucracy
+	}
+	text = {
+		trigger = { realm_law_use_japanese_bureaucracy = yes }
+		localization_key = japanese_bureaucracy
+	}
+	text = { # IQTA MOD
+		trigger = { realm_law_use_diwan_authority = yes }
+		localization_key = diwan_authority
+	}
+	text = {
+		trigger = { realm_law_use_crown_authority = yes }
+		localization_key = crown_authority
+	}
+	text = {
+		trigger = { always = no }
+		localization_key = government_authority
+		fallback = yes
+	}
+}
+
+GetGovernmentIcon = {
+	type = character
+
+	text = { # Monastic Order
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = monastic_holy_order_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_monastic_holy_order
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_monastic_holy_order }
+				}
+			}
+		}
+		localization_key = monastic_holy_order_icon_concept
+	}
+	text = { # Military Order
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = holy_order_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					primary_title ?= { is_holy_order = yes }
+				}
+				trigger_else = {
+					liege.primary_title ?= { is_holy_order = yes }
+				}
+			}
+		}
+		localization_key = holy_order_icon_concept
+	}
+	text = { # Mercenary
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = mercenary_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					primary_title = { is_mercenary_company = yes }
+				}
+				trigger_else = {
+					liege.primary_title ?= { is_mercenary_company = yes }
+				}
+			}
+		}
+		localization_key = mercenary_icon_concept
+	}
+	text = { # Adventurer
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = landless_adventurer_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = {
+						is_ruler = yes
+					}
+					government_has_flag = government_is_landless_adventurer
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_landless_adventurer }
+				}
+			}
+		}
+		localization_key = adventurer_icon_concept
+	}
+	text = { # Nomad
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = nomad_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = {
+						is_ruler = yes
+					}
+					government_has_flag = government_is_nomadic
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_nomadic }
+				}
+			}
+		}
+		localization_key = nomadic_icon_concept
+	}
+	text = { # Herder
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = herder_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = {
+						is_ruler = yes
+					}
+					has_government = herder_government
+				}
+				trigger_else = {
+					liege ?= { has_government = herder_government }
+				}
+			}
+		}
+		localization_key = herder_icon_concept
+	}
+	text = { # Celestial
+		trigger = {
+			trigger_if = {
+				limit = { is_alive = no }
+				has_government = celestial_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_celestial
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_celestial }
+				}
+			}
+		}
+		localization_key = celestial_icon_concept
+	}
+	text = { # Mandala
+		trigger = {
+			trigger_if = {
+				limit = { is_alive = no }
+				has_government = mandala_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_mandala
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_mandala }
+				}
+			}
+		}
+		localization_key = mandala_icon_concept
+	}
+	text = { # Maritime Tribal
+		trigger = {
+			trigger_if = {
+				limit = { is_alive = no }
+				has_government = wanua_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_wanua
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_wanua }
+				}
+			}
+		}
+		localization_key = wanua_icon_concept
+	}
+	text = { # Meritocratic
+		trigger = {
+			trigger_if = {
+				limit = { is_alive = no }
+				has_government = meritocratic_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_meritocratic
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_meritocratic }
+				}
+			}
+		}
+		localization_key = meritocratic_icon_concept
+	}
+	text = { # Tribal
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = tribal_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_tribal_excluding_wanua
+				}
+				trigger_else = {
+					liege ?= { 
+						government_has_flag = government_is_tribal_excluding_wanua
+					}
+				}
+			}
+		}
+		localization_key = tribal_icon_concept
+	}
+	text = { # IQTA MOD: Iqta (carries the clan flag, so it must be checked before Clan)
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = iqta_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_iqta
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_iqta }
+				}
+			}
+		}
+		localization_key = iqta_icon_concept
+	}
+	text = { # Clan
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = clan_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_clan
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_clan }
+				}
+			}
+		}
+		localization_key = clan_icon_concept
+	}
+	text = { # Japanese Admin
+		trigger = {
+			trigger_if = {
+				limit = { is_alive = no }
+				has_government = japan_administrative_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					has_government = japan_administrative_government
+				}
+				trigger_else = {
+					liege ?= { has_government = japan_administrative_government }
+				}
+			}
+		}
+		localization_key = japan_administrative_icon_concept
+	}
+	text = { # Admin
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = administrative_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_administrative
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_administrative }
+				}
+			}
+		}
+		localization_key = administrative_icon_concept
+	}
+	text = { # Republic
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = republic_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_republic
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_republic }
+				}
+			}
+		}
+		localization_key = republic_icon_concept
+	}
+	text = { # Ecclesiastical
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = ecclesiastical_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_ecclesiastical
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_ecclesiastical }
+				}
+			}
+		}
+		localization_key = ecclesiastical_icon_concept
+	}
+	text = { # Theocracy
+		trigger = {
+			trigger_if = {
+				limit = {
+					is_alive = no
+				}
+				has_government = theocracy_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					government_has_flag = government_is_theocracy
+				}
+				trigger_else = {
+					liege ?= { government_has_flag = government_is_theocracy }
+				}
+			}
+		}
+		localization_key = theocracy_icon_concept
+	}
+	text = { # Japanese Feudal
+		trigger = {
+			trigger_if = {
+				limit = { is_alive = no }
+				has_government = japan_feudal_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					has_government = japan_feudal_government
+				}
+				trigger_else = {
+					liege ?= { has_government = japan_feudal_government }
+				}
+			}
+		}
+		localization_key = japan_feudal_icon_concept
+	}
+	text = { # Steppe Admin
+		trigger = {
+			trigger_if = {
+				limit = { is_alive = no }
+				has_government = steppe_admin_government
+			}
+			trigger_else = {
+				trigger_if = {
+					limit = { is_ruler = yes }
+					has_government = steppe_admin_government
+				}
+				trigger_else = {
+					liege ?= { has_government = steppe_admin_government }
+				}
+			}
+		}
+		localization_key = steppe_admin_icon_concept
+	}
+	text = { # Feudal
+		trigger = { always = no }
+		localization_key = feudal_icon_concept
+		fallback = yes
+	}
+}
+
+GetGovernmentTypeIcon = {
+	type = government_type
+
+	text = { # Military Order
+		trigger = {
+			government_type_has_flag = government_is_holy_order
+		}
+		localization_key = holy_order_icon_concept
+	}
+	text = { # Mercenary
+		trigger = {
+			government_type_has_flag = government_is_mercenary
+		}
+		localization_key = mercenary_icon_concept
+	}
+	text = { # Adventurer
+		trigger = {
+			government_type_has_flag = government_is_landless_adventurer
+		}
+		localization_key = adventurer_icon_concept
+	}
+	text = { # Nomad
+		trigger = {
+			government_type_has_flag = government_is_nomadic
+		}
+		localization_key = nomadic_icon_concept
+	}
+	text = { # Herder
+		trigger = {
+			government_type_has_flag = government_is_herder
+		}
+		localization_key = herder_icon_concept
+	}
+	text = { # Celestial
+		trigger = {
+			government_type_has_flag = government_is_celestial
+		}
+		localization_key = celestial_icon_concept
+	}
+	text = { # Mandala
+		trigger = {
+			government_type_has_flag = government_is_mandala
+		}
+		localization_key = mandala_icon_concept
+	}
+	text = { # Maritime Tribal
+		trigger = {
+			government_type_has_flag = government_is_wanua
+		}
+		localization_key = wanua_icon_concept
+	}
+	text = { # Meritocratic
+		trigger = {
+			government_type_has_flag = government_is_meritocratic
+		}
+		localization_key = meritocratic_icon_concept
+	}
+	text = { # Tribal
+		trigger = {
+			government_type_has_flag = government_is_tribal_excluding_wanua
+		}
+		localization_key = tribal_icon_concept
+	}
+	text = { # IQTA MOD: Iqta
+		trigger = {
+			government_type_has_flag = government_is_iqta
+		}
+		localization_key = iqta_icon_concept
+	}
+	text = { # Clan
+		trigger = {
+			government_type_has_flag = government_is_clan
+		}
+		localization_key = clan_icon_concept
+	}
+	text = { # Japanese Admin
+		trigger = {
+			government_type_has_flag = government_is_japan_administrative
+		}
+		localization_key = japan_administrative_icon_concept
+	}
+	text = { # Admin
+		trigger = {
+			government_type_has_flag = government_is_administrative
+		}
+		localization_key = administrative_icon_concept
+	}
+	text = { # Republic
+		trigger = {
+			government_type_has_flag = government_is_republic
+		}
+		localization_key = republic_icon_concept
+	}
+	text = { # Ecclesiastical
+		trigger = {
+			government_type_has_flag = government_is_ecclesiastical
+		}
+		localization_key = ecclesiastical_icon_concept
+	}
+	text = { # Theocracy
+		trigger = {
+			government_type_has_flag = government_is_theocracy
+		}
+		localization_key = theocracy_icon_concept
+	}
+	text = { # Japanese Feudal
+		trigger = {
+			government_type_has_flag = government_is_japan_feudal
+		}
+		localization_key = japan_feudal_icon_concept
+	}
+	text = { # Steppe Admin
+		trigger = {
+			government_type_has_flag = government_is_steppe_admin
+		}
+		localization_key = steppe_admin_icon_concept
+	}
+	text = { # Feudal
+		trigger = { always = no }
+		localization_key = feudal_icon_concept
+		fallback = yes
+	}
+}

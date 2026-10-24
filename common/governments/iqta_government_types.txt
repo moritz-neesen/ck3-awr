@@ -1,0 +1,166 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+# IQTA MOD: Iqta, the administrative government that Muslim, Arabic, Iranian and Turkic rulers of kingdom rank and above
+# adopt instead of Byzantine Administrative (convert_to_administrative_decision, or at game start).
+# Vanilla Clan is untouched: an Iqta ruler who falls below kingdom rank becomes Clan again (vanilla admin_change_government_effect),
+# and Clan vassals keep their government under an Iqta ruler, without the administrative tax/levy penalty.
+# - Administrative mechanic: governors, appointment, influence, noble families, estates, treasury, title men-at-arms
+# - Clan character: house unity, Vizier, clan unity succession for the ruler (government_is_clan flag)
+# - Vanilla Byzantine administrations, and vanilla Clan tax jurisdictions for Clan vassals and governors alike
+# - No State Faith, no Eparch (both follow government_is_administrative, which Iqta does not carry)
+iqta_government = {
+	government_rules = {
+		create_cadet_branches = yes
+		rulers_should_have_dynasty = yes
+		legitimacy = yes
+		dynasty_named_realms = yes
+		always_use_patronym = yes
+		allow_accolades = yes
+
+		# Administrative rules (no state_faith on purpose)
+		landless_playable = yes
+		use_as_base_on_landed = yes
+		use_as_base_on_rank_up = yes
+		allow_as_base_for_baronies = no
+		sticky_government = yes
+		house_aspirations = yes
+		noble_families = yes
+		admin_allows_holding_multiple_primary_tier_titles = yes
+		treasury = yes
+		treasury_vassal_development = yes
+		replace_gold_cost_by_treasury = yes
+	}
+
+	royal_court = any
+	blocked_subject_courts = { iqta_government meritocratic_government celestial_government japan_administrative_government administrative_government steppe_admin_government }
+
+	domicile_type = estate
+	main_administrative_tier = duchy
+	min_appointment_tier = duchy
+	minimum_provincial_maa_tier = duchy
+
+	primary_holding = castle_holding
+	valid_holdings = { city_holding temple_citadel_holding }
+	required_county_holdings = { castle_holding city_holding church_holding }
+
+	house_unity = clan_house_unity
+
+	vassal_contract_group = iqta_admin_vassal # IQTA MOD: Diwan provinces (Balanced, Metropolitan, Military, Frontier, Princely, Naval)
+	tax_slot_type = clan_tax_slot # vanilla Clan tax jurisdictions, for Clan vassals and governors alike
+
+	can_get_government = {
+		#The LAAMP Construct Holding decision
+		trigger_if = {
+			limit = {
+				has_variable = {
+					name = city_construction_is_temple_citadel
+					name = city_construction_is_castle
+				}
+			}
+			always = no
+		}
+	}
+
+	# Same as vanilla Administrative, but no vassal limit bonus and no penalty on Clan vassals (Clan houses and governors complement each other)
+	character_modifier = {
+		levy_size = -0.5
+		feudal_government_tax_contribution_mult = -0.5
+		feudal_government_levy_contribution_mult = -0.5
+		men_at_arms_cap = -2
+		men_at_arms_limit = -2
+		knight_limit = -5
+		# IQTA MOD: no vassal_limit = 100 (vanilla Administrative): Diwan has the Clan vassal limit (rank only)
+		accolades = -1
+		title_creation_cost_mult = -0.5
+		mercenary_hire_cost_mult = 2
+		men_at_arms_maintenance = 0.5
+
+		# Vassals get Treasury income that is this percentage less than their taxes to their liege
+		monthly_treasury_from_liege_mult = -0.15
+	}
+
+	top_liege_character_modifier = {
+		# 85% of vassal income goes to the treasury, the rest to the ruler's gold (as vanilla Administrative)
+		monthly_treasury_from_vassals = 0.85
+		men_at_arms_maintenance = 1.5
+		men_at_arms_recruitment_cost = 1
+	}
+
+	ai = {
+		use_legends = yes
+	}
+
+	opinion_of_liege = {
+		scope:vassal = {
+			if = {
+				limit = {
+					is_powerful_vassal = yes
+					NOT = {
+						is_allied_to = scope:liege
+					}
+				}
+				value = clan_powerful_vassal_no_alliance_opinion_penalty_value
+			}
+		}
+	}
+	opinion_of_liege_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					scope:vassal = {
+						NOT = {
+							is_allied_to = scope:liege
+						}
+						is_powerful_vassal = yes
+					}
+				}
+				desc = "GOVERNMENT_CLAN_NOT_ALLIED_POWERFUL"
+			}
+		}
+	}
+
+	# Use flags instead of has_government for moddability if possible (i.e., wherever not visible to the player).
+	flags = {
+		# Clan
+		government_is_clan
+		government_has_tax_slot
+		may_appoint_viziers
+		government_is_settled
+		government_uses_domain_limit
+
+		# Administrative systems (functional flags, as Celestial uses them)
+		government_has_influence
+		government_has_treasury
+		government_has_powerful_families
+		government_uses_administrative_house_aspirations
+		government_has_estate
+		government_has_title_men_at_arms
+		government_uses_domicile_but_not_adventurer
+		government_uses_diwan_authority # Diwan Authority (common/law_groups/iqta_law_groups.txt) in place of Administrative Authority
+		government_uses_salary_budget
+		government_uses_military_budget
+		government_uses_admin_province_obligations # lets the AI liege change administrations (ai_only_liege_modify_vassal_contract_admin_province_interaction)
+
+		# Iqta marker for mod script
+		government_is_iqta
+	}
+
+	mechanic_type = administrative
+
+	possible_grant_vassal_governments = { theocracy_government ecclesiastical_government }
+
+	# Grant candidate for nomads and herders who want to settle
+	grant_vassal_ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				pam_nomad_grant_settled_government_trigger = yes
+				faith = { religion = religion:islam_religion }
+			}
+			add = 10
+		}
+	}
+
+	color = hsv{ 0.40 0.95 0.30 } # darker green than Clan
+	realm_mask_offset = { 0.0 0.03 }
+	realm_mask_scale = { 1 1 }
+}

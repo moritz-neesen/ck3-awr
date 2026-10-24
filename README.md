@@ -1,4 +1,4 @@
-# Alle Wege führen nach Rom
+﻿# Alle Wege führen nach Rom
 
 CK3-Mod für unsere Multiplayer-Runde. Start am 15.09.1066, sechs Spieler,
 ein Ziel: Rom. Jeder Spieler hat eine Kette von Kapiteln (Decisions), das
@@ -72,3 +72,7 @@ gehört nicht ins Repo (siehe `.gitignore`), weil der Pfad bei jedem anders ist.
 - Möglichst keine ganzen Vanilla-Dateien kopieren. Jede Kopie blockiert
   künftige Paradox-Änderungen. Wenn doch: im Dateikopf vermerken, woher.
 - Workshop-Upload ohne `.git`.
+
+## Enthaltene Mods
+
+- **Diwan: Realms of Governors and Clans** von Hobo Sapien (Steam Workshop 3822970988, v1.0.0). Mit Einzelüberschreibungen und deutscher Übersetzung eingebaut, siehe `docs/diwan_merge.md`. Das Original nicht zusätzlich laden.

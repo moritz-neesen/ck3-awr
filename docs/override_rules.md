@@ -172,6 +172,10 @@ A copy that is not updated keeps the old vanilla behaviour without any error.
 | `common/decisions/dlc_decisions/mpo/zz_awr_mpo_decisions.txt` | `mpo_gok_world_conquest_decision` ("Reform the Great Khaganate") | LIOS, full copy, one `# AWR` line sets `global_var:awr_gok_reformed` | no, test needed |
 | `common/decisions/zz_awr_middle_europe_decisions.txt` | `establish_the_electorate_of_saxony_decision` ("Establish the Electorate of Saxony", disabled in vanilla) | LIOS, full copy of the Anno 1066 version, two `# AWR` lines (own loc key, `awr_saxony_elector_effect`) | no, test needed |
 | `common/script_values/zz_awr_spymaster_values.txt` | `spymaster_find_secrets_secret_discovery_chance` | LIOS, full copy, `# AWR` block: +15 with `awr_digging_for_dirt_modifier` | no, test needed |
+| `common/*/zz_awr_diwan_*.txt` (19 files) | Diwan: changed objects of 19 vanilla files (see `docs/diwan_merge.md`) | LIOS, single objects instead of the full-file copies of the original mod | no, test needed |
+| `events/awr_diwan_event_overrides.txt` | Diwan: `petition_liege.0101`, `.9000`, `.9001`, `diarchy.1201` | `id_override_priority = 1`; file-local scripted effects/triggers of `diarchy_events.txt` copied | no, test needed |
+| `gui/00_awr_diwan_types.gui` | Diwan: type `hbox_vassal_contract_button` (`gui/shared/lists.gui`) | FIOS, own `types` block | no, test needed |
+| `gui/interaction_modify_vassal_window.gui` | Diwan: vassal contract window | **full file** (a window can only be replaced as a whole) | no, test needed |
 | `history/titles/awr_titles.txt` | `c_napoli` holder | Date merge, 1053.1.2 (vanilla 1053.1.1) | yes, in game |
 | `history/provinces/awr_provinces.txt` | Province 2690 (Wied) holding | Date merge | yes, in game |
 | `history/characters/awr_vanilla_character_patches.txt` | Characters 7060, 7757, 41706, 1740 (health 7) | `history_override_priority = 1`, base attributes and birth entry copied | **no, test needed** |

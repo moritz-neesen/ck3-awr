@@ -1,0 +1,1014 @@
+﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
+# Einzelüberschreibung (LIOS): nur die von Diwan geänderten Objekte aus Vanilla common/character_interactions/00_diarch_interactions.txt
+# Vanilla-Stand 1.20.1.1. Nach Spiel-Updates mit der neuen Vanilla-Datei vergleichen.
+
+# Datei-lokale Konstanten aus der Vanilla-Datei (in einer anderen Datei nicht sichtbar)
+@ai_skill_diff_lower_threshold = 2
+@ai_skill_diff_upper_threshold = 8
+
+diarch_adjust_bureaucracy_interaction = {
+	category = interaction_category_diarch
+	diarch_interaction = yes
+	interface_priority = 9
+	notification_text = {
+		first_valid = {
+			# Decentralise.
+			triggered_desc = {
+				trigger = { scope:decrease_centralisation = yes }
+				desc = DIARCH_ADJUST_BUREAUCRACY_PROPOSAL.DECENTRALISE
+			}
+			# Centralise.
+			desc = DIARCH_ADJUST_BUREAUCRACY_PROPOSAL.CENTRALISE
+		}
+	}
+	icon = icon_contract_modification_single
+
+	desc = diarch_adjust_bureaucracy_interaction_desc
+
+	popup_on_receive = yes
+	pause_on_receive = yes
+
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_diarch = yes
+			# Loyal diarchs don't engage in skullduggery.
+			diarch_loyalty < diarch_loyalty_visibly_loyal_threshold
+			# You also need prestige left over afterwards to use other interactions, so make sure the AI doesn't bankrupt itself on this.
+			prestige >= {
+				value = liege.increase_crown_authority_prestige_cost
+				multiply = subsidised_liege_authority_discount_value
+				add = major_prestige_value
+			}
+		}
+		liege_has_co_emperorship_trigger = yes
+		liege ?= { has_diarchy_parameter = unlock_adjust_imperial_bureaucracy_interaction }
+		is_diarch_of_target = liege
+		# If you're not in a diarchy, we don't care.
+		exists = liege
+	}
+
+	is_shown = {
+		# The obvious.
+		scope:actor != scope:recipient
+		# Same sub-realm only.
+		OR = {
+			scope:actor.liege ?= scope:recipient
+			scope:recipient = {
+				any_liege_or_above = { this = scope:actor.liege }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		# Make sure scope:recipient is the liege.
+		custom_tooltip = {
+			text = custom_description.tt.must_target_liege
+			scope:recipient = scope:actor.liege
+		}
+		# Diarch must be able to act.
+		diarch_cannot_be_disabled_trigger = { DIARCH = scope:actor }
+		# Diarchs must have unlocked the appropriate power.
+		scope:actor.liege = { has_diarchy_active_parameter = unlock_adjust_imperial_bureaucracy_interaction }
+		# And the liege can't have the max level of authority.
+		custom_tooltip = {
+			text = diarch_subsidise_crown_authority_interaction.tt.liege_cannot_have_max_authority
+			scope:recipient = {
+				NOT = { has_realm_law_flag = max_authority_level }
+			}
+		}
+		# Cannot be at war with your liege.
+		NOT = {
+			scope:actor = { is_at_war_with = scope:actor.liege }
+		}
+	}
+
+	# Co-emperors can't keep doing this in quick succession.
+	cooldown = { years = 10 }
+
+	cost = {
+		prestige = {
+			value = scope:recipient.increase_crown_authority_prestige_cost
+			if = {
+				limit = { scope:increase_centralisation = yes }
+				multiply = subsidised_liege_authority_discount_value
+			}
+			else = { multiply = lowered_liege_authority_discount_value }
+		}
+	}
+
+	# Increase IB
+	send_option = {
+		flag = increase_centralisation
+		is_valid = {
+			scope:recipient = {
+				NOT = { has_realm_law = imperial_bureaucracy_3 }
+				NOT = { has_realm_law = diwan_authority_3 } # IQTA MOD
+			}
+		}
+		localization = increase_centralisation_name
+		current_description = increase_centralisation
+		starts_enabled = { always = yes }
+	}
+	# Decrease IB
+	## The AI doesn't use this.
+	send_option = {
+		flag = decrease_centralisation
+		is_valid = {
+			scope:recipient = {
+				NOT = { has_realm_law = imperial_bureaucracy_0 }
+				NOT = { has_realm_law = diwan_authority_0 } # IQTA MOD
+			}
+		}
+		localization = decrease_centralisation_name
+		current_description = decrease_centralisation
+	}
+
+	on_send = {
+		# Tell the AI to set their only send option.
+		if = {
+			limit = {
+				scope:actor = { is_ai = yes }
+			}
+			save_scope_value_as = {
+				name = increase_centralisation
+				value = yes
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = diarch_subsidise_crown_authority_interaction.tt.accepted
+				left_icon = scope:recipient
+				scope:recipient = {
+					# Try to change authority.
+					if = {
+						limit = { scope:increase_centralisation = yes }
+						change_authority_effect = { CHANGE = 1 }
+						# No one blames the liege for this.
+						add_character_modifier = {
+							modifier = liege_authority_boost_has_scapegoat_modifier
+							years = 10
+						}
+					}
+					else = { change_authority_effect = { CHANGE = -1 } }
+				}
+				# Aaaaand everyone knows what you did.
+				## For good.
+				if = {
+					limit = { scope:increase_centralisation = yes }
+					change_strife_opinion = massive_strife_gain
+				}
+				## Or for ill.
+				else = { change_strife_opinion = massive_strife_loss }
+			}
+		}
+	}
+
+	on_decline = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = diarch_subsidise_crown_authority_interaction.tt.declined
+				left_icon = scope:recipient
+				add_opinion = {
+					target = scope:recipient
+					modifier = refusal_opinion
+					opinion = -20
+				}
+			}
+		}
+	}
+
+	ai_accept = {
+		base = -25
+
+		# Opinion Factor
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+		# Your level of influence.
+		## Impotent
+		modifier = {
+			add = -10
+			desc = AI_OPINION_INFLUENCE_LEVEL_IMPOTENT
+			scope:actor.influence_level = 0
+		}
+		## Influential
+		### Would be zero, so it wouldn't appear.
+		## Persuasive
+		modifier = {
+			add = 10
+			desc = AI_OPINION_INFLUENCE_LEVEL_PERSUASIVE
+			scope:actor.influence_level = 2
+		}
+		## Controlling
+		modifier = {
+			add = 20
+			desc = AI_OPINION_INFLUENCE_LEVEL_CONTROLLING
+			scope:actor.influence_level = 3
+		}
+		## Authoritative
+		modifier = {
+			add = 30
+			desc = AI_OPINION_INFLUENCE_LEVEL_AUTHORITATIVE
+			scope:actor.influence_level = 4
+		}
+		## Imperious
+		modifier = {
+			add = 40
+			desc = AI_OPINION_INFLUENCE_LEVEL_IMPERIOUS
+			scope:actor.influence_level = 5
+		}
+		# Traits.
+		## --- Arrogant
+		modifier = {
+			add = -30
+			desc = ai_acceptance_trait_arrogant
+			scope:recipient = { has_trait = arrogant }
+		}
+		## --- Ambitious
+		modifier = {
+			add = -30
+			desc = ai_acceptance_trait_ambitious
+			scope:recipient = { has_trait = ambitious }
+		}
+		## --- Stubborn
+		modifier = {
+			add = -30
+			desc = ai_acceptance_trait_stubborn
+			scope:recipient = { has_trait = stubborn }
+		}
+		## -- Paranoid
+		modifier = {
+			add = -20
+			desc = ai_acceptance_trait_paranoid
+			scope:recipient = { has_trait = paranoid }
+		}
+		## + Craven
+		modifier = {
+			add = 10
+			desc = ai_acceptance_trait_craven
+			scope:recipient = { has_trait = craven }
+		}
+		## ++ Trusting
+		modifier = {
+			add = 20
+			desc = ai_acceptance_trait_trusting
+			scope:recipient = { has_trait = trusting }
+		}
+		## ++ Fickle
+		modifier = {
+			add = 20
+			desc = ai_acceptance_trait_fickle
+			scope:recipient = { has_trait = fickle }
+		}
+		## +++ Content
+		modifier = {
+			add = 30
+			desc = ai_acceptance_trait_content
+			scope:recipient = { has_trait = content }
+		}
+		## +++ Humble
+		modifier = {
+			add = 30
+			desc = ai_acceptance_trait_humble
+			scope:recipient = { has_trait = humble }
+		}
+		# Factor for personality.
+		ai_value_modifier = {
+			who = scope:recipient
+			# The meeker they are, the more they'll go along with your wishes.
+			ai_boldness = {
+				if = {
+					limit = {
+						scope:recipient = {
+							NOT = { ai_boldness = 0 }
+						}
+					}
+					value = -1
+				}
+			}
+			# And the lazier.
+			ai_energy = {
+				if = {
+					limit = {
+						scope:recipient = { ai_energy > 0 }
+					}
+					value = 0.5
+				}
+			}
+		}
+	}
+
+	auto_accept = {
+		custom_description = {
+			text = auto_accept_interaction_ai
+			object = scope:recipient
+			scope:recipient = {
+				is_ai = yes
+				scope:increase_centralisation = yes
+			}
+		}
+	}
+
+	# AI
+	ai_targets = { ai_recipients = liege }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 0
+		empire = 24
+		hegemony = 24
+	}
+
+	ai_will_do = {
+		base = 0
+
+		# Government situation.
+		## Does your liege's gubermint allow you to bully people and take their stuff? No? Then you want to take this interaction; anyone who wouldn't has been pre-filtered.
+		modifier = {
+			add = 1000
+			liege = {
+				NOR = {
+					has_realm_law_flag = title_revocation_allowed
+					has_realm_law_flag = vassal_retraction_allowed
+				}
+			}
+		}
+		# Otherwise, there's just a slight constant chance based on energy.
+		ai_value_modifier = {
+			ai_energy = 2
+			# Assuming you're the heir, as otherwise...
+			trigger = { liege.player_heir ?= root }
+		}
+	}
+}
+
+diarch_syphon_treasury_interaction = {
+	category = interaction_category_diarch
+	diarch_interaction = yes
+	icon = icon_gold
+	common_interaction = yes
+
+	desc = diarch_syphon_treasury_interaction_desc
+
+
+	interface_priority = 60
+
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_diarch = yes
+			# Honest and generous characters never embezzle.
+			NOR = {
+				has_trait = generous
+				has_trait = honest
+			}
+			# Loyal diarchs don't engage in skullduggery.
+			diarch_loyalty < diarch_loyalty_visibly_loyal_threshold
+		}
+		liege ?= { has_diarchy_parameter = unlock_syphon_treasury_interaction }
+		# If you're not in a diarchy, we don't care.
+		OR = {
+			is_designated_diarch = yes
+			AND = {
+				is_diarch_of_target = liege
+				exists = liege
+			}
+		}
+	}
+
+	is_shown = {
+		# The obvious.
+		scope:actor != scope:recipient
+		# Make sure scope:recipient is suitable.
+		scope:recipient = {
+			OR = {
+				# We only target the liege...
+				this = scope:actor.liege
+				# ... but we want to see it for peer-vassals and such.
+				any_liege_or_above = { this = scope:actor.liege }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		# Make sure scope:recipient is the liege.
+		custom_tooltip = {
+			text = custom_description.tt.must_target_liege
+			scope:recipient = scope:actor.liege
+		}
+		# Diarch must be able to act.
+		diarch_cannot_be_disabled_trigger = { DIARCH = scope:actor }
+		# If scope:actor's stewardship is too crap, then we need to make sure they haven't somehow managed to riddle scope:recipient's lands with negative modifiers already.
+		trigger_if = {
+			limit = { scope:actor.stewardship < syphon_treasury_stewardship_medium }
+			custom_tooltip = {
+				text = diarch_syphon_treasury_interaction.tt.not_enough_marks_or_stewardship
+				scope:recipient = {
+					any_held_county = { diarch_syphon_treasury_embezzlement_modifiers_trigger = no }
+				}
+			}
+		}
+		# Must be in an actual diarchy — we show most interactions greyed out for designated diarchs.
+		custom_tooltip = {
+			text = diarch_interactions.tt.you_must_be_in_a_regency_to_access
+			scope:actor = { is_diarch = yes }
+		}
+		# And, relatedly, there's some checks that we don't show you unless you *are* already in a diarchy.
+		trigger_if = {
+			limit = {
+				scope:actor = { is_diarch = yes }
+			}
+			# Diarchs must have unlocked the appropriate power.
+			scope:actor.liege = { has_diarchy_active_parameter = unlock_syphon_treasury_interaction }
+		}
+		# Must have selected an amount to embezzle.
+		trigger_if = {
+			# AI won't exploit and need this exception, as they don't actually open the windows, so they'll be blocked from taking the interaction otherwise.
+			limit = {
+				scope:actor = { is_ai = no }
+			}
+				custom_tooltip = {
+				text = diarch_interactions.tt.must_embezzle_something
+				OR = {
+					scope:diarch_syphon_treasury_sum_small = yes
+					scope:diarch_syphon_treasury_sum_medium = yes
+					scope:diarch_syphon_treasury_sum_large = yes
+					scope:diarch_syphon_treasury_sum_huge = yes
+				}
+			}
+		}
+		# Cannot be at war with your liege.
+		NOT = {
+			scope:actor = { is_at_war_with = scope:actor.liege }
+		}
+	}
+
+	can_send = {
+		scope:actor = {
+			custom_description = {
+				text = "character_interactions_hostile_actions_disabled_delay"
+				NOT = { has_character_flag = flag_hostile_actions_disabled_delay }
+			}
+		}
+	}
+
+	cooldown = { years = 3 }
+
+	# Attempt Methods
+	send_options_exclusive = yes
+	## Steal a small sum.
+	### Bonus to scope:actor.
+	send_option = {
+		flag = diarch_syphon_treasury_sum_small
+		# We're doing gross overrides here so that we don't need to relocalise some perfectly good stuff.
+		localization = diarch_syphon_treasury_sum_small_name
+		current_description = diarch_syphon_treasury_sum_small
+	}
+	## Steal a moderate sum.
+	### No bonus, no malus.
+	send_option = {
+		flag = diarch_syphon_treasury_sum_medium
+		# We're doing gross overrides here so that we don't need to relocalise some perfectly good stuff.
+		localization = diarch_syphon_treasury_sum_medium_name
+		current_description = diarch_syphon_treasury_sum_medium
+		starts_enabled = { always = yes }
+	}
+	## Steal a large sum.
+	### Malus to scope:actor
+	send_option = {
+		flag = diarch_syphon_treasury_sum_large
+		# We're doing gross overrides here so that we don't need to relocalise some perfectly good stuff.
+		localization = diarch_syphon_treasury_sum_large_name
+		current_description = diarch_syphon_treasury_sum_large
+	}
+	## Steal a _huge_sum.
+	### _Huge_ malus to scope:actor.
+	send_option = {
+		flag = diarch_syphon_treasury_sum_huge
+		# We're doing gross overrides here so that we don't need to relocalise some perfectly good stuff.
+		localization = diarch_syphon_treasury_sum_huge_name
+		current_description = diarch_syphon_treasury_sum_huge
+	}
+
+	on_send = {
+		# Did a landless diarch send this?
+		log_diarch_send_interaction_as_variable_effect = { INTERACTION = embezzle }
+	}
+
+	on_accept = {
+		# Time for a skill duel!
+		scope:actor = {
+			duel = {
+				skill = stewardship
+				value = syphon_treasury_duel_target_value
+				# Victory! Gold for scope:actor, maluses for the liege.
+				50 = {
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = 3.5
+						min = -49
+					}
+					# Bonus for smaller amounts.
+					modifier = {
+						add = 25
+						always = scope:diarch_syphon_treasury_sum_small
+					}
+					# You always have some kind of a chance.
+					min = 10
+					desc = diarch_syphon_treasury_interaction.tt.success
+					# Inform scope:actor what type of embezzlement they'll be pursuing.
+					## Very high stewardship characters syphon development growth from a few counties.
+					if = {
+						limit = {
+							stewardship >= syphon_treasury_stewardship_very_high
+							NOT = { government_has_flag = government_is_nomadic }
+						}
+						custom_tooltip = diarch_syphon_treasury_interaction.tt.success.syphon_development_growth
+					}
+					## Alternatively, herd for nomadic rulers
+					else_if = {
+						limit = {
+							stewardship >= syphon_treasury_stewardship_very_high
+							government_has_flag = government_is_nomadic
+						}
+						custom_tooltip = diarch_syphon_treasury_interaction.tt.success.syphon_herd
+					}
+					## High stewardship characters syphon some control from various counties.
+					else_if = {
+						limit = { stewardship >= syphon_treasury_stewardship_high }
+						custom_tooltip = diarch_syphon_treasury_interaction.tt.success.syphon_control_several_counties
+					}
+					## Medium stewardship characters syphon lots of control from one county.
+					else_if = {
+						limit = { stewardship >= syphon_treasury_stewardship_medium }
+						custom_tooltip = diarch_syphon_treasury_interaction.tt.success.syphon_control_county
+					}
+					## Low stewardship characters apply county modifiers.
+					else = { custom_tooltip = diarch_syphon_treasury_interaction.tt.success.apply_county_modifier }
+					# Now we sort the actual effects.
+					## A nice toast to tell us about our new gold.
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = diarch_syphon_treasury_interaction.tt.success
+						left_icon = scope:recipient
+						# Transfer gold.
+						## Small amount.
+						if = {
+							limit = { always = scope:diarch_syphon_treasury_sum_small }
+							give_or_update_embezzler_secret_effect = {
+								TARGET = scope:recipient
+								STAKE = syphon_treasury_gold_gain_low
+							}
+							iqta_syphon_payout_effect = { SUM = syphon_treasury_gold_gain_low } # IQTA MOD
+						}
+						## Medium amount.
+						else_if = {
+							limit = { always = scope:diarch_syphon_treasury_sum_medium }
+							give_or_update_embezzler_secret_effect = {
+								TARGET = scope:recipient
+								STAKE = syphon_treasury_gold_gain_medium
+							}
+							iqta_syphon_payout_effect = { SUM = syphon_treasury_gold_gain_medium } # IQTA MOD
+						}
+						## Large amount.
+						else_if = {
+							limit = { always = scope:diarch_syphon_treasury_sum_large }
+							give_or_update_embezzler_secret_effect = {
+								TARGET = scope:recipient
+								STAKE = syphon_treasury_gold_gain_high
+							}
+							iqta_syphon_payout_effect = { SUM = syphon_treasury_gold_gain_high } # IQTA MOD
+						}
+						## Huge amount.
+						else_if = {
+							limit = { always = scope:diarch_syphon_treasury_sum_huge }
+							give_or_update_embezzler_secret_effect = {
+								TARGET = scope:recipient
+								STAKE = syphon_treasury_gold_gain_very_high
+							}
+							iqta_syphon_payout_effect = { SUM = syphon_treasury_gold_gain_very_high } # IQTA MOD
+						}
+					}
+					## Plus the maluses for the liege.
+					scope:recipient = {
+						# Very high stewardship characters syphon development growth from a few counties.
+						if = {
+							limit = { scope:actor.stewardship >= syphon_treasury_stewardship_very_high }
+							# Gold transfer was...
+							## Very high.
+							if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_huge }
+								diarch_syphon_treasury_interaction_syphon_development_growth_effect = { LOSS = massive_development_progress_loss }
+							}
+							## High.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_large }
+								diarch_syphon_treasury_interaction_syphon_development_growth_effect = { LOSS = major_development_progress_loss }
+							}
+							## Medium.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_medium }
+								diarch_syphon_treasury_interaction_syphon_development_growth_effect = { LOSS = medium_development_progress_loss }
+							}
+							## Low.
+							else = {
+								diarch_syphon_treasury_interaction_syphon_development_growth_effect = { LOSS = minor_development_progress_loss }
+							}
+						}
+						# Alternatively, for nomadic rulers, we steal some herd
+						else_if = {
+							limit = { scope:actor.stewardship >= syphon_treasury_stewardship_very_high government_has_flag = government_is_nomadic }
+							# Gold transfer was...
+							## Very high.
+							if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_huge }
+								scope:recipient = {
+									domicile ?= { change_herd = monumental_herd_loss }
+								}
+							}
+							## High.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_large }
+								scope:recipient = {
+									domicile ?= { change_herd = massive_herd_loss }
+								}
+							}
+							## Medium.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_medium }
+								scope:recipient = {
+									domicile ?= { change_herd = major_herd_loss }
+								}
+							}
+							## Low.
+							else = {
+								scope:recipient = {
+									domicile ?= { change_herd = medium_herd_loss }
+								}
+							}
+						}
+						# High stewardship characters syphon some control from various counties.
+						else_if = {
+							limit = { scope:actor.stewardship >= syphon_treasury_stewardship_high }
+							# Gold transfer was...
+							## Very high.
+							if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_huge }
+								diarch_syphon_treasury_interaction_syphon_control_effect = { LOSS = monumental_county_control_loss }
+							}
+							## High.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_large }
+								diarch_syphon_treasury_interaction_syphon_control_effect = { LOSS = extreme_county_control_loss }
+							}
+							## Medium.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_medium }
+								diarch_syphon_treasury_interaction_syphon_control_effect = { LOSS = major_county_control_loss }
+							}
+							## Low.
+							else = {
+								diarch_syphon_treasury_interaction_syphon_control_effect = { LOSS = medium_county_control_loss }
+							}
+						}
+						# Medium stewardship characters syphon lots of control from one county.
+						else_if = {
+							limit = { scope:actor.stewardship >= syphon_treasury_stewardship_medium }
+							# Gold transfer was...
+							## Very high.
+							if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_huge }
+								random_held_county = {
+									# Try to prefer against the capital, as that's more noticeable.
+									limit = {
+										this != scope:recipient.capital_county
+									}
+									alternative_limit = { always = yes }
+									change_county_control = monumental_county_control_loss
+								}
+							}
+							## High.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_large }
+								random_held_county = {
+									# Try to prefer against the capital, as that's more noticeable.
+									limit = {
+										this != scope:recipient.capital_county
+									}
+									alternative_limit = { always = yes }
+									change_county_control = extreme_county_control_loss
+								}
+							}
+							## Medium.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_medium }
+								random_held_county = {
+									# Try to prefer against the capital, as that's more noticeable.
+									limit = {
+										this != scope:recipient.capital_county
+									}
+									alternative_limit = { always = yes }
+									change_county_control = major_county_control_loss
+								}
+							}
+							## Low.
+							else = {
+								random_held_county = {
+									# Try to prefer against the capital, as that's more noticeable.
+									limit = {
+										this != scope:recipient.capital_county
+									}
+									alternative_limit = { always = yes }
+									change_county_control = medium_county_control_loss
+								}
+							}
+						}
+						# Low stewardship characters apply county modifiers.
+						else = {
+							# Gold transfer was...
+							## Very high.
+							if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_huge }
+								random_held_county = {
+									# Try to prefer against the capital, as that's more noticeable.
+									limit = { diarch_syphon_treasury_embezzlement_modifiers_trigger = no }
+									add_county_modifier = {
+										modifier = syphon_treasury_massive_sum_modifier
+										years = 5
+									}
+								}
+							}
+							## High.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_large }
+								random_held_county = {
+									# Try to prefer against the capital, as that's more noticeable.
+									limit = { diarch_syphon_treasury_embezzlement_modifiers_trigger = no }
+									add_county_modifier = {
+										modifier = syphon_treasury_large_sum_modifier
+										years = 5
+									}
+								}
+							}
+							## Medium.
+							else_if = {
+								limit = { always = scope:diarch_syphon_treasury_sum_medium }
+								random_held_county = {
+									# Try to prefer against the capital, as that's more noticeable.
+									limit = { diarch_syphon_treasury_embezzlement_modifiers_trigger = no }
+									add_county_modifier = {
+										modifier = syphon_treasury_medium_sum_modifier
+										years = 5
+									}
+								}
+							}
+							## Low.
+							else = {
+								random_held_county = {
+									# Try to prefer against the capital, as that's more noticeable.
+									limit = { diarch_syphon_treasury_embezzlement_modifiers_trigger = no }
+									add_county_modifier = {
+										modifier = syphon_treasury_small_sum_modifier
+										years = 5
+									}
+								}
+							}
+						}
+					}
+				}
+				# Defeat! No gold, just strife & a crime opinion.
+				50 = {
+					compare_modifier = {
+						value = scope:duel_value
+						multiplier = -3.5
+						min = -49
+					}
+					# Malus for higher amounts.
+					modifier = {
+						add = 25
+						always = scope:diarch_syphon_treasury_sum_large
+					}
+					# Chungus malus for chungus higher amounts.
+					modifier = {
+						add = 100
+						always = scope:diarch_syphon_treasury_sum_huge
+					}
+					# You can always fail.
+					min = 20
+					desc = diarch_syphon_treasury_interaction.tt.failure.actor
+					send_interface_toast = {
+						type = event_toast_effect_bad
+						title = diarch_syphon_treasury_interaction.tt.failure.actor
+						left_icon = scope:recipient
+						show_as_tooltip = { diarch_syphon_treasury_interaction_caught_embezzling_effect = yes }
+					}
+					hidden_effect = {
+						scope:recipient = {
+							send_interface_toast = {
+								type = event_toast_effect_neutral
+								title = diarch_syphon_treasury_interaction.tt.failure.recipient
+								left_icon = scope:actor
+								diarch_syphon_treasury_interaction_caught_embezzling_effect = yes
+							}
+						}
+					}
+				}
+			}
+		}
+
+		# Debug logging.
+		debug_log = debug_log.syphon_treasury.attempt_made
+	}
+
+	auto_accept = yes
+
+	# AI
+	ai_targets = { ai_recipients = liege }
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 24
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	ai_will_do = {
+		# Embezzlement is serious, so you need actual reasons for it.
+		base = 0
+
+		# Additions.
+		## Weight for opinion.
+		opinion_modifier = {
+			opinion_target = scope:recipient
+			multiplier = -1
+		}
+		## Weight for personality.
+		ai_value_modifier = {
+			ai_boldness = 0.25
+			ai_greed = 1
+			ai_honor = -0.5
+		}
+		## Flag Management.
+		### The AI never goes for a huge sum, that's just there to tempt the player.
+		### We prefer a large sum if we've got a massive skill disparity.
+		modifier = {
+			add = 100
+			scope:diarch_syphon_treasury_sum_large = yes
+			stewardship_diff = {
+				target = scope:recipient
+				value >= @ai_skill_diff_upper_threshold
+			}
+		}
+		### But a moderate sum does well if we're more evenly matched.
+		modifier = {
+			add = 50
+			scope:diarch_syphon_treasury_sum_medium = yes
+			stewardship_diff = {
+				target = scope:recipient
+				value < @ai_skill_diff_upper_threshold
+			}
+			stewardship_diff = {
+				target = scope:recipient
+				value >= @ai_skill_diff_lower_threshold
+			}
+		}
+		### Aaaand otherwise we'll accept a small amount.
+		modifier = {
+			add = 25
+			scope:diarch_syphon_treasury_sum_small = yes
+			stewardship_diff = {
+				target = scope:recipient
+				value < @ai_skill_diff_lower_threshold
+			}
+		}
+		## Less likely in tribal societies with less bookwork to hide theft in.
+		modifier = {
+			add = -50
+			scope:recipient = { government_has_flag = government_is_tribal }
+		}
+		## Debt is a great motivator for theft.
+		### Is slightly in debt.
+		modifier = {
+			add = 10
+			debt_level = 1
+		}
+		### Is one year in debt.
+		modifier = {
+			add = 25
+			debt_level = 2
+		}
+		### Is two years in debt.
+		modifier = {
+			add = 40
+			debt_level = 3
+		}
+		### Is three years in debt.
+		modifier = {
+			add = 60
+			debt_level = 4
+		}
+		### Is four years in debt.
+		modifier = {
+			add = 100
+			debt_level = 5
+		}
+		### Is over five years in debt.
+		modifier = {
+			add = 200
+			debt_level >= 6
+		}
+		## Certain traits can affect likelihood directly.
+		### It's intentional that these don't sync up value-wise with their opposite traits.
+		### Honest/generous excluded because they're hard locked out of the interaction for the AI.
+		### +++ Greedy.
+		modifier = {
+			add = diarch_ai_desire_plus_3_value
+			has_trait = greedy
+		}
+		### ++ Deceitful.
+		modifier = {
+			add = diarch_ai_desire_plus_2_value
+			has_trait = deceitful
+		}
+		### + Arbitrary.
+		modifier = {
+			add = diarch_ai_desire_plus_1_value
+			has_trait = arbitrary
+		}
+		### -- Just.
+		modifier = {
+			add = diarch_ai_desire_minus_2_value
+			has_trait = just
+		}
+		## Skill considerations.
+		### Very low negative comparative stewardship.
+		modifier = {
+			add = -50
+			stewardship_diff = {
+				target = scope:recipient
+				value <= 10
+			}
+			# Filter out arrogant characters, who can't believe they suck.
+			NOT = { has_trait = arrogant }
+		}
+		### Low negative comparative stewardship.
+		modifier = {
+			add = -25
+			stewardship_diff = {
+				target = scope:recipient
+				value <= 5
+			}
+			# Filter out arrogant characters, who can't believe they suck.
+			NOT = { has_trait = arrogant }
+		}
+		### High positive comparative stewardship.
+		modifier = {
+			add = 25
+			stewardship_diff = {
+				target = scope:recipient
+				value >= 5
+			}
+			# Filter out humble characters, who give their liege too much credit.
+			NOT = { has_trait = humble }
+		}
+		### Very high positive comparative stewardship.
+		modifier = {
+			add = 50
+			stewardship_diff = {
+				target = scope:recipient
+				value >= 10
+			}
+			# Filter out humble characters, who give their liege too much credit.
+			NOT = { has_trait = humble }
+		}
+		# Factors.
+		## + Do pick on people we hate.
+		modifier = {
+			factor = 1.5
+			should_prioritise_hostile_action_against_due_to_personal_relations_trigger = {
+				ACTOR = scope:actor
+				RECIPIENT = scope:recipient
+			}
+		}
+		## x0 Don't pick on our friends or allies.
+		modifier = {
+			factor = 0
+			should_avoid_hostile_action_against_due_to_personal_relations_trigger = {
+				ACTOR = scope:actor
+				RECIPIENT = scope:recipient
+			}
+		}
+		## We're happy to bully players here, since we're not taking their land.
+	}
+}
