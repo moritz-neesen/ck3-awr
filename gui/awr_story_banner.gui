@@ -8,6 +8,7 @@
 widget = {
 	name = "awr_story_banner"
 	size = { 90 90 }
+	allow_outside = yes # Testzeile oberhalb des Banners nicht abschneiden
 	layer = bottom
 	parentanchor = bottom|right
 	widgetanchor = bottom|right
@@ -39,7 +40,9 @@ widget = {
 	# Zeigt die Zahl der optionalen HUD-Elemente; ohne Kontext steht hier nichts und error.log meldet einen Fehler.
 	text_single = {
 		parentanchor = top|hcenter
-		position = { 0 -22 }
+		widgetanchor = bottom|hcenter
+		position = { 0 -4 }
+		autoresize = yes
 		raw_text = "AWR_TEST [InGameBottomBar.GetHudOptionalItemsCount]"
 		default_format = "#high"
 	}
