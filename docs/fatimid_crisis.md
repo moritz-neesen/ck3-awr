@@ -89,7 +89,7 @@ Own situation, built like vanilla `natural_disaster_flood` (`tgp_natural_disaste
   Contributions from the recovery phase on, by the owner and his vassals (e.g. Nizar):
   | Contribution | Required | Cost (gold, or treasury if the contributor has one) |
   |---|---|---|
-  | Open the granaries | yes | 250 |
+  | Seize hoarded grain from merchants (key `granaries`) | yes | 250 |
   | Repair dykes and canals | yes | 250 |
   | Buy grain from Byzantium | yes | 200 |
   | Soup kitchens in Cairo | yes | 200 |

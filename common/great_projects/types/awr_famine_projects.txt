@@ -50,7 +50,7 @@ great_project_awr_famine = {
 	group = environmental_project
 
 	project_contributions = {
-		granaries = {
+		granaries = { # "Gehortetes Korn der Händler beschlagnahmen" (Hortung war das typische Problem ägyptischer Hungersnöte)
 			contributor_cooldown = natural_disaster_individual_contribution_cooldown_value
 			is_required = yes
 
