@@ -40,3 +40,12 @@
  awr_victory.2.desc_otto:0 "Boten bringen mir die Nachricht aus Rom, und in meiner Halle wird es still.\n\nZehn Jahre lang hat [awr_victor.GetTitledFirstName] den Thron der Caesaren gehalten. Der Markgraf, den ein Kaiser einst verachtete, hat Fürsten, Kurfürsten und Päpste nach seinem Willen gelenkt.\n\nAlle Wege führen nach Rom, und an ihrem Ende wartet ein Mann, der von jedem ein Geheimnis kennt."
  awr_victory.2.desc_otto_heir:0 "Boten bringen mir die Nachricht aus Rom, und in meiner Halle wird es still.\n\nWas [awr_founder.GetFirstName] von Weimar in der Mark Meißen begann, hat [awr_victor.GetTitledFirstName] vollendet. Zehn Jahre hält das Haus Weimar den Thron der Caesaren.\n\nDas Heilige Reich ist nun auch das Römische."
  awr_victory.2.a_otto:0 "Weimar hat gesiegt."
+
+ # Nizar
+ awr_victory.1.desc_nizar:0 "In Rom ruft der Muezzin vom Kapitol, und auf den Stufen von Sankt Peter knien meine Soldaten zum Gebet.\n\nEinst war ich der übergangene Sohn eines schwachen Kalifen, Statthalter einer hungernden Provinz. Zehn Jahre halte ich nun die Stadt der Caesaren, und vom Indus bis zum Tiber liest man die Khutba in meinem Namen. Das Haus des Islam ist eins."
+ awr_victory.1.a_nizar:0 "Ein Glaube, ein Imam."
+ awr_victory.1.desc_nizar_heir:0 "In Rom ruft der Muezzin vom Kapitol. Meine Soldaten knien zum Gebet, doch ich denke an [awr_founder.GetFirstName].\n\nEr war der übergangene Sohn eines schwachen Kalifen. Er hat sich den Thron von Kairo genommen und Bagdad unterworfen. Ich bin den Weg nach Rom zu Ende gegangen.\n\nZehn Jahre halten wir die Stadt der Caesaren. Das Haus des Islam ist eins."
+ awr_victory.1.a_nizar_heir:0 "Für [awr_founder.GetFirstName], und für den Imam."
+ awr_victory.2.desc_nizar:0 "Boten bringen mir die Nachricht aus Rom, und in meiner Halle wird es still.\n\nZehn Jahre lang hat [awr_victor.GetTitledFirstName] die Stadt der Caesaren gehalten. Wo einst der Papst predigte, ruft nun der Muezzin. Der Imam aus Kairo hat vereint, was seit den ersten Kalifen zerstritten war.\n\nAlle Wege führen nach Rom, und an ihrem Ende steht der Befehlshaber der Gläubigen."
+ awr_victory.2.desc_nizar_heir:0 "Boten bringen mir die Nachricht aus Rom, und in meiner Halle wird es still.\n\nWas [awr_founder.GetFirstName] in Jerusalem begann, hat [awr_victor.GetTitledFirstName] vollendet. Zehn Jahre halten die Fatimiden die Stadt der Caesaren.\n\nDas Haus des Islam ist eins."
+ awr_victory.2.a_nizar:0 "Kairo hat gesiegt."

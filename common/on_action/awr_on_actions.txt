@@ -24,6 +24,13 @@ awr_on_game_start_after_lobby = {
 			}
 		}
 
+		character:41706 ?= { # Nizar (Chaos)
+			if = {
+				limit = { is_alive = yes }
+				awr_create_chapter_story_effect = { TYPE = awr_story_nizar }
+			}
+		}
+
 		character:7060 ?= { # Otto von Meißen (Robert): nur Männer erben (Kapitel I: ein eigener Sohn)
 			if = {
 				limit = { is_alive = yes }

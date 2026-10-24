@@ -389,3 +389,119 @@ awr_otto_chapter_5_goal_trigger = {
 	awr_roman_finale_goal_trigger = yes
 	awr_finale_hold_trigger = { TYPE = awr_story_otto }
 }
+
+# ===== Nizar (Chaos) =====
+# Kapitel I – Chaos im Kalifat. Scope: Besitzer
+# Die große Not ist vorbei: die Situation existiert nicht mehr (global_var:awr_famine_situation wird in on_end entfernt),
+# gleich ob durch das Großprojekt oder das Ende der Zeit.
+awr_nizar_famine_over_trigger = {
+	custom_tooltip = {
+		text = awr_nizar_famine_over_tt
+		NOT = { exists = global_var:awr_famine_situation }
+	}
+}
+
+awr_nizar_influence_trigger = {
+	custom_tooltip = {
+		text = awr_nizar_influence_tt
+		influence_level >= 3
+	}
+}
+
+# Er hält selbst jede De-jure-Grafschaft von d_palestine
+awr_nizar_palestine_trigger = {
+	custom_tooltip = {
+		text = awr_nizar_palestine_tt
+		save_temporary_scope_as = awr_nizar_check
+		title:d_palestine = {
+			any_de_jure_county = {
+				count = all
+				holder ?= scope:awr_nizar_check
+			}
+		}
+	}
+}
+
+awr_nizar_chapter_1_goal_trigger = {
+	awr_nizar_famine_over_trigger = yes
+	awr_nizar_influence_trigger = yes
+	awr_nizar_palestine_trigger = yes
+}
+
+# Kapitel II – Der Thron von Kairo. Scope: Besitzer
+awr_nizar_is_caliph_trigger = {
+	custom_tooltip = {
+		text = awr_nizar_caliph_tt
+		is_independent_ruler = yes
+		OR = {
+			has_title = title:k_egypt
+			has_title = title:e_arabia
+		}
+	}
+}
+
+# Keine Regentschaft im eigenen Reich (gleich, wer Regent ist)
+awr_nizar_no_regency_trigger = {
+	custom_tooltip = {
+		text = awr_nizar_no_regency_tt
+		NOT = {
+			AND = {
+				has_active_diarchy = yes
+				OR = {
+					has_diarchy_type = regency
+					has_diarchy_type = temporary_regency
+					has_diarchy_type = nomad_regency
+				}
+			}
+		}
+	}
+}
+
+# Nasir al-Dawla ist tot (gleich, wie er stirbt). Scope: beliebig
+awr_nasir_dead_trigger = {
+	custom_tooltip = {
+		text = awr_nizar_nasir_dead_tt
+		NOT = { character:awr_nasir_al_dawla ?= { is_alive = yes } }
+	}
+}
+
+awr_nizar_chapter_2_goal_trigger = {
+	awr_nizar_is_caliph_trigger = yes
+	awr_nizar_no_regency_trigger = yes
+	awr_nasir_dead_trigger = yes
+}
+
+# Kapitel III – Befehlshaber der Gläubigen. Scope: Besitzer
+awr_nizar_arabia_trigger = {
+	custom_tooltip = {
+		text = awr_nizar_arabia_tt
+		has_title = title:e_arabia
+	}
+}
+
+awr_nizar_baghdad_trigger = {
+	custom_tooltip = {
+		text = awr_nizar_baghdad_tt
+		title:c_baghdad.holder.top_liege ?= this
+	}
+}
+
+awr_nizar_chapter_3_goal_trigger = {
+	awr_nizar_arabia_trigger = yes
+	awr_nizar_baghdad_trigger = yes
+	awr_seljuk_empire_gone_trigger = yes
+}
+
+# Finale Dar al-Islam: Inhaber von h_dar_al_islam (gleich, wer es gegründet hat) und Stadt Rom im Reich. Scope: Besitzer
+awr_dar_al_islam_finale_goal_trigger = {
+	custom_tooltip = {
+		text = awr_finale_dar_al_islam_tt
+		has_title = title:h_dar_al_islam
+	}
+	awr_holds_rome_trigger = yes
+}
+
+awr_nizar_chapter_4_goal_trigger = {
+	awr_dar_al_islam_finale_goal_trigger = yes
+	awr_finale_hold_trigger = { TYPE = awr_story_nizar }
+}

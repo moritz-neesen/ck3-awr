@@ -1,0 +1,37 @@
+# Nizar (Chaos): chapter story "Der Erbe des Imams" / "The Imam's Heir"
+
+Status: built 2026-10-25, not tested in game. Character: vanilla 41706 (Abu Mansur al-Nizar), Diwan governor of Jerusalem.
+
+## Start situation
+- The Great Hardship (famine situation, `docs/fatimid_crisis.md`).
+- The Caliph's mother Rasad is the power behind the throne.
+- The Turkish troops grow restless (missing pay → Nasir al-Dawla's revolt).
+
+## Chapters
+
+| # | Name (DE / EN) | Goals (triggers in `common/scripted_triggers/awr_chapter_triggers.txt`) |
+|---|---|---|
+| I | Chaos im Kalifat / Chaos in the Caliphate | Famine over: `global_var:awr_famine_situation` no longer exists (project done or time out). `influence_level >= 3`. He holds every de jure county of `d_palestine` himself (vanilla: Jerusalem, Gaza, Jaffa). |
+| II | Der Thron von Kairo / The Throne of Cairo | Independent and holds `k_egypt` or `e_arabia`. No active regency (`regency`, `temporary_regency`, `nomad_regency`). Nasir al-Dawla is dead (any cause). |
+| III | Befehlshaber der Gläubigen / Commander of the Faithful | Holds `e_arabia` (no holder in 1066, must be created). `c_baghdad` in the realm. `awr_seljuk_empire_gone_trigger`. |
+| IV | Finale: Dar al-Islam | Holds `h_dar_al_islam` (any way) + Rome in the realm, 10 years without a break. |
+
+Chapters I–III close by decision, or automatically after the goal is true for 60 days. The finale only by decision.
+The texts do not mention the conflict with Nikephoros (on purpose).
+
+## Story window
+- Counters: counties of Palestine (I), share of `e_arabia` de jure counties in the realm (III), finale months.
+- Portraits: the Caliph (I–II, while not Nizar), the Caliph's designated or primary heir (II), Nasir al-Dawla (I–II, while alive), the Seljuk sultan (III).
+- Goal lines with ✔/⚠ per goal (custom loc `AwrNizar*Line`).
+
+## Files
+`common/story_cycles/awr_story_nizar.txt`, Nizar sections in `awr_chapter_triggers.txt`, `awr_chapter_effects.txt`,
+`awr_chapter_decisions.txt`, `awr_chapter_custom_loc.txt`, `events/awr_chapter_events.txt` (`awr_chapter.41`–`.43`),
+`events/awr_victory_events.txt`, `localization/*/awr_chapter_l_*.yml`, `awr_victory_l_*.yml`; created in `awr_on_game_start_after_lobby`.
+
+## Tests
+1. Game start as Nizar: story in the situations list and banner; chapter I lines show; counter 1/3.
+2. Console: run `awr_famine_end.txt` → famine line turns ✔.
+3. Influence level: check that the influence line works for a Diwan governor.
+4. Chapter II: the portraits of heir and Nasir; `kill` Nasir → line ✔.
+5. Chapter III: counter for `e_arabia`; `error.log` free of `every_de_jure_county` errors.

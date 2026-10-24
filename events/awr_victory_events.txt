@@ -52,6 +52,18 @@ awr_victory.1 = {
 				trigger = { scope:awr_victory_story = { story_type = awr_story_nikephoros } }
 				desc = awr_victory.1.desc_nikephoros_heir
 			}
+			# Nizar
+			triggered_desc = {
+				trigger = {
+					scope:awr_victory_story = { story_type = awr_story_nizar }
+					scope:awr_founder ?= scope:awr_victor
+				}
+				desc = awr_victory.1.desc_nizar
+			}
+			triggered_desc = {
+				trigger = { scope:awr_victory_story = { story_type = awr_story_nizar } }
+				desc = awr_victory.1.desc_nizar_heir
+			}
 			# Otto
 			triggered_desc = {
 				trigger = {
@@ -124,6 +136,21 @@ awr_victory.1 = {
 			}
 			text = awr_victory.1.a_nikephoros_heir
 		}
+		# Nizar
+		name = {
+			trigger = {
+				scope:awr_victory_story = { story_type = awr_story_nizar }
+				scope:awr_founder ?= scope:awr_victor
+			}
+			text = awr_victory.1.a_nizar
+		}
+		name = {
+			trigger = {
+				scope:awr_victory_story = { story_type = awr_story_nizar }
+				NOT = { scope:awr_founder ?= scope:awr_victor }
+			}
+			text = awr_victory.1.a_nizar_heir
+		}
 		# Otto
 		name = {
 			trigger = {
@@ -186,6 +213,18 @@ awr_victory.2 = {
 				trigger = { scope:awr_victory_story = { story_type = awr_story_nikephoros } }
 				desc = awr_victory.2.desc_nikephoros_heir
 			}
+			# Nizar
+			triggered_desc = {
+				trigger = {
+					scope:awr_victory_story = { story_type = awr_story_nizar }
+					scope:awr_founder ?= scope:awr_victor
+				}
+				desc = awr_victory.2.desc_nizar
+			}
+			triggered_desc = {
+				trigger = { scope:awr_victory_story = { story_type = awr_story_nizar } }
+				desc = awr_victory.2.desc_nizar_heir
+			}
 			# Otto
 			triggered_desc = {
 				trigger = {
@@ -231,6 +270,11 @@ awr_victory.2 = {
 		name = {
 			trigger = { scope:awr_victory_story = { story_type = awr_story_nikephoros } }
 			text = awr_victory.2.a_nikephoros
+		}
+		# Nizar
+		name = {
+			trigger = { scope:awr_victory_story = { story_type = awr_story_nizar } }
+			text = awr_victory.2.a_nizar
 		}
 		# Otto
 		name = {

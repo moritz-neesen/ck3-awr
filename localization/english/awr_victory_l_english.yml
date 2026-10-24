@@ -40,3 +40,12 @@
  awr_victory.2.desc_otto:0 "Messengers bring me the news from Rome, and my hall falls silent.\n\nFor ten years [awr_victor.GetTitledFirstName] has held the throne of the Caesars. The margrave whom an emperor once despised has steered princes, electors and Popes to his will.\n\nAll roads lead to Rome, and at their end waits a man who knows everyone's secret."
  awr_victory.2.desc_otto_heir:0 "Messengers bring me the news from Rome, and my hall falls silent.\n\nWhat [awr_founder.GetFirstName] of Weimar began in the March of Meissen, [awr_victor.GetTitledFirstName] has completed. For ten years the House of Weimar has held the throne of the Caesars.\n\nThe Holy Empire is now the Roman one as well."
  awr_victory.2.a_otto:0 "Weimar has won."
+
+ # Nizar
+ awr_victory.1.desc_nizar:0 "In Rome the muezzin calls from the Capitol, and on the steps of Saint Peter's my soldiers kneel in prayer.\n\nOnce I was the passed-over son of a weak Caliph, governor of a starving province. For ten years now I have held the city of the Caesars, and from the Indus to the Tiber the khutba is read in my name. The House of Islam is one."
+ awr_victory.1.a_nizar:0 "One faith, one Imam."
+ awr_victory.1.desc_nizar_heir:0 "In Rome the muezzin calls from the Capitol. My soldiers kneel in prayer, but I think of [awr_founder.GetFirstName].\n\nHe was the passed-over son of a weak Caliph. He took the throne of Cairo and brought Baghdad to its knees. I have walked the road to Rome to its end.\n\nFor ten years we have held the city of the Caesars. The House of Islam is one."
+ awr_victory.1.a_nizar_heir:0 "For [awr_founder.GetFirstName], and for the Imam."
+ awr_victory.2.desc_nizar:0 "Messengers bring me the news from Rome, and my hall falls silent.\n\nFor ten years [awr_victor.GetTitledFirstName] has held the city of the Caesars. Where the Pope once preached, the muezzin now calls. The Imam from Cairo has united what was divided since the first Caliphs.\n\nAll roads lead to Rome, and at their end stands the Commander of the Faithful."
+ awr_victory.2.desc_nizar_heir:0 "Messengers bring me the news from Rome, and my hall falls silent.\n\nWhat [awr_founder.GetFirstName] began in Jerusalem, [awr_victor.GetTitledFirstName] has completed. For ten years the Fatimids have held the city of the Caesars.\n\nThe House of Islam is one."
+ awr_victory.2.a_nizar:0 "Cairo has won."

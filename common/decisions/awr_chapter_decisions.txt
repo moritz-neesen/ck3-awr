@@ -470,3 +470,108 @@ awr_otto_chapter_5_decision = {
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }
+
+
+# Nizar, Kapitel I – Chaos im Kalifat
+awr_nizar_chapter_1_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 1 }
+	}
+
+	is_valid = {
+		awr_nizar_chapter_1_goal_trigger = yes
+	}
+
+	effect = {
+		awr_nizar_chapter_1_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Nizar, Kapitel II – Der Thron von Kairo
+awr_nizar_chapter_2_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_found_kingdom.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 }
+	}
+
+	is_valid = {
+		awr_nizar_chapter_2_goal_trigger = yes
+	}
+
+	effect = {
+		awr_nizar_chapter_2_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Nizar, Kapitel III – Befehlshaber der Gläubigen
+awr_nizar_chapter_3_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_siege_warfare.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 3 }
+	}
+
+	is_valid = {
+		awr_nizar_chapter_3_goal_trigger = yes
+	}
+
+	effect = {
+		awr_nizar_chapter_3_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Nizar, Finale (Kapitel IV) – Dar al-Islam, kein automatischer Abschluss
+awr_nizar_chapter_4_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 4 }
+	}
+
+	is_valid = {
+		awr_nizar_chapter_4_goal_trigger = yes
+	}
+
+	effect = {
+		awr_nizar_chapter_4_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

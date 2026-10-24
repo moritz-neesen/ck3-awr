@@ -221,3 +221,138 @@ AwrOttoChapterGoal = {
 		localization_key = awr_chapter_info_unknown
 	}
 }
+
+# ===== Nizar =====
+# Kapiteltext je Kapitel; die Zeilen mit ✔/⚠ je Ziel kommen aus den Line-Einträgen darunter.
+AwrNizarChapterGoal = {
+	type = character
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 1 } }
+		localization_key = awr_nizar_chapter_1_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 } }
+		localization_key = awr_nizar_chapter_2_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 3 } }
+		localization_key = awr_nizar_chapter_3_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 4 } }
+		localization_key = awr_nizar_chapter_4_info
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_chapter_info_unknown
+	}
+}
+
+AwrNizarFamineLine = {
+	type = character
+	text = {
+		trigger = { awr_nizar_famine_over_trigger = yes }
+		localization_key = awr_nizar_line_famine_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nizar_line_famine_no
+	}
+}
+
+AwrNizarInfluenceLine = {
+	type = character
+	text = {
+		trigger = { awr_nizar_influence_trigger = yes }
+		localization_key = awr_nizar_line_influence_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nizar_line_influence_no
+	}
+}
+
+AwrNizarPalestineLine = {
+	type = character
+	text = {
+		trigger = { awr_nizar_palestine_trigger = yes }
+		localization_key = awr_nizar_line_palestine_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nizar_line_palestine_no
+	}
+}
+
+AwrNizarCaliphLine = {
+	type = character
+	text = {
+		trigger = { awr_nizar_is_caliph_trigger = yes }
+		localization_key = awr_nizar_line_caliph_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nizar_line_caliph_no
+	}
+}
+
+AwrNizarRegencyLine = {
+	type = character
+	text = {
+		trigger = { awr_nizar_no_regency_trigger = yes }
+		localization_key = awr_nizar_line_regency_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nizar_line_regency_no
+	}
+}
+
+AwrNizarNasirLine = {
+	type = character
+	text = {
+		trigger = { awr_nasir_dead_trigger = yes }
+		localization_key = awr_nizar_line_nasir_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nizar_line_nasir_no
+	}
+}
+
+AwrNizarArabiaLine = {
+	type = character
+	text = {
+		trigger = { awr_nizar_arabia_trigger = yes }
+		localization_key = awr_nizar_line_arabia_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nizar_line_arabia_no
+	}
+}
+
+AwrNizarBaghdadLine = {
+	type = character
+	text = {
+		trigger = { awr_nizar_baghdad_trigger = yes }
+		localization_key = awr_nizar_line_baghdad_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nizar_line_baghdad_no
+	}
+}
+
+AwrNizarSeljukLine = {
+	type = character
+	text = {
+		trigger = { awr_seljuk_empire_gone_trigger = yes }
+		localization_key = awr_nizar_line_seljuk_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nizar_line_seljuk_no
+	}
+}
+

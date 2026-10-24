@@ -1,0 +1,169 @@
+﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Nizar (Chaos)
+# Kapitel: 1 Chaos im Kalifat, 2 Der Thron von Kairo, 3 Befehlshaber der Gläubigen, 4 Finale Dar al-Islam, 99 = vollendet
+# Plan: docs/research_nizar.md
+# Variablen auf der Geschichte:
+#   awr_chapter      = aktuelles Kapitel
+#   awr_goal_days    = Tage, die das Kapitelziel ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
+#   awr_hold_months  = Finale: Monate, die das Finale-Ziel ununterbrochen erfüllt ist (Ziel 120)
+#   awr_palestine_held, awr_palestine_total = Kapitel I: Grafschaften von d_palestine, die er selbst hält
+#   awr_caliph       = Kapitel I–II: Kalif (Inhaber von k_egypt), wenn nicht Nizar selbst
+#   awr_heir         = Kapitel II: designierter Erbe (sonst Haupterbe) des Kalifen
+#   awr_nasir        = Kapitel I–II: Nasir al-Dawla, solange er lebt
+#   awr_arabia_held, awr_arabia_total, awr_arabia_pct = Kapitel III: De-jure-Grafschaften von e_arabia im Reich
+#   awr_seljuk       = Kapitel III: stärkster Seldschuke mit Großreich (Porträt)
+#   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
+# Erstellt in awr_on_game_start_after_lobby.
+
+awr_story_nizar = {
+	visible = yes
+
+	icon = {
+		trigger = { scope:story = { var:awr_chapter <= 2 } }
+		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	icon = {
+		reference = "gfx/interface/icons/story_cycles/story_icon_conqueror.dds"
+	}
+
+	background = {
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
+		reference = "gfx/interface/illustrations/event_scenes/ep2_holysite_jerusalem.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/fp3_throneroom.dds"
+	}
+
+	visualization = {
+		custom_string_key = "AWR_STORY_NIZAR_INFO"
+		basic_counter = {
+			variable_name = "awr_palestine_held"
+			min = 0
+			max = 3 # Vanilla: d_palestine hat 3 Grafschaften (Jerusalem, Gaza, Jaffa); hier ist keine Variable möglich
+			label = "AWR_STORY_PALESTINE"
+			tooltip = "AWR_STORY_PALESTINE_TT"
+		}
+		basic_counter = {
+			variable_name = "awr_arabia_pct"
+			min = 0
+			max = 100
+			label = "AWR_STORY_ARABIA"
+			tooltip = "AWR_STORY_ARABIA_TT"
+		}
+		character = {
+			variable_name = "awr_caliph"
+			label = "AWR_STORY_CALIPH"
+		}
+		character = {
+			variable_name = "awr_heir"
+			label = "AWR_STORY_CALIPH_HEIR"
+		}
+		character = {
+			variable_name = "awr_nasir"
+			label = "AWR_STORY_NASIR"
+		}
+		character = {
+			variable_name = "awr_seljuk"
+			label = "AWR_STORY_SULTAN"
+		}
+		decisions = {
+			awr_nizar_chapter_1_decision
+			awr_nizar_chapter_2_decision
+			awr_nizar_chapter_3_decision
+			awr_nizar_chapter_4_decision
+		}
+		basic_counter = {
+			variable_name = "awr_hold_months"
+			min = 0
+			max = 120
+			label = "AWR_STORY_HOLD_MONTHS"
+			tooltip = "AWR_STORY_HOLD_MONTHS_TT_DAR"
+		}
+	}
+
+	on_setup = {
+		set_variable = { name = awr_chapter value = 1 }
+		set_variable = { name = awr_goal_days value = 0 }
+		awr_story_add_owner_effect = yes # awr_founder, Liste awr_owners
+		awr_story_nizar_update_display_effect = yes
+		awr_log_effect = { MSG = "Geschichte Nizar erstellt" }
+	}
+
+	on_end = {
+		awr_log_effect = { MSG = "Geschichte Nizar beendet" }
+	}
+
+	on_owner_death = {
+		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
+	}
+
+	# Monatlich: Anzeige (Zähler, Porträts)
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_nizar_update_display_effect = yes }
+		}
+	}
+
+	# Finale: Monate zählen, in denen er das Dar al-Islam hält und die Stadt Rom zu seinem Reich gehört
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_track_finale_effect = { FINALE = 4 GOAL = awr_dar_al_islam_finale_goal_trigger } }
+		}
+	}
+
+	# Automatischer Kapitelabschluss: Ziel 60 Tage am Stück erfüllt (Kapitel I–III; die Entscheidung geht sofort)
+	effect_group = {
+		days = 30
+		trigger = {
+			exists = story_owner
+			story_owner = { is_ai = no } # Kapitel nur für Spieler
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 1
+					story_owner = { awr_nizar_chapter_1_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_nizar_chapter_1_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 2
+					story_owner = { awr_nizar_chapter_2_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_nizar_chapter_2_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 3
+					story_owner = { awr_nizar_chapter_3_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_nizar_chapter_3_complete_effect = yes }
+					}
+				}
+			}
+		}
+		fallback = {
+			set_variable = { name = awr_goal_days value = 0 }
+		}
+	}
+}

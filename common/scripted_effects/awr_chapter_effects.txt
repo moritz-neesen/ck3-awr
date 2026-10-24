@@ -590,3 +590,148 @@ awr_otto_chapter_4_complete_effect = {
 awr_otto_chapter_5_complete_effect = {
 	awr_finale_complete_effect = { TYPE = awr_story_otto CHAPTER = 5 }
 }
+
+# ===== Nizar (Chaos) =====
+# Scope: Geschichte. Zähler und Porträts je Kapitel. Das GUI zeigt ein Element nur, wenn die Variable existiert.
+awr_story_nizar_update_display_effect = {
+	save_scope_as = awr_nizar_story
+	story_owner = { save_scope_as = awr_nizar_owner }
+	# Kapitel I: Grafschaften von Palästina, die er selbst hält
+	if = {
+		limit = { var:awr_chapter = 1 }
+		set_variable = { name = awr_palestine_held value = 0 }
+		set_variable = { name = awr_palestine_total value = 0 }
+		title:d_palestine = {
+			every_de_jure_county = {
+				scope:awr_nizar_story = { change_variable = { name = awr_palestine_total add = 1 } }
+				if = {
+					limit = { holder ?= scope:awr_nizar_owner }
+					scope:awr_nizar_story = { change_variable = { name = awr_palestine_held add = 1 } }
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = awr_palestine_held }
+		remove_variable = awr_palestine_held
+	}
+	# Kapitel I–II: der Kalif, solange es nicht Nizar selbst ist
+	if = {
+		limit = {
+			var:awr_chapter <= 2
+			exists = title:k_egypt.holder
+			NOT = { title:k_egypt.holder = scope:awr_nizar_owner }
+		}
+		set_variable = { name = awr_caliph value = title:k_egypt.holder }
+	}
+	else_if = {
+		limit = { has_variable = awr_caliph }
+		remove_variable = awr_caliph
+	}
+	# Kapitel II: Thronfolger des Kalifen (designiert, sonst Haupterbe)
+	if = {
+		limit = {
+			var:awr_chapter = 2
+			exists = title:k_egypt.holder.designated_heir
+			NOT = { title:k_egypt.holder = scope:awr_nizar_owner }
+		}
+		set_variable = { name = awr_heir value = title:k_egypt.holder.designated_heir }
+	}
+	else_if = {
+		limit = {
+			var:awr_chapter = 2
+			exists = title:k_egypt.holder.primary_heir
+			NOT = { title:k_egypt.holder = scope:awr_nizar_owner }
+		}
+		set_variable = { name = awr_heir value = title:k_egypt.holder.primary_heir }
+	}
+	else_if = {
+		limit = { has_variable = awr_heir }
+		remove_variable = awr_heir
+	}
+	# Kapitel I–II: Nasir al-Dawla, solange er lebt
+	if = {
+		limit = {
+			var:awr_chapter <= 2
+			character:awr_nasir_al_dawla ?= { is_alive = yes }
+		}
+		set_variable = { name = awr_nasir value = character:awr_nasir_al_dawla }
+	}
+	else_if = {
+		limit = { has_variable = awr_nasir }
+		remove_variable = awr_nasir
+	}
+	# Kapitel III: Anteil des Arabischen Reiches, Porträt des Seldschuken-Sultans
+	if = {
+		limit = { var:awr_chapter = 3 }
+		set_variable = { name = awr_arabia_held value = 0 }
+		set_variable = { name = awr_arabia_total value = 0 }
+		title:e_arabia = {
+			every_de_jure_county = {
+				scope:awr_nizar_story = { change_variable = { name = awr_arabia_total add = 1 } }
+				if = {
+					limit = { holder ?= { top_liege = scope:awr_nizar_owner } }
+					scope:awr_nizar_story = { change_variable = { name = awr_arabia_held add = 1 } }
+				}
+			}
+		}
+		set_variable = {
+			name = awr_arabia_pct
+			value = {
+				value = var:awr_arabia_held
+				multiply = 100
+				divide = {
+					value = var:awr_arabia_total
+					min = 1
+				}
+				floor = yes
+			}
+		}
+		if = {
+			limit = { any_ruler = { awr_seljuk_emperor_trigger = yes } }
+			ordered_ruler = {
+				limit = { awr_seljuk_emperor_trigger = yes }
+				order_by = realm_size
+				save_scope_as = awr_sultan
+			}
+			set_variable = { name = awr_seljuk value = scope:awr_sultan }
+		}
+		else_if = {
+			limit = { has_variable = awr_seljuk }
+			remove_variable = awr_seljuk
+		}
+	}
+	else = {
+		if = {
+			limit = { has_variable = awr_arabia_pct }
+			remove_variable = awr_arabia_pct
+		}
+		if = {
+			limit = { has_variable = awr_seljuk }
+			remove_variable = awr_seljuk
+		}
+	}
+}
+
+# Scope: Besitzer (Nizar oder sein Erbe). $CHAPTER$/$NEXT$/$EVENT$/$TOAST$/$PRESTIGE$ wie awr_chapter_complete_effect
+awr_nizar_chapter_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_nizar CHAPTER = $CHAPTER$ NEXT = $NEXT$ EVENT = $EVENT$ TOAST = $TOAST$ PRESTIGE = $PRESTIGE$ }
+	random_owned_story = {
+		limit = { story_type = awr_story_nizar }
+		awr_story_nizar_update_display_effect = yes
+	}
+}
+
+awr_nizar_chapter_1_complete_effect = {
+	awr_nizar_chapter_complete_effect = { CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.41 TOAST = awr_chapter_toast_nizar_1 PRESTIGE = 300 }
+}
+awr_nizar_chapter_2_complete_effect = {
+	awr_nizar_chapter_complete_effect = { CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.42 TOAST = awr_chapter_toast_nizar_2 PRESTIGE = 400 }
+}
+awr_nizar_chapter_3_complete_effect = {
+	awr_nizar_chapter_complete_effect = { CHAPTER = 3 NEXT = 4 EVENT = awr_chapter.43 TOAST = awr_chapter_toast_nizar_3 PRESTIGE = 500 }
+}
+# Finale (Kapitel IV) = Sieg
+awr_nizar_chapter_4_complete_effect = {
+	awr_finale_complete_effect = { TYPE = awr_story_nizar CHAPTER = 4 }
+}

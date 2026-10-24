@@ -292,3 +292,65 @@ awr_chapter.34 = {
 		name = awr_chapter.34.a
 	}
 }
+
+# ===== Nizar =====
+awr_chapter.41 = {
+	type = character_event
+	title = awr_chapter.41.t
+	desc = awr_chapter.41.desc
+	theme = realm
+	override_background = { reference = holy_site_jerusalem }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.41 (Nizar Kapitel I)" }
+	}
+
+	option = {
+		name = awr_chapter.41.a
+	}
+}
+
+awr_chapter.42 = {
+	type = character_event
+	title = awr_chapter.42.t
+	desc = awr_chapter.42.desc
+	theme = realm
+	override_background = { reference = fp3_iranian_throne_room }
+	left_portrait = {
+		character = root
+		animation = war_over_win
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.42 (Nizar Kapitel II)" }
+	}
+
+	option = {
+		name = awr_chapter.42.a
+	}
+}
+
+awr_chapter.43 = {
+	type = character_event
+	title = awr_chapter.43.t
+	desc = awr_chapter.43.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.43 (Nizar Kapitel III)" }
+	}
+
+	option = {
+		name = awr_chapter.43.a
+	}
+}
+
