@@ -27,5 +27,6 @@
  awr_turkish_revolt_war_victory_desc:0 "[defender.GetShortUIName|U] muss den Forderungen der Truppen nachgeben."
  awr_turkish_revolt_war_white_peace_desc:0 "[defender.GetShortUIName|U] gibt den Forderungen der Truppen nach."
  awr_turkish_revolt_war_defeat_desc:0 "Der Aufstand ist niedergeschlagen."
- awr_iqta_noble_family_duchy:0 "Haus"
+ awr_noble_family_fallback_duchy:0 "Haus"
+ awr_noble_family_fallback_county:0 "Haus"
 

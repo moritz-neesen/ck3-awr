@@ -1,10 +1,17 @@
 ﻿# Alle Wege führen nach Rom – eigene Titelbezeichnungen
-# Adelsfamilien-Titel eines landlosen Diwan-Hauses (z. B. Nasir al-Dawla): Diwans Einträge verlangen
-# den Lehnsherrn (top_liege), was hier keine Bezeichnung fand ("Failed to find any valid flavorization").
-awr_iqta_noble_family_duchy = {
+# Rückfall für Adelsfamilien-Titel, für die kein anderer Eintrag passt (Test 2026-10-24: Nasir al-Dawlas
+# landloser Familientitel, "Failed to find any valid flavorization for title x_nf_…").
+# Priorität 1 und ohne Regierungsbedingung: jeder passende Vanilla- oder Diwan-Eintrag hat Vorrang.
+awr_noble_family_fallback_duchy = {
 	type = title
 	tier = duchy
 	special_title = noble_family
-	priority = 151
-	governments = { iqta_government }
+	priority = 1
+}
+
+awr_noble_family_fallback_county = {
+	type = title
+	tier = county
+	special_title = noble_family
+	priority = 1
 }

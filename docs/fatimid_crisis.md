@@ -51,3 +51,6 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
   historical word "Wesir").
 - 2026-10-24, test 3: no script errors, but Rasad's exile in `.3` (before `.5`) invalidated her as diarch → vanilla regent
   succession (Nizar). Fixed: exile moved to `.5`, after `set_diarch`.
+- 2026-10-24, test 3: title name of Nasir's family title still missing. Diwan's duchy entries check the holder's own government
+  (`ignore_top_liege_government`). Fixed: `change_government = iqta_government` for Nasir after the family title, plus
+  fallback entries (priority 1, `special_title = noble_family`) in `common/flavorization/awr_flavorization.txt`.

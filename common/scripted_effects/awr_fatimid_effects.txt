@@ -63,6 +63,12 @@ awr_fatimid_crisis_setup_effect = {
 						}
 						create_noble_family_effect = { GOVERNMENT_GIVER = scope:awr_caliph }
 					}
+					# Landloser Familienkopf: Regierung ausdrücklich auf Diwan setzen. Diwans Titelbezeichnungen prüfen die
+					# Regierung des Inhabers (ignore_top_liege_government); sonst "Failed to find any valid flavorization".
+					if = {
+						limit = { NOT = { has_government = iqta_government } }
+						change_government = iqta_government
+					}
 					scope:awr_caliph = {
 						assign_councillor_type = {
 							type = councillor_marshal
