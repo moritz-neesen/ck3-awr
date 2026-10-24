@@ -360,6 +360,12 @@ convert_to_administrative_decision = {
 			value = go_administrative_government
 			is_shown = {
 				has_ep3_dlc_trigger = yes
+				NOT = { # AWR: Diwan-berechtigte Herrscher wählen Diwan, nicht die byzantinische Verwaltung
+					AND = {
+						iqta_is_clan_house_trigger = yes
+						ep3_is_clan_inclined_trigger = yes
+					}
+				}
 			}
 			is_valid = {
 				top_liege = {

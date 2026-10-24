@@ -55,6 +55,12 @@ change_to_administrative_effect = {
 						}
 					}
 				}
+				NOT = { # AWR: ein Diwan-berechtigter griechischer Herrscher (z. B. muslimisch) wird Diwan, nicht byzantinisch
+					AND = {
+						iqta_is_clan_house_trigger = yes
+						ep3_is_clan_inclined_trigger = yes
+					}
+				}
 			}
 			save_scope_value_as = {
 				name = has_selected_a_government
