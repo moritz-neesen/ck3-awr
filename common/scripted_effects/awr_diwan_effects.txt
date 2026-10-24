@@ -1,4 +1,4 @@
-# Alle Wege führen nach Rom – Einrichtung der Diwan-Reiche zum Spielstart (Plan B, docs/research_diwan_realms.md)
+﻿# Alle Wege führen nach Rom – Einrichtung der Diwan-Reiche zum Spielstart (Plan B, docs/research_diwan_realms.md)
 # Die Regierung kommt aus history/titles/awr_diwan_titles.txt. Dieser Effekt ergänzt, was die Vanilla-Umwandlung
 # (change_to_administrative_effect) sonst gibt: Adelsfamilie, Statthalter-Merkmal, Startkasse.
 # Aufruf: on_game_start (common/on_action/iqta_on_actions.txt). Keine Ereignisse, keine Briefe.

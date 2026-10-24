@@ -1,6 +1,8 @@
 ﻿# Alle Wege führen nach Rom – übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
 # Event-Überschreibungen (1.20: id_override_priority, Vanilla = 0). Volle Kopien der Diwan-Fassungen.
 # Namespaces petition_liege und diarchy deklariert Vanilla.
+namespace = petition_liege # gleicher Namensraum wie Vanilla, damit die Überschreibungen sauber laden
+namespace = diarchy
 
 petition_liege.0101 = {
 	id_override_priority = 1 # AWR: ersetzt das Vanilla-Event

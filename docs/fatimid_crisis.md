@@ -16,15 +16,16 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 ## Sequence
 1. **Game start (after lobby), Caliph al-Mustansir (3096):** no debt (vanilla removes 1000 gold in 1060), treasury down to 50,
    modifier "Die große Not" (−25 % income and levies, −10 vassal opinion, slower control and development),
-   designated heir cleared, typhus (major) in `c_al-gharbiya` (Nile Delta).
+   designated heir cleared, typhus (minor; major spread too fast in the test) in `c_al-gharbiya` (Nile Delta). Spread and deaths are rolled by
+   the vanilla epidemic system (in the first test Rasad died of it; vanilla then asked Nizar to become regent and appointed another vizier).
    Nasir al-Dawla: courtier of the Caliph, noble family title (`create_noble_family_effect`), marshal.
-2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the vanilla CB `fp3_zanj_rebellion_war`
-   (event rebellion, target title `d_cairo`) and gets 3000 men for this war only: 1500 horse archers,
+2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
+   like vanilla `fp3_zanj_rebellion_war`, but white peace is possible – the vanilla CB forbids it; target title `d_cairo`) and gets 3000 men for this war only: 1500 horse archers,
    500 armored horsemen, 1000 mubarizun, 3 stacks of trebuchets, in `c_sharkiya`. Nizar gets `.10`.
 3. **`awr_fatimid.2` every 3 days (hidden, max. 3 years):** if Nasir controls Cairo (`county_controller`) or has
    war score ≥ 40 → `.3` for the Caliph.
-4. **`awr_fatimid.3` (Caliph, one option):** white peace (before the CB's victory effect can transfer titles),
-   vizierate with Nasir as diarch (swing 100, maximum), Rasad to the court of Baghdad, always −500 gold (to Nasir)
+4. **`awr_fatimid.3` (Caliph, one option):** white peace; one day later (`.5`, hidden, after the war has ended –
+   a diarch at war with his liege is invalid) vizierate with Nasir as diarch (swing 100, maximum), Rasad to the court of Baghdad, always −500 gold (to Nasir)
    and −500 treasury, also into debt, prestige loss. Note: from swing 90 vanilla lets the diarch try to overthrow
    the liege (`regents_can_try_to_overthrow_present_lieges`). Nizar gets `.11`.
 5. **3–5 weeks later, `awr_fatimid.4` (Caliph, one option):** `set_designated_heir` al-Majid (3098). Nizar gets `.12`
@@ -35,3 +36,8 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 - Check: Nasir exists in Cairo with title "Nasir al-Daula", noble family, marshal; no war errors in `error.log`;
   army of 3000 near Cairo; vizier after .3; al-Majid designated after .4; epidemic in the Delta; Caliph's gold ≥ 0.
 - Open points: can a landless noble family head be marshal? Does `start_war` work for him (he is a landless ruler)?
+
+## Test log
+- 2026-10-24, test 1: Cairo occupied, `.3` fired, but `end_war = white_peace` failed (Zanj CB forbids white peace) and `set_diarch`
+  failed (diarch still at war). Fixed with own CB and `.5`. Also: no flavorization for Nasir's landless noble family title
+  (`x_nf_…`) → `common/flavorization/awr_flavorization.txt`.

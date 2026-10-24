@@ -4,8 +4,8 @@
 # .3  Der Kalif muss nachgeben (Kalif, eine Option): Nasir wird Wesir, Rasad ins Exil, Plünderung
 # .4  Der Wesir erzwingt die Designation al-Majids (Kalif, eine Option), 3–5 Wochen nach .3
 # .10/.11/.12  Nizar erfährt in Jerusalem davon (zu .1, .3, .4)
-# Kriegsgrund: fp3_zanj_rebellion_war (Vanilla-Rebellion). Der Krieg endet in .3 mit weißem Frieden,
-# bevor sein Siegeseffekt (Titelübergabe) greifen kann.
+# Kriegsgrund: awr_turkish_revolt_war (common/casus_belli_types/awr_wars.txt), endet in .3 mit weißem Frieden.
+# .5  Einen Tag nach .3: Nasir wird Wesir (erst nach Kriegsende, sonst ist er als Diarch ungültig)
 namespace = awr_fatimid
 
 # Der Aufstand
@@ -27,13 +27,13 @@ awr_fatimid.1 = {
 		awr_log_effect = { MSG = "Event awr_fatimid.1 (Aufstand Nasir al-Dawlas)" }
 		save_scope_as = awr_nasir
 		start_war = {
-			cb = fp3_zanj_rebellion_war
+			cb = awr_turkish_revolt_war
 			target = character:3096
 			target_title = title:d_cairo
 		}
 		random_character_war = {
 			limit = {
-				using_cb = fp3_zanj_rebellion_war
+				using_cb = awr_turkish_revolt_war
 				primary_attacker = scope:awr_nasir
 			}
 			save_scope_as = awr_fatimid_war
@@ -95,7 +95,7 @@ awr_fatimid.2 = {
 		if = {
 			limit = {
 				any_character_war = {
-					using_cb = fp3_zanj_rebellion_war
+					using_cb = awr_turkish_revolt_war
 					primary_attacker = root
 					OR = {
 						attacker_war_score >= 40
@@ -109,7 +109,7 @@ awr_fatimid.2 = {
 			limit = {
 				has_variable = awr_fatimid_revolt
 				any_character_war = {
-					using_cb = fp3_zanj_rebellion_war
+					using_cb = awr_turkish_revolt_war
 					primary_attacker = root
 				}
 			}
@@ -159,24 +159,20 @@ awr_fatimid.3 = {
 		scope:awr_nasir = {
 			random_character_war = {
 				limit = {
-					using_cb = fp3_zanj_rebellion_war
+					using_cb = awr_turkish_revolt_war
 					primary_attacker = scope:awr_nasir
 				}
 				end_war = white_peace
 			}
 			remove_variable = awr_fatimid_revolt
 		}
-		# Nasir al-Dawla wird Wesir (wie Vanillas Wesir Nizam al-Mulk zum Spielstart)
-		if = {
-			limit = { has_active_diarchy = yes }
-			end_diarchy = yes
-		}
-		try_start_diarchy = vizierate
-		set_diarch = scope:awr_nasir
-		set_diarchy_swing = 100 # Höchste Macht des Wesirs
-		set_variable = {
-			name = my_vizier
-			value = scope:awr_nasir
+		# Nasir al-Dawla wird Wesir: einen Tag später, nach dem Kriegsende (awr_fatimid.5)
+		custom_tooltip = awr_fatimid.3.vizier_tt
+		hidden_effect = {
+			trigger_event = {
+				id = awr_fatimid.5
+				days = 1
+			}
 		}
 		# Rasad geht ins Exil nach Bagdad
 		if = {
@@ -221,6 +217,36 @@ awr_fatimid.3 = {
 					}
 				}
 			}
+		}
+	}
+}
+
+# Nasir al-Dawla wird Wesir (wie Vanillas Wesir Nizam al-Mulk zum Spielstart), höchste Macht
+awr_fatimid.5 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		character:awr_nasir_al_dawla ?= {
+			is_alive = yes
+			is_imprisoned = no
+		}
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_fatimid.5 (Wesirat Nasir al-Dawlas)" }
+		character:awr_nasir_al_dawla = { save_scope_as = awr_nasir }
+		if = {
+			limit = { has_active_diarchy = yes }
+			end_diarchy = yes
+		}
+		try_start_diarchy = vizierate
+		set_diarch = scope:awr_nasir
+		set_diarchy_swing = 100 # Höchste Macht des Wesirs
+		set_variable = {
+			name = my_vizier
+			value = scope:awr_nasir
 		}
 	}
 }

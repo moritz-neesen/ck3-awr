@@ -1,0 +1,10 @@
+﻿# Alle Wege führen nach Rom – eigene Titelbezeichnungen
+# Adelsfamilien-Titel eines landlosen Diwan-Hauses (z. B. Nasir al-Dawla): Diwans Einträge verlangen
+# den Lehnsherrn (top_liege), was hier keine Bezeichnung fand ("Failed to find any valid flavorization").
+awr_iqta_noble_family_duchy = {
+	type = title
+	tier = duchy
+	special_title = noble_family
+	priority = 151
+	governments = { iqta_government }
+}

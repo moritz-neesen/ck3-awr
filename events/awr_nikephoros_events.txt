@@ -41,7 +41,7 @@ awr_nikephoros.2 = {
 		}
 	}
 	theme = administrative
-	override_background = { reference = ep3_byzantine_throne_room }
+	override_background = { reference = ep3_byzantium_throneroom }
 	left_portrait = {
 		character = root
 		animation = worry
