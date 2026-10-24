@@ -1,0 +1,365 @@
+﻿# Alle Wege führen nach Rom – Fatimiden-Krise 1066
+# .1  Nasir al-Dawla erhebt sich (versteckt, Nasir). Aus awr_fatimid_crisis_setup_effect, 5–10 Tage nach Spielstart.
+# .2  Prüfschleife alle 3 Tage (versteckt, Nasir): Kairo besetzt oder Kriegspunkte >= 40 -> .3
+# .3  Der Kalif muss nachgeben (Kalif, eine Option): Nasir wird Wesir, Rasad ins Exil, Plünderung
+# .4  Der Wesir erzwingt die Designation al-Majids (Kalif, eine Option), 3–5 Wochen nach .3
+# .10/.11/.12  Nizar erfährt in Jerusalem davon (zu .1, .3, .4)
+# Kriegsgrund: fp3_zanj_rebellion_war (Vanilla-Rebellion). Der Krieg endet in .3 mit weißem Frieden,
+# bevor sein Siegeseffekt (Titelübergabe) greifen kann.
+namespace = awr_fatimid
+
+# Der Aufstand
+awr_fatimid.1 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		is_imprisoned = no
+		character:3096 ?= {
+			is_alive = yes
+			has_title = title:k_egypt
+		}
+		NOT = { is_at_war_with = character:3096 }
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_fatimid.1 (Aufstand Nasir al-Dawlas)" }
+		save_scope_as = awr_nasir
+		start_war = {
+			cb = fp3_zanj_rebellion_war
+			target = character:3096
+			target_title = title:d_cairo
+		}
+		random_character_war = {
+			limit = {
+				using_cb = fp3_zanj_rebellion_war
+				primary_attacker = scope:awr_nasir
+			}
+			save_scope_as = awr_fatimid_war
+		}
+		if = {
+			limit = { exists = scope:awr_fatimid_war }
+			# 3000 Mann: türkische Reiter und Fußtruppen, nur für diesen Krieg
+			spawn_army = {
+				name = awr_fatimid_turkish_army
+				men_at_arms = {
+					type = horse_archers
+					stacks = 15 # 1500
+				}
+				men_at_arms = {
+					type = armored_horsemen
+					stacks = 10 # 500
+				}
+				men_at_arms = {
+					type = mubarizun
+					stacks = 10 # 1000
+				}
+				location = title:c_sharkiya.title_province
+				origin = title:c_sharkiya.title_province
+				uses_supply = no
+				inheritable = no
+				war = scope:awr_fatimid_war
+			}
+			set_variable = {
+				name = awr_fatimid_revolt
+				years = 3 # Ende der Prüfschleife
+			}
+			character:41706 ?= {
+				if = {
+					limit = { is_alive = yes }
+					trigger_event = {
+						id = awr_fatimid.10
+						days = { 3 6 }
+					}
+				}
+			}
+			trigger_event = {
+				id = awr_fatimid.2
+				days = 3
+			}
+		}
+	}
+}
+
+# Prüfschleife
+awr_fatimid.2 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		if = {
+			limit = {
+				any_character_war = {
+					using_cb = fp3_zanj_rebellion_war
+					primary_attacker = root
+					OR = {
+						attacker_war_score >= 40
+						title:c_cairo.county_controller ?= root
+					}
+				}
+			}
+			character:3096 = { trigger_event = awr_fatimid.3 }
+		}
+		else_if = {
+			limit = {
+				has_variable = awr_fatimid_revolt
+				any_character_war = {
+					using_cb = fp3_zanj_rebellion_war
+					primary_attacker = root
+				}
+			}
+			trigger_event = {
+				id = awr_fatimid.2
+				days = 3
+			}
+		}
+	}
+}
+
+# Der Kalif muss nachgeben
+awr_fatimid.3 = {
+	type = character_event
+	title = awr_fatimid.3.t
+	desc = awr_fatimid.3.desc
+	theme = war
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	right_portrait = {
+		character = scope:awr_nasir
+		animation = dismissal
+	}
+
+	trigger = {
+		is_alive = yes
+		character:awr_nasir_al_dawla ?= { is_alive = yes }
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_fatimid.3 (Nasir al-Dawla wird Wesir)" }
+		character:awr_nasir_al_dawla = { save_scope_as = awr_nasir }
+		character:additional_fatimids_1 ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = awr_rasad
+			}
+		}
+	}
+
+	option = { # "Er soll haben, was er verlangt."
+		name = awr_fatimid.3.a
+		# Der Krieg endet
+		scope:awr_nasir = {
+			random_character_war = {
+				limit = {
+					using_cb = fp3_zanj_rebellion_war
+					primary_attacker = scope:awr_nasir
+				}
+				end_war = white_peace
+			}
+			remove_variable = awr_fatimid_revolt
+		}
+		# Nasir al-Dawla wird Wesir (wie Vanillas Wesir Nizam al-Mulk zum Spielstart)
+		if = {
+			limit = { has_active_diarchy = yes }
+			end_diarchy = yes
+		}
+		try_start_diarchy = vizierate
+		set_diarch = scope:awr_nasir
+		set_diarchy_swing = 40
+		set_variable = {
+			name = my_vizier
+			value = scope:awr_nasir
+		}
+		# Rasad geht ins Exil nach Bagdad
+		if = {
+			limit = { exists = scope:awr_rasad }
+			if = {
+				limit = {
+					title:d_baghdad.holder ?= {
+						is_alive = yes
+						NOT = { this = root }
+					}
+				}
+				title:d_baghdad.holder = { add_courtier = scope:awr_rasad }
+			}
+			scope:awr_rasad = {
+				add_opinion = {
+					target = scope:awr_nasir
+					modifier = hate_opinion
+					opinion = -60
+				}
+			}
+		}
+		# Die Truppen plündern Schatzkammer und Privatvermögen
+		if = {
+			limit = { gold > 0 }
+			save_scope_value_as = {
+				name = awr_loot
+				value = {
+					value = gold
+					multiply = 0.9
+				}
+			}
+			remove_short_term_gold = scope:awr_loot
+			scope:awr_nasir = { add_gold = scope:awr_loot }
+		}
+		if = {
+			limit = {
+				has_treasury = yes
+				treasury > 0
+			}
+			remove_treasury = {
+				value = treasury
+				multiply = 0.9
+			}
+		}
+		add_prestige = medium_prestige_loss
+		custom_tooltip = awr_fatimid.3.hint_tt
+		hidden_effect = {
+			trigger_event = {
+				id = awr_fatimid.4
+				days = { 21 35 }
+			}
+			character:41706 ?= {
+				if = {
+					limit = { is_alive = yes }
+					trigger_event = {
+						id = awr_fatimid.11
+						days = { 3 6 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Der Wesir erzwingt die Designation al-Majids
+awr_fatimid.4 = {
+	type = character_event
+	title = awr_fatimid.4.t
+	desc = awr_fatimid.4.desc
+	theme = family
+	override_background = { reference = throne_room }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:awr_nasir
+		animation = schadenfreude
+	}
+	lower_right_portrait = {
+		character = scope:awr_majid
+	}
+
+	trigger = {
+		is_alive = yes
+		character:3098 ?= { is_alive = yes }
+		character:awr_nasir_al_dawla ?= { is_alive = yes }
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_fatimid.4 (Designation al-Majids)" }
+		character:awr_nasir_al_dawla = { save_scope_as = awr_nasir }
+		character:3098 = { save_scope_as = awr_majid }
+	}
+
+	option = { # "So sei es."
+		name = awr_fatimid.4.a
+		if = {
+			limit = { is_valid_designated_heir = scope:awr_majid }
+			set_designated_heir = scope:awr_majid
+		}
+		hidden_effect = {
+			character:41706 ?= {
+				if = {
+					limit = { is_alive = yes }
+					trigger_event = {
+						id = awr_fatimid.12
+						days = { 3 6 }
+					}
+				}
+			}
+		}
+	}
+}
+
+# Nizar: Aufstand in Kairo
+awr_fatimid.10 = {
+	type = character_event
+	title = awr_fatimid.10.t
+	desc = awr_fatimid.10.desc
+	theme = war
+	override_background = { reference = ep2_holy_site_mena }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = character:awr_nasir_al_dawla
+		animation = war_attacker
+	}
+
+	trigger = { is_alive = yes }
+
+	option = { # "Und ich sitze in Jerusalem."
+		name = awr_fatimid.10.a
+	}
+}
+
+# Nizar: Nasir al-Dawla ist Wesir
+awr_fatimid.11 = {
+	type = character_event
+	title = awr_fatimid.11.t
+	desc = awr_fatimid.11.desc
+	theme = realm
+	override_background = { reference = ep2_holy_site_mena }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = character:awr_nasir_al_dawla
+		animation = personality_callous
+	}
+
+	trigger = { is_alive = yes }
+
+	option = { # "Ein Söldner führt das Kalifat."
+		name = awr_fatimid.11.a
+		add_stress = minor_stress_gain
+	}
+}
+
+# Nizar: al-Majid ist designierter Erbe
+awr_fatimid.12 = {
+	type = character_event
+	title = awr_fatimid.12.t
+	desc = awr_fatimid.12.desc
+	theme = family
+	override_background = { reference = ep2_holy_site_mena }
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	right_portrait = {
+		character = character:3098
+		animation = schadenfreude
+	}
+
+	trigger = { is_alive = yes }
+
+	option = { # "Das Erbe meines Vaters gehört mir."
+		name = awr_fatimid.12.a
+		add_stress = medium_stress_gain
+		add_opinion = {
+			target = character:3098
+			modifier = hate_opinion
+			opinion = -30
+		}
+	}
+}

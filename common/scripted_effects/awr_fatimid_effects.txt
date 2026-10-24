@@ -1,0 +1,79 @@
+﻿# Alle Wege führen nach Rom – Fatimiden-Krise 1066 (Kalif al-Mustansir, 3096)
+# Aufruf: awr_on_game_start_after_lobby (common/on_action/awr_on_actions.txt).
+# Ablauf: Schulden weg, Schatzkammer fast leer, "Die große Not", kein designierter Erbe, Seuche im Delta,
+# Nasir al-Dawla wird Marschall mit Adelsfamilie und erhebt sich 5–10 Tage nach Spielstart (awr_fatimid.1).
+
+awr_fatimid_crisis_setup_effect = {
+	character:3096 ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				has_title = title:k_egypt
+			}
+			save_scope_as = awr_caliph
+			awr_log_effect = { MSG = "Fatimiden-Krise: Einrichtung" }
+			# Keine Schulden (Vanilla: remove_short_term_gold = 1000 im Eintrag 1060), aber fast leere Schatzkammer
+			if = {
+				limit = { gold < 0 }
+				add_gold = {
+					value = gold
+					multiply = -1
+				}
+			}
+			if = {
+				limit = {
+					has_treasury = yes
+					treasury > 50
+				}
+				remove_treasury = {
+					value = treasury
+					subtract = 50
+				}
+			}
+			add_character_modifier = {
+				modifier = awr_great_hardship_modifier
+				years = 6
+			}
+			# Vanilla designiert al-Majid (Eintrag 1060). Der Wesir erzwingt das später (awr_fatimid.4).
+			clear_designated_heir = yes
+			# Seuche nach der Hungersnot, im Nildelta
+			title:c_al-gharbiya.title_province = {
+				create_epidemic_outbreak = {
+					type = typhus
+					intensity = major
+				}
+			}
+			# Nasir al-Dawla: Marschall mit Adelsfamilie
+			character:awr_nasir_al_dawla ?= {
+				if = {
+					limit = { is_alive = yes }
+					save_scope_as = awr_nasir
+					if = {
+						limit = {
+							NOT = { employer ?= scope:awr_caliph }
+							is_ruler = no
+						}
+						scope:awr_caliph = { add_courtier = scope:awr_nasir }
+					}
+					if = {
+						limit = {
+							NOT = { any_held_title = { is_noble_family_title = yes } }
+						}
+						create_noble_family_effect = { GOVERNMENT_GIVER = scope:awr_caliph }
+					}
+					scope:awr_caliph = {
+						assign_councillor_type = {
+							type = councillor_marshal
+							remove_existing_councillor = yes
+							target = scope:awr_nasir
+						}
+					}
+					trigger_event = {
+						id = awr_fatimid.1
+						days = { 5 10 }
+					}
+				}
+			}
+		}
+	}
+}

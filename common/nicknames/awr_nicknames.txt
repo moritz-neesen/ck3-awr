@@ -1,0 +1,2 @@
+﻿# Alle Wege führen nach Rom – eigene Beinamen
+nick_awr_nasir_al_dawla = { is_prefix = yes } # Nasir al-Dawla, "Helfer des Staates"

@@ -32,6 +32,9 @@ awr_on_game_start_after_lobby = {
 			}
 		}
 
+		# Fatimiden-Krise: Not, Seuche, Nasir al-Dawla (common/scripted_effects/awr_fatimid_effects.txt)
+		awr_fatimid_crisis_setup_effect = yes
+
 		# Schritt 5: Das Vermächtnis – Sergios gibt Neapel an den Papst, Aurora wird Adventurer.
 		character:awr_sergios ?= {
 			if = {

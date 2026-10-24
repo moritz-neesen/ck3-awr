@@ -1,0 +1,36 @@
+# Fatimid crisis 1066 (Nizar's background)
+
+Status: built on 2026-10-24, not tested in game.
+Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-Shidda, 1065–1072), Nasir al-Dawla ibn Hamdan.
+
+## Files
+| File | Content |
+|---|---|
+| `common/scripted_effects/awr_fatimid_effects.txt` | `awr_fatimid_crisis_setup_effect` (called in `awr_on_game_start_after_lobby`) |
+| `events/awr_fatimid_events.txt` | namespace `awr_fatimid`, events .1–.4, .10–.12 |
+| `history/characters/awr_characters.txt` | `awr_nasir_al_dawla` (al-Husayn, house_hamdan, imami, martial 14, maimed) |
+| `common/nicknames/awr_nicknames.txt` | `nick_awr_nasir_al_dawla` |
+| `common/modifiers/awr_modifiers.txt` | `awr_great_hardship_modifier` (6 years) |
+| `localization/*/awr_fatimid_l_*.yml` | texts DE/EN |
+
+## Sequence
+1. **Game start (after lobby), Caliph al-Mustansir (3096):** no debt (vanilla removes 1000 gold in 1060), treasury down to 50,
+   modifier "Die große Not" (−25 % income and levies, −10 vassal opinion, slower control and development),
+   designated heir cleared, typhus (major) in `c_al-gharbiya` (Nile Delta).
+   Nasir al-Dawla: courtier of the Caliph, noble family title (`create_noble_family_effect`), marshal.
+2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the vanilla CB `fp3_zanj_rebellion_war`
+   (event rebellion, target title `d_cairo`) and gets 3000 men for this war only: 1500 horse archers,
+   500 armored horsemen, 1000 mubarizun, in `c_sharkiya`. Nizar gets `.10`.
+3. **`awr_fatimid.2` every 3 days (hidden, max. 3 years):** if Nasir controls Cairo (`county_controller`) or has
+   war score ≥ 40 → `.3` for the Caliph.
+4. **`awr_fatimid.3` (Caliph, one option):** white peace (before the CB's victory effect can transfer titles),
+   vizierate with Nasir as diarch (swing 40), Rasad to the court of Baghdad, 90 % of gold to Nasir,
+   90 % of the treasury lost, prestige loss. Nizar gets `.11`.
+5. **3–5 weeks later, `awr_fatimid.4` (Caliph, one option):** `set_designated_heir` al-Majid (3098). Nizar gets `.12`
+   (stress, −30 opinion of al-Majid).
+
+## Test (console)
+- `run awr_fatimid_revolt.txt` – start the revolt now; `run awr_fatimid_vizier.txt` – event .3; `run awr_fatimid_heir.txt` – event .4.
+- Check: Nasir exists in Cairo with title "Nasir al-Daula", noble family, marshal; no war errors in `error.log`;
+  army of 3000 near Cairo; vizier after .3; al-Majid designated after .4; epidemic in the Delta; Caliph's gold ≥ 0.
+- Open points: can a landless noble family head be marshal? Does `start_war` work for him (he is a landless ruler)?

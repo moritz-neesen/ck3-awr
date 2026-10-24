@@ -134,3 +134,40 @@ awr_aurora = {
 		birth = yes
 	}
 }
+
+#############################################
+# Nasir al-Dawla – Fatimiden-Krise (events/awr_fatimid_events.txt)
+# Historisch: al-Husayn ibn al-Hasan ibn Hamdan, 1058–1060 Statthalter von Damaskus, bei al-Funaydiq (1060)
+# gefangen und am Arm verwundet; ab 1066 Führer der türkischen Truppen in Ägypten, nahm 1067 Kairo.
+# Geburtsdatum unbekannt (AWR: 1020). Marschall des Kalifen, Adelsfamilie und Aufstand: awr_fatimid_crisis_setup_effect.
+#############################################
+awr_nasir_al_dawla = {
+	name = "al-Husayn"
+	dynasty_house = house_hamdan # Hamdaniden (Banu Taghlib)
+	culture = "levantine"
+	rite = imami # Die Hamdaniden waren Zwölfer-Schiiten
+	disallow_random_traits = yes
+
+	diplomacy = 6
+	martial = 14
+	stewardship = 5
+	intrigue = 9
+	learning = 4
+	prowess = 10
+
+	trait = ambitious
+	trait = callous
+	trait = brave
+	trait = education_martial_3
+	trait = maimed # Armwunde von al-Funaydiq
+
+	1020.3.1 = {
+		birth = yes
+	}
+	1050.1.1 = {
+		give_nickname = nick_awr_nasir_al_dawla
+	}
+	1066.1.1 = {
+		employer = 3096 # al-Mustansir, Kairo
+	}
+}
