@@ -1,5 +1,5 @@
 ﻿# Alle Wege führen nach Rom – Großprojekt "Linderung der Not" zur Katastrophe awr_famine
-# Aufbau wie Vanillas great_project_flood (00_natural_disasters.txt). Kosten fest: alle vier Beiträge Pflicht – Korn/Deiche je 200, Byzanz/Armenküchen je 120
+# Aufbau wie Vanillas great_project_flood (00_natural_disasters.txt). Kosten fest: alle vier Beiträge Pflicht – Korn/Deiche je 250, Byzanz/Armenküchen je 200
 # (Gold oder, mit Schatzkammer, Schatzkammer) – erschwinglich, aber für einen bankrotten Kalifen oder kleine Vasallen
 # nicht nebenbei. Belohnungen wie Vanilla: Besitzer Legitimität, Statthalter Einfluss und Verwaltung, sonst Prestige/Frömmigkeit.
 great_project_awr_famine = {
@@ -67,14 +67,14 @@ great_project_awr_famine = {
 					value = 0
 					if = {
 						limit = { has_treasury = no }
-						add = 200
+						add = 250
 					}
 				}
 				treasury = {
 					value = 0
 					if = {
 						limit = { has_treasury = yes }
-						add = 200
+						add = 250
 					}
 				}
 			}
@@ -149,14 +149,14 @@ great_project_awr_famine = {
 					value = 0
 					if = {
 						limit = { has_treasury = no }
-						add = 200
+						add = 250
 					}
 				}
 				treasury = {
 					value = 0
 					if = {
 						limit = { has_treasury = yes }
-						add = 200
+						add = 250
 					}
 				}
 			}
@@ -231,14 +231,14 @@ great_project_awr_famine = {
 					value = 0
 					if = {
 						limit = { has_treasury = no }
-						add = 120
+						add = 200
 					}
 				}
 				treasury = {
 					value = 0
 					if = {
 						limit = { has_treasury = yes }
-						add = 120
+						add = 200
 					}
 				}
 			}
@@ -313,14 +313,14 @@ great_project_awr_famine = {
 					value = 0
 					if = {
 						limit = { has_treasury = no }
-						add = 120
+						add = 200
 					}
 				}
 				treasury = {
 					value = 0
 					if = {
 						limit = { has_treasury = yes }
-						add = 120
+						add = 200
 					}
 				}
 			}
