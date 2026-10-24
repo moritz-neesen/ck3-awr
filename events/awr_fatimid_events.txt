@@ -176,12 +176,12 @@ awr_fatimid.3 = {
 		}
 		# Rasad geht ins Exil: erst in awr_fatimid.5, nach dem Wechsel des Regenten. Verlässt sie den Hof vorher,
 		# wird sie als Diarchin ungültig und die Vanilla-Regentennachfolge springt an (Test 3: Nizar wurde Regent).
-		# Die Truppen plündern immer 500 Gold und 500 aus der Schatzkammer – auch in die Schulden
-		remove_short_term_gold = 500
-		scope:awr_nasir = { add_gold = 500 }
+		# Die Truppen plündern immer 200 Gold und 200 aus der Schatzkammer – auch in die Schulden
+		remove_short_term_gold = 200
+		scope:awr_nasir = { add_gold = 200 }
 		if = {
 			limit = { has_treasury = yes }
-			remove_treasury = 500
+			remove_treasury = 200
 		}
 		add_prestige = medium_prestige_loss
 		custom_tooltip = awr_fatimid.3.hint_tt

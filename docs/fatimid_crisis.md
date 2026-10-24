@@ -23,8 +23,8 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
    500 armored horsemen, 1000 mubarizun, 50 trebuchets (5 stacks), directly in Cairo (`c_cairo`). Nizar gets `.10`.
 3. **`awr_fatimid.2` every 3 days (hidden, max. 3 years):** if Nasir controls Cairo (`county_controller`) or has
    war score ≥ 40 → `.3` for the Caliph.
-4. **`awr_fatimid.3` (Caliph, one option):** white peace, always −500 gold (to Nasir)
-   and −500 treasury, also into debt, prestige loss. Nizar gets `.11`.
+4. **`awr_fatimid.3` (Caliph, one option):** white peace, always −200 gold (to Nasir)
+   and −200 treasury, also into debt, prestige loss. Nizar gets `.11`.
    One day later, **`.5`** (hidden, after the war has ended – a diarch at war with his liege is invalid):
    entrenched regency (`regency`) with Nasir as diarch, swing 100 (from 80 he cannot be removed, from 95 he may try to
    overthrow the Caliph, `regents_can_try_to_overthrow_present_lieges`). Not a vizierate: viziers may hold at most a
