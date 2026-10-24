@@ -28,3 +28,5 @@
  awr_turkish_revolt_war_white_peace_desc:0 "[defender.GetShortUIName|U] gibt den Forderungen der Truppen nach."
  awr_turkish_revolt_war_defeat_desc:0 "Der Aufstand ist niedergeschlagen."
  awr_iqta_noble_family_duchy:0 "Haus"
+ awr_turkish_troops_title_name:0 "Die türkischen Truppen"
+ awr_turkish_troops_title_adj:0 "Türkisch"

@@ -18,8 +18,10 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
    modifier "Die große Not" (−25 % income and levies, −10 vassal opinion, slower control and development),
    designated heir cleared, typhus (minor; major spread too fast in the test) in `c_al-gharbiya` (Nile Delta). Spread and deaths are rolled by
    the vanilla epidemic system (in the first test Rasad died of it; vanilla then asked Nizar to become regent and appointed another vizier).
-   Nasir al-Dawla: courtier of the Caliph, noble family title (`create_noble_family_effect`), marshal.
-2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
+   Nasir al-Dawla: courtier of the Caliph, marshal. **No noble family title**: vanilla `is_diarch_valid_trigger` allows a
+   vizier at most barony rank ("Viziers aren't big land-owners").
+2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir gets a temporary landless duchy "Die türkischen Truppen"
+   (pattern of vanilla `fp3_start_zanj_rebellion_effect`, removed at war end) and starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
    like vanilla `fp3_zanj_rebellion_war`, but white peace is possible – the vanilla CB forbids it; target title `d_cairo`) and gets 3000 men for this war only: 1500 horse archers,
    500 armored horsemen, 1000 mubarizun, 50 trebuchets (5 stacks), directly in Cairo (`c_cairo`). Nizar gets `.10`.
 3. **`awr_fatimid.2` every 3 days (hidden, max. 3 years):** if Nasir controls Cairo (`county_controller`) or has
@@ -41,3 +43,6 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 - 2026-10-24, test 1: Cairo occupied, `.3` fired, but `end_war = white_peace` failed (Zanj CB forbids white peace) and `set_diarch`
   failed (diarch still at war). Fixed with own CB and `.5`. Also: no flavorization for Nasir's landless noble family title
   (`x_nf_…`) → `common/flavorization/awr_flavorization.txt`.
+- 2026-10-24, test 2: `set_diarch` still invalid – Nasir's noble family title is duchy rank, viziers may hold at most a barony.
+  `end_diarchy` started the vanilla succession (Nizar regent, then an AI vizier). Fixed: no noble family title, temporary
+  revolt title instead, `set_diarchy_type = vizierate` on an existing diarchy instead of ending it.
