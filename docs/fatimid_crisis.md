@@ -16,8 +16,7 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 ## Sequence
 1. **Game start (after lobby), Caliph al-Mustansir (3096):** no debt (vanilla removes 1000 gold in 1060), treasury down to 50,
    modifier "Die große Not" (−25 % income and levies, −10 vassal opinion, slower control and development),
-   designated heir cleared, typhus (minor; major spread too fast in the test) in `c_al-gharbiya` (Nile Delta). Spread and deaths are rolled by
-   the vanilla epidemic system (in the first test Rasad died of it; vanilla then asked Nizar to become regent and appointed another vizier).
+   designated heir cleared. (No epidemic: removed after tests, too destructive.)
    Nasir al-Dawla: courtier of the Caliph, noble family title (duchy rank, `create_noble_family_effect`), marshal.
 2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
    like vanilla `fp3_zanj_rebellion_war`, but white peace is possible – the vanilla CB forbids it; target title `d_cairo`) and gets 3000 men for this war only: 1500 horse archers,
@@ -37,7 +36,7 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 ## Test (console)
 - `run awr_fatimid_revolt.txt` – start the revolt now; `run awr_fatimid_vizier.txt` – event .3; `run awr_fatimid_heir.txt` – event .4.
 - Check: Nasir exists in Cairo with title "Nasir al-Daula", noble family, marshal; no war errors in `error.log`;
-  army of 3000 and 50 trebuchets in Cairo; regent (power 100) one day after .3; al-Majid designated after .4; epidemic in the Delta; Caliph's gold ≥ 0.
+  army of 3000 and 50 trebuchets in Cairo; regent (power 100) one day after .3; al-Majid designated after .4; Caliph's gold ≥ 0.
 - Open points: can a landless noble family head be marshal? Does `start_war` work for him (he is a landless ruler)?
 
 ## Test log
@@ -58,3 +57,4 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
   dynasty (`dynasty_named_realms`) – that needs a tier name for a landless family title, which no entry gives; fallback
   entries did not help (removed). Fixed: `set_can_be_named_after_dynasty = no` on his family title (as vanilla does for
   the Zanj title), so the title's own name "Hamdanid Family" is used.
+- 2026-10-24: epidemic removed (too destructive, even at minor).
