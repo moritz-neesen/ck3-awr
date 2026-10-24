@@ -1,7 +1,7 @@
 ﻿# Alle Wege führen nach Rom – Fatimiden-Krise 1066 (Kalif al-Mustansir, 3096)
 # Aufruf: awr_on_game_start_after_lobby (common/on_action/awr_on_actions.txt).
-# Ablauf: Schulden weg, Schatzkammer fast leer, Katastrophe "Die große Not" (awr_famine), kein designierter Erbe,
-# Nasir al-Dawla wird Marschall mit Adelsfamilie und erhebt sich 5–10 Tage nach Spielstart (awr_fatimid.1).
+# Ablauf: Schulden weg, Schatzkammer 300, Katastrophe "Die große Not" (awr_famine), kein designierter Erbe,
+# Nasir al-Dawla wird Marschall mit Adelsfamilie und erhebt sich, wenn die Schatzkammer leer ist (awr_fatimid.1).
 
 awr_fatimid_crisis_setup_effect = {
 	character:3096 ?= {
@@ -20,26 +20,29 @@ awr_fatimid_crisis_setup_effect = {
 					multiply = -1
 				}
 			}
-			# Wie beim Gold auch bei der Schatzkammer keine Schulden (Test: -200; Vanillas Schuldeneintrag 1060 trifft
-			# bei Diwan offenbar die Schatzkammer). Danach höchstens 50.
+			# Schatzkammer zum Start genau 300: Mittel, um die Hungersnot zu dämpfen (awr_famine.1–.3).
+			# Ist sie leer, erheben sich die unbezahlten Truppen (awr_famine_trigger_revolt_effect).
 			if = {
-				limit = {
-					has_treasury = yes
-					treasury < 0
+				limit = { has_treasury = yes }
+				if = {
+					limit = { treasury < 300 }
+					add_treasury = {
+						value = 300
+						subtract = treasury
+					}
 				}
-				add_treasury = {
-					value = treasury
-					multiply = -1
+				else_if = {
+					limit = { treasury > 300 }
+					remove_treasury = {
+						value = treasury
+						subtract = 300
+					}
 				}
 			}
-			else_if = {
-				limit = {
-					has_treasury = yes
-					treasury > 50
-				}
-				remove_treasury = {
-					value = treasury
-					subtract = 50
+			else = {
+				add_gold = {
+					value = 300
+					subtract = gold
 				}
 			}
 			# "Die große Not" als Katastrophe mit Großprojekt (common/situation/situations/awr_famine.txt)
@@ -87,10 +90,7 @@ awr_fatimid_crisis_setup_effect = {
 							target = scope:awr_nasir
 						}
 					}
-					trigger_event = {
-						id = awr_fatimid.1
-						days = { 5 10 }
-					}
+					# Der Aufstand kommt, wenn die Schatzkammer leer ist (awr_famine_impact_monthly_effect)
 				}
 			}
 		}

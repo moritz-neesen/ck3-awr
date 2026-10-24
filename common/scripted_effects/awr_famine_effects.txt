@@ -6,7 +6,7 @@ awr_famine_start_effect = {
 		limit = { NOT = { exists = situation:awr_famine } }
 		start_situation = {
 			type = awr_famine
-			start_phase = recovery
+			start_phase = impact
 			save_scope_as = awr_famine_situation
 		}
 		scope:awr_famine_situation ?= {
@@ -73,6 +73,127 @@ awr_famine_ruler_start_effect = {
 				add_to_variable_list = {
 					name = great_projects
 					target = scope:awr_famine_project
+				}
+			}
+		}
+	}
+}
+
+# Situation, monatlich in der Hungersnot (root = Situation). Etwa alle zwei Monate ein Event für den Kalifen;
+# Aufstand, sobald seine Schatzkammer (ohne Schatzkammer: sein Gold) leer ist.
+awr_famine_impact_monthly_effect = {
+	character:3096 ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				has_title = title:k_egypt
+			}
+			if = {
+				limit = {
+					OR = {
+						AND = {
+							has_treasury = yes
+							treasury <= 0
+						}
+						AND = {
+							has_treasury = no
+							gold <= 0
+						}
+					}
+				}
+				awr_famine_trigger_revolt_effect = yes
+			}
+			random_list = {
+				50 = {
+					random_list = {
+						1 = { trigger_event = awr_famine.1 }
+						1 = { trigger_event = awr_famine.2 }
+						1 = { trigger_event = awr_famine.3 }
+					}
+				}
+				50 = {}
+			}
+		}
+	}
+}
+
+# Die unbezahlten Truppen erheben sich (einmal). Aufstand: events/awr_fatimid_events.txt, awr_fatimid.1
+awr_famine_trigger_revolt_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = awr_fatimid_revolt_triggered } }
+		set_global_variable = {
+			name = awr_fatimid_revolt_triggered
+			value = yes
+		}
+		character:awr_nasir_al_dawla ?= {
+			if = {
+				limit = { is_alive = yes }
+				trigger_event = {
+					id = awr_fatimid.1
+					days = { 5 15 }
+				}
+			}
+		}
+	}
+}
+
+# Scope: Kalif (Event-Root). Sucht eine Grafschaft im Notgebiet, bevorzugt in seinem Reich, mit Entwicklung > 0.
+awr_famine_pick_county_effect = {
+	situation:awr_famine ?= {
+		situation_sub_region:disaster_area = {
+			random_situation_sub_region_county = {
+				limit = {
+					holder.top_liege ?= root
+					development_level > 0
+				}
+				alternative_limit = { development_level > 0 }
+				save_scope_as = awr_famine_county
+			}
+		}
+	}
+}
+
+# Scope: Kalif. Dämpfung: höchstens 50 aus der Schatzkammer (ohne Schatzkammer: Gold), bis sie leer ist.
+awr_famine_pay_effect = {
+	if = {
+		limit = { has_treasury = yes }
+		remove_treasury = {
+			value = 50
+			max = treasury
+		}
+	}
+	else = {
+		remove_short_term_gold = {
+			value = 50
+			max = gold
+		}
+	}
+}
+
+# Hungersnot-Folgen in scope:awr_famine_county. $DEV$ = Entwicklungsverlust, $CHANCE$ = Chance (%) auf Unterernährung
+awr_famine_damage_effect = {
+	scope:awr_famine_county ?= {
+		change_development_level = -$DEV$
+		random = {
+			chance = $CHANCE$
+			holder = {
+				random_courtier = {
+					limit = {
+						is_ai = yes
+						is_adult = yes
+						NOT = { has_character_modifier = malnourished_modifier }
+						NOT = { this = root }
+						is_councillor = no
+					}
+					alternative_limit = {
+						is_ai = yes
+						NOT = { has_character_modifier = malnourished_modifier }
+						NOT = { this = root }
+					}
+					add_character_modifier = {
+						modifier = malnourished_modifier
+						years = 5
+					}
 				}
 			}
 		}

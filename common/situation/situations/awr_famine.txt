@@ -1,8 +1,11 @@
 ﻿# Alle Wege führen nach Rom – Katastrophe "Die große Not" (al-Shidda al-Uzma, Ägypten 1065–1072)
 # Aufbau wie Vanillas natural_disaster_flood (tgp_natural_disaster.txt), aber:
-#  - Start zum Spielstart direkt in "recovery" (Linderung), Gebiet: k_egypt (awr_famine_start_effect).
-#    "warning" und "impact" sind nur definiert, weil das Vanilla-Katastrophenfenster (window_tgp_natural_disaster)
-#    alle drei Phasen anzeigt; der Text der Phase "impact" spricht dort von Todesfällen, die es hier nicht gibt.
+#  - Start zum Spielstart direkt in "impact" (Hungersnot), Gebiet: k_egypt (awr_famine_start_effect).
+#    "warning" ist nur definiert, weil das Vanilla-Katastrophenfenster (window_tgp_natural_disaster) alle drei Phasen zeigt.
+#  - Hungersnot: etwa alle zwei Monate ein Event für den Kalifen (awr_famine.1–.3): Entwicklungsverlust, Chance auf
+#    "Unterernährt" (malnourished_modifier) bei Höflingen; der Kalif kann mit Geld dämpfen. Ist die Schatzkammer leer,
+#    erheben sich die unbezahlten Truppen (awr_fatimid.1). Die Hungersnot endet mit dem Aufstand (awr_fatimid.5) oder
+#    nach höchstens 2 Jahren, dann folgt die Linderung (Großprojekt).
 #  - keine zufälligen Schadens-Events, keine Todeswürfe: nur Modifier (Not des Kalifen, Hunger in den Grafschaften)
 #  - Wiederaufbau höchstens 6 Jahre (Variable awr_famine_timer), oder bis das Großprojekt "Linderung der Not" fertig ist
 #  - Großprojekt: common/great_projects/types/awr_famine_projects.txt
@@ -44,6 +47,10 @@ awr_famine = {
 			}
 			end_situation = yes
 		}
+		else_if = {
+			limit = { situation_current_phase = impact }
+			awr_famine_impact_monthly_effect = yes
+		}
 	}
 
 	participant_groups = {
@@ -73,7 +80,7 @@ awr_famine = {
 		}
 	}
 
-	start_phase = recovery
+	start_phase = impact
 
 	phases = {
 		warning = { # nicht genutzt (nur für das Vanilla-Fenster)
@@ -87,8 +94,8 @@ awr_famine = {
 				}
 			}
 		}
-		impact = { # nicht genutzt (nur für das Vanilla-Fenster)
-			max_duration = { days = 30 }
+		impact = { # Hungersnot, bis zum Aufstand der Truppen (awr_fatimid.5 wechselt zu recovery), höchstens 2 Jahre
+			max_duration = { years = 2 }
 			icon = "gfx/interface/icons/situation_types/natural_disaster_generic.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/fp4_condemned_village.dds"
 			map_province_effect = drought
@@ -116,7 +123,7 @@ awr_famine = {
 			future_phases = {
 				recovery = {
 					takeover_type = duration
-					takeover_duration = { days = 30 }
+					takeover_duration = { years = 2 }
 				}
 			}
 		}
@@ -126,6 +133,10 @@ awr_famine = {
 			map_province_effect = drought
 			map_province_effect_intensity = 0.5
 			max_duration = { years = 7 } # Rückfall; das Ende kommt über awr_famine_timer (6 Jahre ab Spielstart)
+			on_start = {
+				# Rückfall: kam es in 2 Jahren Hungersnot nicht zum Aufstand, kommt er jetzt
+				awr_famine_trigger_revolt_effect = yes
+			}
 			modifier_sets = {
 				awr_famine_hardship_effects = {
 					icon = "gfx/interface/icons/modifiers/county_modifier_development_negative.dds"

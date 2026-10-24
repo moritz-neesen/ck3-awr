@@ -8,3 +8,17 @@ awr_famine_project_in_recovery_trigger = {
 		}
 	}
 }
+
+# Scope: Kalif. Kann er die Not noch mit Geld dämpfen? (Schatzkammer, ohne Schatzkammer Gold, über 0)
+awr_famine_can_pay_trigger = {
+	OR = {
+		AND = {
+			has_treasury = yes
+			treasury > 0
+		}
+		AND = {
+			has_treasury = no
+			gold > 0
+		}
+	}
+}

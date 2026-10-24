@@ -1,0 +1,114 @@
+﻿# Alle Wege führen nach Rom – Hungersnot-Events (Katastrophe awr_famine, Phase "impact")
+# Für den Kalifen, etwa alle zwei Monate (awr_famine_impact_monthly_effect). Hauptfolge: Entwicklungsverlust in einer
+# Grafschaft des Notgebiets; Chance auf "Unterernährt" (malnourished_modifier, 5 Jahre) bei einem Höfling ihres Inhabers.
+# Option a: bis zu 50 Schatzkammer (ohne Schatzkammer: Gold) → -1 Entwicklung, 15 %. Die KI wählt sie immer.
+# Option b: -2 Entwicklung, 40 %.
+namespace = awr_famine
+
+awr_famine.1 = {
+	type = character_event
+	title = awr_famine.1.t
+	desc = awr_famine.1.desc
+	theme = realm
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	trigger = {
+		is_alive = yes
+		situation:awr_famine ?= { situation_current_phase = impact }
+	}
+
+	immediate = {
+		awr_famine_pick_county_effect = yes
+	}
+
+	option = { # dämpfen
+		name = awr_famine.1.a
+		trigger = { awr_famine_can_pay_trigger = yes }
+		custom_tooltip = awr_famine_pay_tt
+		awr_famine_pay_effect = yes
+		awr_famine_damage_effect = { DEV = 1 CHANCE = 15 }
+		ai_chance = { base = 100 }
+	}
+
+	option = { # nichts tun
+		name = awr_famine.1.b
+		awr_famine_damage_effect = { DEV = 2 CHANCE = 40 }
+		ai_chance = { base = 0 }
+	}
+}
+
+awr_famine.2 = {
+	type = character_event
+	title = awr_famine.2.t
+	desc = awr_famine.2.desc
+	theme = realm
+	override_background = { reference = village }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+
+	trigger = {
+		is_alive = yes
+		situation:awr_famine ?= { situation_current_phase = impact }
+	}
+
+	immediate = {
+		awr_famine_pick_county_effect = yes
+	}
+
+	option = { # dämpfen
+		name = awr_famine.2.a
+		trigger = { awr_famine_can_pay_trigger = yes }
+		custom_tooltip = awr_famine_pay_tt
+		awr_famine_pay_effect = yes
+		awr_famine_damage_effect = { DEV = 1 CHANCE = 15 }
+		ai_chance = { base = 100 }
+	}
+
+	option = { # nichts tun
+		name = awr_famine.2.b
+		awr_famine_damage_effect = { DEV = 2 CHANCE = 40 }
+		ai_chance = { base = 0 }
+	}
+}
+
+awr_famine.3 = {
+	type = character_event
+	title = awr_famine.3.t
+	desc = awr_famine.3.desc
+	theme = realm
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+
+	trigger = {
+		is_alive = yes
+		situation:awr_famine ?= { situation_current_phase = impact }
+	}
+
+	immediate = {
+		awr_famine_pick_county_effect = yes
+	}
+
+	option = { # dämpfen
+		name = awr_famine.3.a
+		trigger = { awr_famine_can_pay_trigger = yes }
+		custom_tooltip = awr_famine_pay_tt
+		awr_famine_pay_effect = yes
+		awr_famine_damage_effect = { DEV = 1 CHANCE = 15 }
+		ai_chance = { base = 100 }
+	}
+
+	option = { # nichts tun
+		name = awr_famine.3.b
+		awr_famine_damage_effect = { DEV = 2 CHANCE = 40 }
+		ai_chance = { base = 0 }
+	}
+}

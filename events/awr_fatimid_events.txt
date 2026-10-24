@@ -1,5 +1,6 @@
 ﻿# Alle Wege führen nach Rom – Fatimiden-Krise 1066
-# .1  Nasir al-Dawla erhebt sich (versteckt, Nasir). Aus awr_fatimid_crisis_setup_effect, 5–10 Tage nach Spielstart.
+# .1  Nasir al-Dawla erhebt sich (versteckt, Nasir). Aus awr_famine_trigger_revolt_effect, 5–15 Tage nachdem die
+#     Schatzkammer des Kalifen leer ist (Hungersnot, awr_famine).
 # .2  Prüfschleife alle 3 Tage (versteckt, Nasir): Kairo besetzt oder Kriegspunkte >= 40 -> .3
 # .3  Der Kalif muss nachgeben (Kalif, eine Option): Nasir wird Wesir, Rasad ins Exil, Plünderung
 # .4  Der Wesir erzwingt die Designation al-Majids (Kalif, eine Option), 3–5 Wochen nach .3
@@ -230,6 +231,15 @@ awr_fatimid.5 = {
 		}
 		set_diarch = scope:awr_nasir
 		set_diarchy_swing = 100 # Höchste Macht: ab 80 nicht absetzbar, ab 95 Umsturzversuch möglich
+		# Die Hungersnot geht in die Linderung über (Großprojekt)
+		situation:awr_famine ?= {
+			if = {
+				limit = { situation_current_phase = impact }
+				every_situation_sub_region = {
+					change_phase = { phase = recovery }
+				}
+			}
+		}
 		# Rasad geht ins Exil nach Bagdad (erst jetzt, da sie nicht mehr Diarchin ist)
 		character:additional_fatimids_1 ?= {
 			if = {

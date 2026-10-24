@@ -16,11 +16,11 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 | `localization/*/awr_fatimid_l_*.yml` | texts DE/EN |
 
 ## Sequence
-1. **Game start (after lobby), Caliph al-Mustansir (3096):** no debt (vanilla removes 1000 gold in 1060), no treasury debt either (raised to 0), at most 50 treasury,
+1. **Game start (after lobby), Caliph al-Mustansir (3096):** no debt (vanilla removes 1000 gold in 1060), treasury set to exactly 300 (means to dampen the famine),
    disaster "Die große Not" (`awr_famine`, see below),
    designated heir cleared. (No epidemic: removed after tests, too destructive.)
    Nasir al-Dawla: courtier of the Caliph, noble family title (duchy rank, `create_noble_family_effect`), marshal.
-2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
+2. **When the Caliph's treasury is empty** (famine events, see below; 5–15 days later), **`awr_fatimid.1` (hidden):** Nasir starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
    like vanilla `fp3_zanj_rebellion_war`, but white peace is possible – the vanilla CB forbids it; target title `d_cairo`) and gets 3000 men for this war only: 1500 horse archers,
    500 armored horsemen, 1000 mubarizun, 50 trebuchets (5 stacks), directly in Cairo (`c_cairo`). Nizar gets `.10`.
 3. **`awr_fatimid.2` every 3 days (hidden, max. 3 years):** if Nasir controls Cairo (`county_controller`) or has
@@ -65,7 +65,12 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 
 ## Disaster "Die große Not" (`awr_famine`)
 Own situation, built like vanilla `natural_disaster_flood` (`tgp_natural_disaster.txt`, no DLC check in the files).
-- Start at game start (`awr_famine_start_effect`), directly in phase **recovery** (relief; contributions possible at once).
+- Start at game start (`awr_famine_start_effect`), directly in phase **impact** (famine).
+  Famine: about every two months an event for the Caliph (`events/awr_famine_events.txt`, .1–.3): −2 development in a
+  county of the area and 40 % chance of "Malnourished" (`malnourished_modifier`, −0.5 health, 5 years) for a courtier of its
+  holder; option a (AI always) pays up to 50 treasury: −1 development, 15 %. When the treasury is empty, the unpaid troops
+  revolt (`awr_famine_trigger_revolt_effect`). The famine changes to **recovery** with Nasir's regency (`awr_fatimid.5`), or
+  after 2 years at most (then the revolt is triggered as fallback).
   Uses the vanilla disaster window (`window_tgp_natural_disaster`): it shows the phases warning / impact / recovery
   (so both are defined, but unused), severity (`var:severity` = 2), fatalities (`var:fatalities` = 0), effects and the
   great project. It uses no river or epicentre data.
@@ -87,3 +92,4 @@ Own situation, built like vanilla `natural_disaster_flood` (`tgp_natural_disaste
   and the owner gains medium legitimacy.
 
 - `run awr_famine_start.txt` – start the disaster (if none is running); `run awr_famine_end.txt` – end it.
+- `run awr_famine_event.txt` – famine event for the Caliph now; `run awr_famine_broke.txt` – empty his treasury (revolt follows within a month).
