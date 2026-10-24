@@ -54,3 +54,7 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 - 2026-10-24, test 3: title name of Nasir's family title still missing. Diwan's duchy entries check the holder's own government
   (`ignore_top_liege_government`). Fixed: `change_government = iqta_government` for Nasir after the family title, plus
   fallback entries (priority 1, `special_title = noble_family`) in `common/flavorization/awr_flavorization.txt`.
+- 2026-10-24, test 4: still no title name. The family title is Nasir's only (primary) title, and Diwan names realms after the
+  dynasty (`dynasty_named_realms`) – that needs a tier name for a landless family title, which no entry gives; fallback
+  entries did not help (removed). Fixed: `set_can_be_named_after_dynasty = no` on his family title (as vanilla does for
+  the Zanj title), so the title's own name "Hamdanid Family" is used.

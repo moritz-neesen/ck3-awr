@@ -27,6 +27,4 @@
  awr_turkish_revolt_war_victory_desc:0 "[defender.GetShortUIName|U] must give in to the troops' demands."
  awr_turkish_revolt_war_white_peace_desc:0 "[defender.GetShortUIName|U] gives in to the troops' demands."
  awr_turkish_revolt_war_defeat_desc:0 "The revolt is crushed."
- awr_noble_family_fallback_duchy:0 "House"
- awr_noble_family_fallback_county:0 "House"
 
