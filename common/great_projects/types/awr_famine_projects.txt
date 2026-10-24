@@ -1,5 +1,5 @@
 ﻿# Alle Wege führen nach Rom – Großprojekt "Linderung der Not" zur Katastrophe awr_famine
-# Aufbau wie Vanillas great_project_flood (00_natural_disasters.txt). Kosten fest: Pflichtbeiträge 200, freiwillige 120
+# Aufbau wie Vanillas great_project_flood (00_natural_disasters.txt). Kosten fest: alle vier Beiträge Pflicht – Korn/Deiche je 200, Byzanz/Armenküchen je 120
 # (Gold oder, mit Schatzkammer, Schatzkammer) – erschwinglich, aber für einen bankrotten Kalifen oder kleine Vasallen
 # nicht nebenbei. Belohnungen wie Vanilla: Besitzer Legitimität, Statthalter Einfluss und Verwaltung, sonst Prestige/Frömmigkeit.
 great_project_awr_famine = {
@@ -216,7 +216,7 @@ great_project_awr_famine = {
 		}
 		byzantine_grain = {
 			contributor_cooldown = natural_disaster_individual_contribution_cooldown_value
-			is_required = no
+			is_required = yes
 
 			context_allows_contributions = {
 				awr_famine_project_in_recovery_trigger = yes
@@ -298,7 +298,7 @@ great_project_awr_famine = {
 		}
 		soup_kitchens = {
 			contributor_cooldown = natural_disaster_individual_contribution_cooldown_value
-			is_required = no
+			is_required = yes
 
 			context_allows_contributions = {
 				awr_famine_project_in_recovery_trigger = yes
