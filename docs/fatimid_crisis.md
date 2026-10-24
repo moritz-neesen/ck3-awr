@@ -14,7 +14,7 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 | `localization/*/awr_fatimid_l_*.yml` | texts DE/EN |
 
 ## Sequence
-1. **Game start (after lobby), Caliph al-Mustansir (3096):** no debt (vanilla removes 1000 gold in 1060), treasury set to exactly 50 (also from below zero),
+1. **Game start (after lobby), Caliph al-Mustansir (3096):** no debt (vanilla removes 1000 gold in 1060), no treasury debt either (raised to 0), at most 50 treasury,
    modifier "Die große Not" (−25 % income and levies, −10 vassal opinion, slower control and development),
    designated heir cleared. (No epidemic: removed after tests, too destructive.)
    Nasir al-Dawla: courtier of the Caliph, noble family title (duchy rank, `create_noble_family_effect`), marshal.
@@ -58,5 +58,5 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
   entries did not help (removed). Fixed: `set_can_be_named_after_dynasty = no` on his family title (as vanilla does for
   the Zanj title), so the title's own name "Hamdanid Family" is used.
 - 2026-10-24: epidemic removed (too destructive, even at minor).
-- 2026-10-24: Caliph started with −200 treasury (vanilla debt entry of 1060 apparently hits the Diwan treasury). Fixed: treasury
-  is set to exactly 50, also from below zero.
+- 2026-10-24: Caliph started with −200 treasury (vanilla debt entry of 1060 apparently hits the Diwan treasury). Fixed: like the gold,
+  a negative treasury is raised to 0; a treasury above 50 is lowered to 50.
