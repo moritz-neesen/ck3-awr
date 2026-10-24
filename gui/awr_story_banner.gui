@@ -1,49 +1,33 @@
 ﻿######################################################
-# Alle Wege führen nach Rom – Banner der Kapitel-Geschichte unten rechts auf der Karte (wie Situationen)
+# Alle Wege führen nach Rom – Banner der Kapitel-Geschichte in der HUD-Zeile unten rechts (wie Situationen)
+# Eingebunden in gui/hud.gui (Override) als erstes Element von "in_progress_systems", also ganz links.
 # Die Geschichte steht in der Variable awr_story des Besitzers (awr_story_add_owner_effect).
 # GUI-Weg: GetPlayer.MakeScope.Var('awr_story').Story (Scope.Story, laut dump_data_types 1.20.1.1).
 # Klick öffnet die Situationsliste, dort steht die volle Geschichte.
-# Lage: über der Vanilla-Zeile mit Kriegen/Situationen (die liegt bei bottom|right, 175 px über dem Rand).
 ######################################################
-widget = {
-	name = "awr_story_banner"
-	size = { 90 90 }
-	allow_outside = yes # Testzeile oberhalb des Banners nicht abschneiden
-	layer = bottom
-	parentanchor = bottom|right
-	widgetanchor = bottom|right
-	position = { -500 -300 } # TEST: gut sichtbar; endgültige Lage folgt
-	visible = "[And( And( IsDefaultGUIMode, Not( IsPauseMenuShown ) ), And( Not( IsRightWindowOpen ), GetPlayer.MakeScope.Var('awr_story').IsSet ) )]"
-	datacontext = "[GetPlayer.MakeScope.Var('awr_story').Story]"
-
-	button_normal = {
-		size = { 100% 100% }
+types AwrStoryBanner
+{
+	type awr_story_banner = button_normal {
+		name = "awr_story_banner"
+		parentanchor = vcenter
+		size = { 90 90 }
+		visible = "[GetPlayer.MakeScope.Var('awr_story').IsSet]"
+		datacontext = "[GetPlayer.MakeScope.Var('awr_story').Story]"
 		onclick = "[ToggleGameView( 'situations' )]"
 		tooltip = "AWR_STORY_BANNER_TT"
-		using = tooltip_nw
+		using = tooltip_ne
 
-		button = {
+		highlight_icon = {
+			texture = "gfx/interface/window_situations/hud_situation_widget.dds"
 			size = { 88% 88% }
 			parentanchor = center
-			texture = "gfx/interface/window_situations/hud_situation_widget.dds"
-			alwaystransparent = yes
 		}
 
 		icon = {
 			parentanchor = center
 			size = { 60% 60% }
 			texture = "[Story.GetIcon]"
+			alwaystransparent = yes
 		}
-	}
-
-	# TEST (Option D): Gibt es den Kontext InGameBottomBar auch in einem Scripted Widget?
-	# Zeigt die Zahl der optionalen HUD-Elemente; ohne Kontext steht hier nichts und error.log meldet einen Fehler.
-	text_single = {
-		parentanchor = top|hcenter
-		widgetanchor = bottom|hcenter
-		position = { 0 -4 }
-		autoresize = yes
-		raw_text = "AWR_TEST [InGameBottomBar.GetHudOptionalItemsCount]"
-		default_format = "#high"
 	}
 }

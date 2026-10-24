@@ -205,6 +205,7 @@ A copy that is not updated keeps the old vanilla behaviour without any error.
 | `common/decisions/dlc_decisions/ep_3/zz_awr_diwan_06_ep3_admin_decisions.txt` | `convert_to_administrative_decision`: Diwan option, `# AWR` markers | LIOS (Diwan copy) | no, test needed |
 | `gui/00_awr_diwan_types.gui` | Diwan: type `hbox_vassal_contract_button` (`gui/shared/lists.gui`) | FIOS, own `types` block | no, test needed |
 | `gui/interaction_modify_vassal_window.gui` | Diwan: vassal contract window | **full file** (a window can only be replaced as a whole) | no, test needed |
+| `gui/hud.gui` | Vanilla HUD (1.20.1.1): one line `awr_story_banner = {}` as first item of `in_progress_systems` (marker `AWR:`); type in `gui/awr_story_banner.gui` | **full file**. A scripted widget cannot use the `InGameBottomBar` context (tested), so the banner cannot join the HUD row without this override. After a game patch: copy the new vanilla file and add the line again. | no, test needed |
 | `history/titles/awr_titles.txt` | `c_napoli` holder | Date merge, 1053.1.2 (vanilla 1053.1.1) | yes, in game |
 | `history/provinces/awr_provinces.txt` | Province 2690 (Wied) holding | Date merge | yes, in game |
 | `history/characters/awr_vanilla_character_patches.txt` | Characters 7060, 7757, 41706, 1740 (health 7) | `history_override_priority = 1`, base attributes and birth entry copied | **no, test needed** |
