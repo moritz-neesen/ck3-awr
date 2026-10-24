@@ -1,0 +1,408 @@
+﻿# Alle Wege führen nach Rom – Diwan (iqta_government) zum Spielstart 1066.9.15 über die Titelgeschichte.
+# Erzeugt aus der Vanilla-Geschichte (docs/research_diwan_realms.md, Plan B). Am 1066.9.1 eingetragen, nach allen Vanilla-Einträgen.
+# Generator: tools/gen_diwan.py (Liste REALMS). Neu erzeugen, wenn sich die Vanilla-Geschichte ändert.
+# Herrscher und ausgewählte Vasallen werden Diwan; alle anderen Vasallen bleiben Clan.
+
+### Große Seldschuken / Great Seljuks
+# 3040 Alp_Arslan (e_persia, k_persia, d_hamadan, d_isfahan, d_kermanshah, c_dinawar, c_hamadan, c_hulwan, c_khuwar, c_kirkuk, c_nihawand, c_qom, c_rayy, c_shahrazur, c_takrit)
+e_persia = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+k_persia = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+d_hamadan = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+d_isfahan = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+d_kermanshah = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_dinawar = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_hamadan = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_hulwan = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_khuwar = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_kirkuk = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_nihawand = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_qom = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_rayy = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_shahrazur = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_takrit = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 1229929 Atsiz (c_dihistan, c_farava)
+c_dihistan = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_farava = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 1229930 Eksu_k (c_abivard)
+c_abivard = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 93319 Ertigin (d_basra, c_akhadid, c_basra, c_qadisiya, c_ubulla, c_waqisa)
+d_basra = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_akhadid = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_basra = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_qadisiya = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_ubulla = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_waqisa = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 20698 Murtaza (c_batiha)
+c_batiha = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+
+### Fatimiden / Fatimids
+# 3096 al-Mustansir (k_egypt, c_al-gharbiya, c_cairo, c_damietta, c_sharkiya)
+k_egypt = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_al-gharbiya = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_cairo = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_damietta = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_sharkiya = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 20768 Haydar (d_damascus, c_balqa, c_damascus, c_hauran, c_irbid, c_juwair)
+d_damascus = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_balqa = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_damascus = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_hauran = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_irbid = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_juwair = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 3098 al-Majid (d_alexandria, c_alexandria, c_fayyum, c_giza, c_sullum)
+d_alexandria = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_alexandria = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_fayyum = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_giza = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_sullum = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 20766 Khalid (c_bahriya, c_dakhla, c_farafra)
+c_bahriya = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_dakhla = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_farafra = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 3100 al-Mustali (c_al-buhaira, c_bahnasa, c_ushmun)
+c_al-buhaira = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_bahnasa = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_ushmun = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 20799 Abdul-Madjid (c_aswan, c_asyut, c_kharga, c_qus)
+c_aswan = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_asyut = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_kharga = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_qus = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 41706 Abu_Mansur_al-Nizar (d_palestine, c_jerusalem)
+d_palestine = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_jerusalem = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 34980 Badr (c_acre)
+c_acre = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 20772 Muzaffaraddin (c_beirut)
+c_beirut = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 20819 Ilyas (c_qusayr)
+c_qusayr = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 20790 Yasar (c_farama, c_sinai)
+c_farama = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_sinai = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 20788 Qasim (c_firaun)
+c_firaun = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+
+### Ghaznawiden / Ghaznavids
+# 144133 Ibrahim (k_kabulistan, d_kabul, d_zabulistan, c_bamian, c_ghazna, c_kabul, c_urgun)
+k_kabulistan = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+d_kabul = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+d_zabulistan = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_bamian = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_ghazna = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_kabul = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_urgun = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# 20690 Kemaladdin (c_rukhaj, c_sibi, c_zamindawar)
+c_rukhaj = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_sibi = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_zamindawar = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# extra_ghaznavids_6 Majdud (c_zabulistan)
+c_zabulistan = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# extra_ghaznavids_12 Izedyar (c_purushapura)
+c_purushapura = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+# ghaznavid_vassal_3 Abul_Naim (d_lahore, c_bhera, c_lahur, c_shorkot)
+d_lahore = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_bhera = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_lahur = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+c_shorkot = {
+	1066.9.1 = {
+		government = iqta_government
+	}
+}
+

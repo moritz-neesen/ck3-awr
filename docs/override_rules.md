@@ -201,6 +201,8 @@ A copy that is not updated keeps the old vanilla behaviour without any error.
 | `common/script_values/zz_awr_spymaster_values.txt` | `spymaster_find_secrets_secret_discovery_chance` | LIOS, full copy, `# AWR` block: +15 with `awr_digging_for_dirt_modifier` | no, test needed |
 | `common/*/zz_awr_diwan_*.txt` (19 files) | Diwan: changed objects of 19 vanilla files (see `docs/diwan_merge.md`) | LIOS, single objects instead of the full-file copies of the original mod | no, test needed |
 | `events/awr_diwan_event_overrides.txt` | Diwan: `petition_liege.0101`, `.9000`, `.9001`, `diarchy.1201` | `id_override_priority = 1`; file-local scripted effects/triggers of `diarchy_events.txt` copied | no, test needed |
+| `history/titles/awr_diwan_titles.txt` | `government = iqta_government` for 75 titles at 1066.9.1 | title history date entry (merges with vanilla) | no, test needed |
+| `common/decisions/dlc_decisions/ep_3/zz_awr_diwan_06_ep3_admin_decisions.txt` | `convert_to_administrative_decision`: Diwan option, `# AWR` markers | LIOS (Diwan copy) | no, test needed |
 | `gui/00_awr_diwan_types.gui` | Diwan: type `hbox_vassal_contract_button` (`gui/shared/lists.gui`) | FIOS, own `types` block | no, test needed |
 | `gui/interaction_modify_vassal_window.gui` | Diwan: vassal contract window | **full file** (a window can only be replaced as a whole) | no, test needed |
 | `history/titles/awr_titles.txt` | `c_napoli` holder | Date merge, 1053.1.2 (vanilla 1053.1.1) | yes, in game |

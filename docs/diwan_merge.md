@@ -28,5 +28,24 @@ Compare every `zz_awr_diwan_*` object, the four events and the window with the n
 1. `database_conflicts.log`: one "Overriding entry" line per `zz_awr_diwan_*` object (shows that LIOS works for
    customizable localization, diarchy types, puppet types, tax slots and flavorization too).
 2. `error.log`: no duplicate event ID for the four events, no unknown scripted effect in `diarchy.1201`.
-3. In game: the Fatimids and the Great Seljuks are Diwan at game start; Nizar (41706) is a governor;
-   the vassal contract window shows the Diwan block; German texts appear.
+3. In game: only the Great Seljuks, the Fatimids and the Ghaznavids are Diwan at game start (the Almoravids,
+   Western Karakhanids, Volga Bulgaria, Soomras and Zirids stay Clan); Nizar (41706) is a governor; no Diwan
+   letter at game start (`ep3_decisions_event.4060` / `.4065`); the rulers and their duchy-rank governor house heads
+   have a noble family title; the vassal contract window shows the Diwan block; German texts appear.
+4. Decision "Adopt Administrative Government" for a Clan king of Islamic faith or Arabic, Iranian or Turkic culture:
+   the Diwan option is shown and gives `iqta_government`.
+
+## AWR changes to Diwan's behaviour (2026-10-24, plan B in `docs/research_diwan_realms.md`)
+
+| Original | AWR |
+|---|---|
+| At game start, every independent Clan realm (Islam or Arabic/Iranian/Turkic culture, kingdom rank and up) is converted (`iqta_game_start_adopt`), with the vanilla letters to the vassals. | Diwan comes from title history: `history/titles/awr_diwan_titles.txt` (75 titles, generated from vanilla history). Only Seljuks, Fatimids, Ghaznavids and selected vassals. `awr_diwan_setup_effect` (on_game_start, no events) adds noble families, the governor trait and a start treasury. |
+| Quarterly check converts such realms later (`iqta_clan_realm_becomes_iqta`). | Removed. |
+| The decision `convert_to_administrative_decision` is hidden for such realms. | Shown, with an extra option "Diwan" (`go_iqta_government`, `flag:dynamic`), valid from kingdom rank for these realms. |
+
+Governors at start (all other vassals stay Clan):
+- Seljuks: Turkish amirs outside the Seljuk house (Atsiz, Eksuk, Ertigin, Murtaza). Seljuk princes and local dynasties stay Clan.
+- Fatimids: Ismaili holders (Haydar of Damascus, al-Majid, al-Mustali, Abdul-Madjid, Nizar, Badr of Acre, Beirut) and the Egyptian counts (Qusayr, Farama, Firaun).
+- Ghaznavids: Kemaladdin (Zamindawar), the princes Majdud and Izedyar, Abul Naim (Lahore).
+To change the list: edit `REALMS` in the generator (see the file header) or the history file directly.
+

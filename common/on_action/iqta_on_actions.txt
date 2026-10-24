@@ -2,9 +2,18 @@
 # IQTA MOD on_actions
 # These append to the vanilla on_actions without replacing them.
 
+on_game_start = {
+	on_actions = { awr_diwan_game_start } # AWR
+}
+
+# AWR: Adelsfamilien, Statthalter-Merkmal und Schatzkammer für die Diwan-Reiche aus der Titelgeschichte
+awr_diwan_game_start = {
+	effect = { awr_diwan_setup_effect = yes }
+}
+
 on_game_start_after_lobby = {
 	on_actions = {
-		iqta_game_start_adopt
+		# iqta_game_start_adopt # AWR: Diwan zum Spielstart kommt aus history/titles/awr_diwan_titles.txt
 		iqta_game_start_caliph_naming
 		iqta_game_start_tax_display
 	}
@@ -17,11 +26,12 @@ yearly_playable_pulse = {
 	}
 }
 
-quarterly_playable_pulse = {
-	on_actions = {
-		iqta_clan_realm_becomes_iqta
-	}
-}
+# AWR: automatische Umwandlung entfernt; spätere Reiche nutzen die Entscheidung convert_to_administrative_decision (Diwan-Option)
+# quarterly_playable_pulse = {
+# 	on_actions = {
+# 		iqta_clan_realm_becomes_iqta
+# 	}
+# }
 
 on_title_gain = {
 	on_actions = {
