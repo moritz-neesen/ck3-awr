@@ -21,9 +21,7 @@ awr_turkish_revolt_war = {
 	valid_to_start = { always = no }
 
 	on_invalidated_desc = msg_invalidate_war_title
-	on_invalidated = {
-		scope:attacker = { awr_fatimid_remove_revolt_title_effect = yes }
-	}
+	on_invalidated = {}
 
 	on_declaration = {
 		on_declared_war = yes
@@ -72,7 +70,6 @@ awr_turkish_revolt_war = {
 		scope:defender = {
 			add_prestige = medium_prestige_value
 		}
-		scope:attacker = { awr_fatimid_remove_revolt_title_effect = yes }
 	}
 
 	transfer_behavior = transfer

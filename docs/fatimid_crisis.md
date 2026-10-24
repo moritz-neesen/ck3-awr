@@ -18,18 +18,17 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
    modifier "Die große Not" (−25 % income and levies, −10 vassal opinion, slower control and development),
    designated heir cleared, typhus (minor; major spread too fast in the test) in `c_al-gharbiya` (Nile Delta). Spread and deaths are rolled by
    the vanilla epidemic system (in the first test Rasad died of it; vanilla then asked Nizar to become regent and appointed another vizier).
-   Nasir al-Dawla: courtier of the Caliph, marshal. **No noble family title**: vanilla `is_diarch_valid_trigger` allows a
-   vizier at most barony rank ("Viziers aren't big land-owners").
-2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir gets a temporary landless duchy "Die türkischen Truppen"
-   (pattern of vanilla `fp3_start_zanj_rebellion_effect`, removed at war end) and starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
+   Nasir al-Dawla: courtier of the Caliph, noble family title (duchy rank, `create_noble_family_effect`), marshal.
+2. **5–10 days later, `awr_fatimid.1` (hidden):** Nasir starts a war with the AWR CB `awr_turkish_revolt_war` (`common/casus_belli_types/awr_wars.txt`;
    like vanilla `fp3_zanj_rebellion_war`, but white peace is possible – the vanilla CB forbids it; target title `d_cairo`) and gets 3000 men for this war only: 1500 horse archers,
    500 armored horsemen, 1000 mubarizun, 50 trebuchets (5 stacks), directly in Cairo (`c_cairo`). Nizar gets `.10`.
 3. **`awr_fatimid.2` every 3 days (hidden, max. 3 years):** if Nasir controls Cairo (`county_controller`) or has
    war score ≥ 40 → `.3` for the Caliph.
 4. **`awr_fatimid.3` (Caliph, one option):** white peace; one day later (`.5`, hidden, after the war has ended –
-   a diarch at war with his liege is invalid) vizierate with Nasir as diarch (swing 100, maximum), Rasad to the court of Baghdad, always −500 gold (to Nasir)
-   and −500 treasury, also into debt, prestige loss. Note: from swing 90 vanilla lets the diarch try to overthrow
-   the liege (`regents_can_try_to_overthrow_present_lieges`). Nizar gets `.11`.
+   a diarch at war with his liege is invalid) entrenched regency (`regency`) with Nasir as diarch, swing 100
+   (from 80 he cannot be removed, from 95 he may try to overthrow the Caliph). Not a vizierate: viziers may hold at most
+   a barony, Nasir holds a duchy-rank noble family title. An existing diarchy is converted (`set_diarchy_type`), not ended, Rasad to the court of Baghdad, always −500 gold (to Nasir)
+   and −500 treasury, also into debt, prestige loss.(`regents_can_try_to_overthrow_present_lieges`). Nizar gets `.11`.
 5. **3–5 weeks later, `awr_fatimid.4` (Caliph, one option):** `set_designated_heir` al-Majid (3098). Nizar gets `.12`
    (stress, −30 opinion of al-Majid).
 
@@ -46,3 +45,5 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 - 2026-10-24, test 2: `set_diarch` still invalid – Nasir's noble family title is duchy rank, viziers may hold at most a barony.
   `end_diarchy` started the vanilla succession (Nizar regent, then an AI vizier). Fixed: no noble family title, temporary
   revolt title instead, `set_diarchy_type = vizierate` on an existing diarchy instead of ending it.
+- 2026-10-24, decision: noble family title kept, Nasir becomes entrenched regent instead of vizier (event texts keep the
+  historical word "Wesir").

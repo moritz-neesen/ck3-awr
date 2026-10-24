@@ -1,7 +1,7 @@
 ﻿# Alle Wege führen nach Rom – Fatimiden-Krise 1066 (Kalif al-Mustansir, 3096)
 # Aufruf: awr_on_game_start_after_lobby (common/on_action/awr_on_actions.txt).
 # Ablauf: Schulden weg, Schatzkammer fast leer, "Die große Not", kein designierter Erbe, Seuche im Delta,
-# Nasir al-Dawla wird Marschall und erhebt sich 5–10 Tage nach Spielstart (awr_fatimid.1).
+# Nasir al-Dawla wird Marschall mit Adelsfamilie und erhebt sich 5–10 Tage nach Spielstart (awr_fatimid.1).
 
 awr_fatimid_crisis_setup_effect = {
 	character:3096 ?= {
@@ -43,7 +43,7 @@ awr_fatimid_crisis_setup_effect = {
 					intensity = minor # major breitet sich zu schnell aus (Test 2026-10-24)
 				}
 			}
-			# Nasir al-Dawla: Marschall
+			# Nasir al-Dawla: Marschall mit Adelsfamilie
 			character:awr_nasir_al_dawla ?= {
 				if = {
 					limit = { is_alive = yes }
@@ -55,8 +55,14 @@ awr_fatimid_crisis_setup_effect = {
 						}
 						scope:awr_caliph = { add_courtier = scope:awr_nasir }
 					}
-					# Keine Adelsfamilie: Wesire dürfen höchstens Baronien halten (Vanilla is_diarch_valid_trigger).
-					# Für den Aufstand bekommt er einen vorübergehenden Titel (awr_fatimid.1).
+					# Adelsfamilie (Herzogsrang). Darum wird er später Regent, nicht Wesir: Wesire dürfen höchstens
+					# Baronien halten (Vanilla is_diarch_valid_trigger). Der Titel macht ihn auch kriegsfähig.
+					if = {
+						limit = {
+							NOT = { any_held_title = { is_noble_family_title = yes } }
+						}
+						create_noble_family_effect = { GOVERNMENT_GIVER = scope:awr_caliph }
+					}
 					scope:awr_caliph = {
 						assign_councillor_type = {
 							type = councillor_marshal
@@ -74,20 +80,3 @@ awr_fatimid_crisis_setup_effect = {
 	}
 }
 
-# Scope: Nasir al-Dawla. Entfernt den vorübergehenden Titel des Aufstands; danach Höfling des Kalifen.
-awr_fatimid_remove_revolt_title_effect = {
-	every_held_title = {
-		limit = { has_variable = awr_revolt_title }
-		save_scope_as = awr_destroyable_title
-		prev = { destroy_title = scope:awr_destroyable_title }
-	}
-	if = {
-		limit = {
-			is_alive = yes
-			is_ruler = no
-			character:3096 ?= { is_alive = yes }
-			NOT = { employer ?= character:3096 }
-		}
-		character:3096 = { add_courtier = prev }
-	}
-}
