@@ -11,7 +11,7 @@ widget = {
 	layer = bottom
 	parentanchor = bottom|right
 	widgetanchor = bottom|right
-	position = { -10 -185 }
+	position = { -500 -300 } # TEST: gut sichtbar; endgültige Lage folgt
 	visible = "[And( And( IsDefaultGUIMode, Not( IsPauseMenuShown ) ), And( Not( IsRightWindowOpen ), GetPlayer.MakeScope.Var('awr_story').IsSet ) )]"
 	datacontext = "[GetPlayer.MakeScope.Var('awr_story').Story]"
 
@@ -40,7 +40,7 @@ widget = {
 	text_single = {
 		parentanchor = top|hcenter
 		position = { 0 -22 }
-		text = "AWR_TEST [InGameBottomBar.GetHudOptionalItemsCount]"
+		raw_text = "AWR_TEST [InGameBottomBar.GetHudOptionalItemsCount]"
 		default_format = "#high"
 	}
 }
