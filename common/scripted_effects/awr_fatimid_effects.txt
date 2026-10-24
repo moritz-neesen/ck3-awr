@@ -69,6 +69,14 @@ awr_fatimid_crisis_setup_effect = {
 						limit = { NOT = { has_government = iqta_government } }
 						change_government = iqta_government
 					}
+					# Der Familientitel ist sein einziger (Haupt-)Titel. Diwan benennt Reiche nach der Dynastie
+					# (dynasty_named_realms) und sucht dafür eine Rangbezeichnung, die es für einen landlosen Familientitel
+					# nicht gibt ("Failed to find any valid flavorization", Anzeige "Hamdanidisches Herzogtum").
+					# Wie Vanillas Zandsch-Titel: nicht nach der Dynastie benennen, dann gilt der Titelname ("Hamdanid Family").
+					every_held_title = {
+						limit = { is_noble_family_title = yes }
+						set_can_be_named_after_dynasty = no
+					}
 					scope:awr_caliph = {
 						assign_councillor_type = {
 							type = councillor_marshal
