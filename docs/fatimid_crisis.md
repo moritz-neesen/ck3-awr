@@ -65,7 +65,10 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 
 ## Disaster "Die große Not" (`awr_famine`)
 Own situation, built like vanilla `natural_disaster_flood` (`tgp_natural_disaster.txt`, no DLC check in the files).
-- Start at game start (`awr_famine_start_effect`), directly in phase **impact** (30 days), then **recovery**.
+- Start at game start (`awr_famine_start_effect`), directly in phase **recovery** (relief; contributions possible at once).
+  Uses the vanilla disaster window (`window_tgp_natural_disaster`): it shows the phases warning / impact / recovery
+  (so both are defined, but unused), severity (`var:severity` = 2), fatalities (`var:fatalities` = 0), effects and the
+  great project. It uses no river or epicentre data.
   Area: all de jure counties of `k_egypt`; centre Cairo. Map effect "drought".
 - No random impact events, no death rolls. While active (both phases):
   independent rulers in the area (the Caliph): −25 % income, −25 % levies, −10 vassal opinion, −25 % control growth;

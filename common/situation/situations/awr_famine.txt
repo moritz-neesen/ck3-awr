@@ -1,6 +1,8 @@
 ﻿# Alle Wege führen nach Rom – Katastrophe "Die große Not" (al-Shidda al-Uzma, Ägypten 1065–1072)
 # Aufbau wie Vanillas natural_disaster_flood (tgp_natural_disaster.txt), aber:
-#  - Start zum Spielstart direkt in "impact" (keine Warnung), Gebiet: k_egypt (awr_famine_start_effect)
+#  - Start zum Spielstart direkt in "recovery" (Linderung), Gebiet: k_egypt (awr_famine_start_effect).
+#    "warning" und "impact" sind nur definiert, weil das Vanilla-Katastrophenfenster (window_tgp_natural_disaster)
+#    alle drei Phasen anzeigt; der Text der Phase "impact" spricht dort von Todesfällen, die es hier nicht gibt.
 #  - keine zufälligen Schadens-Events, keine Todeswürfe: nur Modifier (Not des Kalifen, Hunger in den Grafschaften)
 #  - Wiederaufbau höchstens 6 Jahre (Variable awr_famine_timer), oder bis das Großprojekt "Linderung der Not" fertig ist
 #  - Großprojekt: common/great_projects/types/awr_famine_projects.txt
@@ -10,6 +12,7 @@ awr_famine = {
 	icon = {
 		reference = "gfx/interface/icons/situation_types/natural_disaster_generic.dds"
 	}
+	gui_window_name = window_tgp_natural_disaster # Vanilla-Katastrophenfenster (nutzt die Variablen severity und fatalities)
 
 	sub_regions = {
 		disaster_area = {
@@ -70,10 +73,21 @@ awr_famine = {
 		}
 	}
 
-	start_phase = impact
+	start_phase = recovery
 
 	phases = {
-		impact = {
+		warning = { # nicht genutzt (nur für das Vanilla-Fenster)
+			max_duration = { days = 1 }
+			icon = "gfx/interface/icons/icon_event_effect.dds"
+			illustration = "gfx/interface/illustrations/event_scenes/desert.dds"
+			future_phases = {
+				impact = {
+					takeover_type = duration
+					takeover_duration = { days = 1 }
+				}
+			}
+		}
+		impact = { # nicht genutzt (nur für das Vanilla-Fenster)
 			max_duration = { days = 30 }
 			icon = "gfx/interface/icons/situation_types/natural_disaster_generic.dds"
 			illustration = "gfx/interface/illustrations/event_scenes/fp4_condemned_village.dds"
