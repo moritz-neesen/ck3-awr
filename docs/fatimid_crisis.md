@@ -24,18 +24,19 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
    500 armored horsemen, 1000 mubarizun, 50 trebuchets (5 stacks), directly in Cairo (`c_cairo`). Nizar gets `.10`.
 3. **`awr_fatimid.2` every 3 days (hidden, max. 3 years):** if Nasir controls Cairo (`county_controller`) or has
    war score ≥ 40 → `.3` for the Caliph.
-4. **`awr_fatimid.3` (Caliph, one option):** white peace; one day later (`.5`, hidden, after the war has ended –
-   a diarch at war with his liege is invalid) entrenched regency (`regency`) with Nasir as diarch, swing 100
-   (from 80 he cannot be removed, from 95 he may try to overthrow the Caliph). Not a vizierate: viziers may hold at most
-   a barony, Nasir holds a duchy-rank noble family title. An existing diarchy is converted (`set_diarchy_type`), not ended, Rasad to the court of Baghdad, always −500 gold (to Nasir)
-   and −500 treasury, also into debt, prestige loss.(`regents_can_try_to_overthrow_present_lieges`). Nizar gets `.11`.
+4. **`awr_fatimid.3` (Caliph, one option):** white peace, Rasad to the court of Baghdad, always −500 gold (to Nasir)
+   and −500 treasury, also into debt, prestige loss. Nizar gets `.11`.
+   One day later, **`.5`** (hidden, after the war has ended – a diarch at war with his liege is invalid):
+   entrenched regency (`regency`) with Nasir as diarch, swing 100 (from 80 he cannot be removed, from 95 he may try to
+   overthrow the Caliph, `regents_can_try_to_overthrow_present_lieges`). Not a vizierate: viziers may hold at most a
+   barony, Nasir holds a duchy-rank noble family title. An existing diarchy is converted (`set_diarchy_type`), not ended.
 5. **3–5 weeks later, `awr_fatimid.4` (Caliph, one option):** `set_designated_heir` al-Majid (3098). Nizar gets `.12`
    (stress, −30 opinion of al-Majid).
 
 ## Test (console)
 - `run awr_fatimid_revolt.txt` – start the revolt now; `run awr_fatimid_vizier.txt` – event .3; `run awr_fatimid_heir.txt` – event .4.
 - Check: Nasir exists in Cairo with title "Nasir al-Daula", noble family, marshal; no war errors in `error.log`;
-  army of 3000 near Cairo; vizier after .3; al-Majid designated after .4; epidemic in the Delta; Caliph's gold ≥ 0.
+  army of 3000 and 50 trebuchets in Cairo; regent (power 100) one day after .3; al-Majid designated after .4; epidemic in the Delta; Caliph's gold ≥ 0.
 - Open points: can a landless noble family head be marshal? Does `start_war` work for him (he is a landless ruler)?
 
 ## Test log
