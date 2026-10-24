@@ -5,6 +5,7 @@
 #  - Phasen-Schlüssel awr_famine_warning / awr_famine_impact / awr_famine_recovery (eigene Phasennamen statt "Impact")
 #  - Phaseneffekte (Modifier) auch in der Hungersnot sichtbar
 #  - eigene Texte: AWR_FAMINE_IMPACT_EFFECTS(_HEADER), awr_famine_*_description / *_recommendations
+#  - AWR_FAMINE_IMPACT_EFFECTS als text_multi (mehrzeilig), Vanilla hat text_single
 # Nach Spiel-Updates mit der neuen Vanilla-Datei vergleichen.
 ######################################################
 ######################################################
@@ -411,8 +412,10 @@ window = {
 								hbox = {
 									layoutpolicy_horizontal = expanding
 
-									text_single = {
+									text_multi = { # AWR: mehrzeilig, sonst sprengt die lange Zeile das Fenster
 										visible = "[EqualTo_string( 'awr_famine_impact' , Situation.GetTopCurrentPhase.GetType.GetKey )]"
+										autoresize = yes
+										max_width = 480
 										text = "AWR_FAMINE_IMPACT_EFFECTS"
 									}
 
@@ -1003,11 +1006,11 @@ template awr_famine_situation_phase_type_natural_disaster_tooltip {
 							visible = "[EqualTo_string( 'awr_famine_impact' , SituationPhaseType.GetKey )]"
 							layoutpolicy_horizontal = expanding
 
-							text_single = {
+							text_multi = { # AWR: mehrzeilig
 								margin_left = 8
+								autoresize = yes
 								max_width = 400
 								text = "AWR_FAMINE_IMPACT_EFFECTS"
-								align = nobaseline
 							}
 							expand = {}
 						}
