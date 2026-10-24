@@ -174,26 +174,8 @@ awr_fatimid.3 = {
 				days = 1
 			}
 		}
-		# Rasad geht ins Exil nach Bagdad
-		if = {
-			limit = { exists = scope:awr_rasad }
-			if = {
-				limit = {
-					title:d_baghdad.holder ?= {
-						is_alive = yes
-						NOT = { this = root }
-					}
-				}
-				title:d_baghdad.holder = { add_courtier = scope:awr_rasad }
-			}
-			scope:awr_rasad = {
-				add_opinion = {
-					target = scope:awr_nasir
-					modifier = hate_opinion
-					opinion = -60
-				}
-			}
-		}
+		# Rasad geht ins Exil: erst in awr_fatimid.5, nach dem Wechsel des Regenten. Verlässt sie den Hof vorher,
+		# wird sie als Diarchin ungültig und die Vanilla-Regentennachfolge springt an (Test 3: Nizar wurde Regent).
 		# Die Truppen plündern immer 500 Gold und 500 aus der Schatzkammer – auch in die Schulden
 		remove_short_term_gold = 500
 		scope:awr_nasir = { add_gold = 500 }
@@ -248,6 +230,36 @@ awr_fatimid.5 = {
 		}
 		set_diarch = scope:awr_nasir
 		set_diarchy_swing = 100 # Höchste Macht: ab 80 nicht absetzbar, ab 95 Umsturzversuch möglich
+		# Rasad geht ins Exil nach Bagdad (erst jetzt, da sie nicht mehr Diarchin ist)
+		character:additional_fatimids_1 ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					NOT = { this = root }
+				}
+				save_scope_as = awr_rasad
+			}
+		}
+		# Rasad geht ins Exil nach Bagdad
+		if = {
+			limit = { exists = scope:awr_rasad }
+			if = {
+				limit = {
+					title:d_baghdad.holder ?= {
+						is_alive = yes
+						NOT = { this = root }
+					}
+				}
+				title:d_baghdad.holder = { add_courtier = scope:awr_rasad }
+			}
+			scope:awr_rasad = {
+				add_opinion = {
+					target = scope:awr_nasir
+					modifier = hate_opinion
+					opinion = -60
+				}
+			}
+		}
 	}
 }
 
