@@ -89,10 +89,10 @@ Own situation, built like vanilla `natural_disaster_flood` (`tgp_natural_disaste
   Contributions from the recovery phase on, by the owner and his vassals (e.g. Nizar):
   | Contribution | Required | Cost (gold, or treasury if the contributor has one) |
   |---|---|---|
-  | Open the granaries | yes | 100 |
-  | Repair dykes and canals | yes | 100 |
-  | Buy grain from Byzantium | no | 60 |
-  | Soup kitchens in Cairo | no | 60 |
+  | Open the granaries | yes | 200 |
+  | Repair dykes and canals | yes | 200 |
+  | Buy grain from Byzantium | no | 120 |
+  | Soup kitchens in Cairo | no | 120 |
   Rewards (vanilla effects): owner legitimacy; governors influence and governance (+ more for optional ones);
   others prestige and piety. When both required ones are funded, construction takes 90 days; then the disaster ends
   and the owner gains medium legitimacy.
