@@ -639,7 +639,10 @@ awr_bribe_turkish_guard_decision = {
 	}
 
 	effect = {
-		custom_tooltip = awr_bribe_turkish_guard_decision_effect_tt
+		custom_tooltip = awr_bribe_turkish_guard_decision_effect_1_tt
+		custom_tooltip = awr_bribe_turkish_guard_decision_effect_2_tt
+		custom_tooltip = awr_bribe_turkish_guard_decision_effect_3_tt
+		custom_tooltip = awr_bribe_turkish_guard_decision_effect_4_tt
 		hidden_effect = { awr_bribe_turkish_guard_effect = yes }
 	}
 
