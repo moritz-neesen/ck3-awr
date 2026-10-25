@@ -178,7 +178,10 @@ awr_aurora_poi_visit_effect = {
 		awr_follower_poi_visit_effect = yes
 		# Schmuggler – See How It's Done: Gold je Wahrzeichen
 		if = {
-			limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_smuggler POSITION = head_porter_camp_officer } }
+			limit = {
+				has_character_flag = awr_follower_smuggler_friend # erst nach awr_follower.22
+				awr_follower_perks_active_trigger = { FLAG = awr_follower_smuggler POSITION = head_porter_camp_officer }
+			}
 			add_gold = see_how_its_done_gold_reward_value
 		}
 		# Kaplan – Visiting Churches: Frömmigkeit an religiösen Wahrzeichen

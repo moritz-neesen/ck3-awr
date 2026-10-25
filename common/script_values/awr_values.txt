@@ -137,3 +137,6 @@ awr_enlist_support_odds_value = {
 	min = 25
 	max = 95
 }
+
+# Dobroslavs Preis (awr_follower.6)
+awr_smuggler_bribe_value = 50

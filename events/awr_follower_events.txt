@@ -375,8 +375,12 @@ awr_follower.6 = {
 		scope:awr_follower = { add_character_flag = awr_follower_smuggler }
 	}
 
+	# Er kommt für Geld (50 Gold). Seine Gabe wirkt erst nach .22 (Freundschaft am Lagerfeuer).
 	option = {
 		name = awr_follower.6.a
+		trigger = { gold >= awr_smuggler_bribe_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_smuggler_bribe_value
 		if = {
 			limit = { OR = {
 					domicile ?= { has_domicile_parameter = camp_unlocks_head_porter_officer }
@@ -384,9 +388,14 @@ awr_follower.6 = {
 				} }
 			awr_follower_appoint_effect = { POSITION = head_porter_camp_officer }
 		}
-		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
-		awr_follower_perks_tooltip_effect = { KEY = smuggler }
+		custom_tooltip = awr_follower.6.a.tt
 		awr_follower_joined_effect = { KEY = smuggler }
+		trigger_event = { id = awr_follower.22 days = { 60 120 } }
+	}
+	# Zu teuer: er verschwindet im Hafen; bei einem späteren Besuch in Kroatien kann sie ihn wieder treffen
+	option = {
+		name = awr_follower.6.b
+		scope:awr_follower = { silent_disappearance_effect = yes }
 	}
 }
 
@@ -625,5 +634,47 @@ awr_follower.21 = {
 			change_variable = { name = awr_ship_tries add = 1 }
 			trigger_event = { id = awr_follower.21 days = 7 }
 		}
+	}
+}
+
+# awr_follower.22 – Dobroslav bleibt aus Freundschaft (60–120 Tage nach .6). Erst jetzt wirkt seine Gabe (Marker awr_follower_smuggler_friend).
+awr_follower.22 = {
+	type = character_event
+	title = awr_follower.22.t
+	desc = awr_follower.22.desc
+	theme = friendly
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = laugh
+	}
+	right_portrait = {
+		character = scope:awr_smuggler
+		animation = happiness
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		is_alive = yes
+		NOT = { has_character_flag = awr_follower_smuggler_friend }
+		any_courtier = { has_character_flag = awr_follower_smuggler }
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = { has_character_flag = awr_follower_smuggler }
+			save_scope_as = awr_smuggler
+		}
+	}
+
+	option = {
+		name = awr_follower.22.a
+		add_character_flag = awr_follower_smuggler_friend
+		set_relation_friend = {
+			target = scope:awr_smuggler
+			reason = awr_friend_campfire_tales
+		}
+		scope:awr_smuggler = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
+		awr_follower_perks_tooltip_effect = { KEY = smuggler }
 	}
 }
