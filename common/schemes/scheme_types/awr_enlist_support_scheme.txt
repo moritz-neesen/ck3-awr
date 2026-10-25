@@ -37,10 +37,9 @@ awr_enlist_support = {
 		scope:target = { awr_power_struggle_vassal_trigger = yes }
 	}
 
+	# Vorhersage im Startfenster = dieselbe Rechnung wie base_success_chance (sonst zeigt Vanilla eine eigene Schätzung)
 	odds_prediction = {
-		add = base_odds_prediction_target_is_char_value
-		add = odds_skill_contribution_diplomacy_value
-		min = 0
+		add = awr_enlist_support_odds_value
 	}
 
 	base_success_chance = {

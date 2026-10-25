@@ -114,3 +114,24 @@ awr_bribe_guard_cost_value = {
 		}
 	}
 }
+
+# Plan "Unterstützung gewinnen": Erfolgschance wie base_success_chance im Plan (für die Vorhersage im Startfenster).
+# Scope: Plan-Vorhersage mit scope:owner (Nizar) und scope:target (Vasall). Bei Änderung beide Stellen anpassen.
+awr_enlist_support_odds_value = {
+	value = 50
+	add = {
+		value = scope:owner.diplomacy
+		multiply = 2
+		floor = yes
+	}
+	add = {
+		value = scope:owner.influence_level
+		multiply = 8
+	}
+	add = {
+		value = scope:target.opinion(scope:owner)
+		multiply = 0.5
+	}
+	min = 25
+	max = 95
+}
