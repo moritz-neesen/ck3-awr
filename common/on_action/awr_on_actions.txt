@@ -235,3 +235,19 @@ awr_nasir_regency_clamp = {
 	trigger = { diarch ?= character:awr_nasir_al_dawla }
 	effect = { awr_nasir_regency_clamp_effect = yes }
 }
+
+# Nizar, Kapitel II: Nasir stirbt oder wird von jemand anderem gefangen genommen
+on_death = {
+	on_actions = { awr_nasir_removed_on_action }
+}
+on_imprison = {
+	on_actions = { awr_nasir_removed_on_action }
+}
+awr_nasir_removed_on_action = {
+	trigger = {
+		this = character:awr_nasir_al_dawla
+	}
+	effect = {
+		awr_nasir_removed_elsewhere_effect = yes
+	}
+}

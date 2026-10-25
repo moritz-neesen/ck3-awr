@@ -130,6 +130,21 @@ awr_power_struggle_war = {
 				else = { remove_short_term_gold = 200 }
 			}
 			scope:attacker = { add_gold = 200 }
+			# Nizar gedemütigt: Prestige, und seine treuen Vasallen sind enttäuscht
+			scope:defender = {
+				add_prestige = major_prestige_loss
+				save_scope_as = awr_ps_humiliated
+			}
+			title:k_egypt.holder ?= {
+				every_vassal = {
+					limit = { awr_pledged_to_nizar_trigger = yes }
+					add_opinion = {
+						target = scope:awr_ps_humiliated
+						modifier = disappointed_opinion
+						opinion = -20
+					}
+				}
+			}
 		}
 		scope:attacker = {
 			add_prestige = medium_prestige_value

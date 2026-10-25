@@ -301,6 +301,14 @@ awr_nasir_disband_guard_effect = {
 # Scope: Nizar. Der Verräter ist gestürzt (Festnahme oder Sieg im Krieg). Nasir ist schon gefangen.
 # Herrscht noch der Vater, dankt er zu Nizars Gunsten ab (awr_nizar.30).
 awr_nizar_traitor_fallen_effect = {
+	# Nur einmal (Festnahme, Kriegsende, Tod oder fremde Gefangennahme können zusammenfallen)
+	if = {
+		limit = { NOT = { has_global_variable = awr_nasir_fallen } }
+		set_global_variable = awr_nasir_fallen
+		awr_nizar_traitor_fallen_once_effect = yes
+	}
+}
+awr_nizar_traitor_fallen_once_effect = {
 	title:k_egypt.holder ?= {
 		save_scope_as = awr_caliph
 		awr_end_nasir_regency_effect = yes
@@ -446,6 +454,7 @@ awr_bribe_turkish_guard_effect = {
 		else = {
 			add_character_modifier = awr_defector_slot_1_modifier
 		}
+		set_variable = { name = awr_defector_pending days = 3 }
 		# Regiment erst am nächsten Tag: der Platz (men_at_arms_limit) wirkt erst nach der Neuberechnung
 		trigger_event = {
 			id = awr_nizar.33
@@ -461,4 +470,34 @@ awr_bribe_turkish_guard_effect = {
 		}
 	}
 	awr_nizar_refresh_story_effect = yes
+}
+
+# Monatlich (Scope: Nizar): zusätzliche Plätze für Überläufer entfernen, wenn die Regimenter fehlen
+# (aufgelöst oder vernichtet). Nicht zwischen Bestechung und Aufstellung (awr_defector_pending).
+awr_nizar_defector_slot_cleanup_effect = {
+	if = {
+		limit = { NOT = { has_variable = awr_defector_pending } }
+		if = {
+			limit = {
+				has_character_modifier = awr_defector_slot_2_modifier
+				NOT = { number_maa_regiments_of_type = { target = awr_turkish_defectors value >= 2 } }
+			}
+			remove_character_modifier = awr_defector_slot_2_modifier
+		}
+		if = {
+			limit = {
+				has_character_modifier = awr_defector_slot_1_modifier
+				NOT = { number_maa_regiments_of_type = { target = awr_turkish_defectors value >= 1 } }
+			}
+			remove_character_modifier = awr_defector_slot_1_modifier
+		}
+	}
+}
+
+# Nasir fällt ohne unsere Entscheidung (Mord, Tod, Gefangennahme durch andere). Scope: Nasir.
+awr_nasir_removed_elsewhere_effect = {
+	every_player = {
+		limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 } }
+		awr_nizar_traitor_fallen_effect = yes
+	}
 }

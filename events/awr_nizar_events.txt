@@ -488,6 +488,10 @@ awr_nizar.33 = {
 			check_can_recruit = no
 			size = scope:awr_defectors
 		}
+		if = {
+			limit = { has_variable = awr_defector_pending }
+			remove_variable = awr_defector_pending
+		}
 	}
 }
 

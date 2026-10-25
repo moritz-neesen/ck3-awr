@@ -161,6 +161,15 @@ regiments to the crusaders).
 - Result after four bribes: Nasir has no Guard; Nizar has 800–1200 horse archers (in one or two regiments) for 1800 treasury
   plus monthly upkeep – strong, but paid for.
 
+### 7.3 Nasir falls in another way (built)
+- Nasir dies (murder, battle, age) or someone imprisons him while chapter II runs: the same result as a
+  successful ouster (regency ends, Guard disbanded, the father abdicates in Nizar's favour). Hook: `on_death`
+  and `on_imprison` → `awr_nasir_removed_elsewhere_effect`. The global variable `awr_nasir_fallen` makes sure
+  that this happens only once.
+- Nasir wins the revolt war: regent again, 200 gold, Nizar loses prestige (`major_prestige_loss`), his loyal
+  vassals are disappointed (−20 opinion).
+- Defector slots: monthly check removes `awr_defector_slot_1/2_modifier` when the regiments are gone.
+
 ## 8. Story window, chapter II
 - Text: heading, goal sentence, the three goal lines.
 - `tug_of_war_counter` "Support in the realm" (−100 Nasir … +100 Nizar, known information).

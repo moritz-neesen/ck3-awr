@@ -123,7 +123,10 @@ awr_story_nizar = {
 		months = 1
 		triggered_effect = {
 			trigger = { exists = story_owner }
-			effect = { awr_story_nizar_update_display_effect = yes }
+			effect = {
+				awr_story_nizar_update_display_effect = yes
+				story_owner = { awr_nizar_defector_slot_cleanup_effect = yes }
+			}
 		}
 	}
 
