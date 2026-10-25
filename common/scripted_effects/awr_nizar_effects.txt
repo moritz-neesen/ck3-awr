@@ -309,6 +309,8 @@ awr_nizar_traitor_fallen_effect = {
 	}
 }
 awr_nizar_traitor_fallen_once_effect = {
+	# Nicht root benutzen: im Kriegsgrund (on_defeat) ist root der Kriegsgrund, nicht Nizar
+	save_scope_as = awr_fallen_nizar
 	title:k_egypt.holder ?= {
 		save_scope_as = awr_caliph
 		awr_end_nasir_regency_effect = yes
@@ -317,8 +319,8 @@ awr_nizar_traitor_fallen_once_effect = {
 	if = {
 		limit = {
 			exists = scope:awr_caliph
-			NOT = { scope:awr_caliph = root }
-			scope:awr_caliph = { is_parent_of = root }
+			NOT = { scope:awr_caliph = scope:awr_fallen_nizar }
+			scope:awr_caliph = { is_parent_of = scope:awr_fallen_nizar }
 		}
 		trigger_event = {
 			id = awr_nizar.30
@@ -418,15 +420,6 @@ awr_bribe_turkish_guard_effect = {
 		}
 		awr_nasir_update_guard_protection_effect = yes
 	}
-	save_scope_value_as = {
-		name = awr_defectors
-		value = {
-			integer_range = {
-				min = 2
-				max = 3
-			}
-		}
-	}
 	# Ein Regiment für alle Überläufer; neues Regiment (mit einem Platz mehr) nur, wenn keins wachsen kann
 	if = {
 		limit = {
@@ -440,9 +433,20 @@ awr_bribe_turkish_guard_effect = {
 				is_maa_type = awr_turkish_defectors
 				can_upgrade_maa = yes
 			}
-			change_maa_regiment_size = {
-				size = scope:awr_defectors
-				reinforce = yes
+			# size verlangt eine feste Zahl (kein Scope-Wert)
+			random_list = {
+				1 = {
+					change_maa_regiment_size = {
+						size = 2
+						reinforce = yes
+					}
+				}
+				1 = {
+					change_maa_regiment_size = {
+						size = 3
+						reinforce = yes
+					}
+				}
 			}
 		}
 	}
