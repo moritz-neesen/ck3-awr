@@ -297,7 +297,15 @@ awr_chapter.34 = {
 awr_chapter.41 = {
 	type = character_event
 	title = awr_chapter.41.t
-	desc = awr_chapter.41.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:awr_nasir }
+				desc = awr_chapter.41.desc
+			}
+			desc = awr_chapter.41.desc_no_nasir
+		}
+	}
 	theme = realm
 	override_background = { reference = holy_site_jerusalem }
 	left_portrait = {
@@ -306,6 +314,15 @@ awr_chapter.41 = {
 	}
 
 	immediate = {
+		character:awr_nasir_al_dawla ?= {
+			if = {
+				limit = {
+					is_alive = yes
+					is_imprisoned = no
+				}
+				save_scope_as = awr_nasir
+			}
+		}
 		awr_log_effect = { MSG = "Event awr_chapter.41 (Nizar Kapitel I)" }
 	}
 

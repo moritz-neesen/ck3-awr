@@ -593,7 +593,7 @@ AwrNizarNasirLine = {
 	type = character
 	text = {
 		trigger = {
-			awr_nasir_dead_trigger = yes
+			awr_nasir_removed_trigger = yes
 		}
 		localization_key = awr_nizar_line_nasir_ok
 	}

@@ -466,18 +466,23 @@ awr_nizar_no_regency_trigger = {
 	}
 }
 
-# Nasir al-Dawla ist tot (gleich, wie er stirbt). Scope: beliebig
-awr_nasir_dead_trigger = {
+# Nasir al-Dawla ist entfernt: tot oder gefangen (gleich, wie). Scope: beliebig
+awr_nasir_removed_trigger = {
 	custom_tooltip = {
-		text = awr_nizar_nasir_dead_tt
-		NOT = { character:awr_nasir_al_dawla ?= { is_alive = yes } }
+		text = awr_nizar_nasir_removed_tt
+		NOT = {
+			character:awr_nasir_al_dawla ?= {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
 	}
 }
 
 awr_nizar_chapter_2_goal_trigger = {
 	awr_nizar_is_caliph_trigger = yes
 	awr_nizar_no_regency_trigger = yes
-	awr_nasir_dead_trigger = yes
+	awr_nasir_removed_trigger = yes
 }
 
 # Kapitel III – Befehlshaber der Gläubigen. Scope: Besitzer
@@ -513,4 +518,24 @@ awr_dar_al_islam_finale_goal_trigger = {
 awr_nizar_chapter_4_goal_trigger = {
 	awr_dar_al_islam_finale_goal_trigger = yes
 	awr_finale_hold_trigger = { TYPE = awr_story_nizar }
+}
+
+# ===== Nizar, Kapitel II – Der Machtkampf (docs/plan_nizar_chapter2.md) =====
+# Scope: Charakter. Direkter Vasall des Kalifen, der im Machtkampf zählt (nicht Nasir selbst).
+awr_power_struggle_vassal_trigger = {
+	is_alive = yes
+	is_ruler = yes
+	exists = title:k_egypt.holder
+	liege ?= title:k_egypt.holder
+	NOT = { this = character:awr_nasir_al_dawla }
+}
+
+# Scope: Charakter. Hat das Geheimnis "Unterstützt Nasir al-Daula".
+awr_supports_nasir_trigger = {
+	any_secret = { type = awr_secret_supports_nasir }
+}
+
+# Scope: Charakter. Hat Nizar seine Unterstützung zugesagt.
+awr_pledged_to_nizar_trigger = {
+	has_variable = awr_pledged_nizar
 }

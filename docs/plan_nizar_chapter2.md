@@ -1,6 +1,6 @@
 ﻿# Plan: Nizar, Chapter II "The Power Struggle" (Der Machtkampf)
 
-Status: plan, not built (2026-10-25). Replaces chapter II "The Throne of Cairo" in `docs/research_nizar.md`.
+Status (2026-10-25): step 1 (Guard, power 90) and step 2 (secret, scheme, story window) built; step 3 (decisions, revolt war, counter-move) open. Replaces chapter II "The Throne of Cairo" in `docs/research_nizar.md`.
 Vanilla references: CK3 1.20.1.1.
 
 ## 1. Premise
@@ -108,6 +108,10 @@ regiments to the crusaders).
 | c) Supporter of Nasir | target has the secret | Nizar learns the secret. Options as in b), **double price**. If he refuses: secret exposed → imprisonment reason |
 
 - **Failure:** the vassal declines, opinion −10.
+- Built: `common/schemes/scheme_types/awr_enlist_support_scheme.txt`, interaction `awr_enlist_support_interaction`,
+  events `awr_nizar.20`–`.23`. The outcome "pledge" also happens at influence level 4 or more.
+  Price: 100 (duchy rank and up: 200), Nasir's man double. Threat option: 50 % (+2 per intrigue, craven +20, brave −20);
+  on failure Nizar exposes the secret.
 
 ## 6. Nasir's counter-move (rare event)
 - Yearly, 10 % chance while Nizar has loyal vassals: Nasir has one of them arrested on dubious grounds

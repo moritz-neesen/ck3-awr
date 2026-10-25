@@ -1,0 +1,212 @@
+﻿# Alle Wege führen nach Rom – Nizar, Kapitel II "Der Machtkampf" (docs/plan_nizar_chapter2.md)
+
+# Scope: Vasall. Wird heimlicher Anhänger Nasirs (Geheimnis).
+awr_make_nasir_supporter_effect = {
+	if = {
+		limit = {
+			NOT = { awr_supports_nasir_trigger = yes }
+			NOT = { awr_pledged_to_nizar_trigger = yes }
+		}
+		add_secret = {
+			type = awr_secret_supports_nasir
+			target = character:awr_nasir_al_dawla
+		}
+	}
+}
+
+# Scope: Vasall. Sagt Nizar seine Unterstützung zu (Geheimnis entfällt).
+awr_pledge_to_nizar_effect = {
+	set_variable = { name = awr_pledged_nizar value = yes }
+	every_secret = {
+		limit = { secret_type = awr_secret_supports_nasir }
+		remove_secret = yes
+	}
+}
+
+# Scope: Nizar. Zu Beginn von Kapitel II werden 3–5 Vasallen des Kalifen heimliche Anhänger Nasirs.
+# Gewichtet: schlechte Meinung von Nizar, ehrgeizig, türkische Kultur.
+awr_nizar_seed_supporters_effect = {
+	save_scope_as = awr_nizar_owner
+	title:k_egypt.holder ?= {
+		while = {
+			count = 3
+			awr_nizar_seed_one_supporter_effect = yes
+		}
+		random = {
+			chance = 50
+			awr_nizar_seed_one_supporter_effect = yes
+		}
+		random = {
+			chance = 50
+			awr_nizar_seed_one_supporter_effect = yes
+		}
+	}
+}
+
+# Scope: Kalif. Ein Vasall wird Anhänger. Braucht scope:awr_nizar_owner.
+awr_nizar_seed_one_supporter_effect = {
+	random_vassal = {
+		limit = {
+			awr_power_struggle_vassal_trigger = yes
+			NOT = { this = scope:awr_nizar_owner }
+			NOT = { awr_supports_nasir_trigger = yes }
+			NOT = { awr_pledged_to_nizar_trigger = yes }
+		}
+		weight = {
+			base = 1
+			modifier = {
+				add = 2
+				opinion = {
+					target = scope:awr_nizar_owner
+					value < 0
+				}
+			}
+			modifier = {
+				add = 2
+				has_trait = ambitious
+			}
+			modifier = {
+				add = 2
+				culture = { has_cultural_pillar = heritage_turkic }
+			}
+		}
+		awr_make_nasir_supporter_effect = yes
+	}
+}
+
+# Scope: Nizar. Vierteljährlich in Kapitel II: neutrale Vasallen mit schlechter Meinung von Nizar
+# werden mit 5 % (ehrgeizig oder gierig: 10 %) heimliche Anhänger Nasirs.
+awr_nizar_spread_supporters_effect = {
+	save_scope_as = awr_nizar_owner
+	if = {
+		limit = { character:awr_nasir_al_dawla ?= { is_alive = yes is_imprisoned = no } }
+		title:k_egypt.holder ?= {
+			every_vassal = {
+				limit = {
+					awr_power_struggle_vassal_trigger = yes
+					NOT = { this = scope:awr_nizar_owner }
+					NOT = { awr_supports_nasir_trigger = yes }
+					NOT = { awr_pledged_to_nizar_trigger = yes }
+					opinion = {
+						target = scope:awr_nizar_owner
+						value < 0
+					}
+				}
+				random = {
+					chance = {
+						value = 5
+						if = {
+							limit = {
+								OR = {
+									has_trait = ambitious
+									has_trait = greedy
+								}
+							}
+							add = 5
+						}
+					}
+					awr_make_nasir_supporter_effect = yes
+				}
+			}
+		}
+	}
+}
+
+# Scope: Geschichte (awr_story_nizar). Kapitel II: Listen, Unterstützung (Militärstärke), Garde.
+#   awr_pledged (Liste)          = Vasallen, die Nizar zugesagt haben
+#   awr_known_supporters (Liste) = Anhänger Nasirs, deren Geheimnis Nizar kennt
+#   awr_support_real             = Anteil der Stärke, die Nizar zugesagt hat (0–100, für "Den Verräter stürzen")
+#   awr_support                  = Anzeige: zugesagt % − bekannte Anhänger % (−100 … +100)
+#   awr_guard_regiments          = Garde-Regimenter Nasirs (0–4)
+awr_story_nizar_update_power_struggle_effect = {
+	save_scope_as = awr_nizar_story
+	story_owner = { save_scope_as = awr_nizar_owner }
+	clear_variable_list = awr_pledged
+	clear_variable_list = awr_known_supporters
+	set_variable = { name = awr_ps_total value = 0 }
+	set_variable = { name = awr_ps_pledged value = 0 }
+	set_variable = { name = awr_ps_known value = 0 }
+	title:k_egypt.holder ?= {
+		every_vassal = {
+			limit = { awr_power_struggle_vassal_trigger = yes }
+			save_temporary_scope_value_as = { name = awr_strength value = max_military_strength }
+			scope:awr_nizar_story = { change_variable = { name = awr_ps_total add = scope:awr_strength } }
+			if = {
+				limit = {
+					OR = {
+						this = scope:awr_nizar_owner
+						awr_pledged_to_nizar_trigger = yes
+					}
+				}
+				scope:awr_nizar_story = { change_variable = { name = awr_ps_pledged add = scope:awr_strength } }
+				if = {
+					limit = { NOT = { this = scope:awr_nizar_owner } }
+					save_temporary_scope_as = awr_ps_char
+					scope:awr_nizar_story = { add_to_variable_list = { name = awr_pledged target = scope:awr_ps_char } }
+				}
+			}
+			else_if = {
+				limit = {
+					any_secret = {
+						type = awr_secret_supports_nasir
+						is_known_by = scope:awr_nizar_owner
+					}
+				}
+				save_temporary_scope_as = awr_ps_char
+				scope:awr_nizar_story = {
+					change_variable = { name = awr_ps_known add = scope:awr_strength }
+					add_to_variable_list = { name = awr_known_supporters target = scope:awr_ps_char }
+				}
+			}
+		}
+	}
+	set_variable = {
+		name = awr_support_real
+		value = {
+			value = var:awr_ps_pledged
+			multiply = 100
+			divide = { value = var:awr_ps_total min = 1 }
+			floor = yes
+		}
+	}
+	set_variable = {
+		name = awr_support
+		value = {
+			value = var:awr_ps_pledged
+			subtract = var:awr_ps_known
+			multiply = 100
+			divide = { value = var:awr_ps_total min = 1 }
+			floor = yes
+		}
+	}
+	set_variable = { name = awr_guard_regiments value = 0 }
+	character:awr_nasir_al_dawla ?= {
+		if = {
+			limit = { is_alive = yes }
+			every_maa_regiment = {
+				limit = { is_maa_type = awr_turkish_guard }
+				scope:awr_nizar_story = { change_variable = { name = awr_guard_regiments add = 1 } }
+			}
+		}
+	}
+}
+
+# Scope: Geschichte. Variablen von Kapitel II entfernen (anderes Kapitel).
+awr_story_nizar_clear_power_struggle_effect = {
+	if = {
+		limit = { has_variable = awr_support }
+		remove_variable = awr_support
+		remove_variable = awr_support_real
+		remove_variable = awr_guard_regiments
+		clear_variable_list = awr_pledged
+		clear_variable_list = awr_known_supporters
+	}
+}
+
+# Scope: Nizar. Anzeige der Geschichte sofort aktualisieren.
+awr_nizar_refresh_story_effect = {
+	random_owned_story = {
+		limit = { story_type = awr_story_nizar }
+		awr_story_nizar_update_display_effect = yes
+	}
+}

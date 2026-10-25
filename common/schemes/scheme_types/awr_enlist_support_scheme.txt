@@ -1,0 +1,113 @@
+﻿# Alle Wege führen nach Rom – Plan "Unterstützung gewinnen" (Nizar, Kapitel II; docs/plan_nizar_chapter2.md)
+# Einfacher Plan (wie Vanillas sway): ohne Agenten. Ziel: Vasall des Kalifen. Ergebnis: awr_nizar.20–.23
+awr_enlist_support = {
+	skill = diplomacy
+	desc = awr_enlist_support_desc_general
+	success_desc = "AWR_ENLIST_SUPPORT_SUCCESS_DESC"
+	icon = icon_scheme_sway
+	illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+	category = political
+	target_type = character
+	is_secret = no
+	is_basic = yes
+	speed_per_skill_point = -2.5
+	spymaster_speed_per_skill_point = 0
+	uses_resistance = no
+	base_progress_goal = 180
+	base_maximum_success = 90
+	minimum_success = 10
+	cooldown = { years = 3 }
+
+	allow = {
+		is_imprisoned = no
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 }
+		scope:target = {
+			is_adult = yes
+			is_imprisoned = no
+			awr_power_struggle_vassal_trigger = yes
+			NOT = { this = scope:owner }
+			NOT = { awr_pledged_to_nizar_trigger = yes }
+		}
+	}
+
+	valid = {
+		is_incapable = no
+		NOT = { is_at_war_with = scope:target }
+		scope:target = { awr_power_struggle_vassal_trigger = yes }
+	}
+
+	odds_prediction = {
+		add = base_odds_prediction_target_is_char_value
+		add = odds_skill_contribution_diplomacy_value
+		min = 0
+	}
+
+	base_success_chance = {
+		base = 20
+		modifier = {
+			add = {
+				value = scope:owner.diplomacy
+				multiply = 2
+				floor = yes
+			}
+			desc = SCHEME_YOUR_DIPLOMACY
+		}
+		modifier = {
+			add = {
+				value = scope:owner.influence_level
+				multiply = 8
+			}
+			desc = AWR_ENLIST_SUPPORT_INFLUENCE
+		}
+		opinion_modifier = {
+			who = scope:target
+			opinion_target = scope:owner
+			multiplier = 0.5
+			desc = AI_OPINION_REASON
+		}
+	}
+
+	on_phase_completed = {
+		save_scope_as = scheme
+		scheme_target_character = { save_scope_as = target }
+		scheme_owner = { save_scope_as = owner }
+		random = {
+			chance = scope:scheme.scheme_success_chance
+			save_scope_value_as = {
+				name = scheme_successful
+				value = yes
+			}
+		}
+		scope:owner = {
+			if = {
+				limit = { exists = scope:scheme_successful }
+				trigger_event = awr_nizar.20
+			}
+			else = {
+				send_interface_toast = {
+					type = event_toast_effect_bad
+					title = awr_enlist_support_failed_title
+					left_icon = scope:target
+					scope:target = {
+						add_opinion = {
+							target = scope:owner
+							modifier = annoyed_opinion
+							opinion = -10
+						}
+					}
+				}
+			}
+		}
+		end_scheme = yes
+	}
+
+	on_invalidated = {
+		scheme_owner = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = awr_enlist_support_invalid_title
+			}
+		}
+	}
+}

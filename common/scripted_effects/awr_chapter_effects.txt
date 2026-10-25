@@ -628,24 +628,15 @@ awr_story_nizar_update_display_effect = {
 		limit = { has_variable = awr_caliph }
 		remove_variable = awr_caliph
 	}
-	# Kapitel II: Thronfolger des Kalifen (designiert, sonst Haupterbe)
+	# Kapitel II: Machtkampf (Listen, Unterstützung, Garde)
 	if = {
-		limit = {
-			var:awr_chapter = 2
-			exists = title:k_egypt.holder.designated_heir
-			NOT = { title:k_egypt.holder = scope:awr_nizar_owner }
-		}
-		set_variable = { name = awr_heir value = title:k_egypt.holder.designated_heir }
+		limit = { var:awr_chapter = 2 }
+		awr_story_nizar_update_power_struggle_effect = yes
 	}
-	else_if = {
-		limit = {
-			var:awr_chapter = 2
-			exists = title:k_egypt.holder.primary_heir
-			NOT = { title:k_egypt.holder = scope:awr_nizar_owner }
-		}
-		set_variable = { name = awr_heir value = title:k_egypt.holder.primary_heir }
+	else = {
+		awr_story_nizar_clear_power_struggle_effect = yes
 	}
-	else_if = {
+	if = {
 		limit = { has_variable = awr_heir }
 		remove_variable = awr_heir
 	}
@@ -723,6 +714,8 @@ awr_nizar_chapter_complete_effect = {
 }
 
 awr_nizar_chapter_1_complete_effect = {
+	# Machtkampf beginnt: heimliche Anhänger Nasirs (vor dem Kapitelwechsel, damit die Anzeige sie gleich zählt)
+	awr_nizar_seed_supporters_effect = yes
 	awr_nizar_chapter_complete_effect = { CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.41 TOAST = awr_chapter_toast_nizar_1 PRESTIGE = 300 }
 }
 awr_nizar_chapter_2_complete_effect = {

@@ -7,7 +7,7 @@
 #   awr_hold_months  = Finale: Monate, die das Finale-Ziel ununterbrochen erfüllt ist (Ziel 120)
 #   awr_palestine_held, awr_palestine_total = Kapitel I: Grafschaften von d_palestine, die er selbst hält
 #   awr_caliph       = Kapitel II: Kalif (Inhaber von k_egypt), wenn nicht Nizar selbst
-#   awr_heir         = Kapitel II: designierter Erbe (sonst Haupterbe) des Kalifen
+#   awr_pledged, awr_known_supporters (Listen), awr_support, awr_support_real, awr_guard_regiments = Kapitel II
 #   awr_nasir        = Kapitel II: Nasir al-Dawla, solange er lebt
 #   awr_arabia_held, awr_arabia_total, awr_arabia_pct = Kapitel III: De-jure-Grafschaften von e_arabia im Reich
 #   awr_seljuk       = Kapitel III: stärkster Seldschuke mit Großreich (Porträt)
@@ -53,9 +53,29 @@ awr_story_nizar = {
 			variable_name = "awr_caliph"
 			label = "AWR_STORY_CALIPH"
 		}
-		character = {
-			variable_name = "awr_heir"
-			label = "AWR_STORY_CALIPH_HEIR"
+		tug_of_war_counter = {
+			variable_name = "awr_support"
+			min = -100
+			max = 100
+			label = "AWR_STORY_SUPPORT"
+			min_label = "AWR_STORY_SUPPORT_NASIR"
+			max_label = "AWR_STORY_SUPPORT_NIZAR"
+			tooltip = "AWR_STORY_SUPPORT_TT"
+		}
+		basic_counter = {
+			variable_name = "awr_guard_regiments"
+			min = 0
+			max = 4
+			label = "AWR_STORY_GUARD"
+			tooltip = "AWR_STORY_GUARD_TT"
+		}
+		character_list = {
+			variable_name = "awr_pledged"
+			label = "AWR_STORY_PLEDGED"
+		}
+		character_list = {
+			variable_name = "awr_known_supporters"
+			label = "AWR_STORY_NASIR_SUPPORTERS"
 		}
 		character = {
 			variable_name = "awr_nasir"
@@ -102,6 +122,22 @@ awr_story_nizar = {
 		triggered_effect = {
 			trigger = { exists = story_owner }
 			effect = { awr_story_nizar_update_display_effect = yes }
+		}
+	}
+
+	# Kapitel II: vierteljährlich neue heimliche Anhänger Nasirs
+	effect_group = {
+		months = 3
+		trigger = {
+			exists = story_owner
+			var:awr_chapter = 2
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = {
+				story_owner = { awr_nizar_spread_supporters_effect = yes }
+				awr_story_nizar_update_display_effect = yes
+			}
 		}
 	}
 

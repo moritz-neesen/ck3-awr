@@ -1,0 +1,53 @@
+﻿# Alle Wege führen nach Rom – Interaktionen für Nizar (Kapitel II "Der Machtkampf")
+
+awr_enlist_support_interaction = {
+	icon = icon_scheme_sway
+	category = interaction_category_friendly
+	common_interaction = yes
+	send_name = START_SCHEME
+	interface_priority = 76
+	scheme = awr_enlist_support
+	ignores_pending_interaction_block = yes
+
+	is_shown = {
+		scope:actor = {
+			is_ai = no
+			awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 }
+		}
+		scope:recipient = {
+			awr_power_struggle_vassal_trigger = yes
+			NOT = { this = scope:actor }
+			NOT = { awr_pledged_to_nizar_trigger = yes }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			can_start_scheme = {
+				type = awr_enlist_support
+				target_character = scope:recipient
+			}
+		}
+	}
+
+	desc = awr_enlist_support_interaction_desc
+
+	on_accept = {
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = awr_enlist_support_interaction_notification
+				left_icon = scope:actor
+				right_icon = scope:recipient
+				begin_scheme_basic_effect = {
+					SCHEME_TYPE = awr_enlist_support
+					TARGET_TYPE = target_character
+					TARGET_SCOPE = scope:recipient
+				}
+			}
+		}
+	}
+
+	auto_accept = yes
+	ai_will_do = { base = 0 }
+}
