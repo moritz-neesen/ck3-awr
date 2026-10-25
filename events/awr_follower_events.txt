@@ -129,6 +129,10 @@ awr_follower.2 = {
 		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
 		awr_follower_perks_tooltip_effect = { KEY = caravan }
 		awr_follower_joined_effect = { KEY = caravan }
+		if = {
+			limit = { NOT = { has_character_flag = awr_follower_smuggler_joined } }
+			trigger_event = { id = awr_follower.21 days = { 4 7 } }
+		}
 	}
 }
 
@@ -505,3 +509,110 @@ awr_follower.8 = {
 	}
 }
 
+# awr_follower.20 – Shabbetai schlägt ein Schiff nach Dalmatien vor (einige Tage nach .2). Annehmen startet die Reise mit dem Lager.
+# Ziel: Küstenstadt in Ragusa, sonst irgendwo im Königreich Kroatien (dort wartet der Schmuggler).
+# Ist Aurora gerade unterwegs, fragt er 7 Tage später noch einmal (höchstens 6 Mal).
+awr_follower.20 = {
+	type = character_event
+	title = awr_follower.20.t
+	desc = awr_follower.20.desc
+	theme = travel
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_caravan
+		animation = personality_bold
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		is_alive = yes
+		NOT = { has_character_flag = awr_follower_smuggler_joined }
+		any_courtier = { has_character_flag = awr_follower_caravan }
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = { has_character_flag = awr_follower_caravan }
+			save_scope_as = awr_caravan
+		}
+		title:c_ragusa = {
+			random_county_province = {
+				limit = {
+					has_holding_type = city_holding
+					is_coastal = yes
+				}
+				save_scope_as = awr_ship_destination
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:awr_ship_destination } }
+			title:k_croatia = {
+				random_de_jure_county = {
+					limit = {
+						any_county_province = {
+							has_holding_type = city_holding
+							is_coastal = yes
+						}
+					}
+					random_county_province = {
+						limit = {
+							has_holding_type = city_holding
+							is_coastal = yes
+						}
+						save_scope_as = awr_ship_destination
+					}
+				}
+			}
+		}
+	}
+
+	# Mit dem Schiff nach Dalmatien
+	option = {
+		name = awr_follower.20.a
+		trigger = { exists = scope:awr_ship_destination }
+		start_travel_plan = {
+			destination = scope:awr_ship_destination
+			on_arrival_destinations = last
+			return_trip = no
+			travel_with_domicile = yes
+		}
+	}
+	# Noch nicht
+	option = {
+		name = awr_follower.20.b
+	}
+}
+
+# .21 – versteckt: wartet, bis Aurora nicht mehr unterwegs ist, dann .20
+awr_follower.21 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_follower_smuggler_joined }
+	}
+	immediate = {
+		if = {
+			limit = { is_travelling = no }
+			trigger_event = awr_follower.20
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { exists = var:awr_ship_tries }
+					var:awr_ship_tries < 6
+				}
+			}
+			if = {
+				limit = { NOT = { exists = var:awr_ship_tries } }
+				set_variable = { name = awr_ship_tries value = 0 }
+			}
+			change_variable = { name = awr_ship_tries add = 1 }
+			trigger_event = { id = awr_follower.21 days = 7 }
+		}
+	}
+}

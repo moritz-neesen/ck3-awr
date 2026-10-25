@@ -46,3 +46,8 @@
  awr_follower_rider_perks_tt:0 "#bold Bis Ihr 16 seid#!, solange er Euer #V Oberstallmeister#! ist (braucht Reichlich Pferde):\n$BULLET_WITH_TAB$Wanderer- und Reisenden-Erfahrung für jede Provinz, durch die Ihr zieht"
  awr_follower_position_tt:0 "Fehlt Eurem Lager das Gebäude, wartet der Gefolgsmann im Lager, bis Ihr es baut und ihn ernennt."
  awr_follower_no_perks_tt:0 "Ihr seid kein Kind mehr: Der Gefolgsmann schließt sich als fähiges Mitglied Eures Lagers an, ohne besondere Gaben."
+
+ awr_follower.20.t:0 "Ein Schiff nach Dalmatien"
+ awr_follower.20.desc:0 "Schabbetai kommt vom Hafen zurück, Salz an den Stiefeln und ein Grinsen im Gesicht.\n\n»In zwei Tagen fährt ein Schiff aus Ragusa zur anderen Küste. Der Kapitän schuldet mir Geld, er wird nicht nach Euch fragen.« Er senkt die Stimme. »Jenseits der Adria kommen die Briefe des Papstes spät an. Und an den Kais von Dalmatien gibt es Männer, die wissen, wie man verschwindet. Solche Männer werdet Ihr brauchen.«"
+ awr_follower.20.a:0 "»Bucht die Überfahrt.«"
+ awr_follower.20.b:0 "»Noch nicht. Italien ist noch nicht fertig mit mir.«"
