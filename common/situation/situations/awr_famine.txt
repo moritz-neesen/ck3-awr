@@ -37,6 +37,9 @@ awr_famine = {
 			cancel_great_project = this
 		}
 		remove_global_variable ?= awr_famine_situation
+		# Endet die Not, bevor die Truppen sich erhoben haben (Großprojekt fertig), kommt der Aufstand trotzdem:
+		# der Sold bleibt aus. Kapitel II von Nizar setzt Nasir als Regenten voraus.
+		awr_famine_trigger_revolt_effect = yes
 		awr_log_effect = { MSG = "Die große Not ist vorbei" }
 	}
 
