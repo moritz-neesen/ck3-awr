@@ -12,7 +12,7 @@ Status: built 2026-10-25, not tested in game. Character: vanilla 41706 (Abu Mans
 | # | Name (DE / EN) | Goals (triggers in `common/scripted_triggers/awr_chapter_triggers.txt`) |
 |---|---|---|
 | I | Chaos im Kalifat / Chaos in the Caliphate | Famine over: `global_var:awr_famine_situation` no longer exists (project done or time out). `influence_level >= 3`. He holds every de jure county of `d_palestine` himself (vanilla: Jerusalem, Gaza, Jaffa). |
-| II | Der Thron von Kairo / The Throne of Cairo | Independent and holds `k_egypt` or `e_arabia`. No active regency (`regency`, `temporary_regency`, `nomad_regency`). Nasir al-Dawla is dead (any cause). |
+| II | Der Thron von Kairo / The Throne of Cairo | Independent, holds `k_egypt` or `e_arabia`, and holds `d_shiite` (Imam; after the Dar al-Islam `h_dar_al_islam`). No active regency (`regency`, `temporary_regency`, `nomad_regency`). Nasir al-Dawla is dead (any cause). |
 | III | Befehlshaber der Gläubigen / Commander of the Faithful | Holds `e_arabia` (no holder in 1066, must be created). `c_baghdad` in the realm. `awr_seljuk_empire_gone_trigger`. |
 | IV | Finale: Dar al-Islam | Holds `h_dar_al_islam` (any way) + Rome in the realm, 10 years without a break. |
 

@@ -245,7 +245,7 @@
  awr_chapter_toast_nizar_1:0 "$awr_chapter_toast_who$ hat Kapitel I abgeschlossen: Chaos im Kalifat"
 
  # Nizar, Kapitel II
- awr_nizar_caliph_tt:0 "Ihr haltet den [title|E] #V [GetTitleByKey('k_egypt').GetName]#! (oder #V [GetTitleByKey('e_arabia').GetName]#!) und seid ein unabhängiger Herrscher"
+ awr_nizar_caliph_tt:0 "Ihr haltet den [title|E] #V [GetTitleByKey('k_egypt').GetName]#! (oder #V [GetTitleByKey('e_arabia').GetName]#!) und #V [GetTitleByKey('d_shiite').GetName]#! und seid ein unabhängiger Herrscher"
  awr_nizar_no_regency_tt:0 "Euer Reich steht unter keiner [regency|E]"
  awr_nizar_nasir_dead_tt:0 "Nasir al-Dawla ist tot (gleich, wie er stirbt)"
  awr_nizar_chapter_2_decision:0 "Kapitel II: Der Thron von Kairo"
@@ -417,7 +417,7 @@
  awr_nizar_line_baghdad_no:0 "@warning_icon! #X Bagdad gehört Euch noch nicht.#!"
  awr_nizar_line_baghdad_ok:0 "@check_icon! #P Bagdad gehört Euch.#!"
  awr_nizar_line_caliph_no:0 "@warning_icon! #X Ein anderer sitzt auf dem Thron von Kairo.#!"
- awr_nizar_line_caliph_ok:0 "@check_icon! #P Ihr sitzt auf dem Thron von Kairo.#!"
+ awr_nizar_line_caliph_ok:0 "@check_icon! #P Ihr sitzt auf dem Thron von Kairo und führt die Gläubigen als Imam.#!"
  awr_nizar_line_famine_no:0 "@warning_icon! #X Die große Not hält Ägypten im Griff.#! #weak Ihr könnt die Hilfe für das Land mitbezahlen.#!"
  awr_nizar_line_famine_ok:0 "@check_icon! #P Die große Not ist vorbei.#!"
  awr_nizar_line_influence_no:0 "@warning_icon! #X Eure [influence_level|E] muss mindestens [GetModifier('influence_level_3').GetNameWithTooltip|L] sein.#!"
@@ -463,3 +463,4 @@
  awr_otto_line_heir_ok:0 "@check_icon! #P Euer [primary_heir|E] ist Euer Sohn.#!"
  awr_story_nizar_desc:0 "Ägypten hungert, die türkischen Truppen murren über ihren ausbleibenden Sold, und die Mutter des Kalifen herrscht hinter dem Thron. Mein Vater betet und schweigt. Doch ich bin der älteste Sohn des Imams, und mir hat er Jerusalem gegeben."
  awr_story_otto_desc:0 "Seit Jahren halte ich die Mark gegen die Slawen, und mein Dank ist ein sechzehnjähriger Kaiser, der mich verachtet. Gott hat mir drei Töchter geschenkt, doch keinen Sohn. Wenn ich sterbe, dann nicht als Markgraf."
+ awr_nizar_line_caliph_no_imam:0 "@warning_icon! #X Ihr haltet Kairo, aber #V [GetTitleByKey('d_shiite').GetName]#! gehört Euch nicht.#! #weak Stirbt der Imam, geht es an seinen Haupterben.#!"

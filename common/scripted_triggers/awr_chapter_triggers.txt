@@ -437,6 +437,15 @@ awr_nizar_is_caliph_trigger = {
 			has_title = title:k_egypt
 			has_title = title:e_arabia
 		}
+		awr_nizar_is_imam_trigger = yes
+	}
+}
+
+# Imam der Schia: Inhaber von d_shiite (nach dem Dar al-Islam: h_dar_al_islam). Scope: Charakter
+awr_nizar_is_imam_trigger = {
+	OR = {
+		has_title = title:d_shiite
+		has_title = title:h_dar_al_islam
 	}
 }
 

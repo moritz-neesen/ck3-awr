@@ -245,7 +245,7 @@
  awr_chapter_toast_nizar_1:0 "$awr_chapter_toast_who$ has completed Chapter I: Chaos in the Caliphate"
 
  # Nizar, Chapter II
- awr_nizar_caliph_tt:0 "You hold the [title|E] #V [GetTitleByKey('k_egypt').GetName]#! (or #V [GetTitleByKey('e_arabia').GetName]#!) and are an independent ruler"
+ awr_nizar_caliph_tt:0 "You hold the [title|E] #V [GetTitleByKey('k_egypt').GetName]#! (or #V [GetTitleByKey('e_arabia').GetName]#!) and #V [GetTitleByKey('d_shiite').GetName]#!, and are an independent ruler"
  awr_nizar_no_regency_tt:0 "Your realm is under no [regency|E]"
  awr_nizar_nasir_dead_tt:0 "Nasir al-Dawla is dead (it does not matter how he dies)"
  awr_nizar_chapter_2_decision:0 "Chapter II: The Throne of Cairo"
@@ -417,7 +417,7 @@
  awr_nizar_line_baghdad_no:0 "@warning_icon! #X Baghdad is not yours yet.#!"
  awr_nizar_line_baghdad_ok:0 "@check_icon! #P Baghdad is yours.#!"
  awr_nizar_line_caliph_no:0 "@warning_icon! #X Another sits on the throne of Cairo.#!"
- awr_nizar_line_caliph_ok:0 "@check_icon! #P You sit on the throne of Cairo.#!"
+ awr_nizar_line_caliph_ok:0 "@check_icon! #P You sit on the throne of Cairo and lead the faithful as Imam.#!"
  awr_nizar_line_famine_no:0 "@warning_icon! #X The Great Hardship holds Egypt in its grip.#! #weak You can help to pay for the relief.#!"
  awr_nizar_line_famine_ok:0 "@check_icon! #P The Great Hardship is over.#!"
  awr_nizar_line_influence_no:0 "@warning_icon! #X Your [influence_level|E] must be at least [GetModifier('influence_level_3').GetNameWithTooltip|L].#!"
@@ -463,3 +463,4 @@
  awr_otto_line_heir_ok:0 "@check_icon! #P Your [primary_heir|E] is your son.#!"
  awr_story_nizar_desc:0 "Egypt starves, the Turkish troops grumble over their late pay, and the Caliph's mother rules from behind the throne. My father prays and stays silent. But I am the Imam's eldest son, and he gave me Jerusalem."
  awr_story_otto_desc:0 "For years I have held the march against the Slavs, and my thanks is a sixteen-year-old emperor who despises me. God has given me three daughters, but no son. If I die, I will not die a margrave."
+ awr_nizar_line_caliph_no_imam:0 "@warning_icon! #X You hold Cairo, but #V [GetTitleByKey('d_shiite').GetName]#! is not yours.#! #weak It passes to the primary heir when the Imam dies.#!"

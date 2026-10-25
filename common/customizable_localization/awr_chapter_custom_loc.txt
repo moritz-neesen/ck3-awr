@@ -560,6 +560,16 @@ AwrNizarCaliphLine = {
 		localization_key = awr_nizar_line_caliph_ok
 	}
 	text = {
+		trigger = {
+			OR = {
+				has_title = title:k_egypt
+				has_title = title:e_arabia
+			}
+			awr_nizar_is_imam_trigger = no
+		}
+		localization_key = awr_nizar_line_caliph_no_imam
+	}
+	text = {
 		fallback = yes
 		localization_key = awr_nizar_line_caliph_no
 	}
