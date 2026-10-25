@@ -179,3 +179,26 @@ awr_steppe_first_child = {
 		trigger_event = { id = awr_steppe.7 days = 7 }
 	}
 }
+
+# Fatimiden: Reichsname nach der Dynastie behalten ("Fatimid", Diwan hat dynasty_named_realms).
+# Einige Übernahmen (Eroberung, manche Kriege, Debug "Take realm") setzen can_be_named_after_dynasty auf "no",
+# dann zeigt die Karte nur "Egypt". Bekommt ein Fatimide k_egypt oder e_arabia, wird die Erlaubnis wieder gesetzt.
+on_title_gain = {
+	on_actions = { awr_fatimid_keep_dynasty_name }
+}
+
+# root = neuer Inhaber, scope:title = der Titel
+awr_fatimid_keep_dynasty_name = {
+	trigger = {
+		dynasty ?= dynasty:589 # Fatimiden
+		scope:title = {
+			OR = {
+				this = title:k_egypt
+				this = title:e_arabia
+			}
+		}
+	}
+	effect = {
+		scope:title = { set_can_be_named_after_dynasty = yes }
+	}
+}
