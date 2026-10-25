@@ -1,8 +1,8 @@
 ﻿# Alle Wege führen nach Rom – Auroras Gefolgsleute (Kapitel I). Plan: Doc "Aurora – Revised Chapter I", Abschnitt 3
 # Neun Gefolgsleute, jeder wartet in seiner Region. Kein fester Ablauf, keine Pause.
 # Marker auf Aurora: awr_follower_<key>_joined. Marker am Gefolgsmann: awr_follower_<key> (Reiter: awr_steppe_rider)
-#   soldier  Leon, Second                 – Königreich Sizilien, Burg (Siedlungsbesuch)
-#   caravan  Shabbetai, Caravan Master    – Herzogtum Apulien, jede Siedlung
+#   soldier  Leon, Second                 – Italien (Region), Burg (Siedlungsbesuch)
+#   caravan  Shabbetai, Caravan Master    – Italien (Region), jede Siedlung
 #   smuggler Dobroslav, Head Porter       – Königreich Kroatien, Küstenstadt (50 %)
 #   huntsman Botond, Huntsman             – Königreich Ungarn, Waldgrafschaft (50 %)
 #   scholar  Rodelinda, Personal Physician – Konstantinopel (POI oder Siedlung)
@@ -16,14 +16,14 @@ awr_follower_soldier_here_trigger = {
 	NOT = { has_character_flag = awr_follower_soldier_joined }
 	location = {
 		has_holding_type = castle_holding
-		county = { target_is_de_jure_liege_or_above = title:k_sicily }
+		geographical_region = world_europe_south_italy
 	}
 }
 awr_follower_caravan_here_trigger = {
 	NOT = { has_character_flag = awr_follower_caravan_joined }
 	location = {
 		has_holding = yes
-		county = { target_is_de_jure_liege_or_above = title:d_apulia }
+		geographical_region = world_europe_south_italy
 	}
 }
 awr_follower_smuggler_here_trigger = {
