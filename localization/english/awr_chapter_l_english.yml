@@ -532,7 +532,7 @@
  awr_oust_the_traitor_decision_tooltip:0 "Move against Nasir al-Dawla"
  awr_oust_the_traitor_decision_confirm:0 "Strike now"
  awr_oust_the_traitor_decision_effect_tt:0 "If your loyal vassals hold at least #V 66%#! of the military strength of all vassals of the Caliph:\n$BULLET_WITH_TAB$Nasir al-Dawla is arrested, his regency ends and his Turkish Guard is disbanded\n$BULLET_WITH_TAB$If your father rules, he names you heir and steps down\nOtherwise:\n$BULLET_WITH_TAB$Nasir rises against you. His secret supporters join him, your loyal vassals join you"
- awr_bribe_turkish_guard_decision_desc:0 "Nasir pays well, but I pay better. The Turks serve whoever pays them, and not all of them will come over for my gold."
+ awr_bribe_turkish_guard_decision_desc:0 "The Turks serve whoever pays them. Nasir pays well, but I pay better."
  awr_bribe_turkish_guard_decision_tooltip:0 "Buy away a regiment of Nasir's Turkish Guard"
  awr_bribe_turkish_guard_decision_confirm:0 "Pay them"
  awr_bribe_turkish_guard_decision_effect_1_tt:0 "Nasir al-Dawla loses one regiment of his #V Turkish Guard#! and some of his protection against hostile schemes"

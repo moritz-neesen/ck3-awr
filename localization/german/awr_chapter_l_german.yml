@@ -532,7 +532,7 @@
  awr_oust_the_traitor_decision_tooltip:0 "Gegen Nasir al-Dawla vorgehen"
  awr_oust_the_traitor_decision_confirm:0 "Jetzt zuschlagen"
  awr_oust_the_traitor_decision_effect_tt:0 "Halten deine treuen Vasallen mindestens #V 66 %#! der militärischen Stärke aller Vasallen des Kalifen:\n$BULLET_WITH_TAB$Nasir al-Dawla wird festgenommen, seine Regentschaft endet und seine türkische Garde wird aufgelöst\n$BULLET_WITH_TAB$Regiert dein Vater, bestimmt er dich zum Erben und dankt ab\nSonst:\n$BULLET_WITH_TAB$Nasir erhebt sich gegen dich. Seine heimlichen Anhänger stehen ihm bei, deine treuen Vasallen dir"
- awr_bribe_turkish_guard_decision_desc:0 "Nasir zahlt gut, aber ich zahle besser. Die Türken dienen dem, der sie bezahlt, und nicht alle kommen für mein Gold zu mir."
+ awr_bribe_turkish_guard_decision_desc:0 "Die Türken dienen dem, der sie bezahlt. Nasir zahlt gut, aber ich zahle besser."
  awr_bribe_turkish_guard_decision_tooltip:0 "Ein Regiment von Nasirs türkischer Garde abwerben"
  awr_bribe_turkish_guard_decision_confirm:0 "Bezahlen"
  awr_bribe_turkish_guard_decision_effect_1_tt:0 "Nasir al-Dawla verliert ein Regiment seiner #V türkischen Garde#! und einen Teil seines Schutzes vor feindseligen Plänen"
