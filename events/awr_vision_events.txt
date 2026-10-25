@@ -1,0 +1,102 @@
+﻿# Alle Wege führen nach Rom – Aurora: Visionen an heiligen Stätten und Zeichen am Weg (Kapitel I)
+namespace = awr_vision
+
+# .1 – Vision an einer christlichen heiligen Stätte (außer Rom). scope:awr_vision_province
+awr_vision.1 = {
+	type = character_event
+	title = awr_vision.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_vision_province.county ?= title:c_jerusalem }
+				desc = awr_vision.1.desc_jerusalem
+			}
+			triggered_desc = {
+				trigger = { scope:awr_vision_province.county ?= title:c_byzantion }
+				desc = awr_vision.1.desc_constantinople
+			}
+			triggered_desc = {
+				trigger = { scope:awr_vision_province.county ?= title:c_santiago }
+				desc = awr_vision.1.desc_santiago
+			}
+			random_valid = {
+				desc = awr_vision.1.desc_a
+				desc = awr_vision.1.desc_b
+				desc = awr_vision.1.desc_c
+			}
+		}
+	}
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	trigger = { character:awr_aurora ?= this }
+	option = {
+		name = awr_vision.1.a
+		add_piety = medium_piety_gain
+		add_stress = medium_stress_loss
+	}
+}
+
+# .2 – Ein Zeichen am Weg: weist auf einen Gefolgsmann, der noch fehlt
+awr_vision.2 = {
+	type = character_event
+	title = awr_vision.2.t
+	desc = {
+		desc = awr_vision.2.desc_intro
+		random_valid = {
+			triggered_desc = {
+				trigger = { NOT = { has_character_flag = awr_follower_soldier_joined } }
+				desc = awr_vision.2.desc_soldier
+			}
+			triggered_desc = {
+				trigger = { NOT = { has_character_flag = awr_follower_caravan_joined } }
+				desc = awr_vision.2.desc_caravan
+			}
+			triggered_desc = {
+				trigger = { NOT = { has_character_flag = awr_follower_smuggler_joined } }
+				desc = awr_vision.2.desc_smuggler
+			}
+			triggered_desc = {
+				trigger = { NOT = { has_character_flag = awr_follower_huntsman_joined } }
+				desc = awr_vision.2.desc_huntsman
+			}
+			triggered_desc = {
+				trigger = { NOT = { has_character_flag = awr_follower_scholar_joined } }
+				desc = awr_vision.2.desc_scholar
+			}
+			triggered_desc = {
+				trigger = { NOT = { has_character_flag = awr_follower_chaplain_joined } }
+				desc = awr_vision.2.desc_chaplain
+			}
+			triggered_desc = {
+				trigger = { NOT = { has_character_flag = awr_follower_merchant_joined } }
+				desc = awr_vision.2.desc_merchant
+			}
+			triggered_desc = {
+				trigger = { NOT = { has_character_flag = awr_follower_bard_joined } }
+				desc = awr_vision.2.desc_bard
+			}
+			triggered_desc = {
+				trigger = { NOT = { has_character_flag = awr_follower_rider_joined } }
+				desc = awr_vision.2.desc_rider
+			}
+		}
+	}
+	theme = travel
+	override_background = { reference = wilderness }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		awr_follower_any_missing_trigger = yes
+	}
+	option = {
+		name = awr_vision.2.a
+		add_stress = minor_stress_loss
+	}
+}

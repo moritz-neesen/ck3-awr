@@ -100,12 +100,10 @@ visit_local_settlement_decision = {
 		#To prevent the character, for whatever reason, managing to not have the variable be removed when exiting VS
 		temporarily_lock_visit_settlement_effect = yes
 		# AWR: Wartet hier ein Gefolgsmann auf Aurora? Dann zuerst sein Event, danach weiter zum Hauptplatz.
+		save_scope_value_as = { name = awr_via_visit value = flag:yes }
+		awr_follower_settlement_visit_effect = yes
 		if = {
-			limit = { awr_follower_due_here_trigger = yes }
-			save_scope_value_as = { name = awr_via_visit value = flag:yes }
-			awr_trigger_due_follower_event_effect = yes
-		}
-		else = {
+			limit = { NOT = { has_character_flag = awr_follower_event_pending } }
 			trigger_event = ep3_laamp_decision_event.1000
 		}
 		close_view = {

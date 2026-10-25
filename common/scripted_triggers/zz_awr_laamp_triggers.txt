@@ -1,0 +1,99 @@
+﻿# Alle Wege führen nach Rom – Override von valid_laamp_basic_trigger
+# Kopie aus game/common/scripted_triggers/00_laamp_triggers.txt (CK3 1.20.1.1). Einzige Änderung: Block "AWR" am Ende.
+# Nach jedem CK3-Patch gegen das Original diffen! Siehe docs/override_rules.md
+valid_laamp_basic_trigger = {
+	custom_description = {
+		text = adventurer_not_famous_or_patron_trigger_tt
+		object = $EMPLOYER$
+		value = $EMPLOYER$.highest_held_title_tier
+		OR = {
+			$EMPLOYER$.highest_held_title_tier <= tier_county
+			AND = {
+				$EMPLOYER$.highest_held_title_tier <= tier_duchy
+				$EMPLOYER$ = { government_has_flag = government_is_nomadic }
+			}
+			$EMPLOYER$.highest_held_title_tier <= $LAAMP$.prestige_level
+			$EMPLOYER$ = { is_contact_of = $LAAMP$ }
+		}
+	}
+	$EMPLOYER$ = {
+		# Players shouldn't get tangled up in contracts, ever.
+		is_ai = yes
+		# Plus some standard stuff.
+		is_alive = yes
+		is_adult = yes
+		NOT = { government_has_flag = government_is_herder }
+	}
+	$EMPLOYER$ = { is_incapable = no }
+	# Laamps shouldn't offer contracts in their local area, ever.
+	$EMPLOYER$ = {
+		OR = {
+			employer = $LAAMP$
+			NOT = { government_has_flag = government_is_landless_adventurer }
+		}
+	}
+	# Don't offer to work with those who've wronged us.
+	## No one we're at war with.
+	$EMPLOYER$ = {
+		NOT = { is_at_war_with = $LAAMP$ }
+	}
+	## Rivals are cheap to avoid.
+	$EMPLOYER$ = {
+		NOT = { has_relation_rival = $LAAMP$ }
+	}
+	## Expulsion
+	$EMPLOYER$ = {
+		custom_tooltip = {
+			text = adventurer_expelled_trigger_tt
+			NOR = {
+				reverse_has_opinion_modifier = {
+					target = $LAAMP$
+					modifier = demanded_eviction_opinion
+				}
+				any_liege_or_above = {
+					reverse_has_opinion_modifier = {
+						target = $LAAMP$
+						modifier = demanded_eviction_opinion
+					}
+				}
+			}
+		}
+	}
+	$LAAMP$ = { government_has_flag = government_is_landless_adventurer }
+	$LAAMP$ = {
+		trigger_if = {
+			limit = { is_at_war = no }
+			is_commanding_army = no
+		}
+	}
+	# If we're looking at the player, make sure there's no uhh... weird legacies between us.
+	$LAAMP$ = {
+		trigger_if = {
+			limit = { is_ai = no }
+			NOR = {
+				has_any_major_negative_opinion_against_character_trigger = { CHARACTER = $EMPLOYER$ }
+				$EMPLOYER$ = {
+					has_any_major_negative_opinion_against_character_trigger = { CHARACTER = $LAAMP$ }
+				}
+			}
+		}
+	}
+	# AWR: Aurora wird gejagt (awr_hunted_strong_modifier, nahe Rom): Herrscher, die dem Papst gewogen sind, geben ihr keine Aufträge
+	trigger_if = {
+		limit = {
+			$LAAMP$ = { has_character_modifier = awr_hunted_strong_modifier }
+			exists = faith:catholic.religious_head
+		}
+		custom_tooltip = {
+			text = awr_hunted_no_contract_tt
+			$EMPLOYER$ = {
+				NOT = {
+					opinion = {
+						target = faith:catholic.religious_head
+						value >= 20
+					}
+				}
+			}
+		}
+	}
+}

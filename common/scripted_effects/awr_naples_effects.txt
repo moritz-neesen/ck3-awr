@@ -1,0 +1,202 @@
+﻿# Alle Wege führen nach Rom – Der Fall von Neapel (Auroras Start, events/awr_naples_events.txt)
+# Ablauf: .1 Der Eid (Sergios) -> .2 Bettlägerig -> .3 Der Legat -> .4 Das Sterbebett -> .5 Die Übernahme (Aurora)
+#         -> .6 Die Flucht. Globale Variablen: awr_papal_legate, awr_nikolaos (Pater Nikolaos), awr_naples_deathbed_done
+
+# Scope: beliebig. Speichert den Papst (Oberhaupt des katholischen Glaubens) als scope:awr_pope
+awr_naples_save_pope_effect = {
+	faith:catholic.religious_head ?= { save_scope_as = awr_pope }
+}
+
+# Scope: Sergios. Pater Nikolaos (Hofkaplan, Zeuge des Eids). Kehrt später als Gefolgsmann zurück (awr_follower.5)
+awr_naples_create_nikolaos_effect = {
+	create_character = {
+		name = awr_name_nikolaos
+		age = 58
+		gender = male
+		culture = root.culture
+		faith = root.faith
+		dynasty = none
+		employer = root
+		random_traits = no
+		health = 7
+		diplomacy = 10
+		martial = 3
+		stewardship = 8
+		intrigue = 7
+		learning = 16
+		prowess = 3
+		trait = education_learning_3
+		trait = compassionate
+		trait = patient
+		trait = humble
+		save_scope_as = awr_nikolaos
+	}
+	set_global_variable = { name = awr_nikolaos value = scope:awr_nikolaos }
+}
+
+# Scope: Sergios. Der päpstliche Legat: Höfling bei Sergios, Regent (Diarchie wie bei Nasir)
+awr_naples_create_legate_effect = {
+	awr_naples_save_pope_effect = yes
+	create_character = {
+		name = awr_name_ottaviano
+		age = 46
+		gender = male
+		culture = culture:italian
+		faith = faith:catholic
+		dynasty = generate
+		employer = root
+		random_traits = no
+		health = 7
+		diplomacy = 11
+		martial = 6
+		stewardship = 12
+		intrigue = 14
+		learning = 13
+		prowess = 6
+		trait = education_intrigue_3
+		trait = ambitious
+		trait = arrogant
+		trait = deceitful
+		save_scope_as = awr_legate
+	}
+	set_global_variable = { name = awr_papal_legate value = scope:awr_legate }
+	awr_naples_legate_regent_effect = yes
+}
+
+# Scope: der Herrscher von Neapel (Sergios oder Aurora). Macht den Legaten zum Regenten.
+awr_naples_legate_regent_effect = {
+	if = {
+		limit = {
+			exists = global_var:awr_papal_legate
+			global_var:awr_papal_legate = { is_alive = yes }
+		}
+		global_var:awr_papal_legate = { save_scope_as = awr_legate }
+		if = {
+			limit = { NOT = { scope:awr_legate.liege ?= this } }
+			add_courtier = scope:awr_legate
+		}
+		if = {
+			limit = { has_active_diarchy = yes }
+			set_diarchy_type = regency
+		}
+		else = {
+			try_start_diarchy = regency
+		}
+		set_diarch = scope:awr_legate
+		set_diarchy_swing = 80
+	}
+}
+
+# Scope: Aurora. Die Übernahme: Neapel an den Legaten (Vasall des Papstes), Hof geräumt, Lager erstellt.
+awr_naples_takeover_effect = {
+	save_scope_as = awr_aurora
+	awr_naples_save_pope_effect = yes
+	global_var:awr_papal_legate ?= { save_scope_as = awr_legate }
+	character:awr_irene ?= { save_scope_as = awr_irene }
+	# 1. Neapel geht an den Legaten, der Vasall des Papstes wird
+	if = {
+		limit = {
+			exists = scope:awr_legate
+			has_title = title:c_napoli
+		}
+		if = {
+			limit = { has_active_diarchy = yes }
+			end_diarchy = yes
+		}
+		create_title_and_vassal_change = {
+			type = usurped
+			save_scope_as = awr_change
+			add_claim_on_loss = no
+		}
+		title:c_napoli = {
+			change_title_holder = {
+				holder = scope:awr_legate
+				change = scope:awr_change
+			}
+		}
+		if = {
+			limit = { exists = scope:awr_pope }
+			scope:awr_legate = {
+				change_liege = {
+					liege = scope:awr_pope
+					change = scope:awr_change
+				}
+			}
+		}
+		resolve_title_and_vassal_change = scope:awr_change
+	}
+	# 2. Der Hof bleibt beim neuen Grafen; nur Irene geht mit Aurora
+	every_courtier = {
+		limit = {
+			NOT = { this = scope:awr_irene }
+			NOT = { this = scope:awr_legate }
+			NOT = { global_var:awr_nikolaos ?= this }
+		}
+		if = {
+			limit = { exists = scope:awr_legate }
+			scope:awr_legate = { add_courtier = prev }
+		}
+		else = { move_to_pool = yes }
+	}
+	if = {
+		limit = {
+			exists = scope:awr_irene
+			NOT = { scope:awr_irene.liege ?= this }
+		}
+		add_courtier = scope:awr_irene
+	}
+	# 3. Pater Nikolaos protestiert und wird an den Hof des Papstes beordert (Buße, später Pilgerfahrt)
+	global_var:awr_nikolaos ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				exists = scope:awr_pope
+			}
+			scope:awr_pope = { add_courtier = prev }
+		}
+	}
+	# 4. Lager und Anspruch
+	create_adventurer_title = {
+		name = awr_aurora_camp_name
+		holder = root
+		article = DEFAULT_TITLE_NAME_ARTICLE
+		save_scope_as = awr_aurora_title
+	}
+	if = {
+		limit = { NOT = { has_government = landless_adventurer_government } }
+		change_government = landless_adventurer_government
+	}
+	if = {
+		limit = { NOT = { has_realm_law = landless_adventurer_succession_law } }
+		add_realm_law = landless_adventurer_succession_law
+	}
+	domicile ?= { change_provisions = starting_provisions_value }
+	scope:awr_aurora_title ?= {
+		set_variable = { name = adventurer_creation_reason value = flag:deposition }
+	}
+	add_pressed_claim = title:c_napoli
+	add_character_flag = awr_vermaechtnis_done
+	if = {
+		limit = { NOT = { any_owned_story = { story_type = awr_story_aurora } } }
+		create_story = { type = awr_story_aurora }
+	}
+	awr_log_effect = { MSG = "Übernahme: Neapel an den Legaten, Auroras Lager erstellt" }
+}
+
+# Scope: Aurora. Die Flucht: Startgold, Irene als Vormund, Gejagt, Reise-Puls
+awr_naples_flight_effect = {
+	add_gold = 75
+	character:awr_irene ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				root = { is_adult = no }
+			}
+			save_scope_as = awr_irene
+			root = { set_relation_guardian = scope:awr_irene }
+		}
+	}
+	awr_hunted_start_effect = yes
+	trigger_event = { id = awr_aurora.1 days = 2 } # Reise-Puls (Provinzen, Wahrzeichen am Weg)
+	awr_log_effect = { MSG = "Flucht: Kapitel I beginnt, Gejagt aktiv" }
+}

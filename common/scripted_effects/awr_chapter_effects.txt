@@ -35,6 +35,7 @@ awr_chapter_complete_effect = {
 # Aurora, Kapitel I. Scope: Besitzer (Aurora oder ihr Erbe)
 awr_aurora_chapter_1_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.1 TOAST = awr_chapter_toast_aurora_1 PRESTIGE = 300 }
+	awr_hunted_end_effect = yes # Gejagt endet mit Kapitel I
 }
 
 awr_aurora_chapter_2_complete_effect = {

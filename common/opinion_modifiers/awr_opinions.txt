@@ -8,3 +8,8 @@ awr_old_loyalty_opinion = {
 awr_steppe_bond_opinion = {
 	opinion = 25
 }
+
+# Auroras Gefolgsleute ohne Valerianische Vergangenheit: auf das Lager eingeschworen (dauerhaft)
+awr_follower_loyalty_opinion = {
+	opinion = 20
+}

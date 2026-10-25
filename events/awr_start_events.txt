@@ -1,71 +1,5 @@
-﻿# Alle Wege führen nach Rom – Startevents
+﻿# Alle Wege führen nach Rom – Startevents (Auroras Start: events/awr_naples_events.txt)
 namespace = awr_start
-
-# awr_start.1 – Das Vermächtnis, Teil 1: Sergios (Spieler spielt Sergios, wechselt danach auf Aurora)
-awr_start.1 = {
-	type = character_event
-	title = awr_start.1.t
-	desc = awr_start.1.desc
-	theme = faith
-	left_portrait = {
-		character = root
-		animation = sick
-	}
-	right_portrait = {
-		character = character:awr_aurora
-		animation = worry
-	}
-
-	option = {
-		name = awr_start.1.a # "Gott gebe, dass sie mir eines Tages vergibt."
-		# Reihenfolge wichtig: erst Auroras Lager, dann Spielerwechsel, erst danach verliert Sergios Neapel
-		awr_vermaechtnis_aurora_effect = yes
-		set_player_character = character:awr_aurora
-		character:awr_aurora = { awr_log_effect = { MSG = "Spielerwechsel auf Aurora ausgeführt (root = Aurora)" } }
-		awr_vermaechtnis_sergios_effect = yes
-		character:awr_aurora = { trigger_event = awr_start.3 }
-	}
-}
-
-# awr_start.3 – Das Vermächtnis, Teil 2: Aurora am Hafen
-awr_start.3 = {
-	type = character_event
-	title = awr_start.3.t
-	desc = awr_start.3.desc
-	theme = family
-	left_portrait = {
-		character = root
-		animation = anger
-	}
-	right_portrait = {
-		character = character:awr_sergios
-		animation = sick
-	}
-
-	option = {
-		name = awr_start.3.a # "Lux lucit in tenebris."
-		awr_aurora_start_gold_effect = yes
-	}
-}
-
-# awr_start.2 – Sergios stirbt im Kloster (versteckt; Aurora bekommt eine Nachricht)
-awr_start.2 = {
-	type = character_event
-	hidden = yes
-
-	immediate = {
-		character:awr_aurora ?= {
-			send_interface_message = {
-				type = event_generic_neutral
-				title = awr_start.2.t
-				desc = awr_start.2.desc
-				left_icon = root
-			}
-		}
-		awr_log_effect = { MSG = "Sergios stirbt im Kloster" }
-		death = { death_reason = death_cancer }
-	}
-}
 
 # awr_start.10 – Sechzehn Winter: Volljährigkeit (5 Tage nach dem 16. Geburtstag)
 # Persönlichkeit fest auf Brave, Impatient, Ambitious; Erziehung fest auf Kriegsführung 4
@@ -139,35 +73,5 @@ awr_start.10 = {
 		remove_any_education_traits_effect = yes
 		add_trait = education_martial_4
 		awr_log_effect = { MSG = "Volljährigkeit: Traits gesetzt" }
-	}
-}
-
-# awr_start.20 – POI-Puls für die junge Aurora (versteckt, alle 2 Tage bis 16)
-# on_travel_plan_movement feuert nur für Erwachsene; als Kind prüfen wir unterwegs selbst.
-awr_start.20 = {
-	type = character_event
-	hidden = yes
-
-	trigger = {
-		character:awr_aurora ?= this
-		is_alive = yes
-		is_adult = no
-	}
-
-	immediate = {
-		if = {
-			limit = { is_travelling = yes }
-			awr_poi_tracker_effect = yes
-		}
-		# auch die erste Nomaden-Grafschaft als Kind erkennen
-		if = {
-			limit = {
-				NOT = { has_character_flag = awr_met_the_steppe }
-				location.county.holder ?= { government_has_flag = government_is_nomadic }
-			}
-			add_character_flag = awr_met_the_steppe
-			trigger_event = awr_steppe.1
-		}
-		trigger_event = { id = awr_start.20 days = 2 }
 	}
 }

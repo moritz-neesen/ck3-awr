@@ -34,6 +34,15 @@ awr_steppe.1 = {
 
 	option = {
 		name = awr_steppe.1.a # "Reite eine Weile mit uns."
+		# Gefolgsmann (Kapitel I): Head Groom, sobald das Lager Ample Steeds hat
+		scope:awr_rider = { save_scope_as = awr_follower }
+		if = {
+			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_head_groom_officer } }
+			awr_follower_appoint_effect = { POSITION = head_groom_camp_officer }
+		}
+		awr_follower_perks_tooltip_effect = { KEY = rider }
+		add_character_flag = awr_follower_rider_joined
+		awr_follower_count_effect = yes
 		trigger_event = { id = awr_steppe.2 days = { 21 35 } }
 		awr_log_effect = { MSG = "awr_steppe.1: Reiter schließt sich an, awr_steppe.2 in 21-35 Tagen" }
 	}

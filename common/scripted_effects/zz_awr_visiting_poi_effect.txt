@@ -1,6 +1,6 @@
 ﻿# Alle Wege führen nach Rom – Override von visiting_poi_effect
 # Kopie aus game/common/scripted_effects/00_wanderer_lifestyle_effects.txt (CK3 1.20.1.1).
-# Einzige Änderung (mit "AWR" markiert): erste Zeile ruft awr_poi_count_effect auf.
+# Änderungen (mit "AWR" markiert): die ersten Zeilen rufen awr_poi_count_effect und awr_aurora_poi_visit_effect auf.
 # visiting_poi_effect wird von den on_visit-Blöcken von 19 der 20 POI-Typen aufgerufen
 # (common/travel/point_of_interest_types/), also beim ersten Besuch eines POI.
 # Nach jedem CK3-Patch gegen das Original diffen!
@@ -8,6 +8,8 @@
 visiting_poi_effect = {
 	# AWR: Auroras POI-Zähler für Kapitel I (Erstbesuch, vom Spiel erkannt)
 	awr_poi_count_effect = { PROVINCE = scope:province }
+	# AWR: Aurora, Kapitel I – Gefolgsleute, Gaben und Visionen an Wahrzeichen (awr_aurora_travel_effects.txt)
+	awr_aurora_poi_visit_effect = { PROVINCE = scope:province }
 
 	if = { # Offa's Dyke
 		limit = {

@@ -6,10 +6,11 @@
 #   awr_chapter     = aktuelles Kapitel
 #   awr_goal_days   = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
 #   awr_poi_points  = POI-Punkte für Kapitel I (Ziel 50), awr_poi_visited, Liste awr_poi_list
+#   awr_followers   = Gefolgsleute im Lager (Kapitel I, Ziel 9; awr_follower_count_effect)
 #   awr_hold_months = Finale: Monate mit Rom und Neapel im Reich (Ziel 120)
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
 # Stirbt Aurora, übernimmt ihr Spieler-Erbe die Geschichte.
-# Erstellt in awr_vermaechtnis_aurora_effect (Spielstart).
+# Erstellt in awr_naples_takeover_effect (Die Übernahme, awr_naples.5).
 
 awr_story_aurora = {
 	visible = yes
@@ -65,6 +66,13 @@ awr_story_aurora = {
 			tooltip = "AWR_STORY_POI_POINTS_TT"
 		}
 		basic_counter = {
+			variable_name = "awr_followers"
+			min = 0
+			max = 9
+			label = "AWR_STORY_FOLLOWERS"
+			tooltip = "AWR_STORY_FOLLOWERS_TT"
+		}
+		basic_counter = {
 			variable_name = "awr_hold_months"
 			min = 0
 			max = 120
@@ -84,6 +92,7 @@ awr_story_aurora = {
 		set_variable = { name = awr_chapter value = 1 }
 		set_variable = { name = awr_goal_days value = 0 }
 		set_variable = { name = awr_poi_points value = 0 }
+		set_variable = { name = awr_followers value = 0 }
 		awr_story_add_owner_effect = yes # awr_founder, Liste awr_owners
 		awr_log_effect = { MSG = "Geschichte Aurora erstellt" }
 	}
@@ -94,6 +103,24 @@ awr_story_aurora = {
 
 	on_owner_death = {
 		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
+	}
+
+	# Kapitel I: Gejagt – Stufe nach Entfernung von Rom und seltene Ereignisse (awr_hunted_effects.txt)
+	effect_group = {
+		months = 1
+		trigger = {
+			exists = story_owner
+			var:awr_chapter = 1
+		}
+		triggered_effect = {
+			trigger = { story_owner = { has_character_flag = awr_hunted } }
+			effect = {
+				story_owner = {
+					awr_hunted_update_effect = yes
+					awr_hunted_event_roll_effect = yes
+				}
+			}
+		}
 	}
 
 	# Finale: Monate zählen, in denen Grundstein erreicht ist und Rom und Neapel im Reich sind

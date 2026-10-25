@@ -1,0 +1,259 @@
+﻿# Alle Wege führen nach Rom – Auroras Reisen in Kapitel I: Gaben der Gefolgsleute, Visionen, Zeichen
+# Vanillas Provinz-Effekte beim Reisen (on_travel_plan_movement) laufen nur für erwachsene Herrscher.
+# Darum prüft der Puls awr_aurora.1 alle 2 Tage selbst, ob Aurora eine neue Provinz erreicht hat.
+# Gaben wirken nur, solange der Gefolgsmann seine Lagerposition hat und Aurora unter 16 ist (awr_follower_perks_active_trigger).
+
+# Scope: Aurora. Alle 2 Tage (awr_aurora.1)
+awr_aurora_pulse_effect = {
+	# Been There, Done That (Gelehrte): Marker für die überschriebenen Vanilla-Werte (zz_awr_poi_values.txt)
+	if = {
+		limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_scholar POSITION = court_physician_court_position } }
+		if = {
+			limit = { NOT = { has_character_flag = awr_perk_been_there } }
+			add_character_flag = awr_perk_been_there
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = awr_perk_been_there }
+		remove_character_flag = awr_perk_been_there
+	}
+	# Erste Nomaden-Grafschaft: Steppen-Romanze (auch als Kind)
+	if = {
+		limit = {
+			NOT = { has_character_flag = awr_met_the_steppe }
+			location.county.holder ?= { government_has_flag = government_is_nomadic }
+		}
+		add_character_flag = awr_met_the_steppe
+		trigger_event = awr_steppe.1
+	}
+	# Neue Provinz auf der Reise?
+	if = {
+		limit = {
+			is_travelling = yes
+			exists = location
+			NOT = { var:awr_last_province ?= location }
+		}
+		set_variable = { name = awr_last_province value = location }
+		if = {
+			limit = { NOT = { has_variable = awr_journey_provinces } }
+			set_variable = { name = awr_journey_provinces value = 0 }
+		}
+		change_variable = { name = awr_journey_provinces add = 1 }
+		awr_aurora_province_effect = yes
+	}
+}
+
+# Scope: Aurora, location = neue Provinz
+awr_aurora_province_effect = {
+	# Karawanenmeister – Far and Wide
+	if = {
+		limit = {
+			awr_follower_perks_active_trigger = { FLAG = awr_follower_caravan POSITION = travel_leader_court_position }
+			location = { has_holding = yes }
+		}
+		add_prestige_experience = 10
+	}
+	# Kaufmann – High-stakes Bartering: ein Viertel der Beute je Baronie, einmal je Provinz
+	if = {
+		limit = {
+			awr_follower_perks_active_trigger = { FLAG = awr_follower_merchant POSITION = quartermaster_camp_officer }
+			location.available_loot > 0
+			NOT = { is_target_in_variable_list = { name = awr_haggle_provinces target = location } }
+		}
+		add_gold = {
+			value = location.available_loot
+			divide = 4
+		}
+		add_to_variable_list = { name = awr_haggle_provinces target = location }
+	}
+	# Steppenreiter – Wanderer-XP und Reisenden-XP je Provinz
+	if = {
+		limit = { awr_follower_perks_active_trigger = { FLAG = awr_steppe_rider POSITION = head_groom_camp_officer } }
+		if = {
+			limit = { has_bp3_dlc_trigger = yes }
+			add_wanderer_lifestyle_xp = 5
+		}
+		traveler_progress_point_gain_effect = { CHANGE = 1 RANDOM_CHANGE = 1 }
+	}
+	# Jäger – kleine Chance in Wald und Wildnis: Jäger-XP und Kampfkraft
+	if = {
+		limit = {
+			awr_follower_perks_active_trigger = { FLAG = awr_follower_huntsman POSITION = huntperson_camp_officer }
+			location = {
+				OR = {
+					terrain = forest
+					terrain = taiga
+					terrain = jungle
+					terrain = wetlands
+				}
+			}
+		}
+		random = {
+			chance = 5
+			if = {
+				limit = { has_trait = lifestyle_hunter }
+				add_trait_xp = { trait = lifestyle_hunter value = 5 }
+			}
+			else = {
+				add_trait = lifestyle_hunter
+			}
+		}
+		random = {
+			chance = 2
+			if = {
+				limit = { NOT = { var:awr_hunt_prowess ?= 3 } }
+				add_prowess_skill = 1
+				if = {
+					limit = { NOT = { has_variable = awr_hunt_prowess } }
+					set_variable = { name = awr_hunt_prowess value = 0 }
+				}
+				change_variable = { name = awr_hunt_prowess add = 1 }
+			}
+		}
+	}
+	# Alter Soldat – Just One More Hill: Kampfkraft und Reisenden-Trait für das Kind
+	if = {
+		limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_soldier POSITION = second_camp_officer } }
+		random = {
+			chance = 3
+			if = {
+				limit = { NOT = { var:awr_hill_prowess ?= 4 } }
+				add_prowess_skill = 1
+				if = {
+					limit = { NOT = { has_variable = awr_hill_prowess } }
+					set_variable = { name = awr_hill_prowess value = 0 }
+				}
+				change_variable = { name = awr_hill_prowess add = 1 }
+			}
+		}
+		random = {
+			chance = 5
+			traveler_progress_point_gain_effect = { CHANGE = 2 RANDOM_CHANGE = 1 }
+		}
+	}
+	# Zeichen am Weg (Kapitel I): selten, weist zu einem fehlenden Gefolgsmann
+	if = {
+		limit = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }
+			awr_follower_any_missing_trigger = yes
+			NOT = { has_character_flag = awr_sign_cooldown }
+		}
+		random = {
+			chance = 2
+			add_character_flag = { flag = awr_sign_cooldown days = 180 }
+			trigger_event = awr_vision.2
+		}
+	}
+}
+
+# Scope: Aurora, Ankunft am Reiseziel (on_travel_plan_arrival, läuft auch für Kinder)
+awr_aurora_arrival_effect = {
+	# Alter Soldat – Finally There
+	if = {
+		limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_soldier POSITION = second_camp_officer } }
+		add_prestige = minor_prestige_gain
+		add_stress = minor_stress_loss
+	}
+	# Barde – Storyteller: Prestige nach der Länge der Reise (höchstens 40)
+	if = {
+		limit = {
+			awr_follower_perks_active_trigger = { FLAG = awr_follower_bard POSITION = master_bard_camp_officer }
+			has_variable = awr_journey_provinces
+			var:awr_journey_provinces >= 1
+		}
+		add_prestige = {
+			value = var:awr_journey_provinces
+			max = 40
+		}
+	}
+	set_variable = { name = awr_journey_provinces value = 0 }
+}
+
+# Scope: der besuchende Charakter, erster Besuch eines Wahrzeichens. $PROVINCE$ = Provinz
+# Aufruf aus visiting_poi_effect (zz_awr_visiting_poi_effect.txt)
+awr_aurora_poi_visit_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		# Gefolgsleute an Wahrzeichen
+		awr_follower_poi_visit_effect = yes
+		# Schmuggler – See How It's Done: Gold je Wahrzeichen
+		if = {
+			limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_smuggler POSITION = head_porter_camp_officer } }
+			add_gold = see_how_its_done_gold_reward_value
+		}
+		# Kaplan – Visiting Churches: Frömmigkeit an religiösen Wahrzeichen
+		if = {
+			limit = {
+				awr_follower_perks_active_trigger = { FLAG = awr_follower_chaplain POSITION = camp_priest_camp_officer }
+				$PROVINCE$ = {
+					OR = {
+						has_travel_point_of_interest = poi_special_buildings_religious
+						has_travel_point_of_interest = poi_standalone_holy_site
+						has_travel_point_of_interest = poi_grand_cathedral
+					}
+				}
+			}
+			add_piety = adventurer_church_and_state_perk_value
+		}
+		# Barde – Destination Focus: Prestige je Wahrzeichen
+		if = {
+			limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_bard POSITION = master_bard_camp_officer } }
+			add_prestige = {
+				value = 50
+				multiply = been_there_done_that_check_multiplier_value
+			}
+		}
+		# Karawanenmeister – Journey: mehr Reisenden-XP je Wahrzeichen
+		if = {
+			limit = {
+				awr_follower_perks_active_trigger = { FLAG = awr_follower_caravan POSITION = travel_leader_court_position }
+				has_trait = lifestyle_traveler
+			}
+			add_trait_xp = { trait = lifestyle_traveler track = travel value = 2 }
+		}
+		# Gelehrte – Worldly Knowledge: an Hauptstädten und großen Städten lernen die Gefolgsleute dazu
+		if = {
+			limit = {
+				awr_follower_perks_active_trigger = { FLAG = awr_follower_scholar POSITION = court_physician_court_position }
+				$PROVINCE$ = {
+					OR = {
+						has_travel_point_of_interest = poi_capitals
+						has_travel_point_of_interest = poi_grand_city
+					}
+				}
+			}
+			every_courtier = {
+				limit = {
+					OR = {
+						has_character_flag = awr_follower_soldier
+						has_character_flag = awr_follower_caravan
+						has_character_flag = awr_follower_merchant
+						has_character_flag = awr_follower_scholar
+						has_character_flag = awr_follower_chaplain
+						has_character_flag = awr_follower_smuggler
+						has_character_flag = awr_follower_bard
+						has_character_flag = awr_follower_huntsman
+						has_character_flag = awr_steppe_rider
+					}
+				}
+				random_list = {
+					1 = { add_diplomacy_skill = 1 }
+					1 = { add_martial_skill = 1 }
+					1 = { add_stewardship_skill = 1 }
+					1 = { add_intrigue_skill = 1 }
+					1 = { add_learning_skill = 1 }
+				}
+			}
+			custom_tooltip = awr_worldly_knowledge_tt
+		}
+		# Vision an christlichen heiligen Stätten (außer Rom), in Kapitel I
+		if = {
+			limit = {
+				awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }
+				$PROVINCE$ = { awr_christian_holy_site_province_trigger = yes }
+			}
+			$PROVINCE$ = { save_scope_as = awr_vision_province }
+			trigger_event = { id = awr_vision.1 days = 1 }
+		}
+	}
+}

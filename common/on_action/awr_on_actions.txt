@@ -42,23 +42,15 @@ awr_on_game_start_after_lobby = {
 		# Fatimiden-Krise: Not, Seuche, Nasir al-Dawla (common/scripted_effects/awr_fatimid_effects.txt)
 		awr_fatimid_crisis_setup_effect = yes
 
-		# Schritt 5: Das Vermächtnis – Sergios gibt Neapel an den Papst, Aurora wird Adventurer.
+		# Der Fall von Neapel (events/awr_naples_events.txt): Sergios schwört den Eid, Spieler oder KI
 		character:awr_sergios ?= {
 			if = {
 				limit = {
 					is_alive = yes
 					has_title = title:c_napoli
 				}
-				if = {
-					limit = { is_ai = no }
-					awr_log_effect = { MSG = "Spielstart: Sergios ist Spieler, Event awr_start.1" }
-					trigger_event = awr_start.1 # Spieler (Moritz) wählt die Option und wechselt auf Aurora
-				}
-				else = {
-					awr_log_effect = { MSG = "Spielstart: Sergios ist KI, Vermächtnis still" }
-					awr_vermaechtnis_effect = yes # Sergios von der KI gespielt: still ausführen
-					character:awr_aurora = { awr_aurora_start_gold_effect = yes }
-				}
+				awr_log_effect = { MSG = "Spielstart: awr_naples.1 (Der Eid)" }
+				trigger_event = awr_naples.1
 			}
 		}
 	}
@@ -91,6 +83,7 @@ on_travel_plan_movement = {
 on_travel_plan_arrival = {
 	on_actions = {
 		awr_nomad_check_on_action
+		awr_aurora_arrival_on_action
 		# awr_poi_on_action # Ausweichweg für den POI-Zähler, zurzeit aus (Zählung über on_visit)
 	}
 }
@@ -255,7 +248,10 @@ awr_nasir_regency_clamp = {
 
 # Nizar, Kapitel II: Nasir stirbt oder wird von jemand anderem gefangen genommen
 on_death = {
-	on_actions = { awr_nasir_removed_on_action }
+	on_actions = {
+		awr_nasir_removed_on_action
+		awr_naples_sergios_died
+	}
 }
 on_imprison = {
 	on_actions = { awr_nasir_removed_on_action }
@@ -267,4 +263,26 @@ awr_nasir_removed_on_action = {
 	effect = {
 		awr_nasir_removed_elsewhere_effect = yes
 	}
+}
+
+# Der Fall von Neapel: stirbt Sergios vor dem Sterbebett-Event, folgt die Übernahme trotzdem
+awr_naples_sergios_died = {
+	trigger = {
+		this = character:awr_sergios
+		has_global_variable = awr_naples_started
+		NOT = { has_global_variable = awr_naples_deathbed_done }
+	}
+	effect = {
+		set_global_variable = awr_naples_deathbed_done
+		character:awr_aurora ?= {
+			trigger_event = { id = awr_naples.11 days = 1 }
+			trigger_event = { id = awr_naples.5 days = 4 }
+		}
+	}
+}
+
+# Aurora, Kapitel I: Ankunft am Reiseziel (Gaben Finally There, Storyteller). Läuft auch für Kinder.
+awr_aurora_arrival_on_action = {
+	trigger = { character:awr_aurora ?= this }
+	effect = { awr_aurora_arrival_effect = yes }
 }

@@ -1,19 +1,7 @@
 ﻿l_german:
  awr_aurora_camp_name:0 "Valerianische Getreue"
 
- awr_start.1.t:0 "Das Vermächtnis"
- awr_start.1.desc:0 "Der Winter wird kommen, und ich werde ihn nicht mehr sehen. Die Ärzte schweigen, die Priester beten.\n\nNeapel war immer ein Licht zwischen Byzanz und Rom. Doch ein Graf ohne Sohn kann es nicht halten. Die Normannen stehen vor Capua, und ein Mädchen von zwölf Jahren würden sie verschlingen.\n\nSo lege ich die Stadt in die Hände des Heiligen Vaters, für das Heil meiner Seele und für den Frieden meines Volkes. Ich nehme die Kutte. Und meine Tochter wird mich dafür hassen."
- awr_start.1.a:0 "Gott gebe, dass sie mir eines Tages vergibt."
-
- awr_start.3.t:0 "Am Hafen von Neapel"
- awr_start.3.desc:0 "Die Banner des Papstes wehen über dem Castello. Mein Vater trägt jetzt die Kutte und senkt den Blick, wenn ich vorbeigehe.\n\nMir bleiben ein paar Getreue, ein Beutel Silber und ein Name, der nichts mehr gilt. Die Mägde flüstern, ich solle ins Kloster gehen wie er.\n\nNein. Ich werde nicht weinen. Ich werde gehen, so weit mich die Straßen tragen, und ich werde ein Heer finden. Und eines Tages kehre ich nach Neapel zurück."
- awr_start.3.a:0 "Lux lucit in tenebris."
-
- awr_start.2.t:0 "Ein Licht erlischt"
- awr_start.2.desc:0 "Ein Bote aus dem Kloster bringt die Nachricht: Mein Vater ist tot. Die Mönche sagen, er ging in Frieden.\n\nIch habe ihm nie gesagt, dass ich ihm vergebe. Nun ist es zu spät."
-
  awr_start.10.t:0 "Sechzehn Winter"
- awr_start.10.desc:0 "Vier Jahre sind vergangen, seit ich am Hafen von Neapel stand. Heute legt Leon mir das Schwert meines Vaters in die Hände, nicht mehr die stumpfe Übungsklinge.\n\n»Ihr habt gelernt, ein Lager zu führen, eine Linie zu halten und einen Rückzug zu befehlen, ohne dass er wie Flucht aussieht«, sagt er. »Mehr kann ich Euch nicht beibringen. Den Rest lehrt Euch der Krieg.«\n\nIch habe keine Geduld für die Ratschläge alter Männer. Aber diesen nehme ich an."
+ awr_start.10.desc:0 "Vier Jahre sind vergangen, seit Irene und ich im Morgengrauen aus Neapel flohen. Heute legt Leon mir das Schwert meines Vaters in die Hände, nicht mehr die stumpfe Übungsklinge.\n\n»Ihr habt gelernt, ein Lager zu führen, eine Linie zu halten und einen Rückzug zu befehlen, ohne dass er wie Flucht aussieht«, sagt er. »Mehr kann ich Euch nicht beibringen. Den Rest lehrt Euch der Krieg.«\n\nIch habe keine Geduld für die Ratschläge alter Männer. Aber diesen nehme ich an."
  awr_start.10.a:0 "»Dann soll der Krieg mein Lehrer sein.«"
-
 

@@ -74,6 +74,7 @@ awr_sergios = {
 	trait = erudite
 	trait = education_martial_3
 	trait = cancer
+	health = 6 # AWR: lebt meist noch einige Wochen (Kette awr_naples bis zum Sterbebett)
 
 	1006.1.1 = {
 		birth = yes
@@ -168,5 +169,33 @@ awr_nasir_al_dawla = {
 	}
 	1066.1.1 = {
 		employer = 3096 # al-Mustansir, Kairo
+	}
+}
+
+#############################################
+# Irene – Auroras Amme, einzige Gefährtin bei der Flucht (awr_naples.6)
+#############################################
+awr_irene = {
+	name = "Irene"
+	female = yes
+	culture = "greek"
+	rite = roman_rite
+	disallow_random_traits = yes
+	diplomacy = 9
+	martial = 4
+	stewardship = 10
+	intrigue = 13
+	learning = 8
+	prowess = 4
+	trait = compassionate
+	trait = patient
+	trait = honest
+	trait = education_intrigue_2
+	health = 7
+	1026.4.2 = {
+		birth = yes
+	}
+	1054.5.1 = {
+		employer = awr_sergios
 	}
 }

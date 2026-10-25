@@ -9,8 +9,12 @@ awr_has_story_chapter_trigger = {
 	}
 }
 
-# Aurora, Kapitel I – Wandering the World: 50 POI-Punkte (auf der Geschichte). Scope: Besitzer
+# Aurora, Kapitel I – Wandering the World: 50 POI-Punkte und alle neun Gefolgsleute. Scope: Besitzer
 awr_aurora_chapter_1_goal_trigger = {
+	awr_aurora_poi_goal_trigger = yes
+	awr_aurora_followers_goal_trigger = yes
+}
+awr_aurora_poi_goal_trigger = {
 	custom_tooltip = {
 		text = awr_aurora_chapter_1_goal_tt
 		any_owned_story = {
@@ -18,6 +22,12 @@ awr_aurora_chapter_1_goal_trigger = {
 			has_variable = awr_poi_points
 			var:awr_poi_points >= 50
 		}
+	}
+}
+awr_aurora_followers_goal_trigger = {
+	custom_tooltip = {
+		text = awr_aurora_followers_goal_tt
+		awr_follower_all_joined_trigger = yes
 	}
 }
 

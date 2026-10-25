@@ -1,0 +1,354 @@
+﻿# Alle Wege führen nach Rom – Gejagt: Events (Aurora, Kapitel I). Auswahl: awr_hunted_pick_event_effect
+# Jedes Event höchstens einmal. Begleiter: scope:awr_leon (Alter Soldat), scope:awr_irene (Amme), falls im Lager.
+namespace = awr_hunted
+
+awr_hunted.1 = {
+	type = character_event
+	title = awr_hunted.1.t
+	desc = awr_hunted.1.desc
+	theme = intrigue
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+	}
+	immediate = {
+		add_character_flag = awr_hunted_1_done
+		awr_hunted_save_companions_effect = yes
+	}
+	option = { # Kapuze tief
+		name = awr_hunted.1.a
+		add_stress = minor_stress_gain
+	}
+	option = { # sofort aufbrechen
+		name = awr_hunted.1.b
+		domicile ?= { change_provisions = minor_provisions_loss }
+	}
+	option = { # den Priester bezahlen
+		name = awr_hunted.1.c
+		trigger = { gold >= 25 }
+		remove_short_term_gold = 25
+	}
+}
+
+awr_hunted.2 = {
+	type = character_event
+	title = awr_hunted.2.t
+	desc = awr_hunted.2.desc
+	theme = intrigue
+	override_background = { reference = tavern }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:awr_innkeeper
+		animation = happiness
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+		location = { has_holding = yes }
+	}
+	immediate = {
+		add_character_flag = awr_hunted_2_done
+		awr_hunted_save_companions_effect = yes
+		create_character = {
+			age = { 35 55 }
+			gender_female_chance = 30
+			culture = root.location.county.culture
+			faith = root.location.county.faith
+			dynasty = none
+			location = root.location
+			save_scope_as = awr_innkeeper
+		}
+	}
+	option = { # bleiben
+		name = awr_hunted.2.a
+		random_list = {
+			50 = {
+				desc = awr_hunted.2.a.ok
+				add_stress = minor_stress_loss
+			}
+			50 = {
+				desc = awr_hunted.2.a.fail
+				remove_short_term_gold = 30
+				add_prestige = minor_prestige_loss
+			}
+		}
+	}
+	option = { # in der Nacht verschwinden
+		name = awr_hunted.2.b
+		add_stress = minor_stress_gain
+		domicile ?= { change_provisions = minor_provisions_loss }
+	}
+}
+
+awr_hunted.3 = {
+	type = character_event
+	title = awr_hunted.3.t
+	desc = awr_hunted.3.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+	}
+	immediate = {
+		add_character_flag = awr_hunted_3_done
+		awr_hunted_save_companions_effect = yes
+	}
+	option = { # Leon kämpft
+		name = awr_hunted.3.a
+		trigger = { exists = scope:awr_leon }
+		random_list = {
+			30 = {
+				desc = awr_hunted.3.a.ok
+				modifier = { add = scope:awr_leon.prowess }
+				add_prestige = minor_prestige_gain
+			}
+			30 = {
+				desc = awr_hunted.3.a.fail
+				scope:awr_leon = { add_trait = wounded_1 }
+			}
+		}
+	}
+	option = { # Irene führt sie in die Irre
+		name = awr_hunted.3.b
+		trigger = { exists = scope:awr_irene }
+		random_list = {
+			30 = {
+				desc = awr_hunted.3.b.ok
+				modifier = { add = scope:awr_irene.intrigue }
+				add_stress = minor_stress_loss
+			}
+			30 = {
+				desc = awr_hunted.3.b.fail
+				remove_short_term_gold = 40
+			}
+		}
+	}
+	option = { # bezahlen
+		name = awr_hunted.3.c
+		trigger = { gold >= 60 }
+		remove_short_term_gold = 60
+	}
+	option = { # fliehen
+		name = awr_hunted.3.d
+		domicile ?= { change_provisions = medium_provisions_loss }
+	}
+}
+
+awr_hunted.4 = {
+	type = character_event
+	title = awr_hunted.4.t
+	desc = awr_hunted.4.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	right_portrait = {
+		character = scope:awr_abbess
+		animation = disapproval
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+	}
+	immediate = {
+		add_character_flag = awr_hunted_4_done
+		awr_hunted_save_companions_effect = yes
+		create_character = {
+			age = { 45 65 }
+			gender_female_chance = 100
+			culture = root.location.county.culture
+			faith = faith:catholic
+			dynasty = none
+			location = root.location
+			trait = devoted
+			save_scope_as = awr_abbess
+		}
+	}
+	option = { # sie überzeugen
+		name = awr_hunted.4.a
+		random_list = {
+			40 = {
+				desc = awr_hunted.4.a.ok
+				modifier = { add = root.learning }
+				modifier = { add = root.diplomacy }
+				add_piety = minor_piety_gain
+			}
+			40 = {
+				desc = awr_hunted.4.a.fail
+				domicile ?= { change_provisions = minor_provisions_loss }
+				add_stress = minor_stress_gain
+			}
+		}
+	}
+	option = { # davonlaufen
+		name = awr_hunted.4.b
+		domicile ?= { change_provisions = minor_provisions_loss }
+	}
+}
+
+awr_hunted.5 = {
+	type = character_event
+	title = awr_hunted.5.t
+	desc = awr_hunted.5.desc
+	theme = diplomacy
+	override_background = { reference = throne_room_west }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:awr_host
+		animation = worry
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+		location.county.holder ?= { is_ai = yes }
+	}
+	immediate = {
+		add_character_flag = awr_hunted_5_done
+		awr_hunted_save_companions_effect = yes
+		location.county.holder = { save_scope_as = awr_host }
+	}
+	option = { # das Geld ablehnen
+		name = awr_hunted.5.a
+		add_prestige = minor_prestige_gain
+		scope:awr_host = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 15
+			}
+		}
+	}
+	option = { # das Geld nehmen
+		name = awr_hunted.5.b
+		add_gold = 40
+	}
+}
+
+awr_hunted.6 = {
+	type = character_event
+	title = awr_hunted.6.t
+	desc = awr_hunted.6.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_priest
+		animation = prayer
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+	}
+	immediate = {
+		add_character_flag = awr_hunted_6_done
+		awr_hunted_save_companions_effect = yes
+		create_character = {
+			age = { 50 70 }
+			gender_female_chance = 0
+			culture = root.location.county.culture
+			faith = faith:catholic
+			dynasty = none
+			location = root.location
+			trait = compassionate
+			save_scope_as = awr_priest
+		}
+	}
+	option = { # vom Legaten hören
+		name = awr_hunted.6.a
+		add_piety = minor_piety_gain
+		add_stress = minor_stress_loss
+	}
+	option = { # Segen für das Lager
+		name = awr_hunted.6.b
+		add_piety = medium_piety_gain
+	}
+}
+
+awr_hunted.7 = {
+	type = character_event
+	title = awr_hunted.7.t
+	desc = awr_hunted.7.desc
+	theme = intrigue
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+	}
+	immediate = {
+		add_character_flag = awr_hunted_7_done
+		awr_hunted_save_companions_effect = yes
+	}
+	option = { # Irene sucht den Täter
+		name = awr_hunted.7.a
+		trigger = { exists = scope:awr_irene }
+		random_list = {
+			40 = {
+				desc = awr_hunted.7.a.ok
+				modifier = { add = scope:awr_irene.intrigue }
+				add_prestige = minor_prestige_gain
+				domicile ?= { change_provisions = minor_provisions_loss }
+			}
+			40 = {
+				desc = awr_hunted.7.a.fail
+				domicile ?= { change_provisions = medium_provisions_loss }
+			}
+		}
+	}
+	option = { # hungrig weiterziehen
+		name = awr_hunted.7.b
+		domicile ?= { change_provisions = medium_provisions_loss }
+		add_stress = minor_stress_gain
+	}
+}
+
+awr_hunted.8 = {
+	type = character_event
+	title = awr_hunted.8.t
+	desc = awr_hunted.8.desc
+	theme = intrigue
+	override_background = { reference = tavern }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+	}
+	immediate = {
+		add_character_flag = awr_hunted_8_done
+		awr_hunted_save_companions_effect = yes
+	}
+	option = {
+		name = awr_hunted.8.a
+		custom_tooltip = awr_hunted.8.tt
+		add_character_flag = { flag = awr_hunted_rumour days = 365 }
+		awr_hunted_update_effect = yes
+	}
+}
+

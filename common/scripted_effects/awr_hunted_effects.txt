@@ -1,0 +1,202 @@
+﻿# Alle Wege führen nach Rom – Gejagt (Aurora, Kapitel I; Plan: Doc "Aurora – Revised Chapter I", Abschnitt 5)
+# Stufe nach Entfernung ihres Aufenthaltsorts von Rom (squared_distance, Kartenpixel²):
+#   stark  < 160000  (400 px: Italien, Dalmatien, Tunis)
+#   mittel < 810000  (900 px: übriges katholisches Europa)
+#   schwach < 1690000 (1300 px: Balkan, Konstantinopel, Iberien, Kiew)
+#   keine  darüber (Levante, Orient, Steppe)
+# Gerücht über ihren Tod (awr_hunted.8): ein Jahr lang eine Stufe schwächer.
+# Variable awr_hunted_tier auf Aurora: 3 stark, 2 mittel, 1 schwach, 0 keine. Ende mit Kapitel I.
+
+awr_hunted_start_effect = {
+	add_character_flag = awr_hunted
+	awr_hunted_update_effect = yes
+}
+
+awr_hunted_end_effect = {
+	if = {
+		limit = { has_character_flag = awr_hunted }
+		remove_character_flag = awr_hunted
+	}
+	awr_hunted_remove_modifiers_effect = yes
+	set_variable = { name = awr_hunted_tier value = 0 }
+}
+
+awr_hunted_remove_modifiers_effect = {
+	if = {
+		limit = { has_character_modifier = awr_hunted_strong_modifier }
+		remove_character_modifier = awr_hunted_strong_modifier
+	}
+	if = {
+		limit = { has_character_modifier = awr_hunted_medium_modifier }
+		remove_character_modifier = awr_hunted_medium_modifier
+	}
+	if = {
+		limit = { has_character_modifier = awr_hunted_weak_modifier }
+		remove_character_modifier = awr_hunted_weak_modifier
+	}
+}
+
+# Scope: Aurora. Monatlich (Geschichte awr_story_aurora) und nach awr_hunted.8
+awr_hunted_update_effect = {
+	if = {
+		limit = {
+			has_character_flag = awr_hunted
+			exists = location
+		}
+		# Stufe nach Entfernung
+		if = {
+			limit = { location = { squared_distance = { target = title:c_roma.title_province value < 160000 } } }
+			set_variable = { name = awr_hunted_tier value = 3 }
+		}
+		else_if = {
+			limit = { location = { squared_distance = { target = title:c_roma.title_province value < 810000 } } }
+			set_variable = { name = awr_hunted_tier value = 2 }
+		}
+		else_if = {
+			limit = { location = { squared_distance = { target = title:c_roma.title_province value < 1690000 } } }
+			set_variable = { name = awr_hunted_tier value = 1 }
+		}
+		else = {
+			set_variable = { name = awr_hunted_tier value = 0 }
+		}
+		if = {
+			limit = {
+				has_character_flag = awr_hunted_rumour
+				var:awr_hunted_tier > 0
+			}
+			change_variable = { name = awr_hunted_tier add = -1 }
+		}
+		# Modifikator
+		awr_hunted_remove_modifiers_effect = yes
+		if = {
+			limit = { var:awr_hunted_tier = 3 }
+			add_character_modifier = awr_hunted_strong_modifier
+		}
+		else_if = {
+			limit = { var:awr_hunted_tier = 2 }
+			add_character_modifier = awr_hunted_medium_modifier
+		}
+		else_if = {
+			limit = { var:awr_hunted_tier = 1 }
+			add_character_modifier = awr_hunted_weak_modifier
+		}
+	}
+}
+
+# Scope: Aurora. Monatlicher Wurf auf ein Gejagt-Event (stark 8 %, mittel 4 %, schwach 2 %)
+awr_hunted_event_roll_effect = {
+	if = {
+		limit = {
+			has_character_flag = awr_hunted
+			var:awr_hunted_tier ?= 1
+			NOT = { has_character_flag = awr_hunted_event_cooldown }
+		}
+		random = { chance = 2 awr_hunted_pick_event_effect = yes }
+	}
+	else_if = {
+		limit = {
+			has_character_flag = awr_hunted
+			var:awr_hunted_tier ?= 2
+			NOT = { has_character_flag = awr_hunted_event_cooldown }
+		}
+		random = { chance = 4 awr_hunted_pick_event_effect = yes }
+	}
+	else_if = {
+		limit = {
+			has_character_flag = awr_hunted
+			var:awr_hunted_tier ?= 3
+			NOT = { has_character_flag = awr_hunted_event_cooldown }
+		}
+		random = { chance = 8 awr_hunted_pick_event_effect = yes }
+	}
+}
+
+# Scope: Aurora. Wählt ein noch nicht gesehenes Event, passend zu Ort und Stufe
+awr_hunted_pick_event_effect = {
+	random_list = {
+		10 = { # Steckbrief
+			trigger = {
+				NOT = { has_character_flag = awr_hunted_1_done }
+				location.county.holder.faith ?= faith:catholic
+			}
+			trigger_event = awr_hunted.1
+		}
+		10 = { # Der freundliche Wirt
+			trigger = {
+				NOT = { has_character_flag = awr_hunted_2_done }
+				location = { has_holding = yes }
+				location.county.holder.faith ?= faith:catholic
+			}
+			trigger_event = awr_hunted.2
+		}
+		10 = { # Gedungene Klingen
+			trigger = { NOT = { has_character_flag = awr_hunted_3_done } }
+			trigger_event = awr_hunted.3
+		}
+		10 = { # Die Äbtissin (nur nahe Rom oder im katholischen Europa)
+			trigger = {
+				NOT = { has_character_flag = awr_hunted_4_done }
+				var:awr_hunted_tier >= 2
+			}
+			trigger_event = awr_hunted.4
+		}
+		10 = { # Die Angst des Gastgebers
+			trigger = {
+				NOT = { has_character_flag = awr_hunted_5_done }
+				location.county.holder ?= {
+					faith = faith:catholic
+					is_ai = yes
+				}
+			}
+			trigger_event = awr_hunted.5
+		}
+		10 = { # Der stille Priester
+			trigger = {
+				NOT = { has_character_flag = awr_hunted_6_done }
+				location.county.holder.faith ?= faith:catholic
+			}
+			trigger_event = awr_hunted.6
+		}
+		10 = { # Verdorbene Vorräte
+			trigger = { NOT = { has_character_flag = awr_hunted_7_done } }
+			trigger_event = awr_hunted.7
+		}
+		5 = { # Nachricht von ihrem Tod
+			trigger = {
+				NOT = { has_character_flag = awr_hunted_8_done }
+				calc_true_if = {
+					amount >= 3
+					has_character_flag = awr_hunted_1_done
+					has_character_flag = awr_hunted_2_done
+					has_character_flag = awr_hunted_3_done
+					has_character_flag = awr_hunted_4_done
+					has_character_flag = awr_hunted_5_done
+					has_character_flag = awr_hunted_6_done
+					has_character_flag = awr_hunted_7_done
+				}
+			}
+			trigger_event = awr_hunted.8
+		}
+	}
+	add_character_flag = { flag = awr_hunted_event_cooldown days = 120 }
+}
+
+# Scope: Aurora. Begleiter für die Gejagt-Events
+awr_hunted_save_companions_effect = {
+	random_courtier = {
+		limit = {
+			has_character_flag = awr_follower_soldier
+			is_alive = yes
+		}
+		save_scope_as = awr_leon
+	}
+	character:awr_irene ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				liege ?= root
+			}
+			save_scope_as = awr_irene
+		}
+	}
+}

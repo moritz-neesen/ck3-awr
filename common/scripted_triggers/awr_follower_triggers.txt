@@ -1,37 +1,129 @@
-﻿# Alle Wege führen nach Rom – Gefolgsleute für Aurora
-# Fortschritt: Variable awr_follower_stage auf Aurora
-#   (keine) = 0: Der alte Soldat ist fällig      – wartet an einer Burg
-#   1:          Der Karawanenmeister ist fällig  – jede Siedlung (Taverne)
-#   2:          Der Verwalter ist fällig         – Stadt
-#   3:          Der Kaplan ist fällig            – Tempel
-#   4:          alle da
-# Zwischen zwei Gefolgsleuten liegen mindestens 90 Tage (Flag awr_follower_cooldown).
+﻿# Alle Wege führen nach Rom – Auroras Gefolgsleute (Kapitel I). Plan: Doc "Aurora – Revised Chapter I", Abschnitt 3
+# Neun Gefolgsleute, jeder wartet in seiner Region. Kein fester Ablauf, keine Pause.
+# Marker auf Aurora: awr_follower_<key>_joined. Marker am Gefolgsmann: awr_follower_<key> (Reiter: awr_steppe_rider)
+#   soldier  Leon, Second                 – Königreich Sizilien, Burg (Siedlungsbesuch)
+#   caravan  Shabbetai, Caravan Master    – Herzogtum Apulien, jede Siedlung
+#   smuggler Dobroslav, Head Porter       – Königreich Kroatien, Küstenstadt (50 %)
+#   huntsman Botond, Huntsman             – Königreich Ungarn, Waldgrafschaft (50 %)
+#   scholar  Rodelinda, Personal Physician – Konstantinopel (POI oder Siedlung)
+#   chaplain Nikolaos, Camp Priest        – Königreich Jerusalem, heilige Stätte oder Tempel
+#   merchant Farrukhzad, Quartermaster    – Persien oder Chorasan, Seidenstraße oder Stadt
+#   bard     Peire, Master Bard           – Frankreich, Aquitanien oder Burgund, Hauptstadt-Burg
+#   rider    Steppenreiter, Head Groom    – erste Nomaden-Grafschaft (awr_steppe.1)
 
-# Scope: Aurora beim Besuch einer Siedlung (root.location)
-awr_follower_due_here_trigger = {
-	character:awr_aurora ?= this
-	NOT = { has_character_flag = awr_follower_cooldown }
-	location = { has_holding = yes }
-	OR = {
-		AND = {
-			NOT = { has_variable = awr_follower_stage }
-			location = { has_holding_type = castle_holding }
+# Scope: Aurora (Ort = location)
+awr_follower_soldier_here_trigger = {
+	NOT = { has_character_flag = awr_follower_soldier_joined }
+	location = {
+		has_holding_type = castle_holding
+		county = { target_is_de_jure_liege_or_above = title:k_sicily }
+	}
+}
+awr_follower_caravan_here_trigger = {
+	NOT = { has_character_flag = awr_follower_caravan_joined }
+	location = {
+		has_holding = yes
+		county = { target_is_de_jure_liege_or_above = title:d_apulia }
+	}
+}
+awr_follower_smuggler_here_trigger = {
+	NOT = { has_character_flag = awr_follower_smuggler_joined }
+	location = {
+		has_holding_type = city_holding
+		is_coastal = yes
+		county = { target_is_de_jure_liege_or_above = title:k_croatia }
+	}
+}
+awr_follower_huntsman_here_trigger = {
+	NOT = { has_character_flag = awr_follower_huntsman_joined }
+	location = {
+		has_holding = yes
+		OR = {
+			terrain = forest
+			terrain = taiga
 		}
-		AND = {
-			var:awr_follower_stage ?= 1
-		}
-		AND = {
-			var:awr_follower_stage ?= 2
-			location = { has_holding_type = city_holding }
-		}
-		AND = {
-			var:awr_follower_stage ?= 3
-			location = {
-				OR = {
-					has_holding_type = church_holding
-					has_holding_type = temple_citadel_holding
-				}
-			}
+		county = { target_is_de_jure_liege_or_above = title:k_hungary }
+	}
+}
+awr_follower_scholar_here_trigger = {
+	NOT = { has_character_flag = awr_follower_scholar_joined }
+	location.county = title:c_byzantion
+}
+awr_follower_chaplain_here_trigger = {
+	NOT = { has_character_flag = awr_follower_chaplain_joined }
+	location = {
+		county = { target_is_de_jure_liege_or_above = title:k_jerusalem }
+		OR = {
+			awr_christian_holy_site_province_trigger = yes
+			has_holding_type = church_holding
 		}
 	}
+}
+awr_follower_merchant_here_trigger = {
+	NOT = { has_character_flag = awr_follower_merchant_joined }
+	location = {
+		OR = {
+			county = { target_is_de_jure_liege_or_above = title:k_persia }
+			county = { target_is_de_jure_liege_or_above = title:k_khorasan }
+		}
+		OR = {
+			has_travel_point_of_interest = poi_silk_road_node
+			has_holding_type = city_holding
+		}
+	}
+}
+awr_follower_bard_here_trigger = {
+	NOT = { has_character_flag = awr_follower_bard_joined }
+	location = {
+		has_holding_type = castle_holding
+		OR = {
+			county = { target_is_de_jure_liege_or_above = title:k_france }
+			county = { target_is_de_jure_liege_or_above = title:k_aquitaine }
+			county = { target_is_de_jure_liege_or_above = title:k_burgundy }
+		}
+		OR = {
+			has_travel_point_of_interest = poi_capitals
+			has_travel_point_of_interest = poi_legend_capitals
+		}
+	}
+}
+
+# Scope: Provinz. Heilige Stätte irgendeines christlichen Glaubens, außer Rom
+awr_christian_holy_site_province_trigger = {
+	exists = barony
+	NOT = { county = title:c_roma }
+	save_temporary_scope_as = awr_hs_province
+	religion:christianity_religion = {
+		any_faith = {
+			save_temporary_scope_as = awr_hs_faith
+			scope:awr_hs_province.barony = { is_holy_site_of = scope:awr_hs_faith }
+		}
+	}
+}
+
+# Scope: Aurora. Wirken die Gaben dieses Gefolgsmanns? (Er hat seine Lagerposition, sie ist unter 16)
+awr_follower_perks_active_trigger = {
+	is_adult = no
+	any_courtier = {
+		has_character_flag = $FLAG$
+		has_court_position = $POSITION$
+	}
+}
+
+# Scope: Aurora. Anzahl der Gefolgsleute im Lager (für Kapitel I)
+awr_follower_all_joined_trigger = {
+	has_character_flag = awr_follower_soldier_joined
+	has_character_flag = awr_follower_caravan_joined
+	has_character_flag = awr_follower_smuggler_joined
+	has_character_flag = awr_follower_huntsman_joined
+	has_character_flag = awr_follower_scholar_joined
+	has_character_flag = awr_follower_chaplain_joined
+	has_character_flag = awr_follower_merchant_joined
+	has_character_flag = awr_follower_bard_joined
+	has_character_flag = awr_follower_rider_joined
+}
+
+# Scope: Aurora. Fehlt noch ein Gefolgsmann? (für Zeichen am Weg)
+awr_follower_any_missing_trigger = {
+	NOT = { awr_follower_all_joined_trigger = yes }
 }

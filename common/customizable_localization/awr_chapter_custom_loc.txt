@@ -225,13 +225,25 @@ AwrAuroraPoiLine = {
 	type = character
 	text = {
 		trigger = {
-			awr_aurora_chapter_1_goal_trigger = yes
+			awr_aurora_poi_goal_trigger = yes
 		}
 		localization_key = awr_aurora_line_poi_ok
 	}
 	text = {
 		fallback = yes
 		localization_key = awr_aurora_line_poi_no
+	}
+}
+
+AwrAuroraFollowersLine = {
+	type = character
+	text = {
+		trigger = { awr_follower_all_joined_trigger = yes }
+		localization_key = awr_aurora_line_followers_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_followers_no
 	}
 }
 

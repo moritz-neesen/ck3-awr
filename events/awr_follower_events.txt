@@ -1,17 +1,16 @@
-﻿# Alle Wege führen nach Rom – Gefolgsleute für Aurora
-# Auslöser: Besuch einer Siedlung (zz_awr_laamp_decisions.txt) oder Rückfall kurz vor dem 16. Geburtstag (awr_follower.90)
-# Fortschritt und Orte: common/scripted_triggers/awr_follower_triggers.txt
+﻿# Alle Wege führen nach Rom – Auroras Gefolgsleute (Kapitel I)
+# Auslöser: Siedlungsbesuch (zz_awr_laamp_decisions.txt) oder erster Besuch eines Wahrzeichens (zz_awr_visiting_poi_effect.txt)
+# Bedingungen: common/scripted_triggers/awr_follower_triggers.txt; Gaben bis 16: awr_aurora_travel_effects.txt
+# Der Steppenreiter (Head Groom) kommt über awr_steppe.1.
 namespace = awr_follower
 
-#############################################
-# awr_follower.1 – Der alte Soldat (Burg)
-# Vormund (bis 16) und Second des Lagers, Commander-Trait Organizer
-#############################################
+# awr_follower.1 – soldier
 awr_follower.1 = {
 	type = character_event
 	title = awr_follower.1.t
 	desc = awr_follower.1.desc
 	theme = martial
+	override_background = { reference = army_camp }
 	left_portrait = {
 		character = root
 		animation = worry
@@ -23,11 +22,10 @@ awr_follower.1 = {
 
 	trigger = {
 		character:awr_aurora ?= this
-		NOT = { has_character_flag = awr_follower_1_joined }
+		NOT = { has_character_flag = awr_follower_soldier_joined }
 	}
 
 	immediate = {
-		add_character_flag = awr_follower_1_joined
 		create_character = {
 			name = awr_name_leon
 			age = 52
@@ -35,11 +33,11 @@ awr_follower.1 = {
 			culture = root.culture
 			faith = root.faith
 			dynasty = none
-			employer = root # nicht zusammen mit location (Fehler "Cannot specify both location and employer")
+			employer = root
 			random_traits = no
-			health = 7 # versteckt höhere Grundgesundheit (Standard 5), damit die Alten nicht sofort sterben
+			health = 7
 			diplomacy = 12
-			martial = 12 # mit Traits etwa 25 (Test 19.10.: 20 ergab 33)
+			martial = 12
 			stewardship = 8
 			intrigue = 6
 			learning = 10
@@ -58,171 +56,212 @@ awr_follower.1 = {
 
 	option = {
 		name = awr_follower.1.a
-		# Vormund, solange Aurora ein Kind ist
+		# Vormund, solange Aurora ein Kind ist (übernimmt von Irene)
 		if = {
 			limit = { is_adult = no }
+			every_relation = {
+				type = guardian
+				save_temporary_scope_as = awr_old_guardian
+				root = { remove_relation_guardian = scope:awr_old_guardian }
+			}
 			set_relation_guardian = scope:awr_follower
 		}
-		# Second des Lagers (ab Lagerstufe 1 verfügbar)
 		if = {
 			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_second_officer } }
-			appoint_court_position = {
-				recipient = scope:awr_follower
-				court_position = second_camp_officer
-			}
+			awr_follower_appoint_effect = { POSITION = second_camp_officer }
 		}
 		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
-		awr_follower_joined_effect = { STAGE = 1 }
+		awr_follower_perks_tooltip_effect = { KEY = soldier }
+		awr_follower_joined_effect = { KEY = soldier }
 	}
 }
 
-#############################################
-# awr_follower.2 – Der Karawanenmeister (jede Siedlung, Taverne)
-# Alter Freund des Vaters, Händler mit einem Missgeschick zu viel
-#############################################
+# awr_follower.2 – caravan
 awr_follower.2 = {
 	type = character_event
 	title = awr_follower.2.t
 	desc = awr_follower.2.desc
 	theme = stewardship
-	left_portrait = {
-		character = root
-		animation = thinking
-	}
-	right_portrait = {
-		character = scope:awr_follower
-		animation = shame
-	}
-
-	trigger = {
-		character:awr_aurora ?= this
-		NOT = { has_character_flag = awr_follower_2_joined }
-	}
-
-	immediate = {
-		add_character_flag = awr_follower_2_joined
-		create_character = {
-			name = awr_name_theophylaktos
-			age = 47
-			gender = male
-			culture = root.culture
-			faith = root.faith
-			dynasty = none
-			employer = root # nicht zusammen mit location (Fehler "Cannot specify both location and employer")
-			random_traits = no
-			health = 7 # versteckt höhere Grundgesundheit (Standard 5), damit die Alten nicht sofort sterben
-			diplomacy = 11
-			martial = 6
-			stewardship = 14
-			intrigue = 8
-			learning = 12
-			prowess = 7
-			trait = education_stewardship_3
-			trait = gregarious
-			trait = diligent
-			trait = greedy
-			trait = lifestyle_traveler
-			save_scope_as = awr_follower
-		}
-		scope:awr_follower = {
-			add_character_flag = awr_follower_caravan_master
-			add_trait_xp = { trait = lifestyle_traveler track = travel value = 80 }
-			add_trait_xp = { trait = lifestyle_traveler track = danger value = 50 }
-			learn_language = language_arabic
-			learn_language = language_latin
-			learn_language = language_italian
-		}
-	}
-
-	option = {
-		name = awr_follower.2.a
-		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
-		awr_follower_joined_effect = { STAGE = 2 }
-	}
-}
-
-#############################################
-# awr_follower.3 – Der Verwalter (Stadt)
-# Quartiermeister (sobald das Lager ein Vorratszelt hat)
-#############################################
-awr_follower.3 = {
-	type = character_event
-	title = awr_follower.3.t
-	desc = awr_follower.3.desc
-	theme = stewardship
+	override_background = { reference = tavern }
 	left_portrait = {
 		character = root
 		animation = happiness
 	}
 	right_portrait = {
 		character = scope:awr_follower
-		animation = writing
+		animation = personality_greedy
 	}
 
 	trigger = {
 		character:awr_aurora ?= this
-		NOT = { has_character_flag = awr_follower_3_joined }
+		NOT = { has_character_flag = awr_follower_caravan_joined }
 	}
 
 	immediate = {
-		add_character_flag = awr_follower_3_joined
 		create_character = {
-			name = awr_name_basileios
-			age = 56
+			name = awr_name_shabbetai
+			age = 47
 			gender = male
-			culture = root.culture
-			faith = root.faith
+			culture = culture:greek
+			faith = faith:rabbinic_faith
 			dynasty = none
-			employer = root # nicht zusammen mit location (Fehler "Cannot specify both location and employer")
+			employer = root
 			random_traits = no
-			health = 7 # versteckt höhere Grundgesundheit (Standard 5), damit die Alten nicht sofort sterben
-			diplomacy = 9
-			martial = 5
-			stewardship = 22
-			intrigue = 8
-			learning = 11
-			prowess = 4
-			trait = education_stewardship_4
-			trait = administrator
-			trait = diligent
-			trait = temperate
-			trait = just
+			health = 7
+			diplomacy = 14
+			martial = 6
+			stewardship = 15
+			intrigue = 9
+			learning = 10
+			prowess = 6
+			trait = education_stewardship_3
+			trait = gregarious
+			trait = greedy
+			trait = honest
 			save_scope_as = awr_follower
 		}
-		scope:awr_follower = { add_character_flag = awr_follower_steward }
+		scope:awr_follower = { add_character_flag = awr_follower_caravan }
+	}
+
+	option = {
+		name = awr_follower.2.a
+		awr_follower_appoint_effect = { POSITION = travel_leader_court_position }
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
+		awr_follower_perks_tooltip_effect = { KEY = caravan }
+		awr_follower_joined_effect = { KEY = caravan }
+	}
+}
+
+# awr_follower.3 – merchant
+awr_follower.3 = {
+	type = character_event
+	title = awr_follower.3.t
+	desc = awr_follower.3.desc
+	theme = stewardship
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_follower
+		animation = scheme
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_follower_merchant_joined }
+	}
+
+	immediate = {
+		create_character = {
+			name = awr_name_farrukhzad
+			age = 44
+			gender = male
+			culture = culture:persian
+			faith = faith:sunni
+			dynasty = none
+			employer = root
+			random_traits = no
+			health = 7
+			diplomacy = 13
+			martial = 5
+			stewardship = 19
+			intrigue = 11
+			learning = 9
+			prowess = 5
+			trait = education_stewardship_4
+			trait = diligent
+			trait = greedy
+			trait = paranoid
+			trait = administrator
+			save_scope_as = awr_follower
+		}
+		scope:awr_follower = { add_character_flag = awr_follower_merchant }
 	}
 
 	option = {
 		name = awr_follower.3.a
 		if = {
-			limit = {
-				OR = {
+			limit = { OR = {
 					domicile ?= { has_domicile_parameter = camp_unlocks_quartermaster_officer }
 					has_perk = local_inspection_perk
-				}
-			}
-			appoint_court_position = {
-				recipient = scope:awr_follower
-				court_position = quartermaster_camp_officer
-			}
+				} }
+			awr_follower_appoint_effect = { POSITION = quartermaster_camp_officer }
 		}
-		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
-		awr_follower_joined_effect = { STAGE = 3 }
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
+		awr_follower_perks_tooltip_effect = { KEY = merchant }
+		awr_follower_joined_effect = { KEY = merchant }
 	}
 }
 
-#############################################
-# awr_follower.4 – Der Kaplan (Tempel)
-# Gelehrter und Leibarzt
-#############################################
+# awr_follower.4 – scholar
 awr_follower.4 = {
 	type = character_event
 	title = awr_follower.4.t
 	desc = awr_follower.4.desc
-	theme = faith
+	theme = learning
+	override_background = { reference = study }
 	left_portrait = {
 		character = root
-		animation = sadness
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_follower
+		animation = personality_rational
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_follower_scholar_joined }
+	}
+
+	immediate = {
+		create_character = {
+			name = awr_name_rodelinda
+			age = 34
+			gender = female
+			culture = culture:lombard
+			faith = faith:catholic
+			dynasty = none
+			employer = root
+			random_traits = no
+			health = 7
+			diplomacy = 9
+			martial = 4
+			stewardship = 9
+			intrigue = 8
+			learning = 19
+			prowess = 4
+			trait = education_learning_4
+			trait = stubborn
+			trait = diligent
+			trait = just
+			trait = lifestyle_physician
+			save_scope_as = awr_follower
+		}
+		scope:awr_follower = { add_character_flag = awr_follower_scholar }
+	}
+
+	option = {
+		name = awr_follower.4.a
+		awr_follower_appoint_effect = { POSITION = court_physician_court_position }
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
+		awr_follower_perks_tooltip_effect = { KEY = scholar }
+		awr_follower_joined_effect = { KEY = scholar }
+	}
+}
+
+# awr_follower.5 – chaplain
+awr_follower.5 = {
+	type = character_event
+	title = awr_follower.5.t
+	desc = awr_follower.5.desc
+	theme = faith
+	override_background = { reference = holy_site_jerusalem }
+	left_portrait = {
+		character = root
+		animation = grief
 	}
 	right_portrait = {
 		character = scope:awr_follower
@@ -231,78 +270,238 @@ awr_follower.4 = {
 
 	trigger = {
 		character:awr_aurora ?= this
-		NOT = { has_character_flag = awr_follower_4_joined }
+		NOT = { has_character_flag = awr_follower_chaplain_joined }
 	}
 
 	immediate = {
-		add_character_flag = awr_follower_4_joined
-		create_character = {
+		global_var:awr_nikolaos ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = awr_follower
+			}
+		}
+		if = {
+			limit = { NOT = { exists = scope:awr_follower } }
+			create_character = {
 			name = awr_name_nikolaos
-			age = 61
+			age = 60
 			gender = male
 			culture = root.culture
 			faith = root.faith
 			dynasty = none
-			employer = root # nicht zusammen mit location (Fehler "Cannot specify both location and employer")
+			employer = root
 			random_traits = no
-			health = 7 # versteckt höhere Grundgesundheit (Standard 5), damit die Alten nicht sofort sterben
+			health = 7
 			diplomacy = 10
 			martial = 3
 			stewardship = 8
 			intrigue = 7
-			learning = 18
+			learning = 16
 			prowess = 3
 			trait = education_learning_3
 			trait = compassionate
 			trait = patient
 			trait = humble
-			trait = lifestyle_physician
 			save_scope_as = awr_follower
 		}
-		scope:awr_follower = {
-			add_character_flag = awr_follower_chaplain
-			add_trait_xp = { trait = lifestyle_physician value = 50 }
-			learn_language = language_latin
 		}
+		if = {
+			limit = { NOT = { scope:awr_follower.liege ?= root } }
+			add_courtier = scope:awr_follower
+		}
+		scope:awr_follower = { add_character_flag = awr_follower_chaplain }
 	}
 
 	option = {
-		name = awr_follower.4.a
+		name = awr_follower.5.a
+		if = {
+			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_camp_priest_officer } }
+			awr_follower_appoint_effect = { POSITION = camp_priest_camp_officer }
+		}
 		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
-		awr_follower_joined_effect = { STAGE = 4 }
+		awr_follower_perks_tooltip_effect = { KEY = chaplain }
+		awr_follower_joined_effect = { KEY = chaplain }
 	}
 }
 
-#############################################
-# awr_follower.90 – Rückfall kurz vor dem 16. Geburtstag (versteckt)
-# Alle noch fehlenden Gefolgsleute kommen ins Lager, im Abstand von wenigen Tagen.
-#############################################
-awr_follower.90 = {
+# awr_follower.6 – smuggler
+awr_follower.6 = {
 	type = character_event
-	hidden = yes
+	title = awr_follower.6.t
+	desc = awr_follower.6.desc
+	theme = intrigue
+	override_background = { reference = tavern }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_follower
+		animation = scheme
+	}
 
 	trigger = {
 		character:awr_aurora ?= this
-		is_alive = yes
+		NOT = { has_character_flag = awr_follower_smuggler_joined }
 	}
 
 	immediate = {
-		awr_log_effect = { MSG = "Rückfall vor dem 16. Geburtstag: fehlende Gefolgsleute" }
-		if = {
-			limit = { NOT = { has_character_flag = awr_follower_1_joined } }
-			trigger_event = awr_follower.1
+		create_character = {
+			name = awr_name_dobroslav
+			age = 38
+			gender = male
+			culture = culture:croatian
+			faith = faith:catholic
+			dynasty = none
+			employer = root
+			random_traits = no
+			health = 7
+			diplomacy = 9
+			martial = 8
+			stewardship = 10
+			intrigue = 16
+			learning = 6
+			prowess = 11
+			trait = education_intrigue_3
+			trait = deceitful
+			trait = brave
+			trait = fickle
+			save_scope_as = awr_follower
 		}
+		scope:awr_follower = { add_character_flag = awr_follower_smuggler }
+	}
+
+	option = {
+		name = awr_follower.6.a
 		if = {
-			limit = { NOT = { has_character_flag = awr_follower_2_joined } }
-			trigger_event = { id = awr_follower.2 days = 3 }
+			limit = { OR = {
+					domicile ?= { has_domicile_parameter = camp_unlocks_head_porter_officer }
+					has_perk = local_inspection_perk
+				} }
+			awr_follower_appoint_effect = { POSITION = head_porter_camp_officer }
 		}
-		if = {
-			limit = { NOT = { has_character_flag = awr_follower_3_joined } }
-			trigger_event = { id = awr_follower.3 days = 6 }
-		}
-		if = {
-			limit = { NOT = { has_character_flag = awr_follower_4_joined } }
-			trigger_event = { id = awr_follower.4 days = 9 }
-		}
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
+		awr_follower_perks_tooltip_effect = { KEY = smuggler }
+		awr_follower_joined_effect = { KEY = smuggler }
 	}
 }
+
+# awr_follower.7 – bard
+awr_follower.7 = {
+	type = character_event
+	title = awr_follower.7.t
+	desc = awr_follower.7.desc
+	theme = diplomacy
+	override_background = { reference = throne_room_west }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_follower
+		animation = happiness
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_follower_bard_joined }
+	}
+
+	immediate = {
+		create_character = {
+			name = awr_name_peire
+			age = 29
+			gender = male
+			culture = culture:occitan
+			faith = faith:catholic
+			dynasty = none
+			employer = root
+			random_traits = no
+			health = 7
+			diplomacy = 16
+			martial = 4
+			stewardship = 6
+			intrigue = 9
+			learning = 11
+			prowess = 7
+			trait = education_diplomacy_3
+			trait = gregarious
+			trait = lustful
+			trait = eccentric
+			save_scope_as = awr_follower
+		}
+		scope:awr_follower = { add_character_flag = awr_follower_bard }
+	}
+
+	option = {
+		name = awr_follower.7.a
+		if = {
+			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_master_bard_officer } }
+			awr_follower_appoint_effect = { POSITION = master_bard_camp_officer }
+		}
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
+		awr_follower_perks_tooltip_effect = { KEY = bard }
+		awr_follower_joined_effect = { KEY = bard }
+	}
+}
+
+# awr_follower.8 – huntsman
+awr_follower.8 = {
+	type = character_event
+	title = awr_follower.8.t
+	desc = awr_follower.8.desc
+	theme = martial
+	override_background = { reference = wilderness_forest }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_follower
+		animation = personality_bold
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_follower_huntsman_joined }
+	}
+
+	immediate = {
+		create_character = {
+			name = awr_name_botond
+			age = 55
+			gender = male
+			culture = culture:hungarian
+			faith = faith:magyar_pagan
+			dynasty = none
+			employer = root
+			random_traits = no
+			health = 7
+			diplomacy = 5
+			martial = 11
+			stewardship = 6
+			intrigue = 7
+			learning = 8
+			prowess = 15
+			trait = education_martial_2
+			trait = patient
+			trait = calm
+			trait = shy
+			trait = lifestyle_hunter
+			save_scope_as = awr_follower
+		}
+		scope:awr_follower = { add_character_flag = awr_follower_huntsman }
+	}
+
+	option = {
+		name = awr_follower.8.a
+		if = {
+			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_huntperson_officer } }
+			awr_follower_appoint_effect = { POSITION = huntperson_camp_officer }
+		}
+		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
+		awr_follower_perks_tooltip_effect = { KEY = huntsman }
+		awr_follower_joined_effect = { KEY = huntsman }
+	}
+}
+

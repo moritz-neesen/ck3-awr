@@ -1,0 +1,24 @@
+﻿# Alle Wege führen nach Rom – Aurora, Kapitel I: Reise-Puls (versteckt)
+# Läuft ab der Flucht (awr_naples.6) alle 2 Tage, solange Aurora unter 16 ist oder Kapitel I läuft.
+namespace = awr_aurora
+
+awr_aurora.1 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		character:awr_aurora ?= this
+		is_alive = yes
+	}
+	immediate = {
+		awr_aurora_pulse_effect = yes
+		if = {
+			limit = {
+				OR = {
+					is_adult = no
+					awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }
+				}
+			}
+			trigger_event = { id = awr_aurora.1 days = 2 }
+		}
+	}
+}

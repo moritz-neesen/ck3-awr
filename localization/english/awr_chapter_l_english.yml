@@ -289,9 +289,9 @@
 
  # ===== Kapiteltexte, einheitlicher Aufbau (siehe common/customizable_localization/awr_chapter_custom_loc.txt) =====
  awr_aurora_chapter_1_decision_tooltip:0 "Completes the first chapter of your story. When all goals stay fulfilled for 60 days, it also completes by itself."
- awr_aurora_chapter_1_goal:0 "I travel the world and see its [awr_wonders|E]."
+ awr_aurora_chapter_1_goal:0 "I travel the world, see its [awr_wonders|E] and gather the followers who will carry me back to Naples."
  awr_aurora_chapter_1_head:0 "#T Chapter I · Wandering the World#!"
- awr_aurora_chapter_1_info:0 "$awr_aurora_chapter_1_head$\n$awr_aurora_chapter_1_goal$\n[Story.GetOwner.Custom('AwrAuroraPoiLine')]"
+ awr_aurora_chapter_1_info:0 "$awr_aurora_chapter_1_head$\n$awr_aurora_chapter_1_goal$\n[Story.GetOwner.Custom('AwrAuroraPoiLine')]\n[Story.GetOwner.Custom('AwrAuroraFollowersLine')]"
  awr_aurora_chapter_2_decision_tooltip:0 "Completes the second chapter of your story. When all goals stay fulfilled for 60 days, it also completes by itself."
  awr_aurora_chapter_2_goal:0 "I raise an army."
  awr_aurora_chapter_2_head:0 "#T Chapter II · An Army to My Name#!"
@@ -592,3 +592,6 @@
  awr_nizar.41.desc:0 "Rome is mine. The city of the Caesars and the Popes, the city the Franks call the head of the world, now sends its taxes to Cairo.\n\nThe Romans watch my soldiers in silence. They wait to learn what kind of master they have."
  awr_nizar.41.a:0 "Their churches stay standing. Let them see what justice is."
  awr_nizar.41.b:0 "Raise a minaret over the Forum."
+ awr_aurora_line_followers_no:0 "@warning_icon! #X Gather all #V 9#! followers. Each waits in his own region.#!"
+ awr_aurora_line_followers_ok:0 "@check_icon! #P All #V 9#! followers are in your camp.#!"
+ awr_aurora_followers_goal_tt:0 "All #V 9#! followers are in your camp"

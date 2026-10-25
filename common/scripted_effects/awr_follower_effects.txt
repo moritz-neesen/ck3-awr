@@ -1,35 +1,129 @@
-﻿# Alle Wege führen nach Rom – Gefolgsleute für Aurora (siehe awr_follower_triggers.txt)
+﻿# Alle Wege führen nach Rom – Auroras Gefolgsleute (siehe awr_follower_triggers.txt)
 
-# Scope: Aurora. Startet das Event des fälligen Gefolgsmanns.
-awr_trigger_due_follower_event_effect = {
-	awr_log_effect = { MSG = "Siedlungsbesuch: Gefolgsmann fällig" }
+# Scope: Aurora beim Siedlungsbesuch (zz_awr_laamp_decisions.txt). Startet das Event eines Gefolgsmanns, der hier wartet,
+# und setzt dann den Marker awr_follower_event_pending (der Besuch wird nach dem Event fortgesetzt).
+awr_follower_settlement_visit_effect = {
 	if = {
-		limit = { NOT = { has_variable = awr_follower_stage } }
-		trigger_event = awr_follower.1
-	}
-	else_if = {
-		limit = { var:awr_follower_stage ?= 1 }
-		trigger_event = awr_follower.2
-	}
-	else_if = {
-		limit = { var:awr_follower_stage ?= 2 }
-		trigger_event = awr_follower.3
-	}
-	else_if = {
-		limit = { var:awr_follower_stage ?= 3 }
-		trigger_event = awr_follower.4
+		limit = { character:awr_aurora ?= this }
+		if = {
+			limit = { awr_follower_soldier_here_trigger = yes }
+			awr_follower_fire_effect = { EVENT = awr_follower.1 }
+		}
+		else_if = {
+			limit = { awr_follower_caravan_here_trigger = yes }
+			awr_follower_fire_effect = { EVENT = awr_follower.2 }
+		}
+		else_if = {
+			limit = { awr_follower_smuggler_here_trigger = yes }
+			random = {
+				chance = 50
+				awr_follower_fire_effect = { EVENT = awr_follower.6 }
+			}
+		}
+		else_if = {
+			limit = { awr_follower_huntsman_here_trigger = yes }
+			random = {
+				chance = 50
+				awr_follower_fire_effect = { EVENT = awr_follower.8 }
+			}
+		}
+		else_if = {
+			limit = { awr_follower_scholar_here_trigger = yes }
+			awr_follower_fire_effect = { EVENT = awr_follower.4 }
+		}
+		else_if = {
+			limit = { awr_follower_chaplain_here_trigger = yes }
+			awr_follower_fire_effect = { EVENT = awr_follower.5 }
+		}
+		else_if = {
+			limit = { awr_follower_merchant_here_trigger = yes }
+			awr_follower_fire_effect = { EVENT = awr_follower.3 }
+		}
+		else_if = {
+			limit = { awr_follower_bard_here_trigger = yes }
+			awr_follower_fire_effect = { EVENT = awr_follower.7 }
+		}
 	}
 }
 
-# Scope: Aurora. Nach jedem Gefolgsmann: Stufe setzen, Pause, ggf. zurück zum Hauptplatz.
-# $STAGE$ = neue Stufe (1–4)
+# Scope: Aurora beim ersten Besuch eines Wahrzeichens (POI). Ohne Rückkehr zum Siedlungsbesuch.
+awr_follower_poi_visit_effect = {
+	if = {
+		limit = { awr_follower_scholar_here_trigger = yes }
+		trigger_event = awr_follower.4
+	}
+	else_if = {
+		limit = { awr_follower_chaplain_here_trigger = yes }
+		trigger_event = awr_follower.5
+	}
+	else_if = {
+		limit = { awr_follower_merchant_here_trigger = yes }
+		trigger_event = awr_follower.3
+	}
+	else_if = {
+		limit = { awr_follower_bard_here_trigger = yes }
+		trigger_event = awr_follower.7
+	}
+}
+
+awr_follower_fire_effect = {
+	add_character_flag = { flag = awr_follower_event_pending days = 1 }
+	trigger_event = $EVENT$
+}
+
+# Scope: Aurora, nach jedem Gefolgsmann. $KEY$ = soldier, caravan, …
 awr_follower_joined_effect = {
-	set_variable = { name = awr_follower_stage value = $STAGE$ }
-	save_temporary_scope_value_as = { name = awr_dbg_follower_stage value = var:awr_follower_stage }
-	awr_log_effect = { MSG = "Gefolgsmann beigetreten, neue Stufe $STAGE$" }
-	add_character_flag = { flag = awr_follower_cooldown days = 90 }
+	add_character_flag = awr_follower_$KEY$_joined
+	awr_follower_count_effect = yes
+	awr_log_effect = { MSG = "Gefolgsmann beigetreten: $KEY$" }
 	if = {
 		limit = { scope:awr_via_visit ?= flag:yes }
 		trigger_event = ep3_laamp_decision_event.1000
+	}
+}
+
+# Scope: Aurora. Zählt die Gefolgsleute auf der Geschichte (Zähler awr_followers, Kapitel I)
+awr_follower_count_effect = {
+	random_owned_story = {
+		limit = { story_type = awr_story_aurora }
+		set_variable = {
+			name = awr_followers
+			value = {
+				value = 0
+				if = { limit = { story_owner = { has_character_flag = awr_follower_soldier_joined } } add = 1 }
+				if = { limit = { story_owner = { has_character_flag = awr_follower_caravan_joined } } add = 1 }
+				if = { limit = { story_owner = { has_character_flag = awr_follower_smuggler_joined } } add = 1 }
+				if = { limit = { story_owner = { has_character_flag = awr_follower_huntsman_joined } } add = 1 }
+				if = { limit = { story_owner = { has_character_flag = awr_follower_scholar_joined } } add = 1 }
+				if = { limit = { story_owner = { has_character_flag = awr_follower_chaplain_joined } } add = 1 }
+				if = { limit = { story_owner = { has_character_flag = awr_follower_merchant_joined } } add = 1 }
+				if = { limit = { story_owner = { has_character_flag = awr_follower_bard_joined } } add = 1 }
+				if = { limit = { story_owner = { has_character_flag = awr_follower_rider_joined } } add = 1 }
+			}
+		}
+	}
+}
+
+# Scope: Aurora. Ernennt scope:awr_follower auf $POSITION$, wenn die Position frei ist.
+# Positionen mit Gebäude: Aufruf nur innerhalb einer Prüfung auf den Lager-Parameter.
+awr_follower_appoint_effect = {
+	if = {
+		limit = { NOT = { employs_court_position = $POSITION$ } }
+		appoint_court_position = {
+			recipient = scope:awr_follower
+			court_position = $POSITION$
+		}
+	}
+}
+
+# Scope: Aurora. Hinweis im Event: Gaben bis 16 oder nicht mehr
+awr_follower_perks_tooltip_effect = {
+	if = {
+		limit = { is_adult = no }
+		custom_tooltip = awr_follower_$KEY$_perks_tt
+		custom_tooltip = awr_follower_position_tt
+	}
+	else = {
+		custom_tooltip = awr_follower_no_perks_tt
 	}
 }

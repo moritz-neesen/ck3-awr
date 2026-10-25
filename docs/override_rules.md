@@ -195,7 +195,9 @@ A copy that is not updated keeps the old vanilla behaviour without any error.
 | File | Vanilla object | Method | Verified |
 |---|---|---|---|
 | `common/decisions/dlc_decisions/ep_3/zz_awr_laamp_decisions.txt` | `visit_local_settlement_decision` | LIOS, full copy, `# AWR` markers | yes, `database_conflicts.log` |
-| `common/scripted_effects/zz_awr_visiting_poi_effect.txt` | `visiting_poi_effect` | LIOS, full copy, first line calls `awr_poi_count_effect` | yes, `database_conflicts.log` |
+| `common/scripted_effects/zz_awr_visiting_poi_effect.txt` | `visiting_poi_effect` | LIOS, full copy, first lines call `awr_poi_count_effect` and `awr_aurora_poi_visit_effect` (Aurora's followers, gifts, visions) | yes, `database_conflicts.log` (first line); second line not yet tested |
+| `common/scripted_triggers/zz_awr_laamp_triggers.txt` | `valid_laamp_basic_trigger` | LIOS, full copy, `# AWR` block at the end: while Aurora has `awr_hunted_strong_modifier`, rulers with opinion of the Pope +20 or more offer no contracts | no, test needed |
+| `common/script_values/zz_awr_poi_values.txt` | `travel_miniscule_lifestyle_xp`, `travel_minor_lifestyle_xp`, `travel_medium_xp`, `travel_major_xp`, `been_there_done_that_check_multiplier_value`, `point_of_interest_piety_value`, `point_of_interest_minor_piety_value` | LIOS, full copies; `has_perk = been_there_done_that_perk` also true with the flag `awr_perk_been_there` (Aurora's Scholar) | no, test needed |
 | `common/decisions/dlc_decisions/mpo/zz_awr_mpo_decisions.txt` | `mpo_gok_world_conquest_decision` ("Reform the Great Khaganate") | LIOS, full copy, one `# AWR` line sets `global_var:awr_gok_reformed` | no, test needed |
 | `common/decisions/zz_awr_middle_europe_decisions.txt` | `establish_the_electorate_of_saxony_decision` ("Establish the Electorate of Saxony", disabled in vanilla) | LIOS, full copy of the Anno 1066 version, two `# AWR` lines (own loc key, `awr_saxony_elector_effect`) | no, test needed |
 | `common/script_values/zz_awr_spymaster_values.txt` | `spymaster_find_secrets_secret_discovery_chance` | LIOS, full copy, `# AWR` block: +15 with `awr_digging_for_dirt_modifier` | no, test needed |
@@ -210,8 +212,8 @@ A copy that is not updated keeps the old vanilla behaviour without any error.
 | `gui/hud.gui` | Vanilla HUD (1.20.1.1): one line `awr_story_banner = {}` as first item of `in_progress_systems` (marker `AWR:`); type in `gui/awr_story_banner.gui` | **full file**. A scripted widget cannot use the `InGameBottomBar` context (tested), so the banner cannot join the HUD row without this override. After a game patch: copy the new vanilla file and add the line again. | no, test needed |
 | `history/titles/awr_titles.txt` | `c_napoli` holder | Date merge, 1053.1.2 (vanilla 1053.1.1) | yes, in game |
 | `history/provinces/awr_provinces.txt` | Province 2690 (Wied) holding | Date merge | yes, in game |
-| `history/characters/awr_vanilla_character_patches.txt` | Characters 7060, 7757, 41706, 1740 (health 7) | `history_override_priority = 1`, base attributes and birth entry copied | **no, test needed** |
-| `common/on_action/awr_on_actions.txt` | `on_game_start_after_lobby`, `on_16th_birthday`, `on_travel_plan_movement`, `on_travel_plan_arrival` | Append with `on_actions = { … }` | yes |
+| `history/characters/awr_vanilla_character_patches.txt` | Characters 7060, 7757, 41706, 1740, 3096 (health 7) | `history_override_priority = 1`, base attributes and birth entry copied | **no, test needed** |
+| `common/on_action/awr_on_actions.txt` | `on_game_start_after_lobby`, `on_16th_birthday`, `on_travel_plan_movement`, `on_travel_plan_arrival`, `on_death`, `on_imprison`, `on_title_gain`, `quarterly_playable_pulse` | Append with `on_actions = { … }` | yes |
 | `gfx/portraits/portrait_modifiers/awr_characters.txt` | – | Own group, priority 20 | yes, in game |
 
 Test for the character patches:

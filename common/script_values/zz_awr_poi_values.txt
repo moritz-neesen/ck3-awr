@@ -1,0 +1,79 @@
+﻿# Alle Wege führen nach Rom – Override: Been There, Done That auch über die Gelehrte (Aurora, Kapitel I)
+# Kopien aus game/common/script_values/00_lifestyle_values.txt (CK3 1.20.1.1).
+# Einzige Änderung je Wert (AWR): has_perk = been_there_done_that_perk ODER Marker awr_perk_been_there.
+# Nach jedem CK3-Patch gegen das Original diffen!
+
+travel_miniscule_lifestyle_xp = {
+	value = miniscule_lifestyle_xp
+	multiply = 1.5
+	if = {
+		limit = {
+			OR = { has_perk = been_there_done_that_perk has_character_flag = awr_perk_been_there }
+		}
+		multiply = been_there_done_that_multiplier_value
+	}
+}
+
+travel_minor_lifestyle_xp = {
+	value = minor_lifestyle_xp
+	multiply = 1.5
+	if = {
+		limit = {
+			OR = { has_perk = been_there_done_that_perk has_character_flag = awr_perk_been_there }
+		}
+		multiply = been_there_done_that_multiplier_value
+	}
+}
+
+travel_medium_xp = {
+	value = medium_lifestyle_xp
+	multiply = 1.5
+	if = {
+		limit = {
+			OR = { has_perk = been_there_done_that_perk has_character_flag = awr_perk_been_there }
+		}
+		multiply = been_there_done_that_multiplier_value
+	}
+}
+
+travel_major_xp = {
+	value = major_lifestyle_xp
+	multiply = 1.5
+	if = {
+		limit = {
+			OR = { has_perk = been_there_done_that_perk has_character_flag = awr_perk_been_there }
+		}
+		multiply = been_there_done_that_multiplier_value
+	}
+}
+
+been_there_done_that_check_multiplier_value = {
+	value = 1
+	if = {
+		limit = {
+			root = { OR = { has_perk = been_there_done_that_perk has_character_flag = awr_perk_been_there } }
+		}
+		multiply = been_there_done_that_multiplier_value
+	}
+}
+
+point_of_interest_piety_value = {
+	value = medium_piety_gain
+	if = {
+		limit = {
+			root = { OR = { has_perk = been_there_done_that_perk has_character_flag = awr_perk_been_there } }
+		}
+		multiply = been_there_done_that_multiplier_value
+	}
+}
+
+point_of_interest_minor_piety_value = {
+	value = minor_piety_gain
+	if = {
+		limit = {
+			root = { OR = { has_perk = been_there_done_that_perk has_character_flag = awr_perk_been_there } }
+		}
+		multiply = been_there_done_that_multiplier_value
+	}
+}
+

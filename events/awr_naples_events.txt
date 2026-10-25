@@ -1,0 +1,196 @@
+﻿# Alle Wege führen nach Rom – Der Fall von Neapel (Auroras Start)
+# Effekte: common/scripted_effects/awr_naples_effects.txt. Ab .2 in Auroras Stimme (Spieler ist bis zum Tod noch Sergios).
+namespace = awr_naples
+
+# .1 – Der Eid (Sergios, eine Option). Neapel wird Tributstaat des Papstes.
+awr_naples.1 = {
+	type = character_event
+	title = awr_naples.1.t
+	desc = awr_naples.1.desc
+	theme = faith
+	override_background = { reference = throne_room_west }
+	left_portrait = {
+		character = root
+		animation = sick
+	}
+	right_portrait = {
+		character = scope:awr_nikolaos
+		animation = prayer
+	}
+	lower_right_portrait = character:awr_aurora
+
+	immediate = {
+		set_global_variable = awr_naples_started
+		awr_naples_create_nikolaos_effect = yes
+		awr_naples_save_pope_effect = yes
+	}
+
+	option = {
+		name = awr_naples.1.a
+		if = {
+			limit = {
+				exists = scope:awr_pope
+				is_independent_ruler = yes
+			}
+			start_tributary = {
+				contract_group = tributary_settled
+				suzerain = scope:awr_pope
+			}
+		}
+		custom_tooltip = awr_naples.1.tt
+		trigger_event = { id = awr_naples.2 days = { 8 12 } }
+	}
+}
+
+# .2 – Bettlägerig (Auroras Stimme)
+awr_naples.2 = {
+	type = character_event
+	title = awr_naples.2.t
+	desc = awr_naples.2.desc
+	theme = family
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = character:awr_aurora
+		animation = worry
+	}
+	right_portrait = {
+		character = root
+		animation = sick
+	}
+	trigger = { is_alive = yes }
+
+	immediate = {
+		add_trait = incapable
+	}
+
+	option = {
+		name = awr_naples.2.a
+		trigger_event = { id = awr_naples.3 days = { 6 10 } }
+	}
+}
+
+# .3 – Der Legat (Auroras Stimme)
+awr_naples.3 = {
+	type = character_event
+	title = awr_naples.3.t
+	desc = awr_naples.3.desc
+	theme = intrigue
+	override_background = { reference = throne_room_west }
+	left_portrait = {
+		character = character:awr_aurora
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:awr_legate
+		animation = personality_cynical
+	}
+	trigger = { is_alive = yes }
+
+	immediate = {
+		awr_naples_create_legate_effect = yes
+	}
+
+	option = {
+		name = awr_naples.3.a
+		custom_tooltip = awr_naples.3.tt
+		trigger_event = { id = awr_naples.4 days = { 20 28 } }
+	}
+}
+
+# .4 – Das Sterbebett (Auroras Stimme). Sergios stirbt; der Spieler wird Aurora.
+awr_naples.4 = {
+	type = character_event
+	title = awr_naples.4.t
+	desc = awr_naples.4.desc
+	theme = death
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = character:awr_aurora
+		animation = grief
+	}
+	right_portrait = {
+		character = root
+		animation = sick
+	}
+	trigger = {
+		is_alive = yes
+		NOT = { has_global_variable = awr_naples_deathbed_done }
+	}
+
+	immediate = {
+		set_global_variable = awr_naples_deathbed_done
+		character:awr_aurora = {
+			trigger_event = { id = awr_naples.11 days = 1 }
+			trigger_event = { id = awr_naples.5 days = { 4 6 } }
+		}
+	}
+
+	option = {
+		name = awr_naples.4.a
+		death = { death_reason = death_cancer }
+	}
+}
+
+# .11 – versteckt, Tag nach dem Tod: der Legat bleibt Regent der minderjährigen Erbin
+awr_naples.11 = {
+	type = character_event
+	hidden = yes
+	trigger = { has_title = title:c_napoli }
+	immediate = { awr_naples_legate_regent_effect = yes }
+}
+
+# .5 – Die Übernahme (Aurora)
+awr_naples.5 = {
+	type = character_event
+	title = awr_naples.5.t
+	desc = awr_naples.5.desc
+	theme = war
+	override_background = { reference = throne_room_west }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:awr_legate
+		animation = personality_bold
+	}
+	lower_right_portrait = character:awr_irene
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_vermaechtnis_done }
+	}
+
+	immediate = {
+		global_var:awr_papal_legate ?= { save_scope_as = awr_legate }
+	}
+
+	option = {
+		name = awr_naples.5.a
+		custom_tooltip = awr_naples.5.tt
+		awr_naples_takeover_effect = yes
+		trigger_event = { id = awr_naples.6 days = 1 }
+	}
+}
+
+# .6 – Die Flucht (Aurora). Kapitel I beginnt.
+awr_naples.6 = {
+	type = character_event
+	title = awr_naples.6.t
+	desc = awr_naples.6.desc
+	theme = travel
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = character:awr_irene
+		animation = worry
+	}
+
+	option = {
+		name = awr_naples.6.a
+		custom_tooltip = awr_naples.6.tt
+		awr_naples_flight_effect = yes
+	}
+}

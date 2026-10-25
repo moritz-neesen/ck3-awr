@@ -289,9 +289,9 @@
 
  # ===== Kapiteltexte, einheitlicher Aufbau (siehe common/customizable_localization/awr_chapter_custom_loc.txt) =====
  awr_aurora_chapter_1_decision_tooltip:0 "Schließt das erste Kapitel Eurer Geschichte ab. Sind alle Ziele 60 Tage lang erfüllt, schließt es auch von selbst ab."
- awr_aurora_chapter_1_goal:0 "Ich ziehe durch die Welt und sehe ihre [Concept('awr_wonder','Wunder')|E]."
+ awr_aurora_chapter_1_goal:0 "Ich ziehe durch die Welt, sehe ihre [Concept('awr_wonder','Wunder')|E] und sammle die Gefolgsleute, die mich nach Neapel zurückbringen."
  awr_aurora_chapter_1_head:0 "#T Kapitel I · Wanderjahre#!"
- awr_aurora_chapter_1_info:0 "$awr_aurora_chapter_1_head$\n$awr_aurora_chapter_1_goal$\n[Story.GetOwner.Custom('AwrAuroraPoiLine')]"
+ awr_aurora_chapter_1_info:0 "$awr_aurora_chapter_1_head$\n$awr_aurora_chapter_1_goal$\n[Story.GetOwner.Custom('AwrAuroraPoiLine')]\n[Story.GetOwner.Custom('AwrAuroraFollowersLine')]"
  awr_aurora_chapter_2_decision_tooltip:0 "Schließt das zweite Kapitel Eurer Geschichte ab. Sind alle Ziele 60 Tage lang erfüllt, schließt es auch von selbst ab."
  awr_aurora_chapter_2_goal:0 "Ich stelle ein Heer auf."
  awr_aurora_chapter_2_head:0 "#T Kapitel II · Ein Heer unter meinem Namen#!"
@@ -592,3 +592,6 @@
  awr_nizar.41.desc:0 "Rom gehört mir. Die Stadt der Cäsaren und der Päpste, die Stadt, die die Franken das Haupt der Welt nennen, schickt ihre Steuern jetzt nach Kairo.\n\nDie Römer sehen meinen Soldaten schweigend zu. Sie warten ab, was für einen Herrn sie bekommen haben."
  awr_nizar.41.a:0 "Ihre Kirchen bleiben stehen. Sie sollen sehen, was Gerechtigkeit ist."
  awr_nizar.41.b:0 "Errichtet ein Minarett über dem Forum."
+ awr_aurora_line_followers_no:0 "@warning_icon! #X Sammelt alle #V 9#! Gefolgsleute. Jeder wartet in seiner eigenen Region.#!"
+ awr_aurora_line_followers_ok:0 "@check_icon! #P Alle #V 9#! Gefolgsleute sind in Eurem Lager.#!"
+ awr_aurora_followers_goal_tt:0 "Alle #V 9#! Gefolgsleute sind in Eurem Lager"
