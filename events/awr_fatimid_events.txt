@@ -423,3 +423,21 @@ awr_fatimid.6 = {
 		custom_tooltip = awr_fatimid.3.vizier_tt
 	}
 }
+
+
+# Türkische Garde Nasirs: 4 Regimenter je 500 Mann (awr_turkish_guard) und 50 Tribocke.
+# Einen Tag nach awr_nasir_create_guard_effect, wenn der Modifikator (men_at_arms_limit) wirkt.
+awr_fatimid.7 = {
+	type = character_event
+	hidden = yes
+	trigger = { is_alive = yes }
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_fatimid.7 (Türkische Garde aufgestellt)" }
+		create_maa_regiment = { type = trebuchet check_can_recruit = no size = 5 }
+		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
+		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
+		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
+		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
+		awr_nasir_update_guard_protection_effect = yes
+	}
+}

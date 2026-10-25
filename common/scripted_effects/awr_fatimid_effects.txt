@@ -132,14 +132,14 @@ awr_nasir_create_guard_effect = {
 	if = {
 		limit = { NOT = { has_variable = awr_guard_created } }
 		set_variable = { name = awr_guard_created value = yes }
-		add_character_modifier = awr_turkish_commander_modifier # zuerst: erhöht die Zahl der möglichen Regimenter
-		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
-		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
-		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
-		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
-		create_maa_regiment = { type = trebuchet check_can_recruit = no size = 5 }
+		# Der Modifikator erhöht die Zahl der möglichen Regimenter. Das Spiel berechnet Modifikatoren erst später neu,
+		# darum entstehen die Regimenter einen Tag danach (awr_fatimid.7). Sonst nur 3 Regimenter (Test 2026-10-25).
+		add_character_modifier = awr_turkish_commander_modifier
+		trigger_event = {
+			id = awr_fatimid.7
+			days = 1
+		}
 	}
-	awr_nasir_update_guard_protection_effect = yes
 }
 
 # Schutzstufe nach Zahl der Garde-Regimenter (4/3/2/1/0). Scope: Nasir. Nach jeder Änderung der Garde aufrufen.
