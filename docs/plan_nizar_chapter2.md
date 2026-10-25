@@ -1,6 +1,6 @@
 ﻿# Plan: Nizar, Chapter II "The Power Struggle" (Der Machtkampf)
 
-Status (2026-10-25): step 1 (Guard, power 90) and step 2 (secret, scheme, story window) built; step 3 (decisions, revolt war, counter-move) open. Replaces chapter II "The Throne of Cairo" in `docs/research_nizar.md`.
+Status (2026-10-25): steps 1–3 built (Guard and power 90; secret, scheme, story window; decisions, revolt war, counter-move). Not yet tested in game. Replaces chapter II "The Throne of Cairo" in `docs/research_nizar.md`.
 Vanilla references: CK3 1.20.1.1.
 
 ## 1. Premise
