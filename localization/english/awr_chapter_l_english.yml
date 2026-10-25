@@ -2,7 +2,7 @@
  decision_group_type_awr_chapters:0 "Chapters"
 
  awr_story_aurora:0 "The Valerian Heiress"
- awr_story_aurora_desc:0 "Naples belongs to the Pope, my father wears the cowl. I have a few faithful followers, a name and an oath."
+ awr_story_aurora_desc:0 "My father is dead. A papal legate sits in his hall in Naples, and Rome's men hunt me on every road. I have Irene, a name and an oath."
  AWR_STORY_AURORA_INFO:0 "[Story.GetOwner.Custom('AwrAuroraChapterGoal')]"
  AWR_STORY_POI_POINTS:0 "Wonders of the World Seen"
  AWR_STORY_POI_POINTS_TT:0 "Each [awr_wonder|E] you see counts once. [awr_great_wonders|E] count double."
@@ -10,7 +10,7 @@
  awr_chapter_info_unknown:0 "The story continues …"
 
  awr_aurora_chapter_1_decision:0 "Chapter I: Wandering the World"
- awr_aurora_chapter_1_decision_desc:0 "The roads of the world are long. Who wants an empire must first see it: the domes of Constantinople, the ruins of Rome, the markets of Baghdad.\n\nEvery [awr_wonder|E] I see brings me closer to my goal."
+ awr_aurora_chapter_1_decision_desc:0 "The roads of the world are long. Who wants an empire must first see it: the domes of Constantinople, the markets of Baghdad, the grass beyond the Black Sea. Rome must wait.\n\nEvery [awr_wonder|E] I see and every follower I find on the road brings me closer to Naples."
  awr_aurora_chapter_1_decision_confirm:0 "I have seen enough"
 
  awr_chapter.1.t:0 "The World Seen"
@@ -68,11 +68,11 @@
  # Aurora, chapters II–V
 
  awr_aurora_chapter_2_decision:0 "Chapter II: An Army to My Name"
- awr_aurora_chapter_2_decision_desc:0 "A name without swords is only a word. I need an army that follows me, not my father and not the Pope."
+ awr_aurora_chapter_2_decision_desc:0 "A name without swords is only a word. I need an army that follows me, not the Pope and not his legate."
  awr_aurora_chapter_2_decision_confirm:0 "They follow me"
 
  awr_aurora_chapter_3_decision:0 "Chapter III: The Throne of Grass"
- awr_aurora_chapter_3_decision_desc:0 "No throne of stone, no palace. A tent, a horse, and grass to the horizon. Here nobody asks about my father."
+ awr_aurora_chapter_3_decision_desc:0 "No throne of stone, no palace. A tent, a horse, and grass to the horizon. Here nobody asks the Pope's leave."
  awr_aurora_chapter_3_decision_confirm:0 "The grass is mine"
 
  awr_aurora_chapter_4_decision:0 "Chapter IV: Now they bow to me"
@@ -592,6 +592,6 @@
  awr_nizar.41.desc:0 "Rome is mine. The city of the Caesars and the Popes, the city the Franks call the head of the world, now sends its taxes to Cairo.\n\nThe Romans watch my soldiers in silence. They wait to learn what kind of master they have."
  awr_nizar.41.a:0 "Their churches stay standing. Let them see what justice is."
  awr_nizar.41.b:0 "Raise a minaret over the Forum."
- awr_aurora_line_followers_no:0 "@warning_icon! #X Gather all #V 9#! followers. Each waits in his own region.#!"
+ awr_aurora_line_followers_no:0 "@warning_icon! #X Gather all #V 9#! followers. Each waits in a different region.#!"
  awr_aurora_line_followers_ok:0 "@check_icon! #P All #V 9#! followers are in your camp.#!"
  awr_aurora_followers_goal_tt:0 "All #V 9#! followers are in your camp"

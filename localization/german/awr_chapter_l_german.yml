@@ -2,7 +2,7 @@
  decision_group_type_awr_chapters:0 "Kapitel"
 
  awr_story_aurora:0 "Die Valerianische Erbin"
- awr_story_aurora_desc:0 "Neapel gehört dem Papst, mein Vater trägt die Kutte. Ich habe ein paar Getreue, einen Namen und einen Schwur."
+ awr_story_aurora_desc:0 "Mein Vater ist tot. Ein Legat des Papstes sitzt in seiner Halle in Neapel, und Roms Männer jagen mich auf allen Straßen. Ich habe Irene, einen Namen und einen Schwur."
  AWR_STORY_AURORA_INFO:0 "[Story.GetOwner.Custom('AwrAuroraChapterGoal')]"
  AWR_STORY_POI_POINTS:0 "Gesehene Wunder der Welt"
  AWR_STORY_POI_POINTS_TT:0 "Jedes [awr_wonder|E], das Ihr seht, zählt einmal. [awr_great_wonders|E] zählen doppelt."
@@ -10,7 +10,7 @@
  awr_chapter_info_unknown:0 "Die Geschichte geht weiter …"
 
  awr_aurora_chapter_1_decision:0 "Kapitel I: Wanderjahre"
- awr_aurora_chapter_1_decision_desc:0 "Die Straßen der Welt sind lang. Wer ein Reich will, muss es zuerst gesehen haben: die Kuppeln von Konstantinopel, die Ruinen Roms, die Märkte von Bagdad.\n\nJedes [awr_wonder|E], das ich sehe, bringt mich meinem Ziel näher."
+ awr_aurora_chapter_1_decision_desc:0 "Die Straßen der Welt sind lang. Wer ein Reich will, muss es zuerst gesehen haben: die Kuppeln von Konstantinopel, die Märkte von Bagdad, das Gras jenseits des Schwarzen Meeres. Rom muss warten.\n\nJedes [awr_wonder|E], das ich sehe, und jeder Gefolgsmann, den ich unterwegs finde, bringt mich Neapel näher."
  awr_aurora_chapter_1_decision_confirm:0 "Ich habe genug gesehen"
 
  awr_chapter.1.t:0 "Die Welt gesehen"
@@ -68,11 +68,11 @@
  # Aurora, Kapitel II–V
 
  awr_aurora_chapter_2_decision:0 "Kapitel II: Ein Heer unter meinem Namen"
- awr_aurora_chapter_2_decision_desc:0 "Ein Name ohne Schwerter ist nur ein Wort. Ich brauche ein Heer, das mir folgt, nicht meinem Vater und nicht dem Papst."
+ awr_aurora_chapter_2_decision_desc:0 "Ein Name ohne Schwerter ist nur ein Wort. Ich brauche ein Heer, das mir folgt, nicht dem Papst und nicht seinem Legaten."
  awr_aurora_chapter_2_decision_confirm:0 "Sie folgen mir"
 
  awr_aurora_chapter_3_decision:0 "Kapitel III: Der Thron aus Gras"
- awr_aurora_chapter_3_decision_desc:0 "Kein Thron aus Stein, kein Palast. Ein Zelt, ein Pferd, und Gras bis zum Horizont. Hier fragt niemand nach meinem Vater."
+ awr_aurora_chapter_3_decision_desc:0 "Kein Thron aus Stein, kein Palast. Ein Zelt, ein Pferd, und Gras bis zum Horizont. Hier fragt niemand den Papst um Erlaubnis."
  awr_aurora_chapter_3_decision_confirm:0 "Das Gras gehört mir"
 
  awr_aurora_chapter_4_decision:0 "Kapitel IV: Nun knien sie vor mir"
@@ -592,6 +592,6 @@
  awr_nizar.41.desc:0 "Rom gehört mir. Die Stadt der Cäsaren und der Päpste, die Stadt, die die Franken das Haupt der Welt nennen, schickt ihre Steuern jetzt nach Kairo.\n\nDie Römer sehen meinen Soldaten schweigend zu. Sie warten ab, was für einen Herrn sie bekommen haben."
  awr_nizar.41.a:0 "Ihre Kirchen bleiben stehen. Sie sollen sehen, was Gerechtigkeit ist."
  awr_nizar.41.b:0 "Errichtet ein Minarett über dem Forum."
- awr_aurora_line_followers_no:0 "@warning_icon! #X Sammelt alle #V 9#! Gefolgsleute. Jeder wartet in seiner eigenen Region.#!"
+ awr_aurora_line_followers_no:0 "@warning_icon! #X Sammelt alle #V 9#! Gefolgsleute. Jeder wartet in einer anderen Region.#!"
  awr_aurora_line_followers_ok:0 "@check_icon! #P Alle #V 9#! Gefolgsleute sind in Eurem Lager.#!"
  awr_aurora_followers_goal_tt:0 "Alle #V 9#! Gefolgsleute sind in Eurem Lager"
