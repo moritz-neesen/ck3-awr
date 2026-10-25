@@ -180,16 +180,10 @@ awr_famine_pick_county_effect = {
 awr_famine_pay_effect = {
 	if = {
 		limit = { has_treasury = yes }
-		remove_treasury = {
-			value = 50
-			max = treasury
-		}
+		remove_treasury = 50 # darf in die Schulden führen: dann kommt der Aufstand (Monatsprüfung treasury <= 0)
 	}
 	else = {
-		remove_short_term_gold = {
-			value = 50
-			max = gold
-		}
+		remove_short_term_gold = 50
 	}
 }
 

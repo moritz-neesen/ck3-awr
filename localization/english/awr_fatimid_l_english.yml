@@ -53,7 +53,7 @@
  great_project_type_great_project_awr_famine_contribution_soup_kitchens:0 "Soup Kitchens in Cairo"
  great_project_type_great_project_awr_famine_contribution_soup_kitchens_desc:0 "Bread and soup for the starving of the capital."
  # Famine events (events/awr_famine_events.txt)
- awr_famine_pay_tt:0 "You pay up to 50 from your treasury. But your troops want to be paid as well."
+ awr_famine_pay_tt:0 "You pay 50 from your treasury, even into debt. But your troops want to be paid as well."
  awr_famine.1.t:0 "Empty Granaries"
  awr_famine.1.desc:0 "The overseer of the granaries of [awr_famine_county.GetNameNoTierNoTooltip] stands before me and does not dare to look up. The granaries are empty. What was left, merchants have sold at usurious prices.\n\nI could have grain bought, as long as my treasury still gives something."
  awr_famine.1.a:0 "Buy grain, whatever it costs."

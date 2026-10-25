@@ -53,7 +53,7 @@
  great_project_type_great_project_awr_famine_contribution_soup_kitchens:0 "Armenküchen in Kairo"
  great_project_type_great_project_awr_famine_contribution_soup_kitchens_desc:0 "Brot und Suppe für die Hungernden der Hauptstadt."
  # Hungersnot-Events (events/awr_famine_events.txt)
- awr_famine_pay_tt:0 "Ihr zahlt bis zu 50 aus Eurer Schatzkammer. Doch auch Eure Truppen wollen bezahlt werden."
+ awr_famine_pay_tt:0 "Ihr zahlt 50 aus Eurer Schatzkammer, notfalls auf Schulden. Doch auch Eure Truppen wollen bezahlt werden."
  awr_famine.1.t:0 "Leere Speicher"
  awr_famine.1.desc:0 "Der Aufseher der Kornspeicher von [awr_famine_county.GetNameNoTierNoTooltip] steht vor mir und wagt nicht aufzusehen. Die Speicher sind leer. Was dort noch lag, haben Händler zu Wucherpreisen verkauft.\n\nIch könnte Korn kaufen lassen, solange meine Schatzkammer noch etwas hergibt."
  awr_famine.1.a:0 "Kauft Korn, was es auch kostet."
