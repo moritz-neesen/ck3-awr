@@ -19,6 +19,18 @@ Status: built 2026-10-25. Chapter I and the chapter II ouster/war/abdication tes
 Chapters I–III close by decision, or automatically after the goal is true for 60 days. The finale only by decision.
 The texts do not mention the conflict with Nikephoros (on purpose).
 
+## Events of the later chapters (once each, `awr_nizar.36`–`.41`)
+| Event | When | Result |
+|---|---|---|
+| .36 The Imamate Was Promised to Me | Nasir falls while another Fatimid (brother) is Caliph | pressed claim on `k_egypt`; `d_shiite` follows when Nizar takes `k_egypt` (`on_title_gain`) |
+| .37 A Letter from Baghdad | chapter III, 25 %/month | pressed claim on `d_baghdad`; piety, or gold for the dais |
+| .38 The Khutba in Baghdad | `c_baghdad` in the realm (III or IV) | piety or prestige |
+| .39 The Sultan's Envoys | chapter III after .37, 5 %/month | refuse (prestige, Sultan −30) or 5-year truce |
+| .40 Letters from Palermo | chapter IV, 10 %/month | pressed claim on `d_sicily`, or gold for piety |
+| .41 The Imam in Rome | `c_roma` in the realm (IV) | prestige, or piety and dread |
+
+Caliph al-Mustansir (3096): base health 7 (history override), so that he usually lives through chapter II.
+
 ## Story window
 - Counters: counties of Palestine (I), share of `e_arabia` de jure counties in the realm (III), finale months.
 - Portraits: the Caliph (II, while not Nizar), Nasir al-Dawla (II, while alive), the Seljuk sultan (III).

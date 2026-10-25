@@ -123,3 +123,27 @@
 		birth = "1017.1.1"
 	}
 }
+
+3096 = { # al-Mustansir, Fatimid Caliph (Nizar's father, AI) – vanilla: egyptian.txt
+	history_override_priority = 1
+	name = "al-Mustansir"
+	dynasty = 589
+	martial = 6
+	diplomacy = 8
+	intrigue = 6
+	stewardship = 1
+	rite = ismaili
+	culture = "egyptian"
+	trait = education_diplomacy_1
+	trait = sayyid
+	trait = lazy
+	trait = arbitrary
+	trait = trusting
+	trait = shy
+	father = 3094
+	mother = additional_fatimids_1
+	health = 7 # AWR: lives long enough for chapter II (Nasir must fall while he rules)
+	1029.7.5 = {
+		birth = "1029.7.5"
+	}
+}

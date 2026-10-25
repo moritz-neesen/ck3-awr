@@ -168,6 +168,81 @@ awr_story_nizar = {
 		}
 	}
 
+	# Kapitel III und IV: Geschichten (je einmal, Marker auf der Geschichte)
+	effect_group = {
+		months = 1
+		trigger = {
+			exists = story_owner
+			story_owner = { is_ai = no }
+			var:awr_chapter >= 3
+		}
+		first_valid = {
+			triggered_effect = { # Bagdad gehört zum Reich (Kapitel III oder IV)
+				trigger = {
+					NOT = { has_variable = awr_flavor_baghdad }
+					title:c_baghdad.holder.top_liege ?= story_owner
+				}
+				effect = {
+					set_variable = awr_flavor_baghdad
+					story_owner = { trigger_event = awr_nizar.38 }
+				}
+			}
+			triggered_effect = { # Rom gehört zum Reich (Kapitel IV)
+				trigger = {
+					var:awr_chapter = 4
+					NOT = { has_variable = awr_flavor_rome }
+					title:c_roma.holder.top_liege ?= story_owner
+				}
+				effect = {
+					set_variable = awr_flavor_rome
+					story_owner = { trigger_event = awr_nizar.41 }
+				}
+			}
+			triggered_effect = { # Brief aus Bagdad (Kapitel III, im Schnitt nach 4 Monaten)
+				trigger = {
+					var:awr_chapter = 3
+					NOT = { has_variable = awr_flavor_letter }
+					exists = title:d_sunni.holder
+					NOT = { title:c_baghdad.holder.top_liege ?= story_owner }
+				}
+				effect = {
+					random = {
+						chance = 25
+						set_variable = awr_flavor_letter
+						story_owner = { trigger_event = awr_nizar.37 }
+					}
+				}
+			}
+			triggered_effect = { # Gesandte des Sultans (Kapitel III, frühestens nach dem Brief)
+				trigger = {
+					var:awr_chapter = 3
+					has_variable = awr_flavor_letter
+					NOT = { has_variable = awr_flavor_sultan }
+				}
+				effect = {
+					random = {
+						chance = 5
+						set_variable = awr_flavor_sultan
+						story_owner = { trigger_event = awr_nizar.39 }
+					}
+				}
+			}
+			triggered_effect = { # Bitte aus Palermo (Kapitel IV)
+				trigger = {
+					var:awr_chapter = 4
+					NOT = { has_variable = awr_flavor_sicily }
+				}
+				effect = {
+					random = {
+						chance = 10
+						set_variable = awr_flavor_sicily
+						story_owner = { trigger_event = awr_nizar.40 }
+					}
+				}
+			}
+		}
+	}
+
 	# Finale: Monate zählen, in denen er das Dar al-Islam hält und die Stadt Rom zu seinem Reich gehört
 	effect_group = {
 		months = 1

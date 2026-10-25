@@ -603,3 +603,197 @@ awr_nizar.35 = {
 		name = awr_nizar.35.a
 	}
 }
+
+# ===== Anspruch und Geschichten der späteren Kapitel =====
+
+# Nasir ist gestürzt, aber ein anderer Fatimide (meist der Bruder) ist Kalif: Nizar erhebt Anspruch auf den Thron.
+# Ausgelöst von awr_nizar_traitor_fallen_once_effect. Scope: Nizar, scope:awr_caliph = der Kalif
+awr_nizar.36 = {
+	type = character_event
+	title = awr_nizar.36.t
+	desc = awr_nizar.36.desc
+	theme = court
+	override_background = { reference = throne_room_east }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:awr_caliph
+		animation = worry
+	}
+	trigger = {
+		exists = scope:awr_caliph
+		scope:awr_caliph = { has_title = title:k_egypt }
+		NOT = { has_title = title:k_egypt }
+	}
+	option = {
+		name = awr_nizar.36.a
+		add_pressed_claim = title:k_egypt
+		custom_tooltip = awr_nizar.36.tt
+	}
+}
+
+# Kapitel III: Brief des Abbasiden-Kalifen (Inhaber von d_sunni). Anspruch auf das Herzogtum Bagdad.
+awr_nizar.37 = {
+	type = character_event
+	title = awr_nizar.37.t
+	desc = awr_nizar.37.desc
+	theme = faith
+	override_background = { reference = temple_mosque }
+	left_portrait = {
+		character = root
+		animation = disapproval
+	}
+	right_portrait = {
+		character = scope:awr_abbasid
+		animation = personality_zealous
+	}
+	trigger = {
+		exists = title:d_sunni.holder
+		NOT = { title:d_baghdad.holder ?= root }
+	}
+	immediate = {
+		title:d_sunni.holder = { save_scope_as = awr_abbasid }
+	}
+	option = { # Antwort von der Kanzel
+		name = awr_nizar.37.a
+		add_pressed_claim = title:d_baghdad
+		add_piety = medium_piety_gain
+	}
+	option = { # Antwort mit Gold für die Dais in Bagdad
+		name = awr_nizar.37.b
+		trigger = { gold >= medium_gold_value }
+		remove_short_term_gold = medium_gold_value
+		add_pressed_claim = title:d_baghdad
+		title:c_baghdad.holder ?= {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 20
+			}
+		}
+	}
+}
+
+# Kapitel III: Bagdad gehört zum ersten Mal zu Nizars Reich – die Khutba wird in seinem Namen gelesen.
+awr_nizar.38 = {
+	type = character_event
+	title = awr_nizar.38.t
+	desc = awr_nizar.38.desc
+	theme = faith
+	override_background = { reference = ep3_city_gate }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	option = { # Die Khutba in meinem Namen
+		name = awr_nizar.38.a
+		add_piety = major_piety_gain
+	}
+	option = { # Die schwarzen Banner nach Kairo
+		name = awr_nizar.38.b
+		add_prestige = major_prestige_gain
+	}
+}
+
+# Kapitel III: Gesandte des Seldschuken-Sultans bieten Frieden an.
+awr_nizar.39 = {
+	type = character_event
+	title = awr_nizar.39.t
+	desc = awr_nizar.39.desc
+	theme = diplomacy
+	override_background = { reference = throne_room_east }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_sultan
+		animation = personality_honorable
+	}
+	trigger = {
+		any_ruler = {
+			awr_seljuk_emperor_trigger = yes
+			NOT = { is_at_war_with = root }
+		}
+	}
+	immediate = {
+		ordered_ruler = {
+			limit = {
+				awr_seljuk_emperor_trigger = yes
+				NOT = { is_at_war_with = root }
+			}
+			order_by = max_military_strength
+			save_scope_as = awr_sultan
+		}
+	}
+	option = { # Ablehnen
+		name = awr_nizar.39.a
+		add_prestige = medium_prestige_gain
+		scope:awr_sultan = {
+			add_opinion = {
+				target = root
+				modifier = insulted_opinion
+				opinion = -30
+			}
+		}
+	}
+	option = { # Zeit gewinnen
+		name = awr_nizar.39.b
+		add_prestige = minor_prestige_loss
+		add_truce_both_ways = {
+			character = scope:awr_sultan
+			years = 5
+		}
+	}
+}
+
+# Kapitel IV: Die Muslime Siziliens bitten gegen die Normannen um Hilfe.
+awr_nizar.40 = {
+	type = character_event
+	title = awr_nizar.40.t
+	desc = awr_nizar.40.desc
+	theme = diplomacy
+	override_background = { reference = throne_room_mediterranean }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = {
+		NOT = { title:c_palermo.holder.top_liege ?= root }
+	}
+	option = { # Die Insel wird mein
+		name = awr_nizar.40.a
+		add_pressed_claim = title:d_sicily
+	}
+	option = { # Gold für ihre Mauern
+		name = awr_nizar.40.b
+		trigger = { gold >= medium_gold_value }
+		remove_short_term_gold = medium_gold_value
+		add_piety = medium_piety_gain
+		add_prestige = minor_prestige_gain
+	}
+}
+
+# Kapitel IV: Rom gehört zum ersten Mal zu Nizars Reich.
+awr_nizar.41 = {
+	type = character_event
+	title = awr_nizar.41.t
+	desc = awr_nizar.41.desc
+	theme = realm
+	override_background = { reference = ep3_fullscreen_restore_rome }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	option = { # Die Kirchen bleiben stehen
+		name = awr_nizar.41.a
+		add_prestige = major_prestige_gain
+	}
+	option = { # Ein Minarett über dem Forum
+		name = awr_nizar.41.b
+		add_piety = major_piety_gain
+		add_dread = 10
+	}
+}

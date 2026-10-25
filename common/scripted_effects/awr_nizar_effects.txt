@@ -327,6 +327,18 @@ awr_nizar_traitor_fallen_once_effect = {
 			days = 3
 		}
 	}
+	# Ein anderer (Bruder) sitzt auf dem Thron: Nizar bekommt einen durchgesetzten Anspruch auf k_egypt (awr_nizar.36)
+	else_if = {
+		limit = {
+			exists = scope:awr_caliph
+			NOT = { scope:awr_caliph = scope:awr_fallen_nizar }
+			scope:awr_fallen_nizar = { is_ai = no }
+		}
+		trigger_event = {
+			id = awr_nizar.36
+			days = 3
+		}
+	}
 	awr_nizar_refresh_story_effect = yes
 }
 

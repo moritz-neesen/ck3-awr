@@ -168,6 +168,8 @@ regiments to the crusaders).
   that this happens only once.
 - Nasir wins the revolt war: regent again, 200 gold, Nizar loses prestige (`major_prestige_loss`), his loyal
   vassals are disappointed (−20 opinion).
+- Another Fatimid is Caliph when Nasir falls (the father died first): no abdication; event `awr_nizar.36`
+  gives Nizar a pressed claim on `k_egypt`; the Imamate follows when he takes the throne.
 - Defector slots: monthly check removes `awr_defector_slot_1/2_modifier` when the regiments are gone.
 
 ## 8. Story window, chapter II

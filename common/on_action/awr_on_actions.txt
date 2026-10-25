@@ -187,6 +187,23 @@ on_title_gain = {
 	on_actions = {
 		awr_fatimid_keep_dynasty_name
 		awr_fatimid_regent_stays
+		awr_nizar_imamate_follows_throne
+	}
+}
+
+# Nizar nimmt Kairo mit seinem Anspruch (awr_nizar.36): das Imamat (d_shiite) folgt dem Thron.
+# root = neuer Inhaber, scope:title = der Titel
+awr_nizar_imamate_follows_throne = {
+	trigger = {
+		scope:title = title:k_egypt
+		is_ai = no
+		any_owned_story = { story_type = awr_story_nizar }
+		exists = title:d_shiite.holder
+		NOT = { title:d_shiite.holder = root }
+		title:d_shiite.holder = { dynasty ?= dynasty:589 }
+	}
+	effect = {
+		get_title = title:d_shiite
 	}
 }
 
