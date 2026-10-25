@@ -15,7 +15,7 @@
 
  awr_chapter.1.t:0 "Die Welt gesehen"
  awr_chapter.1.desc:0 "Ich habe die Kuppeln gesehen, die Märkte, die Ruinen alter Kaiser. Ich habe in Herbergen geschlafen und unter freiem Himmel, und überall habe ich zugehört.\n\nDie Welt ist größer als Neapel. Aber sie ist nicht zu groß für mich.\n\nWas mir fehlt, ist ein Heer."
- awr_chapter.1.a:0 "Nun brauche ich Schwerter."
+ awr_chapter.1.a:0 "Dann gehe ich dorthin, wo gekämpft wird."
 
 
  awr_story_mathilde:0 "Die Gräfin von Canossa"
@@ -40,8 +40,8 @@
  awr_mathilde_chapter_3_decision_confirm:0 "Italia ist eins"
 
  awr_chapter.11.t:0 "Das Haus Canossa"
- awr_chapter.11.desc:0 "Das Kind schreit in der Wiege, und die Ammen lachen. Ein Erbe, der meinen Namen trägt.\n\nKein Gottfried, kein Lothringer wird Canossa erben. Was meine Väter gebaut haben, bleibt in meinem Blut.\n\nNun kann ich nach Rom blicken."
- awr_chapter.11.a:0 "Mein Blut, mein Land."
+ awr_chapter.11.desc:0 "Der Notar verliest die Erbfolge, und zum ersten Mal endet sie in meinem eigenen Blut. Was auch mit mir geschieht, Canossa bleibt bei meinem Haus.\n\nKein Gottfried, kein Lothringer wird erben, was meine Väter gebaut haben. Kaiser und Papst können Canossa nicht mehr durch eine Heirat gewinnen. Von nun an müssen sie mit mir verhandeln."
+ awr_chapter.11.a:0 "Dann sehen wir, was Rom zu bieten hat."
  awr_chapter.12.t:0 "Der Stuhl Petri"
  awr_chapter.12.desc:0 "Der Heilige Vater dankt mir für meine Treue. Er nennt mich Tochter der Kirche, und wenn ich spreche, schreibt er.\n\nSoll der Kaiser im Schnee vor meiner Burg stehen. Die Kirche steht hinter mir."
  awr_chapter.12.a:0 "Gott will es, und ich auch."
@@ -119,7 +119,7 @@
 
  awr_chapter.21.t:0 "Das Haus Botaneiates"
  awr_chapter.21.desc:0 "Die Boten aus der Hauptstadt grüßen mich jetzt zuerst. Wo früher Bittsteller vor meinem Zelt standen, stehen nun Gesandte der großen Häuser, und sie bringen Geschenke.\n\nIn Konstantinopel spricht man unseren Namen in einem Atemzug mit den Doukas und den Komnenen. Der Kaiser ist alt. Die Frage ist nicht mehr, ob ich nach dem Purpur greife, sondern wann."
- awr_chapter.21.a:0 "Die Zeit ist nah."
+ awr_chapter.21.a:0 "Sollen die Doukas darüber schlaflose Nächte haben."
 
  awr_chapter_toast_nikephoros_1:0 "$awr_chapter_toast_who$ hat Kapitel I abgeschlossen: Das Haus Botaneiates"
 
@@ -129,7 +129,7 @@
 
  awr_nikephoros.1.t:0 "Aufstieg in die erste Reihe"
  awr_nikephoros.1.desc:0 "Ein Bote aus der Hauptstadt bringt ein Siegel, das ich bisher nur auf den Briefen der Doukas gesehen habe. Das Haus Botaneiates zählt nun zu den mächtigen Familien des Reiches.\n\nDoch in Konstantinopel ist nichts von Dauer. Wer heute aufsteigt, wird morgen von denen gestürzt, die unter ihm stehen. Erst wenn wir uns drei Jahre halten, wird man uns ernst nehmen."
- awr_nikephoros.1.a:0 "Dann halten wir uns."
+ awr_nikephoros.1.a:0 "Sollen sie versuchen, uns zu verdrängen."
 
  awr_nikephoros.2.t:0 "Rivalen schlafen nie"
  awr_nikephoros.2.desc_rival:0 "Die Gäste beim Gastmahl des Kaisers sitzen anders als im letzten Jahr. Wo früher wir saßen, sitzt nun [awr_rival.GetTitledFirstName], und die Höflinge lachen über seine Scherze.\n\nSein Haus steigt, und nur wenige Häuser können zugleich mächtig sein. Wenn es uns überholt, fallen wir zurück, und alles beginnt von vorn."
@@ -183,7 +183,7 @@
  awr_otto_chapter_1_decision_confirm:0 "Das Haus Weimar lebt"
  awr_chapter.31.t:0 "Ein Sohn für Weimar"
  awr_chapter.31.desc:0 "Die Hebamme legt mir das Kind in die Arme, und es schreit, als wolle es die ganze Burg wecken. Ein Sohn.\n\nDie Vettern werden lächeln und gratulieren, und hinter vorgehaltener Hand werden sie fluchen. Das Haus Weimar endet nicht mit mir.\n\nNun ist es Zeit, an mehr zu denken als an eine Mark."
- awr_chapter.31.a:0 "Mein Blut, meine Mark."
+ awr_chapter.31.a:0 "Läutet die Glocken in Meißen!"
  awr_chapter_toast_otto_1:0 "$awr_chapter_toast_who$ hat Kapitel I abgeschlossen: Das Haus sichern"
 
  awr_otto_chapter_2_decision:0 "Kapitel II: Kurfürst"
@@ -207,7 +207,7 @@
  awr_otto_chapter_4_decision_confirm:0 "Rom gehorcht"
  awr_chapter.34.t:0 "Investitur"
  awr_chapter.34.desc:0 "Der Heilige Vater unterschreibt, was mein Kanzler ihm vorlegt. Er weiht die Bischöfe, die ich ihm nenne, und er segnet die Kriege, die ich führe.\n\nDie Fürsten nennen es den Frieden der Kirche. Ich nenne es Ordnung. Rom ist nur noch einen Schritt entfernt."
- awr_chapter.34.a:0 "Der letzte Schritt."
+ awr_chapter.34.a:0 "Dann soll Rom seinen Kaiser empfangen."
  awr_chapter_toast_otto_4:0 "$awr_chapter_toast_who$ hat Kapitel IV abgeschlossen: Investitur"
 
  awr_otto_chapter_5_decision:0 "Finale: Heilig und Römisch"

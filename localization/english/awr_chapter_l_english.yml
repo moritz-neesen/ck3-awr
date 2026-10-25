@@ -15,7 +15,7 @@
 
  awr_chapter.1.t:0 "The World Seen"
  awr_chapter.1.desc:0 "I have seen the domes, the markets, the ruins of old emperors. I have slept in inns and under the open sky, and everywhere I have listened.\n\nThe world is larger than Naples. But it is not too large for me.\n\nWhat I lack is an army."
- awr_chapter.1.a:0 "Now I need swords."
+ awr_chapter.1.a:0 "Then I will go where the fighting is."
 
 
  awr_story_mathilde:0 "The Countess of Canossa"
@@ -40,8 +40,8 @@
  awr_mathilde_chapter_3_decision_confirm:0 "Italia is one"
 
  awr_chapter.11.t:0 "The House of Canossa"
- awr_chapter.11.desc:0 "The child cries in the cradle, and the nurses laugh. An heir who carries my name.\n\nNo Godfrey, no Lotharingian will inherit Canossa. What my fathers built stays in my blood.\n\nNow I can look to Rome."
- awr_chapter.11.a:0 "My blood, my land."
+ awr_chapter.11.desc:0 "The notary reads out the order of succession, and for the first time it ends in my own blood. Whatever happens to me, Canossa stays with my house.\n\nNo Godfrey, no Lotharingian will inherit what my fathers built. Emperor and Pope can no longer win Canossa through a marriage. From now on they must deal with me."
+ awr_chapter.11.a:0 "Then let us see what Rome will offer."
  awr_chapter.12.t:0 "The Chair of Peter"
  awr_chapter.12.desc:0 "The Holy Father thanks me for my loyalty. He calls me daughter of the Church, and when I speak, he writes.\n\nLet the Emperor stand in the snow before my castle. The Church stands behind me."
  awr_chapter.12.a:0 "God wills it, and so do I."
@@ -119,7 +119,7 @@
 
  awr_chapter.21.t:0 "The House of Botaneiates"
  awr_chapter.21.desc:0 "The messengers from the capital now greet me first. Where petitioners once stood before my tent, envoys of the great houses stand now, and they bring gifts.\n\nIn Constantinople they speak our name in one breath with the Doukai and the Komnenoi. The emperor is old. The question is no longer whether I reach for the purple, but when."
- awr_chapter.21.a:0 "The time is near."
+ awr_chapter.21.a:0 "Let the Doukai lose sleep over it."
 
  awr_chapter_toast_nikephoros_1:0 "$awr_chapter_toast_who$ has completed Chapter I: The House of Botaneiates"
 
@@ -129,7 +129,7 @@
 
  awr_nikephoros.1.t:0 "Rising through the Ranks"
  awr_nikephoros.1.desc:0 "A messenger from the capital brings a seal I have only seen on the letters of the Doukai. The House of Botaneiates now counts among the powerful families of the empire.\n\nBut in Constantinople nothing lasts. Who rises today is brought down tomorrow by those beneath him. Only if we hold on for three years will they take us seriously."
- awr_nikephoros.1.a:0 "Then we hold on."
+ awr_nikephoros.1.a:0 "Let them try to push us out."
 
  awr_nikephoros.2.t:0 "Rivals never rest"
  awr_nikephoros.2.desc_rival:0 "The guests at the emperor's banquet sit differently than last year. Where we once sat, [awr_rival.GetTitledFirstName] sits now, and the courtiers laugh at his jokes.\n\nHis house is rising, and only a few houses can be powerful at once. If it overtakes us, we fall back, and everything starts again."
@@ -183,7 +183,7 @@
  awr_otto_chapter_1_decision_confirm:0 "The House of Weimar lives"
  awr_chapter.31.t:0 "A Son for Weimar"
  awr_chapter.31.desc:0 "The midwife puts the child in my arms, and he screams as if he wants to wake the whole castle. A son.\n\nThe cousins will smile and congratulate me, and behind their hands they will curse. The House of Weimar does not end with me.\n\nNow it is time to think of more than a march."
- awr_chapter.31.a:0 "My blood, my march."
+ awr_chapter.31.a:0 "Ring the bells in Meissen!"
  awr_chapter_toast_otto_1:0 "$awr_chapter_toast_who$ has completed Chapter I: Securing the House"
 
  awr_otto_chapter_2_decision:0 "Chapter II: Prince-Elector"
@@ -207,7 +207,7 @@
  awr_otto_chapter_4_decision_confirm:0 "Rome obeys"
  awr_chapter.34.t:0 "Investiture"
  awr_chapter.34.desc:0 "The Holy Father signs what my chancellor puts before him. He consecrates the bishops I name, and he blesses the wars I wage.\n\nThe princes call it the peace of the Church. I call it order. Rome is only one step away."
- awr_chapter.34.a:0 "The last step."
+ awr_chapter.34.a:0 "Then let Rome receive its emperor."
  awr_chapter_toast_otto_4:0 "$awr_chapter_toast_who$ has completed Chapter IV: Investiture"
 
  awr_otto_chapter_5_decision:0 "Finale: Holy and Roman"
