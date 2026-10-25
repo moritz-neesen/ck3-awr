@@ -1,6 +1,6 @@
-# Nizar (Chaos): chapter story "Der Erbe des Imams" / "The Imam's Heir"
+﻿# Nizar (Chaos): chapter story "Der Erbe des Imams" / "The Imam's Heir"
 
-Status: built 2026-10-25, not tested in game. Character: vanilla 41706 (Abu Mansur al-Nizar), Diwan governor of Jerusalem.
+Status: built 2026-10-25. Chapter I and the chapter II ouster/war/abdication tested in game. Character: vanilla 41706 (Abu Mansur al-Nizar), Diwan governor of Jerusalem.
 
 ## Start situation
 - The Great Hardship (famine situation, `docs/fatimid_crisis.md`).
@@ -12,7 +12,7 @@ Status: built 2026-10-25, not tested in game. Character: vanilla 41706 (Abu Mans
 | # | Name (DE / EN) | Goals (triggers in `common/scripted_triggers/awr_chapter_triggers.txt`) |
 |---|---|---|
 | I | Chaos im Kalifat / Chaos in the Caliphate | Famine over: `global_var:awr_famine_situation` no longer exists (project done or time out). `influence_level >= 3`. He holds every de jure county of `d_palestine` himself (vanilla: Jerusalem, Gaza, Jaffa). |
-| II | Der Thron von Kairo / The Throne of Cairo | Independent, holds `k_egypt` or `e_arabia`, and holds `d_shiite` (Imam; after the Dar al-Islam `h_dar_al_islam`). No active regency (`regency`, `temporary_regency`, `nomad_regency`). Nasir al-Dawla is dead (any cause). |
+| II | Der Machtkampf / The Power Struggle | Independent, holds `k_egypt` or `e_arabia`, and holds `d_shiite` (Imam; after the Dar al-Islam `h_dar_al_islam`). No active regency (`regency`, `temporary_regency`, `nomad_regency`). Nasir al-Dawla is dead or imprisoned. Mechanics: `docs/plan_nizar_chapter2.md`. |
 | III | Befehlshaber der Gläubigen / Commander of the Faithful | Holds `e_arabia` (no holder in 1066, must be created). `c_baghdad` in the realm. `awr_seljuk_empire_gone_trigger`. |
 | IV | Finale: Dar al-Islam | Holds `h_dar_al_islam` (any way) + Rome in the realm, 10 years without a break. |
 
@@ -21,7 +21,9 @@ The texts do not mention the conflict with Nikephoros (on purpose).
 
 ## Story window
 - Counters: counties of Palestine (I), share of `e_arabia` de jure counties in the realm (III), finale months.
-- Portraits: the Caliph (I–II, while not Nizar), the Caliph's designated or primary heir (II), Nasir al-Dawla (I–II, while alive), the Seljuk sultan (III).
+- Portraits: the Caliph (II, while not Nizar), Nasir al-Dawla (II, while alive), the Seljuk sultan (III).
+- Chapter II: support counter, Guard counter, lists "Loyal to you" and "Known supporters of Nasir" (shown when not empty).
+- One icon per chapter (bread, Turkish helmet, turban with crescent, eight-pointed star).
 - Goal lines with ✔/⚠ per goal (custom loc `AwrNizar*Line`).
 
 ## Files
@@ -33,5 +35,5 @@ The texts do not mention the conflict with Nikephoros (on purpose).
 1. Game start as Nizar: story in the situations list and banner; chapter I lines show; counter 1/3.
 2. Console: run `awr_famine_end.txt` → famine line turns ✔.
 3. Influence level: check that the influence line works for a Diwan governor.
-4. Chapter II: the portraits of heir and Nasir; `kill` Nasir → line ✔.
+4. Chapter II: `run awr_nizar_ch2.txt`; tests in `docs/plan_nizar_chapter2.md`.
 5. Chapter III: counter for `e_arabia`; `error.log` free of `every_de_jure_county` errors.
