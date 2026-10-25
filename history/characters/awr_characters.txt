@@ -73,7 +73,6 @@ awr_sergios = {
 	trait = content
 	trait = erudite
 	trait = education_martial_3
-	trait = ill
 	trait = cancer
 
 	1006.1.1 = {
