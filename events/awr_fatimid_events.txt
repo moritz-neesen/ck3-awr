@@ -231,6 +231,33 @@ awr_fatimid.5 = {
 		}
 		set_diarch = scope:awr_nasir
 		set_diarchy_swing = 100 # Höchste Macht: ab 80 nicht absetzbar, ab 95 Umsturzversuch möglich
+		# Die Türken bleiben: 2000 Mann und die Belagerungsgeräte als eigenes Heer Nasirs in Kairo.
+		# Ohne war = … löst sich das Heer nach dem Krieg nicht auf; es endet mit Nasirs Tod (inheritable = no).
+		scope:awr_nasir = {
+			spawn_army = {
+				name = awr_fatimid_turkish_garrison
+				men_at_arms = {
+					type = horse_archers
+					stacks = 10 # 1000
+				}
+				men_at_arms = {
+					type = armored_horsemen
+					stacks = 6 # 300
+				}
+				men_at_arms = {
+					type = mubarizun
+					stacks = 7 # 700
+				}
+				men_at_arms = {
+					type = trebuchet
+					stacks = 5 # 50
+				}
+				location = title:c_cairo.title_province
+				origin = title:c_cairo.title_province
+				uses_supply = no
+				inheritable = no
+			}
+		}
 		# Die Hungersnot geht in die Linderung über (Großprojekt)
 		global_var:awr_famine_situation ?= {
 			if = {

@@ -32,13 +32,15 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
    overthrow the Caliph, `regents_can_try_to_overthrow_present_lieges`). Not a vizierate: viziers may hold at most a
    barony, Nasir holds a duchy-rank noble family title. An existing diarchy is converted (`set_diarchy_type`), not ended.
    Only then Rasad goes to the court of Baghdad (leaving earlier makes her an invalid diarch → vanilla regent succession).
+   The war army (bound to the war) disbands; `.5` spawns a lasting army for Nasir in Cairo: "Turkish Guard", 2000 men
+   (10 horse archers, 6 armored horsemen, 7 mubarizun stacks) + 5 trebuchet stacks, no `war`, `inheritable = no`, `uses_supply = no`.
 5. **3–5 weeks later, `awr_fatimid.4` (Caliph, one option):** `set_designated_heir` al-Majid (3098). Nizar gets `.12`
    (stress, −30 opinion of al-Majid).
 
 ## Test (console)
 - `run awr_fatimid_revolt.txt` – start the revolt now; `run awr_fatimid_vizier.txt` – event .3; `run awr_fatimid_heir.txt` – event .4.
 - Check: Nasir exists in Cairo with title "Nasir al-Daula", noble family, marshal; no war errors in `error.log`;
-  army of 3000 and 50 trebuchets in Cairo; regent (power 100) one day after .3; al-Majid designated after .4; Caliph's gold ≥ 0.
+  army of 3000 and 50 trebuchets in Cairo; regent (power 100) and the Turkish Guard (2000 + 50 trebuchets) in Cairo one day after .3; al-Majid designated after .4; Caliph's gold ≥ 0.
 - Open points: can a landless noble family head be marshal? Does `start_war` work for him (he is a landless ruler)?
 
 ## Test log
