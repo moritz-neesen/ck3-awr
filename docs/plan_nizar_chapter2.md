@@ -149,7 +149,7 @@ regiments to the crusaders).
     regiment with one more slot. The modifier goes when the defector regiments are gone.
 - Protection tier of Nasir drops by one.
 - **Risk:** 20 % chance that Nasir notices: he has one loyal vassal arrested (event from 6).
-- Result after four bribes: Nasir has no Guard; Nizar has at most about 1000 horse archers for 1800 treasury
+- Result after four bribes: Nasir has no Guard; Nizar has 800–1200 horse archers (in one or two regiments) for 1800 treasury
   plus monthly upkeep – strong, but paid for.
 
 ## 8. Story window, chapter II
