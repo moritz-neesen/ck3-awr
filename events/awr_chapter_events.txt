@@ -312,6 +312,7 @@ awr_chapter.41 = {
 		character = root
 		animation = personality_bold
 	}
+	lower_right_portrait = scope:awr_nasir
 
 	immediate = {
 		character:awr_nasir_al_dawla ?= {
@@ -328,6 +329,11 @@ awr_chapter.41 = {
 
 	option = {
 		name = awr_chapter.41.a
+		# Kapitel II "Der Machtkampf": was jetzt möglich ist
+		if = {
+			limit = { exists = scope:awr_nasir }
+			custom_tooltip = awr_chapter.41.unlock_tt
+		}
 	}
 }
 

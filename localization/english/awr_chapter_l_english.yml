@@ -523,3 +523,6 @@
  awr_power_struggle_war_defeat_desc:0 "The attacker is defeated and thrown into the defender's dungeon."
  awr_power_struggle_war:0 "$awr_power_struggle_war_name$"
  awr_nasir_protects_supporter:0 "[recipient.GetShortUIName|U] is one of Nasir al-Dawla's own supporters"
+ awr_chapter.41.unlock_tt:0 "#bold Now available#!\n$BULLET_WITH_TAB$Scheme #V $awr_enlist_support$#!: an interaction on the vassals of the Caliph\n$BULLET_WITH_TAB$Decision #V $awr_oust_the_traitor_decision$#!\n$BULLET_WITH_TAB$Decision #V $awr_bribe_turkish_guard_decision$#!"
+ awr_oust_the_traitor_decision:0 "Oust the Traitor"
+ awr_bribe_turkish_guard_decision:0 "Bribe the Turkish Guard"

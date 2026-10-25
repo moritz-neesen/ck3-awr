@@ -523,3 +523,6 @@
  awr_power_struggle_war_defeat_desc:0 "Der Angreifer wird besiegt und in den Kerker des Verteidigers geworfen."
  awr_power_struggle_war:0 "$awr_power_struggle_war_name$"
  awr_nasir_protects_supporter:0 "[recipient.GetShortUIName|U] gehört zu Nasir al-Daulas eigenen Anhängern"
+ awr_chapter.41.unlock_tt:0 "#bold Jetzt möglich#!\n$BULLET_WITH_TAB$Plan #V $awr_enlist_support$#!: eine Interaktion mit den Vasallen des Kalifen\n$BULLET_WITH_TAB$Entscheidung #V $awr_oust_the_traitor_decision$#!\n$BULLET_WITH_TAB$Entscheidung #V $awr_bribe_turkish_guard_decision$#!"
+ awr_oust_the_traitor_decision:0 "Den Verräter stürzen"
+ awr_bribe_turkish_guard_decision:0 "Die türkische Garde bestechen"
