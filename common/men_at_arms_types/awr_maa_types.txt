@@ -1,7 +1,7 @@
 ﻿# Alle Wege führen nach Rom – eigene Waffenknechte
 # Türkische Garde Nasir al-Daulas (docs/plan_nizar_chapter2.md): Werte wie Vanillas horse_archers,
 # nicht rekrutierbar, ohne Kosten. Entsteht nur per Skript (create_maa_regiment, check_can_recruit = no).
-# Zählen/Finden: number_maa_regiments_of_type = { type = awr_turkish_guard … }, is_maa_type = awr_turkish_guard
+# Zählen/Finden: number_maa_regiments_of_type = { target = awr_turkish_guard … }, is_maa_type = awr_turkish_guard
 
 awr_turkish_guard = {
 	type = archer_cavalry
