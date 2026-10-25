@@ -19,7 +19,7 @@
  awr_fatimid_turkish_army:0 "Turkish Troops of Nasir al-Dawla"
  nick_awr_nasir_al_dawla:0 "Nasir al-Dawla"
  nick_awr_nasir_al_dawla_desc:0 "This character holds the honorific Nasir al-Dawla – Helper of the State – having either adopted it or had it bestowed upon them."
- awr_fatimid.3.vizier_tt:0 "Nasir al-Dawla rules as your regent, with the greatest power. You cannot remove him. 2,000 of his Turkish troops stay in Cairo with the siege engines."
+ awr_fatimid.3.vizier_tt:0 "Nasir al-Dawla rules as your regent, with the greatest power. You cannot remove him."
  awr_turkish_revolt_war_name:0 "Revolt of the Turkish Troops"
  awr_turkish_revolt_war:0 "$awr_turkish_revolt_war_name$"
  awr_turkish_revolt_war_victory_desc:0 "[defender.GetShortUIName|U] must give in to the troops' demands."
