@@ -615,10 +615,10 @@ awr_story_nizar_update_display_effect = {
 		limit = { has_variable = awr_palestine_held }
 		remove_variable = awr_palestine_held
 	}
-	# Kapitel I–II: der Kalif, solange es nicht Nizar selbst ist
+	# Kapitel II: der Kalif, solange es nicht Nizar selbst ist (Kapitel I: kein Porträt, er ist kein Ziel)
 	if = {
 		limit = {
-			var:awr_chapter <= 2
+			var:awr_chapter = 2
 			exists = title:k_egypt.holder
 			NOT = { title:k_egypt.holder = scope:awr_nizar_owner }
 		}
@@ -649,10 +649,10 @@ awr_story_nizar_update_display_effect = {
 		limit = { has_variable = awr_heir }
 		remove_variable = awr_heir
 	}
-	# Kapitel I–II: Nasir al-Dawla, solange er lebt
+	# Kapitel II: Nasir al-Dawla, solange er lebt (sein Tod ist ein Ziel)
 	if = {
 		limit = {
-			var:awr_chapter <= 2
+			var:awr_chapter = 2
 			character:awr_nasir_al_dawla ?= { is_alive = yes }
 		}
 		set_variable = { name = awr_nasir value = character:awr_nasir_al_dawla }

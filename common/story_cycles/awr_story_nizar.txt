@@ -6,9 +6,9 @@
 #   awr_goal_days    = Tage, die das Kapitelziel ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
 #   awr_hold_months  = Finale: Monate, die das Finale-Ziel ununterbrochen erfüllt ist (Ziel 120)
 #   awr_palestine_held, awr_palestine_total = Kapitel I: Grafschaften von d_palestine, die er selbst hält
-#   awr_caliph       = Kapitel I–II: Kalif (Inhaber von k_egypt), wenn nicht Nizar selbst
+#   awr_caliph       = Kapitel II: Kalif (Inhaber von k_egypt), wenn nicht Nizar selbst
 #   awr_heir         = Kapitel II: designierter Erbe (sonst Haupterbe) des Kalifen
-#   awr_nasir        = Kapitel I–II: Nasir al-Dawla, solange er lebt
+#   awr_nasir        = Kapitel II: Nasir al-Dawla, solange er lebt
 #   awr_arabia_held, awr_arabia_total, awr_arabia_pct = Kapitel III: De-jure-Grafschaften von e_arabia im Reich
 #   awr_seljuk       = Kapitel III: stärkster Seldschuke mit Großreich (Porträt)
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer

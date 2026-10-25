@@ -1,4 +1,8 @@
-﻿# Alle Wege führen nach Rom – Text je Kapitel für die Geschichten. Scope: Besitzer der Geschichte
+﻿# Alle Wege führen nach Rom – Texte der Kapitel-Geschichten. Scope: Besitzer der Geschichte
+# Aufbau jedes Kapiteltexts (Loc-Key awr_<figur>_chapter_<n>_info):
+#   Überschrift ($..._head$), ein Satz zum Ziel ($..._goal$), je Ziel eine Zeile ✔/⚠ (Awr...Line unten),
+#   optional Hinweise ($..._how$). Zahlen stehen nur im Zähler des Fensters, nicht in den Zeilen.
+#   Der Hinweis auf den Auto-Abschluss (60 Tage) steht im Tooltip der Kapitel-Entscheidung.
 # Nutzung: [Story.GetOwner.Custom('AwrAuroraChapterGoal')]
 
 AwrAuroraChapterGoal = {
@@ -31,24 +35,9 @@ AwrAuroraChapterGoal = {
 
 AwrMathildeChapterGoal = {
 	type = character
-	# Kapitel I: mit Status zum Haupterben (Warnung, wenn nicht aus der eigenen Dynastie)
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 1 }
-			awr_mathilde_chapter_1_goal_trigger = yes
-		}
-		localization_key = awr_mathilde_chapter_1_info_ok
-	}
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 1 }
-			NOT = { exists = primary_heir }
-		}
-		localization_key = awr_mathilde_chapter_1_info_no_heir
-	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 1 } }
-		localization_key = awr_mathilde_chapter_1_info_warn
+		localization_key = awr_mathilde_chapter_1_info
 	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_mathilde CHAPTER = 2 } }
@@ -68,75 +57,20 @@ AwrMathildeChapterGoal = {
 	}
 }
 
-
 AwrNikephorosChapterGoal = {
 	type = character
-	# Kapitel I: Status zur Familie
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 1 }
-			awr_nikephoros_chapter_1_goal_trigger = yes
-		}
-		localization_key = awr_nikephoros_chapter_1_info_ok
-	}
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 1 }
-			awr_nikephoros_house_power_enough_trigger = yes
-		}
-		localization_key = awr_nikephoros_chapter_1_info_top5
-	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 1 } }
-		localization_key = awr_nikephoros_chapter_1_info_low
-	}
-	# Kapitel II: Status
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 2 }
-			awr_nikephoros_chapter_2_goal_trigger = yes
-		}
-		localization_key = awr_nikephoros_chapter_2_info_done
-	}
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 2 }
-			awr_house_is_powerful_trigger = yes
-		}
-		localization_key = awr_nikephoros_chapter_2_info_powerful
+		localization_key = awr_nikephoros_chapter_1_info
 	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 2 } }
-		localization_key = awr_nikephoros_chapter_2_info_weak
-	}
-	# Kapitel III: Status beider Ziele
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 3 }
-			awr_seljuk_empire_gone_trigger = yes
-			awr_theodosian_restored_trigger = yes
-		}
-		localization_key = awr_nikephoros_chapter_3_info_done
-	}
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 3 }
-			awr_seljuk_empire_gone_trigger = yes
-		}
-		localization_key = awr_nikephoros_chapter_3_info_seljuk
-	}
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 3 }
-			awr_theodosian_restored_trigger = yes
-		}
-		localization_key = awr_nikephoros_chapter_3_info_theo
+		localization_key = awr_nikephoros_chapter_2_info
 	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 3 } }
-		localization_key = awr_nikephoros_chapter_3_info_none
+		localization_key = awr_nikephoros_chapter_3_info
 	}
-	# Finale
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_nikephoros CHAPTER = 4 } }
 		localization_key = awr_nikephoros_chapter_4_info
@@ -149,69 +83,22 @@ AwrNikephorosChapterGoal = {
 
 AwrOttoChapterGoal = {
 	type = character
-	# Kapitel I: Haupterbe
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 1 }
-			awr_otto_chapter_1_goal_trigger = yes
-		}
-		localization_key = awr_otto_chapter_1_info_ok
-	}
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 1 }
-			NOT = { exists = primary_heir }
-		}
-		localization_key = awr_otto_chapter_1_info_no_heir
-	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 1 } }
-		localization_key = awr_otto_chapter_1_info_warn
-	}
-	# Kapitel II: Kurstimme
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 2 }
-			awr_is_prince_elector_trigger = yes
-		}
-		localization_key = awr_otto_chapter_2_info_done
+		localization_key = awr_otto_chapter_1_info
 	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 2 } }
-		localization_key = awr_otto_chapter_2_info_no
-	}
-	# Kapitel III: Kaiser / designierter Nachfolger
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 3 }
-			has_title = title:e_hre
-		}
-		localization_key = awr_otto_chapter_3_info_done
-	}
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 3 }
-			title:e_hre.holder.primary_heir ?= this
-		}
-		localization_key = awr_otto_chapter_3_info_heir
+		localization_key = awr_otto_chapter_2_info
 	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 3 } }
-		localization_key = awr_otto_chapter_3_info_no
-	}
-	# Kapitel IV: Papst
-	text = {
-		trigger = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 4 }
-			awr_pope_puppet_trigger = yes
-		}
-		localization_key = awr_otto_chapter_4_info_done
+		localization_key = awr_otto_chapter_3_info
 	}
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 4 } }
-		localization_key = awr_otto_chapter_4_info_no
+		localization_key = awr_otto_chapter_4_info
 	}
-	# Finale
 	text = {
 		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_otto CHAPTER = 5 } }
 		localization_key = awr_otto_chapter_5_info
@@ -222,8 +109,6 @@ AwrOttoChapterGoal = {
 	}
 }
 
-# ===== Nizar =====
-# Kapiteltext je Kapitel; die Zeilen mit ✔/⚠ je Ziel kommen aus den Line-Einträgen darunter.
 AwrNizarChapterGoal = {
 	type = character
 	text = {
@@ -248,10 +133,388 @@ AwrNizarChapterGoal = {
 	}
 }
 
+# ===== Gemeinsame Zeilen =====
+
+AwrLineRome = {
+	type = character
+	text = {
+		trigger = {
+			awr_holds_rome_trigger = yes
+		}
+		localization_key = awr_line_rome_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_line_rome_no
+	}
+}
+
+AwrLineNaples = {
+	type = character
+	text = {
+		trigger = {
+			awr_holds_naples_trigger = yes
+		}
+		localization_key = awr_line_naples_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_line_naples_no
+	}
+}
+
+AwrLineRomanEmperor = {
+	type = character
+	text = {
+		trigger = {
+			has_title = title:h_roman_empire
+		}
+		localization_key = awr_line_roman_emperor_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_line_roman_emperor_no
+	}
+}
+
+AwrLineDarAlIslam = {
+	type = character
+	text = {
+		trigger = {
+			has_title = title:h_dar_al_islam
+		}
+		localization_key = awr_line_dar_al_islam_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_line_dar_al_islam_no
+	}
+}
+
+AwrLinePope = {
+	type = character
+	text = {
+		trigger = {
+			awr_pope_puppet_trigger = yes
+		}
+		localization_key = awr_line_pope_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_line_pope_no
+	}
+}
+
+AwrLineSeljuk = {
+	type = character
+	text = {
+		trigger = {
+			awr_seljuk_empire_gone_trigger = yes
+		}
+		localization_key = awr_line_seljuk_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_line_seljuk_no
+	}
+}
+
+# ===== Aurora =====
+
+AwrAuroraPoiLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_aurora_chapter_1_goal_trigger = yes
+		}
+		localization_key = awr_aurora_line_poi_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_poi_no
+	}
+}
+
+AwrAuroraArmyLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_aurora_chapter_2_goal_trigger = yes
+		}
+		localization_key = awr_aurora_line_army_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_army_no
+	}
+}
+
+AwrAuroraConquerorLine = {
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				story_type = awr_story_aurora
+				any_in_list = {
+					variable = awr_owners
+					has_character_flag = had_laamp_conq_decision
+				}
+			}
+		}
+		localization_key = awr_aurora_line_conqueror_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_conqueror_no
+	}
+}
+
+AwrAuroraSteppeLine = {
+	type = character
+	text = {
+		trigger = {
+			any_held_title = {
+				OR = {
+					tier = tier_kingdom
+					tier = tier_empire
+					tier = tier_hegemony
+				}
+				is_landless_type_title = no
+				title_capital_county.title_province ?= { geographical_region = world_steppe }
+			}
+		}
+		localization_key = awr_aurora_line_steppe_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_steppe_no
+	}
+}
+
+AwrAuroraKhanLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_aurora_chapter_4_goal_trigger = yes
+		}
+		localization_key = awr_aurora_line_khan_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_khan_no
+	}
+}
+
+AwrAuroraGokLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_story_line_did_trigger = { TYPE = awr_story_aurora GLOBAL = awr_gok_reformed }
+		}
+		localization_key = awr_aurora_line_gok_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_gok_no
+	}
+}
+
+# ===== Mathilde =====
+
+AwrMathildeHeirLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_mathilde_chapter_1_goal_trigger = yes
+		}
+		localization_key = awr_mathilde_line_heir_ok
+	}
+	text = {
+		trigger = {
+			NOT = { exists = primary_heir }
+		}
+		localization_key = awr_mathilde_line_heir_none
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_mathilde_line_heir_no
+	}
+}
+
+AwrMathildeItalyLine = {
+	type = character
+	text = {
+		trigger = {
+			has_title = title:e_italy
+		}
+		localization_key = awr_mathilde_line_italy_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_mathilde_line_italy_no
+	}
+}
+
+AwrMathildeUnifyLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_story_line_did_trigger = { TYPE = awr_story_mathilde GLOBAL = flag_unified_italian_empire }
+		}
+		localization_key = awr_mathilde_line_unify_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_mathilde_line_unify_no
+	}
+}
+
+# ===== Nikephoros =====
+
+AwrNikephorosPowerfulLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_house_is_powerful_trigger = yes
+		}
+		localization_key = awr_nikephoros_line_powerful_ok
+	}
+	text = {
+		trigger = {
+			awr_nikephoros_house_power_enough_trigger = yes
+		}
+		localization_key = awr_nikephoros_line_powerful_top5
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nikephoros_line_powerful_low
+	}
+}
+
+AwrNikephorosTimeLine = {
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				story_type = awr_story_nikephoros
+				has_variable = awr_powerful_months
+				var:awr_powerful_months >= 36
+			}
+		}
+		localization_key = awr_nikephoros_line_time_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nikephoros_line_time_no
+	}
+}
+
+AwrNikephorosPurpleLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_nikephoros_chapter_2_goal_trigger = yes
+		}
+		localization_key = awr_nikephoros_line_purple_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nikephoros_line_purple_no
+	}
+}
+
+AwrNikephorosRoadsLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_house_is_powerful_trigger = yes
+		}
+		localization_key = awr_nikephoros_line_roads_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nikephoros_line_roads_no
+	}
+}
+
+AwrNikephorosTheoLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_theodosian_restored_trigger = yes
+		}
+		localization_key = awr_nikephoros_line_theo_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_nikephoros_line_theo_no
+	}
+}
+
+# ===== Otto =====
+
+AwrOttoHeirLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_otto_chapter_1_goal_trigger = yes
+		}
+		localization_key = awr_otto_line_heir_ok
+	}
+	text = {
+		trigger = {
+			NOT = { exists = primary_heir }
+		}
+		localization_key = awr_otto_line_heir_none
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_otto_line_heir_no
+	}
+}
+
+AwrOttoElectorLine = {
+	type = character
+	text = {
+		trigger = {
+			awr_is_prince_elector_trigger = yes
+		}
+		localization_key = awr_otto_line_elector_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_otto_line_elector_no
+	}
+}
+
+AwrOttoCrownLine = {
+	type = character
+	text = {
+		trigger = {
+			has_title = title:e_hre
+		}
+		localization_key = awr_otto_line_crown_ok
+	}
+	text = {
+		trigger = {
+			title:e_hre.holder.primary_heir ?= this
+		}
+		localization_key = awr_otto_line_crown_heir
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_otto_line_crown_no
+	}
+}
+
+# ===== Nizar =====
+
 AwrNizarFamineLine = {
 	type = character
 	text = {
-		trigger = { awr_nizar_famine_over_trigger = yes }
+		trigger = {
+			awr_nizar_famine_over_trigger = yes
+		}
 		localization_key = awr_nizar_line_famine_ok
 	}
 	text = {
@@ -263,7 +526,9 @@ AwrNizarFamineLine = {
 AwrNizarInfluenceLine = {
 	type = character
 	text = {
-		trigger = { awr_nizar_influence_trigger = yes }
+		trigger = {
+			awr_nizar_influence_trigger = yes
+		}
 		localization_key = awr_nizar_line_influence_ok
 	}
 	text = {
@@ -275,7 +540,9 @@ AwrNizarInfluenceLine = {
 AwrNizarPalestineLine = {
 	type = character
 	text = {
-		trigger = { awr_nizar_palestine_trigger = yes }
+		trigger = {
+			awr_nizar_palestine_trigger = yes
+		}
 		localization_key = awr_nizar_line_palestine_ok
 	}
 	text = {
@@ -287,7 +554,9 @@ AwrNizarPalestineLine = {
 AwrNizarCaliphLine = {
 	type = character
 	text = {
-		trigger = { awr_nizar_is_caliph_trigger = yes }
+		trigger = {
+			awr_nizar_is_caliph_trigger = yes
+		}
 		localization_key = awr_nizar_line_caliph_ok
 	}
 	text = {
@@ -299,7 +568,9 @@ AwrNizarCaliphLine = {
 AwrNizarRegencyLine = {
 	type = character
 	text = {
-		trigger = { awr_nizar_no_regency_trigger = yes }
+		trigger = {
+			awr_nizar_no_regency_trigger = yes
+		}
 		localization_key = awr_nizar_line_regency_ok
 	}
 	text = {
@@ -311,7 +582,9 @@ AwrNizarRegencyLine = {
 AwrNizarNasirLine = {
 	type = character
 	text = {
-		trigger = { awr_nasir_dead_trigger = yes }
+		trigger = {
+			awr_nasir_dead_trigger = yes
+		}
 		localization_key = awr_nizar_line_nasir_ok
 	}
 	text = {
@@ -323,7 +596,9 @@ AwrNizarNasirLine = {
 AwrNizarArabiaLine = {
 	type = character
 	text = {
-		trigger = { awr_nizar_arabia_trigger = yes }
+		trigger = {
+			awr_nizar_arabia_trigger = yes
+		}
 		localization_key = awr_nizar_line_arabia_ok
 	}
 	text = {
@@ -335,24 +610,14 @@ AwrNizarArabiaLine = {
 AwrNizarBaghdadLine = {
 	type = character
 	text = {
-		trigger = { awr_nizar_baghdad_trigger = yes }
+		trigger = {
+			awr_nizar_baghdad_trigger = yes
+		}
 		localization_key = awr_nizar_line_baghdad_ok
 	}
 	text = {
 		fallback = yes
 		localization_key = awr_nizar_line_baghdad_no
-	}
-}
-
-AwrNizarSeljukLine = {
-	type = character
-	text = {
-		trigger = { awr_seljuk_empire_gone_trigger = yes }
-		localization_key = awr_nizar_line_seljuk_ok
-	}
-	text = {
-		fallback = yes
-		localization_key = awr_nizar_line_seljuk_no
 	}
 }
 
