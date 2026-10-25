@@ -320,7 +320,7 @@
 
  # Nizar, Kapitel I
  awr_nizar_chapter_1_head:0 "#T Kapitel I · Chaos im Kalifat#!"
- awr_nizar_chapter_1_text:0 "Das Kalifat steht am Abgrund. Bevor ich nach Kairo blicke, muss Jerusalem fest in meiner Hand sein.\n\n#bold Ziele#!\n$BULLET_WITH_TAB$Die große Not in Ägypten ist vorbei. #weak Ihr könnt die Hilfe für das Land mitbezahlen.#!\n$BULLET_WITH_TAB$Eure [influence_level|E] ist mindestens [GetModifier('influence_level_3').GetNameWithTooltip|L].\n$BULLET_WITH_TAB$Ihr haltet selbst jede [Concept('county','Grafschaft')|E] von #V [GetTitleByKey('d_palestine').GetName]#!."
+ awr_nizar_chapter_1_text:0 "Hunger lähmt Ägypten, türkische Söldner schmieden am Hof Ränke, und meine Großmutter lenkt das Reich, während mein Vater tatenlos zusieht. Das Kalifat steht am Abgrund. Doch Chaos, sagen manche, ist eine Leiter …\n\n#bold Ziele#!\n$BULLET_WITH_TAB$Die große Not in Ägypten ist vorbei. #weak Ihr könnt die Hilfe für das Land mitbezahlen.#!\n$BULLET_WITH_TAB$Eure [influence_level|E] ist mindestens [GetModifier('influence_level_3').GetNameWithTooltip|L].\n$BULLET_WITH_TAB$Ihr haltet selbst jede [Concept('county','Grafschaft')|E] von #V [GetTitleByKey('d_palestine').GetName]#!."
  awr_nizar_chapter_1_info:0 "$awr_nizar_chapter_1_head$\n[Story.GetOwner.Custom('AwrNizarFamineLine')]\n[Story.GetOwner.Custom('AwrNizarInfluenceLine')]\n[Story.GetOwner.Custom('AwrNizarPalestineLine')]\n\n$awr_nizar_chapter_1_text$"
  awr_nizar_line_famine_ok:0 "@check_icon! #P Die große Not ist vorbei.#!"
  awr_nizar_line_famine_no:0 "@warning_icon! #X Die große Not hält Ägypten im Griff.#!"
