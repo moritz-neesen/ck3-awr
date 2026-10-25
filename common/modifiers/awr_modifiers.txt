@@ -14,3 +14,34 @@ awr_digging_for_dirt_modifier = {
 	hostile_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
 }
 
+# ===== Nasir al-Dawla (docs/plan_nizar_chapter2.md) =====
+# Ab Spielstart: Sold für die Belagerungsgeräte und eigenes Geld
+awr_turkish_commander_modifier = {
+	icon = martial_positive
+	monthly_income = 10
+}
+# Als Regent: nur Hinweis (Macht fest bei 90, siehe awr_nasir_regency_clamp_effect)
+awr_entrenched_regent_modifier = {
+	icon = intrigue_positive
+}
+# Schutz durch die Garde, je nach Zahl der Garde-Regimenter (awr_nasir_update_guard_protection_effect)
+awr_guard_protection_4_modifier = {
+	icon = prowess_positive
+	enemy_hostile_scheme_success_chance_add = -20
+	enemy_hostile_scheme_success_chance_max_add = -40
+}
+awr_guard_protection_3_modifier = {
+	icon = prowess_positive
+	enemy_hostile_scheme_success_chance_add = -15
+	enemy_hostile_scheme_success_chance_max_add = -30
+}
+awr_guard_protection_2_modifier = {
+	icon = prowess_positive
+	enemy_hostile_scheme_success_chance_add = -10
+	enemy_hostile_scheme_success_chance_max_add = -20
+}
+awr_guard_protection_1_modifier = {
+	icon = prowess_positive
+	enemy_hostile_scheme_success_chance_add = -5
+	enemy_hostile_scheme_success_chance_max_add = -10
+}

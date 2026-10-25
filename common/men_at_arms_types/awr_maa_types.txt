@@ -1,0 +1,39 @@
+﻿# Alle Wege führen nach Rom – eigene Waffenknechte
+# Türkische Garde Nasir al-Daulas (docs/plan_nizar_chapter2.md): Werte wie Vanillas horse_archers,
+# nicht rekrutierbar, ohne Kosten. Entsteht nur per Skript (create_maa_regiment, check_can_recruit = no).
+# Zählen/Finden: number_maa_regiments_of_type = { type = awr_turkish_guard … }, is_maa_type = awr_turkish_guard
+
+awr_turkish_guard = {
+	type = archer_cavalry
+
+	damage = 36
+	toughness = 18
+	pursuit = 40
+	screen = 30
+
+	terrain_bonus = {
+		steppe = { damage = 45 }
+		plains = { damage = 20 }
+		drylands = { damage = 20 }
+		jungle = { damage = -20 pursuit = -20 }
+		wetlands = { damage = -30 pursuit = -30 }
+		mountains = { damage = -30 pursuit = -30 }
+		desert_mountains = { damage = -30 pursuit = -30 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+	}
+
+	can_recruit = { always = no }
+
+	buy_cost = { gold = 0 }
+	low_maintenance_cost = { gold = 0 }
+	high_maintenance_cost = { gold = 0 }
+	provision_cost = 7 # wie Vanillas @provisions_cost_cavalry_cheap
+
+	stack = 100
+	ai_quality = { value = 140 }
+	icon = horse_archers
+}

@@ -41,24 +41,16 @@ awr_fatimid.1 = {
 		}
 		if = {
 			limit = { exists = scope:awr_fatimid_war }
-			# 3000 Mann: türkische Reiter und Fußtruppen, nur für diesen Krieg
+			# Seine Garde (2000 Mann, 50 Tribocke) hebt er selbst aus; dazu 1000 Mann nur für diesen Krieg
 			spawn_army = {
 				name = awr_fatimid_turkish_army
 				men_at_arms = {
 					type = horse_archers
-					stacks = 15 # 1500
-				}
-				men_at_arms = {
-					type = armored_horsemen
-					stacks = 10 # 500
+					stacks = 5 # 500
 				}
 				men_at_arms = {
 					type = mubarizun
-					stacks = 10 # 1000
-				}
-				men_at_arms = { # Belagerung Kairos
-					type = trebuchet
-					stacks = 5 # 50 (Vanilla: 10 je Stack)
+					stacks = 5 # 500
 				}
 				location = title:c_cairo.title_province # direkt in Kairo
 				origin = title:c_cairo.title_province
@@ -223,33 +215,6 @@ awr_fatimid.5 = {
 		# Gefestigte Regentschaft (regency). Eine bestehende Diarchie (Rasads Regentschaft oder ein KI-Wesir)
 		# wird umgewandelt statt beendet: Beenden löst die Vanilla-Nachfolge aus (Test 2: Nizar wurde Regent).
 		awr_nasir_make_regent_effect = yes # Scope: Kalif; braucht scope:awr_nasir
-		# Die Türken bleiben: 2000 Mann und die Belagerungsgeräte als eigenes Heer Nasirs in Kairo.
-		# Ohne war = … löst sich das Heer nach dem Krieg nicht auf; es endet mit Nasirs Tod (inheritable = no).
-		scope:awr_nasir = {
-			spawn_army = {
-				name = awr_fatimid_turkish_garrison
-				men_at_arms = {
-					type = horse_archers
-					stacks = 10 # 1000
-				}
-				men_at_arms = {
-					type = armored_horsemen
-					stacks = 6 # 300
-				}
-				men_at_arms = {
-					type = mubarizun
-					stacks = 7 # 700
-				}
-				men_at_arms = {
-					type = trebuchet
-					stacks = 5 # 50
-				}
-				location = title:c_cairo.title_province
-				origin = title:c_cairo.title_province
-				uses_supply = no
-				inheritable = no
-			}
-		}
 		# Die Hungersnot geht in die Linderung über (Großprojekt)
 		global_var:awr_famine_situation ?= {
 			if = {

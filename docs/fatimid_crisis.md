@@ -28,12 +28,11 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 4. **`awr_fatimid.3` (Caliph, one option):** white peace, always −200 gold (to Nasir)
    and −200 treasury, also into debt, prestige loss. Nizar gets `.11`.
    One day later, **`.5`** (hidden, after the war has ended – a diarch at war with his liege is invalid):
-   entrenched regency (`regency`) with Nasir as diarch, swing 100 (from 80 he cannot be removed, from 95 he may try to
+   entrenched regency (`regency`) with Nasir as diarch, swing 90 (fixed, see docs/plan_nizar_chapter2.md) (from 80 he cannot be removed, from 95 he may try to
    overthrow the Caliph, `regents_can_try_to_overthrow_present_lieges`). Not a vizierate: viziers may hold at most a
    barony, Nasir holds a duchy-rank noble family title. An existing diarchy is converted (`set_diarchy_type`), not ended.
    Only then Rasad goes to the court of Baghdad (leaving earlier makes her an invalid diarch → vanilla regent succession).
-   The war army (bound to the war) disbands; `.5` spawns a lasting army for Nasir in Cairo: "Turkish Guard", 2000 men
-   (10 horse archers, 6 armored horsemen, 7 mubarizun stacks) + 5 trebuchet stacks, no `war`, `inheritable = no`, `uses_supply = no`.
+   Nasir keeps his Turkish Guard (men-at-arms since game start); only the extra war army (1000) disbands.
    The regency setup is the scripted effect `awr_nasir_make_regent_effect` (sets `global_var:awr_nasir_regent`).
 6. **Change of Caliph (inheritance, war, Nizar):** `on_title_gain` for `k_egypt` → one day later `awr_fatimid.6`
    ("The Regent Remains", new Caliph): Nasir becomes his courtier and entrenched regent again (power 100), as long as
@@ -41,10 +40,18 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
 5. **3–5 weeks later, `awr_fatimid.4` (Caliph, one option):** `set_designated_heir` al-Majid (3098). Nizar gets `.12`
    (stress, −30 opinion of al-Majid).
 
+## Nasir's Turkish Guard (since 2026-10-25)
+- Game start (`awr_nasir_create_guard_effect`): 4 regiments `awr_turkish_guard` (own MAA type, horse archer values,
+  no cost, not recruitable) × 5 stacks = 2000, plus 5 stacks of trebuchets; modifier "Master of the Turks" (+10 gold/month).
+- Protection tiers `awr_guard_protection_1..4_modifier` by number of Guard regiments.
+- First revolt: he raises the Guard himself; the war-bound spawned army is only 1000 (500 horse archers, 500 mubarizun).
+- As regent: power fixed at 90 (`awr_nasir_regency_clamp_effect`, called from the zz copy of
+  `update_diarchy_swing_with_perspective_effect` and quarterly); modifier "Entrenched Regent".
+
 ## Test (console)
 - `run awr_fatimid_revolt.txt` – start the revolt now; `run awr_fatimid_vizier.txt` – event .3; `run awr_fatimid_heir.txt` – event .4.
 - Check: Nasir exists in Cairo with title "Nasir al-Daula", noble family, marshal; no war errors in `error.log`;
-  army of 3000 and 50 trebuchets in Cairo; regent (power 100) and the Turkish Guard (2000 + 50 trebuchets) in Cairo one day after .3; al-Majid designated after .4; Caliph's gold ≥ 0.
+  army of 3000 and 50 trebuchets in Cairo; regent (power 90) one day after .3; al-Majid designated after .4; Caliph's gold ≥ 0.
 - Open points: can a landless noble family head be marshal? Does `start_war` work for him (he is a landless ruler)?
 
 ## Test log

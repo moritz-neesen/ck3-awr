@@ -1,0 +1,245 @@
+﻿# Alle Wege führen nach Rom – Überschreibung (LIOS) eines Vanilla-Effekts
+# Quelle: game/common/scripted_effects/00_diarchy_scripted_effects.txt (CK3 1.20.1.1), unverändert bis auf die Zeile "# AWR".
+# Grund: Nasir al-Daulas Macht als Regent bleibt bei 90 (docs/plan_nizar_chapter2.md). Fast alle Machtänderungen
+# (Waage schwingen, abgelehnte Entlassung, Ereignisse) laufen durch diesen Effekt.
+
+update_diarchy_swing_with_perspective_effect = {
+	$LIEGE$ = {
+		# Sort the effect.
+		hidden_effect = {
+			change_diarchy_swing = $SWING$
+			awr_nasir_regency_clamp_effect = yes # AWR: Nasir al-Dawla bleibt bei 90
+		}
+		# Grab $LIEGE$'s scope for loc.
+		## We save a weirdy scope name so we don't accidentally overwrite common scopes.
+		save_scope_as = liege_loc
+	}
+	# Right, now flick out the correct tooltips.
+	## We can't easily access a number that doesn't yet exist as a variable within a custom tooltip, so this is gon' get _real_ gross and I'm sorry you have to watch it happen.
+	## We also don't contain this in the above $LIEGE$ block because otherwise unusual (but valid) uses of the effect cause asserts.
+	## Is the diarch gaining?
+	if = {
+		limit = { $SWING$ >= 1 }
+		## Miniscule swing.
+		if = {
+			limit = { $SWING$ = miniscule_sop_swing_diarch_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.miniscule_sop_swing_diarch_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.miniscule_sop_swing_diarch_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.miniscule_sop_swing_diarch_gain.tt }
+			}
+		}
+		## Minor swing.
+		else_if = {
+			limit = { $SWING$ = minor_sop_swing_diarch_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.minor_sop_swing_diarch_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.minor_sop_swing_diarch_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.minor_sop_swing_diarch_gain.tt }
+			}
+		}
+		## Medium swing.
+		else_if = {
+			limit = { $SWING$ = medium_sop_swing_diarch_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.medium_sop_swing_diarch_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.medium_sop_swing_diarch_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.medium_sop_swing_diarch_gain.tt }
+			}
+		}
+		## Major swing.
+		else_if = {
+			limit = { $SWING$ = major_sop_swing_diarch_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.major_sop_swing_diarch_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.major_sop_swing_diarch_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.major_sop_swing_diarch_gain.tt }
+			}
+		}
+		## Massive swing.
+		else_if = {
+			limit = { $SWING$ = massive_sop_swing_diarch_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.massive_sop_swing_diarch_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.massive_sop_swing_diarch_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.massive_sop_swing_diarch_gain.tt }
+			}
+		}
+		## Monumental swing.
+		else_if = {
+			limit = { $SWING$ = monumental_sop_swing_diarch_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.monumental_sop_swing_diarch_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.monumental_sop_swing_diarch_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.monumental_sop_swing_diarch_gain.tt }
+			}
+		}
+	}
+	## Is the liege gaining?
+	else_if = {
+		limit = { $SWING$ <= -1 }
+		## Miniscule swing.
+		if = {
+			limit = { $SWING$ = miniscule_sop_swing_liege_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.miniscule_sop_swing_liege_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.miniscule_sop_swing_liege_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.miniscule_sop_swing_liege_gain.tt }
+			}
+		}
+		## Minor swing.
+		else_if = {
+			limit = { $SWING$ = minor_sop_swing_liege_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.minor_sop_swing_liege_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.minor_sop_swing_liege_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.minor_sop_swing_liege_gain.tt }
+			}
+		}
+		## Medium swing.
+		else_if = {
+			limit = { $SWING$ = medium_sop_swing_liege_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.medium_sop_swing_liege_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.medium_sop_swing_liege_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.medium_sop_swing_liege_gain.tt }
+			}
+		}
+		## Major swing.
+		else_if = {
+			limit = { $SWING$ = major_sop_swing_liege_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.major_sop_swing_liege_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.major_sop_swing_liege_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.major_sop_swing_liege_gain.tt }
+			}
+		}
+		## Massive swing.
+		else_if = {
+			limit = { $SWING$ = massive_sop_swing_liege_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.massive_sop_swing_liege_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.massive_sop_swing_liege_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.massive_sop_swing_liege_gain.tt }
+			}
+		}
+		## Monumental swing.
+		else_if = {
+			limit = { $SWING$ = monumental_sop_swing_liege_gain }
+			# For the liege.
+			if = {
+				limit = { this = $LIEGE$ }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.liege_perspective.monumental_sop_swing_liege_gain.tt }
+			}
+			# For the diarch.
+			else_if = {
+				limit = { this = $LIEGE$.diarch }
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.diarch_perspective.monumental_sop_swing_liege_gain.tt }
+			}
+			# For everyone else.
+			else = {
+				$LIEGE$ = { custom_tooltip = update_diarchy_swing_with_perspective_effect.neutral_perspective.monumental_sop_swing_liege_gain.tt }
+			}
+		}
+	}
+	## No gain not accounted for: you should never be swinging by 0.
+}

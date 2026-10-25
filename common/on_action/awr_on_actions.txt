@@ -225,3 +225,13 @@ awr_fatimid_regent_stays = {
 		}
 	}
 }
+
+# Nasir al-Dawla als Regent: Macht vierteljährlich zurück auf 90 (Abdrift, direkte change_diarchy_swing-Aufrufe)
+quarterly_playable_pulse = {
+	on_actions = { awr_nasir_regency_clamp }
+}
+
+awr_nasir_regency_clamp = {
+	trigger = { diarch ?= character:awr_nasir_al_dawla }
+	effect = { awr_nasir_regency_clamp_effect = yes }
+}

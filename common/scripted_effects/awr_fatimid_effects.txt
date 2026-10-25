@@ -90,6 +90,8 @@ awr_fatimid_crisis_setup_effect = {
 							target = scope:awr_nasir
 						}
 					}
+					# Türkische Garde (eigene Waffenknechte, ohne Kosten) und Belagerungsgeräte; Sold über den Modifikator
+					awr_nasir_create_guard_effect = yes
 					# Der Aufstand kommt, wenn die Schatzkammer leer ist (awr_famine_impact_monthly_effect)
 				}
 			}
@@ -114,6 +116,78 @@ awr_nasir_make_regent_effect = {
 		try_start_diarchy = regency
 	}
 	set_diarch = scope:awr_nasir
-	set_diarchy_swing = 100 # Höchste Macht: ab 80 nicht absetzbar, ab 95 Umsturzversuch möglich
+	set_diarchy_swing = 90 # Fest bei 90: ab 80 nicht absetzbar, unter 95 kein Vanilla-Umsturz (awr_nasir_regency_clamp_effect)
 	set_global_variable = { name = awr_nasir_regent value = yes }
+	scope:awr_nasir = {
+		if = {
+			limit = { NOT = { has_character_modifier = awr_entrenched_regent_modifier } }
+			add_character_modifier = awr_entrenched_regent_modifier
+		}
+	}
+}
+
+# Türkische Garde Nasirs: 4 Regimenter je 500 Mann (eigener Typ, ohne Kosten) und 50 Tribocke.
+# Scope: Nasir. Einmal zum Spielstart (awr_fatimid_crisis_setup_effect).
+awr_nasir_create_guard_effect = {
+	if = {
+		limit = { NOT = { has_variable = awr_guard_created } }
+		set_variable = { name = awr_guard_created value = yes }
+		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
+		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
+		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
+		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
+		create_maa_regiment = { type = trebuchet check_can_recruit = no size = 5 }
+		add_character_modifier = awr_turkish_commander_modifier
+	}
+	awr_nasir_update_guard_protection_effect = yes
+}
+
+# Schutzstufe nach Zahl der Garde-Regimenter (4/3/2/1/0). Scope: Nasir. Nach jeder Änderung der Garde aufrufen.
+awr_nasir_update_guard_protection_effect = {
+	if = {
+		limit = { has_character_modifier = awr_guard_protection_4_modifier }
+		remove_character_modifier = awr_guard_protection_4_modifier
+	}
+	if = {
+		limit = { has_character_modifier = awr_guard_protection_3_modifier }
+		remove_character_modifier = awr_guard_protection_3_modifier
+	}
+	if = {
+		limit = { has_character_modifier = awr_guard_protection_2_modifier }
+		remove_character_modifier = awr_guard_protection_2_modifier
+	}
+	if = {
+		limit = { has_character_modifier = awr_guard_protection_1_modifier }
+		remove_character_modifier = awr_guard_protection_1_modifier
+	}
+	if = {
+		limit = { number_maa_regiments_of_type = { type = awr_turkish_guard value >= 4 } }
+		add_character_modifier = awr_guard_protection_4_modifier
+	}
+	else_if = {
+		limit = { number_maa_regiments_of_type = { type = awr_turkish_guard value >= 3 } }
+		add_character_modifier = awr_guard_protection_3_modifier
+	}
+	else_if = {
+		limit = { number_maa_regiments_of_type = { type = awr_turkish_guard value >= 2 } }
+		add_character_modifier = awr_guard_protection_2_modifier
+	}
+	else_if = {
+		limit = { number_maa_regiments_of_type = { type = awr_turkish_guard value >= 1 } }
+		add_character_modifier = awr_guard_protection_1_modifier
+	}
+}
+
+# Nasirs Macht als Regent bleibt bei 90. Scope: der Lehnsherr (Herrscher mit Diarchie).
+# Aufruf: zz_awr_diarchy_scripted_effects.txt (nach jeder Machtänderung) und vierteljährlich (awr_on_actions.txt).
+awr_nasir_regency_clamp_effect = {
+	if = {
+		limit = {
+			has_active_diarchy = yes
+			diarch ?= character:awr_nasir_al_dawla
+			has_diarchy_type = regency
+			NOT = { diarchy_swing = 90 }
+		}
+		set_diarchy_swing = 90
+	}
 }
