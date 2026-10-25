@@ -38,8 +38,8 @@ at court). This also completes the goal "Nizar is Caliph".
 
 ### 2.2 Modifier "Entrenched Regent" (visible on Nasir)
 - Description: *"Cannot be removed by normal means."* Same text in the tooltip of `awr_fatimid.3` / `.6`.
-- `monthly_income = 2`: covers the upkeep of the trebuchets (vanilla 0.13 gold per stack per month,
-  ×3 when raised; 5 stacks ≈ 0.65 / 1.95 gold).
+- `monthly_income = 10` (decided): covers the trebuchets (vanilla 0.13 gold per stack per month, ×3 when raised;
+  5 stacks ≈ 0.65 / 1.95 gold) and gives him money of his own for bribes and gifts.
 
 ### 2.3 Protection of the Guard (murder, abduction)
 Tier modifiers by the number of Guard regiments left (swapped by the bribe decision):
@@ -63,12 +63,15 @@ regiments to the crusaders).
 
 - **Own MAA type `awr_turkish_guard`:** copy of the horse archers (stack 100), name "Turkish Guard",
   `can_recruit = no`, **no upkeep**.
-- **Nasir at the start of the regency (`.5`):** 4 regiments × 5 stacks = **2000 men**, plus trebuchets
-  (5 stacks = 50, vanilla type, paid by the income modifier).
-- Replaces the current spawned "Turkish Guard" army in Cairo. In peace the Guard is not visible on the map;
+- **Nasir at game start** (decided; `awr_fatimid_crisis_setup_effect`): 4 regiments × 5 stacks = **2000 men**,
+  plus trebuchets (5 stacks = 50, vanilla type, paid by the income modifier). With this army he counts as a
+  powerful vassal from the start.
+- **First revolt (famine, chapter I):** Nasir raises his Guard; the war-bound spawned army shrinks to the
+  difference (about 1000 men, no trebuchets), so the revolt keeps about 3000 men.
+- `.5` no longer spawns the "Turkish Guard" army in Cairo. In peace the Guard is not visible on the map;
   the story window shows a counter.
-- **Test first:** can Nasir own MAA as a landless head of a noble family? (Landless adventurers can.)
-  Fallback: give him an estate barony near Cairo.
+- **Tested 2026-10-25:** `create_maa_regiment` works for Nasir (landless head of a noble family):
+  500 horse archers + 50 trebuchets, military power 27600.
 
 ## 4. Support in the realm
 
@@ -125,7 +128,9 @@ regiments to the crusaders).
   - attackers: Nasir + **all** holders of the secret (now revealed);
   - defenders: Nizar + all loyal vassals (`awr_pledged`, `add_defender`);
   - Nasir raises his remaining Guard; Nizar has his bribed regiments;
-  - his war against the liege makes him an invalid regent → vanilla ends the regency;
+  - **the regency must be ended by script** (tested: vanilla does not remove a regent who is at war with his
+    liege). The revolt event runs `end_diarchy` on the Caliph; one day later a check ends any new regency
+    that vanilla may have chosen (`succession = yes`);
   - **Nizar wins:** Nasir and the attackers are imprisoned;
   - **Nasir wins:** regent again (power 90), loots 200 treasury, Nizar humiliated (prestige, opinion).
 - **Risk to test:** when the regency ends, vanilla may look for a new regent (`succession = yes`).
@@ -159,10 +164,8 @@ regiments to the crusaders).
 1. (Decided: after a successful ouster, the father names Nizar heir and abdicates in his favour.)
    Decided: the abdication also follows when Nizar wins the revolt war – if the war can be fought between
    Nizar and Nasir while Nizar is not yet Caliph. Two ways, to be tested:
-   - **A (preferred):** Nasir declares the revolt war directly on Nizar (own CB). Open: does `start_war`
-     allow a war between two characters inside the same realm (Nizar a governor, Nasir a landless noble family
-     head)? The first revolt (Nasir against the Caliph) worked, so the engine allows internal script wars at least
-     against the liege.
+   - **A (chosen, tested 2026-10-25):** Nasir declares the revolt war directly on Nizar (own CB). Works inside
+     the same realm; the Caliph gets a crime (imprisonment reason) on Nasir for a war inside an administrative realm.
    - **B (fallback):** Nasir declares the war on the Caliph as in the first revolt, and Nizar joins as a defender
      (`add_defender`); his loyal vassals too. Victory counts for Nizar if he took part.
    In both ways the father abdicates in Nizar's favour after the victory.
@@ -172,10 +175,12 @@ regiments to the crusaders).
    until his death.)
 
 ## 11. Technical risks (test early)
-- MAA for a landless administrative character (`create_maa_regiment`).
+- ~~MAA for a landless administrative character~~ – works (test 1).
+- ~~War between Nasir and Nizar inside the realm~~ – works (test 2).
+- ~~Regent at war with his liege is removed by vanilla~~ – **no** (test 3): end the regency by script.
 - Own secret type: criminal reason and hook on exposure.
 - Clamp in the zz copy of `update_diarchy_swing_with_perspective_effect`.
-- New regent search when the regency ends by war.
+- New regent search after `end_diarchy` (vanilla's own dismissal uses `end_diarchy` too; check that no new regent follows).
 - Own scheme type (structure as `sway_scheme`) and its interaction.
 
 ## 12. Effort (rough)
