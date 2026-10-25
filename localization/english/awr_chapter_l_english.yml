@@ -320,7 +320,7 @@
 
  # Nizar, Chapter I
  awr_nizar_chapter_1_head:0 "#T Chapter I · Chaos in the Caliphate#!"
- awr_nizar_chapter_1_text:0 "#bold Goals#!\n$BULLET_WITH_TAB$The Great Hardship in Egypt is over. #weak You can help to pay for the relief of the land.#!\n$BULLET_WITH_TAB$Your [influence_level|E] is at least [GetModifier('influence_level_3').GetNameWithTooltip|L].\n$BULLET_WITH_TAB$You hold every [Concept('county','county')|E] of #V [GetTitleByKey('d_palestine').GetName]#! yourself."
+ awr_nizar_chapter_1_text:0 "I secure my position in the Caliphate.\n\n#bold Goals#!\n$BULLET_WITH_TAB$The Great Hardship in Egypt is over. #weak You can help to pay for the relief of the land.#!\n$BULLET_WITH_TAB$Your [influence_level|E] is at least [GetModifier('influence_level_3').GetNameWithTooltip|L].\n$BULLET_WITH_TAB$You hold every [Concept('county','county')|E] of #V [GetTitleByKey('d_palestine').GetName]#! yourself.\n\n#weak If all goals stay fulfilled for 60 days, the chapter ends by itself.#!"
  awr_nizar_chapter_1_info:0 "$awr_nizar_chapter_1_head$\n[Story.GetOwner.Custom('AwrNizarFamineLine')]\n[Story.GetOwner.Custom('AwrNizarInfluenceLine')]\n[Story.GetOwner.Custom('AwrNizarPalestineLine')]\n\n$awr_nizar_chapter_1_text$"
  awr_nizar_line_famine_ok:0 "@check_icon! #P The Great Hardship is over.#!"
  awr_nizar_line_famine_no:0 "@warning_icon! #X The Great Hardship holds Egypt in its grip.#!"
@@ -342,7 +342,7 @@
 
  # Nizar, Chapter II
  awr_nizar_chapter_2_head:0 "#T Chapter II · The Throne of Cairo#!"
- awr_nizar_chapter_2_text:0 "The throne of Cairo belongs to the Imam's eldest son. I will take it, and with it the head of the man who put the Diwan in chains.\n\n#bold Goals#!\n$BULLET_WITH_TAB$You are Caliph: you hold #V [GetTitleByKey('k_egypt').GetName]#! (or #V [GetTitleByKey('e_arabia').GetName]#!) and are independent.\n$BULLET_WITH_TAB$Your realm is under no [regency|E].\n$BULLET_WITH_TAB$Nasir al-Dawla is dead. #weak It does not matter how he dies.#!\n\n#bold Paths to the throne#!\n$BULLET_WITH_TAB$#high Inheritance:#! Make your father name you his [designated_heir|E], or make sure that nobody stands before you.\n$BULLET_WITH_TAB$#high Force:#! Press your claim with the sword, or rise against the court."
+ awr_nizar_chapter_2_text:0 "I must ascend the throne of Cairo.\n\n#bold Goals#!\n$BULLET_WITH_TAB$You are Caliph: you hold #V [GetTitleByKey('k_egypt').GetName]#! (or #V [GetTitleByKey('e_arabia').GetName]#!) and are independent.\n$BULLET_WITH_TAB$Your realm is under no [regency|E].\n$BULLET_WITH_TAB$Nasir al-Dawla is dead. #weak It does not matter how he dies.#!\n\n#bold Paths to the throne#!\n$BULLET_WITH_TAB$#high Inheritance:#! Make your father name you his [designated_heir|E], or make sure that nobody stands before you.\n$BULLET_WITH_TAB$#high Force:#! Press your claim with the sword, or rise against the court.\n\n#weak If all goals stay fulfilled for 60 days, the chapter ends by itself.#!"
  awr_nizar_chapter_2_info:0 "$awr_nizar_chapter_2_head$\n[Story.GetOwner.Custom('AwrNizarCaliphLine')]\n[Story.GetOwner.Custom('AwrNizarRegencyLine')]\n[Story.GetOwner.Custom('AwrNizarNasirLine')]\n\n$awr_nizar_chapter_2_text$"
  awr_nizar_line_caliph_ok:0 "@check_icon! #P You sit on the throne of Cairo.#!"
  awr_nizar_line_caliph_no:0 "@warning_icon! #X Another sits on the throne of Cairo.#!"
@@ -364,7 +364,7 @@
 
  # Nizar, Chapter III
  awr_nizar_chapter_3_head:0 "#T Chapter III · Commander of the Faithful#!"
- awr_nizar_chapter_3_text:0 "In Baghdad another man calls himself Caliph, and the Seljuks hold the sword for him. I will put an end to this.\n\n#bold Goals#!\n$BULLET_WITH_TAB$You hold the [title|E] #V [GetTitleByKey('e_arabia').GetName]#!. #weak You must create it first.#!\n$BULLET_WITH_TAB$The city of #V [GetTitleByKey('c_baghdad').GetName]#! belongs to your [realm|E].\n$BULLET_WITH_TAB$The Seljuk Empire no longer exists. #weak No ruler of their dynasty holds an [empire|E].#!"
+ awr_nizar_chapter_3_text:0 "I must end the rival Caliphate in Baghdad.\n\n#bold Goals#!\n$BULLET_WITH_TAB$You hold the [title|E] #V [GetTitleByKey('e_arabia').GetName]#!. #weak You must create it first.#!\n$BULLET_WITH_TAB$The city of #V [GetTitleByKey('c_baghdad').GetName]#! belongs to your [realm|E].\n$BULLET_WITH_TAB$The Seljuk Empire no longer exists. #weak No ruler of their dynasty holds an [empire|E].#!\n\n#weak If all goals stay fulfilled for 60 days, the chapter ends by itself.#!"
  awr_nizar_chapter_3_info:0 "$awr_nizar_chapter_3_head$\n[Story.GetOwner.Custom('AwrNizarArabiaLine')]\n[Story.GetOwner.Custom('AwrNizarBaghdadLine')]\n[Story.GetOwner.Custom('AwrNizarSeljukLine')]\n\n$awr_nizar_chapter_3_text$"
  awr_nizar_line_arabia_ok:0 "@check_icon! #P You rule the Arabian Empire.#!"
  awr_nizar_line_arabia_no:0 "@warning_icon! #X Arabian Empire: #V [Story.MakeScope.Var('awr_arabia_pct').GetValue|0] %#! of its [Concept('county','counties')|E] belong to your [realm|E]#!"
@@ -384,7 +384,7 @@
  awr_chapter_toast_nizar_3:0 "$awr_chapter_toast_who$ has completed Chapter III: Commander of the Faithful"
 
  # Nizar, Finale
- awr_nizar_chapter_4_info:0 "#T Chapter IV · Finale: Dar al-Islam#!\nI unite the world of Islam under one Imam and hold the city of #V Rome#! in my [realm|E], for ten years without a break. It does not matter who founded the #V [GetTitleByKey('h_dar_al_islam').GetName]#!: you can also conquer or inherit it. And others can take it from you.\n\n#bold Note#!\nThe decision to establish the Dar al-Islam requires: you are [head_of_faith|E] and hold two [Concept('empire','empires')|E], have high [prestige|E] and high [piety|E], and rule all of Arabia, Syria-Palestine, Persia and North Africa."
+ awr_nizar_chapter_4_info:0 "#T Chapter IV · Finale: Dar al-Islam#!\nI unite the world of Islam under one Imam and hold the city of #V Rome#! in my [realm|E], for ten years without a break. It does not matter who founded the #V [GetTitleByKey('h_dar_al_islam').GetName]#!: you can also conquer or inherit it. And others can take it from you.\n\n#bold Note#!\nThe decision to establish the Dar al-Islam requires: you are [head_of_faith|E] and hold two [Concept('empire','empires')|E], have high [prestige|E] and high [piety|E], and rule all of Arabia, Syria-Palestine, Persia and North Africa.\n\nYou always complete the finale yourself. Whoever does it first wins the game."
  awr_finale_dar_al_islam_tt:0 "You hold the [title|E] #V [GetTitleByKey('h_dar_al_islam').GetName]#! (it does not matter who founded it)"
  awr_nizar_chapter_4_decision:0 "Finale: Dar al-Islam"
  awr_nizar_chapter_4_decision_desc:0 "One faith, one Imam, one world. And Rome shall see that the light comes from the East."
