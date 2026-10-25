@@ -545,18 +545,15 @@
  awr_defector_slot_2_modifier:0 "Turkish Defectors"
  awr_defector_slot_2_modifier_desc:0 "Turkish horse archers from Nasir's Guard serve this character."
  awr_nizar.30.t:0 "The Imam Steps Down"
- awr_nizar.30.desc:0 "With Nasir gone, my father sits on his throne without a master for the first time in years. He looks old. He calls the qadis and the emirs of the Diwan, and before all of them he names me his heir.
-\n"I have ruled long enough, and not well," he says. "The throne of Cairo is yours, my son." Then he takes off the ring of the Imamate and puts it on my hand."
+ awr_nizar.30.desc:0 "With Nasir gone, my father sits on his throne without a master for the first time in years. He looks old. He calls the qadis and the emirs of the Diwan, and before all of them he names me his heir.\n\n"I have ruled long enough, and not well," he says. "The throne of Cairo is yours, my son." Then he takes off the ring of the Imamate and puts it on my hand."
  awr_nizar.30.a:0 "I will not fail you, Father."
  awr_nizar.30.tt:0 "Your father abdicates. You inherit his titles, the Caliphate and the Imamate"
  awr_nizar.32.t:0 "Nasir Rises"
- awr_nizar.32.desc:0 "My men come to the house of Nasir al-Dawla at dawn, but the house is empty. Someone warned him. By noon the Turks ride out of Cairo, and his friends among the emirs go with him.
-\nNasir does not hide behind my father now. He calls me a traitor to the Imam and comes for me with his whole Guard."
+ awr_nizar.32.desc:0 "My men come to the house of Nasir al-Dawla at dawn, but the house is empty. Someone warned him. By noon the Turks ride out of Cairo, and his friends among the emirs go with him.\n\nNasir does not hide behind my father now. He calls me a traitor to the Imam and comes for me with his whole Guard."
  awr_nizar.32.a:0 "Then we settle this in the field."
  awr_nizar.32.tt:0 "Nasir al-Dawla declares war on you. His secret supporters are exposed and fight with him. Your loyal vassals fight with you\nIf you win, Nasir and his supporters go to your dungeon. If he wins, he is regent again and takes #V 200#! gold from the treasury"
  awr_nizar.34.t:0 "Nasir Strikes Back"
- awr_nizar.34.desc_intro:0 "Nasir's Turks came for [awr_arrested.GetTitledFirstName] in the night. Now [awr_arrested.GetSheHe] sits in his dungeon, and all of Cairo knows that [awr_arrested.GetSheHe] spoke for me.
-\n"
+ awr_nizar.34.desc_intro:0 "Nasir's Turks came for [awr_arrested.GetTitledFirstName] in the night. Now [awr_arrested.GetSheHe] sits in his dungeon, and all of Cairo knows that [awr_arrested.GetSheHe] spoke for me.\n\n"
  awr_nizar.34.desc_embezzlement:0 "The charge is embezzlement. Nasir has found a scribe who swears that [awr_arrested.GetSheHe] kept the tax of [awr_arrested.GetHerHis] lands for [awr_arrested.GetHerselfHimself]. Nobody believes it, and nobody says so."
  awr_nizar.34.desc_heresy:0 "The charge is heresy. A preacher paid by Nasir swears that [awr_arrested.GetSheHe] mocked the Imam at table. The Imam himself says nothing."
  awr_nizar.34.a:0 "I cannot help [awr_arrested.GetHerHim] now."
@@ -564,6 +561,5 @@
  awr_nizar.34.c:0 "This is the last straw!"
  awr_nizar.34.c.tt:0 "You move against Nasir at once, as with the decision #V $awr_oust_the_traitor_decision$#!"
  awr_nizar.35.t:0 "The Traitor in Chains"
- awr_nizar.35.desc:0 "Nasir al-Dawla came to the palace as he always does, with his Turks at the gate. But the Turks did not follow him inside, and the emirs did not stand up for him. My men took him in the hall of the Diwan, before my father's eyes.
-\nWithout their master the Turks take their pay and scatter. The regency is over."
+ awr_nizar.35.desc:0 "Nasir al-Dawla came to the palace as he always does, with his Turks at the gate. But the Turks did not follow him inside, and the emirs did not stand up for him. My men took him in the hall of the Diwan, before my father's eyes.\n\nWithout their master the Turks take their pay and scatter. The regency is over."
  awr_nizar.35.a:0 "Take him away."

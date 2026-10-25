@@ -545,18 +545,15 @@
  awr_defector_slot_2_modifier:0 "Türkische Überläufer"
  awr_defector_slot_2_modifier_desc:0 "Türkische Reiterbogenschützen aus Nasirs Garde dienen diesem Charakter."
  awr_nizar.30.t:0 "Der Imam dankt ab"
- awr_nizar.30.desc:0 "Ohne Nasir sitzt mein Vater zum ersten Mal seit Jahren ohne Herrn auf seinem Thron. Er sieht alt aus. Er ruft die Kadis und die Emire des Diwans, und vor ihnen allen bestimmt er mich zu seinem Erben.
-\n„Ich habe lange genug regiert, und nicht gut“, sagt er. „Der Thron von Kairo gehört dir, mein Sohn.“ Dann zieht er den Ring des Imamats ab und steckt ihn mir an die Hand."
+ awr_nizar.30.desc:0 "Ohne Nasir sitzt mein Vater zum ersten Mal seit Jahren ohne Herrn auf seinem Thron. Er sieht alt aus. Er ruft die Kadis und die Emire des Diwans, und vor ihnen allen bestimmt er mich zu seinem Erben.\n\n„Ich habe lange genug regiert, und nicht gut“, sagt er. „Der Thron von Kairo gehört dir, mein Sohn.“ Dann zieht er den Ring des Imamats ab und steckt ihn mir an die Hand."
  awr_nizar.30.a:0 "Ich werde dich nicht enttäuschen, Vater."
  awr_nizar.30.tt:0 "Dein Vater dankt ab. Du erbst seine Titel, das Kalifat und das Imamat"
  awr_nizar.32.t:0 "Nasir erhebt sich"
- awr_nizar.32.desc:0 "Im Morgengrauen kommen meine Männer zum Haus Nasir al-Dawlas, doch das Haus ist leer. Jemand hat ihn gewarnt. Mittags reiten die Türken aus Kairo, und seine Freunde unter den Emiren reiten mit.
-\nJetzt versteckt sich Nasir nicht mehr hinter meinem Vater. Er nennt mich einen Verräter am Imam und kommt mit seiner ganzen Garde gegen mich."
+ awr_nizar.32.desc:0 "Im Morgengrauen kommen meine Männer zum Haus Nasir al-Dawlas, doch das Haus ist leer. Jemand hat ihn gewarnt. Mittags reiten die Türken aus Kairo, und seine Freunde unter den Emiren reiten mit.\n\nJetzt versteckt sich Nasir nicht mehr hinter meinem Vater. Er nennt mich einen Verräter am Imam und kommt mit seiner ganzen Garde gegen mich."
  awr_nizar.32.a:0 "Dann entscheiden wir es im Feld."
  awr_nizar.32.tt:0 "Nasir al-Dawla erklärt dir den Krieg. Seine heimlichen Anhänger werden enttarnt und kämpfen mit ihm. Deine treuen Vasallen kämpfen mit dir\nSiegst du, kommen Nasir und seine Anhänger in deinen Kerker. Siegt er, ist er wieder Regent und nimmt #V 200#! Gold aus der Schatzkammer"
  awr_nizar.34.t:0 "Nasir schlägt zurück"
- awr_nizar.34.desc_intro:0 "In der Nacht haben Nasirs Türken [awr_arrested.GetTitledFirstName] geholt. Jetzt sitzt [awr_arrested.GetSheHe] in seinem Kerker, und ganz Kairo weiß, dass [awr_arrested.GetSheHe] für mich gesprochen hat.
-\n"
+ awr_nizar.34.desc_intro:0 "In der Nacht haben Nasirs Türken [awr_arrested.GetTitledFirstName] geholt. Jetzt sitzt [awr_arrested.GetSheHe] in seinem Kerker, und ganz Kairo weiß, dass [awr_arrested.GetSheHe] für mich gesprochen hat.\n\n"
  awr_nizar.34.desc_embezzlement:0 "Die Anklage lautet Unterschlagung. Nasir hat einen Schreiber gefunden, der schwört, [awr_arrested.GetSheHe] habe die Steuern [awr_arrested.GetHerHis] Ländereien für sich behalten. Niemand glaubt es, und niemand sagt es."
  awr_nizar.34.desc_heresy:0 "Die Anklage lautet Ketzerei. Ein Prediger in Nasirs Sold schwört, [awr_arrested.GetSheHe] habe bei Tisch über den Imam gespottet. Der Imam selbst schweigt."
  awr_nizar.34.a:0 "Ich kann [awr_arrested.GetHerHim] jetzt nicht helfen."
@@ -564,6 +561,5 @@
  awr_nizar.34.c:0 "Jetzt ist das Maß voll!"
  awr_nizar.34.c.tt:0 "Du gehst sofort gegen Nasir vor, wie mit der Entscheidung #V $awr_oust_the_traitor_decision$#!"
  awr_nizar.35.t:0 "Der Verräter in Ketten"
- awr_nizar.35.desc:0 "Nasir al-Dawla kam wie immer in den Palast, seine Türken am Tor. Doch die Türken folgten ihm nicht hinein, und die Emire standen nicht für ihn auf. Meine Männer nahmen ihn in der Halle des Diwans fest, vor den Augen meines Vaters.
-\nOhne ihren Herrn nehmen die Türken ihren Sold und zerstreuen sich. Die Regentschaft ist vorbei."
+ awr_nizar.35.desc:0 "Nasir al-Dawla kam wie immer in den Palast, seine Türken am Tor. Doch die Türken folgten ihm nicht hinein, und die Emire standen nicht für ihn auf. Meine Männer nahmen ihn in der Halle des Diwans fest, vor den Augen meines Vaters.\n\nOhne ihren Herrn nehmen die Türken ihren Sold und zerstreuen sich. Die Regentschaft ist vorbei."
  awr_nizar.35.a:0 "Führt ihn ab."
