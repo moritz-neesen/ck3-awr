@@ -531,18 +531,11 @@
  awr_oust_the_traitor_decision_desc:0 "Nasir al-Dawla hält den Kalifen in der Hand und die Türken im Rücken. Mit Worten bewege ich ihn nicht. Es bleibt nur die Festnahme oder der Krieg."
  awr_oust_the_traitor_decision_tooltip:0 "Gegen Nasir al-Dawla vorgehen"
  awr_oust_the_traitor_decision_confirm:0 "Jetzt zuschlagen"
- awr_oust_the_traitor_decision_effect_tt:0 "Halten deine treuen Vasallen mindestens #V 66 %#! der militärischen Stärke aller Vasallen des Kalifen:
-$BULLET_WITH_TAB$Nasir al-Dawla wird festgenommen, seine Regentschaft endet und seine türkische Garde wird aufgelöst
-$BULLET_WITH_TAB$Regiert dein Vater, bestimmt er dich zum Erben und dankt ab
-Sonst:
-$BULLET_WITH_TAB$Nasir erhebt sich gegen dich. Seine heimlichen Anhänger stehen ihm bei, deine treuen Vasallen dir"
+ awr_oust_the_traitor_decision_effect_tt:0 "Halten deine treuen Vasallen mindestens #V 66 %#! der militärischen Stärke aller Vasallen des Kalifen:\n$BULLET_WITH_TAB$Nasir al-Dawla wird festgenommen, seine Regentschaft endet und seine türkische Garde wird aufgelöst\n$BULLET_WITH_TAB$Regiert dein Vater, bestimmt er dich zum Erben und dankt ab\nSonst:\n$BULLET_WITH_TAB$Nasir erhebt sich gegen dich. Seine heimlichen Anhänger stehen ihm bei, deine treuen Vasallen dir"
  awr_bribe_turkish_guard_decision_desc:0 "Die Türken dienen dem, der sie bezahlt. Nasir zahlt gut. Ich muss besser zahlen, und für mein Gold bekomme ich nicht alle."
  awr_bribe_turkish_guard_decision_tooltip:0 "Ein Regiment von Nasirs türkischer Garde abwerben"
  awr_bribe_turkish_guard_decision_confirm:0 "Bezahlen"
- awr_bribe_turkish_guard_decision_effect_tt:0 "Nasir al-Dawla verliert ein Regiment seiner #V türkischen Garde#! und einen Teil seines Schutzes vor feindseligen Plänen
-Du bekommst #V 200–300#! dieser Männer als #V türkische Überläufer#!, mit normalem Unterhalt
-Jede Bestechung kostet #V 100#! mehr als die vorige
-Mit #V 20 %#! Wahrscheinlichkeit bemerkt Nasir es und schlägt gegen einen deiner treuen Vasallen zu"
+ awr_bribe_turkish_guard_decision_effect_tt:0 "Nasir al-Dawla verliert ein Regiment seiner #V türkischen Garde#! und einen Teil seines Schutzes vor feindseligen Plänen\nDu bekommst #V 200–300#! dieser Männer als #V türkische Überläufer#!, mit normalem Unterhalt\nJede Bestechung kostet #V 100#! mehr als die vorige\nMit #V 20 %#! Wahrscheinlichkeit bemerkt Nasir es und schlägt gegen einen deiner treuen Vasallen zu"
  awr_bribe_turkish_guard_has_guard_tt:0 "Nasir al-Dawla hat noch ein Regiment seiner türkischen Garde"
  awr_turkish_defectors:0 "Türkische Überläufer"
  awr_turkish_defectors_flavor:0 "#F Berittene Bogenschützen, die Nasir al-Dawla für besseren Sold verlassen haben. Sie dienen jetzt dir, solange das Gold kommt.#!"
@@ -553,21 +546,17 @@ Mit #V 20 %#! Wahrscheinlichkeit bemerkt Nasir es und schlägt gegen einen deine
  awr_defector_slot_2_modifier_desc:0 "Türkische Reiterbogenschützen aus Nasirs Garde dienen diesem Charakter."
  awr_nizar.30.t:0 "Der Imam dankt ab"
  awr_nizar.30.desc:0 "Ohne Nasir sitzt mein Vater zum ersten Mal seit Jahren ohne Herrn auf seinem Thron. Er sieht alt aus. Er ruft die Kadis und die Emire des Diwans, und vor ihnen allen bestimmt er mich zu seinem Erben.
-
-„Ich habe lange genug regiert, und nicht gut“, sagt er. „Der Thron von Kairo gehört dir, mein Sohn.“ Dann zieht er den Ring des Imamats ab und steckt ihn mir an die Hand."
+\n„Ich habe lange genug regiert, und nicht gut“, sagt er. „Der Thron von Kairo gehört dir, mein Sohn.“ Dann zieht er den Ring des Imamats ab und steckt ihn mir an die Hand."
  awr_nizar.30.a:0 "Ich werde dich nicht enttäuschen, Vater."
  awr_nizar.30.tt:0 "Dein Vater dankt ab. Du erbst seine Titel, das Kalifat und das Imamat"
  awr_nizar.32.t:0 "Nasir erhebt sich"
  awr_nizar.32.desc:0 "Im Morgengrauen kommen meine Männer zum Haus Nasir al-Dawlas, doch das Haus ist leer. Jemand hat ihn gewarnt. Mittags reiten die Türken aus Kairo, und seine Freunde unter den Emiren reiten mit.
-
-Jetzt versteckt sich Nasir nicht mehr hinter meinem Vater. Er nennt mich einen Verräter am Imam und kommt mit seiner ganzen Garde gegen mich."
+\nJetzt versteckt sich Nasir nicht mehr hinter meinem Vater. Er nennt mich einen Verräter am Imam und kommt mit seiner ganzen Garde gegen mich."
  awr_nizar.32.a:0 "Dann entscheiden wir es im Feld."
- awr_nizar.32.tt:0 "Nasir al-Dawla erklärt dir den Krieg. Seine heimlichen Anhänger werden enttarnt und kämpfen mit ihm. Deine treuen Vasallen kämpfen mit dir
-Siegst du, kommen Nasir und seine Anhänger in deinen Kerker. Siegt er, ist er wieder Regent und nimmt #V 200#! Gold aus der Schatzkammer"
+ awr_nizar.32.tt:0 "Nasir al-Dawla erklärt dir den Krieg. Seine heimlichen Anhänger werden enttarnt und kämpfen mit ihm. Deine treuen Vasallen kämpfen mit dir\nSiegst du, kommen Nasir und seine Anhänger in deinen Kerker. Siegt er, ist er wieder Regent und nimmt #V 200#! Gold aus der Schatzkammer"
  awr_nizar.34.t:0 "Nasir schlägt zurück"
  awr_nizar.34.desc_intro:0 "In der Nacht haben Nasirs Türken [awr_arrested.GetTitledFirstName] geholt. Jetzt sitzt [awr_arrested.GetSheHe] in seinem Kerker, und ganz Kairo weiß, dass [awr_arrested.GetSheHe] für mich gesprochen hat.
-
-"
+\n"
  awr_nizar.34.desc_embezzlement:0 "Die Anklage lautet Unterschlagung. Nasir hat einen Schreiber gefunden, der schwört, [awr_arrested.GetSheHe] habe die Steuern [awr_arrested.GetHerHis] Ländereien für sich behalten. Niemand glaubt es, und niemand sagt es."
  awr_nizar.34.desc_heresy:0 "Die Anklage lautet Ketzerei. Ein Prediger in Nasirs Sold schwört, [awr_arrested.GetSheHe] habe bei Tisch über den Imam gespottet. Der Imam selbst schweigt."
  awr_nizar.34.a:0 "Ich kann [awr_arrested.GetHerHim] jetzt nicht helfen."
@@ -576,6 +565,5 @@ Siegst du, kommen Nasir und seine Anhänger in deinen Kerker. Siegt er, ist er w
  awr_nizar.34.c.tt:0 "Du gehst sofort gegen Nasir vor, wie mit der Entscheidung #V $awr_oust_the_traitor_decision$#!"
  awr_nizar.35.t:0 "Der Verräter in Ketten"
  awr_nizar.35.desc:0 "Nasir al-Dawla kam wie immer in den Palast, seine Türken am Tor. Doch die Türken folgten ihm nicht hinein, und die Emire standen nicht für ihn auf. Meine Männer nahmen ihn in der Halle des Diwans fest, vor den Augen meines Vaters.
-
-Ohne ihren Herrn nehmen die Türken ihren Sold und zerstreuen sich. Die Regentschaft ist vorbei."
+\nOhne ihren Herrn nehmen die Türken ihren Sold und zerstreuen sich. Die Regentschaft ist vorbei."
  awr_nizar.35.a:0 "Führt ihn ab."

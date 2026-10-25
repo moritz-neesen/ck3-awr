@@ -531,18 +531,11 @@
  awr_oust_the_traitor_decision_desc:0 "Nasir al-Dawla holds the Caliph in his hand and the Turks at his back. Words will not move him. Only arrest or war remains."
  awr_oust_the_traitor_decision_tooltip:0 "Move against Nasir al-Dawla"
  awr_oust_the_traitor_decision_confirm:0 "Strike now"
- awr_oust_the_traitor_decision_effect_tt:0 "If your loyal vassals hold at least #V 66%#! of the military strength of all vassals of the Caliph:
-$BULLET_WITH_TAB$Nasir al-Dawla is arrested, his regency ends and his Turkish Guard is disbanded
-$BULLET_WITH_TAB$If your father rules, he names you heir and steps down
-Otherwise:
-$BULLET_WITH_TAB$Nasir rises against you. His secret supporters join him, your loyal vassals join you"
+ awr_oust_the_traitor_decision_effect_tt:0 "If your loyal vassals hold at least #V 66%#! of the military strength of all vassals of the Caliph:\n$BULLET_WITH_TAB$Nasir al-Dawla is arrested, his regency ends and his Turkish Guard is disbanded\n$BULLET_WITH_TAB$If your father rules, he names you heir and steps down\nOtherwise:\n$BULLET_WITH_TAB$Nasir rises against you. His secret supporters join him, your loyal vassals join you"
  awr_bribe_turkish_guard_decision_desc:0 "The Turks serve whoever pays them. Nasir pays well. I must pay better, and I will not get all of them for my gold."
  awr_bribe_turkish_guard_decision_tooltip:0 "Buy away a regiment of Nasir's Turkish Guard"
  awr_bribe_turkish_guard_decision_confirm:0 "Pay them"
- awr_bribe_turkish_guard_decision_effect_tt:0 "Nasir al-Dawla loses one regiment of his #V Turkish Guard#! and some of his protection against hostile schemes
-You get #V 200–300#! of these men as #V Turkish Defectors#!, with normal upkeep
-Each bribe costs #V 100#! more than the last
-There is a #V 20%#! chance that Nasir notices and strikes at one of your loyal vassals"
+ awr_bribe_turkish_guard_decision_effect_tt:0 "Nasir al-Dawla loses one regiment of his #V Turkish Guard#! and some of his protection against hostile schemes\nYou get #V 200–300#! of these men as #V Turkish Defectors#!, with normal upkeep\nEach bribe costs #V 100#! more than the last\nThere is a #V 20%#! chance that Nasir notices and strikes at one of your loyal vassals"
  awr_bribe_turkish_guard_has_guard_tt:0 "Nasir al-Dawla still has a regiment of his Turkish Guard"
  awr_turkish_defectors:0 "Turkish Defectors"
  awr_turkish_defectors_flavor:0 "#F Horse archers who left Nasir al-Dawla for better pay. They serve you now, as long as the gold comes.#!"
@@ -553,21 +546,17 @@ There is a #V 20%#! chance that Nasir notices and strikes at one of your loyal v
  awr_defector_slot_2_modifier_desc:0 "Turkish horse archers from Nasir's Guard serve this character."
  awr_nizar.30.t:0 "The Imam Steps Down"
  awr_nizar.30.desc:0 "With Nasir gone, my father sits on his throne without a master for the first time in years. He looks old. He calls the qadis and the emirs of the Diwan, and before all of them he names me his heir.
-
-"I have ruled long enough, and not well," he says. "The throne of Cairo is yours, my son." Then he takes off the ring of the Imamate and puts it on my hand."
+\n"I have ruled long enough, and not well," he says. "The throne of Cairo is yours, my son." Then he takes off the ring of the Imamate and puts it on my hand."
  awr_nizar.30.a:0 "I will not fail you, Father."
  awr_nizar.30.tt:0 "Your father abdicates. You inherit his titles, the Caliphate and the Imamate"
  awr_nizar.32.t:0 "Nasir Rises"
  awr_nizar.32.desc:0 "My men come to the house of Nasir al-Dawla at dawn, but the house is empty. Someone warned him. By noon the Turks ride out of Cairo, and his friends among the emirs go with him.
-
-Nasir does not hide behind my father now. He calls me a traitor to the Imam and comes for me with his whole Guard."
+\nNasir does not hide behind my father now. He calls me a traitor to the Imam and comes for me with his whole Guard."
  awr_nizar.32.a:0 "Then we settle this in the field."
- awr_nizar.32.tt:0 "Nasir al-Dawla declares war on you. His secret supporters are exposed and fight with him. Your loyal vassals fight with you
-If you win, Nasir and his supporters go to your dungeon. If he wins, he is regent again and takes #V 200#! gold from the treasury"
+ awr_nizar.32.tt:0 "Nasir al-Dawla declares war on you. His secret supporters are exposed and fight with him. Your loyal vassals fight with you\nIf you win, Nasir and his supporters go to your dungeon. If he wins, he is regent again and takes #V 200#! gold from the treasury"
  awr_nizar.34.t:0 "Nasir Strikes Back"
  awr_nizar.34.desc_intro:0 "Nasir's Turks came for [awr_arrested.GetTitledFirstName] in the night. Now [awr_arrested.GetSheHe] sits in his dungeon, and all of Cairo knows that [awr_arrested.GetSheHe] spoke for me.
-
-"
+\n"
  awr_nizar.34.desc_embezzlement:0 "The charge is embezzlement. Nasir has found a scribe who swears that [awr_arrested.GetSheHe] kept the tax of [awr_arrested.GetHerHis] lands for [awr_arrested.GetHerselfHimself]. Nobody believes it, and nobody says so."
  awr_nizar.34.desc_heresy:0 "The charge is heresy. A preacher paid by Nasir swears that [awr_arrested.GetSheHe] mocked the Imam at table. The Imam himself says nothing."
  awr_nizar.34.a:0 "I cannot help [awr_arrested.GetHerHim] now."
@@ -576,6 +565,5 @@ If you win, Nasir and his supporters go to your dungeon. If he wins, he is regen
  awr_nizar.34.c.tt:0 "You move against Nasir at once, as with the decision #V $awr_oust_the_traitor_decision$#!"
  awr_nizar.35.t:0 "The Traitor in Chains"
  awr_nizar.35.desc:0 "Nasir al-Dawla came to the palace as he always does, with his Turks at the gate. But the Turks did not follow him inside, and the emirs did not stand up for him. My men took him in the hall of the Diwan, before my father's eyes.
-
-Without their master the Turks take their pay and scatter. The regency is over."
+\nWithout their master the Turks take their pay and scatter. The regency is over."
  awr_nizar.35.a:0 "Take him away."
