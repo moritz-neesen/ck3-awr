@@ -17,12 +17,20 @@
 awr_story_nizar = {
 	visible = yes
 
-	icon = {
-		trigger = { scope:story = { var:awr_chapter <= 2 } }
-		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	icon = { # Kapitel 1
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
+		reference = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_concession.dds"
 	}
-	icon = {
-		reference = "gfx/interface/icons/story_cycles/story_icon_conqueror.dds"
+	icon = { # Kapitel 2
+		trigger = { scope:story = { var:awr_chapter = 2 } }
+		reference = "gfx/interface/icons/struggle_types/struggle_iberia_phase_hostility.dds"
+	}
+	icon = { # Kapitel 3
+		trigger = { scope:story = { var:awr_chapter = 3 } }
+		reference = "gfx/interface/icons/struggle_types/struggle_persia_ending_phase_abassid_soup.dds"
+	}
+	icon = { # Kapitel 4
+		reference = "gfx/interface/icons/splash_icons/splash_legends.dds"
 	}
 
 	background = {

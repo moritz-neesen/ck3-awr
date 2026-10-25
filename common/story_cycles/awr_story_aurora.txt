@@ -14,8 +14,24 @@
 awr_story_aurora = {
 	visible = yes
 
-	icon = {
+	icon = { # Kapitel 1
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
+		reference = "gfx/interface/icons/situation_types/silk_road_situation.dds"
+	}
+	icon = { # Kapitel 2
+		trigger = { scope:story = { var:awr_chapter = 2 } }
+		reference = "gfx/interface/icons/situation_types/game_rule_extra_nomads_sahel.dds"
+	}
+	icon = { # Kapitel 3
+		trigger = { scope:story = { var:awr_chapter = 3 } }
+		reference = "gfx/interface/icons/situation_types/the_great_steppe.dds"
+	}
+	icon = { # Kapitel 4
+		trigger = { scope:story = { var:awr_chapter = 4 } }
 		reference = "gfx/interface/icons/story_cycles/bow_steppe.dds"
+	}
+	icon = { # Kapitel 5
+		reference = "gfx/interface/icons/artifact/artifact_icons_unique_armillary.dds"
 	}
 
 	# Hintergrund je Kapitel, erster gültiger zählt

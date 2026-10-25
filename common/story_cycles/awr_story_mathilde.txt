@@ -12,8 +12,20 @@
 awr_story_mathilde = {
 	visible = yes
 
-	icon = {
-		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	icon = { # Kapitel 1
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
+		reference = "gfx/interface/icons/artifact/artifact_ring.dds"
+	}
+	icon = { # Kapitel 2
+		trigger = { scope:story = { var:awr_chapter = 2 } }
+		reference = "gfx/interface/icons/artifact/artifact_icon_statue_roman_woman.dds"
+	}
+	icon = { # Kapitel 3
+		trigger = { scope:story = { var:awr_chapter = 3 } }
+		reference = "gfx/interface/icons/artifact/artifact_icons_votive_crown.dds"
+	}
+	icon = { # Kapitel 4
+		reference = "gfx/interface/icons/artifact/pilgrim_rome.dds"
 	}
 
 	background = {

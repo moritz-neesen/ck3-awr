@@ -21,8 +21,20 @@
 awr_story_nikephoros = {
 	visible = yes
 
-	icon = {
-		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	icon = { # Kapitel 1
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
+		reference = "gfx/interface/icons/artifact/artifact_icon_byz.dds"
+	}
+	icon = { # Kapitel 2
+		trigger = { scope:story = { var:awr_chapter = 2 } }
+		reference = "gfx/interface/icons/artifact/artifact_icons_unique_artifact_byzantine_imperial_crown.dds"
+	}
+	icon = { # Kapitel 3
+		trigger = { scope:story = { var:awr_chapter = 3 } }
+		reference = "gfx/interface/icons/struggle_types/struggle_persia_phase_unrest.dds"
+	}
+	icon = { # Kapitel 4
+		reference = "gfx/interface/icons/splash_icons/splash_byzantine.dds"
 	}
 
 	background = {

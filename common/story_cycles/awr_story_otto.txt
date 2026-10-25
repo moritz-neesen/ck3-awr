@@ -15,8 +15,24 @@
 awr_story_otto = {
 	visible = yes
 
-	icon = {
+	icon = { # Kapitel 1
+		trigger = { scope:story = { var:awr_chapter <= 1 } }
 		reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds"
+	}
+	icon = { # Kapitel 2
+		trigger = { scope:story = { var:awr_chapter = 2 } }
+		reference = "gfx/interface/icons/artifact/artifact_icons_solomon_throne.dds"
+	}
+	icon = { # Kapitel 3
+		trigger = { scope:story = { var:awr_chapter = 3 } }
+		reference = "gfx/interface/icons/artifact/artifact_icons_unique_artifact_reichskrone.dds"
+	}
+	icon = { # Kapitel 4
+		trigger = { scope:story = { var:awr_chapter = 4 } }
+		reference = "gfx/interface/icons/artifact/pam_artifact_crozier_catholic_ornate.dds"
+	}
+	icon = { # Kapitel 5
+		reference = "gfx/interface/icons/artifact/artifact_unique_lance_of_longius.dds"
 	}
 
 	background = {
