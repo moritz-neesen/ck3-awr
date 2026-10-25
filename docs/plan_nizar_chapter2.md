@@ -140,11 +140,14 @@ regiments to the crusaders).
 - Cost in Nizar's treasury (gold if none): **300, +100 for each earlier bribe** (300 / 400 / 500 / 600 = 1800 for all four).
 - Cooldown 1 year.
 - **Nasir loses a whole regiment** (500 men, `destroy_maa_regiment`).
-- **Nizar gets only 250 men:** a vanilla `horse_archers` regiment of 2–3 stacks (random: the rest desert
-  or go home), **with normal upkeep**.
+- **Nizar gets only 200–300 men** (2–3 stacks, random: the rest desert or go home), **with normal upkeep**:
+  - All bribed men go into **one** regiment "Turkish Defectors" (own MAA type: horse archer values, vanilla upkeep,
+    not recruitable). The first bribe creates it, later bribes enlarge it (`change_maa_regiment_size`).
+  - **Men-at-arms limit, just enough:** Nizar normally has limit 3 (Wali +3, Egyptian +2, Diwan −2). The first bribe
+    gives him a modifier with `men_at_arms_limit = 1` for this one regiment, so his own free slots stay his own.
+    Only when the regiment is full (vanilla maximum, 6 stacks for Nizar) does the next bribe open a second
+    regiment with one more slot. The modifier goes when the defector regiments are gone.
 - Protection tier of Nasir drops by one.
-- Nizar's men-at-arms limit: each bribed regiment needs a free slot. The bribe gives Nizar `men_at_arms_limit` +1
-  (stacking modifier or a modifier per bribe), as Nasir's Guard needed `men_at_arms_limit = 3` (test: only 3 regiments otherwise).
 - **Risk:** 20 % chance that Nasir notices: he has one loyal vassal arrested (event from 6).
 - Result after four bribes: Nasir has no Guard; Nizar has at most about 1000 horse archers for 1800 treasury
   plus monthly upkeep – strong, but paid for.
