@@ -522,3 +522,4 @@
  awr_power_struggle_war_white_peace_desc:0 "Niemand siegt. Es folgt ein Waffenstillstand von fünf Jahren."
  awr_power_struggle_war_defeat_desc:0 "Der Angreifer wird besiegt und in den Kerker des Verteidigers geworfen."
  awr_power_struggle_war:0 "$awr_power_struggle_war_name$"
+ awr_nasir_protects_supporter:0 "[recipient.GetShortUIName|U] gehört zu Nasir al-Daulas eigenen Anhängern"

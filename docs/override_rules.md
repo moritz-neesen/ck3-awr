@@ -206,6 +206,7 @@ A copy that is not updated keeps the old vanilla behaviour without any error.
 | `gui/00_awr_diwan_types.gui` | Diwan: type `hbox_vassal_contract_button` (`gui/shared/lists.gui`) | FIOS, own `types` block | no, test needed |
 | `gui/interaction_modify_vassal_window.gui` | Diwan: vassal contract window | **full file** (a window can only be replaced as a whole) | no, test needed |
 | `common/scripted_effects/zz_awr_diarchy_scripted_effects.txt` | `update_diarchy_swing_with_perspective_effect` | LIOS, full copy, one `# AWR` line: `awr_nasir_regency_clamp_effect` (Nasir's regency power stays at 90) | no, test needed |
+| `common/scripted_triggers/zz_awr_interaction_triggers.txt` | `imprison_neutral_is_valid_showing_failures_only_triggers_trigger` | LIOS, full copy, `# AWR` block: Nasir cannot imprison his own secret supporters (also as regent) | no, test needed |
 | `gui/hud.gui` | Vanilla HUD (1.20.1.1): one line `awr_story_banner = {}` as first item of `in_progress_systems` (marker `AWR:`); type in `gui/awr_story_banner.gui` | **full file**. A scripted widget cannot use the `InGameBottomBar` context (tested), so the banner cannot join the HUD row without this override. After a game patch: copy the new vanilla file and add the line again. | no, test needed |
 | `history/titles/awr_titles.txt` | `c_napoli` holder | Date merge, 1053.1.2 (vanilla 1053.1.1) | yes, in game |
 | `history/provinces/awr_provinces.txt` | Province 2690 (Wied) holding | Date merge | yes, in game |

@@ -522,3 +522,4 @@
  awr_power_struggle_war_white_peace_desc:0 "Nobody wins. A truce of five years follows."
  awr_power_struggle_war_defeat_desc:0 "The attacker is defeated and thrown into the defender's dungeon."
  awr_power_struggle_war:0 "$awr_power_struggle_war_name$"
+ awr_nasir_protects_supporter:0 "[recipient.GetShortUIName|U] is one of Nasir al-Dawla's own supporters"
