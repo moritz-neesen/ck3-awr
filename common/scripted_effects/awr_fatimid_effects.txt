@@ -97,3 +97,23 @@ awr_fatimid_crisis_setup_effect = {
 	}
 }
 
+# Nasir al-Dawla wird (oder bleibt) gefestigter Regent. Scope: der Kalif. Vorher scope:awr_nasir setzen.
+# Eine bestehende Diarchie wird umgewandelt statt beendet: Beenden löst die Vanilla-Nachfolge aus.
+# Der Diarch muss am Hof des Herrschers sein (is_diarch_valid_trigger prüft liege).
+# Merker global_var:awr_nasir_regent: beim Thronwechsel bleibt er Regent (awr_fatimid.6).
+awr_nasir_make_regent_effect = {
+	if = {
+		limit = { NOT = { scope:awr_nasir.liege ?= this } }
+		add_courtier = scope:awr_nasir
+	}
+	if = {
+		limit = { has_active_diarchy = yes }
+		set_diarchy_type = regency
+	}
+	else = {
+		try_start_diarchy = regency
+	}
+	set_diarch = scope:awr_nasir
+	set_diarchy_swing = 100 # Höchste Macht: ab 80 nicht absetzbar, ab 95 Umsturzversuch möglich
+	set_global_variable = { name = awr_nasir_regent value = yes }
+}

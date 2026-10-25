@@ -222,15 +222,7 @@ awr_fatimid.5 = {
 		character:awr_nasir_al_dawla = { save_scope_as = awr_nasir }
 		# Gefestigte Regentschaft (regency). Eine bestehende Diarchie (Rasads Regentschaft oder ein KI-Wesir)
 		# wird umgewandelt statt beendet: Beenden löst die Vanilla-Nachfolge aus (Test 2: Nizar wurde Regent).
-		if = {
-			limit = { has_active_diarchy = yes }
-			set_diarchy_type = regency
-		}
-		else = {
-			try_start_diarchy = regency
-		}
-		set_diarch = scope:awr_nasir
-		set_diarchy_swing = 100 # Höchste Macht: ab 80 nicht absetzbar, ab 95 Umsturzversuch möglich
+		awr_nasir_make_regent_effect = yes # Scope: Kalif; braucht scope:awr_nasir
 		# Die Türken bleiben: 2000 Mann und die Belagerungsgeräte als eigenes Heer Nasirs in Kairo.
 		# Ohne war = … löst sich das Heer nach dem Krieg nicht auf; es endet mit Nasirs Tod (inheritable = no).
 		scope:awr_nasir = {
@@ -424,5 +416,45 @@ awr_fatimid.12 = {
 			modifier = hate_opinion
 			opinion = -30
 		}
+	}
+}
+
+# Neuer Kalif (Thronwechsel, auch durch Nizar): Nasir al-Dawla bleibt Regent.
+# Ausgelöst einen Tag nach on_title_gain für k_egypt (awr_fatimid_regent_stays in awr_on_actions.txt).
+awr_fatimid.6 = {
+	type = character_event
+	title = awr_fatimid.6.t
+	desc = awr_fatimid.6.desc
+	theme = court
+	override_background = { reference = throne_room_east }
+	left_portrait = {
+		character = root
+		animation = stress
+	}
+	right_portrait = {
+		character = character:awr_nasir_al_dawla
+		animation = scheme
+	}
+
+	trigger = {
+		is_alive = yes
+		has_title = title:k_egypt
+		character:awr_nasir_al_dawla ?= {
+			is_alive = yes
+			is_imprisoned = no
+			NOT = { this = root }
+		}
+		NOT = { is_at_war_with = character:awr_nasir_al_dawla }
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_fatimid.6 (Nasir bleibt Regent des neuen Kalifen)" }
+		character:awr_nasir_al_dawla = { save_scope_as = awr_nasir }
+		awr_nasir_make_regent_effect = yes
+	}
+
+	option = { # "Noch nicht."
+		name = awr_fatimid.6.a
+		custom_tooltip = awr_fatimid.3.vizier_tt
 	}
 }

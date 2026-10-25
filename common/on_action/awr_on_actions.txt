@@ -184,7 +184,10 @@ awr_steppe_first_child = {
 # Einige Übernahmen (Eroberung, manche Kriege, Debug "Take realm") setzen can_be_named_after_dynasty auf "no",
 # dann zeigt die Karte nur "Egypt". Bekommt ein Fatimide k_egypt oder e_arabia, wird die Erlaubnis wieder gesetzt.
 on_title_gain = {
-	on_actions = { awr_fatimid_keep_dynasty_name }
+	on_actions = {
+		awr_fatimid_keep_dynasty_name
+		awr_fatimid_regent_stays
+	}
 }
 
 # root = neuer Inhaber, scope:title = der Titel
@@ -200,5 +203,25 @@ awr_fatimid_keep_dynasty_name = {
 	}
 	effect = {
 		scope:title = { set_can_be_named_after_dynasty = yes }
+	}
+}
+
+# Thronwechsel in Kairo: Nasir al-Dawla bleibt Regent auch des neuen Kalifen (bis zu seinem Tod).
+# root = neuer Inhaber, scope:title = der Titel. Einen Tag später, nach dem Ende eines Krieges.
+awr_fatimid_regent_stays = {
+	trigger = {
+		scope:title = title:k_egypt
+		has_global_variable = awr_nasir_regent
+		character:awr_nasir_al_dawla ?= {
+			is_alive = yes
+			is_imprisoned = no
+			NOT = { this = root }
+		}
+	}
+	effect = {
+		trigger_event = {
+			id = awr_fatimid.6
+			days = 1
+		}
 	}
 }

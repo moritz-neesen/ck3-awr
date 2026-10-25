@@ -34,6 +34,10 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
    Only then Rasad goes to the court of Baghdad (leaving earlier makes her an invalid diarch → vanilla regent succession).
    The war army (bound to the war) disbands; `.5` spawns a lasting army for Nasir in Cairo: "Turkish Guard", 2000 men
    (10 horse archers, 6 armored horsemen, 7 mubarizun stacks) + 5 trebuchet stacks, no `war`, `inheritable = no`, `uses_supply = no`.
+   The regency setup is the scripted effect `awr_nasir_make_regent_effect` (sets `global_var:awr_nasir_regent`).
+6. **Change of Caliph (inheritance, war, Nizar):** `on_title_gain` for `k_egypt` → one day later `awr_fatimid.6`
+   ("The Regent Remains", new Caliph): Nasir becomes his courtier and entrenched regent again (power 100), as long as
+   he lives and is free. Nizar's chapter II needs his death and no regency.
 5. **3–5 weeks later, `awr_fatimid.4` (Caliph, one option):** `set_designated_heir` al-Majid (3098). Nizar gets `.12`
    (stress, −30 opinion of al-Majid).
 
