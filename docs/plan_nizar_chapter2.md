@@ -111,7 +111,12 @@ regiments to the crusaders).
 - Built: `common/schemes/scheme_types/awr_enlist_support_scheme.txt`, interaction `awr_enlist_support_interaction`,
   events `awr_nizar.20`–`.23`. The outcome "pledge" also happens at influence level 4 or more.
   Price: 100 (duchy rank and up: 200), Nasir's man double. Threat option: 50 % (+2 per intrigue, craven +20, brave −20);
-  on failure Nizar exposes the secret.
+  on failure: as Caliph, Nizar exposes the secret (only if he has no imprisonment reason on the vassal yet);
+  otherwise event `awr_nizar.24`: try to seize the vassal (50 %, ± prowess and intrigue). Failure: he escapes
+  (opinion −40), 15 % chance of a war against Nizar (`awr_power_struggle_war`; defeat = attacker imprisoned).
+- When Nizar's spymaster discovers the secret: 3–7 days later a variant of "Nasir's Man" (`awr_nizar.25` → `.23`).
+- Duplicate imprisonment reasons: `awr_power_struggle_start_war_effect` removes vanilla's `declared_war_in_admin`
+  when the defender is also the attacker's liege (otherwise two reasons from one war).
 
 ## 6. Nasir's counter-move (rare event)
 - Yearly, 10 % chance while Nizar has loyal vassals: Nasir has one of them arrested on dubious grounds

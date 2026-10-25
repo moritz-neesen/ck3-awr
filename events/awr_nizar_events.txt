@@ -177,7 +177,6 @@ awr_nizar.22 = {
 awr_nizar.23 = {
 	type = character_event
 	title = awr_nizar.23.t
-	desc = awr_nizar.23.desc
 	theme = intrigue
 	override_background = { reference = corridor_night }
 	left_portrait = {
@@ -189,6 +188,15 @@ awr_nizar.23 = {
 		animation = fear
 	}
 
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:awr_spy_report }
+				desc = awr_nizar.23.desc_spy
+			}
+			desc = awr_nizar.23.desc
+		}
+	}
 	immediate = {
 		# Nizar erfährt, wem er dient
 		scope:awr_vassal = {
@@ -274,10 +282,14 @@ awr_nizar.23 = {
 						modifier = angry_opinion
 						opinion = -30
 					}
-					random_secret = {
-						type = awr_secret_supports_nasir
-						expose_secret = root
-					}
+				}
+				# Als Kalif: Geheimnis bloßstellen (Haftgrund). Sonst: ihn festnehmen lassen (awr_nizar.24)
+				if = {
+					limit = { has_title = title:k_egypt }
+					awr_nizar_expose_supporter_effect = yes
+				}
+				else = {
+					trigger_event = awr_nizar.24
 				}
 			}
 		}
@@ -285,5 +297,104 @@ awr_nizar.23 = {
 	}
 	option = { # Abwarten
 		name = awr_nizar.23.e
+	}
+}
+
+# Nasirs Mann weigert sich (Nizar ist nicht Kalif): festnehmen lassen?
+awr_nizar.24 = {
+	type = character_event
+	title = awr_nizar.24.t
+	desc = awr_nizar.24.desc
+	theme = intrigue
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:awr_vassal
+		animation = scheme
+	}
+
+	trigger = {
+		scope:awr_vassal = {
+			is_alive = yes
+			is_imprisoned = no
+		}
+	}
+
+	option = { # Festnehmen
+		name = awr_nizar.24.a
+		random_list = {
+			50 = {
+				desc = awr_nizar.24.a.success
+				modifier = {
+					add = {
+						value = root.prowess
+						subtract = scope:awr_vassal.prowess
+						multiply = 2
+					}
+				}
+				modifier = {
+					add = {
+						value = root.intrigue
+						subtract = scope:awr_vassal.intrigue
+						multiply = 2
+					}
+				}
+				imprison = {
+					target = scope:awr_vassal
+					type = dungeon
+				}
+			}
+			50 = {
+				desc = awr_nizar.24.a.failure
+				scope:awr_vassal = {
+					add_opinion = {
+						target = root
+						modifier = attempted_imprisonment_opinion
+						opinion = -40
+					}
+				}
+				# Kleine Chance: er greift zu den Waffen
+				random = {
+					chance = 15
+					scope:awr_vassal = { awr_power_struggle_start_war_effect = { TARGET = root } }
+				}
+			}
+		}
+	}
+	option = { # Laufen lassen
+		name = awr_nizar.24.b
+	}
+}
+
+# Spion entdeckt das Geheimnis: einige Tage später "Nasirs Mann" (Variante).
+# Ausgelöst aus awr_secret_supports_nasir (on_discover), scope:awr_vassal gesetzt.
+awr_nizar.25 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 }
+		scope:awr_vassal = {
+			is_alive = yes
+			is_imprisoned = no
+			awr_supports_nasir_trigger = yes
+		}
+	}
+	immediate = {
+		save_scope_value_as = {
+			name = awr_price
+			value = {
+				value = 100
+				if = {
+					limit = { scope:awr_vassal.highest_held_title_tier >= tier_duchy }
+					multiply = 2
+				}
+			}
+		}
+		save_scope_value_as = { name = awr_spy_report value = yes }
+		trigger_event = awr_nizar.23
 	}
 }

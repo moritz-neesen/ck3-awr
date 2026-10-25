@@ -210,3 +210,47 @@ awr_nizar_refresh_story_effect = {
 		awr_story_nizar_update_display_effect = yes
 	}
 }
+
+# Scope: Angreifer. Krieg im Machtkampf gegen $TARGET$ (Nizar), Kriegsziel: dessen Haupttitel.
+# Doppelte Haftgründe vermeiden: Ist der Verteidiger zugleich der Lehnsherr des Angreifers, bekommt er von Vanilla
+# zwei Haftgründe (declared_war und declared_war_in_admin); der zweite wird entfernt.
+awr_power_struggle_start_war_effect = {
+	if = {
+		limit = {
+			exists = $TARGET$.primary_title
+			NOT = { is_at_war_with = $TARGET$ }
+		}
+		start_war = {
+			cb = awr_power_struggle_war
+			target = $TARGET$
+			target_title = $TARGET$.primary_title
+		}
+		if = {
+			limit = { liege ?= $TARGET$ }
+			save_scope_as = awr_ps_attacker
+			$TARGET$ = {
+				remove_opinion = {
+					target = scope:awr_ps_attacker
+					modifier = declared_war_in_admin
+				}
+			}
+		}
+	}
+}
+
+# Scope: Nizar. Bloßstellen nur, wenn er Kalif ist (dann wird es ein Haftgrund für ihn) und er noch keinen Haftgrund
+# gegen den Vasallen hat. Braucht scope:awr_vassal.
+awr_nizar_expose_supporter_effect = {
+	if = {
+		limit = {
+			has_title = title:k_egypt
+			NOT = { has_imprisonment_reason = scope:awr_vassal }
+		}
+		scope:awr_vassal = {
+			random_secret = {
+				type = awr_secret_supports_nasir
+				expose_secret = root
+			}
+		}
+	}
+}
