@@ -47,7 +47,7 @@
  awr_follower_position_tt:0 "If your camp lacks the building, the follower waits in your camp until you build it and appoint him."
  awr_follower_no_perks_tt:0 "You are no longer a child: the follower joins as a skilled member of your camp, without special gifts."
 
- awr_follower.20.t:0 "A Ship to Dalmatia"
- awr_follower.20.desc:0 "Shabbetai comes back from the harbour with salt on his boots and a grin on his face.\n\n“A Ragusan ship sails for the other coast in two days. The captain owes me money, so he will not ask about you.” He lowers his voice. “Across the Adriatic, the Pope's letters arrive late. And on the quays of Dalmatia there are men who know how to vanish. You will need such men.”"
- awr_follower.20.a:0 "“Book the passage.”"
+ awr_follower.20.t:0 "Contacts in Dalmatia"
+ awr_follower.20.desc:0 "Shabbetai comes back from the harbour late at night, smelling of tar and cheap wine.\n\n“I have friends on the other side of the Adriatic. Not the kind of friends you invite to Mass.” He sits down by the fire. “There is one in Ragusa, Dobroslav. They call him the Eel. He moves things past the Venetian customs, and sometimes people. If anyone can make a girl vanish from under the Pope's nose, it is him.”\n\nHe pulls a sealed paper from his coat. “A captain at the quay just found that he has room for a few more passengers. Do not ask how. He sails the day after tomorrow.”"
+ awr_follower.20.a:0 "“Then we sail.”"
  awr_follower.20.b:0 "“Not yet. Italy is not done with me.”"

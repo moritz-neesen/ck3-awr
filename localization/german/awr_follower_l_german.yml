@@ -47,7 +47,7 @@
  awr_follower_position_tt:0 "Fehlt Eurem Lager das Gebäude, wartet der Gefolgsmann im Lager, bis Ihr es baut und ihn ernennt."
  awr_follower_no_perks_tt:0 "Ihr seid kein Kind mehr: Der Gefolgsmann schließt sich als fähiges Mitglied Eures Lagers an, ohne besondere Gaben."
 
- awr_follower.20.t:0 "Ein Schiff nach Dalmatien"
- awr_follower.20.desc:0 "Schabbetai kommt vom Hafen zurück, Salz an den Stiefeln und ein Grinsen im Gesicht.\n\n»In zwei Tagen fährt ein Schiff aus Ragusa zur anderen Küste. Der Kapitän schuldet mir Geld, er wird nicht nach Euch fragen.« Er senkt die Stimme. »Jenseits der Adria kommen die Briefe des Papstes spät an. Und an den Kais von Dalmatien gibt es Männer, die wissen, wie man verschwindet. Solche Männer werdet Ihr brauchen.«"
- awr_follower.20.a:0 "»Bucht die Überfahrt.«"
+ awr_follower.20.t:0 "Kontakte in Dalmatien"
+ awr_follower.20.desc:0 "Schabbetai kommt spät in der Nacht vom Hafen zurück, er riecht nach Teer und billigem Wein.\n\n»Ich habe Freunde auf der anderen Seite der Adria. Nicht die Art Freunde, die man zur Messe einlädt.« Er setzt sich ans Feuer. »Einer sitzt in Ragusa, Dobroslav. Man nennt ihn den Aal. Er bringt Waren an den venezianischen Zöllnern vorbei, und manchmal auch Menschen. Wenn jemand Euch vor dem Papst verschwinden lassen kann, dann er.«\n\nEr zieht ein gesiegeltes Papier aus dem Mantel. »Ein Kapitän am Kai hat eben festgestellt, dass er noch Platz für ein paar Reisende hat. Fragt nicht, wie. Er läuft übermorgen aus.«"
+ awr_follower.20.a:0 "»Dann segeln wir.«"
  awr_follower.20.b:0 "»Noch nicht. Italien ist noch nicht fertig mit mir.«"

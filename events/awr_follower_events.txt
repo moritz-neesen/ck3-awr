@@ -509,9 +509,10 @@ awr_follower.8 = {
 	}
 }
 
-# awr_follower.20 – Shabbetai schlägt ein Schiff nach Dalmatien vor (einige Tage nach .2). Annehmen startet die Reise mit dem Lager.
+# awr_follower.20 – Kontakte in Dalmatien: Shabbetai kennt zwielichtige Leute drüben (Dobroslav) und "besorgt" eine Überfahrt.
+# Kommt einige Tage nach .2; Annehmen startet die Reise mit dem Lager. Er fragt höchstens 3 Mal ("Noch nicht" → 30–60 Tage später wieder).
 # Ziel: Küstenstadt in Ragusa, sonst irgendwo im Königreich Kroatien (dort wartet der Schmuggler).
-# Ist Aurora gerade unterwegs, fragt er 7 Tage später noch einmal (höchstens 6 Mal).
+# Ist Aurora gerade unterwegs, wartet .21 still 7 Tage (höchstens 6 Mal); das zählt nicht als Frage.
 awr_follower.20 = {
 	type = character_event
 	title = awr_follower.20.t
@@ -535,6 +536,11 @@ awr_follower.20 = {
 	}
 
 	immediate = {
+		if = {
+			limit = { NOT = { exists = var:awr_ship_asks } }
+			set_variable = { name = awr_ship_asks value = 0 }
+		}
+		change_variable = { name = awr_ship_asks add = 1 }
 		random_courtier = {
 			limit = { has_character_flag = awr_follower_caravan }
 			save_scope_as = awr_caravan
@@ -584,6 +590,11 @@ awr_follower.20 = {
 	# Noch nicht
 	option = {
 		name = awr_follower.20.b
+		if = {
+			limit = { var:awr_ship_asks < 3 }
+			remove_variable = awr_ship_tries
+			trigger_event = { id = awr_follower.21 days = { 30 60 } }
+		}
 	}
 }
 
