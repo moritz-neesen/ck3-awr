@@ -1,4 +1,4 @@
-# Plan: Nizar, Chapter II "The Power Struggle" (Der Machtkampf)
+﻿# Plan: Nizar, Chapter II "The Power Struggle" (Der Machtkampf)
 
 Status: plan, not built (2026-10-25). Replaces chapter II "The Throne of Cairo" in `docs/research_nizar.md`.
 Vanilla references: CK3 1.20.1.1.
@@ -143,6 +143,8 @@ regiments to the crusaders).
 - **Nizar gets only 250 men:** a vanilla `horse_archers` regiment of 2–3 stacks (random: the rest desert
   or go home), **with normal upkeep**.
 - Protection tier of Nasir drops by one.
+- Nizar's men-at-arms limit: each bribed regiment needs a free slot. The bribe gives Nizar `men_at_arms_limit` +1
+  (stacking modifier or a modifier per bribe), as Nasir's Guard needed `men_at_arms_limit = 3` (test: only 3 regiments otherwise).
 - **Risk:** 20 % chance that Nasir notices: he has one loyal vassal arrested (event from 6).
 - Result after four bribes: Nasir has no Guard; Nizar has at most about 1000 horse archers for 1800 treasury
   plus monthly upkeep – strong, but paid for.

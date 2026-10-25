@@ -132,12 +132,12 @@ awr_nasir_create_guard_effect = {
 	if = {
 		limit = { NOT = { has_variable = awr_guard_created } }
 		set_variable = { name = awr_guard_created value = yes }
+		add_character_modifier = awr_turkish_commander_modifier # zuerst: erhöht die Zahl der möglichen Regimenter
 		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
 		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
 		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
 		create_maa_regiment = { type = awr_turkish_guard check_can_recruit = no size = 5 }
 		create_maa_regiment = { type = trebuchet check_can_recruit = no size = 5 }
-		add_character_modifier = awr_turkish_commander_modifier
 	}
 	awr_nasir_update_guard_protection_effect = yes
 }

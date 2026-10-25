@@ -19,6 +19,7 @@ awr_digging_for_dirt_modifier = {
 awr_turkish_commander_modifier = {
 	icon = martial_positive
 	monthly_income = 10
+	men_at_arms_limit = 3 # Platz für 4 Garde-Regimenter und die Tribocke (ohne: nur 3 Regimenter möglich)
 }
 # Als Regent: nur Hinweis (Macht fest bei 90, siehe awr_nasir_regency_clamp_effect)
 awr_entrenched_regent_modifier = {
