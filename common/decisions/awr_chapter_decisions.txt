@@ -575,3 +575,75 @@ awr_nizar_chapter_4_decision = {
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }
+
+# Nizar, Kapitel II – Den Verräter stürzen (docs/plan_nizar_chapter2.md)
+awr_oust_the_traitor_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_prison.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 90
+	cooldown = { years = 3 }
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 }
+		awr_nasir_is_regent_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_at_war = no
+	}
+
+	effect = {
+		custom_tooltip = awr_oust_the_traitor_decision_effect_tt
+		hidden_effect = { awr_oust_the_traitor_effect = yes }
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Nizar, Kapitel II – Die türkische Garde bestechen
+awr_bribe_turkish_guard_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_golden_age.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 89
+	cooldown = { years = 1 }
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 }
+		character:awr_nasir_al_dawla ?= {
+			is_alive = yes
+			is_imprisoned = no
+		}
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = awr_bribe_turkish_guard_has_guard_tt
+			character:awr_nasir_al_dawla = {
+				any_maa_regiment = { is_maa_type = awr_turkish_guard }
+			}
+		}
+		NOT = { is_at_war_with = character:awr_nasir_al_dawla }
+	}
+
+	cost = {
+		gold = awr_bribe_guard_cost_value
+	}
+
+	effect = {
+		custom_tooltip = awr_bribe_turkish_guard_decision_effect_tt
+		hidden_effect = { awr_bribe_turkish_guard_effect = yes }
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

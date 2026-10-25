@@ -117,6 +117,20 @@ awr_power_struggle_war = {
 
 	on_victory_desc = awr_power_struggle_war_victory_desc
 	on_victory = {
+		# Nasir siegt: wieder Regent (Macht 90), seine Männer plündern den Kalifen
+		if = {
+			limit = { scope:attacker = character:awr_nasir_al_dawla }
+			scope:attacker = { save_scope_as = awr_nasir }
+			title:k_egypt.holder ?= {
+				awr_nasir_make_regent_effect = yes
+				if = {
+					limit = { has_treasury = yes }
+					remove_treasury = 200
+				}
+				else = { remove_short_term_gold = 200 }
+			}
+			scope:attacker = { add_gold = 200 }
+		}
 		scope:attacker = {
 			add_prestige = medium_prestige_value
 			add_truce_both_ways = {
@@ -156,6 +170,31 @@ awr_power_struggle_war = {
 					target = scope:attacker
 					type = dungeon
 				}
+			}
+			# Auch die übrigen Angreifer (Nasirs Anhänger) kommen in den Kerker
+			scope:war = {
+				every_war_attacker = {
+					limit = {
+						NOT = { this = scope:attacker }
+						is_alive = yes
+						is_imprisoned = no
+					}
+					save_temporary_scope_as = awr_ps_loser
+					scope:defender = {
+						imprison = {
+							target = scope:awr_ps_loser
+							type = dungeon
+						}
+					}
+				}
+			}
+			# Nasir besiegt: der Verräter ist gestürzt
+			if = {
+				limit = {
+					scope:attacker = character:awr_nasir_al_dawla
+					awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 }
+				}
+				awr_nizar_traitor_fallen_effect = yes
 			}
 		}
 		scope:attacker = {

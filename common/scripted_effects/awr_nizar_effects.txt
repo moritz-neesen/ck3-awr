@@ -254,3 +254,211 @@ awr_nizar_expose_supporter_effect = {
 		}
 	}
 }
+
+# ===== Schritt 3: Den Verräter stürzen, Garde bestechen, Gegenzüge =====
+
+# Scope: Kalif. Nasirs Regentschaft beenden (end_diarchy wie Vanillas Entlassung). Einen Tag später entfernt
+# awr_nizar.31 eine Regentschaft, die Vanilla neu vergeben hat, wenn der Kalif keine braucht.
+awr_end_nasir_regency_effect = {
+	if = {
+		limit = { diarch ?= character:awr_nasir_al_dawla }
+		end_diarchy = yes
+	}
+	if = {
+		limit = { has_global_variable = awr_nasir_regent }
+		remove_global_variable = awr_nasir_regent
+	}
+	character:awr_nasir_al_dawla ?= {
+		if = {
+			limit = { has_character_modifier = awr_entrenched_regent_modifier }
+			remove_character_modifier = awr_entrenched_regent_modifier
+		}
+	}
+	trigger_event = {
+		id = awr_nizar.31
+		days = 1
+	}
+}
+
+# Scope: Nasir. Garde und Belagerungsgeräte auflösen, Sold-Modifikator weg.
+awr_nasir_disband_guard_effect = {
+	every_maa_regiment = {
+		limit = {
+			OR = {
+				is_maa_type = awr_turkish_guard
+				is_maa_type = trebuchet
+			}
+		}
+		destroy_maa_regiment = yes
+	}
+	if = {
+		limit = { has_character_modifier = awr_turkish_commander_modifier }
+		remove_character_modifier = awr_turkish_commander_modifier
+	}
+	awr_nasir_update_guard_protection_effect = yes
+}
+
+# Scope: Nizar. Der Verräter ist gestürzt (Festnahme oder Sieg im Krieg). Nasir ist schon gefangen.
+# Herrscht noch der Vater, dankt er zu Nizars Gunsten ab (awr_nizar.30).
+awr_nizar_traitor_fallen_effect = {
+	title:k_egypt.holder ?= {
+		save_scope_as = awr_caliph
+		awr_end_nasir_regency_effect = yes
+	}
+	character:awr_nasir_al_dawla ?= { awr_nasir_disband_guard_effect = yes }
+	if = {
+		limit = {
+			exists = scope:awr_caliph
+			NOT = { scope:awr_caliph = root }
+			scope:awr_caliph = { is_parent_of = root }
+		}
+		trigger_event = {
+			id = awr_nizar.30
+			days = 3
+		}
+	}
+	awr_nizar_refresh_story_effect = yes
+}
+
+# Scope: Nizar. "Den Verräter stürzen": mit 66 % der Stärke Festnahme, sonst Aufstand.
+awr_oust_the_traitor_effect = {
+	awr_nizar_refresh_story_effect = yes
+	if = {
+		limit = {
+			any_owned_story = {
+				story_type = awr_story_nizar
+				var:awr_support_real >= 66
+			}
+		}
+		character:awr_nasir_al_dawla = {
+			save_scope_as = awr_nasir
+		}
+		# Erst die Regentschaft beenden, dann festnehmen (ein gefangener Diarch löst sonst die Vanilla-Nachfolge aus)
+		title:k_egypt.holder ?= { awr_end_nasir_regency_effect = yes }
+		imprison = {
+			target = scope:awr_nasir
+			type = dungeon
+		}
+		awr_nizar_traitor_fallen_effect = yes
+		trigger_event = awr_nizar.35
+	}
+	else = {
+		trigger_event = awr_nizar.32
+	}
+}
+
+# Scope: Nizar. Nasir erhebt sich: Krieg gegen Nizar, heimliche Anhänger als Angreifer (jetzt bekannt),
+# Nizars Treue als Verteidiger. Die Regentschaft wird per Skript beendet (Vanilla tut das nicht).
+awr_nasir_rises_effect = {
+	save_scope_as = awr_nizar_owner
+	character:awr_nasir_al_dawla ?= {
+		save_scope_as = awr_nasir
+		awr_power_struggle_start_war_effect = { TARGET = scope:awr_nizar_owner }
+		random_character_war = {
+			limit = {
+				using_cb = awr_power_struggle_war
+				primary_attacker = scope:awr_nasir
+			}
+			save_scope_as = awr_ps_war
+		}
+	}
+	if = {
+		limit = { exists = scope:awr_ps_war }
+		title:k_egypt.holder ?= {
+			awr_end_nasir_regency_effect = yes
+			every_vassal = {
+				limit = {
+					awr_power_struggle_vassal_trigger = yes
+					NOT = { this = scope:awr_nizar_owner }
+					NOT = { is_at_war_with = scope:awr_nizar_owner }
+				}
+				save_temporary_scope_as = awr_ps_char
+				if = {
+					limit = { awr_supports_nasir_trigger = yes }
+					random_secret = {
+						type = awr_secret_supports_nasir
+						limit = { NOT = { is_known_by = scope:awr_nizar_owner } }
+						reveal_to = scope:awr_nizar_owner
+					}
+					scope:awr_ps_war = { add_attacker = scope:awr_ps_char }
+				}
+				else_if = {
+					limit = { awr_pledged_to_nizar_trigger = yes }
+					scope:awr_ps_war = { add_defender = scope:awr_ps_char }
+				}
+			}
+		}
+	}
+	awr_nizar_refresh_story_effect = yes
+}
+
+# Scope: Nizar. "Die türkische Garde bestechen": Nasir verliert ein Regiment, Nizar bekommt 200–300 Mann.
+awr_bribe_turkish_guard_effect = {
+	save_scope_as = awr_nizar_owner
+	random_owned_story = {
+		limit = { story_type = awr_story_nizar }
+		if = {
+			limit = { NOT = { has_variable = awr_bribes } }
+			set_variable = { name = awr_bribes value = 0 }
+		}
+		change_variable = { name = awr_bribes add = 1 }
+	}
+	character:awr_nasir_al_dawla ?= {
+		random_maa_regiment = {
+			limit = { is_maa_type = awr_turkish_guard }
+			destroy_maa_regiment = yes
+		}
+		awr_nasir_update_guard_protection_effect = yes
+	}
+	save_scope_value_as = {
+		name = awr_defectors
+		value = {
+			integer_range = {
+				min = 2
+				max = 3
+			}
+		}
+	}
+	# Ein Regiment für alle Überläufer; neues Regiment (mit einem Platz mehr) nur, wenn keins wachsen kann
+	if = {
+		limit = {
+			any_maa_regiment = {
+				is_maa_type = awr_turkish_defectors
+				can_upgrade_maa = yes
+			}
+		}
+		random_maa_regiment = {
+			limit = {
+				is_maa_type = awr_turkish_defectors
+				can_upgrade_maa = yes
+			}
+			change_maa_regiment_size = {
+				size = scope:awr_defectors
+				reinforce = yes
+			}
+		}
+	}
+	else = {
+		if = {
+			limit = { has_character_modifier = awr_defector_slot_1_modifier }
+			add_character_modifier = awr_defector_slot_2_modifier
+		}
+		else = {
+			add_character_modifier = awr_defector_slot_1_modifier
+		}
+		# Regiment erst am nächsten Tag: der Platz (men_at_arms_limit) wirkt erst nach der Neuberechnung
+		trigger_event = {
+			id = awr_nizar.33
+			days = 1
+		}
+	}
+	# Risiko: Nasir bemerkt es (20 %) und lässt einen treuen Vasallen verhaften
+	random = {
+		chance = 20
+		trigger_event = {
+			id = awr_nizar.34
+			days = { 7 20 }
+		}
+	}
+	awr_nizar_refresh_story_effect = yes
+}

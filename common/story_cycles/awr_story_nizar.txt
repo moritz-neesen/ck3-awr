@@ -88,6 +88,8 @@ awr_story_nizar = {
 		decisions = {
 			awr_nizar_chapter_1_decision
 			awr_nizar_chapter_2_decision
+			awr_oust_the_traitor_decision
+			awr_bribe_turkish_guard_decision
 			awr_nizar_chapter_3_decision
 			awr_nizar_chapter_4_decision
 		}
@@ -122,6 +124,20 @@ awr_story_nizar = {
 		triggered_effect = {
 			trigger = { exists = story_owner }
 			effect = { awr_story_nizar_update_display_effect = yes }
+		}
+	}
+
+	# Kapitel II: jährlich 10 % – Nasir lässt einen von Nizars treuen Vasallen verhaften (awr_nizar.34)
+	effect_group = {
+		years = 1
+		chance = 10
+		trigger = {
+			exists = story_owner
+			var:awr_chapter = 2
+		}
+		triggered_effect = {
+			trigger = { always = yes }
+			effect = { story_owner = { trigger_event = awr_nizar.34 } }
 		}
 	}
 

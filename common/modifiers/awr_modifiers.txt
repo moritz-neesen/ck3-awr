@@ -46,3 +46,13 @@ awr_guard_protection_1_modifier = {
 	enemy_hostile_scheme_success_chance_add = -5
 	enemy_hostile_scheme_success_chance_max_add = -10
 }
+
+# Nizar: Platz für die übergelaufene Garde (genau so viel wie nötig; "Die türkische Garde bestechen")
+awr_defector_slot_1_modifier = {
+	icon = martial_positive
+	men_at_arms_limit = 1
+}
+awr_defector_slot_2_modifier = {
+	icon = martial_positive
+	men_at_arms_limit = 1
+}

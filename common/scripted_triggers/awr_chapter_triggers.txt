@@ -539,3 +539,12 @@ awr_supports_nasir_trigger = {
 awr_pledged_to_nizar_trigger = {
 	has_variable = awr_pledged_nizar
 }
+
+# Scope: beliebig. Nasir ist frei, lebt und ist Regent des Kalifen.
+awr_nasir_is_regent_trigger = {
+	character:awr_nasir_al_dawla ?= {
+		is_alive = yes
+		is_imprisoned = no
+	}
+	title:k_egypt.holder ?= { diarch ?= character:awr_nasir_al_dawla }
+}

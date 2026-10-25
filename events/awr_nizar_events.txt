@@ -398,3 +398,192 @@ awr_nizar.25 = {
 		trigger_event = awr_nizar.23
 	}
 }
+
+# ===== Schritt 3 =====
+
+# Der Imam dankt ab: Der Vater bestimmt Nizar zum Erben und übergibt ihm den Thron.
+awr_nizar.30 = {
+	type = character_event
+	title = awr_nizar.30.t
+	desc = awr_nizar.30.desc
+	theme = court
+	override_background = { reference = throne_room_east }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:awr_caliph
+		animation = happiness
+	}
+	trigger = {
+		exists = scope:awr_caliph
+		scope:awr_caliph = {
+			is_alive = yes
+			has_title = title:k_egypt
+		}
+	}
+	immediate = {
+		scope:awr_caliph = {
+			set_designated_heir = root
+		}
+	}
+	option = {
+		name = awr_nizar.30.a
+		custom_tooltip = awr_nizar.30.tt
+		scope:awr_caliph = { depose = yes }
+		awr_nizar_refresh_story_effect = yes
+	}
+}
+
+# Einen Tag nach dem Ende von Nasirs Regentschaft: hat Vanilla einen neuen Regenten bestimmt, obwohl der Kalif
+# keinen braucht, wird diese Regentschaft beendet. Scope: Kalif.
+awr_nizar.31 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		if = {
+			limit = {
+				has_active_diarchy = yes
+				can_leave_diarchy_trigger = yes
+				OR = {
+					has_diarchy_type = regency
+					has_diarchy_type = temporary_regency
+				}
+			}
+			end_diarchy = yes
+		}
+	}
+}
+
+# Zu wenig Unterstützung: Nasir erhebt sich.
+awr_nizar.32 = {
+	type = character_event
+	title = awr_nizar.32.t
+	desc = awr_nizar.32.desc
+	theme = war
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = character:awr_nasir_al_dawla
+		animation = war_attacker
+	}
+	option = {
+		name = awr_nizar.32.a
+		awr_nasir_rises_effect = yes
+		custom_tooltip = awr_nizar.32.tt
+	}
+}
+
+# Bestechung: die übergelaufenen Männer bilden ein neues Regiment (ein Tag nach dem zusätzlichen Platz)
+awr_nizar.33 = {
+	type = character_event
+	hidden = yes
+	immediate = {
+		create_maa_regiment = {
+			type = awr_turkish_defectors
+			check_can_recruit = no
+			size = scope:awr_defectors
+		}
+	}
+}
+
+# Nasirs Gegenzug: einer von Nizars treuen Vasallen wird unter einem Vorwand verhaftet.
+awr_nizar.34 = {
+	type = character_event
+	title = awr_nizar.34.t
+	desc = {
+		desc = awr_nizar.34.desc_intro
+		random_valid = {
+			desc = awr_nizar.34.desc_embezzlement
+			desc = awr_nizar.34.desc_heresy
+		}
+	}
+	theme = intrigue
+	override_background = { reference = council_chamber }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:awr_arrested
+		animation = fear
+	}
+	lower_right_portrait = character:awr_nasir_al_dawla
+	trigger = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_nizar CHAPTER = 2 }
+		awr_nasir_is_regent_trigger = yes
+		title:k_egypt.holder ?= {
+			any_vassal = {
+				awr_pledged_to_nizar_trigger = yes
+				is_imprisoned = no
+				NOT = { this = root }
+			}
+		}
+	}
+	immediate = {
+		title:k_egypt.holder = {
+			random_vassal = {
+				limit = {
+					awr_pledged_to_nizar_trigger = yes
+					is_imprisoned = no
+					NOT = { this = root }
+				}
+				save_scope_as = awr_arrested
+			}
+		}
+		character:awr_nasir_al_dawla = {
+			imprison = {
+				target = scope:awr_arrested
+				type = dungeon
+			}
+		}
+		scope:awr_arrested = { remove_variable = awr_pledged_nizar }
+	}
+	option = { # Hinnehmen
+		name = awr_nizar.34.a
+		awr_nizar_refresh_story_effect = yes
+	}
+	option = { # Protest im Diwan
+		name = awr_nizar.34.b
+		trigger = { influence >= major_influence_value }
+		change_influence = {
+			value = major_influence_value
+			multiply = -1
+		}
+		scope:awr_arrested = {
+			release_from_prison = yes
+			awr_pledge_to_nizar_effect = yes
+		}
+		awr_nizar_refresh_story_effect = yes
+	}
+	option = { # Das Maß ist voll
+		name = awr_nizar.34.c
+		custom_tooltip = awr_nizar.34.c.tt
+		awr_oust_the_traitor_effect = yes
+	}
+}
+
+# Festnahme gelungen
+awr_nizar.35 = {
+	type = character_event
+	title = awr_nizar.35.t
+	desc = awr_nizar.35.desc
+	theme = intrigue
+	override_background = { reference = throne_room_east }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = character:awr_nasir_al_dawla
+		animation = prisonhouse
+	}
+	option = {
+		name = awr_nizar.35.a
+	}
+}

@@ -37,3 +37,40 @@ awr_turkish_guard = {
 	ai_quality = { value = 140 }
 	icon = horse_archers
 }
+
+# Übergelaufene Garde: bestochene Regimenter Nasirs bei Nizar ("Die türkische Garde bestechen").
+# Werte wie awr_turkish_guard, aber mit dem Unterhalt der Vanilla-Reiterschützen.
+awr_turkish_defectors = {
+	type = archer_cavalry
+
+	damage = 36
+	toughness = 18
+	pursuit = 40
+	screen = 30
+
+	terrain_bonus = {
+		steppe = { damage = 45 }
+		plains = { damage = 20 }
+		drylands = { damage = 20 }
+		jungle = { damage = -20 pursuit = -20 }
+		wetlands = { damage = -30 pursuit = -30 }
+		mountains = { damage = -30 pursuit = -30 }
+		desert_mountains = { damage = -30 pursuit = -30 }
+	}
+
+	counters = {
+		skirmishers = 1
+		heavy_infantry = 1
+	}
+
+	can_recruit = { always = no }
+
+	buy_cost = { gold = 0 }
+	low_maintenance_cost = { gold = horse_archers_low_maint_cost } # Vanilla-Unterhalt der Reiterschützen
+	high_maintenance_cost = { gold = horse_archers_high_maint_cost }
+	provision_cost = 7 # wie Vanillas @provisions_cost_cavalry_cheap
+
+	stack = 100
+	ai_quality = { value = 140 }
+	icon = horse_archers
+}

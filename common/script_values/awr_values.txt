@@ -99,3 +99,18 @@ awr_theodosian_total_value = {
 		add = 1
 	}
 }
+
+# Kosten "Die türkische Garde bestechen": 300, je frühere Bestechung +100. Scope: Nizar
+awr_bribe_guard_cost_value = {
+	value = 300
+	every_owned_story = {
+		limit = {
+			story_type = awr_story_nizar
+			has_variable = awr_bribes
+		}
+		add = {
+			value = var:awr_bribes
+			multiply = 100
+		}
+	}
+}
