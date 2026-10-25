@@ -129,7 +129,9 @@ awr_enlist_support_odds_value = {
 		multiply = 8
 	}
 	add = {
-		value = scope:target.opinion(scope:owner)
+		value = {
+			scope:target = { value = "opinion(scope:owner)" }
+		}
 		multiply = 0.5
 	}
 	min = 25
