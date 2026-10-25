@@ -183,8 +183,41 @@ awr_naples_takeover_effect = {
 	awr_log_effect = { MSG = "Übernahme: Neapel an den Legaten, Auroras Lager erstellt" }
 }
 
+# Scope: Aurora. Räumt das neue Lager: Das Spiel füllt ein neues Lager selbst mit Gefolgsleuten (Test 25.10.)
+# und nimmt Irene heraus. Alle außer Irene und Auroras eigenen Gefolgsleuten gehen in den Pool; Irene kommt zurück.
+awr_naples_camp_cleanup_effect = {
+	every_courtier = {
+		limit = {
+			NOT = { this = character:awr_irene }
+			NOR = {
+				has_character_flag = awr_follower_soldier
+				has_character_flag = awr_follower_caravan
+				has_character_flag = awr_follower_merchant
+				has_character_flag = awr_follower_scholar
+				has_character_flag = awr_follower_chaplain
+				has_character_flag = awr_follower_smuggler
+				has_character_flag = awr_follower_bard
+				has_character_flag = awr_follower_huntsman
+				has_character_flag = awr_steppe_rider
+			}
+		}
+		move_to_pool = yes
+	}
+	character:awr_irene ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				NOT = { liege ?= root }
+			}
+			root = { add_courtier = character:awr_irene }
+		}
+	}
+}
+
 # Scope: Aurora. Die Flucht: Startgold, Irene als Vormund, Gejagt, Reise-Puls
 awr_naples_flight_effect = {
+	awr_naples_camp_cleanup_effect = yes
+	trigger_event = { id = awr_naples.12 days = 3 } # zweite Räumung, falls das Spiel später noch Leute erzeugt
 	add_gold = 75
 	character:awr_irene ?= {
 		if = {

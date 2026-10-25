@@ -194,3 +194,11 @@ awr_naples.6 = {
 		awr_naples_flight_effect = yes
 	}
 }
+
+# .12 – versteckt, 3 Tage nach der Flucht: Lager noch einmal räumen
+awr_naples.12 = {
+	type = character_event
+	hidden = yes
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_naples_camp_cleanup_effect = yes }
+}
