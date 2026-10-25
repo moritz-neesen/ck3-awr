@@ -453,7 +453,7 @@ awr_fatimid.6 = {
 		awr_nasir_make_regent_effect = yes
 	}
 
-	option = { # "Noch nicht."
+	option = { # "Meine Zeit wird kommen."
 		name = awr_fatimid.6.a
 		custom_tooltip = awr_fatimid.3.vizier_tt
 	}
