@@ -6,24 +6,40 @@ awr_hunt_outcome_effect = {
 	random_list = {
 		$BUFF$ = {
 			show_chance = no
-			add_character_modifier = { modifier = awr_hunt_good_day_modifier months = 6 }
+			send_interface_toast = {
+				title = awr_toast_hunt_buff
+				left_icon = root
+				add_character_modifier = { modifier = awr_hunt_good_day_modifier months = 6 }
+			}
 		}
 		$PROW$ = {
 			show_chance = no
-			add_prowess_skill = 1
+			send_interface_toast = {
+				title = awr_toast_hunt_prowess
+				left_icon = root
+				add_prowess_skill = 1
+			}
 		}
 		$TRAIT$ = {
 			show_chance = no
 			trigger = { is_adult = yes }
-			if = {
-				limit = { has_trait = lifestyle_hunter }
-				add_trait_xp = { trait = lifestyle_hunter track = hunter value = minor_trait_xp }
+			send_interface_toast = {
+				title = awr_toast_hunt_trait
+				left_icon = root
+				if = {
+					limit = { has_trait = lifestyle_hunter }
+					add_trait_xp = { trait = lifestyle_hunter track = hunter value = minor_trait_xp }
+				}
+				else = { add_trait = lifestyle_hunter }
 			}
-			else = { add_trait = lifestyle_hunter }
 		}
 		$NONE$ = {
 			show_chance = no
-			add_stress = minor_stress_loss
+			send_interface_toast = {
+				title = awr_toast_hunt_none
+				left_icon = root
+				add_stress = minor_stress_loss
+			}
 		}
 	}
 }
@@ -33,24 +49,40 @@ awr_practice_outcome_effect = {
 	random_list = {
 		$XP$ = {
 			show_chance = no
-			add_martial_lifestyle_xp = minor_lifestyle_xp
+			send_interface_toast = {
+				title = awr_toast_practice_xp
+				left_icon = root
+				add_martial_lifestyle_xp = minor_lifestyle_xp
+			}
 		}
 		$PROW$ = {
 			show_chance = no
-			add_prowess_skill = 1
+			send_interface_toast = {
+				title = awr_toast_practice_prowess
+				left_icon = root
+				add_prowess_skill = 1
+			}
 		}
 		$TRAIT$ = {
 			show_chance = no
 			trigger = { is_adult = yes }
-			if = {
-				limit = { has_trait = lifestyle_blademaster }
-				add_trait_xp = { trait = lifestyle_blademaster value = lifestyle_blademaster_xp_gain_minor_value }
+			send_interface_toast = {
+				title = awr_toast_practice_trait
+				left_icon = root
+				if = {
+					limit = { has_trait = lifestyle_blademaster }
+					add_trait_xp = { trait = lifestyle_blademaster value = lifestyle_blademaster_xp_gain_minor_value }
+				}
+				else = { add_trait = lifestyle_blademaster }
 			}
-			else = { add_trait = lifestyle_blademaster }
 		}
 		$NONE$ = {
 			show_chance = no
-			add_stress = minor_stress_loss
+			send_interface_toast = {
+				title = awr_toast_practice_none
+				left_icon = root
+				add_stress = minor_stress_loss
+			}
 		}
 	}
 }
