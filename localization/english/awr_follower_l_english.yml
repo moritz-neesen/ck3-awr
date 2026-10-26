@@ -6,7 +6,6 @@
  awr_name_nikolaos:0 "Nikolaos"
  awr_name_dobroslav:0 "Dobroslav"
  awr_name_peire:0 "Peire"
- awr_name_botond:0 "Botond"
  awr_old_loyalty_opinion:0 "Old Loyalty to House Valerian"
  awr_follower_loyalty_opinion:0 "Sworn to the Valerian Faithful"
 
@@ -31,8 +30,8 @@
  awr_follower.7.t:0 "The Nightingale"
  awr_follower.7.desc:0 "After the feast, when the lords are drunk, a young jongleur steps into the hall with a lute and sings the whole court into silence. Then he sees me in the shadows, and his eyes light up.\n\n“Peire Rossinhol, the Nightingale,” he says later, with a bow far too deep. “I sing of heroes, my lady, but the heroes here are fat and old. A runaway countess riding east to win back her city, now that is a song worth singing. Let me follow you and write it.”"
  awr_follower.7.a:0 "“Only if it ends well.”"
- awr_follower.8.t:0 "The Old Hunter"
- awr_follower.8.desc:0 "We have been lost in the forest for two days when an old man steps out of the trees as if he had grown there. He looks at our tracks, then at us, and shakes his head.\n\nHis name is Botond. He speaks little, and then mostly to his dogs. But he leads us out by nightfall, and when I offer him silver, he looks at my bow instead. “You hold it like a girl from the city,” he says. “Give me a year, and you will hold it like a Magyar.”"
+ awr_follower.8.t:0 "The Hunter of the Border Hills"
+ awr_follower.8.desc:0 "The track over the pass is narrower than Leon's map promised. On the second day we lose it altogether, and the mules refuse to go on.\n\nThen a man sits on a rock above us, a bow across his knees, as if he had been waiting there all morning. Grey beard, sheepskin cloak, a cross of black wood on a cord. He watches us struggle a while longer before he climbs down.\n\n“Vardan,” he says. “My fathers held these hills for the emperor against the Arabs, and now against the Turks. The emperor has forgotten us, so I hunt.” He studies my bow and shakes his head. “You hold it like a girl from the city. These mountains eat girls from the city. Give me a year, and they will not eat you.”"
  awr_follower.8.a:0 "“One year, then.”"
 
  awr_follower_soldier_perks_tt:0 "#bold Until you are 16#!, while he is your #V Second#!:\n$BULLET_WITH_TAB$#V Just One More Hill#!: on the road you can gain prowess and the [GetTrait('lifestyle_traveler').GetName(GetNullCharacter)] trait\n$BULLET_WITH_TAB$#V Finally There#!: prestige and less stress at the end of every journey"
@@ -59,3 +58,4 @@
  awr_friend_campfire_tales:0 "Tales by the campfire"
  awr_follower.1.desc_benevento:0 "The old man sheathes his sword and goes down on one knee in the dust, right there in the square.\n\n“Leon, my lady. Twenty years in your father's guard.” He spits. “When the legate's men came, they told us to serve the Church or go. I went. I have been following the rumours of a girl and a Greek woman for a week.” He looks at the bounty hunter groaning by the well. “It seems I was not the only one.”\n\nHe stands up, slowly; his knees are older than his sword arm. “Your father gave me bread for twenty years. Let me give his daughter a sword for the rest of them.”"
  awr_follower.1.guard_tt:0 "Leon brings the #V Valerian Guard#!: whenever someone tries to seize you, ten loyal men stand with you in that war."
+ awr_name_vardan:0 "Vardan"

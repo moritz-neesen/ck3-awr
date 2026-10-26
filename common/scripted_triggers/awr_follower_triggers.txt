@@ -4,7 +4,7 @@
 #   soldier  Leon, Second                 – Italien (Region), Burg (Siedlungsbesuch)
 #   caravan  Shabbetai, Caravan Master    – Italien (Region), jede Siedlung
 #   smuggler Dobroslav, Head Porter       – Königreich Kroatien, Küstenstadt (50 %)
-#   huntsman Botond, Huntsman             – Königreich Ungarn, Waldgrafschaft (50 %)
+#   huntsman Vardan, Huntsman             – Anatolien, Berge/Hügel/Wald, unterwegs (Reise-Puls, 15 %)
 #   scholar  Rodelinda, Personal Physician – Konstantinopel (POI oder Siedlung)
 #   chaplain Nikolaos, Camp Priest        – Königreich Jerusalem, heilige Stätte oder Tempel
 #   merchant Farrukhzad, Quartermaster    – Persien oder Chorasan, Seidenstraße oder Stadt
@@ -36,13 +36,31 @@ awr_follower_smuggler_here_trigger = {
 }
 awr_follower_huntsman_here_trigger = {
 	NOT = { has_character_flag = awr_follower_huntsman_joined }
+	is_travelling = yes
 	location = {
-		has_holding = yes
 		OR = {
+			terrain = mountains
+			terrain = hills
 			terrain = forest
-			terrain = taiga
 		}
-		county = { target_is_de_jure_liege_or_above = title:k_hungary }
+		county = {
+			OR = {
+				target_is_de_jure_liege_or_above = title:d_ephese
+				target_is_de_jure_liege_or_above = title:d_opsikion
+				target_is_de_jure_liege_or_above = title:d_cilicia
+				target_is_de_jure_liege_or_above = title:d_cibyrrhaeot
+				target_is_de_jure_liege_or_above = title:d_anatolia
+				target_is_de_jure_liege_or_above = title:d_thracesia
+				target_is_de_jure_liege_or_above = title:d_optimatoi
+				target_is_de_jure_liege_or_above = title:d_bucellaria
+				target_is_de_jure_liege_or_above = title:d_paphlagonia
+				target_is_de_jure_liege_or_above = title:d_armeniac
+				target_is_de_jure_liege_or_above = title:d_sebasteia
+				target_is_de_jure_liege_or_above = title:d_charsianon
+				target_is_de_jure_liege_or_above = title:d_cappadocia
+				target_is_de_jure_liege_or_above = title:d_chaldia
+			}
+		}
 	}
 }
 awr_follower_scholar_here_trigger = {

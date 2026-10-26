@@ -5,6 +5,14 @@
 
 # Scope: Aurora. Alle 2 Tage (awr_aurora.1)
 awr_aurora_pulse_effect = {
+	# Jäger Vardan: unterwegs in den Bergen und Wäldern Anatoliens (15 % je Puls)
+	if = {
+		limit = { awr_follower_huntsman_here_trigger = yes }
+		random = {
+			chance = 15
+			trigger_event = awr_follower.8
+		}
+	}
 	# Been There, Done That (Gelehrte): Marker für die überschriebenen Vanilla-Werte (zz_awr_poi_values.txt)
 	if = {
 		limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_scholar POSITION = court_physician_court_position } }

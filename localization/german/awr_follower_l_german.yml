@@ -6,7 +6,6 @@
  awr_name_nikolaos:0 "Nikolaos"
  awr_name_dobroslav:0 "Dobroslav"
  awr_name_peire:0 "Peire"
- awr_name_botond:0 "Botond"
  awr_old_loyalty_opinion:0 "Alte Treue zum Haus Valerian"
  awr_follower_loyalty_opinion:0 "Den Valerianischen Getreuen verschworen"
 
@@ -31,8 +30,8 @@
  awr_follower.7.t:0 "Die Nachtigall"
  awr_follower.7.desc:0 "Nach dem Festmahl, als die Herren betrunken sind, tritt ein junger Spielmann mit einer Laute in den Saal und singt den ganzen Hof zum Schweigen. Dann sieht er mich im Schatten, und seine Augen leuchten auf.\n\n»Peire Rossinhol, die Nachtigall«, sagt er später mit einer viel zu tiefen Verbeugung. »Ich besinge Helden, Herrin, aber die Helden hier sind fett und alt. Eine entflohene Gräfin, die nach Osten reitet, um ihre Stadt zurückzugewinnen, das ist ein Lied, das sich zu singen lohnt. Lasst mich Euch folgen und es schreiben.«"
  awr_follower.7.a:0 "»Nur, wenn es gut ausgeht.«"
- awr_follower.8.t:0 "Der alte Jäger"
- awr_follower.8.desc:0 "Seit zwei Tagen haben wir uns im Wald verirrt, als ein alter Mann zwischen den Bäumen hervortritt, als wäre er dort gewachsen. Er betrachtet unsere Spuren, dann uns, und schüttelt den Kopf.\n\nEr heißt Botond. Er spricht wenig, und dann meist mit seinen Hunden. Aber bis zum Abend führt er uns hinaus, und als ich ihm Silber anbiete, sieht er stattdessen meinen Bogen an. »Du hältst ihn wie ein Mädchen aus der Stadt«, sagt er. »Gib mir ein Jahr, und du hältst ihn wie eine Magyarin.«"
+ awr_follower.8.t:0 "Der Jäger der Grenzberge"
+ awr_follower.8.desc:0 "Der Pfad über den Pass ist schmaler, als Leons Karte versprochen hat. Am zweiten Tag verlieren wir ihn ganz, und die Maultiere wollen nicht weiter.\n\nDa sitzt ein Mann auf einem Felsen über uns, den Bogen über den Knien, als hätte er den ganzen Morgen dort gewartet. Grauer Bart, Schaffellmantel, ein Kreuz aus schwarzem Holz an einer Schnur. Er sieht uns eine Weile beim Abmühen zu, dann klettert er herunter.\n\n»Wardan«, sagt er. »Meine Väter haben diese Berge für den Kaiser gehalten, gegen die Araber, und jetzt gegen die Türken. Der Kaiser hat uns vergessen, also jage ich.« Er mustert meinen Bogen und schüttelt den Kopf. »Ihr haltet ihn wie ein Mädchen aus der Stadt. Diese Berge fressen Mädchen aus der Stadt. Gebt mir ein Jahr, und sie fressen Euch nicht.«"
  awr_follower.8.a:0 "»Ein Jahr also.«"
 
  awr_follower_soldier_perks_tt:0 "#bold Bis Ihr 16 seid#!, solange er Euer #V Second#! ist:\n$BULLET_WITH_TAB$#V Just One More Hill#!: Unterwegs könnt Ihr Kampfkraft und das Merkmal [GetTrait('lifestyle_traveler').GetName(GetNullCharacter)] gewinnen\n$BULLET_WITH_TAB$#V Finally There#!: Prestige und weniger Stress am Ende jeder Reise"
@@ -59,3 +58,4 @@
  awr_friend_campfire_tales:0 "Geschichten am Lagerfeuer"
  awr_follower.1.desc_benevento:0 "Der Alte steckt sein Schwert weg und kniet nieder, mitten auf dem Platz, im Staub.\n\n»Leon, Herrin. Zwanzig Jahre in der Garde Eures Vaters.« Er spuckt aus. »Als die Männer des Legaten kamen, hieß es: der Kirche dienen oder gehen. Ich bin gegangen. Seit einer Woche folge ich den Gerüchten über ein Mädchen und eine Griechin.« Er blickt auf den Kopfgeldjäger, der am Brunnen stöhnt. »Wie es scheint, war ich nicht der Einzige.«\n\nEr steht auf, langsam; seine Knie sind älter als sein Schwertarm. »Euer Vater hat mir zwanzig Jahre lang Brot gegeben. Lasst mich seiner Tochter für den Rest ein Schwert geben.«"
  awr_follower.1.guard_tt:0 "Leon bringt die #V Wache des Hauses Valerian#! mit: Wann immer jemand Euch festnehmen will, stehen zehn treue Männer in diesem Krieg an Eurer Seite."
+ awr_name_vardan:0 "Wardan"

@@ -486,7 +486,7 @@ awr_follower.8 = {
 	title = awr_follower.8.t
 	desc = awr_follower.8.desc
 	theme = martial
-	override_background = { reference = wilderness_forest }
+	override_background = { reference = wilderness_mountains }
 	left_portrait = {
 		character = root
 		animation = admiration
@@ -503,11 +503,11 @@ awr_follower.8 = {
 
 	immediate = {
 		create_character = {
-			name = awr_name_botond
-			age = 55
+			name = awr_name_vardan
+			age = 50
 			gender = male
-			culture = culture:hungarian
-			faith = faith:magyar_pagan
+			culture = culture:armenian
+			faith = faith:armenian_apostolic
 			dynasty = none
 			employer = root
 			random_traits = no

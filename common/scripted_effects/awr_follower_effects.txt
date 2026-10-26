@@ -21,13 +21,6 @@ awr_follower_settlement_visit_effect = {
 			}
 		}
 		else_if = {
-			limit = { awr_follower_huntsman_here_trigger = yes }
-			random = {
-				chance = 50
-				awr_follower_fire_effect = { EVENT = awr_follower.8 }
-			}
-		}
-		else_if = {
 			limit = { awr_follower_scholar_here_trigger = yes }
 			awr_follower_fire_effect = { EVENT = awr_follower.4 }
 		}

@@ -41,7 +41,7 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
 | chaplain | `.5` Nikolaos (same character if alive) | holy site or temple in k_jerusalem | Camp Priest |
 | smuggler | `.6` Dobroslav | coastal city in k_croatia, 50 % | Head Porter |
 | bard | `.7` Peire | capital-POI castle in k_france / k_aquitaine / k_burgundy | Master Bard |
-| huntsman | `.8` Botond | forest/taiga holding in k_hungary, 50 % | Huntsman |
+| huntsman | `.8` Vardan (Armenian, akritas) | on the road in Anatolia (14 Anatolian duchies), mountains/hills/forest, travel pulse 15 % | Huntsman |
 | rider | `awr_steppe.1` | first nomad county | Head Groom |
 
 Flags on Aurora: `awr_follower_<key>_joined`; story counter `awr_followers` (0–9).
