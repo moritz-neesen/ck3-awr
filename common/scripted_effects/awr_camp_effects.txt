@@ -1,4 +1,4 @@
-﻿﻿# Alle Wege führen nach Rom – Aurora: Ausgänge der Jagd mit Vardan und der Übung mit Leon (events/awr_camp_events.txt)
+﻿# Alle Wege führen nach Rom – Aurora: Ausgänge der Jagd mit Vardan und der Übung mit Leon (events/awr_camp_events.txt)
 # Gewichte je Option: $BUFF$ kurzer Bonus, $PROW$ +1 Kampfgeschick, $TRAIT$ Jäger/Klingenmeister (erst ab 16), $NONE$ nichts Besonderes
 
 # Scope: Aurora

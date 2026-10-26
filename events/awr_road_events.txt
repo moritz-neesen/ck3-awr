@@ -1,4 +1,4 @@
-﻿﻿# Alle Wege führen nach Rom – Auroras geführte erste Reise (awr_road_effects.txt)
+﻿# Alle Wege führen nach Rom – Auroras geführte erste Reise (awr_road_effects.txt)
 namespace = awr_road
 
 # .1 – Der Steckbrief: in Benevento hängt die Bulle des Papstes an der Kirchentür (ersetzt awr_hunted.1)

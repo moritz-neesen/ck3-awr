@@ -1,4 +1,4 @@
-﻿﻿# Alle Wege führen nach Rom – eigene Truppen (keine Überschreibung)
+﻿# Alle Wege führen nach Rom – eigene Truppen (keine Überschreibung)
 # Wache des Hauses Valerian: 10 Mann, nur über awr_hunted.21 (spawn_army für einen Festnahme-Krieg). Werte wie house_guard.
 awr_valerian_guard = {
 	type = heavy_infantry

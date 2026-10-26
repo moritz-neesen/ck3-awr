@@ -1,4 +1,4 @@
-﻿﻿# Alle Wege führen nach Rom – Aurora: Jagd mit Vardan (.1–.3) und Übung mit Leon (.11–.13)
+﻿# Alle Wege führen nach Rom – Aurora: Jagd mit Vardan (.1–.3) und Übung mit Leon (.11–.13)
 # Entscheidungen: common/decisions/awr_aurora_decisions.txt, Ausgänge: awr_camp_effects.txt
 namespace = awr_camp
 

@@ -1,4 +1,4 @@
-﻿﻿# Alle Wege führen nach Rom – Aurora: Lager-Entscheidungen mit Gefolgsleuten (Events: events/awr_camp_events.txt)
+﻿# Alle Wege führen nach Rom – Aurora: Lager-Entscheidungen mit Gefolgsleuten (Events: events/awr_camp_events.txt)
 
 # Auf die Jagd mit Vardan (solange er im Lager ist)
 awr_hunt_with_vardan_decision = {

@@ -745,6 +745,7 @@ awr_nizar.39 = {
 		add_truce_both_ways = {
 			character = scope:awr_sultan
 			years = 5
+			name = awr_truce_nizar_time
 		}
 	}
 }
