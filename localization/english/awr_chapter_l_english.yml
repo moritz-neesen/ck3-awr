@@ -607,3 +607,4 @@
  awr_aurora_line_escape_no:0 "@warning_icon! #X Follow the story. The Pope's arm does not reach everywhere.#!"
  awr_aurora_line_escape_ok:0 "@check_icon! #P You have escaped the Pope's reach.#!"
  awr_chapter_toast_aurora_1:0 "$awr_chapter_toast_who$ has completed Chapter I: On the Run"
+ awr_truce_nizar_time:0 "Bought Time"
