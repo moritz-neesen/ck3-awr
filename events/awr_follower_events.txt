@@ -65,16 +65,13 @@ awr_follower.1 = {
 
 	option = {
 		name = awr_follower.1.a
-		# Vormund, solange Aurora ein Kind ist (übernimmt von Irene)
+		# Vormund bleibt Irene. Ist Aurora noch ein Kind, bietet Leon ihr einige Tage später an, sie kämpfen zu lehren
+		# (awr_camp.20, Wahl des Vormunds). Ist sie schon erwachsen, ist die Übung sofort frei.
 		if = {
 			limit = { is_adult = no }
-			every_relation = {
-				type = guardian
-				save_temporary_scope_as = awr_old_guardian
-				root = { remove_relation_guardian = scope:awr_old_guardian }
-			}
-			set_relation_guardian = scope:awr_follower
+			trigger_event = { id = awr_camp.20 days = { 5 10 } }
 		}
+		else = { add_character_flag = awr_leon_teaches }
 		if = {
 			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_second_officer } }
 			awr_follower_appoint_effect = { POSITION = second_camp_officer }

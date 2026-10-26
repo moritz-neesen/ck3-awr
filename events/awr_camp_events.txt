@@ -163,3 +163,54 @@ awr_camp.13 = {
 		awr_practice_outcome_effect = { XP = 55 PROW = 10 TRAIT = 25 NONE = 10 }
 	}
 }
+
+# .20 – Lerne zu kämpfen: Leon gibt ihr ein Schwert und bietet sich als Vormund an (einige Tage nach awr_follower.1)
+# Leon als Vormund schaltet "Übung mit Leon" frei; sonst bleibt Irene Vormund.
+awr_camp.20 = {
+	type = character_event
+	title = awr_camp.20.t
+	desc = awr_camp.20.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_leon
+		animation = laugh
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		is_adult = no
+		any_courtier = { has_character_flag = awr_follower_soldier }
+	}
+
+	immediate = { awr_camp_save_leon_effect = yes }
+
+	option = { # Leon wird Vormund
+		name = awr_camp.20.a
+		every_relation = {
+			type = guardian
+			save_temporary_scope_as = awr_old_guardian
+			root = { remove_relation_guardian = scope:awr_old_guardian }
+		}
+		set_relation_guardian = scope:awr_leon
+		add_character_flag = awr_leon_teaches
+		custom_tooltip = awr_camp.20.a.tt
+		ai_chance = { base = 100 }
+	}
+	option = { # Irene bleibt Vormund
+		name = awr_camp.20.b
+		character:awr_irene ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = awr_irene
+				root = { add_opinion = { target = scope:awr_irene modifier = awr_follower_loyalty_opinion } }
+			}
+		}
+		custom_tooltip = awr_camp.20.b.tt
+		ai_chance = { base = 0 }
+	}
+}

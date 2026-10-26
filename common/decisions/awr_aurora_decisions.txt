@@ -42,6 +42,7 @@ awr_practice_with_leon_decision = {
 
 	is_shown = {
 		character:awr_aurora ?= this
+		has_character_flag = awr_leon_teaches # Leon als Vormund gewählt (awr_camp.20) oder sie war schon erwachsen
 		any_courtier = { has_character_flag = awr_follower_soldier }
 	}
 	is_valid_showing_failures_only = {

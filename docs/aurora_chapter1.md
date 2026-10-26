@@ -34,7 +34,7 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
 ## 3. Followers (`awr_follower_triggers.txt`, `awr_follower_effects.txt`, `events/awr_follower_events.txt`)
 | Key | Event | Where | Position (appointed when possible) |
 |---|---|---|---|
-| soldier | `awr_follower.1` Leon | Benevento (guided); otherwise castle anywhere in Italy | Second; guardian; Valerian Guard in apprehension wars |
+| soldier | `awr_follower.1` Leon | Benevento (guided); otherwise castle anywhere in Italy | Second; Valerian Guard in apprehension wars; 5–10 days later `awr_camp.20` Learn to Fight: Leon or Irene as guardian (Leon unlocks Practice with Leon) |
 | caravan | `.2` Shabbetai | harbour (guided); otherwise any holding in Italy | Caravan Master |
 | merchant | `.3` Farrukhzad | Silk Road POI or city in k_persia / k_khorasan | Quartermaster |
 | scholar | `.4` Rodelinda | c_byzantion (POI or settlement) | Personal Physician |
