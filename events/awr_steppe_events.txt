@@ -42,6 +42,7 @@ awr_steppe.1 = {
 		}
 		awr_follower_perks_tooltip_effect = { KEY = rider }
 		add_character_flag = awr_follower_rider_joined
+		scope:awr_rider = { add_opinion = { target = root modifier = awr_follower_joined_opinion } }
 		awr_follower_count_effect = yes
 		trigger_event = { id = awr_steppe.2 days = { 21 35 } }
 		awr_log_effect = { MSG = "awr_steppe.1: Reiter schließt sich an, awr_steppe.2 in 21-35 Tagen" }

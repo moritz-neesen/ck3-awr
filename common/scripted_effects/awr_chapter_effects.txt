@@ -345,6 +345,14 @@ awr_story_nikephoros_update_display_effect = {
 awr_story_nikephoros_chapter_1_monthly_effect = {
 	if = {
 		limit = { story_owner = { awr_house_is_powerful_trigger = yes } }
+		if = {
+			limit = { NOT = { has_variable = awr_powerful_months } }
+			set_variable = { name = awr_powerful_months value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_variable = awr_threat_months } }
+			set_variable = { name = awr_threat_months value = 0 }
+		}
 		change_variable = { name = awr_powerful_months add = 1 }
 		# Bedrohung zählen (Hysterese: erst nach 2 Monaten am Stück)
 		if = {

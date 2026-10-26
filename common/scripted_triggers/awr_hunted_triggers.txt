@@ -6,7 +6,7 @@ awr_hunted_apprehender_trigger = {
 	is_adult = yes
 	is_imprisoned = no
 	is_incapable = no
-	is_at_war = no
+	NOT = { is_at_war_with = scope:awr_aurora }
 	faith = faith:catholic
 	NOT = { this = scope:awr_aurora }
 	NOT = { has_character_flag = awr_apprehend_asked }

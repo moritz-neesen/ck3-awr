@@ -229,7 +229,7 @@ awr_hunted_bull_effect = {
 	}
 }
 
-# Scope: Aurora. Wurf je Puls: stark 3 %, mittel 1,5 %, schwach 0,5 %; Grafen voll, Herzöge 3/4, Könige 1/2, Kaiser 1/4
+# Scope: Aurora. Wurf je Puls: stark 6 %, mittel 3 %, schwach 1 %; Grafen voll, Herzöge 3/4, Könige 1/2, Kaiser 1/4
 awr_hunted_apprehend_roll_effect = {
 	if = {
 		limit = {
@@ -247,14 +247,15 @@ awr_hunted_apprehend_roll_effect = {
 			random = {
 				chance = {
 					value = 0
-					if = { limit = { var:awr_hunted_tier = 3 } add = 3 }
-					else_if = { limit = { var:awr_hunted_tier = 2 } add = 1.5 }
-					else = { add = 0.5 }
+					if = { limit = { var:awr_hunted_tier = 3 } add = 6 }
+					else_if = { limit = { var:awr_hunted_tier = 2 } add = 3 }
+					else = { add = 1 }
 					if = { limit = { scope:awr_apprehender.highest_held_title_tier = tier_duchy } multiply = 0.75 }
 					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier = tier_kingdom } multiply = 0.5 }
 					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier >= tier_empire } multiply = 0.25 }
 				}
 				add_character_flag = { flag = awr_apprehend_cooldown days = 90 }
+				awr_log_effect = { MSG = "Festnahme: Herrscher gefragt (awr_hunted.20)" }
 				scope:awr_apprehender = {
 					add_character_flag = { flag = awr_apprehend_asked years = 5 }
 					trigger_event = awr_hunted.20

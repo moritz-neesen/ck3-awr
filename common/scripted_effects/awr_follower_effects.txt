@@ -68,6 +68,13 @@ awr_follower_fire_effect = {
 awr_follower_joined_effect = {
 	add_character_flag = awr_follower_$KEY$_joined
 	awr_follower_count_effect = yes
+	# +35 Meinung von Aurora (Leon nicht: er wird ihr Freund, awr_camp.20)
+	scope:awr_follower ?= {
+		if = {
+			limit = { NOT = { has_character_flag = awr_follower_soldier } }
+			add_opinion = { target = root modifier = awr_follower_joined_opinion }
+		}
+	}
 	awr_log_effect = { MSG = "Gefolgsmann beigetreten: $KEY$" }
 	if = {
 		limit = { scope:awr_via_visit ?= flag:yes }

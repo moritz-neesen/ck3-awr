@@ -59,3 +59,4 @@
  awr_follower.1.desc_benevento:0 "Der Alte steckt sein Schwert weg und kniet nieder, mitten auf dem Platz, im Staub.\n\n»Leon, Herrin. Zwanzig Jahre in der Garde Eures Vaters.« Er spuckt aus. »Als die Männer des Legaten kamen, hieß es: der Kirche dienen oder gehen. Ich bin gegangen. Seit einer Woche folge ich den Gerüchten über ein Mädchen und eine Griechin.« Er blickt auf den Kopfgeldjäger, der am Brunnen stöhnt. »Wie es scheint, war ich nicht der Einzige.«\n\nEr steht auf, langsam; seine Knie sind älter als sein Schwertarm. »Euer Vater hat mir zwanzig Jahre lang Brot gegeben. Lasst mich seiner Tochter für den Rest ein Schwert geben.«"
  awr_follower.1.guard_tt:0 "Leon bringt die #V Wache des Hauses Valerian#! mit: Wann immer jemand Euch festnehmen will, stehen zehn treue Männer in diesem Krieg an Eurer Seite."
  awr_name_vardan:0 "Wardan"
+ awr_follower_joined_opinion:0 "Hat sich ihr angeschlossen"

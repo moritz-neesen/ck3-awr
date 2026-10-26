@@ -138,13 +138,7 @@ awr_naples_takeover_effect = {
 		}
 		else = { move_to_pool = yes }
 	}
-	if = {
-		limit = {
-			exists = scope:awr_irene
-			NOT = { scope:awr_irene.liege ?= this }
-		}
-		add_courtier = scope:awr_irene
-	}
+	# Irene kommt erst mit der Flucht ins Lager (awr_naples_camp_cleanup_effect); vorher hat Aurora keinen Hof
 	# 3. Pater Nikolaos protestiert und wird an den Hof des Papstes beordert (Buße, später Pilgerfahrt)
 	global_var:awr_nikolaos ?= {
 		if = {

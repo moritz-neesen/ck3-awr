@@ -31,9 +31,11 @@ awr_follower.1 = {
 	trigger = {
 		character:awr_aurora ?= this
 		NOT = { has_character_flag = awr_follower_soldier_joined }
+		NOT = { has_character_flag = awr_follower_soldier_offered } # nur ein Angebot zur Zeit (mehrere Wahrzeichen am selben Tag)
 	}
 
 	immediate = {
+		add_character_flag = { flag = awr_follower_soldier_offered days = 30 }
 		create_character = {
 			name = awr_name_leon
 			age = 52
@@ -106,9 +108,11 @@ awr_follower.2 = {
 	trigger = {
 		character:awr_aurora ?= this
 		NOT = { has_character_flag = awr_follower_caravan_joined }
+		NOT = { has_character_flag = awr_follower_caravan_offered } # nur ein Angebot zur Zeit (mehrere Wahrzeichen am selben Tag)
 	}
 
 	immediate = {
+		add_character_flag = { flag = awr_follower_caravan_offered days = 30 }
 		create_character = {
 			name = awr_name_shabbetai
 			age = 47
@@ -137,7 +141,6 @@ awr_follower.2 = {
 	option = {
 		name = awr_follower.2.a
 		awr_follower_appoint_effect = { POSITION = travel_leader_court_position }
-		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
 		awr_follower_perks_tooltip_effect = { KEY = caravan }
 		awr_follower_joined_effect = { KEY = caravan }
 		awr_rest_start_effect = { DAYS = 3 } # Rast im Hafen (awr_road_effects.txt)
@@ -167,9 +170,11 @@ awr_follower.3 = {
 	trigger = {
 		character:awr_aurora ?= this
 		NOT = { has_character_flag = awr_follower_merchant_joined }
+		NOT = { has_character_flag = awr_follower_merchant_offered } # nur ein Angebot zur Zeit (mehrere Wahrzeichen am selben Tag)
 	}
 
 	immediate = {
+		add_character_flag = { flag = awr_follower_merchant_offered days = 30 }
 		create_character = {
 			name = awr_name_farrukhzad
 			age = 44
@@ -205,7 +210,6 @@ awr_follower.3 = {
 				} }
 			awr_follower_appoint_effect = { POSITION = quartermaster_camp_officer }
 		}
-		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
 		awr_follower_perks_tooltip_effect = { KEY = merchant }
 		awr_follower_joined_effect = { KEY = merchant }
 	}
@@ -230,9 +234,11 @@ awr_follower.4 = {
 	trigger = {
 		character:awr_aurora ?= this
 		NOT = { has_character_flag = awr_follower_scholar_joined }
+		NOT = { has_character_flag = awr_follower_scholar_offered } # nur ein Angebot zur Zeit (mehrere Wahrzeichen am selben Tag)
 	}
 
 	immediate = {
+		add_character_flag = { flag = awr_follower_scholar_offered days = 30 }
 		create_character = {
 			name = awr_name_rodelinda
 			age = 34
@@ -262,7 +268,6 @@ awr_follower.4 = {
 	option = {
 		name = awr_follower.4.a
 		awr_follower_appoint_effect = { POSITION = court_physician_court_position }
-		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
 		awr_follower_perks_tooltip_effect = { KEY = scholar }
 		awr_follower_joined_effect = { KEY = scholar }
 	}
@@ -287,9 +292,11 @@ awr_follower.5 = {
 	trigger = {
 		character:awr_aurora ?= this
 		NOT = { has_character_flag = awr_follower_chaplain_joined }
+		NOT = { has_character_flag = awr_follower_chaplain_offered } # nur ein Angebot zur Zeit (mehrere Wahrzeichen am selben Tag)
 	}
 
 	immediate = {
+		add_character_flag = { flag = awr_follower_chaplain_offered days = 30 }
 		global_var:awr_nikolaos ?= {
 			if = {
 				limit = { is_alive = yes }
@@ -359,9 +366,11 @@ awr_follower.6 = {
 	trigger = {
 		character:awr_aurora ?= this
 		NOT = { has_character_flag = awr_follower_smuggler_joined }
+		NOT = { has_character_flag = awr_follower_smuggler_offered } # nur ein Angebot zur Zeit (mehrere Wahrzeichen am selben Tag)
 	}
 
 	immediate = {
+		add_character_flag = { flag = awr_follower_smuggler_offered days = 30 }
 		create_character = {
 			name = awr_name_dobroslav
 			age = 38
@@ -438,9 +447,11 @@ awr_follower.7 = {
 	trigger = {
 		character:awr_aurora ?= this
 		NOT = { has_character_flag = awr_follower_bard_joined }
+		NOT = { has_character_flag = awr_follower_bard_offered } # nur ein Angebot zur Zeit (mehrere Wahrzeichen am selben Tag)
 	}
 
 	immediate = {
+		add_character_flag = { flag = awr_follower_bard_offered days = 30 }
 		create_character = {
 			name = awr_name_peire
 			age = 29
@@ -472,7 +483,6 @@ awr_follower.7 = {
 			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_master_bard_officer } }
 			awr_follower_appoint_effect = { POSITION = master_bard_camp_officer }
 		}
-		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
 		awr_follower_perks_tooltip_effect = { KEY = bard }
 		awr_follower_joined_effect = { KEY = bard }
 	}
@@ -497,9 +507,11 @@ awr_follower.8 = {
 	trigger = {
 		character:awr_aurora ?= this
 		NOT = { has_character_flag = awr_follower_huntsman_joined }
+		NOT = { has_character_flag = awr_follower_huntsman_offered } # nur ein Angebot zur Zeit (mehrere Wahrzeichen am selben Tag)
 	}
 
 	immediate = {
+		add_character_flag = { flag = awr_follower_huntsman_offered days = 30 }
 		create_character = {
 			name = awr_name_vardan
 			age = 50
@@ -532,7 +544,6 @@ awr_follower.8 = {
 			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_huntperson_officer } }
 			awr_follower_appoint_effect = { POSITION = huntperson_camp_officer }
 		}
-		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
 		awr_follower_perks_tooltip_effect = { KEY = huntsman }
 		awr_follower_joined_effect = { KEY = huntsman }
 	}

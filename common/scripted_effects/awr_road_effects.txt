@@ -1,6 +1,6 @@
 ﻿# Alle Wege führen nach Rom – Auroras geführte erste Reise (nach der Flucht bis zu Shabbetai)
 # Naples → Benevento: Steckbrief (.1) → Überfall (.8) → Leon (awr_follower.1) → Welcher Weg? (.9)
-# → Süden: Hafenstadt auf Sizilien / Norden: Hafenstadt in Ligurien, Pisa oder Venedig (Shabbetai, .4)
+# → Süden: Hafenstadt auf Sizilien / Norden: Ravenna (Shabbetai, .4)
 # → „Kontakte in Dalmatien" (awr_follower.20) → Dobroslav (.5) → Konstantinopel (.6) → Hagia Sophia (.7).
 # Marker auf Aurora: awr_road_guided (solange die Kette läuft). Bricht der Spieler eine Reise ab, endet die Kette;
 # Leon und Shabbetai warten dann weiter überall in Italien (awr_follower_triggers.txt).
@@ -33,14 +33,7 @@ awr_road_harbour_south_effect = {
 	}
 }
 awr_road_harbour_north_effect = {
-	title:d_genoa = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_pisa = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_venice = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	random_in_list = { list = awr_harbours save_scope_as = awr_road_dest }
-	if = {
-		limit = { NOT = { exists = scope:awr_road_dest } }
-		title:c_genoa.title_province = { save_scope_as = awr_road_dest }
-	}
+	title:c_ravenna.title_province = { save_scope_as = awr_road_dest } # Ravenna, Adria-Hafen an Rom vorbei
 }
 
 # Rast: Für $DAYS$ Tage wird jede neue Reise um 3 Tage verzögert (on_travel_plan_start → awr_rest_on_action).

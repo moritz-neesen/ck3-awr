@@ -59,3 +59,4 @@
  awr_follower.1.desc_benevento:0 "The old man sheathes his sword and goes down on one knee in the dust, right there in the square.\n\n“Leon, my lady. Twenty years in your father's guard.” He spits. “When the legate's men came, they told us to serve the Church or go. I went. I have been following the rumours of a girl and a Greek woman for a week.” He looks at the bounty hunter groaning by the well. “It seems I was not the only one.”\n\nHe stands up, slowly; his knees are older than his sword arm. “Your father gave me bread for twenty years. Let me give his daughter a sword for the rest of them.”"
  awr_follower.1.guard_tt:0 "Leon brings the #V Valerian Guard#!: whenever someone tries to seize you, ten loyal men stand with you in that war."
  awr_name_vardan:0 "Vardan"
+ awr_follower_joined_opinion:0 "Joined Her Cause"

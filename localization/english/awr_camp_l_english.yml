@@ -42,6 +42,7 @@
  awr_camp.20.t:0 "Learn to Fight"
  awr_camp.20.desc:0 "In the evening Leon comes to the fire with something long wrapped in oilcloth. He unwraps it and holds it out to me: a sword, short and narrow, made for a smaller hand than his.\n\n“You must learn to fight, my lady.”\n\nI stare at it. Girls of my house learn letters, music, the names of saints. They do not learn to fight. “What am I supposed to do with that?”\n\nLeon laughs so loud that Irene looks up from her mending. “Stick them with the pointy end.” Then he is serious again. “Your father is dead, and the Pope's men are on every road. Irene has kept you alive with her wits. Let me teach you to keep yourself alive. If you will have me, I will be your guardian until you are grown.”"
  awr_camp.20.a:0 "Take the sword. “Teach me.”"
- awr_camp.20.a.tt:0 "#V Leon#! becomes your guardian.\nUnlocks the decision #V Practice with Leon#!."
+ awr_camp.20.a.tt:0 "#V Leon#! becomes your guardian and your #V friend#!.\nUnlocks the decision #V Practice with Leon#!."
  awr_camp.20.b:0 "“Irene is my guardian. She stays.”"
  awr_camp.20.b.tt:0 "#V Irene#! stays your guardian. Leon will not teach you the sword."
+ awr_friend_leon_guardian:0 "Sword lessons and a guardian's oath"

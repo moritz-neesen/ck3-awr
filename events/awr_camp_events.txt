@@ -197,6 +197,10 @@ awr_camp.20 = {
 			root = { remove_relation_guardian = scope:awr_old_guardian }
 		}
 		set_relation_guardian = scope:awr_leon
+		if = {
+			limit = { NOT = { has_relation_friend = scope:awr_leon } }
+			set_relation_friend = { target = scope:awr_leon reason = awr_friend_leon_guardian }
+		}
 		add_character_flag = awr_leon_teaches
 		custom_tooltip = awr_camp.20.a.tt
 		ai_chance = { base = 100 }

@@ -21,8 +21,8 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
 - Modifiers `awr_hunted_strong/medium/weak_modifier`: display only (no contract penalties since 2026-10-26; `zz_awr_laamp_triggers.txt` removed).
 - **Papal bull** (`awr_hunted_bull_effect`, at The Flight): letter `awr_hunted.10` to every Catholic player ruler.
 - **Apprehension** (`awr_hunted_apprehend_roll_effect`, travel pulse every 2 days, after a 45-day start pause):
-  county holder of her location, Catholic, landed, adult, not at war, no truce/family/friend/lover, AI needs opinion of the Pope ≥ 0,
-  each ruler once per 5 years. Chance per pulse: strong 3 %, medium 1.5 %, weak 0.5 %; ×0.75 duke, ×0.5 king, ×0.25 emperor.
+  county holder of her location, Catholic, landed, adult, not at war with her (may be at war elsewhere), no truce/family/friend/lover, AI needs opinion of the Pope ≥ 0,
+  each ruler once per 5 years. Chance per pulse: strong 6 %, medium 3 %, weak 1 %; ×0.75 duke, ×0.5 king, ×0.25 emperor.
   90-day cooldown on Aurora. Ruler gets `awr_hunted.20` (players too); "Seize her!" → Aurora starts vanilla
   `ep3_laamp_apprehend_adventurer_cb` against him (as with vanilla eviction; defeat = imprisoned). Var `awr_apprehender` on Aurora.
 - `awr_hunted.21` (Aurora): if Leon is in camp, `spawn_army` of `awr_valerian_guard` (10 men, `common/men_at_arms_types/awr_maa_types.txt`), tied to the war.
@@ -79,7 +79,7 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
    → **Hands on Me** (`awr_road.8`, bounty hunters; a grey soldier fends them off) → Leon joins (`awr_follower.1`, Benevento text).
 2. Next day: **Which Way?** (`awr_road.9`):
    - South: "As far from Rome as the roads go" → harbour city on Sicily (d_sicily, fallback c_messina).
-   - North: "We do what they least expect" → harbour city in d_genoa / d_pisa / d_venice (fallback c_genoa).
+   - North: "We do what they least expect" → Ravenna (c_ravenna).
 3. (removed: castle stop and The Next Harbour)
 4. On arrival: Caravan Master Shabbetai (`awr_follower.2`), camp rests 3 days; 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`, max. 3 asks).
 5. Ship to a coastal city in Ragusa/Croatia. On arrival: Dobroslav (`awr_follower.6`, certain; 50 gold bribe). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
@@ -100,3 +100,10 @@ Hunted runs only in Chapter I. Visions (except Constantinople) and signs on the 
 
 `awr_rest_start_effect = { DAYS = n }` sets flag `awr_resting`. While it is set, `on_travel_plan_start` (`awr_rest_on_action`)
 delays every new travel by 3 days and shows a toast. No override. Used after Shabbetai joins (3 days).
+
+## Followers: offers and opinion
+
+- Each follower event (`awr_follower.1`–`.8`) sets `awr_follower_<key>_offered` for 30 days in `immediate` and checks it in `trigger`,
+  so several POIs on the same day (Constantinople) start only one offer.
+- On joining, every follower except Leon gets `awr_follower_joined_opinion` (+35) towards Aurora (`awr_follower_joined_effect`; rider in `awr_steppe.1`).
+  Leon becomes her friend when she chooses him as guardian (`awr_camp.20`).

@@ -13,3 +13,8 @@ awr_steppe_bond_opinion = {
 awr_follower_loyalty_opinion = {
 	opinion = 20
 }
+
+# Gefolgsleute Auroras beim Beitritt (alle außer Leon, der ihr Freund wird)
+awr_follower_joined_opinion = {
+	opinion = 35
+}
