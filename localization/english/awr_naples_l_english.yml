@@ -124,3 +124,7 @@
  awr_valerian_guard:0 "Valerian Guard"
  awr_valerian_guard_flavor:0 "#F Old soldiers of Count Sergios who followed his daughter into exile.#!"
  awr_valerian_guard_army:0 "Valerian Guard"
+ awr_back_roads_modifier:0 "Off the Main Roads"
+ awr_back_roads_modifier_desc:0 "The Pope's men watch the great roads. We take goat tracks, river fords and forest paths, and we are slow."
+ awr_back_roads_end_toast:0 "Back on the Main Roads"
+ awr_back_roads_end_toast_tt:0 "In the lands of the Byzantine emperor, the Pope's letters count for little. Your camp travels at normal speed again."

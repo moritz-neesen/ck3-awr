@@ -19,6 +19,10 @@ awr_hunted_end_effect = {
 	}
 	awr_hunted_remove_modifiers_effect = yes
 	set_variable = { name = awr_hunted_tier value = 0 }
+	if = {
+		limit = { has_character_modifier = awr_back_roads_modifier }
+		remove_character_modifier = awr_back_roads_modifier
+	}
 }
 
 awr_hunted_remove_modifiers_effect = {
@@ -318,6 +322,24 @@ awr_hunted_escape_check_effect = {
 			remove_variable = awr_apprehender
 			trigger_event = awr_hunted.22
 			scope:awr_apprehender = { trigger_event = awr_hunted.23 }
+		}
+	}
+}
+
+# Scope: Aurora. Abseits der großen Straßen endet in byzantinischem Land (Herrscher der Grafschaft ist Untertan
+# des Kaisers von e_byzantium oder der Kaiser selbst) und spätestens mit Kapitel I (awr_hunted_end_effect).
+awr_back_roads_check_effect = {
+	if = {
+		limit = {
+			has_character_modifier = awr_back_roads_modifier
+			exists = title:e_byzantium.holder
+			location.county.holder.top_liege ?= title:e_byzantium.holder
+		}
+		remove_character_modifier = awr_back_roads_modifier
+		send_interface_toast = {
+			title = awr_back_roads_end_toast
+			left_icon = root
+			custom_tooltip = awr_back_roads_end_toast_tt
 		}
 	}
 }

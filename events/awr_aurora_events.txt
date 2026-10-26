@@ -13,6 +13,7 @@ awr_aurora.1 = {
 		awr_aurora_pulse_effect = yes
 		awr_hunted_escape_check_effect = yes # Krieg endet, wenn ihr Lager das Reich des Häschers verlässt
 		awr_hunted_apprehend_roll_effect = yes # nur solange Gejagt
+		awr_back_roads_check_effect = yes # Reisemalus endet in byzantinischem Land
 		# Kapitel I endet in Konstantinopel, auch wenn sie ohne die geführte Reise dorthin kommt
 		if = {
 			limit = {

@@ -26,6 +26,7 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
   90-day cooldown on Aurora. Ruler gets `awr_hunted.20` (players too); "Seize her!" → Aurora starts vanilla
   `ep3_laamp_apprehend_adventurer_cb` against him (as with vanilla eviction; defeat = imprisoned). Var `awr_apprehender` on Aurora.
 - `awr_hunted.21` (Aurora): if Leon is in camp, `spawn_army` of `awr_valerian_guard` (10 men, `common/men_at_arms_types/awr_maa_types.txt`), tied to the war.
+- **Off the Main Roads** (`awr_back_roads_modifier`): travel speed −25 %, camp travel speed −25 %, from The Flight until her location is in the realm of the holder of e_byzantium (pulse) or Hunted ends.
 - **Escape** (`awr_hunted_escape_check_effect`, pulse): camp location no longer in his realm → `end_war = invalidated`, `awr_hunted.22` (Aurora), `awr_hunted.23` ("Escaped", ruler).
 - Event chance per month: strong 8 %, medium 4 %, weak 2 %; 120-day cooldown; each of the 8 events once.
 - `awr_hunted.8` (rumour of her death): tier −1 for a year. Hunted ends with chapter I (`awr_hunted_end_effect`).

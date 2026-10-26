@@ -67,3 +67,10 @@ awr_hunted_medium_modifier = { # nur Anzeige; die Gefahr sind die Festnahmen (aw
 awr_hunted_weak_modifier = { # nur Anzeige; die Gefahr sind die Festnahmen (awr_hunted_apprehend_roll_effect)
 	icon = intrigue_negative
 }
+
+# Aurora, Kapitel I: Abseits der großen Straßen – ab der Flucht, bis sie in byzantinischem Land ist (awr_back_roads_check_effect)
+awr_back_roads_modifier = {
+	icon = travel_speed_negative
+	character_travel_speed_mult = -0.25
+	domicile_travel_speed = -0.25
+}

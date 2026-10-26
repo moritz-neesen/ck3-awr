@@ -124,3 +124,7 @@
  awr_valerian_guard:0 "Wache der Valerier"
  awr_valerian_guard_flavor:0 "#F Alte Soldaten des Grafen Sergios, die seiner Tochter ins Exil gefolgt sind.#!"
  awr_valerian_guard_army:0 "Wache der Valerier"
+ awr_back_roads_modifier:0 "Abseits der großen Straßen"
+ awr_back_roads_modifier_desc:0 "Die Männer des Papstes bewachen die großen Straßen. Wir nehmen Ziegenpfade, Furten und Waldwege, und wir sind langsam."
+ awr_back_roads_end_toast:0 "Zurück auf den großen Straßen"
+ awr_back_roads_end_toast_tt:0 "In den Ländern des byzantinischen Kaisers zählen die Briefe des Papstes wenig. Euer Lager reist wieder mit voller Geschwindigkeit."
