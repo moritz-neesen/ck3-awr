@@ -1,31 +1,39 @@
 ﻿# Alle Wege führen nach Rom – Aurora: Ausgänge der Jagd mit Vardan und der Übung mit Leon (events/awr_camp_events.txt)
+# Aufbau wie Vanilla (z. B. feast_default_events): je Ausgang desc (Tooltip mit Chance) und send_interface_toast
+# mit type event_toast_effect_good/neutral, Begleiter als right_icon.
 # Gewichte je Option: $BUFF$ kurzer Bonus, $PROW$ +1 Kampfgeschick, $TRAIT$ Jäger/Klingenmeister (erst ab 16), $NONE$ nichts Besonderes
 
 # Scope: Aurora
 awr_hunt_outcome_effect = {
 	random_list = {
 		$BUFF$ = {
-			show_chance = no
+			desc = awr_toast_hunt_buff.desc
 			send_interface_toast = {
+				type = event_toast_effect_good
 				title = awr_toast_hunt_buff
 				left_icon = root
+				right_icon = scope:awr_vardan
 				add_character_modifier = { modifier = awr_hunt_good_day_modifier months = 6 }
 			}
 		}
 		$PROW$ = {
-			show_chance = no
+			desc = awr_toast_hunt_prowess.desc
 			send_interface_toast = {
+				type = event_toast_effect_good
 				title = awr_toast_hunt_prowess
 				left_icon = root
+				right_icon = scope:awr_vardan
 				add_prowess_skill = 1
 			}
 		}
 		$TRAIT$ = {
-			show_chance = no
 			trigger = { is_adult = yes }
+			desc = awr_toast_hunt_trait.desc
 			send_interface_toast = {
+				type = event_toast_effect_good
 				title = awr_toast_hunt_trait
 				left_icon = root
+				right_icon = scope:awr_vardan
 				if = {
 					limit = { has_trait = lifestyle_hunter }
 					add_trait_xp = { trait = lifestyle_hunter track = hunter value = minor_trait_xp }
@@ -34,10 +42,12 @@ awr_hunt_outcome_effect = {
 			}
 		}
 		$NONE$ = {
-			show_chance = no
+			desc = awr_toast_hunt_none.desc
 			send_interface_toast = {
+				type = event_toast_effect_neutral
 				title = awr_toast_hunt_none
 				left_icon = root
+				right_icon = scope:awr_vardan
 				add_stress = minor_stress_loss
 			}
 		}
@@ -48,27 +58,33 @@ awr_hunt_outcome_effect = {
 awr_practice_outcome_effect = {
 	random_list = {
 		$XP$ = {
-			show_chance = no
+			desc = awr_toast_practice_xp.desc
 			send_interface_toast = {
+				type = event_toast_effect_good
 				title = awr_toast_practice_xp
 				left_icon = root
+				right_icon = scope:awr_leon
 				add_martial_lifestyle_xp = minor_lifestyle_xp
 			}
 		}
 		$PROW$ = {
-			show_chance = no
+			desc = awr_toast_practice_prowess.desc
 			send_interface_toast = {
+				type = event_toast_effect_good
 				title = awr_toast_practice_prowess
 				left_icon = root
+				right_icon = scope:awr_leon
 				add_prowess_skill = 1
 			}
 		}
 		$TRAIT$ = {
-			show_chance = no
 			trigger = { is_adult = yes }
+			desc = awr_toast_practice_trait.desc
 			send_interface_toast = {
+				type = event_toast_effect_good
 				title = awr_toast_practice_trait
 				left_icon = root
+				right_icon = scope:awr_leon
 				if = {
 					limit = { has_trait = lifestyle_blademaster }
 					add_trait_xp = { trait = lifestyle_blademaster value = lifestyle_blademaster_xp_gain_minor_value }
@@ -77,10 +93,12 @@ awr_practice_outcome_effect = {
 			}
 		}
 		$NONE$ = {
-			show_chance = no
+			desc = awr_toast_practice_none.desc
 			send_interface_toast = {
+				type = event_toast_effect_neutral
 				title = awr_toast_practice_none
 				left_icon = root
+				right_icon = scope:awr_leon
 				add_stress = minor_stress_loss
 			}
 		}

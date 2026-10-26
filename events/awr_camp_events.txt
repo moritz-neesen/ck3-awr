@@ -19,12 +19,10 @@ awr_camp.1 = {
 	immediate = { awr_camp_save_vardan_effect = yes }
 	option = {
 		name = awr_camp.1.a
-		custom_tooltip = awr_camp_hunt_bold_tt
 		awr_hunt_outcome_effect = { BUFF = 15 PROW = 35 TRAIT = 35 NONE = 15 }
 	}
 	option = {
 		name = awr_camp.1.b
-		custom_tooltip = awr_camp_hunt_calm_tt
 		awr_hunt_outcome_effect = { BUFF = 45 PROW = 10 TRAIT = 25 NONE = 20 }
 	}
 }
@@ -46,12 +44,10 @@ awr_camp.2 = {
 	immediate = { awr_camp_save_vardan_effect = yes }
 	option = {
 		name = awr_camp.2.a
-		custom_tooltip = awr_camp_hunt_bold_tt
 		awr_hunt_outcome_effect = { BUFF = 15 PROW = 35 TRAIT = 35 NONE = 15 }
 	}
 	option = {
 		name = awr_camp.2.b
-		custom_tooltip = awr_camp_hunt_calm_tt
 		awr_hunt_outcome_effect = { BUFF = 45 PROW = 10 TRAIT = 25 NONE = 20 }
 	}
 }
@@ -73,12 +69,10 @@ awr_camp.3 = {
 	immediate = { awr_camp_save_vardan_effect = yes }
 	option = {
 		name = awr_camp.3.a
-		custom_tooltip = awr_camp_hunt_bold_tt
 		awr_hunt_outcome_effect = { BUFF = 15 PROW = 35 TRAIT = 35 NONE = 15 }
 	}
 	option = {
 		name = awr_camp.3.b
-		custom_tooltip = awr_camp_hunt_calm_tt
 		awr_hunt_outcome_effect = { BUFF = 45 PROW = 10 TRAIT = 25 NONE = 20 }
 	}
 }
@@ -100,12 +94,10 @@ awr_camp.11 = {
 	immediate = { awr_camp_save_leon_effect = yes }
 	option = {
 		name = awr_camp.11.a
-		custom_tooltip = awr_camp_practice_fight_tt
 		awr_practice_outcome_effect = { XP = 20 PROW = 40 TRAIT = 30 NONE = 10 }
 	}
 	option = {
 		name = awr_camp.11.b
-		custom_tooltip = awr_camp_practice_learn_tt
 		awr_practice_outcome_effect = { XP = 55 PROW = 10 TRAIT = 25 NONE = 10 }
 	}
 }
@@ -127,12 +119,10 @@ awr_camp.12 = {
 	immediate = { awr_camp_save_leon_effect = yes }
 	option = {
 		name = awr_camp.12.a
-		custom_tooltip = awr_camp_practice_fight_tt
 		awr_practice_outcome_effect = { XP = 20 PROW = 40 TRAIT = 30 NONE = 10 }
 	}
 	option = {
 		name = awr_camp.12.b
-		custom_tooltip = awr_camp_practice_learn_tt
 		awr_practice_outcome_effect = { XP = 55 PROW = 10 TRAIT = 25 NONE = 10 }
 	}
 }
@@ -154,12 +144,10 @@ awr_camp.13 = {
 	immediate = { awr_camp_save_leon_effect = yes }
 	option = {
 		name = awr_camp.13.a
-		custom_tooltip = awr_camp_practice_fight_tt
 		awr_practice_outcome_effect = { XP = 20 PROW = 40 TRAIT = 30 NONE = 10 }
 	}
 	option = {
 		name = awr_camp.13.b
-		custom_tooltip = awr_camp_practice_learn_tt
 		awr_practice_outcome_effect = { XP = 55 PROW = 10 TRAIT = 25 NONE = 10 }
 	}
 }
