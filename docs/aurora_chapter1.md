@@ -22,7 +22,7 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
 - **Papal bull** (`awr_hunted_bull_effect`, at The Flight): letter `awr_hunted.10` to every Catholic player ruler.
 - **Apprehension** (`awr_hunted_apprehend_roll_effect`, travel pulse every 2 days, after a 45-day start pause):
   county holder of her location, Catholic, landed, adult, not at war with her (may be at war elsewhere), no truce/family/friend/lover, AI needs opinion of the Pope ≥ 0,
-  each ruler once per 5 years. Chance per pulse: strong 6 %, medium 3 %, weak 1 %; ×0.75 duke, ×0.5 king, ×0.25 emperor.
+  each ruler once per 5 years. Chance per pulse: strong 12 %, medium 6 %, weak 2 %; if the top liege of the county is a player, he is asked, always (100 %); ×0.75 duke, ×0.5 king, ×0.25 emperor.
   90-day cooldown on Aurora. Ruler gets `awr_hunted.20` (players too); "Seize her!" → Aurora starts vanilla
   `ep3_laamp_apprehend_adventurer_cb` against him (as with vanilla eviction; defeat = imprisoned). Var `awr_apprehender` on Aurora.
 - `awr_hunted.21` (Aurora): if Leon is in camp, `spawn_army` of `awr_valerian_guard` (10 men, `common/men_at_arms_types/awr_maa_types.txt`), tied to the war.

@@ -229,7 +229,7 @@ awr_hunted_bull_effect = {
 	}
 }
 
-# Scope: Aurora. Wurf je Puls: stark 6 %, mittel 3 %, schwach 1 %; Grafen voll, Herzöge 3/4, Könige 1/2, Kaiser 1/4
+# Scope: Aurora. Wurf je Puls: stark 12 %, mittel 6 %, schwach 2 % (Spielerreich: immer); Grafen voll, Herzöge 3/4, Könige 1/2, Kaiser 1/4
 awr_hunted_apprehend_roll_effect = {
 	if = {
 		limit = {
@@ -241,18 +241,26 @@ awr_hunted_apprehend_roll_effect = {
 			var:awr_hunted_tier > 0
 		}
 		save_scope_as = awr_aurora
-		location.county.holder = { save_scope_as = awr_apprehender }
+		# Spielerreich: der Spieler an der Spitze wird gefragt, immer (100 %). Sonst der Grafschaftsherr mit Wurf.
+		if = {
+			limit = { location.county.holder.top_liege ?= { is_ai = no } }
+			location.county.holder.top_liege = { save_scope_as = awr_apprehender }
+		}
+		else = {
+			location.county.holder = { save_scope_as = awr_apprehender }
+		}
 		if = {
 			limit = { scope:awr_apprehender = { awr_hunted_apprehender_trigger = yes } }
 			random = {
 				chance = {
 					value = 0
-					if = { limit = { var:awr_hunted_tier = 3 } add = 6 }
-					else_if = { limit = { var:awr_hunted_tier = 2 } add = 3 }
-					else = { add = 1 }
+					if = { limit = { var:awr_hunted_tier = 3 } add = 12 }
+					else_if = { limit = { var:awr_hunted_tier = 2 } add = 6 }
+					else = { add = 2 }
 					if = { limit = { scope:awr_apprehender.highest_held_title_tier = tier_duchy } multiply = 0.75 }
 					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier = tier_kingdom } multiply = 0.5 }
 					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier >= tier_empire } multiply = 0.25 }
+					if = { limit = { scope:awr_apprehender = { is_ai = no } } value = 100 } # Spieler: immer
 				}
 				add_character_flag = { flag = awr_apprehend_cooldown days = 90 }
 				awr_log_effect = { MSG = "Festnahme: Herrscher gefragt (awr_hunted.20)" }
