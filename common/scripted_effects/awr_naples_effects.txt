@@ -230,6 +230,8 @@ awr_naples_flight_effect = {
 		}
 	}
 	awr_hunted_start_effect = yes
+	awr_hunted_bull_effect = yes # Brief des Papstes an katholische Spieler
+	add_character_flag = { flag = awr_apprehend_cooldown days = 45 } # erst nach Benevent
 	trigger_event = { id = awr_aurora.1 days = 2 } # Reise-Puls (Provinzen, Wahrzeichen am Weg)
 	awr_road_start_effect = yes # geführte erste Reise nach Benevento (awr_road_effects.txt)
 	awr_log_effect = { MSG = "Flucht: Kapitel I beginnt, Gejagt aktiv" }

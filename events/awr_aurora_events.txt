@@ -11,6 +11,8 @@ awr_aurora.1 = {
 	}
 	immediate = {
 		awr_aurora_pulse_effect = yes
+		awr_hunted_escape_check_effect = yes # Krieg endet, wenn ihr Lager das Reich des Häschers verlässt
+		awr_hunted_apprehend_roll_effect = yes # nur solange Gejagt
 		# Kapitel I endet in Konstantinopel, auch wenn sie ohne die geführte Reise dorthin kommt
 		if = {
 			limit = {

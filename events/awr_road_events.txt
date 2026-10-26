@@ -1,20 +1,20 @@
 ﻿﻿# Alle Wege führen nach Rom – Auroras geführte erste Reise (awr_road_effects.txt)
 namespace = awr_road
 
-# .1 – Knappes Entkommen in Benevento: Süden (Sizilien) oder Norden (an Rom vorbei in die Lombardei)
+# .1 – Der Steckbrief: in Benevento hängt die Bulle des Papstes an der Kirchentür (ersetzt awr_hunted.1)
 awr_road.1 = {
 	type = character_event
 	title = awr_road.1.t
 	desc = awr_road.1.desc
 	theme = intrigue
-	override_background = { reference = tavern }
+	override_background = { reference = market_west }
 	left_portrait = {
 		character = root
 		animation = fear
 	}
 	right_portrait = {
 		character = character:awr_irene
-		animation = scheme
+		animation = worry
 	}
 
 	trigger = {
@@ -22,46 +22,48 @@ awr_road.1 = {
 		has_character_flag = awr_road_guided
 	}
 
-	# So weit weg von Rom wie möglich
+	immediate = {
+		add_character_flag = awr_hunted_1_done # der allgemeine Steckbrief (awr_hunted.1) kommt nicht mehr
+	}
+
 	option = {
 		name = awr_road.1.a
-		awr_road_soldier_destination_effect = { DUCHY = d_sicily FALLBACK = c_messina }
-		custom_tooltip = awr_road.1.a.tt
-		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.2 }
-	}
-	# Das, womit sie am wenigsten rechnen
-	option = {
-		name = awr_road.1.b
-		awr_road_soldier_destination_effect = { DUCHY = d_lombardia FALLBACK = c_pavia }
-		custom_tooltip = awr_road.1.b.tt
-		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.2 }
+		trigger_event = awr_road.8
 	}
 }
 
-# .2 – versteckt, Ankunft an der Burg: Leon (awr_follower.1)
-awr_road.2 = {
+# .8 – Hände an ihr: Kopfgeldjäger greifen zu, ein grauer Soldat geht dazwischen (dann awr_follower.1)
+awr_road.8 = {
 	type = character_event
-	hidden = yes
-	trigger = {
-		character:awr_aurora ?= this
-		has_character_flag = awr_road_guided
+	title = awr_road.8.t
+	desc = awr_road.8.desc
+	theme = martial
+	override_background = { reference = market_west }
+	left_portrait = {
+		character = root
+		animation = fear
 	}
-	immediate = {
+
+	trigger = { character:awr_aurora ?= this }
+
+	option = {
+		name = awr_road.8.a
 		if = {
 			limit = { NOT = { has_character_flag = awr_follower_soldier_joined } }
+			add_character_flag = { flag = awr_leon_benevento days = 30 }
 			trigger_event = awr_follower.1
 		}
-		else = { remove_character_flag = awr_road_guided }
+		else = { trigger_event = awr_road.9 }
 	}
 }
 
-# .3 – Leon rät zur nächsten Hafenstadt (2–4 Tage nach awr_follower.1)
-awr_road.3 = {
+# .9 – Welcher Weg? So weit weg von Rom wie möglich (Süden) oder das, womit sie am wenigsten rechnen (Norden)
+awr_road.9 = {
 	type = character_event
-	title = awr_road.3.t
-	desc = awr_road.3.desc
-	theme = martial
-	override_background = { reference = army_camp }
+	title = awr_road.9.t
+	desc = awr_road.9.desc
+	theme = travel
+	override_background = { reference = tavern }
 	left_portrait = {
 		character = root
 		animation = thinking
@@ -74,8 +76,6 @@ awr_road.3 = {
 	trigger = {
 		character:awr_aurora ?= this
 		has_character_flag = awr_road_guided
-		NOT = { has_character_flag = awr_follower_caravan_joined }
-		any_courtier = { has_character_flag = awr_follower_soldier }
 	}
 
 	immediate = {
@@ -83,18 +83,21 @@ awr_road.3 = {
 			limit = { has_character_flag = awr_follower_soldier }
 			save_scope_as = awr_soldier
 		}
-		awr_road_harbour_destination_effect = yes
-		scope:awr_road_dest ?= { county = { save_scope_as = awr_road_harbour_county } }
 	}
 
+	# So weit weg von Rom wie möglich
 	option = {
-		name = awr_road.3.a
-		trigger = { exists = scope:awr_road_dest }
+		name = awr_road.9.a
+		awr_road_harbour_south_effect = yes
+		custom_tooltip = awr_road.9.a.tt
 		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.4 }
 	}
+	# Das, womit sie am wenigsten rechnen
 	option = {
-		name = awr_road.3.b
-		remove_character_flag = awr_road_guided
+		name = awr_road.9.b
+		awr_road_harbour_north_effect = yes
+		custom_tooltip = awr_road.9.b.tt
+		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.4 }
 	}
 }
 

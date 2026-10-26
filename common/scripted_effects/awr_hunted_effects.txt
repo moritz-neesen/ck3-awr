@@ -200,3 +200,124 @@ awr_hunted_save_companions_effect = {
 		}
 	}
 }
+
+# ===== Die Bulle und die Festnahme (Kapitel I) =====
+# Bulle: bei der Flucht schickt der Papst allen katholischen Spielern einen Brief (awr_hunted.10).
+# Festnahme: Reise-Puls alle 2 Tage. Zieht Aurora durch die Grafschaft eines katholischen Herrschers, fragt ein Wurf,
+# ob er von ihr hört (awr_hunted.20). Sagt er ja, beginnt der Krieg ep3_laamp_apprehend_adventurer_cb
+# (Vanilla, Aurora ist Angreiferin wie bei der Vertreibung; Niederlage = Gefangenschaft).
+# Verlässt ihr Lager sein Reich, endet der Krieg (awr_hunted_escape_check_effect).
+
+# Scope: Aurora (bei der Flucht)
+awr_hunted_bull_effect = {
+	save_scope_as = awr_aurora
+	faith:catholic.religious_head ?= { save_scope_as = awr_pope }
+	if = {
+		limit = { exists = scope:awr_pope }
+		every_player = {
+			limit = {
+				NOT = { this = scope:awr_aurora }
+				faith = faith:catholic
+				is_ruler = yes
+			}
+			trigger_event = awr_hunted.10
+		}
+	}
+}
+
+# Scope: Herrscher. Darf er Aurora festnehmen wollen?
+awr_hunted_apprehender_trigger = {
+	is_landed = yes
+	is_adult = yes
+	is_imprisoned = no
+	is_incapable = no
+	is_at_war = no
+	faith = faith:catholic
+	NOT = { this = scope:awr_aurora }
+	NOT = { has_character_flag = awr_apprehend_asked }
+	NOR = {
+		is_spouse_of = scope:awr_aurora
+		has_relation_friend = scope:awr_aurora
+		has_relation_lover = scope:awr_aurora
+		is_close_family_of = scope:awr_aurora
+	}
+	NOT = { has_truce = scope:awr_aurora }
+	trigger_if = {
+		limit = { is_ai = yes }
+		exists = faith:catholic.religious_head
+		opinion = { target = faith:catholic.religious_head value >= 0 }
+	}
+}
+
+# Scope: Aurora. Wurf je Puls: stark 3 %, mittel 1,5 %, schwach 0,5 %; Grafen voll, Herzöge 3/4, Könige 1/2, Kaiser 1/4
+awr_hunted_apprehend_roll_effect = {
+	if = {
+		limit = {
+			has_character_flag = awr_hunted
+			is_at_war = no
+			NOT = { has_character_flag = awr_apprehend_cooldown }
+			exists = location.county.holder
+			exists = var:awr_hunted_tier
+			var:awr_hunted_tier > 0
+		}
+		save_scope_as = awr_aurora
+		location.county.holder = { save_scope_as = awr_apprehender }
+		if = {
+			limit = { scope:awr_apprehender = { awr_hunted_apprehender_trigger = yes } }
+			random = {
+				chance = {
+					value = 0
+					if = { limit = { var:awr_hunted_tier = 3 } add = 3 }
+					else_if = { limit = { var:awr_hunted_tier = 2 } add = 1.5 }
+					else = { add = 0.5 }
+					if = { limit = { scope:awr_apprehender.highest_held_title_tier = tier_duchy } multiply = 0.75 }
+					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier = tier_kingdom } multiply = 0.5 }
+					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier >= tier_empire } multiply = 0.25 }
+				}
+				add_character_flag = { flag = awr_apprehend_cooldown days = 90 }
+				scope:awr_apprehender = {
+					add_character_flag = { flag = awr_apprehend_asked years = 5 }
+					trigger_event = awr_hunted.20
+				}
+			}
+		}
+	}
+}
+
+# Scope: Aurora. Ist ihr Lager aus dem Reich des Häschers heraus, endet der Krieg (awr_hunted.22 / .23)
+awr_hunted_escape_check_effect = {
+	if = {
+		limit = { exists = var:awr_apprehender }
+		if = {
+			limit = {
+				NOT = { is_at_war_with = var:awr_apprehender }
+			}
+			remove_variable = awr_apprehender
+		}
+		else_if = {
+			limit = {
+				exists = location
+				NOT = {
+					location.county.holder ?= {
+						OR = {
+							this = root.var:awr_apprehender
+							any_liege_or_above = { this = root.var:awr_apprehender }
+						}
+					}
+				}
+			}
+			save_scope_as = awr_aurora
+			var:awr_apprehender = { save_scope_as = awr_apprehender }
+			every_character_war = {
+				limit = {
+					using_cb = ep3_laamp_apprehend_adventurer_cb
+					primary_defender = scope:awr_apprehender
+				}
+				end_war = invalidated
+			}
+			remove_variable = awr_apprehender
+			trigger_event = awr_hunted.22
+			scope:awr_apprehender = { trigger_event = awr_hunted.23 }
+		}
+	}
+}

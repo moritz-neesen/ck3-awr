@@ -18,16 +18,23 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
 
 ## 2. Hunted (`common/scripted_effects/awr_hunted_effects.txt`, `events/awr_hunted_events.txt`)
 - Monthly (story effect group, chapter I): tier by `squared_distance` from Rome: < 160000 strong, < 810000 medium, < 1690000 weak, else none.
-- Modifiers `awr_hunted_strong/medium/weak_modifier`: contract success −20/−10/−5, contract phase +15/+10/+5 days.
-- Strong tier: rulers with opinion of the Pope ≥ 20 offer no contracts (`zz_awr_laamp_triggers.txt`).
+- Modifiers `awr_hunted_strong/medium/weak_modifier`: display only (no contract penalties since 2026-10-26; `zz_awr_laamp_triggers.txt` removed).
+- **Papal bull** (`awr_hunted_bull_effect`, at The Flight): letter `awr_hunted.10` to every Catholic player ruler.
+- **Apprehension** (`awr_hunted_apprehend_roll_effect`, travel pulse every 2 days, after a 45-day start pause):
+  county holder of her location, Catholic, landed, adult, not at war, no truce/family/friend/lover, AI needs opinion of the Pope ≥ 0,
+  each ruler once per 5 years. Chance per pulse: strong 3 %, medium 1.5 %, weak 0.5 %; ×0.75 duke, ×0.5 king, ×0.25 emperor.
+  90-day cooldown on Aurora. Ruler gets `awr_hunted.20` (players too); "Seize her!" → Aurora starts vanilla
+  `ep3_laamp_apprehend_adventurer_cb` against him (as with vanilla eviction; defeat = imprisoned). Var `awr_apprehender` on Aurora.
+- `awr_hunted.21` (Aurora): if Leon is in camp, `spawn_army` of `awr_valerian_guard` (10 men, `common/men_at_arms_types/awr_maa_types.txt`), tied to the war.
+- **Escape** (`awr_hunted_escape_check_effect`, pulse): camp location no longer in his realm → `end_war = invalidated`, `awr_hunted.22` (Aurora), `awr_hunted.23` ("Escaped", ruler).
 - Event chance per month: strong 8 %, medium 4 %, weak 2 %; 120-day cooldown; each of the 8 events once.
 - `awr_hunted.8` (rumour of her death): tier −1 for a year. Hunted ends with chapter I (`awr_hunted_end_effect`).
 
 ## 3. Followers (`awr_follower_triggers.txt`, `awr_follower_effects.txt`, `events/awr_follower_events.txt`)
 | Key | Event | Where | Position (appointed when possible) |
 |---|---|---|---|
-| soldier | `awr_follower.1` Leon | castle in k_sicily (settlement visit) | Second; guardian |
-| caravan | `.2` Shabbetai | any holding in d_apulia | Caravan Master |
+| soldier | `awr_follower.1` Leon | Benevento (guided); otherwise castle anywhere in Italy | Second; guardian; Valerian Guard in apprehension wars |
+| caravan | `.2` Shabbetai | harbour (guided); otherwise any holding in Italy | Caravan Master |
 | merchant | `.3` Farrukhzad | Silk Road POI or city in k_persia / k_khorasan | Quartermaster |
 | scholar | `.4` Rodelinda | c_byzantion (POI or settlement) | Personal Physician |
 | chaplain | `.5` Nikolaos (same character if alive) | holy site or temple in k_jerusalem | Camp Priest |
@@ -67,11 +74,12 @@ Active while the follower holds his position and Aurora is under 16 (`awr_follow
 
 After The Flight the camp travels by itself (`events/awr_road_events.txt`, `common/scripted_effects/awr_road_effects.txt`):
 
-1. Naples → Benevento (papal city). On arrival: **A Close Call** (`awr_road.1`).
-   - South: "As far from Rome as the roads go" → castle on Sicily (d_sicily, fallback c_messina).
-   - North: "We do what they least expect" → castle in Lombardy (d_lombardia, fallback c_pavia).
-2. On arrival at the castle: Old Soldier Leon (`awr_follower.1`), on both routes.
-3. 2–4 days later: **The Next Harbour** (`awr_road.3`), Leon suggests the nearest coastal city in Italy → travel.
+1. Naples → Benevento (papal city). On arrival: **The Notice on the Church Door** (`awr_road.1`, the papal bull read aloud)
+   → **Hands on Me** (`awr_road.8`, bounty hunters; a grey soldier fends them off) → Leon joins (`awr_follower.1`, Benevento text).
+2. Next day: **Which Way?** (`awr_road.9`):
+   - South: "As far from Rome as the roads go" → harbour city on Sicily (d_sicily, fallback c_messina).
+   - North: "We do what they least expect" → harbour city in d_genoa / d_pisa / d_venice (fallback c_genoa).
+3. (removed: castle stop and The Next Harbour)
 4. On arrival: Caravan Master Shabbetai (`awr_follower.2`), camp rests 3 days; 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`, max. 3 asks).
 5. Ship to a coastal city in Ragusa/Croatia. On arrival: Dobroslav (`awr_follower.6`, certain; 50 gold bribe). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
 6. 3–5 days later: **Beyond the Pope's Reach** (`awr_road.6`; Dobroslav, or Irene if he did not come) → travel to Constantinople.

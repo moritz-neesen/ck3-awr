@@ -8,7 +8,15 @@ namespace = awr_follower
 awr_follower.1 = {
 	type = character_event
 	title = awr_follower.1.t
-	desc = awr_follower.1.desc
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = awr_leon_benevento }
+				desc = awr_follower.1.desc_benevento
+			}
+			desc = awr_follower.1.desc
+		}
+	}
 	theme = martial
 	override_background = { reference = army_camp }
 	left_portrait = {
@@ -73,12 +81,10 @@ awr_follower.1 = {
 		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
 		awr_follower_perks_tooltip_effect = { KEY = soldier }
 		awr_follower_joined_effect = { KEY = soldier }
+		custom_tooltip = awr_follower.1.guard_tt
 		if = {
-			limit = {
-				has_character_flag = awr_road_guided
-				NOT = { has_character_flag = awr_follower_caravan_joined }
-			}
-			trigger_event = { id = awr_road.3 days = { 2 4 } }
+			limit = { has_character_flag = awr_road_guided }
+			trigger_event = { id = awr_road.9 days = 1 }
 		}
 	}
 }

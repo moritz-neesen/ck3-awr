@@ -352,3 +352,151 @@ awr_hunted.8 = {
 	}
 }
 
+# .10 – Die Bulle: Brief des Papstes an katholische Spieler (bei Auroras Flucht)
+awr_hunted.10 = {
+	type = letter_event
+	opening = awr_hunted.10.opening
+	desc = awr_hunted.10.desc
+	sender = scope:awr_pope
+
+	option = {
+		name = awr_hunted.10.a
+	}
+}
+
+# .20 – Ein Herrscher hört von ihr: festnehmen? Ja = Krieg ep3_laamp_apprehend_adventurer_cb (Aurora ist Angreiferin)
+awr_hunted.20 = {
+	type = character_event
+	title = awr_hunted.20.t
+	desc = awr_hunted.20.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:awr_aurora
+		animation = worry
+	}
+
+	trigger = {
+		scope:awr_aurora = {
+			is_alive = yes
+			is_at_war = no
+			has_character_flag = awr_hunted
+		}
+		awr_hunted_apprehender_trigger = yes
+	}
+
+	option = { # Festnehmen
+		name = awr_hunted.20.a
+		custom_tooltip = awr_hunted.20.a.tt
+		scope:awr_aurora = {
+			start_war = {
+				cb = ep3_laamp_apprehend_adventurer_cb
+				target = root
+			}
+			set_variable = { name = awr_apprehender value = root }
+			trigger_event = awr_hunted.21
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = 25
+				opinion = { target = faith:catholic.religious_head value >= 25 }
+			}
+			modifier = { add = 30 has_trait = greedy }
+			modifier = { add = 20 has_trait = zealous }
+			modifier = { add = 20 has_trait = ambitious }
+		}
+	}
+	option = { # Sie geht mich nichts an
+		name = awr_hunted.20.b
+		ai_chance = {
+			base = 50
+			modifier = { add = 40 has_trait = compassionate }
+			modifier = { add = 20 has_trait = just }
+			modifier = { add = 20 has_trait = content }
+			modifier = { add = 30 has_trait = cynical }
+		}
+	}
+}
+
+# .21 – Aurora: Sie kommen. Leon bringt die Wache des Hauses Valerian (kleines Heer für diesen Krieg)
+awr_hunted.21 = {
+	type = character_event
+	title = awr_hunted.21.t
+	desc = awr_hunted.21.desc
+	theme = martial
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = scope:awr_apprehender
+		animation = scheme
+	}
+
+	immediate = {
+		var:awr_apprehender = { save_scope_as = awr_apprehender }
+	}
+
+	option = {
+		name = awr_hunted.21.a
+		custom_tooltip = awr_hunted.21.a.tt
+		if = {
+			limit = { any_courtier = { has_character_flag = awr_follower_soldier } }
+			random_character_war = {
+				limit = { using_cb = ep3_laamp_apprehend_adventurer_cb }
+				save_scope_as = awr_apprehend_war
+			}
+			spawn_army = {
+				name = awr_valerian_guard_army
+				levies = 0
+				men_at_arms = {
+					type = awr_valerian_guard
+					stacks = 1
+				}
+				location = root.location
+				inheritable = no
+				uses_supply = no
+				war = scope:awr_apprehend_war
+			}
+		}
+	}
+}
+
+# .22 – Aurora: aus seinem Reich entkommen, der Krieg ist vorbei
+awr_hunted.22 = {
+	type = character_event
+	title = awr_hunted.22.t
+	desc = awr_hunted.22.desc
+	theme = travel
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	option = {
+		name = awr_hunted.22.a
+		add_prestige = minor_prestige_gain
+	}
+}
+
+# .23 – Der Häscher: „Verflucht, sie ist mir entwischt"
+awr_hunted.23 = {
+	type = character_event
+	title = awr_hunted.23.t
+	desc = awr_hunted.23.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	right_portrait = {
+		character = scope:awr_aurora
+		animation = happiness
+	}
+	option = {
+		name = awr_hunted.23.a
+	}
+}

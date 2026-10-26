@@ -1,6 +1,7 @@
 ﻿﻿# Alle Wege führen nach Rom – Auroras geführte erste Reise (nach der Flucht bis zu Shabbetai)
-# Naples → Benevento (Knappes Entkommen) → Süden: Burg auf Sizilien / Norden: Burg in der Lombardei (Leon)
-# → nächste Hafenstadt Italiens (Shabbetai) → einige Tage später „Kontakte in Dalmatien" (awr_follower.20).
+# Naples → Benevento: Steckbrief (.1) → Überfall (.8) → Leon (awr_follower.1) → Welcher Weg? (.9)
+# → Süden: Hafenstadt auf Sizilien / Norden: Hafenstadt in Ligurien, Pisa oder Venedig (Shabbetai, .4)
+# → „Kontakte in Dalmatien" (awr_follower.20) → Dobroslav (.5) → Konstantinopel (.6) → Hagia Sophia (.7).
 # Marker auf Aurora: awr_road_guided (solange die Kette läuft). Bricht der Spieler eine Reise ab, endet die Kette;
 # Leon und Shabbetai warten dann weiter überall in Italien (awr_follower_triggers.txt).
 
@@ -21,50 +22,24 @@ awr_road_start_effect = {
 	awr_road_travel_effect = { DEST = title:c_benevento.title_province EVENT = awr_road.1 }
 }
 
-# Scope: Aurora. Ziel für Leon: Burg in $DUCHY$ (lieber die Hauptstadt einer Grafschaft), sonst Hauptstadt von $FALLBACK$
-awr_road_soldier_destination_effect = {
-	title:$DUCHY$ = {
-		random_de_jure_county = {
-			limit = { title_province = { has_holding_type = castle_holding } }
-			title_province = { save_scope_as = awr_road_dest }
-		}
-	}
+# Scope: Aurora. Hafenstadt für Shabbetai → scope:awr_road_dest
+#   $DUCHIES$ = Liste von Herzogtümern als Block "title:d_x = { ... }"-Aufrufe ist nicht möglich, daher zwei feste Varianten.
+awr_road_harbour_south_effect = {
+	title:d_sicily = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
+	random_in_list = { list = awr_harbours save_scope_as = awr_road_dest }
 	if = {
 		limit = { NOT = { exists = scope:awr_road_dest } }
-		title:$FALLBACK$.title_province = { save_scope_as = awr_road_dest }
+		title:c_messina.title_province = { save_scope_as = awr_road_dest }
 	}
 }
-
-# Scope: Aurora. Nächste Hafenstadt Italiens (Küstenstadt, nicht in ihrer jetzigen Grafschaft) → scope:awr_road_dest
-awr_road_harbour_destination_effect = {
-	location = { save_scope_as = awr_road_here }
-	title:d_verona = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_lombardia = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
+awr_road_harbour_north_effect = {
 	title:d_genoa = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_emilia = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_romagna = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_toscana = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
 	title:d_pisa = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_ancona = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_spoleto = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_latium = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
 	title:d_venice = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_piedmonte = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_friuli = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_benevento = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_capua = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_apulia = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_salerno = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_calabria = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	title:d_sicily = { every_de_jure_county = { every_county_province = { limit = { has_holding_type = city_holding is_coastal = yes } add_to_list = awr_harbours } } }
-	ordered_in_list = {
-		list = awr_harbours
-		limit = { NOT = { county = scope:awr_road_here.county } }
-		order_by = {
-			value = "squared_distance(scope:awr_road_here)"
-			multiply = -1
-		}
-		save_scope_as = awr_road_dest
+	random_in_list = { list = awr_harbours save_scope_as = awr_road_dest }
+	if = {
+		limit = { NOT = { exists = scope:awr_road_dest } }
+		title:c_genoa.title_province = { save_scope_as = awr_road_dest }
 	}
 }
 
