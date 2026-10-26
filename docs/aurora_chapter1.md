@@ -62,3 +62,16 @@ Active while the follower holds his position and Aurora is under 16 (`awr_follow
 3. Each follower in his region (console `trigger_event awr_follower.N` for text checks).
 4. Gifts: gold/piety/prestige at POIs with and without the follower in position; Head Porter needs a Baggage Train.
 5. Jerusalem: vision; chapter I completes with 9 followers and 50 points; Hunted modifier disappears.
+
+## Guided first journey (awr_road)
+
+After The Flight the camp travels by itself (`events/awr_road_events.txt`, `common/scripted_effects/awr_road_effects.txt`):
+
+1. Naples → Benevento (papal city). On arrival: **A Close Call** (`awr_road.1`).
+   - South: "As far from Rome as the roads go" → castle on Sicily (d_sicily, fallback c_messina).
+   - North: "We do what they least expect" → castle in Lombardy (d_lombardia, fallback c_pavia).
+2. On arrival at the castle: Old Soldier Leon (`awr_follower.1`), on both routes.
+3. 2–4 days later: **The Next Harbour** (`awr_road.3`), Leon suggests the nearest coastal city in Italy → travel.
+4. On arrival: Caravan Master Shabbetai (`awr_follower.2`); 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`).
+
+Flag `awr_road_guided` on Aurora while the chain runs. If the player cancels a travel or declines, the chain ends; Leon and Shabbetai still wait anywhere in Italy.

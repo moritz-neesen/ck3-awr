@@ -73,6 +73,13 @@ awr_follower.1 = {
 		scope:awr_follower = { add_opinion = { target = root modifier = awr_old_loyalty_opinion } }
 		awr_follower_perks_tooltip_effect = { KEY = soldier }
 		awr_follower_joined_effect = { KEY = soldier }
+		if = {
+			limit = {
+				has_character_flag = awr_road_guided
+				NOT = { has_character_flag = awr_follower_caravan_joined }
+			}
+			trigger_event = { id = awr_road.3 days = { 2 4 } }
+		}
 	}
 }
 

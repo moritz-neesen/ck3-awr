@@ -231,5 +231,6 @@ awr_naples_flight_effect = {
 	}
 	awr_hunted_start_effect = yes
 	trigger_event = { id = awr_aurora.1 days = 2 } # Reise-Puls (Provinzen, Wahrzeichen am Weg)
+	awr_road_start_effect = yes # geführte erste Reise nach Benevento (awr_road_effects.txt)
 	awr_log_effect = { MSG = "Flucht: Kapitel I beginnt, Gejagt aktiv" }
 }

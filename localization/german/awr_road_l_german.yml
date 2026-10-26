@@ -1,0 +1,11 @@
+﻿l_german:
+ awr_road.1.t:0 "Knapp entkommen"
+ awr_road.1.desc:0 "Benevent gehört dem Papst. Das wusste ich nicht, als wir einritten. Irene wusste es und schwieg, denn nirgends sonst gab es Brot zu kaufen.\n\nJetzt stehen drei Reiter in den Farben Sankt Peters im Hof der Herberge, und einer fragt den Wirt nach einem Mädchen von zwölf Jahren und einer Griechin. Irene schiebt mich hinter die Stalltür. Durch einen Spalt sehe ich, wie der Wirt die Schultern zuckt, ihre Münze nimmt und auf die falsche Straße zeigt.\n\nAls sie fort sind, zittern Irenes Hände. »Sie kommen zurück, wenn sie nichts finden. Wir müssen uns entscheiden, Kind, und zwar schnell.«"
+ awr_road.1.a:0 "»So weit weg von Rom, wie die Straßen reichen.«"
+ awr_road.1.a.tt:0 "Ihr reist nach #V Süden#!, zu einer Burg auf #V Sizilien#!."
+ awr_road.1.b:0 "»Wir tun, womit sie am wenigsten rechnen.«"
+ awr_road.1.b.tt:0 "Ihr schleicht Euch nach #V Norden#! an Rom vorbei, zu einer Burg in der #V Lombardei#!."
+ awr_road.3.t:0 "Der nächste Hafen"
+ awr_road.3.desc:0 "Leon breitet eine fleckige Karte auf einem Fass aus und tippt mit einem Finger so dick wie eine Wurst darauf.\n\n»Burgen sind langsam, Herrin. Jeder weiß, wer kommt und geht. Ein Hafen ist besser. Schiffe, Fremde, hundert Sprachen, und niemand merkt sich ein Gesicht.« Er tippt wieder, an die Küste. »[awr_road_harbour_county.GetName]. Drei Tage, vielleicht vier. Dort finden wir ein Schiff, oder jemanden, der eines kennt.«"
+ awr_road.3.a:0 "»Also zum Hafen.«"
+ awr_road.3.b:0 "»Noch nicht. Ich will mehr von diesem Land sehen.«"

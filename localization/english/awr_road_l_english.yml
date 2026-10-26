@@ -1,0 +1,11 @@
+﻿l_english:
+ awr_road.1.t:0 "A Close Call"
+ awr_road.1.desc:0 "Benevento belongs to the Pope. I did not know that when we rode in. Irene did, and she said nothing, because there was nowhere else to buy bread.\n\nNow three riders in the colours of Saint Peter stand in the inn yard, and one of them asks the innkeeper about a girl of twelve and a Greek woman. Irene pushes me behind the stable door. Through a crack I watch the innkeeper shrug, take their coin, and point down the wrong road.\n\nWhen they are gone, Irene's hands are shaking. “They will be back when they find nothing. We must choose, child, and quickly.”"
+ awr_road.1.a:0 "“As far from Rome as the roads go.”"
+ awr_road.1.a.tt:0 "You travel #V south#! to a castle on #V Sicily#!."
+ awr_road.1.b:0 "“We do what they least expect.”"
+ awr_road.1.b.tt:0 "You slip #V north#! past Rome, to a castle in #V Lombardy#!."
+ awr_road.3.t:0 "The Next Harbour"
+ awr_road.3.desc:0 "Leon spreads a stained map on a barrel and taps it with a finger like a sausage.\n\n“Castles are slow, my lady. Everyone knows who comes and goes. A harbour is better. Ships, strangers, a hundred languages, and nobody remembers a face.” He taps again, at the coast. “[awr_road_harbour_county.GetName]. Three days, maybe four. There we find a ship, or someone who knows one.”"
+ awr_road.3.a:0 "“To the harbour, then.”"
+ awr_road.3.b:0 "“Not yet. I want to see more of this land.”"

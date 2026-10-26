@@ -1,0 +1,116 @@
+﻿﻿# Alle Wege führen nach Rom – Auroras geführte erste Reise (awr_road_effects.txt)
+namespace = awr_road
+
+# .1 – Knappes Entkommen in Benevento: Süden (Sizilien) oder Norden (an Rom vorbei in die Lombardei)
+awr_road.1 = {
+	type = character_event
+	title = awr_road.1.t
+	desc = awr_road.1.desc
+	theme = intrigue
+	override_background = { reference = tavern }
+	left_portrait = {
+		character = root
+		animation = fear
+	}
+	right_portrait = {
+		character = character:awr_irene
+		animation = scheme
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_road_guided
+	}
+
+	# So weit weg von Rom wie möglich
+	option = {
+		name = awr_road.1.a
+		awr_road_soldier_destination_effect = { DUCHY = d_sicily FALLBACK = c_messina }
+		custom_tooltip = awr_road.1.a.tt
+		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.2 }
+	}
+	# Das, womit sie am wenigsten rechnen
+	option = {
+		name = awr_road.1.b
+		awr_road_soldier_destination_effect = { DUCHY = d_lombardia FALLBACK = c_pavia }
+		custom_tooltip = awr_road.1.b.tt
+		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.2 }
+	}
+}
+
+# .2 – versteckt, Ankunft an der Burg: Leon (awr_follower.1)
+awr_road.2 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_road_guided
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = awr_follower_soldier_joined } }
+			trigger_event = awr_follower.1
+		}
+		else = { remove_character_flag = awr_road_guided }
+	}
+}
+
+# .3 – Leon rät zur nächsten Hafenstadt (2–4 Tage nach awr_follower.1)
+awr_road.3 = {
+	type = character_event
+	title = awr_road.3.t
+	desc = awr_road.3.desc
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_soldier
+		animation = personality_rational
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_road_guided
+		NOT = { has_character_flag = awr_follower_caravan_joined }
+		any_courtier = { has_character_flag = awr_follower_soldier }
+	}
+
+	immediate = {
+		random_courtier = {
+			limit = { has_character_flag = awr_follower_soldier }
+			save_scope_as = awr_soldier
+		}
+		awr_road_harbour_destination_effect = yes
+		scope:awr_road_dest ?= { county = { save_scope_as = awr_road_harbour_county } }
+	}
+
+	option = {
+		name = awr_road.3.a
+		trigger = { exists = scope:awr_road_dest }
+		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.4 }
+	}
+	option = {
+		name = awr_road.3.b
+		remove_character_flag = awr_road_guided
+	}
+}
+
+# .4 – versteckt, Ankunft im Hafen: Shabbetai (awr_follower.2); der löst nach einigen Tagen „Kontakte in Dalmatien" aus
+awr_road.4 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_road_guided
+	}
+	immediate = {
+		remove_character_flag = awr_road_guided
+		if = {
+			limit = { NOT = { has_character_flag = awr_follower_caravan_joined } }
+			trigger_event = awr_follower.2
+		}
+	}
+}
