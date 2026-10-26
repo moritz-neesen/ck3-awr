@@ -1,5 +1,5 @@
 ﻿# Alle Wege führen nach Rom – Aurora, Kapitel I: Reise-Puls (versteckt)
-# Läuft ab der Flucht (awr_naples.6) alle 2 Tage, solange Aurora unter 16 ist oder Kapitel I läuft.
+# Läuft ab der Flucht (awr_naples.6) alle 2 Tage, solange Aurora unter 16 ist oder Kapitel I oder II läuft.
 namespace = awr_aurora
 
 awr_aurora.1 = {
@@ -11,11 +11,23 @@ awr_aurora.1 = {
 	}
 	immediate = {
 		awr_aurora_pulse_effect = yes
+		# Kapitel I endet in Konstantinopel, auch wenn sie ohne die geführte Reise dorthin kommt
+		if = {
+			limit = {
+				awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }
+				NOT = { has_character_flag = awr_aurora_escaped }
+				NOT = { has_character_flag = awr_hagia_pending }
+				location.county ?= title:c_byzantion
+			}
+			add_character_flag = { flag = awr_hagia_pending days = 10 }
+			trigger_event = { id = awr_road.7 days = 1 }
+		}
 		if = {
 			limit = {
 				OR = {
 					is_adult = no
 					awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }
+					awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 2 }
 				}
 			}
 			trigger_event = { id = awr_aurora.1 days = 2 }

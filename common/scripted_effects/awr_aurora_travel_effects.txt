@@ -131,10 +131,10 @@ awr_aurora_province_effect = {
 			traveler_progress_point_gain_effect = { CHANGE = 2 RANDOM_CHANGE = 1 }
 		}
 	}
-	# Zeichen am Weg (Kapitel I): selten, weist zu einem fehlenden Gefolgsmann
+	# Zeichen am Weg (Kapitel II): selten, weist zu einem fehlenden Gefolgsmann
 	if = {
 		limit = {
-			awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }
+			awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 2 }
 			awr_follower_any_missing_trigger = yes
 			NOT = { has_character_flag = awr_sign_cooldown }
 		}
@@ -249,11 +249,14 @@ awr_aurora_poi_visit_effect = {
 			}
 			custom_tooltip = awr_worldly_knowledge_tt
 		}
-		# Vision an christlichen heiligen Stätten (außer Rom), in Kapitel I
+		# Vision an christlichen heiligen Stätten (außer Rom und Konstantinopel), in Kapitel II
 		if = {
 			limit = {
-				awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }
-				$PROVINCE$ = { awr_christian_holy_site_province_trigger = yes }
+				awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 2 }
+				$PROVINCE$ = {
+					awr_christian_holy_site_province_trigger = yes
+					NOT = { county = title:c_byzantion } # dort war die erste Vision (awr_road.7)
+				}
 			}
 			$PROVINCE$ = { save_scope_as = awr_vision_province }
 			trigger_event = { id = awr_vision.1 days = 1 }

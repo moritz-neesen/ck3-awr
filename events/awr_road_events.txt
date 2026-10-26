@@ -114,3 +114,108 @@ awr_road.4 = {
 		}
 	}
 }
+
+# .5 – versteckt, Ankunft in Dalmatien (Kontakte in Dalmatien, awr_follower.20): Dobroslav, sicher
+awr_road.5 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_road_guided
+	}
+	immediate = {
+		if = {
+			limit = { NOT = { has_character_flag = awr_follower_smuggler_joined } }
+			trigger_event = awr_follower.6
+		}
+		else = { trigger_event = { id = awr_road.6 days = 3 } }
+	}
+}
+
+# .6 – Jenseits der Hand des Papstes: Dobroslav (oder Irene, wenn er nicht mitkam) rät zur Flucht nach Konstantinopel
+awr_road.6 = {
+	type = character_event
+	title = awr_road.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_guide ?= { has_character_flag = awr_follower_smuggler } }
+				desc = awr_road.6.desc_eel
+			}
+			desc = awr_road.6.desc_irene
+		}
+		desc = awr_road.6.desc_end
+	}
+	theme = travel
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_guide
+		animation = scheme
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_road_guided
+		NOT = { has_character_flag = awr_aurora_escaped }
+	}
+
+	immediate = {
+		if = {
+			limit = { any_courtier = { has_character_flag = awr_follower_smuggler } }
+			random_courtier = {
+				limit = { has_character_flag = awr_follower_smuggler }
+				save_scope_as = awr_guide
+			}
+		}
+		else = {
+			character:awr_irene ?= { save_scope_as = awr_guide }
+		}
+	}
+
+	option = {
+		name = awr_road.6.a
+		awr_road_travel_effect = { DEST = title:c_byzantion.title_province EVENT = awr_road.7 }
+	}
+	option = {
+		name = awr_road.6.b
+		custom_tooltip = awr_road.6.b.tt
+		remove_character_flag = awr_road_guided
+	}
+}
+
+# .7 – Die Hagia Sophia: Gebet und erste Vision. Schließt Kapitel I (On the Run) ab.
+# Kommt über die geführte Reise (.6) oder, ohne sie, über den Reise-Puls in Konstantinopel (awr_aurora.1).
+awr_road.7 = {
+	type = character_event
+	title = awr_road.7.t
+	desc = awr_road.7.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_aurora_escaped }
+	}
+
+	immediate = {
+		add_character_flag = awr_aurora_escaped
+		remove_character_flag = awr_road_guided
+		remove_character_flag = awr_hagia_pending
+	}
+
+	option = {
+		name = awr_road.7.a
+		add_piety = medium_piety_gain
+		add_stress = medium_stress_loss
+		custom_tooltip = awr_road.7.a.tt
+		awr_aurora_chapter_1_complete_effect = yes
+	}
+}

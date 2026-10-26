@@ -72,6 +72,16 @@ awr_chapter.4 = {
 	}
 }
 
+# awr_chapter.5 – Aurora, Kapitel I (On the Run): versteckt, die Szene ist awr_road.7 (Hagia Sophia)
+awr_chapter.5 = {
+	type = character_event
+	hidden = yes
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_chapter.5 (Aurora Kapitel I, still)" }
+	}
+}
+
 # awr_chapter.11 – Mathilde, Kapitel I abgeschlossen
 awr_chapter.11 = {
 	type = character_event

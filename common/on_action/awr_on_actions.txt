@@ -80,6 +80,13 @@ on_travel_plan_movement = {
 	}
 }
 
+# Rast (awr_rest_start_effect): neue Reisen warten, bis die Rast vorbei ist
+on_travel_plan_start = {
+	on_actions = {
+		awr_rest_on_action
+	}
+}
+
 on_travel_plan_arrival = {
 	on_actions = {
 		awr_nomad_check_on_action
@@ -285,4 +292,16 @@ awr_naples_sergios_died = {
 awr_aurora_arrival_on_action = {
 	trigger = { character:awr_aurora ?= this }
 	effect = { awr_aurora_arrival_effect = yes }
+}
+
+awr_rest_on_action = {
+	trigger = { has_character_flag = awr_resting }
+	effect = {
+		delay_travel_plan = { days = 3 }
+		send_interface_toast = {
+			title = awr_rest_toast_t
+			left_icon = root
+			custom_tooltip = awr_rest_toast_tt
+		}
+	}
 }

@@ -2,7 +2,7 @@
 # Gruppe awr_chapters. Nur für Spieler, nur das aktuelle Kapitel ist sichtbar.
 # Ziele in common/scripted_triggers/awr_chapter_triggers.txt, Abschluss in awr_chapter_effects.txt
 
-# Aurora, Kapitel I – Wandering the World
+# Aurora, Kapitel I – On the Run (schließt in der Geschichte ab, awr_road.7)
 awr_aurora_chapter_1_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
@@ -21,6 +21,32 @@ awr_aurora_chapter_1_decision = {
 
 	effect = {
 		awr_aurora_chapter_1_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Aurora, Kapitel II – Wandering the World
+awr_aurora_chapter_2_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 2 }
+	}
+
+	is_valid = {
+		awr_aurora_chapter_2_goal_trigger = yes
+	}
+
+	effect = {
+		awr_aurora_chapter_2_complete_effect = yes
 	}
 
 	ai_check_interval = 0
@@ -133,35 +159,9 @@ awr_mathilde_chapter_4_decision = {
 }
 
 # Aurora, Kapitel II
-awr_aurora_chapter_2_decision = {
-	picture = {
-		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_negative.dds"
-	}
-	decision_group_type = awr_chapters
-	sort_order = 100
-
-	is_shown = {
-		is_ai = no
-		awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 2 }
-	}
-
-	is_valid = {
-		awr_aurora_chapter_2_goal_trigger = yes
-	}
-
-	effect = {
-		awr_aurora_chapter_2_complete_effect = yes
-	}
-
-	ai_check_interval = 0
-	ai_potential = { always = no }
-	ai_will_do = { base = 0 }
-}
-
-# Aurora, Kapitel III
 awr_aurora_chapter_3_decision = {
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_negative.dds"
 	}
 	decision_group_type = awr_chapters
 	sort_order = 100
@@ -184,10 +184,10 @@ awr_aurora_chapter_3_decision = {
 	ai_will_do = { base = 0 }
 }
 
-# Aurora, Kapitel IV
+# Aurora, Kapitel III
 awr_aurora_chapter_4_decision = {
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/ep3_decision_hold_triumph.dds"
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
 	}
 	decision_group_type = awr_chapters
 	sort_order = 100
@@ -210,10 +210,10 @@ awr_aurora_chapter_4_decision = {
 	ai_will_do = { base = 0 }
 }
 
-# Aurora, Kapitel Finale (V) – nur von Hand
+# Aurora, Kapitel IV
 awr_aurora_chapter_5_decision = {
 	picture = {
-		reference = "gfx/interface/illustrations/decisions/ep3_decision_roman_restoration.dds"
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_hold_triumph.dds"
 	}
 	decision_group_type = awr_chapters
 	sort_order = 100
@@ -229,6 +229,32 @@ awr_aurora_chapter_5_decision = {
 
 	effect = {
 		awr_aurora_chapter_5_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Aurora, Kapitel Finale (V) – nur von Hand
+awr_aurora_chapter_6_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_roman_restoration.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 6 }
+	}
+
+	is_valid = {
+		awr_aurora_chapter_6_goal_trigger = yes
+	}
+
+	effect = {
+		awr_aurora_chapter_6_complete_effect = yes
 	}
 
 	ai_check_interval = 0

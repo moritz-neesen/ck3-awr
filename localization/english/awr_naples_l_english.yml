@@ -22,7 +22,7 @@
  awr_naples.6.t:0 "Follow the Light"
  awr_naples.6.desc:0 "We leave through the fishermen's gate in the dark, with one purse, one horse and Irene's knife. By dawn we are on the road east, and Naples is a grey shadow behind us.\n\nThen the sun comes up over the mountains, straight ahead, so bright I have to look away. Follow the light, Father said.\n\nThe light rises in the east. That is where I will go. I will find people who follow me, and gold, and an army. And one day I will come back to Naples, and to Rome."
  awr_naples.6.a:0 "Lux lucit in tenebris."
- awr_naples.6.tt:0 "#bold Chapter I begins.#!\nFind your nine followers on the roads of the world, and see its [awr_wonders|E].\nYou are #V Hunted#!: the closer you are to Rome, the harder the Pope's men look for you."
+ awr_naples.6.tt:0 "#bold Chapter I: On the Run begins.#!\nEscape the Pope's reach. Follow the story.\nYou are #V Hunted#!: the closer you are to Rome, the harder the Pope's men look for you."
 
  # Gejagt (events/awr_hunted_events.txt)
  awr_hunted_strong_modifier:0 "Hunted: Within the Pope's Reach"

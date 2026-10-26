@@ -216,3 +216,8 @@ regiments to the crusaders).
 | Scheme | `common/schemes/scheme_types`, interaction, 2–3 events |
 | Decisions, revolt CB | `awr_chapter_decisions` or own file, `awr_wars.txt`, 4–5 events |
 | Story window, texts DE/EN | story cycle, custom loc, localization |
+
+## Later (after Aurora)
+
+- Nizar's texts assume that his brother is caliph. Adapt them for the case where Nizar is NOT caliph,
+  e.g. lines such as "he signs his own decrees in my father's name". (Note from Moritz, 2026-10-26.)

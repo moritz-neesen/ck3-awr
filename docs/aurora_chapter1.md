@@ -72,6 +72,22 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
    - North: "We do what they least expect" → castle in Lombardy (d_lombardia, fallback c_pavia).
 2. On arrival at the castle: Old Soldier Leon (`awr_follower.1`), on both routes.
 3. 2–4 days later: **The Next Harbour** (`awr_road.3`), Leon suggests the nearest coastal city in Italy → travel.
-4. On arrival: Caravan Master Shabbetai (`awr_follower.2`); 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`).
+4. On arrival: Caravan Master Shabbetai (`awr_follower.2`), camp rests 3 days; 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`, max. 3 asks).
+5. Ship to a coastal city in Ragusa/Croatia. On arrival: Dobroslav (`awr_follower.6`, certain; 50 gold bribe). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
+6. 3–5 days later: **Beyond the Pope's Reach** (`awr_road.6`; Dobroslav, or Irene if he did not come) → travel to Constantinople.
+7. On arrival: **The Great Church** (`awr_road.7`): prayer in the Hagia Sophia, first vision, Chapter I ends, Hunted ends.
+   Fallback: the travel pulse fires `awr_road.7` whenever she is in Constantinople during Chapter I.
 
 Flag `awr_road_guided` on Aurora while the chain runs. If the player cancels a travel or declines, the chain ends; Leon and Shabbetai still wait anywhere in Italy.
+
+
+## Chapters (since 2026-10-26)
+
+1 On the Run (goal: flag `awr_aurora_escaped`, set in `awr_road.7`) · 2 Wandering the World (50 POI points + 9 followers) ·
+3 An Army to My Name · 4 The Throne of Grass · 5 Now they bow to me · 6 Finale Pax Mundi.
+Hunted runs only in Chapter I. Visions (except Constantinople) and signs on the road only in Chapter II.
+
+## Rest
+
+`awr_rest_start_effect = { DAYS = n }` sets flag `awr_resting`. While it is set, `on_travel_plan_start` (`awr_rest_on_action`)
+delays every new travel by 3 days and shows a toast. No override. Used after Shabbetai joins (3 days).

@@ -28,6 +28,10 @@ AwrAuroraChapterGoal = {
 		localization_key = awr_aurora_chapter_5_info
 	}
 	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 6 } }
+		localization_key = awr_aurora_chapter_6_info
+	}
+	text = {
 		fallback = yes
 		localization_key = awr_chapter_info_unknown
 	}
@@ -251,7 +255,7 @@ AwrAuroraArmyLine = {
 	type = character
 	text = {
 		trigger = {
-			awr_aurora_chapter_2_goal_trigger = yes
+			awr_aurora_chapter_3_goal_trigger = yes
 		}
 		localization_key = awr_aurora_line_army_ok
 	}
@@ -307,7 +311,7 @@ AwrAuroraKhanLine = {
 	type = character
 	text = {
 		trigger = {
-			awr_aurora_chapter_4_goal_trigger = yes
+			awr_aurora_chapter_5_goal_trigger = yes
 		}
 		localization_key = awr_aurora_line_khan_ok
 	}
@@ -643,3 +647,14 @@ AwrNizarBaghdadLine = {
 	}
 }
 
+AwrAuroraEscapeLine = {
+	type = character
+	text = {
+		trigger = { has_character_flag = awr_aurora_escaped }
+		localization_key = awr_aurora_line_escape_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_escape_no
+	}
+}

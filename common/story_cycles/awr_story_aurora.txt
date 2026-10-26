@@ -1,12 +1,12 @@
 ﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Aurora (Moritz)
 # Muster: story_hasan (ep3_story_cycle_hasan_sabbah.txt). Siehe docs/research_chapter_system.md
-# Kapitel: 1 Wandering the World, 2 An Army to My Name, 3 The Throne of Grass,
-#          4 Now they bow to me, 5 Finale Pax Mundi, 99 = vollendet
+# Kapitel: 1 On the Run, 2 Wandering the World, 3 An Army to My Name, 4 The Throne of Grass,
+#          5 Now they bow to me, 6 Finale Pax Mundi, 99 = vollendet
 # Variablen auf der Geschichte:
 #   awr_chapter     = aktuelles Kapitel
 #   awr_goal_days   = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
-#   awr_poi_points  = POI-Punkte für Kapitel I (Ziel 50), awr_poi_visited, Liste awr_poi_list
-#   awr_followers   = Gefolgsleute im Lager (Kapitel I, Ziel 9; awr_follower_count_effect)
+#   awr_poi_points  = POI-Punkte für Kapitel II (Ziel 50), awr_poi_visited, Liste awr_poi_list
+#   awr_followers   = Gefolgsleute im Lager (Kapitel II, Ziel 9; awr_follower_count_effect)
 #   awr_hold_months = Finale: Monate mit Rom und Neapel im Reich (Ziel 120)
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
 # Stirbt Aurora, übernimmt ihr Spieler-Erbe die Geschichte.
@@ -15,41 +15,49 @@
 awr_story_aurora = {
 	visible = yes
 
-	icon = { # Kapitel 1
+	icon = { # Kapitel 1 – On the Run
 		trigger = { scope:story = { var:awr_chapter <= 1 } }
-		reference = "gfx/interface/icons/situation_types/silk_road_situation.dds"
+		reference = "gfx/interface/icons/situation_types/christian_church.dds"
 	}
 	icon = { # Kapitel 2
 		trigger = { scope:story = { var:awr_chapter = 2 } }
-		reference = "gfx/interface/icons/situation_types/game_rule_extra_nomads_sahel.dds"
+		reference = "gfx/interface/icons/situation_types/silk_road_situation.dds"
 	}
 	icon = { # Kapitel 3
 		trigger = { scope:story = { var:awr_chapter = 3 } }
-		reference = "gfx/interface/icons/situation_types/the_great_steppe.dds"
+		reference = "gfx/interface/icons/situation_types/game_rule_extra_nomads_sahel.dds"
 	}
 	icon = { # Kapitel 4
 		trigger = { scope:story = { var:awr_chapter = 4 } }
-		reference = "gfx/interface/icons/story_cycles/bow_steppe.dds"
+		reference = "gfx/interface/icons/situation_types/the_great_steppe.dds"
 	}
 	icon = { # Kapitel 5
+		trigger = { scope:story = { var:awr_chapter = 5 } }
+		reference = "gfx/interface/icons/story_cycles/bow_steppe.dds"
+	}
+	icon = { # Kapitel 6
 		reference = "gfx/interface/icons/artifact/artifact_icons_unique_armillary.dds"
 	}
 
 	# Hintergrund je Kapitel, erster gültiger zählt
 	background = {
 		trigger = { scope:story = { var:awr_chapter <= 1 } }
-		reference = "gfx/interface/illustrations/event_scenes/ep2_travel_hills.dds"
+		reference = "gfx/interface/illustrations/event_scenes/bp1_crossroads_inn.dds"
 	}
 	background = {
 		trigger = { scope:story = { var:awr_chapter = 2 } }
-		reference = "gfx/interface/illustrations/event_scenes/ep3_campfire.dds"
+		reference = "gfx/interface/illustrations/event_scenes/ep2_travel_hills.dds"
 	}
 	background = {
 		trigger = { scope:story = { var:awr_chapter = 3 } }
-		reference = "gfx/interface/illustrations/event_scenes/ep2_travel_steppe.dds"
+		reference = "gfx/interface/illustrations/event_scenes/ep3_campfire.dds"
 	}
 	background = {
 		trigger = { scope:story = { var:awr_chapter = 4 } }
+		reference = "gfx/interface/illustrations/event_scenes/ep2_travel_steppe.dds"
+	}
+	background = {
+		trigger = { scope:story = { var:awr_chapter = 5 } }
 		reference = "gfx/interface/illustrations/event_scenes/fp1_throneroom_tribal.dds"
 	}
 	background = {
@@ -85,6 +93,7 @@ awr_story_aurora = {
 			awr_aurora_chapter_3_decision
 			awr_aurora_chapter_4_decision
 			awr_aurora_chapter_5_decision
+			awr_aurora_chapter_6_decision
 		}
 	}
 
@@ -105,7 +114,7 @@ awr_story_aurora = {
 		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
 	}
 
-	# Kapitel I: Gejagt – Stufe nach Entfernung von Rom und seltene Ereignisse (awr_hunted_effects.txt)
+	# Kapitel I (On the Run): Gejagt – Stufe nach Entfernung von Rom und seltene Ereignisse (awr_hunted_effects.txt)
 	effect_group = {
 		months = 1
 		trigger = {
@@ -128,7 +137,7 @@ awr_story_aurora = {
 		months = 1
 		triggered_effect = {
 			trigger = { exists = story_owner }
-			effect = { awr_story_track_finale_effect = { FINALE = 5 GOAL = awr_aurora_finale_goal_trigger } }
+			effect = { awr_story_track_finale_effect = { FINALE = 6 GOAL = awr_aurora_finale_goal_trigger } }
 		}
 	}
 
@@ -140,19 +149,6 @@ awr_story_aurora = {
 			story_owner = { is_ai = no } # Kapitel nur für Spieler
 		}
 		first_valid = {
-			triggered_effect = {
-				trigger = {
-					var:awr_chapter = 1
-					story_owner = { awr_aurora_chapter_1_goal_trigger = yes }
-				}
-				effect = {
-					change_variable = { name = awr_goal_days add = 30 }
-					if = {
-						limit = { var:awr_goal_days >= 60 }
-						story_owner = { awr_aurora_chapter_1_complete_effect = yes }
-					}
-				}
-			}
 			triggered_effect = {
 				trigger = {
 					var:awr_chapter = 2
@@ -189,6 +185,19 @@ awr_story_aurora = {
 					if = {
 						limit = { var:awr_goal_days >= 60 }
 						story_owner = { awr_aurora_chapter_4_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 5
+					story_owner = { awr_aurora_chapter_5_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_aurora_chapter_5_complete_effect = yes }
 					}
 				}
 			}

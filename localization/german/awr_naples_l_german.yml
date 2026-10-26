@@ -22,7 +22,7 @@
  awr_naples.6.t:0 "Folge dem Licht"
  awr_naples.6.desc:0 "Im Dunkeln verlassen wir die Stadt durch das Fischertor, mit einem Beutel Silber, einem Pferd und Irenes Messer. Im Morgengrauen sind wir auf der Straße nach Osten, und Neapel ist ein grauer Schatten hinter uns.\n\nDann geht die Sonne über den Bergen auf, genau vor uns, so hell, dass ich wegsehen muss. Folge dem Licht, hat Vater gesagt.\n\nDas Licht geht im Osten auf. Dorthin werde ich gehen. Ich werde Menschen finden, die mir folgen, und Gold, und ein Heer. Und eines Tages kehre ich nach Neapel zurück, und nach Rom."
  awr_naples.6.a:0 "Lux lucit in tenebris."
- awr_naples.6.tt:0 "#bold Kapitel I beginnt.#!\nFindet Eure neun Gefolgsleute auf den Straßen der Welt und seht ihre [Concept('awr_wonder','Wunder')|E].\nIhr werdet #V gejagt#!: Je näher Ihr Rom seid, desto eifriger suchen Euch die Männer des Papstes."
+ awr_naples.6.tt:0 "#bold Kapitel I: Auf der Flucht beginnt.#!\nEntkommt der Hand des Papstes. Folgt der Geschichte.\nIhr seid #V Gejagt#!: Je näher Ihr Rom seid, desto eifriger suchen Euch die Männer des Papstes."
 
  # Gejagt (events/awr_hunted_events.txt)
  awr_hunted_strong_modifier:0 "Gejagt: in Reichweite des Papstes"

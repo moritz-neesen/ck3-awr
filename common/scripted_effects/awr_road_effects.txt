@@ -67,3 +67,9 @@ awr_road_harbour_destination_effect = {
 		save_scope_as = awr_road_dest
 	}
 }
+
+# Rast: Für $DAYS$ Tage wird jede neue Reise um 3 Tage verzögert (on_travel_plan_start → awr_rest_on_action).
+# Keine Überschreibung: die Reise lässt sich planen, das Lager bricht aber erst nach der Rast auf.
+awr_rest_start_effect = {
+	add_character_flag = { flag = awr_resting days = $DAYS$ }
+}

@@ -136,6 +136,7 @@ awr_follower.2 = {
 		scope:awr_follower = { add_opinion = { target = root modifier = awr_follower_loyalty_opinion } }
 		awr_follower_perks_tooltip_effect = { KEY = caravan }
 		awr_follower_joined_effect = { KEY = caravan }
+		awr_rest_start_effect = { DAYS = 3 } # Rast im Hafen (awr_road_effects.txt)
 		if = {
 			limit = { NOT = { has_character_flag = awr_follower_smuggler_joined } }
 			trigger_event = { id = awr_follower.21 days = { 4 7 } }
@@ -398,11 +399,19 @@ awr_follower.6 = {
 		custom_tooltip = awr_follower.6.a.tt
 		awr_follower_joined_effect = { KEY = smuggler }
 		trigger_event = { id = awr_follower.22 days = { 60 120 } }
+		if = {
+			limit = { has_character_flag = awr_road_guided }
+			trigger_event = { id = awr_road.6 days = { 3 5 } }
+		}
 	}
 	# Zu teuer: er verschwindet im Hafen; bei einem späteren Besuch in Kroatien kann sie ihn wieder treffen
 	option = {
 		name = awr_follower.6.b
 		scope:awr_follower = { silent_disappearance_effect = yes }
+		if = {
+			limit = { has_character_flag = awr_road_guided }
+			trigger_event = { id = awr_road.6 days = { 3 5 } }
+		}
 	}
 }
 
@@ -596,12 +605,8 @@ awr_follower.20 = {
 	option = {
 		name = awr_follower.20.a
 		trigger = { exists = scope:awr_ship_destination }
-		start_travel_plan = {
-			destination = scope:awr_ship_destination
-			on_arrival_destinations = last
-			return_trip = no
-			travel_with_domicile = yes
-		}
+		add_character_flag = awr_road_guided
+		awr_road_travel_effect = { DEST = scope:awr_ship_destination EVENT = awr_road.5 }
 	}
 	# Noch nicht
 	option = {
