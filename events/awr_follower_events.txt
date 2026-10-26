@@ -57,6 +57,7 @@ awr_follower.1 = {
 			trait = loyal
 			trait = intellect_good_2
 			trait = organizer
+			trait = lifestyle_blademaster
 			save_scope_as = awr_follower
 		}
 		scope:awr_follower = { add_character_flag = awr_follower_soldier }

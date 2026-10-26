@@ -74,3 +74,10 @@ awr_back_roads_modifier = {
 	character_travel_speed_mult = -0.25
 	domicile_travel_speed = -0.25
 }
+
+# Aurora: Jagd mit Vardan, kurzer Bonus (6 Monate)
+awr_hunt_good_day_modifier = {
+	icon = prowess_positive
+	prowess = 2
+	stress_gain_mult = -0.1
+}

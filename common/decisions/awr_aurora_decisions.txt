@@ -1,0 +1,65 @@
+﻿﻿# Alle Wege führen nach Rom – Aurora: Lager-Entscheidungen mit Gefolgsleuten (Events: events/awr_camp_events.txt)
+
+# Auf die Jagd mit Vardan (solange er im Lager ist)
+awr_hunt_with_vardan_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/ep2_hunt_generic.dds"
+	}
+	sort_order = 50
+	cooldown = { days = 180 }
+
+	is_shown = {
+		character:awr_aurora ?= this
+		any_courtier = { has_character_flag = awr_follower_huntsman }
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_at_war = no
+		is_incapable = no
+	}
+
+	effect = {
+		custom_tooltip = awr_hunt_with_vardan_decision_effect_tt
+		random_list = {
+			1 = { trigger_event = awr_camp.1 }
+			1 = { trigger_event = awr_camp.2 }
+			1 = { trigger_event = awr_camp.3 }
+		}
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Übungskampf mit Leon (solange er im Lager ist)
+awr_practice_with_leon_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+	}
+	sort_order = 49
+	cooldown = { days = 180 }
+
+	is_shown = {
+		character:awr_aurora ?= this
+		any_courtier = { has_character_flag = awr_follower_soldier }
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_at_war = no
+		is_incapable = no
+	}
+
+	effect = {
+		custom_tooltip = awr_practice_with_leon_decision_effect_tt
+		random_list = {
+			1 = { trigger_event = awr_camp.11 }
+			1 = { trigger_event = awr_camp.12 }
+			1 = { trigger_event = awr_camp.13 }
+		}
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

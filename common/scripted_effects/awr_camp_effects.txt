@@ -1,0 +1,70 @@
+﻿﻿# Alle Wege führen nach Rom – Aurora: Ausgänge der Jagd mit Vardan und der Übung mit Leon (events/awr_camp_events.txt)
+# Gewichte je Option: $BUFF$ kurzer Bonus, $PROW$ +1 Kampfgeschick, $TRAIT$ Jäger/Klingenmeister (erst ab 16), $NONE$ nichts Besonderes
+
+# Scope: Aurora
+awr_hunt_outcome_effect = {
+	random_list = {
+		$BUFF$ = {
+			show_chance = no
+			add_character_modifier = { modifier = awr_hunt_good_day_modifier months = 6 }
+		}
+		$PROW$ = {
+			show_chance = no
+			add_prowess_skill = 1
+		}
+		$TRAIT$ = {
+			show_chance = no
+			trigger = { is_adult = yes }
+			if = {
+				limit = { has_trait = lifestyle_hunter }
+				add_trait_xp = { trait = lifestyle_hunter track = hunter value = minor_trait_xp }
+			}
+			else = { add_trait = lifestyle_hunter }
+		}
+		$NONE$ = {
+			show_chance = no
+			add_stress = minor_stress_loss
+		}
+	}
+}
+
+# Scope: Aurora
+awr_practice_outcome_effect = {
+	random_list = {
+		$XP$ = {
+			show_chance = no
+			add_martial_lifestyle_xp = minor_lifestyle_xp
+		}
+		$PROW$ = {
+			show_chance = no
+			add_prowess_skill = 1
+		}
+		$TRAIT$ = {
+			show_chance = no
+			trigger = { is_adult = yes }
+			if = {
+				limit = { has_trait = lifestyle_blademaster }
+				add_trait_xp = { trait = lifestyle_blademaster value = lifestyle_blademaster_xp_gain_minor_value }
+			}
+			else = { add_trait = lifestyle_blademaster }
+		}
+		$NONE$ = {
+			show_chance = no
+			add_stress = minor_stress_loss
+		}
+	}
+}
+
+# Scope: Aurora. Begleiter speichern
+awr_camp_save_vardan_effect = {
+	random_courtier = {
+		limit = { has_character_flag = awr_follower_huntsman }
+		save_scope_as = awr_vardan
+	}
+}
+awr_camp_save_leon_effect = {
+	random_courtier = {
+		limit = { has_character_flag = awr_follower_soldier }
+		save_scope_as = awr_leon
+	}
+}
