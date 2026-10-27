@@ -388,6 +388,10 @@ awr_hunted.20 = {
 		awr_hunted_apprehender_trigger = yes
 	}
 
+	immediate = {
+		add_character_flag = { flag = awr_apprehend_asked years = 5 } # erst hier, sonst scheitert die Prüfung oben
+	}
+
 	option = { # Festnehmen
 		name = awr_hunted.20.a
 		custom_tooltip = awr_hunted.20.a.tt

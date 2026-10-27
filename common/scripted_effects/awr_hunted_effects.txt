@@ -265,8 +265,7 @@ awr_hunted_apprehend_roll_effect = {
 				add_character_flag = { flag = awr_apprehend_cooldown days = 90 }
 				awr_log_effect = { MSG = "Festnahme: Herrscher gefragt (awr_hunted.20)" }
 				scope:awr_apprehender = {
-					add_character_flag = { flag = awr_apprehend_asked years = 5 }
-					trigger_event = awr_hunted.20
+					trigger_event = awr_hunted.20 # setzt awr_apprehend_asked selbst (im immediate, nach seiner Prüfung)
 				}
 			}
 		}
