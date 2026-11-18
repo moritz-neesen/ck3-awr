@@ -1,18 +1,11 @@
 ﻿# Alle Wege führen nach Rom – Auroras Reisen in Kapitel I: Gaben der Gefolgsleute, Visionen, Zeichen
 # Vanillas Provinz-Effekte beim Reisen (on_travel_plan_movement) laufen nur für erwachsene Herrscher.
-# Darum prüft der Puls awr_aurora.1 alle 2 Tage selbst, ob Aurora eine neue Provinz erreicht hat.
+# Darum: on_domicile_moved (jede Provinz, die das Lager durchquert, auch als Kind) → awr_aurora_step_effect.
+# Der Puls awr_aurora.1 (alle 2 Tage) prüft nur noch, was nicht an Bewegung hängt.
 # Gaben wirken nur, solange der Gefolgsmann seine Lagerposition hat und Aurora unter 16 ist (awr_follower_perks_active_trigger).
 
 # Scope: Aurora. Alle 2 Tage (awr_aurora.1)
 awr_aurora_pulse_effect = {
-	# Jäger Vardan: unterwegs in den Bergen und Wäldern Anatoliens (15 % je Puls)
-	if = {
-		limit = { awr_follower_huntsman_here_trigger = yes }
-		random = {
-			chance = 15
-			trigger_event = awr_follower.8
-		}
-	}
 	# Been There, Done That (Gelehrte): Marker für die überschriebenen Vanilla-Werte (zz_awr_poi_values.txt)
 	if = {
 		limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_scholar POSITION = court_physician_court_position } }
@@ -24,6 +17,18 @@ awr_aurora_pulse_effect = {
 	else_if = {
 		limit = { has_character_flag = awr_perk_been_there }
 		remove_character_flag = awr_perk_been_there
+	}
+}
+
+# Scope: Aurora. Bei jeder Provinz, die ihr Lager durchquert (on_domicile_moved → awr_domicile_moved_on_action)
+awr_aurora_step_effect = {
+	# Jäger Vardan: unterwegs in den Bergen und Wäldern Anatoliens (10 % je Provinz)
+	if = {
+		limit = { awr_follower_huntsman_here_trigger = yes }
+		random = {
+			chance = 10
+			trigger_event = awr_follower.8
+		}
 	}
 	# Erste Nomaden-Grafschaft: Steppen-Romanze (auch als Kind)
 	if = {
@@ -49,6 +54,10 @@ awr_aurora_pulse_effect = {
 		change_variable = { name = awr_journey_provinces add = 1 }
 		awr_aurora_province_effect = yes
 	}
+	# Gejagt: Flucht aus dem Reich des Häschers, Festnahme-Wurf, Ende von "Abseits der großen Straßen"
+	awr_hunted_escape_check_effect = yes
+	awr_hunted_apprehend_roll_effect = yes
+	awr_back_roads_check_effect = yes
 }
 
 # Scope: Aurora, location = neue Provinz

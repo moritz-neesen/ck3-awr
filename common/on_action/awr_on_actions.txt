@@ -80,6 +80,24 @@ on_travel_plan_movement = {
 	}
 }
 
+# Jede Provinz, die ein Lager auf der Reise durchquert (feuert auch für Kinder, anders als on_travel_plan_movement).
+# root = Domizil, scope:owner = Besitzer. Vanilla hat hier schon einen effect-Block, darum nur on_actions anhängen.
+on_domicile_moved = {
+	on_actions = {
+		awr_domicile_moved_on_action
+	}
+}
+
+awr_domicile_moved_on_action = {
+	trigger = {
+		exists = scope:owner
+		scope:owner = { character:awr_aurora ?= this }
+	}
+	effect = {
+		scope:owner = { awr_aurora_step_effect = yes }
+	}
+}
+
 # Rast (awr_rest_start_effect): neue Reisen warten, bis die Rast vorbei ist
 on_travel_plan_start = {
 	on_actions = {

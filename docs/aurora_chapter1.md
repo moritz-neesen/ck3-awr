@@ -20,9 +20,9 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
 - Monthly (story effect group, chapter I): tier by `squared_distance` from Rome: < 160000 strong, < 810000 medium, < 1690000 weak, else none.
 - Modifiers `awr_hunted_strong/medium/weak_modifier`: display only (no contract penalties since 2026-10-26; `zz_awr_laamp_triggers.txt` removed).
 - **Papal bull** (`awr_hunted_bull_effect`, at The Flight): letter `awr_hunted.10` to every Catholic player ruler.
-- **Apprehension** (`awr_hunted_apprehend_roll_effect`, travel pulse every 2 days, after a 45-day start pause):
+- **Apprehension** (`awr_hunted_apprehend_roll_effect`, each province her camp passes through (`on_domicile_moved`), after a 45-day start pause):
   county holder of her location, Catholic, landed, adult, not at war with her (may be at war elsewhere), no truce/family/friend/lover, AI needs opinion of the Pope ≥ 0,
-  each ruler once per 5 years. Chance per pulse: strong 12 %, medium 6 %, weak 2 %; if the top liege of the county is a player, he is asked, always (100 %); ×0.75 duke, ×0.5 king, ×0.25 emperor.
+  each ruler once per 5 years. Chance per province: strong 12 %, medium 6 %, weak 2 %; if the top liege of the county is a player, he is asked, always (100 %); ×0.75 duke, ×0.5 king, ×0.25 emperor.
   90-day cooldown on Aurora. Ruler gets `awr_hunted.20` (players too); "Seize her!" → Aurora starts vanilla
   `ep3_laamp_apprehend_adventurer_cb` against him (as with vanilla eviction; defeat = imprisoned). Var `awr_apprehender` on Aurora.
 - `awr_hunted.21` (Aurora): if Leon is in camp, `spawn_army` of `awr_valerian_guard` (10 men, `common/men_at_arms_types/awr_maa_types.txt`), tied to the war.
@@ -41,7 +41,7 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
 | chaplain | `.5` Nikolaos (same character if alive) | holy site or temple in k_jerusalem | Camp Priest |
 | smuggler | `.6` Dobroslav | coastal city in k_croatia, 50 % | Head Porter |
 | bard | `.7` Peire | capital-POI castle in k_france / k_aquitaine / k_burgundy | Master Bard |
-| huntsman | `.8` Vardan (Armenian, akritas) | on the road in Anatolia (14 Anatolian duchies), mountains/hills/forest, travel pulse 15 % | Huntsman |
+| huntsman | `.8` Vardan (Armenian, akritas) | on the road in Anatolia (14 Anatolian duchies), mountains/hills/forest, 10 % per province on the route (`on_domicile_moved`) | Huntsman |
 | rider | `awr_steppe.1` | first nomad county | Head Groom |
 
 Flags on Aurora: `awr_follower_<key>_joined`; story counter `awr_followers` (0–9).
@@ -49,7 +49,8 @@ Hooks: settlement visit (`zz_awr_laamp_decisions.txt`), first POI visit (`zz_awr
 
 ## 4. Gifts until 16 (`common/scripted_effects/awr_aurora_travel_effects.txt`)
 Active while the follower holds his position and Aurora is under 16 (`awr_follower_perks_active_trigger`).
-- Travel pulse `awr_aurora.1` every 2 days (vanilla movement effects run only for adult rulers): new province → `awr_aurora_province_effect` (Far and Wide, High-stakes Bartering, Steppe Rider XP, Huntsman chance, Just One More Hill, signs).
+- Each province the camp passes through: `on_domicile_moved` → `awr_domicile_moved_on_action` → `awr_aurora_step_effect` (also for a child; vanilla `on_travel_plan_movement` is gated to adult rulers). It runs: Vardan check, first nomad county (Steppe Rider), new province → `awr_aurora_province_effect` (Far and Wide, High-stakes Bartering, Steppe Rider XP, Huntsman chance, Just One More Hill, signs), escape check, capture roll, end of Off the Main Roads.
+- Travel pulse `awr_aurora.1` every 2 days keeps what does not need movement: Been There flag, escape check, Off the Main Roads, Hagia Sophia fallback.
 - Arrival (`on_travel_plan_arrival`): Finally There; Storyteller = prestige equal to provinces of the journey (max 40).
 - First POI visit: See How It's Done, Visiting Churches, Destination (+50 prestige), Journey, Worldly Knowledge (capitals and grand cities: each follower +1 random skill), vision.
 - Been There, Done That: flag `awr_perk_been_there` + overridden vanilla values (`zz_awr_poi_values.txt`).
