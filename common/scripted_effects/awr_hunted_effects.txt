@@ -338,9 +338,11 @@ awr_back_roads_check_effect = {
 awr_hunted_range_check_effect = {
 	if = {
 		limit = {
+			has_character_flag = awr_kidnap_target # nur, wenn ein Entführungs-Komplott aus awr_hunted.20 läuft
 			exists = location
 			NOT = { location = { geographical_region = world_europe } }
 		}
+		remove_character_flag = awr_kidnap_target
 		save_scope_as = awr_aurora
 		every_targeting_scheme = {
 			limit = {

@@ -133,7 +133,6 @@
  awr_hunted.30.t:0 "The Pope's Silver"
  awr_hunted.30.desc:0 "The Valerian girl sits in my dungeon, thin and dirty and still too proud to lower her eyes.\n\nThe Holy Father promised a reward to the man who delivers her to the Church. A letter to Rome, a closed carriage, and the matter is settled, with silver in my treasury and the Pope in my debt."
  awr_hunted.30.a:0 "Send her to Rome."
- awr_hunted.30.b:0 "She stays with me. She may be worth more one day."
  awr_hunted.31.t:0 "Out of Reach"
  awr_hunted.31.desc:0 "My agents return with bad news: the Valerian girl has crossed beyond the lands of Christendom. Out there my men know no roads and no names.\n\nThe plan to seize her is dead."
  awr_hunted.31.a:0 "A pity."
@@ -152,3 +151,4 @@
  awr_nun_lost_toast_tt:0 "Far from the Pope's churches, Aurora throws off the habit. She is no longer a #V Nun#!."
  awr_convent_toast_t:0 "The Convent Walls"
  awr_convent_toast_tt:0 "You are held in a convent in Rome. Only #V Flee the Convent#! can get you out."
+ awr_hunted.30.a.no_pope_tt:0 "The Pope who promised the reward is dead. The Church takes her, but pays nothing."

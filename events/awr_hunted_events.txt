@@ -447,6 +447,7 @@ awr_hunted.20 = {
 			target_character = scope:awr_aurora
 		}
 		add_character_flag = awr_valerian_kidnapper
+		scope:awr_aurora = { add_character_flag = awr_kidnap_target } # schaltet die Reichweitenprüfung ein
 		ai_chance = {
 			base = 40
 			modifier = { add = 40 has_trait = schemer }
@@ -545,7 +546,7 @@ awr_hunted.23 = {
 	}
 }
 
-# .30 – Der Häscher hat Aurora gefangen: dem Papst übergeben (500 Gold, Haken), wenn der Papst der Bulle noch lebt
+# .30 – Der Häscher hat Aurora gefangen: er muss sie nach Rom übergeben (500 Gold und Haken, wenn der Papst der Bulle noch lebt)
 awr_hunted.30 = {
 	type = character_event
 	title = awr_hunted.30.t
@@ -576,28 +577,20 @@ awr_hunted.30 = {
 		}
 	}
 
-	option = { # Übergeben
+	# Nur Übergabe (kein Behalten: verhindert endlose Gefangenschaft durch andere Spieler).
+	# Lohn und Haken nur, wenn der Papst der Bulle noch lebt.
+	option = {
 		name = awr_hunted.30.a
-		trigger = { exists = scope:awr_bull_pope }
-		add_gold = 500
-		add_hook = {
-			type = favor_hook
-			target = scope:awr_bull_pope
+		if = {
+			limit = { exists = scope:awr_bull_pope }
+			add_gold = 500
+			add_hook = {
+				type = favor_hook
+				target = scope:awr_bull_pope
+			}
 		}
+		else = { custom_tooltip = awr_hunted.30.a.no_pope_tt }
 		scope:awr_aurora = { awr_convent_effect = yes }
-		ai_chance = {
-			base = 70
-			modifier = { add = 30 has_trait = greedy }
-			modifier = { add = 20 has_trait = zealous }
-		}
-	}
-	option = { # Behalten
-		name = awr_hunted.30.b
-		ai_chance = {
-			base = 30
-			modifier = { add = 30 has_trait = ambitious }
-			modifier = { add = 20 has_trait = cynical }
-		}
 	}
 }
 

@@ -133,7 +133,6 @@
  awr_hunted.30.t:0 "Das Silber des Papstes"
  awr_hunted.30.desc:0 "Das Mädchen der Valerier sitzt in meinem Kerker, mager und schmutzig und noch immer zu stolz, um den Blick zu senken.\n\nDer Heilige Vater hat dem eine Belohnung versprochen, der sie der Kirche übergibt. Ein Brief nach Rom, eine geschlossene Kutsche, und die Sache ist erledigt, mit Silber in meiner Schatzkammer und dem Papst in meiner Schuld."
  awr_hunted.30.a:0 "Schickt sie nach Rom."
- awr_hunted.30.b:0 "Sie bleibt bei mir. Eines Tages ist sie vielleicht mehr wert."
  awr_hunted.31.t:0 "Außer Reichweite"
  awr_hunted.31.desc:0 "Meine Agenten kehren mit schlechten Nachrichten zurück: Das Mädchen der Valerier hat die Länder der Christenheit verlassen. Dort draußen kennen meine Männer weder Wege noch Namen.\n\nDer Plan, sie zu ergreifen, ist gescheitert."
  awr_hunted.31.a:0 "Schade."
@@ -152,3 +151,4 @@
  awr_nun_lost_toast_tt:0 "Fern der Kirchen des Papstes wirft Aurora die Kutte ab. Sie ist keine #V Nonne#! mehr."
  awr_convent_toast_t:0 "Die Klostermauern"
  awr_convent_toast_tt:0 "Ihr werdet in einem Kloster in Rom festgehalten. Nur #V Aus dem Kloster fliehen#! bringt Euch hinaus."
+ awr_hunted.30.a.no_pope_tt:0 "Der Papst, der die Belohnung versprach, ist tot. Die Kirche nimmt sie, zahlt aber nichts."
