@@ -166,3 +166,22 @@ awr_convent_escape_fail_value = {
 	value = 100
 	subtract = awr_convent_escape_chance_value
 }
+
+# Aurora, Jagd nach dem Licht – malerischer Weg (awr_quest_add_waypoints_effect)
+# Scope: Aurora (scope:awr_wp_origin / scope:awr_wp_dest gesetzt)
+awr_quest_route_length_value = {
+	value = "scope:awr_wp_origin.squared_distance(scope:awr_wp_dest)"
+}
+# Scope: Provinz. Summe der quadrierten Abstände zu Start und Ziel
+awr_quest_detour_value = {
+	value = "squared_distance(scope:awr_wp_origin)"
+	add = "squared_distance(scope:awr_wp_dest)"
+}
+# Scope: Provinz. Näher am letzten Wegpunkt = größer
+awr_quest_near_cursor_value = {
+	value = "squared_distance(scope:awr_wp_cursor)"
+	multiply = -1
+}
+awr_quest_order_value = {
+	value = var:awr_wp_order
+}

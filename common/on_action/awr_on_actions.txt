@@ -103,6 +103,7 @@ on_travel_plan_start = {
 	on_actions = {
 		awr_rest_on_action
 		awr_convent_travel_on_action
+		awr_quest_waypoints_on_action
 	}
 }
 
@@ -355,4 +356,10 @@ awr_convent_travel_on_action = {
 			custom_tooltip = awr_convent_toast_tt
 		}
 	}
+}
+
+# Jagd nach dem Licht: malerischer Weg – Wegpunkte erst nach Reisebeginn möglich
+awr_quest_waypoints_on_action = {
+	trigger = { has_character_flag = awr_quest_scenic }
+	effect = { awr_quest_add_waypoints_effect = yes }
 }

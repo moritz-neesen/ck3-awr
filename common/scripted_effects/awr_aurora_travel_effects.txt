@@ -58,6 +58,7 @@ awr_aurora_step_effect = {
 	awr_hunted_apprehend_roll_effect = yes
 	awr_back_roads_check_effect = yes
 	awr_hunted_range_check_effect = yes # Entführung endet außerhalb Europas, Schleier fällt außerhalb christlicher Länder
+	awr_quest_step_effect = yes # Jagd nach dem Licht: Start in Jerusalem, Ankunft an den Stationen
 }
 
 # Scope: Aurora, location = neue Provinz
@@ -273,6 +274,11 @@ awr_aurora_poi_visit_effect = {
 				$PROVINCE$ = {
 					awr_christian_holy_site_province_trigger = yes
 					NOT = { county = title:c_byzantion } # dort war die erste Vision (awr_road.7)
+					NOR = { # Stationen der Jagd nach dem Licht haben eigene Visionen (awr_quest_events.txt)
+						county = title:c_jerusalem
+						county = title:c_sinai
+						county = title:c_alexandria
+					}
 				}
 			}
 			$PROVINCE$ = { save_scope_as = awr_vision_province }

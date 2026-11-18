@@ -1,0 +1,255 @@
+﻿# Alle Wege führen nach Rom – Aurora, Kapitel II: Die Jagd nach dem Licht (Effekte: awr_quest_effects.txt)
+namespace = awr_quest
+
+# .1 – Jerusalem: die trübe Vision (mehrere Bilder, keines klar). Danach Das Licht deuten (.2)
+awr_quest.1 = {
+	type = character_event
+	title = awr_quest.1.t
+	desc = awr_quest.1.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	trigger = { character:awr_aurora ?= this }
+	option = {
+		name = awr_quest.1.a
+		add_piety = medium_piety_gain
+		trigger_event = { id = awr_quest.2 days = { 3 5 } }
+	}
+}
+
+# .2 – Das Licht deuten (Lagerfeuer): Nikolaos (sonst Leon/Irene) erkennt den brennenden Dornbusch → Sinai
+awr_quest.2 = {
+	type = character_event
+	title = awr_quest.2.t
+	desc = awr_quest.2.desc
+	theme = faith
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = personality_zealous
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_quest_speaker_effect = { FLAG = awr_follower_chaplain } }
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 3 COUNTY = c_sinai SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 3 COUNTY = c_sinai SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 3 COUNTY = c_sinai }
+	}
+}
+
+awr_quest.3 = {
+	type = character_event
+	title = awr_quest.3.t
+	desc = awr_quest.3.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_chaplain }
+		add_piety = medium_piety_gain
+		add_stress = medium_stress_loss
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 4 COUNTY = c_alexandria SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 4 COUNTY = c_alexandria SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 4 COUNTY = c_alexandria }
+	}
+}
+
+awr_quest.4 = {
+	type = character_event
+	title = awr_quest.4.t
+	desc = awr_quest.4.desc
+	theme = faith
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_scholar }
+		add_piety = minor_piety_gain
+		add_stress = minor_stress_loss
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 5 COUNTY = c_giza SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 5 COUNTY = c_giza SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 5 COUNTY = c_giza }
+	}
+}
+
+awr_quest.5 = {
+	type = character_event
+	title = awr_quest.5.t
+	desc = awr_quest.5.desc
+	theme = travel
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_caravan }
+		add_prestige = medium_prestige_gain
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 6 COUNTY = c_mecca SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 6 COUNTY = c_mecca SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 6 COUNTY = c_mecca }
+	}
+}
+
+awr_quest.6 = {
+	type = character_event
+	title = awr_quest.6.t
+	desc = awr_quest.6.desc
+	theme = travel
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_caravan }
+		add_piety = minor_piety_gain
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 7 COUNTY = c_baghdad SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 7 COUNTY = c_baghdad SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 7 COUNTY = c_baghdad }
+	}
+}
+
+awr_quest.7 = {
+	type = character_event
+	title = awr_quest.7.t
+	desc = awr_quest.7.desc
+	theme = learning
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 8 COUNTY = c_yazd SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 8 COUNTY = c_yazd SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 8 COUNTY = c_yazd }
+	}
+}
+
+awr_quest.8 = {
+	type = character_event
+	title = awr_quest.8.t
+	desc = awr_quest.8.desc
+	theme = faith
+	override_background = { reference = temple }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		add_piety = major_piety_gain
+		add_stress = medium_stress_loss
+	}
+	option = {
+		name = awr_quest.8.a
+		custom_tooltip = awr_quest.8.a.tt
+		remove_variable = awr_quest_step
+		add_character_flag = awr_quest_done
+	}
+}

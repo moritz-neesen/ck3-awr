@@ -1,0 +1,139 @@
+﻿# Alle Wege führen nach Rom – Aurora, Kapitel II: Die Jagd nach dem Licht (events/awr_quest_events.txt)
+# Jerusalem: trübe Vision (awr_quest.1) → Das Licht deuten (.2) → Sinai (.3) → Alexandria (.4) → Gizeh (.5)
+# → Hedschas (.6) → Bagdad (.7) → Yazd (.8). Jede Station ist eine eigene Reise; bei jeder Abreise:
+# eilen (direkt) oder der malerische Weg (alle Wahrzeichen ungefähr am Weg als Wegpunkte, ohne Obergrenze).
+# Variablen auf Aurora: awr_quest_step (nächste Station, Event-Nummer), awr_quest_target (Grafschaft der Station).
+# Die Station feuert, sobald ihr Lager die Grafschaft erreicht (awr_aurora_step_effect), auch ohne geführte Reise.
+
+# Scope: Aurora. Nächste Station setzen. $STEP$ = Event-Nummer, $COUNTY$ = Grafschaft
+awr_quest_set_target_effect = {
+	set_variable = { name = awr_quest_step value = $STEP$ }
+	set_variable = { name = awr_quest_target value = title:$COUNTY$ }
+}
+
+# Scope: Aurora. Reise zur nächsten Station. $SCENIC$ = yes: Wegpunkte über Wahrzeichen (awr_quest_waypoints_on_action)
+awr_quest_travel_effect = {
+	awr_quest_set_target_effect = { STEP = $STEP$ COUNTY = $COUNTY$ }
+	if = {
+		limit = { always = $SCENIC$ }
+		add_character_flag = { flag = awr_quest_scenic days = 5 }
+	}
+	current_travel_plan ?= { abort_travel_plan = yes }
+	start_travel_plan = {
+		destination = title:$COUNTY$.title_province
+		return_trip = no
+		travel_with_domicile = yes
+		players_use_planner = no
+	}
+}
+
+# Scope: Aurora. Je Provinz (awr_aurora_step_effect): Start in Jerusalem, Ankunft an der nächsten Station
+awr_quest_step_effect = {
+	if = {
+		limit = {
+			has_character_flag = awr_aurora_escaped # erst nach Kapitel I
+			NOT = { has_character_flag = awr_quest_started }
+			location.county ?= title:c_jerusalem
+		}
+		add_character_flag = awr_quest_started
+		trigger_event = { id = awr_quest.1 days = 1 }
+	}
+	else_if = {
+		limit = {
+			exists = var:awr_quest_target
+			location.county ?= var:awr_quest_target
+		}
+		remove_variable = awr_quest_target
+		if = { limit = { var:awr_quest_step = 3 } trigger_event = { id = awr_quest.3 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 4 } trigger_event = { id = awr_quest.4 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 5 } trigger_event = { id = awr_quest.5 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 6 } trigger_event = { id = awr_quest.6 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 7 } trigger_event = { id = awr_quest.7 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 8 } trigger_event = { id = awr_quest.8 days = 1 } }
+	}
+}
+
+# Scope: Aurora. Sprecher für ein Event: der Gefolgsmann mit $FLAG$, sonst Leon, sonst Irene → scope:awr_speaker
+awr_quest_speaker_effect = {
+	if = {
+		limit = { any_courtier = { has_character_flag = $FLAG$ } }
+		random_courtier = { limit = { has_character_flag = $FLAG$ } save_scope_as = awr_speaker }
+	}
+	else_if = {
+		limit = { any_courtier = { has_character_flag = awr_follower_soldier } }
+		random_courtier = { limit = { has_character_flag = awr_follower_soldier } save_scope_as = awr_speaker }
+	}
+	else = {
+		character:awr_irene ?= { save_scope_as = awr_speaker }
+	}
+}
+
+# Scope: Aurora, kurz nach Reisebeginn (on_travel_plan_start). Malerischer Weg: alle noch nicht gesehenen Wahrzeichen
+# ungefähr am Weg als Wegpunkte. "Am Weg" = Thaleskreis über der Strecke: d(Start,P)² + d(P,Ziel)² <= d(Start,Ziel)²,
+# also höchstens etwa 40 % Umweg (CK3-Skript hat keine Wurzel). Reihenfolge: immer das nächste (wie die Mod Sightseer).
+awr_quest_add_waypoints_effect = {
+	remove_character_flag = awr_quest_scenic
+	if = {
+		limit = {
+			exists = current_travel_plan
+			exists = var:awr_quest_target
+			exists = location
+		}
+		save_scope_as = awr_aurora
+		location = { save_scope_as = awr_wp_origin }
+		var:awr_quest_target.title_province = { save_scope_as = awr_wp_dest }
+		set_variable = { name = awr_wp_len value = awr_quest_route_length_value }
+		random_owned_story = {
+			limit = { story_type = awr_story_aurora }
+			save_scope_as = awr_wp_story
+		}
+		every_province = {
+			limit = {
+				NOT = { this = scope:awr_wp_origin }
+				NOT = { this = scope:awr_wp_dest }
+				awr_province_is_poi_trigger = yes
+				awr_quest_detour_value <= root.var:awr_wp_len
+				save_temporary_scope_as = awr_wp_cand
+				NOT = {
+					scope:awr_wp_story ?= {
+						is_target_in_variable_list = { name = awr_poi_list target = scope:awr_wp_cand }
+					}
+				}
+			}
+			add_to_list = awr_wp_left
+		}
+		scope:awr_wp_origin = { save_scope_as = awr_wp_cursor }
+		set_variable = { name = awr_wp_stops value = 0 }
+		while = {
+			limit = { any_in_list = { list = awr_wp_left } }
+			change_variable = { name = awr_wp_stops add = 1 }
+			ordered_in_list = {
+				list = awr_wp_left
+				order_by = awr_quest_near_cursor_value
+				max = 1
+				save_scope_as = awr_wp_next
+				remove_from_list = awr_wp_left
+				add_to_list = awr_wp_route
+				set_variable = { name = awr_wp_order value = root.var:awr_wp_stops }
+			}
+			scope:awr_wp_next = { save_scope_as = awr_wp_cursor }
+		}
+		# Wegpunkte rückwärts einhängen (wie Sightseer): höchste Nummer zuerst
+		ordered_in_list = {
+			list = awr_wp_route
+			order_by = awr_quest_order_value
+			max = 999
+			save_scope_as = awr_wp_next
+			remove_variable = awr_wp_order
+			root = {
+				current_travel_plan = { add_travel_waypoint = scope:awr_wp_next }
+			}
+		}
+		send_interface_toast = {
+			title = awr_quest_scenic_toast
+			left_icon = root
+			custom_tooltip = awr_quest_scenic_toast_tt
+		}
+		remove_variable = awr_wp_len
+	}
+}

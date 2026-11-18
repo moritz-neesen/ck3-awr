@@ -120,3 +120,17 @@ delays every new travel by 3 days and shows a toast. No override. Used after Sha
   Aurora → `awr_convent_effect`: released, Nun trait, camp moved to Rome, flag `awr_in_convent` (every new travel is aborted, `awr_convent_travel_on_action`), `awr_hunted.32`.
 - Decision `awr_flee_convent_decision` (180-day cooldown): success chance `awr_convent_escape_chance_value` = 20 % + 8 % per follower in camp, max 90 %.
   Success `awr_hunted.33` (travel allowed, 60 days without capture attempts); failure `awr_hunted.34` (stress).
+
+## The chase for the light (Chapter II, since 2026-11-18)
+
+`events/awr_quest_events.txt`, `common/scripted_effects/awr_quest_effects.txt`, loc `awr_quest_l_*.yml`.
+
+- Start: first time her camp enters c_jerusalem after Chapter I (`awr_quest_step_effect` in `awr_aurora_step_effect`): `awr_quest.1` murky vision
+  (bush that burns, light over water, kings of stone, road of torches, round city, fire that never dies) → 3–5 days → `.2` Reading the Light.
+- Stops, each its own trip, decoded one image at a time: `.3` Sinai (c_sinai, vision) → `.4` Alexandria (Pharos, vision) → `.5` Giza (Pyramids, omen)
+  → `.6` Hijaz (c_mecca, boundary stones, pilgrims) → `.7` Baghdad (round city, scholars) → `.8` Yazd (fire temple, last vision: the steppe). Ends with flag `awr_quest_done`.
+- Each departure: "Make haste" (straight), "Take the scenic route" (flag `awr_quest_scenic`; `on_travel_plan_start` → `awr_quest_add_waypoints_effect`:
+  every not yet seen POI (`awr_province_is_poi_trigger`, not in `awr_poi_list`) with d(start,P)² + d(P,goal)² ≤ d(start,goal)² (Thales circle, ≤ ~40 % detour), nearest-next order,
+  `add_travel_waypoint`, no limit; technique from the mods Sightseer / Grand Journeys), or "Not yet" (target stays; the stop fires when she gets there herself).
+- Vars on Aurora: `awr_quest_step` (event number of the next stop), `awr_quest_target` (county). Speakers: Nikolaos / Rodelinda / Shabbetai / Farrukhzad if in camp, else Leon, else Irene.
+- Generic visions skip Jerusalem, Sinai and Alexandria.
