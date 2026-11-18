@@ -64,3 +64,38 @@ awr_practice_with_leon_decision = {
 	ai_potential = { always = no }
 	ai_will_do = { base = 0 }
 }
+
+# Aus dem Kloster fliehen (nach der Übergabe an den Papst). Je mehr Gefolgsleute im Lager, desto besser die Chance.
+awr_flee_convent_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/event_scenes/fp2_corridor_night.dds"
+	}
+	sort_order = 60
+	cooldown = { days = 180 }
+
+	is_shown = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_in_convent
+	}
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_incapable = no
+	}
+
+	effect = {
+		random_list = {
+			awr_convent_escape_chance_value = {
+				desc = awr_flee_convent_success.desc
+				trigger_event = awr_hunted.33
+			}
+			awr_convent_escape_fail_value = {
+				desc = awr_flee_convent_fail.desc
+				trigger_event = awr_hunted.34
+			}
+		}
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

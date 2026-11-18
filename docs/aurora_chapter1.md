@@ -108,3 +108,15 @@ delays every new travel by 3 days and shows a toast. No override. Used after Sha
   so several POIs on the same day (Constantinople) start only one offer.
 - On joining, every follower except Leon gets `awr_follower_joined_opinion` (+35) towards Aurora (`awr_follower_joined_effect`; rider in `awr_steppe.1`).
   Leon becomes her friend when she chooses him as guardian (`awr_camp.20`).
+
+## Kidnapping, handover, convent (since 2026-11-18)
+
+- `awr_hunted.20` option "Have her taken quietly": vanilla `abduct` scheme against Aurora (`start_scheme`), owner gets flag `awr_valerian_kidnapper`.
+  Players always; AI only with intrigue ≥ 12, one of schemer/deceitful/ambitious/callous/arbitrary, and no abduct/murder scheme against her yet.
+- `awr_hunted_range_check_effect` (each province): outside `world_europe` these schemes end (`awr_hunted.31` to the owner);
+  outside Christian lands Aurora loses the forced `devoted` (Nun) trait (flag `awr_forced_nun`).
+- Capture while Hunted (`on_imprison` → `awr_aurora_captured_on_action`, war defeat or abduction): imprisoner gets `awr_hunted.30`.
+  "Send her to Rome" only if the Pope of the bull (`global_var:awr_bull_pope`, set in `awr_hunted_bull_effect`) is alive: +500 gold, favor hook on him,
+  Aurora → `awr_convent_effect`: released, Nun trait, camp moved to Rome, flag `awr_in_convent` (every new travel is aborted, `awr_convent_travel_on_action`), `awr_hunted.32`.
+- Decision `awr_flee_convent_decision` (180-day cooldown): success chance `awr_convent_escape_chance_value` = 20 % + 8 % per follower in camp, max 90 %.
+  Success `awr_hunted.33` (travel allowed, 60 days without capture attempts); failure `awr_hunted.34` (stress).

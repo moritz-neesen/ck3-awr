@@ -218,6 +218,7 @@ awr_hunted_bull_effect = {
 	faith:catholic.religious_head ?= { save_scope_as = awr_pope }
 	if = {
 		limit = { exists = scope:awr_pope }
+		set_global_variable = { name = awr_bull_pope value = scope:awr_pope } # wer die Bulle ausgestellt hat (Übergabe, awr_hunted.30)
 		every_player = {
 			limit = {
 				NOT = { this = scope:awr_aurora }
@@ -235,6 +236,8 @@ awr_hunted_apprehend_roll_effect = {
 		limit = {
 			has_character_flag = awr_hunted
 			is_at_war = no
+			is_imprisoned = no
+			NOT = { has_character_flag = awr_in_convent }
 			NOT = { has_character_flag = awr_apprehend_cooldown }
 			exists = location.county.holder
 			exists = var:awr_hunted_tier
@@ -326,4 +329,63 @@ awr_back_roads_check_effect = {
 			custom_tooltip = awr_back_roads_end_toast_tt
 		}
 	}
+}
+
+# ===== Entführung, Übergabe an den Papst, Kloster =====
+
+# Scope: Aurora. Je Provinz (awr_aurora_step_effect): außerhalb Europas enden Entführungs-Komplotte aus awr_hunted.20,
+# außerhalb christlicher Länder legt sie den Schleier ab.
+awr_hunted_range_check_effect = {
+	if = {
+		limit = {
+			exists = location
+			NOT = { location = { geographical_region = world_europe } }
+		}
+		save_scope_as = awr_aurora
+		every_targeting_scheme = {
+			limit = {
+				scheme_type = abduct
+				scheme_owner ?= { has_character_flag = awr_valerian_kidnapper }
+			}
+			scheme_owner = {
+				save_scope_as = awr_kidnapper
+				remove_character_flag = awr_valerian_kidnapper
+				trigger_event = awr_hunted.31
+			}
+			end_scheme = yes
+		}
+	}
+	if = {
+		limit = {
+			has_character_flag = awr_forced_nun
+			has_trait = devoted
+			exists = location
+			NOT = { location.county.faith.religion = religion:christianity_religion }
+		}
+		remove_trait = devoted
+		remove_character_flag = awr_forced_nun
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = awr_nun_lost_toast
+			left_icon = root
+			custom_tooltip = awr_nun_lost_toast_tt
+		}
+	}
+}
+
+# Scope: Aurora. Übergabe an den Papst: Nonne, Lager nach Rom, keine Reisen bis zur Flucht (awr_flee_convent_decision)
+awr_convent_effect = {
+	if = {
+		limit = { is_imprisoned = yes }
+		release_from_prison = yes
+	}
+	if = {
+		limit = { NOT = { has_trait = devoted } }
+		add_trait = devoted
+		add_character_flag = awr_forced_nun
+	}
+	add_character_flag = awr_in_convent
+	current_travel_plan ?= { abort_travel_plan = yes }
+	domicile ?= { move_domicile = title:c_roma.title_province }
+	trigger_event = awr_hunted.32
 }

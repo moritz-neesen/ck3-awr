@@ -414,6 +414,46 @@ awr_hunted.20 = {
 			modifier = { add = 20 has_trait = ambitious }
 		}
 	}
+	option = { # Heimlich entführen lassen (Komplott). KI: nur mit Ränkeschmied-Charakter, ohne anderes Komplott gegen sie
+		name = awr_hunted.20.c
+		trigger = {
+			OR = {
+				is_ai = no
+				AND = {
+					intrigue >= 12
+					OR = {
+						has_trait = schemer
+						has_trait = deceitful
+						has_trait = ambitious
+						has_trait = callous
+						has_trait = arbitrary
+					}
+					scope:awr_aurora = {
+						NOT = {
+							any_targeting_scheme = {
+								OR = {
+									scheme_type = abduct
+									scheme_type = murder
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+		custom_tooltip = awr_hunted.20.c.tt
+		start_scheme = {
+			type = abduct
+			target_character = scope:awr_aurora
+		}
+		add_character_flag = awr_valerian_kidnapper
+		ai_chance = {
+			base = 40
+			modifier = { add = 40 has_trait = schemer }
+			modifier = { add = 20 has_trait = deceitful }
+			modifier = { add = 20 intrigue >= 16 }
+		}
+	}
 	option = { # Sie geht mich nichts an
 		name = awr_hunted.20.b
 		ai_chance = {
@@ -502,5 +542,125 @@ awr_hunted.23 = {
 	}
 	option = {
 		name = awr_hunted.23.a
+	}
+}
+
+# .30 – Der Häscher hat Aurora gefangen: dem Papst übergeben (500 Gold, Haken), wenn der Papst der Bulle noch lebt
+awr_hunted.30 = {
+	type = character_event
+	title = awr_hunted.30.t
+	desc = awr_hunted.30.desc
+	theme = prison
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	right_portrait = {
+		character = scope:awr_aurora
+		animation = prisondungeon
+	}
+
+	trigger = {
+		scope:awr_aurora = {
+			is_alive = yes
+			is_imprisoned_by = root
+		}
+	}
+
+	immediate = {
+		global_var:awr_bull_pope ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = awr_bull_pope
+			}
+		}
+	}
+
+	option = { # Übergeben
+		name = awr_hunted.30.a
+		trigger = { exists = scope:awr_bull_pope }
+		add_gold = 500
+		add_hook = {
+			type = favor_hook
+			target = scope:awr_bull_pope
+		}
+		scope:awr_aurora = { awr_convent_effect = yes }
+		ai_chance = {
+			base = 70
+			modifier = { add = 30 has_trait = greedy }
+			modifier = { add = 20 has_trait = zealous }
+		}
+	}
+	option = { # Behalten
+		name = awr_hunted.30.b
+		ai_chance = {
+			base = 30
+			modifier = { add = 30 has_trait = ambitious }
+			modifier = { add = 20 has_trait = cynical }
+		}
+	}
+}
+
+# .31 – Komplott-Besitzer: das Mädchen ist außerhalb Europas, die Entführung ist geplatzt
+awr_hunted.31 = {
+	type = character_event
+	title = awr_hunted.31.t
+	desc = awr_hunted.31.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	option = { name = awr_hunted.31.a }
+}
+
+# .32 – Aurora im Kloster in Rom
+awr_hunted.32 = {
+	type = character_event
+	title = awr_hunted.32.t
+	desc = awr_hunted.32.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	option = {
+		name = awr_hunted.32.a
+		custom_tooltip = awr_hunted.32.a.tt
+	}
+}
+
+# .33 – Flucht aus dem Kloster gelungen
+awr_hunted.33 = {
+	type = character_event
+	title = awr_hunted.33.t
+	desc = awr_hunted.33.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	option = {
+		name = awr_hunted.33.a
+		remove_character_flag = awr_in_convent
+		add_character_flag = { flag = awr_apprehend_cooldown days = 60 }
+		custom_tooltip = awr_hunted.33.a.tt
+	}
+}
+
+# .34 – Flucht gescheitert
+awr_hunted.34 = {
+	type = character_event
+	title = awr_hunted.34.t
+	desc = awr_hunted.34.desc
+	theme = intrigue
+	left_portrait = {
+		character = root
+		animation = shame
+	}
+	option = {
+		name = awr_hunted.34.a
+		add_stress = medium_stress_gain
 	}
 }

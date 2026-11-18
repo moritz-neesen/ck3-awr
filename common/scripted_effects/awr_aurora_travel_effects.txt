@@ -58,6 +58,7 @@ awr_aurora_step_effect = {
 	awr_hunted_escape_check_effect = yes
 	awr_hunted_apprehend_roll_effect = yes
 	awr_back_roads_check_effect = yes
+	awr_hunted_range_check_effect = yes # Entführung endet außerhalb Europas, Schleier fällt außerhalb christlicher Länder
 }
 
 # Scope: Aurora, location = neue Provinz

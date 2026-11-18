@@ -140,3 +140,29 @@ awr_enlist_support_odds_value = {
 
 # Dobroslavs Preis (awr_follower.6)
 awr_smuggler_bribe_value = 50
+
+# Aurora: Flucht aus dem Kloster (awr_flee_convent_decision). Scope: Aurora. 20 % + 8 je Gefolgsmann im Lager, höchstens 90 %
+awr_convent_escape_chance_value = {
+	value = 20
+	every_courtier = {
+		limit = {
+			OR = {
+				has_character_flag = awr_follower_soldier
+				has_character_flag = awr_follower_caravan
+				has_character_flag = awr_follower_merchant
+				has_character_flag = awr_follower_scholar
+				has_character_flag = awr_follower_chaplain
+				has_character_flag = awr_follower_smuggler
+				has_character_flag = awr_follower_bard
+				has_character_flag = awr_follower_huntsman
+				has_character_flag = awr_steppe_rider
+			}
+		}
+		add = 8
+	}
+	max = 90
+}
+awr_convent_escape_fail_value = {
+	value = 100
+	subtract = awr_convent_escape_chance_value
+}

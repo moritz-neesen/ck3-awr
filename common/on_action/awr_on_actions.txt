@@ -102,6 +102,7 @@ awr_domicile_moved_on_action = {
 on_travel_plan_start = {
 	on_actions = {
 		awr_rest_on_action
+		awr_convent_travel_on_action
 	}
 }
 
@@ -279,7 +280,10 @@ on_death = {
 	}
 }
 on_imprison = {
-	on_actions = { awr_nasir_removed_on_action }
+	on_actions = {
+		awr_nasir_removed_on_action
+		awr_aurora_captured_on_action
+	}
 }
 awr_nasir_removed_on_action = {
 	trigger = {
@@ -320,6 +324,34 @@ awr_rest_on_action = {
 			title = awr_rest_toast_t
 			left_icon = root
 			custom_tooltip = awr_rest_toast_tt
+		}
+	}
+}
+
+# Aurora gefangen, solange die Bulle gilt (Kapitel I): der Häscher darf sie dem Papst übergeben (awr_hunted.30)
+awr_aurora_captured_on_action = {
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+		exists = scope:imprisoner
+		NOT = { global_var:awr_bull_pope ?= scope:imprisoner }
+	}
+	effect = {
+		save_scope_as = awr_aurora
+		scope:imprisoner = { trigger_event = { id = awr_hunted.30 days = 1 } }
+	}
+}
+
+# Im Kloster in Rom: keine Reisen bis zur Flucht (awr_flee_convent_decision)
+awr_convent_travel_on_action = {
+	trigger = { has_character_flag = awr_in_convent }
+	effect = {
+		current_travel_plan ?= { abort_travel_plan = yes }
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = awr_convent_toast_t
+			left_icon = root
+			custom_tooltip = awr_convent_toast_tt
 		}
 	}
 }
