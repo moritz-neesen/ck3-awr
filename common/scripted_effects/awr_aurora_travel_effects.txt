@@ -54,8 +54,7 @@ awr_aurora_step_effect = {
 		change_variable = { name = awr_journey_provinces add = 1 }
 		awr_aurora_province_effect = yes
 	}
-	# Gejagt: Flucht aus dem Reich des Häschers, Festnahme-Wurf, Ende von "Abseits der großen Straßen"
-	awr_hunted_escape_check_effect = yes
+	# Gejagt: Festnahme-Wurf, Ende von "Abseits der großen Straßen" (Flucht zählt der Puls in Tagen)
 	awr_hunted_apprehend_roll_effect = yes
 	awr_back_roads_check_effect = yes
 	awr_hunted_range_check_effect = yes # Entführung endet außerhalb Europas, Schleier fällt außerhalb christlicher Länder

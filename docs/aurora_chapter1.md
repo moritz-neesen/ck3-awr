@@ -27,7 +27,7 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
   `ep3_laamp_apprehend_adventurer_cb` against him (as with vanilla eviction; defeat = imprisoned). Var `awr_apprehender` on Aurora.
 - `awr_hunted.21` (Aurora): if Leon is in camp, `spawn_army` of `awr_valerian_guard` (10 men, `common/men_at_arms_types/awr_maa_types.txt`), tied to the war.
 - **Off the Main Roads** (`awr_back_roads_modifier`): travel speed −25 %, camp travel speed −25 %, from The Flight until her location is in the realm of the holder of e_byzantium (pulse) or Hunted ends.
-- **Escape** (`awr_hunted_escape_check_effect`, pulse): camp location no longer in his realm → `end_war = invalidated`, `awr_hunted.22` (Aurora), `awr_hunted.23` ("Escaped", ruler).
+- **Escape** (`awr_hunted_escape_check_effect`, 2-day pulse): she must stay 30 days in a row outside the realm of the hunter's top liege (`var:awr_apprehend_realm`, set at war start) in a safe haven (`awr_hunted_safe_haven_trigger`: top liege of her location not Catholic, or opinion of the Pope < 20). Counter `var:awr_escape_days`, reset on return or in a Pope-friendly realm (toasts). Then `end_war = invalidated`, `awr_hunted.22` (Aurora), `awr_hunted.23` ("Escaped", ruler).
 - Event chance per month: strong 8 %, medium 4 %, weak 2 %; 120-day cooldown; each of the 8 events once.
 - `awr_hunted.8` (rumour of her death): tier −1 for a year. Hunted ends with chapter I (`awr_hunted_end_effect`).
 
@@ -115,7 +115,7 @@ delays every new travel by 3 days and shows a toast. No override. Used after Sha
   Players always; AI only with intrigue ≥ 12, one of schemer/deceitful/ambitious/callous/arbitrary, and no abduct/murder scheme against her yet.
 - `awr_hunted_range_check_effect` (each province, on_action `on_domicile_moved`; only while flag `awr_kidnap_target` is set): outside `world_europe` these schemes end (`awr_hunted.31` to the owner);
   outside Christian lands Aurora loses the forced `devoted` (Nun) trait (flag `awr_forced_nun`).
-- Capture while Hunted (`on_imprison` → `awr_aurora_captured_on_action`, war defeat or abduction): imprisoner gets `awr_hunted.30`.
+- Capture while Hunted (`on_imprison` → `awr_aurora_captured_on_action`, war defeat or abduction): a Catholic imprisoner gets `awr_hunted.30`; others keep her as a normal vanilla prisoner.
   Only option "Send her to Rome" (no keeping her: prevents endless imprisonment by other players). +500 gold and favor hook only if the Pope of the bull (`global_var:awr_bull_pope`, set in `awr_hunted_bull_effect`) is alive;
   Aurora → `awr_convent_effect`: released, Nun trait, camp moved to Rome, flag `awr_in_convent` (every new travel is aborted, `awr_convent_travel_on_action`), `awr_hunted.32`.
 - Decision `awr_flee_convent_decision` (180-day cooldown): success chance `awr_convent_escape_chance_value` = 20 % + 8 % per follower in camp, max 90 %.

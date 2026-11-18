@@ -24,3 +24,21 @@ awr_hunted_apprehender_trigger = {
 	}
 }
 
+# Scope: Aurora. Ist sie in einem sicheren Hafen außerhalb des Reichs ihres Häschers?
+awr_hunted_safe_haven_trigger = {
+	exists = location
+	exists = var:awr_apprehend_realm
+	location.county.holder.top_liege ?= {
+		NOT = { this = root.var:awr_apprehend_realm }
+		OR = {
+			NOT = { faith = faith:catholic }
+			NOT = { exists = faith:catholic.religious_head }
+			NOT = {
+				opinion = {
+					target = faith:catholic.religious_head
+					value >= 20
+				}
+			}
+		}
+	}
+}

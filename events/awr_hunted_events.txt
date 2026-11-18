@@ -401,6 +401,7 @@ awr_hunted.20 = {
 				target = root
 			}
 			set_variable = { name = awr_apprehender value = root }
+			set_variable = { name = awr_apprehend_realm value = root.top_liege } # Flucht zählt erst außerhalb dieses Reichs
 			trigger_event = awr_hunted.21
 		}
 		ai_chance = {
@@ -566,6 +567,7 @@ awr_hunted.30 = {
 			is_alive = yes
 			is_imprisoned_by = root
 		}
+		faith = faith:catholic
 	}
 
 	immediate = {

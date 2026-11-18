@@ -334,6 +334,7 @@ awr_aurora_captured_on_action = {
 		character:awr_aurora ?= this
 		has_character_flag = awr_hunted
 		exists = scope:imprisoner
+		scope:imprisoner = { faith = faith:catholic } # nur Katholiken verkaufen sie an den Papst
 		NOT = { global_var:awr_bull_pope ?= scope:imprisoner }
 	}
 	effect = {

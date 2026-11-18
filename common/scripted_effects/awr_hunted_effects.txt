@@ -275,42 +275,64 @@ awr_hunted_apprehend_roll_effect = {
 	}
 }
 
-# Scope: Aurora. Ist ihr Lager aus dem Reich des Häschers heraus, endet der Krieg (awr_hunted.22 / .23)
+# Scope: Aurora. Alle 2 Tage (awr_aurora.1). Flucht aus einem Festnahme-Krieg (awr_hunted.20):
+#   1. Maßgeblich ist das Reich des Oberlehnsherrn des Häschers (var:awr_apprehend_realm, beim Kriegsbeginn gesetzt).
+#   2. Sie muss 30 Tage am Stück außerhalb dieses Reichs sein (var:awr_escape_days).
+#   3. Es zählt nur ein sicherer Hafen: Oberlehnsherr ihres Ortes ist nicht katholisch oder hat vom Papst eine Meinung unter +20.
+#   Sonst (oder wieder im Reich) beginnt die Zählung von vorn.
 awr_hunted_escape_check_effect = {
 	if = {
 		limit = { exists = var:awr_apprehender }
 		if = {
-			limit = {
-				NOT = { is_at_war_with = var:awr_apprehender }
-			}
-			remove_variable = awr_apprehender
+			limit = { NOT = { is_at_war_with = var:awr_apprehender } }
+			awr_hunted_escape_clear_effect = yes
 		}
 		else_if = {
-			limit = {
-				exists = location
-				NOT = {
-					location.county.holder ?= {
-						OR = {
-							this = root.var:awr_apprehender
-							any_liege_or_above = { this = root.var:awr_apprehender }
-						}
+			limit = { awr_hunted_safe_haven_trigger = yes }
+			if = {
+				limit = { NOT = { has_variable = awr_escape_days } }
+				set_variable = { name = awr_escape_days value = 0 }
+				send_interface_toast = {
+					type = event_toast_effect_good
+					title = awr_escape_start_toast
+					left_icon = root
+					custom_tooltip = awr_escape_start_toast_tt
+				}
+			}
+			change_variable = { name = awr_escape_days add = 2 }
+			if = {
+				limit = { var:awr_escape_days >= 30 }
+				save_scope_as = awr_aurora
+				var:awr_apprehender = { save_scope_as = awr_apprehender }
+				every_character_war = {
+					limit = {
+						using_cb = ep3_laamp_apprehend_adventurer_cb
+						primary_defender = scope:awr_apprehender
 					}
+					end_war = invalidated
 				}
+				awr_hunted_escape_clear_effect = yes
+				trigger_event = awr_hunted.22
+				scope:awr_apprehender = { trigger_event = awr_hunted.23 }
 			}
-			save_scope_as = awr_aurora
-			var:awr_apprehender = { save_scope_as = awr_apprehender }
-			every_character_war = {
-				limit = {
-					using_cb = ep3_laamp_apprehend_adventurer_cb
-					primary_defender = scope:awr_apprehender
-				}
-				end_war = invalidated
+		}
+		else_if = {
+			limit = { has_variable = awr_escape_days }
+			remove_variable = awr_escape_days
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = awr_escape_reset_toast
+				left_icon = root
+				custom_tooltip = awr_escape_reset_toast_tt
 			}
-			remove_variable = awr_apprehender
-			trigger_event = awr_hunted.22
-			scope:awr_apprehender = { trigger_event = awr_hunted.23 }
 		}
 	}
+}
+
+awr_hunted_escape_clear_effect = {
+	remove_variable = awr_apprehender
+	if = { limit = { has_variable = awr_apprehend_realm } remove_variable = awr_apprehend_realm }
+	if = { limit = { has_variable = awr_escape_days } remove_variable = awr_escape_days }
 }
 
 # Scope: Aurora. Abseits der großen Straßen endet in byzantinischem Land (Herrscher der Grafschaft ist Untertan
