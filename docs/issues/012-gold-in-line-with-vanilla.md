@@ -24,3 +24,9 @@ Bring gold in line with vanilla. For Aurora see 013.
 List each amount with its purpose, then set it with a vanilla 1.21 value name where one fits (not a literal).
 Ruler-side amounts (handover reward, Fatimid, wars) follow the landed economy; check how much landed income changed
 before we divide them.
+
+## Note from the game start test (2026-11-29)
+Fatimid treasury in 1.21 at start: 300; monthly income +25.4 (after the famine -25 %), expenses -23.0, thus +2.3 per
+month. The treasury does not fall by itself. It falls only when the Caliph pays 50 in a famine event
+(`awr_famine_pay_effect`). The revolt still comes at the latest when the famine ends (recovery `on_start`). Check the
+start treasury (300) and the payment (50) against the 1.21 economy together with the other amounts; see also 022.

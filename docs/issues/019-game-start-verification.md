@@ -43,4 +43,5 @@ First start used the wrong playset (no mods). Second start: AWR mounted, the Wor
 - Naples (run 3): Sergios Valerian holds `d_napoli` and `c_napoli` ("Duchy of Napoli", 2 titles, feudal), regent active,
   Aurora primary heir. He is now called "Doux Sergios VI": the duchy counts the vanilla dukes Sergios I-V before him,
   and Greek culture names a duke "Doux".
-- Still to check: Caliph's character modifiers, flight and first journey.
+- Caliph (run 3): Fatimid treasury shows "Disaster: The Great Hardship -25 %" on monthly income. Treasury 300 at start.
+- Still to check: flight and first journey.
