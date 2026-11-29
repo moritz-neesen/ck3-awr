@@ -3,7 +3,7 @@
 - Status: open
 - Type: decision: done / work: open
 - Priority: 2 (1 = first)
-- Depends on: 001
+- Depends on: -
 - Source: `docs/compat_1_21.md` (scan 2026-11-29, CK3 1.20.1 -> 1.21.0)
 
 ## Decision (2026-11-29)
@@ -28,3 +28,5 @@ Replace the old merged copy (Diwan 1.0.0 for CK3 1.20) with the new Workshop ver
 4. Update `docs/diwan_merge.md`.
 
 Follow-up issues: 008 (plan B), 009 (Caliphate situation), 010 (German texts).
+
+Note: the new `iqta_defines.txt` already has `merchant_government`; it replaces the quick fix of 001.

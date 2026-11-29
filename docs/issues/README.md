@@ -18,7 +18,7 @@ Rules:
 | [004](004-famine-effects-prosperity.md) | Fatimid crisis: famine effects use development | break | 1 | - | open |
 | [005](005-remerge-small-overrides.md) | Merge four small `zz_awr_*` overrides with vanilla 1.21 | merge | 2 | - | open |
 | [006](006-hud-gui-remerge.md) | Merge `gui/hud.gui` with vanilla 1.21 | merge | 2 | - | open |
-| [007](007-diwan-merge-new-version.md) | Diwan: replace the old merged copy with the new version | decision: done / work: open | 2 | 001 | open |
+| [007](007-diwan-merge-new-version.md) | Diwan: replace the old merged copy with the new version | decision: done / work: open | 2 | - | open |
 | [008](008-diwan-plan-b-title-history.md) | Diwan: apply plan B again (title history, no automatic conversion) | work | 2 | 007 | open |
 | [009](009-diwan-caliphate-vs-nizar.md) | Diwan: fit the new Caliphate situation to Nizar and the Fatimid crisis | design | 3 | 007 | open |
 | [010](010-diwan-german-texts.md) | Diwan: German texts for the new version | work | 4 | 007 | open |
@@ -30,10 +30,8 @@ Rules:
 | [016](016-adventurer-and-merchant-rules.md) | Adventurer rule changes and merchant governments in our triggers | work | 3 | - | open |
 | [017](017-follower-gifts-vs-perks.md) | Follower gifts copy perk values that changed | design | 4 | 013 | open |
 | [018](018-mainz-liege-otto.md) | `c_mainz`: liege changed from `e_hre` to `d_et_mainz` | test | 4 | - | open |
-| [019](019-game-start-verification.md) | Game start check on 1.21 after the fixes | test | 2 | 001, 002, 003, 004, 005, 006 | open |
+| [019](019-game-start-verification.md) | Game start check on 1.21 after the fixes | test | 2 | 001, 002, 003, 004, 005, 006, 007, 008 | open |
 
-Suggested order: 001-004 (breaks) -> 005, 006 (merges) -> 007, 008 (Diwan) -> 017 (game start) -> 011 (Rome) ->
-012, 013 (gold, Aurora) -> 009, 014, 015, 016 -> 010, 018, 019.
 
 ## Stories and other open work (collected 2026-11-29 from the documents and session notes)
 
@@ -50,3 +48,21 @@ Suggested order: 001-004 (breaks) -> 005, 006 (merges) -> 007, 008 (Diwan) -> 01
 | [028](028-research-docs-recheck-1-21.md) | Recheck the research documents against 1.21 | work | 4 | 014 | open |
 | [029](029-repo-housekeeping.md) | Repository housekeeping: stale git files and the to-delete folder | work | 4 | - | open |
 | [030](030-scenario-doc-open-steps.md) | Scenario document: open steps 9 to 12 and its check list | work | 4 | 019, 025 | open |
+
+## Order (2026-11-29)
+
+| Step | Issues | Reason |
+|---|---|---|
+| 1. Breaks | 001, 002, 003, 004 | small changes; after them the mod starts clean on 1.21 |
+| 2. Merges | 005, 006 | out-of-date copies of vanilla objects |
+| 3. Diwan | 007, 008 | large change; do it before the game start check |
+| 4. Game start | 019 | after steps 1 to 3 |
+| 5. Map and rules | 011, 016, 018, 015 | Rome, adventurer and merchant rules, Mainz, Naples |
+| 6. Balance | 012, 013, 017 | gold, Aurora, follower gifts, in this sequence |
+| 7. Tests | 022, 024, 021, 027 | Fatimid crisis, Aurora, Nizar, chapter system |
+| 8. Design | 009, 020, 014, 028 | Caliphate and Nizar's texts, then Guelphs and Ghibellines and the research documents |
+| 9. New content | 025, 023 | Norbert, then the chase after India |
+| 10. Last | 010, 026, 030, 029 | German Diwan texts, documents, scenario steps, housekeeping |
+
+Note: 007 replaces the fix of 001 (the new Diwan `iqta_defines.txt` already has `merchant_government`).
+001 is only the quick fix so that the mod starts before 007.

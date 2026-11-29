@@ -3,10 +3,10 @@
 - Status: open
 - Type: test
 - Priority: 2 (1 = first)
-- Depends on: 001, 002, 003, 004, 005, 006
+- Depends on: 001, 002, 003, 004, 005, 006, 007, 008
 - Source: `docs/compat_1_21.md` (scan 2026-11-29, CK3 1.20.1 -> 1.21.0)
 
-After the break and merge issues:
+After the break, merge and Diwan issues (001-008):
 1. `error.log`: no line for `awr_`, `iqta_`, `zz_awr_`.
 2. `database_conflicts.log`: one "Overriding entry" line for each intended override, no other.
 3. World history creation does not crash (all files have exactly one BOM).
