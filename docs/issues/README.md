@@ -1,0 +1,36 @@
+﻿# Issues
+
+One file for each issue. File name: `NNN-short-name.md`. Numbers are never used again.
+
+Rules:
+- Header fields: Status (`open`, `in work`, `done`, `dropped`), Type (`break`, `merge`, `work`, `design`, `test`),
+  Priority (1 = first), Depends on.
+- When an issue is done: set the status in the file and in this table, and add the commit hash at the end of the file.
+- A decision of the user goes into the issue with its date.
+
+## 1.21 compatibility (source: `docs/compat_1_21.md`)
+
+| No. | Title | Type | Prio | Depends on | Status |
+|---|---|---|---|---|---|
+| [001](001-defines-merchant-government.md) | Add `merchant_government` to our GOVERNMENT_TYPES define | break | 1 | - | open |
+| [002](002-naples-holder-date.md) | Naples: Sergios Valerian loses the county to vanilla Sergios V | break | 1 | - | open |
+| [003](003-famine-situation-modifiers.md) | Fatimid crisis: famine situation uses removed modifier keys | break | 1 | - | open |
+| [004](004-famine-effects-prosperity.md) | Fatimid crisis: famine effects use development | break | 1 | - | open |
+| [005](005-remerge-small-overrides.md) | Merge four small `zz_awr_*` overrides with vanilla 1.21 | merge | 2 | - | open |
+| [006](006-hud-gui-remerge.md) | Merge `gui/hud.gui` with vanilla 1.21 | merge | 2 | - | open |
+| [007](007-diwan-merge-new-version.md) | Diwan: replace the old merged copy with the new version | decision: done / work: open | 2 | 001 | open |
+| [008](008-diwan-plan-b-title-history.md) | Diwan: apply plan B again (title history, no automatic conversion) | work | 2 | 007 | open |
+| [009](009-diwan-caliphate-vs-nizar.md) | Diwan: fit the new Caliphate situation to Nizar and the Fatimid crisis | design | 3 | 007 | open |
+| [010](010-diwan-german-texts.md) | Diwan: German texts for the new version | work | 4 | 007 | open |
+| [011](011-rome-split-both-counties.md) | Rome is split: treat `c_roma` and `c_roma_urbs` as Rome | work | 2 | - | open |
+| [012](012-gold-in-line-with-vanilla.md) | Bring our fixed gold amounts in line with vanilla 1.21 | work | 3 | - | open |
+| [013](013-aurora-softer-nerfs.md) | Aurora: softer sight-XP rule and softer gold nerfs | design | 3 | 012 | open |
+| [014](014-guelphs-ghibellines-mathilde-otto.md) | Use the Guelph and Ghibelline situation for Mathilde and Otto | design | 4 | - | open |
+| [015](015-naples-merchant-houses.md) | Test the Naples Takeover with the new merchant houses | test | 3 | 002 | open |
+| [016](016-adventurer-and-merchant-rules.md) | Adventurer rule changes and merchant governments in our triggers | work | 3 | - | open |
+| [017](017-follower-gifts-vs-perks.md) | Follower gifts copy perk values that changed | design | 4 | 013 | open |
+| [018](018-mainz-liege-otto.md) | `c_mainz`: liege changed from `e_hre` to `d_et_mainz` | test | 4 | - | open |
+| [019](019-game-start-verification.md) | Game start check on 1.21 after the fixes | test | 2 | 001, 002, 003, 004, 005, 006 | open |
+
+Suggested order: 001-004 (breaks) -> 005, 006 (merges) -> 007, 008 (Diwan) -> 017 (game start) -> 011 (Rome) ->
+012, 013 (gold, Aurora) -> 009, 014, 015, 016 -> 010, 018, 019.
