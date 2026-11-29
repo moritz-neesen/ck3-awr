@@ -1,6 +1,6 @@
 ﻿# 016 - Adventurer rule changes and merchant governments in our triggers
 
-- Status: open
+- Status: done
 - Type: work
 - Priority: 3 (1 = first)
 - Depends on: -
@@ -23,3 +23,16 @@
 - Follower triggers that test holding types or rulers in Italy: merchants and republics (Venice, Amalfi, Gaeta).
 - `ep3_laamp_apprehend_adventurer_cb` changed inside (generic `on_victory/on_defeat_aggressive_war_effect`); defeat
   still imprisons. Test one capture war from start to the handover event.
+
+## Done (2026-11-29, static check)
+- AWR code has no `has_ep3_dlc_trigger` of its own (the one in `zz_awr_laamp_decisions.txt` came with issue 005).
+- `is_landless_adventurer` (now also `is_landed = no`, `has_domicile = yes`): our uses (`awr_famine_projects.txt`,
+  `= no` for project contributors) stay correct.
+- Capture roll: `awr_hunted_apprehender_trigger` needs `is_landed = yes`, and the roll takes the rulers of the
+  province Aurora passes. Thus merchants (landless) are never asked; landed republics (patricians, Catholic) can be
+  asked. Kept so; the apprehend CB has no government limit (`allowed_for_character = {}`).
+- The papal bull letter (`awr_hunted.10`) also goes to Catholic merchant players (`is_ruler = yes`). Harmless
+  (flavor only); kept.
+- Holding types used by the follower triggers (castle, city, church) still exist in 1.21.
+- Left for the game test (issue 024): does Aurora's camp now have a council (`council = no` removed from
+  `landless_adventurer_government`), and does it change Irene, the officers or the camp cleanup?

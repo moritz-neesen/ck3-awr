@@ -62,7 +62,7 @@
  AWR_STORY_HOLD_MONTHS:0 "Goal held (months)"
  AWR_STORY_HOLD_MONTHS_TT_ROMAN:0 "Months in which you hold the [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#! without a break and the city of #V Rome#! is part of your [realm|E]. If either is lost, the counter starts again. Goal: #V 120#! months."
  awr_finale_roman_emperor_tt:0 "You hold the [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#! (no matter who restored it)"
- awr_finale_rome_city_tt:0 "The city of #V Rome#! is part of your [realm|E]"
+ awr_finale_rome_city_tt:0 "#V Rome#!, the city and the Vatican, is part of your [realm|E]"
  awr_finale_hold_tt:0 "The goal has been fulfilled without a break for #V 10#! years"
 
  # Aurora, chapters II–V
@@ -331,8 +331,8 @@
  awr_line_pope_ok:0 "@check_icon! #P The Holy Father listens to you.#!"
  awr_line_roman_emperor_no:0 "@warning_icon! #X You do not hold the [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#!.#!"
  awr_line_roman_emperor_ok:0 "@check_icon! #P You hold the [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#!.#!"
- awr_line_rome_no:0 "@warning_icon! #X The city of #V Rome#! does not belong to your [realm|E].#!"
- awr_line_rome_ok:0 "@check_icon! #P The city of #V Rome#! belongs to your [realm|E].#!"
+ awr_line_rome_no:0 "@warning_icon! #X #V Rome#! (the city and the Vatican) does not belong to your [realm|E].#!"
+ awr_line_rome_ok:0 "@check_icon! #P #V Rome#! (the city and the Vatican) belongs to your [realm|E].#!"
  awr_line_seljuk_no:0 "@warning_icon! #X The Seljuks still rule an [empire|E].#!"
  awr_line_seljuk_ok:0 "@check_icon! #P The Seljuk Empire has fallen.#!"
  awr_mathilde_chapter_1_decision_tooltip:0 "Completes the first chapter of your story. When all goals stay fulfilled for 60 days, it also completes by itself."

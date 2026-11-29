@@ -161,11 +161,13 @@ awr_aurora_chapter_5_goal_trigger = {
 # Grundstein (einmal) + Halten (10 Jahre am Stück). Zähler awr_hold_months auf der Geschichte,
 # läuft nur im Finale-Kapitel (awr_story_track_finale_effect).
 
-# Scope: Charakter. Gehört die Stadt Rom zu seinem Reich?
+# Scope: Charakter. Gehört Rom zu seinem Reich? Seit 1.21 ist Rom geteilt: c_roma (Vatikan, Sitz des Papstes)
+# und c_roma_urbs (die Stadt). Rom halten heißt beide Grafschaften (Entscheidung 2026-11-29, Issue 011).
 awr_holds_rome_trigger = {
 	custom_tooltip = {
 		text = awr_finale_rome_city_tt
 		title:c_roma.holder.top_liege ?= this
+		title:c_roma_urbs.holder.top_liege ?= this
 	}
 }
 

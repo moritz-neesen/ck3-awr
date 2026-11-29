@@ -110,6 +110,7 @@ awr_follower_bard_here_trigger = {
 awr_christian_holy_site_province_trigger = {
 	exists = barony
 	NOT = { county = title:c_roma }
+	NOT = { county = title:c_roma_urbs } # 1.21: Rom ist geteilt (Issue 011)
 	save_temporary_scope_as = awr_hs_province
 	religion:christianity_religion = {
 		any_faith = {

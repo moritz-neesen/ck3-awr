@@ -62,7 +62,7 @@
  AWR_STORY_HOLD_MONTHS:0 "Ziel gehalten (Monate)"
  AWR_STORY_HOLD_MONTHS_TT_ROMAN:0 "Monate, in denen Ihr ununterbrochen den [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#! haltet und die Stadt #V Rom#! zu Eurem [realm|E] gehört. Fällt eins davon weg, beginnt der Zähler von vorn. Ziel: #V 120#! Monate."
  awr_finale_roman_emperor_tt:0 "Ihr haltet den [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#! (gleich, wer es wiederhergestellt hat)"
- awr_finale_rome_city_tt:0 "Die Stadt #V Rom#! gehört zu Eurem [realm|E]"
+ awr_finale_rome_city_tt:0 "#V Rom#!, die Stadt und der Vatikan, gehört zu Eurem [realm|E]"
  awr_finale_hold_tt:0 "Das Ziel ist seit #V 10#! Jahren ununterbrochen erfüllt"
 
  # Aurora, Kapitel II–V
@@ -331,8 +331,8 @@
  awr_line_pope_ok:0 "@check_icon! #P Der Heilige Vater hört auf Euch.#!"
  awr_line_roman_emperor_no:0 "@warning_icon! #X Ihr haltet den [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#! nicht.#!"
  awr_line_roman_emperor_ok:0 "@check_icon! #P Ihr haltet den [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#!.#!"
- awr_line_rome_no:0 "@warning_icon! #X Die Stadt #V Rom#! gehört nicht zu Eurem [realm|E].#!"
- awr_line_rome_ok:0 "@check_icon! #P Die Stadt #V Rom#! gehört zu Eurem [realm|E].#!"
+ awr_line_rome_no:0 "@warning_icon! #X #V Rom#! (die Stadt und der Vatikan) gehört nicht zu Eurem [realm|E].#!"
+ awr_line_rome_ok:0 "@check_icon! #P #V Rom#! (die Stadt und der Vatikan) gehört zu Eurem [realm|E].#!"
  awr_line_seljuk_no:0 "@warning_icon! #X Die Seldschuken herrschen noch über ein [empire|E].#!"
  awr_line_seljuk_ok:0 "@check_icon! #P Das Reich der Seldschuken ist gefallen.#!"
  awr_mathilde_chapter_1_decision_tooltip:0 "Schließt das erste Kapitel Eurer Geschichte ab. Sind alle Ziele 60 Tage lang erfüllt, schließt es auch von selbst ab."

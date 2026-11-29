@@ -22,14 +22,14 @@ Rules:
 | [008](008-diwan-plan-b-title-history.md) | Diwan: apply plan B again (title history, no automatic conversion) | work | 2 | 007 | done |
 | [009](009-diwan-caliphate-vs-nizar.md) | Diwan: fit the new Caliphate situation to Nizar and the Fatimid crisis | design | 3 | 007 | open |
 | [010](010-diwan-german-texts.md) | Diwan: German texts for the new version | work | 4 | 007 | open |
-| [011](011-rome-split-both-counties.md) | Rome is split: treat `c_roma` and `c_roma_urbs` as Rome | work | 2 | - | open |
+| [011](011-rome-split-both-counties.md) | Rome is split: treat `c_roma` and `c_roma_urbs` as Rome | work | 2 | - | done |
 | [012](012-gold-in-line-with-vanilla.md) | Bring our fixed gold amounts in line with vanilla 1.21 | work | 3 | - | open |
 | [013](013-aurora-softer-nerfs.md) | Aurora: softer sight-XP rule and softer gold nerfs | design | 3 | 012 | open |
 | [014](014-guelphs-ghibellines-mathilde-otto.md) | Use the Guelph and Ghibelline situation for Mathilde and Otto | design | 4 | - | open |
-| [015](015-naples-merchant-houses.md) | Test the Naples Takeover with the new merchant houses | test | 3 | 002 | open |
-| [016](016-adventurer-and-merchant-rules.md) | Adventurer rule changes and merchant governments in our triggers | work | 3 | - | open |
+| [015](015-naples-merchant-houses.md) | Test the Naples Takeover with the new merchant houses | test | 3 | 002 | done |
+| [016](016-adventurer-and-merchant-rules.md) | Adventurer rule changes and merchant governments in our triggers | work | 3 | - | done |
 | [017](017-follower-gifts-vs-perks.md) | Follower gifts copy perk values that changed | design | 4 | 013 | open |
-| [018](018-mainz-liege-otto.md) | `c_mainz`: liege changed from `e_hre` to `d_et_mainz` | test | 4 | - | open |
+| [018](018-mainz-liege-otto.md) | `c_mainz`: liege changed from `e_hre` to `d_et_mainz` | test | 4 | - | done |
 | [019](019-game-start-verification.md) | Game start check on 1.21 after the fixes | test | 2 | 001, 002, 003, 004, 005, 006, 007, 008 | done |
 
 
@@ -48,6 +48,7 @@ Rules:
 | [028](028-research-docs-recheck-1-21.md) | Recheck the research documents against 1.21 | work | 4 | 014 | open |
 | [029](029-repo-housekeeping.md) | Repository housekeeping: stale git files and the to-delete folder | work | 4 | - | open |
 | [030](030-scenario-doc-open-steps.md) | Scenario document: open steps 9 to 12 and its check list | work | 4 | 019, 025 | open |
+| [031](031-diwan-mechanics-for-nizar.md) | Evaluate the new Diwan mechanics for the Nizar story | design | 4 | 009, 020 | open |
 
 ## Order (2026-11-29)
 
@@ -63,6 +64,7 @@ Rules:
 | 8. Design | 009, 020, 014, 028 | Caliphate and Nizar's texts, then Guelphs and Ghibellines and the research documents |
 | 9. New content | 025, 023 | Norbert, then the chase after India |
 | 10. Last | 010, 026, 030, 029 | German Diwan texts, documents, scenario steps, housekeeping |
+| 11. Then | 031 | new Diwan mechanics for the Nizar story |
 
 Note: 007 replaces the fix of 001 (the new Diwan `iqta_defines.txt` already has `merchant_government`).
 001 is only the quick fix so that the mod starts before 007.

@@ -192,6 +192,7 @@ awr_story_nizar = {
 					var:awr_chapter = 4
 					NOT = { has_variable = awr_flavor_rome }
 					title:c_roma.holder.top_liege ?= story_owner
+					title:c_roma_urbs.holder.top_liege ?= story_owner # 1.21: Rom ist geteilt (Issue 011)
 				}
 				effect = {
 					set_variable = awr_flavor_rome

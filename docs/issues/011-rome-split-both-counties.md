@@ -1,6 +1,6 @@
 ﻿# 011 - Rome is split: treat `c_roma` and `c_roma_urbs` as Rome
 
-- Status: open
+- Status: done
 - Type: work
 - Priority: 2 (1 = first)
 - Depends on: -
@@ -23,3 +23,15 @@
 | `awr_hunted_effects.txt:52-60, 413` | `title:c_roma.title_province` (distance to the Pope, convent) | no change, the Vatican is correct |
 
 Also check texts that say "Rome" for the convent and the goal.
+
+## Done (2026-11-29)
+- `awr_holds_rome_trigger` (`awr_chapter_triggers.txt`; used by all finales and the story window lines) now needs
+  `c_roma` and `c_roma_urbs` in the realm.
+- `awr_story_nizar.txt` (flavor event `awr_nizar.41`, Rome in the realm): same, both counties.
+- `awr_follower_triggers.txt` (Christian holy sites except Rome): excludes both counties.
+- `awr_poi_triggers.txt`: no change. Province 2575 is still the city of Rome, and vanilla 1.21 still uses 2575 for
+  Rome as a Grand City (`travel_point_of_interest_types.txt`, `07_dlc_ep3_scripted_effects.txt`).
+- `awr_hunted_effects.txt` (distance to the Pope, convent): no change; `c_roma.title_province` is now the Vatican (2577).
+- Texts: `awr_finale_rome_city_tt`, `awr_line_rome_ok/no` now say "Rome (the city and the Vatican)", EN and DE.
+  Goal texts that say "the city of Rome" stay as they are.
+Not yet tested in game.
