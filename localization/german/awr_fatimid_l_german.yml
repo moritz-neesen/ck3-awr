@@ -77,6 +77,13 @@
  awr_famine_impact_desc:0 "Die Kornspeicher sind leer, die Preise steigen jeden Tag. Dörfer veröden, und die Menschen hungern."
  awr_famine_recovery:0 "Linderung"
  awr_famine_recovery_desc:0 "Mit Geld für Korn, Deiche und Armenküchen kann die Not gelindert werden. Ohne Hilfe dauert sie bis 1072."
+ # Phasennamen im Format <Situation>_<Phase>_situation_phase (wie Vanilla natural_disaster_flood_impact_situation_phase)
+ awr_famine_awr_famine_warning_situation_phase:0 "$awr_famine_warning$"
+ awr_famine_awr_famine_warning_situation_phase_desc:0 "$awr_famine_warning_desc$"
+ awr_famine_awr_famine_impact_situation_phase:0 "$awr_famine_impact$"
+ awr_famine_awr_famine_impact_situation_phase_desc:0 "$awr_famine_impact_desc$"
+ awr_famine_awr_famine_recovery_situation_phase:0 "$awr_famine_recovery$"
+ awr_famine_awr_famine_recovery_situation_phase_desc:0 "$awr_famine_recovery_desc$"
  AWR_FAMINE_IMPACT_EFFECTS_HEADER:0 "In der Hungersnot:"
  AWR_FAMINE_IMPACT_EFFECTS:0 "$BULLET$#weak Ereignisse mit #N Wohlstandsverlust#! in Ägypten#!\n$BULLET$#weak [courtiers|E] können #N unterernährt#! werden#!\n$BULLET$#weak Der Kalif kann die Folgen mit seiner [treasury|E] dämpfen – doch auch seine Truppen wollen bezahlt werden#!"
  awr_famine_warning_description:0 "Der Nil steigt nicht hoch genug."

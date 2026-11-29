@@ -77,6 +77,13 @@
  awr_famine_impact_desc:0 "The granaries are empty, prices rise every day. Villages are deserted, and the people starve."
  awr_famine_recovery:0 "Relief"
  awr_famine_recovery_desc:0 "Money for grain, dykes and soup kitchens can relieve the hardship. Without help, it lasts until 1072."
+ # Phasennamen im Format <Situation>_<Phase>_situation_phase (wie Vanilla natural_disaster_flood_impact_situation_phase)
+ awr_famine_awr_famine_warning_situation_phase:0 "$awr_famine_warning$"
+ awr_famine_awr_famine_warning_situation_phase_desc:0 "$awr_famine_warning_desc$"
+ awr_famine_awr_famine_impact_situation_phase:0 "$awr_famine_impact$"
+ awr_famine_awr_famine_impact_situation_phase_desc:0 "$awr_famine_impact_desc$"
+ awr_famine_awr_famine_recovery_situation_phase:0 "$awr_famine_recovery$"
+ awr_famine_awr_famine_recovery_situation_phase_desc:0 "$awr_famine_recovery_desc$"
  AWR_FAMINE_IMPACT_EFFECTS_HEADER:0 "During the famine:"
  AWR_FAMINE_IMPACT_EFFECTS:0 "$BULLET$#weak Events with #N prosperity loss#! in Egypt#!\n$BULLET$#weak [courtiers|E] may become #N malnourished#!#!\n$BULLET$#weak The Caliph can dampen the effects with his [treasury|E] – but his troops want to be paid as well#!"
  awr_famine_warning_description:0 "The Nile does not rise high enough."
