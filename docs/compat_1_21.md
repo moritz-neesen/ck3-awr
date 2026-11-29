@@ -26,8 +26,9 @@ Legend: **BREAK** = error or wrong behaviour in 1.21. **MERGE** = our copy of a 
 |---|---|---|
 | `common/defines/iqta_defines.txt` | BREAK. Vanilla `NGovernment.GOVERNMENT_TYPES` has the new entry `"merchant_government"`. Our list replaces the vanilla list and does not have it. | Add `"merchant_government"` (new Diwan also adds `"iqta_desert_government"`). |
 | `history/titles/awr_titles.txt` (`c_napoli`) | BREAK. Vanilla moved Sergios V from `1053.1.1` to `1053.4.1` (and `968.1.1` to `969.1.1`). Our entry `1053.1.2` is now earlier than vanilla, thus Sergios V is count again. | Use `1053.4.2`. |
-| `common/modifiers/awr_famine.txt` | BREAK. Removed modifier keys: `tax_mult` (lines 136, 143), `monthly_county_control_growth_factor` (133), `county_opinion_add` (138). Removed icon `county_modifier_development_negative` (127, 169). | `all_tax_mult`; `monthly_control_change_mult`; `popular_opinion_add` (scale is now -4..+4, thus use a smaller number); icon `county_modifier_prosperity_negative`. |
-| `common/scripted_effects/awr_famine_effects.txt:193` | BREAK. Effect `change_development_level` does not exist. | `change_prosperity_level`. |
+| `common/situation/situations/awr_famine.txt` (Fatimid crisis, famine; rechecked 2026-11-29) | BREAK. Removed modifier keys, each in both phases: `tax_mult` (lines 136, 143, 178, 185), `development_growth_factor` (137, 144, 179, 186), `county_opinion_add = -10` (138, 145, 180, 187), `monthly_county_control_growth_factor` (133, 175). Removed icon `county_modifier_development_negative.dds` (127, 169). | `all_tax_mult`; `prosperity_growth_factor`; `popular_opinion_add` (range is now -4..+4, thus -10 must become about -1 or -2); `monthly_control_change_mult`; icon `county_modifier_prosperity_negative.dds`. |
+| `common/scripted_effects/awr_famine_effects.txt` | BREAK. `development_level > 0` (lines 167, 171) and `change_development_level = -$DEV$` (193) do not exist. | `prosperity_level`, `change_prosperity_level`. Check the size of `DEV`: compare with the vanilla 1.21 prosperity numbers. |
+| `localization/*/awr_fatimid_l_*.yml:81` (`AWR_FAMINE_IMPACT_EFFECTS`) | Text says "development loss" / "Entwicklungsverlust". | "prosperity" / the German vanilla word for it. |
 | `zz_awr_mpo_decisions.txt` (`mpo_gok_world_conquest_decision`) | MERGE. Vanilla: `order_by = development_level` -> `prosperity_level` (3x), tooltips `gok_*_lose_development_tt` -> `gok_*_lose_prosperity_tt`, trigger order changed. | Copy the 1.21 object again, then apply the `# AWR` lines. |
 | `zz_awr_laamp_decisions.txt` (`visit_local_settlement_decision`) | MERGE. `has_ep3_dlc_trigger` -> `has_playable_adventurer_dlc_trigger`. | Change one line. |
 | `zz_awr_middle_europe_decisions.txt` (`establish_the_electorate_of_saxony_decision`) | MERGE. New line `sort_order = 100`. | Add the line. |
@@ -41,6 +42,10 @@ Checked, no action:
   The old script value is now `administrative_house_power_score`.
 - `zz_awr_poi_values.txt`, `zz_awr_spymaster_values.txt`, `zz_awr_interaction_triggers.txt`,
   `zz_awr_diarchy_scripted_effects.txt`: the vanilla objects did not change.
+- Fatimid crisis, other files (`awr_famine_events.txt`, `awr_famine_triggers.txt`, `awr_famine_projects.txt`,
+  `awr_fatimid_events.txt`, `awr_fatimid_effects.txt`, `window_awr_famine.gui`): no removed name; the situation and
+  great project formats did not lose a key that we use.
+- `has_building_with_flag = { flag = travel_point_of_interest_wonder / _martial }` (`awr_poi_triggers.txt`): still valid.
 - Own GUI files (`awr_story_banner.gui`, `window_awr_famine.gui`, scripted widgets): no removed type, template or function.
 - Localization: no removed vanilla key or game concept is used by AWR-own texts.
 - Province IDs that we use: no ID was given to another place. `province:2575` is still the city of Rome (see 4).
@@ -154,14 +159,19 @@ War and capture:
 - Guelph/Ghibelline events for the Pope, Mathilde and Otto in the first years.
 - Aurora's XP curve on the chase.
 
-## 9. Open decisions
+## 9. Decisions (user, 2026-11-29) - recorded only, nothing is changed yet
 
-1. Diwan: (a) merge the new version again (large: 1544 objects, German texts missing, plan B and the Caliphate
-   situation must be fitted to Nizar), (b) keep the old copy and port it to 1.21 (27 objects + renames), or
-   (c) load the original Diwan as a separate mod with a small AWR patch.
-2. Rome: is "holds Rome" the Vatican (`c_roma`), the city (`c_roma_urbs`) or both?
-3. Guelphs and Ghibellines: keep, switch off, or use for Mathilde and Otto?
-4. Gold: divide our fixed amounts by about four?
-5. Sight XP for Aurora: accept the new rule, switch it off for her until she is 16, or make it softer?
+1. **Diwan:** replace the old merged copy with the new version (merge the new Diwan again). Consequences: plan B
+   (Diwan from title history, no conversion at game start) must be applied again; the Caliphate situation must be
+   fitted to Nizar and the Fatimid crisis; German texts for the new content; `interaction_modify_vassal_window.gui`
+   full copy can go.
+2. **Rome:** both. "Holds Rome" means `c_roma` (Vatican) and `c_roma_urbs` (city). Also exclude both counties in
+   `awr_follower_triggers.txt:112`.
+3. **Guelphs and Ghibellines:** keep the vanilla situation and use it for Mathilde and Otto.
+4. **Gold:** bring our fixed amounts in line with vanilla 1.21 (about one quarter): start gold, bribe, handover
+   reward, and other literal amounts (`awr_hunted_events.txt` 8, `awr_fatimid_*` 3, `awr_famine_effects.txt` 2,
+   `awr_wars.txt` 2, `awr_naples_effects.txt` 1, `awr_maa_types.txt`).
+5. **Aurora is treated more softly than vanilla:** the sight-XP reduction is softer for her, and the adventurer gold
+   nerfs are softer for her too. The exact numbers are open.
 
-Suggested order: section 2 (small, makes the mod start clean) -> decision 1 -> hud.gui -> decisions 2 to 5.
+Order: section 2 -> Diwan merge -> hud.gui -> Rome -> gold and XP for Aurora -> Guelphs and Ghibellines for Mathilde/Otto.
