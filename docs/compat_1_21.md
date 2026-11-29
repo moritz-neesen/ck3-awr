@@ -1,101 +1,167 @@
-# Compatibility scan: CK3 1.21.0 "Florin" / Silk and Silver
+﻿# Compatibility scan: CK3 1.21.0 "Florin" / Silk and Silver
 
-Scan date: 2026-11-29. Installed game: `release/1.21.0` (files of 18 Nov, 13 files of the 20 Nov hotfix). Mod state: commit `b5fd083`, written for 1.20.1.1.
-Method: static comparison only. The mod was **not** started on 1.21 yet (the last 1.21 run had no mods enabled).
-No copy of the 1.20 vanilla files exists, so "vanilla changed" is inferred from our `zz_` copies (they are 1.20.1.1 plus our marked changes).
+Scan date: 2026-11-29 (second scan, replaces the first one).
+Method: object-by-object diff of two full game copies (`~/ck3_reference/1.20` = 1.20.1, `~/ck3_reference/1.21` = 1.21.0;
+the installed game is identical to the 1.21 copy in `common/` and `events/`). Every line below was checked in the game
+files. Patch notes were used only to find places to look.
+The new Diwan download (Workshop 3822970988, "for CK3 1.21", 326 files) was compared with our merged copy.
 
-Checks that were run (scripts in the session scratch folder, not in the repo):
-1. Every object in a `zz_` file against the same object in vanilla 1.21 (392 objects).
-2. `gui/hud.gui`, `gui/interaction_modify_vassal_window.gui` and the four event overrides against vanilla.
-3. Every identifier in `common/`, `events/`, `history/`, `gui/` of the mod against all identifiers of vanilla 1.21 (about 517,000) and against `ck3.exe` strings.
-4. Typed references: titles, characters, dynasties, houses, cultures, faiths, provinces, events, traits, modifiers, casus belli, court positions, event backgrounds, themes, perks, governments, schemes, stories, points of interest, regions, laws, on_actions, arguments of vanilla scripted effects and triggers.
-5. Localization: `$key$` references, game concepts, `replace/` keys. Graphics paths.
+Numbers: vanilla `common/` 1431 files changed, 346 added, 19 removed; `events/` 350 changed, 34 added;
+`gui/` 107 changed; `history/` 585 changed; 2114 English loc keys removed.
 
-Result of 4 and 5: **all names still exist** (no missing title, character, event, trait, culture, faith, province ID, concept or loc key). The problems are in the points below.
+Legend: **BREAK** = error or wrong behaviour in 1.21. **MERGE** = our copy of a vanilla object is out of date.
+**DESIGN** = works, but a decision is necessary. **OK** = checked, no action.
 
-## A. Breaks the mod (fix first)
+## 1. Result in short
 
-| # | What | Where in the mod | Why |
-|---|---|---|---|
-| A1 | `NGovernment.GOVERNMENT_TYPES` | `common/defines/` (Diwan) | Our list replaces the vanilla list and has no `merchant_government`. Add it (and keep `iqta_government`). |
-| A2 | Naples holder | `history/titles/awr_titles.txt` | Vanilla moved Sergios V from 1053.1.1 to **1053.4.1**. Our entry is 1053.1.2, so vanilla now wins and Sergios Valerian does not hold Naples. Use 1053.4.2 or later. |
-| A3 | `gui/hud.gui` | full-file copy | 816 lines differ. 17 `hud_maintab` textures we reference are gone, `ShouldShowBlocInHUD` is gone. Copy the 1.21 file again and insert the `awr_story_banner = {}` line (block `in_progress_systems` still exists). |
-| A4 | `gui/interaction_modify_vassal_window.gui` | full-file copy (Diwan) | 168 lines differ. Merge the Diwan block into the 1.21 file. |
-| A5 | Development is now Prosperity | `awr_famine_effects.txt` (`development_level`, `change_development_level`), `awr_famine.txt`, `iqta_themes.txt`, `zz_awr_mpo_decisions.txt`, Diwan `zz_` files, event overrides | Vanilla script no longer uses `development_level`, `change_development_level`, `development_growth_factor`, `*_development_progress_loss`, `medium_development_level`. New names: `prosperity_level`, `change_prosperity_level`, `prosperity_growth_factor`, `*_prosperity_progress_loss`, `medium_prosperity_level`. Icon `county_modifier_development_negative.dds` is now `county_modifier_prosperity_negative.dds`. |
-| A6 | County opinion is now Popular opinion | `awr_famine.txt`, Diwan tax collector, petition, faction files | `county_opinion_add` → `popular_opinion_add`; `county_opinion` → `popular_opinion`. Scale is now −4 to +4, so `-10` is far too much. |
-| A7 | Control modifiers | `awr_famine.txt`, `iqta_themes.txt`, Diwan tax collector | `monthly_county_control_growth_factor` does not exist any more. New family: `monthly_control_change*`, `monthly_control_change_when_above/below_baseline_*`. Control now moves to a baseline (−10 to +10). |
-| A8 | Taxes | `awr_famine.txt` (`tax_mult` in a county modifier) | Taxes are split by type (`urban_tax_mult`, `commerce_tax_mult`, `civic_tax_mult`, …; `domain_tax_mult`, `vassal_tax_mult`). `monthly_income` is split: `monthly_income` for characters, `monthly_tax` for provinces. Check each use. |
-| A9 | Event overrides | `events/awr_diwan_event_overrides.txt` | `petition_liege.0101/.9000/.9001` changed in vanilla (prosperity, popular opinion). `diarchy.1201` moved to `events/diarchy_events/diarchy_events.txt`; copy again with its file-local effects. |
-| A10 | Diwan government | `common/governments/iqta_government_types.txt` | Rules `city_construction_is_castle` and `city_construction_is_temple_citadel` do not exist any more. 1.21 governments have new keys (`build_queue_reserve_categories`, `holding_build_gold_cost`, `district_build_gold_cost`, `gold`, `government_uses_governor_efficiency`, `title_maa_setup`). Compare with the 1.21 `administrative_government` and `clan_government`. |
-| A11 | Diwan contract | `iqta_themes.txt` | `admin_tradeport_obligation_bonus` does not exist any more. |
+- Our own AWR code (Aurora, Nizar, Naples, Hunted, chase, chapters) has few hard breaks: all 66 titles, 12 characters,
+  13 POI types, all on_actions, GUI types and data functions that we use still exist.
+- Most breaks are in the files that we copied from Diwan 1.0.0 (written for 1.20) and in `gui/hud.gui`.
+- Diwan itself has a new, much larger version for 1.21. The decision "re-merge the new Diwan or port the old one"
+  comes first, because it decides how much of section 3 is work at all.
 
-## B. Vanilla objects we override that changed in 1.21 (re-merge)
+## 2. Breaks in AWR-own files
 
-| Our file | Object | Vanilla change to take over |
+| File | Problem (1.20 -> 1.21) | Fix |
 |---|---|---|
-| `zz_awr_laamp_decisions.txt` | `visit_local_settlement_decision` | `has_ep3_dlc_trigger` → `has_playable_adventurer_dlc_trigger` (adventurers are now base game). |
-| `zz_awr_visiting_poi_effect.txt` | `visiting_poi_effect` | New block: stewardship XP for cultures with `stewardship_gain_from_foreign_poi`. |
-| `zz_awr_mpo_decisions.txt` | `mpo_gok_world_conquest_decision` | `is_shown` reordered, development → prosperity (3 `order_by`, 2 tooltips). |
-| `zz_awr_middle_europe_decisions.txt` | Electorate of Saxony | Vanilla added `sort_order = 100`; rest is our Anno 1066 version. Low priority. |
-| Diwan: `revoke_title_interaction` | | Large vanilla change (republic rules, Guelph/Ghibelline modifiers, treasury on abandoning land). |
-| Diwan: `support_candidacy_interaction` | | `has_order_of_succession = appointment`, `scope:major_influence_option`. |
-| Diwan: `diarch_syphon_treasury_interaction` | | New `unlock_syphon_treasury_interaction` parameter, prosperity names. |
-| Diwan: `GetGovernmentIcon`, `GetGovernmentTypeIcon` | | New merchant government entries. |
-| Diwan: `convert_to_administrative_decision`, `convert_to_feudalism_from_administrative_decision` | | `decision_group_type = realm`, republic conditions, prosperity. |
-| Diwan: `petition_liege_decision` | | Prosperity and popular opinion petitions. |
-| Diwan: `nation_fracturing_faction` | | Guelph/Ghibelline and republic blocks, popular opinion. |
-| Diwan: 8 succession laws | | Merchant and adventurer government flags; clan partition laws now `always = no`, indexes +1. |
-| Diwan: `give_noble_family_title_effect` | | New `liege = $LIEGE$` argument, republic branch, county tier. |
-| Diwan: 4 tax collector obligations | | Renamed modifiers; MAA maintenance −0.05 (was −0.1). |
-| Diwan: 333 `title_holders` flavorization entries | | No vanilla change found (only our `iqta_government`). |
+| `common/defines/iqta_defines.txt` | BREAK. Vanilla `NGovernment.GOVERNMENT_TYPES` has the new entry `"merchant_government"`. Our list replaces the vanilla list and does not have it. | Add `"merchant_government"` (new Diwan also adds `"iqta_desert_government"`). |
+| `history/titles/awr_titles.txt` (`c_napoli`) | BREAK. Vanilla moved Sergios V from `1053.1.1` to `1053.4.1` (and `968.1.1` to `969.1.1`). Our entry `1053.1.2` is now earlier than vanilla, thus Sergios V is count again. | Use `1053.4.2`. |
+| `common/modifiers/awr_famine.txt` | BREAK. Removed modifier keys: `tax_mult` (lines 136, 143), `monthly_county_control_growth_factor` (133), `county_opinion_add` (138). Removed icon `county_modifier_development_negative` (127, 169). | `all_tax_mult`; `monthly_control_change_mult`; `popular_opinion_add` (scale is now -4..+4, thus use a smaller number); icon `county_modifier_prosperity_negative`. |
+| `common/scripted_effects/awr_famine_effects.txt:193` | BREAK. Effect `change_development_level` does not exist. | `change_prosperity_level`. |
+| `zz_awr_mpo_decisions.txt` (`mpo_gok_world_conquest_decision`) | MERGE. Vanilla: `order_by = development_level` -> `prosperity_level` (3x), tooltips `gok_*_lose_development_tt` -> `gok_*_lose_prosperity_tt`, trigger order changed. | Copy the 1.21 object again, then apply the `# AWR` lines. |
+| `zz_awr_laamp_decisions.txt` (`visit_local_settlement_decision`) | MERGE. `has_ep3_dlc_trigger` -> `has_playable_adventurer_dlc_trigger`. | Change one line. |
+| `zz_awr_middle_europe_decisions.txt` (`establish_the_electorate_of_saxony_decision`) | MERGE. New line `sort_order = 100`. | Add the line. |
+| `zz_awr_visiting_poi_effect.txt` (`visiting_poi_effect`) | MERGE. New vanilla block: +25 stewardship XP for cultures with `stewardship_gain_from_foreign_poi` in a foreign-culture province. | Add the block. |
+| `gui/hud.gui` (full copy) | MERGE. 810 lines changed in vanilla; our copy has 3 AWR lines. Removed names in our copy: `map_mode_1`..`map_mode_20`, `ShouldShowBlocInHUD`, `GetPlayer.GetLiege.GetDiarchy`, `county_development`. | Take the 1.21 file and apply the 3 AWR lines again. |
+| `gui/interaction_modify_vassal_window.gui` (full copy, from Diwan) | MERGE. 15 lines changed in vanilla. New Diwan does not replace this window any more (it uses `gui/00_iqta_types.gui`). | See section 3. |
 
-Unchanged in vanilla (only our lines differ): `update_diarchy_swing_with_perspective_effect`, `imprison_neutral_is_valid_showing_failures_only_triggers_trigger`, `spymaster_find_secrets_secret_discovery_chance`, the 7 POI script values, `vizierate`, `clan_tax_slot`, `change_to_administrative_effect`, `change_authority_effect`.
+Checked, no action:
+- `house.house_power_score` (`awr_chapter_triggers.txt:257, 268`): the script value was removed, but it is now a code value
+  of the house scope and vanilla uses it 45 times. `define:NHouse|POWERFUL_HOUSE_MINIMUM_POWER` is still 40.
+  The old script value is now `administrative_house_power_score`.
+- `zz_awr_poi_values.txt`, `zz_awr_spymaster_values.txt`, `zz_awr_interaction_triggers.txt`,
+  `zz_awr_diarchy_scripted_effects.txt`: the vanilla objects did not change.
+- Own GUI files (`awr_story_banner.gui`, `window_awr_famine.gui`, scripted widgets): no removed type, template or function.
+- Localization: no removed vanilla key or game concept is used by AWR-own texts.
+- Province IDs that we use: no ID was given to another place. `province:2575` is still the city of Rome (see 4).
 
-The Diwan workshop folder (3822970988) is now **empty** on this computer. We cannot compare with a 1.21 version of Diwan from here.
+## 3. Diwan
 
-## C. Map and history
+### 3.1 The old merged copy (Diwan 1.0.0 for 1.20) in 1.21
+- 27 of our `zz_awr_diwan_*` objects are copies of vanilla objects that changed (examples: `revoke_title_interaction` -26 +81,
+  `support_candidacy_interaction` -22 +35, `give_noble_family_title_effect` +38, `petition_liege_decision` -31 +31,
+  `nation_fracturing_faction` +17, all clan succession laws, events `petition_liege.0101 / .9000 / .9001`).
+- Removed names that these files use: `development_level`, `flag:development`, `flag:county_opinion`, `county_opinion`,
+  `county_opinion_add`, `development_growth_factor`, `character_capital_county_monthly_development_growth_add`,
+  `*_development_progress_loss`, `medium_development_level`, `city_construction_is_castle`,
+  `city_construction_is_temple_citadel`, `admin_tradeport_obligation_bonus`, `syphon_treasury_gold_gain_*`,
+  scripted trigger `is_governor`, script value `governor_efficiency`.
+- `history/titles/awr_diwan_titles.txt`: 32 of 75 titles changed in vanilla, but only `change_development_level` ->
+  `change_prosperity_level`. Our file has no such lines (we add only holders/governments), thus OK. Regenerate it only
+  if the generator copies vanilla lines.
 
-- **Rome is split.** `c_roma` is now the Vatican county (capital `b_vaticano`, province 2577, with Sutri, Paterno, Farfa). The city (province 2575, Ostia, Trastevere) is the new `c_roma_urbs`. The Catholic holy site stays in `c_roma`.
-  - `awr_holds_rome_trigger` (finale, "the city of Rome") tests `c_roma` = Vatican. Decide: Vatican, city, or both.
-  - Hunted distance, convent, vision exclusion use `c_roma`: still correct.
-- Removed counties: Orbetello, Tivoli, Foggia (now Capitanate). We do not use them. New duchy `d_upper_lombardy` is in region `world_europe_south_italy`.
-- Province history was restructured (districts replace building lists; `province_mapping` removed). Our `2690 = { 1066.1.1 = { holding = church_holding } }`: vanilla has no dated `holding` lines any more. Test in game; if it fails, set districts.
-- Title history now has `change_prosperity_level` lines per county.
-- Vanilla characters we patch (7060, 7757, 41706, 1740, 3096) still exist. Nizar (41706) now has vanilla stats and `education_learning_2`; our patch replaces them.
-- New 1066 bookmark "Channels of Commerce" (default with the DLC). Start date is still 1066.9.15.
+### 3.2 The new Diwan (for 1.21)
+- Size: 1544 objects that we do not have (old copy: about 500). Of our 502 Diwan objects, 90 are the same, 59 changed,
+  353 are gone (338 of them are the old title-holder flavorization, replaced by 390 new entries).
+- Structure: `zzz_` single overrides, its changes are marked `# IQTA MOD` (1336 markers). It no longer replaces whole
+  vanilla files, except `gui/window_character.gui` and `gui/window_succession_change_law.gui`.
+- New content: Caliphate situation (`iqta_caliphate_situation`, own window and map titles), Diwan council
+  (10 positions, 20 tasks), harem and concubine market, Mamluks (3490 loc lines of titles), Dawla, desert government
+  `iqta_desert_government` with 3 nomad situations, 439 domicile objects, music, a game rule, 54 modifiers.
+- Conflicts with AWR:
+  - It hooks `on_death`, `on_combat_end_winner`, `quarterly_playable_pulse` (we also do; both append, thus OK).
+  - It converts Clan realms at game start and quarterly again. We replaced this with title history (plan B). The same
+    change is necessary again.
+  - The Caliphate situation touches the Fatimids, thus Nizar's story and the Fatimid crisis. DESIGN.
+  - `gui/window_character.gui` full replacement: we do not change this window. OK.
+  - German localization does not exist for the new texts (about 5500 lines English).
 
-## D. New vanilla content that overlaps our stories
+## 4. Map and history
 
-- **Guelphs and Ghibellines situation** (`guelph_ghibelline`, northern Italy) starts in 1066 with phases In Nomine Domini, Dictatus Papae, Concordat of Worms. Starting participants include **Mathilde (7757)**, Godfrey the Bearded, Welf IV, Otto of Nordheim. This is vanilla's Investiture Controversy. It overlaps Mathilde's story and Otto's chapter IV "Investitur". Northern Italian titles now have `can_create = { gg_can_create_northern_italian_titles_trigger = yes }`.
-- **Republic and merchant governments** (`merchant_government`, patrician families, trade posts, trade leagues). Venice, Genoa, Amalfi and others change. Republic rulers cannot imprison republic characters without a reason.
-- A hegemony title replaces the old "Restore Carolingian Borders" decision (`h_carolingian`).
+- Rome is split. `c_roma` now has the capital `b_vaticano` (province 2577) and is held by the Pope.
+  New `c_roma_urbs` has `b_roma` (province 2575, Ostia, Palo) and is held by `frangipani_11` below `k_papal_state`.
+  - `title:c_roma.title_province` (convent, Hunted distance): now the Vatican. OK, that is what we want.
+  - `title:c_roma.holder.top_liege` (chapter goal, Nizar story): means the Vatican county. DESIGN: must the goal also
+    include `c_roma_urbs`?
+  - `awr_follower_triggers.txt:112` `NOT = { county = title:c_roma }`: add `c_roma_urbs`.
+  - `awr_poi_triggers.txt:19, 41` `province:2575`: still the city, but the Pope's seat is 2577.
+- `e_italy` (-173 +320), `e_byzantium` (-138 +292), `e_arabia` (+533) title trees changed (new baronies and counties).
+  All titles that we use still exist with the same de jure chain and capital, except `c_roma`.
+- `c_mainz`: liege `e_hre` -> `d_et_mainz` (Otto story: check the vassal picture).
+- Naples: two new landless merchant houses have their capital in `c_napoli`
+  (`c_merchant_starting_ben_shefatiah_capua`, `c_merchant_starting_ben_paltiel_capua`). Check them at the Takeover.
+  A house "ben Shabbetai" sits in Siracusa; our caravan master has the same name.
+- Holders in 1066 of all other titles that we use: not changed.
+- Our 5 character overrides and 1 province override: vanilla did not change these entries.
 
-## E. Balance: adventurers and gold (Aurora)
+## 5. New vanilla content that overlaps our stories (DESIGN)
 
-- Adventurers are base game now. Gold income for them was rebalanced and starting gold is much lower.
-- Camp building costs are now 15 / 30 / 45 / 60 / 75 / 90 gold per tier (our plan doc says 60 / 120 / 180: about 4 times less now). Pavilion 2/3/4: 50 / 90 / 130.
-- Contract gold values: tiny 10, minor 15, medium 20, major 30.
-- `see_how_its_done_gold_reward_value` is **2** gold per point of interest (our doc says 20). Dobroslav's gift uses this value.
-- XP values for points of interest are unchanged (25 / 50 / 100 / 300, ×1.5, ×1.3 with Been There Done That).
-- Our fixed gold amounts are now too high by a factor of about 4 to 10: Flight +75; Dobroslav bribe 50; Hunted events 25 / 30 / 40 / 60 and +40; **handover to Rome +500**; Fatimid events 200; famine 50; `awr_bribe_guard_cost_value`; war cost 200 in `awr_wars.txt`; Valerian Guard `buy_cost` 50.
-- Men-at-arms: cheaper to recruit, more expensive in peace. `awr_turkish_defectors` uses vanilla maintenance values, so it follows.
-- Apprehend war: vanilla now transfers all titles on attacker victory; defeat still imprisons the adventurer (our capture chain still works by `on_imprison`).
-- Abduct: full opinion penalties now apply (also to family and friends of the victim).
+- Situation `guelph_ghibelline` starts in history on 1059.4.13 (with the Silk and Silver DLC), phase
+  `in_nomine_domini`. It has catalysts for excommunication, antipopes, "Rome occupied" and imprison/abduct of the
+  other party. It overlaps Mathilde, Otto and Aurora's Pope.
+- Merchant and republic governments (`government_is_merchant`, `government_is_republic`). Our capture roll and
+  follower triggers do not know them. Merchants are landless with a domicile, like adventurers.
+- Adventurers are base game now: `has_ep3_dlc_trigger` -> `has_playable_adventurer_dlc_trigger` in the camp officers
+  and decisions. `is_landless_adventurer` now also needs `is_landed = no` and `has_domicile = yes`.
+  `landless_adventurer_government` lost `council = no` and got `government_uses_landless_lifestyle_perks`.
 
-## F. Still valid (checked)
+## 6. Balance for Aurora
 
-`on_domicile_moved`, `on_travel_plan_start/arrival/movement` (movement still adult-only), `add_travel_waypoint`, `players_use_planner`, `move_domicile`, `delay_travel_plan`, `start_tributary` with `tributary_settled`, `history_override_priority`, `id_override_priority`, `on_vassal_assigned/removed`, all camp officer positions and `camp_unlocks_*` parameters, all province IDs in our POI trigger (the vanilla POI tracker condition is unchanged), all counties of the chase for the light and of the India round trip.
+Experience:
+- NEW: `poi_lifestyle_experience_effect` divides the XP of a sight by 2 / 3 / 4 / 5 after 10 / 20 / 30 / 40 visited
+  sights (`var:visited_pois_lifestyle_var`, never reset). 1.20 had no such rule. The base values
+  (`travel_medium_xp` and so on, which we override in `zz_awr_poi_values.txt`) did not change.
+  The chase with scenic routes reaches 40 sights early, thus most of the route gives one fifth. DESIGN.
+- `learn_on_the_job_percentage` 20 -> 10. `inspection_success_chance_value` 100 -> 40.
 
-## G. Not checked (needs a game start)
+Gold (adventurer economy is about one quarter):
+- Camp buildings 60/120/180/240/300/360 -> 15/30/45/60/75/90. Pavilion 200/350/500 -> 50/90/130.
+- Adventurer gold rewards: minor 25 -> 15, medium 50 -> 20, major 80 -> 30, massive 120 -> 40, monumental 180 -> 60.
+  Contract gold 50/75/100 -> 15/20/25. `see_how_its_done_gold_reward_value` 20 -> 2 (our Dobroslav gift uses it).
+  `adventurers_make_local_deals_option_value`: loot / 4 -> loot / 10.
+- `purchase_land_county_cost_value` 400 -> 200. Estate 1000 -> 250. Travel option costs halved. Camp party 15 -> 10.
+- Our fixed amounts are now high: start gold 75, Dobroslav bribe 50, handover reward 500 (`awr_hunted_events.txt`).
 
-- GUI data functions in our own windows (`awr_story_banner.gui`, `window_awr_famine.gui`, Diwan types).
-- Great project, situation and subject contract formats beyond key names.
-- Everything at run time: read `error.log` after the first start with the mod on 1.21.
+Perks and traits that our follower gifts copy:
+- Far and Wide: opinion 10 -> 5. Travel Companion: 15 -> 10. Local Inspection: settled rulers get typed tax
+  (`mining_tax_mult`) in place of `domain_tax_mult`. `lifestyle_hunter` same-trait opinion 10 -> 5.
+  `lifestyle_blademaster` popular opinion +2/+3/+5 -> +1/+1/+3. `wanderer_destination_prestige_value` 50, new: 25 for merchants.
 
-## Suggested order
+War and capture:
+- `ep3_laamp_apprehend_adventurer_cb` now uses the generic `on_victory/on_defeat_aggressive_war_effect`. Defeat still
+  imprisons the adventurer (`rightfully_imprison_character_less_verbose_effect`) and takes gold and artifacts.
+  Our `on_imprison` hook still fits.
+- Men-at-arms have a new field `control_value` (cultural types: 4). Our three types work without it.
+- `abduct` scheme: not changed. `murder`: small change.
 
-1. A1, A2, A3 (game starts, Naples correct, HUD works).
-2. A5–A8 in our own files (famine), B rows for Aurora (`visit_local_settlement_decision`, `visiting_poi_effect`, GoK decision).
-3. Start the game, read `error.log`.
-4. Diwan re-merge (A4, A9–A11, B) – the largest part.
-5. Decisions: Rome trigger (C), gold rescale (E), Guelph/Ghibelline overlap (D).
+## 7. Renames to remember
+
+| 1.20 | 1.21 |
+|---|---|
+| `development_level`, `change_development_level`, `*_development_*` values | `prosperity_level`, `change_prosperity_level`, `change_prosperity_progress` |
+| `county_opinion`, `county_opinion_add` | `popular_opinion`, `popular_opinion_add` (range -4..+4) |
+| `monthly_county_control_growth_*`, `..._decline_*` | `monthly_control_change`, `monthly_control_change_mult`, `control_baseline_add` |
+| `tax_mult` | `all_tax_mult` and typed: `agricultural_`, `urban_`, `commerce_`, `maritime_`, `mining_`, `religious_`, ... `_tax_mult` |
+| `every_special_building_province` | `every_special_district_province` |
+| script value `house_power_score` | code value `house.house_power_score`; script value `administrative_house_power_score` |
+| `has_ep3_dlc_trigger` (adventurer content) | `has_playable_adventurer_dlc_trigger` |
+
+## 8. Not checked (needs a game start)
+
+- `error.log` and `database_conflicts.log` after the fixes of section 2.
+- Naples Takeover with the two merchant houses in the county.
+- Does an adventurer have a council now (`council = no` was removed)? Effect on Irene and the camp cleanup.
+- Guelph/Ghibelline events for the Pope, Mathilde and Otto in the first years.
+- Aurora's XP curve on the chase.
+
+## 9. Open decisions
+
+1. Diwan: (a) merge the new version again (large: 1544 objects, German texts missing, plan B and the Caliphate
+   situation must be fitted to Nizar), (b) keep the old copy and port it to 1.21 (27 objects + renames), or
+   (c) load the original Diwan as a separate mod with a small AWR patch.
+2. Rome: is "holds Rome" the Vatican (`c_roma`), the city (`c_roma_urbs`) or both?
+3. Guelphs and Ghibellines: keep, switch off, or use for Mathilde and Otto?
+4. Gold: divide our fixed amounts by about four?
+5. Sight XP for Aurora: accept the new rule, switch it off for her until she is 16, or make it softer?
+
+Suggested order: section 2 (small, makes the mod start clean) -> decision 1 -> hud.gui -> decisions 2 to 5.
