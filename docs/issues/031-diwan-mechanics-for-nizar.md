@@ -1,6 +1,6 @@
 ﻿# 031 - Evaluate the new Diwan mechanics for the Nizar story
 
-- Status: open
+- Status: dropped (merged into 009, 2026-11-29)
 - Type: design
 - Priority: 4 (1 = first)
 - Depends on: 009, 020
