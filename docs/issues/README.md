@@ -44,8 +44,9 @@ Suggested order: 001-004 (breaks) -> 005, 006 (merges) -> 007, 008 (Diwan) -> 01
 | [022](022-fatimid-crisis-test.md) | Fatimid crisis: test in game and close the open points | test | 3 | 003, 004, 019 | open |
 | [023](023-aurora-chase-after-india.md) | Aurora: continue the chase after India | design | 4 | - | open |
 | [024](024-aurora-playtest-chase-india.md) | Aurora: test the chase, India, kidnap and convent in game | test | 3 | 019 | open |
-| [025](025-norbert-story.md) | Norbert: story is to be defined | design | 4 | - | open |
+| [025](025-norbert-story.md) | Norbert (Lukas): build the story (chapters, visions, story cycle) | work | 3 | 011, 016, 018 | open |
 | [026](026-aurora-plan-doc-sync.md) | Aurora: bring the plan documents up to date | work | 4 | - | open |
 | [027](027-chapter-system-open-tests.md) | Chapter system: two open test points | test | 4 | 019 | open |
 | [028](028-research-docs-recheck-1-21.md) | Recheck the research documents against 1.21 | work | 4 | 014 | open |
 | [029](029-repo-housekeeping.md) | Repository housekeeping: stale git files and the to-delete folder | work | 4 | - | open |
+| [030](030-scenario-doc-open-steps.md) | Scenario document: open steps 9 to 12 and its check list | work | 4 | 019, 025 | open |
