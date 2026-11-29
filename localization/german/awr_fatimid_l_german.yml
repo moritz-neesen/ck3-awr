@@ -78,7 +78,7 @@
  awr_famine_recovery:0 "Linderung"
  awr_famine_recovery_desc:0 "Mit Geld für Korn, Deiche und Armenküchen kann die Not gelindert werden. Ohne Hilfe dauert sie bis 1072."
  AWR_FAMINE_IMPACT_EFFECTS_HEADER:0 "In der Hungersnot:"
- AWR_FAMINE_IMPACT_EFFECTS:0 "$BULLET$#weak Ereignisse mit #N Entwicklungsverlust#! in Ägypten#!\n$BULLET$#weak [courtiers|E] können #N unterernährt#! werden#!\n$BULLET$#weak Der Kalif kann die Folgen mit seiner [treasury|E] dämpfen – doch auch seine Truppen wollen bezahlt werden#!"
+ AWR_FAMINE_IMPACT_EFFECTS:0 "$BULLET$#weak Ereignisse mit #N Wohlstandsverlust#! in Ägypten#!\n$BULLET$#weak [courtiers|E] können #N unterernährt#! werden#!\n$BULLET$#weak Der Kalif kann die Folgen mit seiner [treasury|E] dämpfen – doch auch seine Truppen wollen bezahlt werden#!"
  awr_famine_warning_description:0 "Der Nil steigt nicht hoch genug."
  awr_famine_impact_description:0 "Eine Hungersnot verwüstet Ägypten!"
  awr_famine_recovery_description:0 "Das Schlimmste ist überstanden. Jetzt kann die Not mit Geld gelindert werden."

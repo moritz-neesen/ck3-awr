@@ -146,7 +146,7 @@ War and capture:
 | 1.20 | 1.21 |
 |---|---|
 | `development_level`, `change_development_level`, `*_development_*` values | `prosperity_level`, `change_prosperity_level`, `change_prosperity_progress` |
-| `county_opinion`, `county_opinion_add` | `popular_opinion`, `popular_opinion_add` (range -4..+4) |
+| `county_opinion`, `county_opinion_add` | `popular_opinion`, `popular_opinion_add` (range -100..100, shown as 9 levels) |
 | `monthly_county_control_growth_*`, `..._decline_*` | `monthly_control_change`, `monthly_control_change_mult`, `control_baseline_add` |
 | `tax_mult` | `all_tax_mult` and typed: `agricultural_`, `urban_`, `commerce_`, `maritime_`, `mining_`, `religious_`, ... `_tax_mult` |
 | `every_special_building_province` | `every_special_district_province` |

@@ -1,6 +1,6 @@
 ﻿# 002 - Naples: Sergios Valerian loses the county to vanilla Sergios V
 
-- Status: open
+- Status: done (not tested in game)
 - Type: break
 - Priority: 1 (1 = first)
 - Depends on: -
@@ -16,3 +16,7 @@ Change our date to `1053.4.2` and update the comment in the file.
 
 ## Done when
 `awr_sergios` holds `c_napoli` at game start.
+
+## Done (2026-11-29)
+`history/titles/awr_titles.txt`: date `1053.1.2` -> `1053.4.2` (one day after the vanilla 1.21 entry), comments updated.
+Not yet tested in game (issue 019).

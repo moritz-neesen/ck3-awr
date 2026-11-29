@@ -78,7 +78,7 @@
  awr_famine_recovery:0 "Relief"
  awr_famine_recovery_desc:0 "Money for grain, dykes and soup kitchens can relieve the hardship. Without help, it lasts until 1072."
  AWR_FAMINE_IMPACT_EFFECTS_HEADER:0 "During the famine:"
- AWR_FAMINE_IMPACT_EFFECTS:0 "$BULLET$#weak Events with #N development loss#! in Egypt#!\n$BULLET$#weak [courtiers|E] may become #N malnourished#!#!\n$BULLET$#weak The Caliph can dampen the effects with his [treasury|E] – but his troops want to be paid as well#!"
+ AWR_FAMINE_IMPACT_EFFECTS:0 "$BULLET$#weak Events with #N prosperity loss#! in Egypt#!\n$BULLET$#weak [courtiers|E] may become #N malnourished#!#!\n$BULLET$#weak The Caliph can dampen the effects with his [treasury|E] – but his troops want to be paid as well#!"
  awr_famine_warning_description:0 "The Nile does not rise high enough."
  awr_famine_impact_description:0 "A famine is devastating Egypt!"
  awr_famine_recovery_description:0 "The worst is over. Now the hardship can be relieved with money."

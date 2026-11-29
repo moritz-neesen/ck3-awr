@@ -1,12 +1,12 @@
 ﻿# Alle Wege führen nach Rom – Änderungen an Vanilla-Titelhistorie
 # Nur zusätzliche Datumseinträge, keine Kopie der Vanilla-Datei (history/titles/k_sicily.txt).
-# Im Test prüfen: error.log, und ob Entwicklung (20) und Lehnsherr (keiner) von Neapel erhalten bleiben.
+# Im Test prüfen: error.log, und ob Wohlstand (20) und Lehnsherr (keiner) von Neapel erhalten bleiben.
 
 c_napoli = {
-	# Vanilla: 1053.1.1 holder = 20498 (Sergios V.). Bei uns herrscht seit 1053 Sergios Valerian.
+	# Vanilla (1.21): 1053.4.1 holder = 20498 (Sergios V.; in 1.20: 1053.1.1). Bei uns herrscht seit 1053 Sergios Valerian.
 	# Ein Tag später als Vanilla: Gleiche Daten werden zusammengeführt, und k_sicily.txt lädt nach
 	# dieser Datei, gewinnt also bei gleichem Datum (Test 18.10.: Sergios V. blieb Graf).
-	1053.1.2 = {
+	1053.4.2 = { # AWR: an Vanilla 1.21 angepasst (vorher 1053.1.2)
 		holder = awr_sergios
 	}
 }

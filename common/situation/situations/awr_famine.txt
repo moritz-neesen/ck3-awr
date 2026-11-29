@@ -124,25 +124,25 @@ awr_famine = {
 			map_province_effect_intensity = 1.0
 			modifier_sets = {
 				awr_famine_hardship_effects = {
-					icon = "gfx/interface/icons/modifiers/county_modifier_development_negative.dds"
+					icon = "gfx/interface/icons/modifiers/county_modifier_prosperity_negative.dds"
 					affected_ruler = {
 						character_modifier = {
 							monthly_income_mult = -0.25
 							levy_size = -0.25
 							vassal_opinion = -10
-							monthly_county_control_growth_factor = -0.25
+							monthly_control_change_when_below_baseline_mult = -0.25
 						}
 						county_modifier = {
-							tax_mult = -0.2
-							development_growth_factor = -0.25
-							county_opinion_add = -10
+							all_tax_mult = -0.2
+							prosperity_growth_factor = -0.25
+							popular_opinion_add = -10
 						}
 					}
 					affected_vassal = {
 						county_modifier = {
-							tax_mult = -0.2
-							development_growth_factor = -0.25
-							county_opinion_add = -10
+							all_tax_mult = -0.2
+							prosperity_growth_factor = -0.25
+							popular_opinion_add = -10
 						}
 					}
 				}
@@ -166,25 +166,25 @@ awr_famine = {
 			}
 			modifier_sets = {
 				awr_famine_hardship_effects = {
-					icon = "gfx/interface/icons/modifiers/county_modifier_development_negative.dds"
+					icon = "gfx/interface/icons/modifiers/county_modifier_prosperity_negative.dds"
 					affected_ruler = {
 						character_modifier = {
 							monthly_income_mult = -0.25
 							levy_size = -0.25
 							vassal_opinion = -10
-							monthly_county_control_growth_factor = -0.25
+							monthly_control_change_when_below_baseline_mult = -0.25
 						}
 						county_modifier = {
-							tax_mult = -0.2
-							development_growth_factor = -0.25
-							county_opinion_add = -10
+							all_tax_mult = -0.2
+							prosperity_growth_factor = -0.25
+							popular_opinion_add = -10
 						}
 					}
 					affected_vassal = {
 						county_modifier = {
-							tax_mult = -0.2
-							development_growth_factor = -0.25
-							county_opinion_add = -10
+							all_tax_mult = -0.2
+							prosperity_growth_factor = -0.25
+							popular_opinion_add = -10
 						}
 					}
 				}

@@ -12,10 +12,10 @@ Rules:
 
 | No. | Title | Type | Prio | Depends on | Status |
 |---|---|---|---|---|---|
-| [001](001-defines-merchant-government.md) | Add `merchant_government` to our GOVERNMENT_TYPES define | break | 1 | - | open |
-| [002](002-naples-holder-date.md) | Naples: Sergios Valerian loses the county to vanilla Sergios V | break | 1 | - | open |
-| [003](003-famine-situation-modifiers.md) | Fatimid crisis: famine situation uses removed modifier keys | break | 1 | - | open |
-| [004](004-famine-effects-prosperity.md) | Fatimid crisis: famine effects use development | break | 1 | - | open |
+| [001](001-defines-merchant-government.md) | Add `merchant_government` to our GOVERNMENT_TYPES define | break | 1 | - | done |
+| [002](002-naples-holder-date.md) | Naples: Sergios Valerian loses the county to vanilla Sergios V | break | 1 | - | done |
+| [003](003-famine-situation-modifiers.md) | Fatimid crisis: famine situation uses removed modifier keys | break | 1 | - | done |
+| [004](004-famine-effects-prosperity.md) | Fatimid crisis: famine effects use development | break | 1 | - | done |
 | [005](005-remerge-small-overrides.md) | Merge four small `zz_awr_*` overrides with vanilla 1.21 | merge | 2 | - | open |
 | [006](006-hud-gui-remerge.md) | Merge `gui/hud.gui` with vanilla 1.21 | merge | 2 | - | open |
 | [007](007-diwan-merge-new-version.md) | Diwan: replace the old merged copy with the new version | decision: done / work: open | 2 | - | open |

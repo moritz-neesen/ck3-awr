@@ -1,6 +1,6 @@
 ﻿# 003 - Fatimid crisis: famine situation uses removed modifier keys
 
-- Status: open
+- Status: done (not tested in game)
 - Type: break
 - Priority: 1 (1 = first)
 - Depends on: -
@@ -23,3 +23,19 @@ modifier (`tgp_natural_disaster`) for the usual size before we set the number.
 
 ## Done when
 No "unknown modifier" line for `awr_famine` in `error.log`; the famine modifiers show in the county tooltip.
+
+## Done (2026-11-29)
+Replacements follow the pattern of vanilla 1.21 for the same old keys (checked in the modifier diffs, for example
+`tour_dragged_prisoners_through_holding_modifier`, `syphon_treasury_massive_sum_modifier`, `hold_court_free_labor`):
+
+| Old | New |
+|---|---|
+| `tax_mult = -0.2` | `all_tax_mult = -0.2` |
+| `development_growth_factor = -0.25` | `prosperity_growth_factor = -0.25` |
+| `county_opinion_add = -10` | `popular_opinion_add = -10` |
+| `monthly_county_control_growth_factor = -0.25` (character modifier) | `monthly_control_change_when_below_baseline_mult = -0.25` (as in `pam_christian_situation.txt`, character modifier) |
+| icon `county_modifier_development_negative.dds` | `county_modifier_prosperity_negative.dds` (as in `tgp_natural_disaster.txt`) |
+
+Correction of the open point: popular opinion is not -4..+4. `POPULAR_OPINION_MIN/MAX` = -100/100; the -4..+4 are the
+9 display levels (`POPULAR_OPINION_THRESHOLDS`). Vanilla uses `popular_opinion_add = -10` 105 times, thus -10 stays.
+Not yet tested in game (issue 019, 022).

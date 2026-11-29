@@ -22,6 +22,7 @@ NGovernment = {
 		"meritocratic_government"
 		"steppe_admin_government"
 		"ecclesiastical_government"
+		"merchant_government" # AWR: neu in Vanilla 1.21
 		"iqta_government"
 	}
 }

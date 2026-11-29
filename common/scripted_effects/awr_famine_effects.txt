@@ -156,7 +156,7 @@ awr_famine_trigger_revolt_effect = {
 	}
 }
 
-# Scope: Kalif (Event-Root). Sucht eine Grafschaft im Notgebiet, bevorzugt in seinem Reich, mit Entwicklung > 0.
+# Scope: Kalif (Event-Root). Sucht eine Grafschaft im Notgebiet, bevorzugt in seinem Reich, mit Wohlstand > 0.
 awr_famine_pick_county_effect = {
 	global_var:awr_famine_situation ?= {
 		situation_sub_region:disaster_area = {
@@ -164,11 +164,11 @@ awr_famine_pick_county_effect = {
 				limit = {
 					target_is_de_jure_liege_or_above = title:k_egypt
 					holder.top_liege ?= root
-					development_level > 0
+					prosperity_level > 0
 				}
 				alternative_limit = {
 					target_is_de_jure_liege_or_above = title:k_egypt
-					development_level > 0
+					prosperity_level > 0
 				}
 				save_scope_as = awr_famine_county
 			}
@@ -187,10 +187,10 @@ awr_famine_pay_effect = {
 	}
 }
 
-# Hungersnot-Folgen in scope:awr_famine_county. $DEV$ = Entwicklungsverlust, $CHANCE$ = Chance (%) auf Unterernährung
+# Hungersnot-Folgen in scope:awr_famine_county. $DEV$ = Wohlstandsverlust, $CHANCE$ = Chance (%) auf Unterernährung
 awr_famine_damage_effect = {
 	scope:awr_famine_county ?= {
-		change_development_level = -$DEV$
+		change_prosperity_level = -$DEV$
 		random = {
 			chance = $CHANCE$
 			holder = {
