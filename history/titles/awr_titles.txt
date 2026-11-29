@@ -10,3 +10,11 @@ c_napoli = {
 		holder = awr_sergios
 	}
 }
+
+d_napoli = {
+	# Neu in Vanilla 1.21 (history/titles/00_other_titles.txt): 1053.4.1 holder = 20498 (Sergios V.).
+	# Bei uns ist Sergios Valerian auch Herzog von Neapel (Entscheidung 2026-11-29); ein Tag nach Vanilla.
+	1053.4.2 = {
+		holder = awr_sergios
+	}
+}

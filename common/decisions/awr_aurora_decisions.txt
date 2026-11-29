@@ -84,11 +84,13 @@ awr_flee_convent_decision = {
 
 	effect = {
 		random_list = {
-			awr_convent_escape_chance_value = {
+			0 = { # Gewicht aus Skriptwert (Muster: Vanilla harm_events.txt)
+				modifier = { add = awr_convent_escape_chance_value }
 				desc = awr_flee_convent_success.desc
 				trigger_event = awr_hunted.33
 			}
-			awr_convent_escape_fail_value = {
+			0 = {
+				modifier = { add = awr_convent_escape_fail_value }
 				desc = awr_flee_convent_fail.desc
 				trigger_event = awr_hunted.34
 			}

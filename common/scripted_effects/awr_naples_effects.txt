@@ -114,6 +114,16 @@ awr_naples_takeover_effect = {
 				change = scope:awr_change
 			}
 		}
+		# Herzogtum Neapel (neu in 1.21) geht mit
+		if = {
+			limit = { has_title = title:d_napoli }
+			title:d_napoli = {
+				change_title_holder = {
+					holder = scope:awr_legate
+					change = scope:awr_change
+				}
+			}
+		}
 		if = {
 			limit = { exists = scope:awr_pope }
 			scope:awr_legate = {
@@ -169,6 +179,7 @@ awr_naples_takeover_effect = {
 		set_variable = { name = adventurer_creation_reason value = flag:deposition }
 	}
 	add_pressed_claim = title:c_napoli
+	add_pressed_claim = title:d_napoli # Herzogtum Neapel (neu in 1.21)
 	add_character_flag = awr_vermaechtnis_done
 	if = {
 		limit = { NOT = { any_owned_story = { story_type = awr_story_aurora } } }
