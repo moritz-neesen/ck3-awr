@@ -1,6 +1,6 @@
 ﻿# 006 - Merge `gui/hud.gui` with vanilla 1.21
 
-- Status: open
+- Status: done (not tested in game)
 - Type: merge
 - Priority: 2 (1 = first)
 - Depends on: -
@@ -16,3 +16,9 @@ Take the 1.21 file and apply the AWR lines (story banner) again.
 
 ## Done when
 The HUD shows the 1.21 map modes and trade elements, and the AWR story banner.
+
+## Done (2026-11-29)
+Three-way merge of the whole file, no conflict. `gui/hud.gui` is now vanilla 1.21.0 + our 5 header lines + the
+3 lines of `awr_story_banner` (still the first element of `in_progress_systems`); 8 diff lines against vanilla 1.21.
+Correction: `GetPlayer.GetLiege.GetDiarchy` is not removed; vanilla 1.21 still uses it (false hit of the token scan).
+Not yet tested in game (issue 019).

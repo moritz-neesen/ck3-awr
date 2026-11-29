@@ -1,5 +1,5 @@
 ﻿# Alle Wege führen nach Rom – Override von visit_local_settlement_decision
-# Kopie aus game/common/decisions/dlc_decisions/ep_3/06_ep3_laamp_decisions.txt (CK3 1.20.1.1),
+# Kopie aus game/common/decisions/dlc_decisions/ep_3/06_ep3_laamp_decisions.txt (CK3 1.21.0, neu abgeglichen 2026-11-29),
 # gleicher Unterordner wie Vanilla, damit die Datei nach Vanilla lädt.
 # Änderungen (mit "AWR" markiert):
 #   1. is_valid: Aurora darf ab 12 statt ab 16
@@ -16,9 +16,9 @@ visit_local_settlement_decision = {
 	#The cooldown is set separately, if you only entered and left you shouldn't get punished for it
 
 	is_shown = {
-		has_government = landless_adventurer_government
 		#DLC check.
-		has_ep3_dlc_trigger = yes
+		has_playable_adventurer_dlc_trigger = yes
+		has_government = landless_adventurer_government
 	}
 
 	is_valid_showing_failures_only = {

@@ -1,5 +1,5 @@
 ﻿# Alle Wege führen nach Rom – Override von mpo_gok_world_conquest_decision ("Reform the Great Khaganate")
-# Quelle: game/common/decisions/dlc_decisions/mpo/mpo_decisions.txt, Zeilen 4247–4612 (Version 1.20.1.1)
+# Quelle: game/common/decisions/dlc_decisions/mpo/mpo_decisions.txt, ab Zeile 4396 (Version 1.21.0; neu abgeglichen 2026-11-29)
 # Einzige Änderung: Zeile mit "AWR" im effect (globale Variable awr_gok_reformed = wer reformiert hat).
 # LIOS-Override per Dateiname zz_ (siehe docs/override_rules.md). Nach jedem Patch mit Vanilla vergleichen!
 
@@ -23,13 +23,13 @@ mpo_gok_world_conquest_decision = {
 	sort_order = 300
 
 	is_shown = {
+		exists = global_var:first_gok.dynasty
+		exists = global_var:greatest_of_khans_title
+		has_mpo_dlc_trigger = yes
 		any_owned_story = {
 			story_type = story_greatest_of_khans
 		}
 		is_playable_character = yes
-		has_mpo_dlc_trigger = yes
-		exists = global_var:greatest_of_khans_title
-		exists = global_var:first_gok.dynasty
 	}
 
 	is_valid = {
@@ -215,8 +215,8 @@ mpo_gok_world_conquest_decision = {
 		}
 		custom_tooltip = gok_super_nomad_dread_and_gold_tt
 		custom_tooltip = gok_counties_become_nomad_counties_tt
-		custom_tooltip = gok_new_nomad_counties_lose_development_tt
-		custom_tooltip = gok_other_counties_lose_development_tt
+		custom_tooltip = gok_new_nomad_counties_lose_prosperity_tt
+		custom_tooltip = gok_other_counties_lose_prosperity_tt
 		custom_tooltip = gok_non_nomads_become_nomad_tt
 		custom_tooltip = gok_city_state_creation
 
@@ -239,7 +239,7 @@ mpo_gok_world_conquest_decision = {
 				}
 			}
 			ordered_realm_county = {
-				order_by = development_level
+				order_by = prosperity_level
 				limit = {
 					culture = {
 						has_cultural_era_or_later = culture_era_early_medieval
@@ -265,7 +265,7 @@ mpo_gok_world_conquest_decision = {
 				}
 			}
 			ordered_realm_county = {
-				order_by = development_level
+				order_by = prosperity_level
 				limit = {
 					trigger_if = {
 						limit = {
@@ -300,7 +300,7 @@ mpo_gok_world_conquest_decision = {
 				}
 			}
 			ordered_realm_county = {
-				order_by = development_level
+				order_by = prosperity_level
 				limit = {
 					culture = {
 						trigger_if = {

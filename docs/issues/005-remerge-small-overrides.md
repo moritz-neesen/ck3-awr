@@ -1,6 +1,6 @@
 ﻿# 005 - Merge four small `zz_awr_*` overrides with vanilla 1.21
 
-- Status: open
+- Status: done (not tested in game)
 - Type: merge
 - Priority: 2 (1 = first)
 - Depends on: -
@@ -17,3 +17,15 @@ Method: copy the 1.21 object, then apply the lines marked `# AWR` again (`docs/o
 
 Not changed in vanilla, no action: `zz_awr_poi_values.txt`, `zz_awr_spymaster_values.txt`,
 `zz_awr_interaction_triggers.txt`, `zz_awr_diarchy_scripted_effects.txt`.
+
+## Done (2026-11-29)
+Method: three-way merge per object (`git merge-file`: base = vanilla 1.20.1 object, ours = our copy, theirs = vanilla
+1.21.0 object). All four merged without conflict. Checked: each merged object differs from vanilla 1.21 only by our
+own lines.
+- `mpo_gok_world_conquest_decision`: 1.21 object + `# AWR` block (`awr_gok_reformed`). Takes the prosperity
+  `order_by` and the new tooltip keys from vanilla.
+- `visit_local_settlement_decision`: 1.21 object (`has_playable_adventurer_dlc_trigger`) + the two AWR changes
+  (Aurora from age 12; follower event before the main square).
+- `establish_the_electorate_of_saxony_decision`: Anno 1066 version + `sort_order = 100`.
+- `visiting_poi_effect`: 1.21 object (new stewardship block) + the two AWR calls.
+File headers now name 1.21.0. Not yet tested in game (issue 019).

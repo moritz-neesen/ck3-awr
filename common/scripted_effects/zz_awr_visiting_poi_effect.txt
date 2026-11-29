@@ -1,5 +1,5 @@
 ﻿# Alle Wege führen nach Rom – Override von visiting_poi_effect
-# Kopie aus game/common/scripted_effects/00_wanderer_lifestyle_effects.txt (CK3 1.20.1.1).
+# Kopie aus game/common/scripted_effects/00_wanderer_lifestyle_effects.txt (CK3 1.21.0, neu abgeglichen 2026-11-29).
 # Änderungen (mit "AWR" markiert): die ersten Zeilen rufen awr_poi_count_effect und awr_aurora_poi_visit_effect auf.
 # visiting_poi_effect wird von den on_visit-Blöcken von 19 der 20 POI-Typen aufgerufen
 # (common/travel/point_of_interest_types/), also beim ersten Besuch eines POI.
@@ -81,6 +81,14 @@ visiting_poi_effect = {
 		add_piety = minor_piety_gain
 		add_learning_lifestyle_xp = 25
 		change_spiritual_fulfillment = minor_spiritual_fulfillment_value
+	}
+
+	if = {
+		limit = {
+			culture = { has_cultural_parameter = stewardship_gain_from_foreign_poi }
+			NOT = { culture = scope:province.culture }
+		}
+		add_stewardship_lifestyle_xp = 25
 	}
 
 	megaliths_building_poi_double_experience_effect = yes
