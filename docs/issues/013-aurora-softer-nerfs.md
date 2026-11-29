@@ -1,6 +1,6 @@
 ﻿# 013 - Aurora: softer sight-XP rule and softer gold nerfs
 
-- Status: open
+- Status: done (not tested in game)
 - Type: design
 - Priority: 3 (1 = first)
 - Depends on: 012
@@ -31,3 +31,11 @@ of one quarter); start gold and bribe stay in proportion.
 
 ## Done when
 Numbers are decided and noted here; then implement and test the XP curve on the chase.
+
+## Done (2026-11-29)
+Decision of the user: combine "double thresholds" and "softer divisors"; once Aurora is landed, the vanilla rule
+applies. Gold: see issue 012 (softer column).
+New override `common/scripted_effects/zz_awr_travel_effects.txt` (full copy of the 1.21 `poi_lifestyle_experience_effect`):
+for `character:awr_aurora` with `is_landed = no`: XP / 1.5 / 2 / 2.5 / 3 after 20 / 40 / 60 / 80 visited sights; else the
+vanilla rule (/ 2 / 3 / 4 / 5 after 10 / 20 / 30 / 40). The counter `visited_pois_lifestyle_var` runs on unchanged, so
+after she gets land the vanilla step for her real count applies at once. Listed in `docs/override_rules.md`.

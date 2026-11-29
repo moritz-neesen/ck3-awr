@@ -24,11 +24,11 @@ Rules:
 | [010](010-diwan-german-texts.md) | Diwan: German texts for the new version | work | 4 | 007 | open |
 | [011](011-rome-split-both-counties.md) | Rome is split: treat `c_roma` and `c_roma_urbs` as Rome | work | 2 | - | done |
 | [012](012-gold-in-line-with-vanilla.md) | Bring our fixed gold amounts in line with vanilla 1.21 | work | 3 | - | done |
-| [013](013-aurora-softer-nerfs.md) | Aurora: softer sight-XP rule and softer gold nerfs | design | 3 | 012 | open |
+| [013](013-aurora-softer-nerfs.md) | Aurora: softer sight-XP rule and softer gold nerfs | design | 3 | 012 | done |
 | [014](014-guelphs-ghibellines-mathilde-otto.md) | Use the Guelph and Ghibelline situation for Mathilde and Otto | design | 4 | - | open |
 | [015](015-naples-merchant-houses.md) | Test the Naples Takeover with the new merchant houses | test | 3 | 002 | done |
 | [016](016-adventurer-and-merchant-rules.md) | Adventurer rule changes and merchant governments in our triggers | work | 3 | - | done |
-| [017](017-follower-gifts-vs-perks.md) | Follower gifts copy perk values that changed | design | 4 | 013 | open |
+| [017](017-follower-gifts-vs-perks.md) | Follower gifts copy perk values that changed | design | 4 | 013 | done |
 | [018](018-mainz-liege-otto.md) | `c_mainz`: liege changed from `e_hre` to `d_et_mainz` | test | 4 | - | done |
 | [019](019-game-start-verification.md) | Game start check on 1.21 after the fixes | test | 2 | 001, 002, 003, 004, 005, 006, 007, 008 | done |
 

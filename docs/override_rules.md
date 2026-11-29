@@ -195,6 +195,7 @@ A copy that is not updated keeps the old vanilla behaviour without any error.
 | File | Vanilla object | Method | Verified |
 |---|---|---|---|
 | `common/decisions/dlc_decisions/ep_3/zz_awr_laamp_decisions.txt` | `visit_local_settlement_decision` | LIOS, full copy, `# AWR` markers | yes, `database_conflicts.log` |
+| `common/scripted_effects/zz_awr_travel_effects.txt` | `poi_lifestyle_experience_effect` | LIOS, full copy (1.21.0); AWR branch first: softer sight-XP rule for the landless Aurora (issue 013) |
 | `common/scripted_effects/zz_awr_visiting_poi_effect.txt` | `visiting_poi_effect` | LIOS, full copy, first lines call `awr_poi_count_effect` and `awr_aurora_poi_visit_effect` (Aurora's followers, gifts, visions) | yes, `database_conflicts.log` (first line); second line not yet tested |
 | `common/script_values/zz_awr_poi_values.txt` | `travel_miniscule_lifestyle_xp`, `travel_minor_lifestyle_xp`, `travel_medium_xp`, `travel_major_xp`, `been_there_done_that_check_multiplier_value`, `point_of_interest_piety_value`, `point_of_interest_minor_piety_value` | LIOS, full copies; `has_perk = been_there_done_that_perk` also true with the flag `awr_perk_been_there` (Aurora's Scholar) | no, test needed |
 | `common/decisions/dlc_decisions/mpo/zz_awr_mpo_decisions.txt` | `mpo_gok_world_conquest_decision` ("Reform the Great Khaganate") | LIOS, full copy, one `# AWR` line sets `global_var:awr_gok_reformed` | no, test needed |

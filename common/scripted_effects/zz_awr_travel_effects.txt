@@ -1,0 +1,121 @@
+﻿# Alle Wege führen nach Rom – Override von poi_lifestyle_experience_effect
+# Kopie aus game/common/scripted_effects/00_travel_effects.txt (CK3 1.21.0). LIOS-Override per Dateiname zz_.
+# Änderung (mit "AWR" markiert): sanftere Regel für die landlose Aurora vor der Vanilla-Regel (Issue 013).
+# Der Zähler visited_pois_lifestyle_var läuft unverändert weiter. Nach jedem Patch mit Vanilla vergleichen!
+
+poi_lifestyle_experience_effect = {
+	# AWR: sanftere Regel für Aurora, solange sie landlos ist (Issue 013, Entscheidung 2026-11-29):
+	# doppelte Schwellen (20/40/60/80 statt 10/20/30/40) und kleinere Teiler (1,5/2/2,5/3 statt 2/3/4/5).
+	# Sobald sie Land hat, gilt die Vanilla-Regel (else_if unten).
+	if = {
+		limit = {
+			character:awr_aurora ?= this
+			is_landed = no
+		}
+		if = {
+			limit = {
+				has_variable = visited_pois_lifestyle_var
+				var:visited_pois_lifestyle_var >= 80
+			}
+			add_$LIFESTYLE$_lifestyle_xp = {
+				value = $VALUE$
+				divide = 3
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = visited_pois_lifestyle_var
+				var:visited_pois_lifestyle_var >= 60
+			}
+			add_$LIFESTYLE$_lifestyle_xp = {
+				value = $VALUE$
+				divide = 2.5
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = visited_pois_lifestyle_var
+				var:visited_pois_lifestyle_var >= 40
+			}
+			add_$LIFESTYLE$_lifestyle_xp = {
+				value = $VALUE$
+				divide = 2
+			}
+		}
+		else_if = {
+			limit = {
+				has_variable = visited_pois_lifestyle_var
+				var:visited_pois_lifestyle_var >= 20
+			}
+			add_$LIFESTYLE$_lifestyle_xp = {
+				value = $VALUE$
+				divide = 1.5
+			}
+		}
+		else = {
+			add_$LIFESTYLE$_lifestyle_xp = {
+				value = $VALUE$
+			}
+		}
+	}
+	else_if = { # AWR: war "if" (Vanilla-Regel unverändert)
+		limit = {
+			has_variable = visited_pois_lifestyle_var
+			var:visited_pois_lifestyle_var >= 40
+		}
+		add_$LIFESTYLE$_lifestyle_xp = {
+			value = $VALUE$
+			divide = 5
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = visited_pois_lifestyle_var
+			var:visited_pois_lifestyle_var >= 30
+		}
+		add_$LIFESTYLE$_lifestyle_xp = {
+			value = $VALUE$
+			divide = 4
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = visited_pois_lifestyle_var
+			var:visited_pois_lifestyle_var >= 20
+		}
+		add_$LIFESTYLE$_lifestyle_xp = {
+			value = $VALUE$
+			divide = 3
+		}
+	}
+	else_if = {
+		limit = {
+			has_variable = visited_pois_lifestyle_var
+			var:visited_pois_lifestyle_var >= 10
+		}
+		add_$LIFESTYLE$_lifestyle_xp = {
+			value = $VALUE$
+			divide = 2
+		}
+	}
+	else = {
+		add_$LIFESTYLE$_lifestyle_xp = {
+			value = $VALUE$
+		}
+	}
+	if = {
+		limit = {
+			NOT = { has_variable = visited_pois_lifestyle_var }
+		}
+		set_variable = {
+			name = visited_pois_lifestyle_var
+			value = 1
+		}
+	}
+	else = {
+		change_variable = {
+			name = visited_pois_lifestyle_var
+			add = 1
+		}
+	}
+}
