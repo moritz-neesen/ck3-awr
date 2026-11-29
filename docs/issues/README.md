@@ -49,6 +49,7 @@ Rules:
 | [029](029-repo-housekeeping.md) | Repository housekeeping: stale git files and the to-delete folder | work | 4 | - | open |
 | [030](030-scenario-doc-open-steps.md) | Scenario document: open steps 9 to 12 and its check list | work | 4 | 019, 025 | open |
 | [031](031-diwan-mechanics-for-nizar.md) | Evaluate the new Diwan mechanics for the Nizar story | design | 4 | 009, 020 | open |
+| [032](032-aurora-xp-revisit.md) | Aurora: revisit the sight-XP rule after playtesting | design | 3 | 024 | open |
 
 ## Order (2026-11-29)
 
@@ -60,7 +61,7 @@ Rules:
 | 4. Game start | 019 | after steps 1 to 3 |
 | 5. Map and rules | 011, 016, 018, 015 | Rome, adventurer and merchant rules, Mainz, Naples |
 | 6. Balance | 012, 013, 017 | gold, Aurora, follower gifts, in this sequence |
-| 7. Tests | 022, 024, 021, 027 | Fatimid crisis, Aurora, Nizar, chapter system |
+| 7. Tests | 022, 024, 032, 021, 027 | Fatimid crisis, Aurora (then her XP rule), Nizar, chapter system |
 | 8. Design | 009, 020, 014, 028 | Caliphate and Nizar's texts, then Guelphs and Ghibellines and the research documents |
 | 9. New content | 025, 023 | Norbert, then the chase after India |
 | 10. Last | 010, 026, 030, 029 | German Diwan texts, documents, scenario steps, housekeeping |
