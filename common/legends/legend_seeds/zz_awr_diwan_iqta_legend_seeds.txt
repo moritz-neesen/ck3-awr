@@ -1,0 +1,21 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/legends/legend_seeds/iqta_legend_seeds.txt
+# IQTA MOD: Mamluk Lineage - a heroic legend for a descendant of a Mamluk (the variable iqta_mamluk_ancestor, passed down
+# at birth from the nearest Mamluk forebear: iqta_mamluk_lineage_birth, common/on_action/iqta_on_actions.txt).
+iqta_mamluk_lineage = {
+	type = heroic
+	quality = famed
+	is_shown = {
+		has_dlc_feature = legends
+		exists = var:iqta_mamluk_ancestor
+		var:iqta_mamluk_ancestor = { is_alive = no }
+	}
+	is_valid = {
+		is_playable_character = yes
+		prestige_level >= medium_prestige_level
+	}
+
+	chronicle = iqta_mamluk_lineage
+	chronicle_properties = {
+		ancestor = root.var:iqta_mamluk_ancestor
+	}
+}

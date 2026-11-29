@@ -1,0 +1,1110 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/customizable_localization/iqta_custom_loc.txt
+# IQTA MOD: the vanilla House Fief petition (Petition Liege) also serves Iqta governors asking for hereditary rule.
+# Character scope: the petitioner.
+IqtaHouseFiefName = {
+	type = character
+	text = {
+		trigger = { NOT = { has_government = japan_administrative_government } } # IQTA MOD: Iqta governors, and the Clan houses they become
+		localization_key = iqta_house_fief_name_iqta
+	}
+	text = {
+		trigger = { has_government = japan_administrative_government }
+		localization_key = iqta_house_fief_name_japan
+	}
+}
+IqtaHouseFiefDecision = {
+	type = character
+	text = {
+		trigger = { NOT = { has_government = japan_administrative_government } } # IQTA MOD: Iqta governors, and the Clan houses they become
+		localization_key = iqta_house_fief_decision_iqta
+	}
+	text = {
+		trigger = { has_government = japan_administrative_government }
+		localization_key = iqta_house_fief_decision_japan
+	}
+}
+# The holding asked for: "iqta" for an Iqta governor, "fief" otherwise (Japan)
+IqtaHouseFiefHolding = {
+	type = character
+	text = {
+		trigger = { NOT = { has_government = japan_administrative_government } } # IQTA MOD: Iqta governors, and the Clan houses they become
+		localization_key = iqta_house_fief_holding_iqta
+	}
+	text = {
+		trigger = { has_government = japan_administrative_government }
+		localization_key = iqta_house_fief_holding_japan
+	}
+}
+
+# Tax jurisdiction line in the character window (character scope: the taxpayer).
+# Variables are set by iqta_tax_display_* (iqta_effects.txt).
+IqtaTaxCollectorLine = {
+	type = character
+	text = {
+		trigger = { exists = var:iqta_tax_collector }
+		localization_key = iqta_char_tax_collector_line
+	}
+	text = {
+		trigger = { NOT = { exists = var:iqta_tax_collector } }
+		localization_key = iqta_char_tax_collector_line_none
+	}
+}
+IqtaTaxDecreeLine = {
+	type = character
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_default_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_strict_taxation_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_jizya_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = iqta_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_iqta_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = ghazi_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_ghazi_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_deqhan_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = maguh_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_maguh_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = muqata_special_rights_tax_collector } }
+		localization_key = iqta_char_tax_decree_line_muqata_special_rights_tax_collector
+	}
+	text = {
+		trigger = {
+			iqta_has_any_decree_flag_trigger = no
+			NOT = { exists = var:iqta_tax_decree }
+		}
+		localization_key = iqta_char_tax_decree_line_none
+	}
+}
+
+# "Frontier under Ghazi Status" label of the combined administration + decree line (character scope)
+IqtaTaxCombinedAdmin = {
+	type = character
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_balanced }
+		localization_key = iqta_tax_combined_admin_kharaj
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_civilian }
+		localization_key = iqta_tax_combined_admin_waqf
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_military }
+		localization_key = iqta_tax_combined_admin_jund
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_frontier }
+		localization_key = iqta_tax_combined_admin_thughur
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_imperial }
+		localization_key = iqta_tax_combined_admin_khassa
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_naval }
+		localization_key = iqta_tax_combined_admin_ustul
+	}
+	text = {
+		trigger = {
+			NOR = {
+				vassal_contract_has_flag = admin_theme_balanced
+				vassal_contract_has_flag = admin_theme_civilian
+				vassal_contract_has_flag = admin_theme_military
+				vassal_contract_has_flag = admin_theme_frontier
+				vassal_contract_has_flag = admin_theme_imperial
+				vassal_contract_has_flag = admin_theme_naval
+			}
+		}
+		localization_key = iqta_tax_combined_admin_none
+	}
+}
+IqtaTaxCombinedDecree = {
+	type = character
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } }
+		localization_key = iqta_tax_combined_decree_default_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } }
+		localization_key = iqta_tax_combined_decree_strict_taxation_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_jizya_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = iqta_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_iqta_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = ghazi_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_ghazi_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_deqhan_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = maguh_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_maguh_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = muqata_special_rights_tax_collector } }
+		localization_key = iqta_tax_combined_decree_muqata_special_rights_tax_collector
+	}
+	text = {
+		trigger = {
+			iqta_has_any_decree_flag_trigger = no
+			NOT = { exists = var:iqta_tax_decree }
+		}
+		localization_key = iqta_tax_combined_decree_none
+	}
+}
+
+# Large decree icon in the Diwan contract (character scope)
+IqtaTaxDecreeBigIcon = {
+	type = character
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_default_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_strict_taxation_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_jizya_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = iqta_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_iqta_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = ghazi_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_ghazi_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_deqhan_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = maguh_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_maguh_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = muqata_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_big_icon_muqata_special_rights_tax_collector
+	}
+	text = {
+		trigger = {
+			iqta_has_any_decree_flag_trigger = no
+			NOT = { exists = var:iqta_tax_decree }
+		}
+		localization_key = iqta_tax_decree_big_icon_none
+	}
+}
+
+# Large administration icon in the Diwan contract (character scope)
+IqtaAdminBigIcon = {
+	type = character
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_balanced }
+		localization_key = iqta_admin_big_icon_kharaj
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_civilian }
+		localization_key = iqta_admin_big_icon_waqf
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_military }
+		localization_key = iqta_admin_big_icon_jund
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_frontier }
+		localization_key = iqta_admin_big_icon_thughur
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_imperial }
+		localization_key = iqta_admin_big_icon_khassa
+	}
+	text = {
+		trigger = { vassal_contract_has_flag = admin_theme_naval }
+		localization_key = iqta_admin_big_icon_ustul
+	}
+	text = {
+		trigger = {
+			NOR = {
+				vassal_contract_has_flag = admin_theme_balanced
+				vassal_contract_has_flag = admin_theme_civilian
+				vassal_contract_has_flag = admin_theme_military
+				vassal_contract_has_flag = admin_theme_frontier
+				vassal_contract_has_flag = admin_theme_imperial
+				vassal_contract_has_flag = admin_theme_naval
+			}
+		}
+		localization_key = iqta_admin_big_icon_none
+	}
+}
+
+# Diwan Authority requirement: how many more counties are needed (character scope: the ruler)
+IqtaDiwanCountiesMissing25 = {
+	type = character
+	text = {
+		trigger = { iqta_diwan_counties_missing_25 > 1 }
+		localization_key = iqta_diwan_counties_missing_25_many
+	}
+	text = {
+		trigger = { iqta_diwan_counties_missing_25 = 1 }
+		localization_key = iqta_diwan_counties_missing_one
+	}
+	text = {
+		trigger = { iqta_diwan_counties_missing_25 < 1 }
+		localization_key = iqta_diwan_counties_missing_none
+	}
+}
+
+IqtaDiwanCountiesMissing50 = {
+	type = character
+	text = {
+		trigger = { iqta_diwan_counties_missing_50 > 1 }
+		localization_key = iqta_diwan_counties_missing_50_many
+	}
+	text = {
+		trigger = { iqta_diwan_counties_missing_50 = 1 }
+		localization_key = iqta_diwan_counties_missing_one
+	}
+	text = {
+		trigger = { iqta_diwan_counties_missing_50 < 1 }
+		localization_key = iqta_diwan_counties_missing_none
+	}
+}
+
+IqtaDiwanCountiesMissing75 = {
+	type = character
+	text = {
+		trigger = { iqta_diwan_counties_missing_75 > 1 }
+		localization_key = iqta_diwan_counties_missing_75_many
+	}
+	text = {
+		trigger = { iqta_diwan_counties_missing_75 = 1 }
+		localization_key = iqta_diwan_counties_missing_one
+	}
+	text = {
+		trigger = { iqta_diwan_counties_missing_75 < 1 }
+		localization_key = iqta_diwan_counties_missing_none
+	}
+}
+
+# Laws screen: has the Diwan reached this level's size? (character scope: the ruler)
+IqtaDiwanLevelStatus25 = {
+	type = character
+	text = {
+		trigger = { iqta_diwan_counties_missing_25 < 1 }
+		localization_key = iqta_diwan_level_status_reached
+	}
+	text = {
+		trigger = { iqta_diwan_counties_missing_25 >= 1 }
+		localization_key = iqta_diwan_level_status_missing_25
+	}
+}
+IqtaDiwanLevelStatus50 = {
+	type = character
+	text = {
+		trigger = { iqta_diwan_counties_missing_50 < 1 }
+		localization_key = iqta_diwan_level_status_reached
+	}
+	text = {
+		trigger = { iqta_diwan_counties_missing_50 >= 1 }
+		localization_key = iqta_diwan_level_status_missing_50
+	}
+}
+IqtaDiwanLevelStatus75 = {
+	type = character
+	text = {
+		trigger = { iqta_diwan_counties_missing_75 < 1 }
+		localization_key = iqta_diwan_level_status_reached
+	}
+	text = {
+		trigger = { iqta_diwan_counties_missing_75 >= 1 }
+		localization_key = iqta_diwan_level_status_missing_75
+	}
+}
+
+# Diwan Authority panel: rising towards the next level, or steady
+IqtaDiwanAuthorityTrend = {
+	type = character
+	text = {
+		trigger = { iqta_diwan_authority_gap > 0 has_realm_law = diwan_authority_0 }
+		localization_key = iqta_diwan_authority_trend_rising_1
+	}
+	text = {
+		trigger = { iqta_diwan_authority_gap > 0 has_realm_law = diwan_authority_1 }
+		localization_key = iqta_diwan_authority_trend_rising_2
+	}
+	text = {
+		trigger = { iqta_diwan_authority_gap > 0 has_realm_law = diwan_authority_2 }
+		localization_key = iqta_diwan_authority_trend_rising_3
+	}
+	text = {
+		trigger = { iqta_diwan_authority_gap < 0 has_realm_law = diwan_authority_1 }
+		localization_key = iqta_diwan_authority_trend_falling_0
+	}
+	text = {
+		trigger = { iqta_diwan_authority_gap < 0 has_realm_law = diwan_authority_2 }
+		localization_key = iqta_diwan_authority_trend_falling_1
+	}
+	text = {
+		trigger = { iqta_diwan_authority_gap < 0 has_realm_law = diwan_authority_3 }
+		localization_key = iqta_diwan_authority_trend_falling_2
+	}
+	text = {
+		trigger = { always = yes }
+		localization_key = iqta_diwan_authority_trend_steady
+	}
+}
+
+# Diwan Authority messages: the current level's name and number (1-4), and the next level's name
+IqtaDiwanAuthorityLevelName = {
+	type = character
+	text = { trigger = { has_realm_law = diwan_authority_3 } localization_key = iqta_diwan_authority_name_3 }
+	text = { trigger = { has_realm_law = diwan_authority_2 } localization_key = iqta_diwan_authority_name_2 }
+	text = { trigger = { has_realm_law = diwan_authority_1 } localization_key = iqta_diwan_authority_name_1 }
+	text = { trigger = { always = yes } localization_key = iqta_diwan_authority_name_0 }
+}
+
+IqtaDiwanAuthorityLevelNumber = {
+	type = character
+	text = { trigger = { has_realm_law = diwan_authority_3 } localization_key = iqta_diwan_authority_number_3 }
+	text = { trigger = { has_realm_law = diwan_authority_2 } localization_key = iqta_diwan_authority_number_2 }
+	text = { trigger = { has_realm_law = diwan_authority_1 } localization_key = iqta_diwan_authority_number_1 }
+	text = { trigger = { always = yes } localization_key = iqta_diwan_authority_number_0 }
+}
+
+IqtaDiwanAuthorityNextName = {
+	type = character
+	text = { trigger = { has_realm_law = diwan_authority_2 } localization_key = iqta_diwan_authority_name_3 }
+	text = { trigger = { has_realm_law = diwan_authority_1 } localization_key = iqta_diwan_authority_name_2 }
+	text = { trigger = { always = yes } localization_key = iqta_diwan_authority_name_1 }
+}
+
+# Level below the current one (falling toasts)
+IqtaDiwanAuthorityPrevName = {
+	type = character
+	text = { trigger = { has_realm_law = diwan_authority_3 } localization_key = iqta_diwan_authority_name_2 }
+	text = { trigger = { has_realm_law = diwan_authority_2 } localization_key = iqta_diwan_authority_name_1 }
+	text = { trigger = { always = yes } localization_key = iqta_diwan_authority_name_0 }
+}
+
+# IQTA MOD: Diwan Authority law tooltip, level 0: the Diwan council seat and Notables it adds - only for the player whose
+# top liege is an empire-level Diwan ruler (iqta_diwan_council_trigger), so Diwan kings are not told of them.
+IqtaDcLaw0 = {
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_0_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+# IQTA MOD: Diwan Authority law tooltip, level 1: the Diwan council seat and Notables it adds - only for the player whose
+# top liege is an empire-level Diwan ruler (iqta_diwan_council_trigger), so Diwan kings are not told of them.
+IqtaDcLaw1 = {
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_1_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+# IQTA MOD: Diwan Authority law tooltip, level 2: the Diwan council seat and Notables it adds - only for the player whose
+# top liege is an empire-level Diwan ruler (iqta_diwan_council_trigger), so Diwan kings are not told of them.
+IqtaDcLaw2 = {
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_2_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+# IQTA MOD: Diwan Authority law tooltip, level 3: the Diwan council seat and Notables it adds - only for the player whose
+# top liege is an empire-level Diwan ruler (iqta_diwan_council_trigger), so Diwan kings are not told of them.
+IqtaDcLaw3 = {
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_3_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+# IQTA MOD: the flavour text of the vanilla council seats renamed in the Diwan council (localization/replace)
+IqtaDcDescChancellor = {
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_councillor_chancellor_desc
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_vanilla_councillor_chancellor_desc
+	}
+}
+IqtaDcDescSteward = {
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_councillor_steward_desc
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_vanilla_councillor_steward_desc
+	}
+}
+IqtaDcDescMarshal = {
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_councillor_marshal_desc
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_vanilla_councillor_marshal_desc
+	}
+}
+IqtaDcDescSpymaster = {
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_councillor_spymaster_desc
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_vanilla_councillor_spymaster_desc
+	}
+}
+
+# IQTA MOD: Diwan eligibility under each tax decree's flavor text, for a Diwan player only (character scope = the player)
+IqtaDecreeEligible_default = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_iqta }
+		localization_key = iqta_tax_decree_eligible_wrap_default
+	}
+}
+
+IqtaDecreeEligible_strict = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_iqta }
+		localization_key = iqta_tax_decree_eligible_wrap_strict
+	}
+}
+
+IqtaDecreeEligible_jizya = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_iqta }
+		localization_key = iqta_tax_decree_eligible_wrap_jizya
+	}
+}
+
+IqtaDecreeEligible_iqta = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_iqta }
+		localization_key = iqta_tax_decree_eligible_wrap_iqta
+	}
+}
+
+IqtaDecreeEligible_ghazi = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_iqta }
+		localization_key = iqta_tax_decree_eligible_wrap_ghazi
+	}
+}
+
+IqtaDecreeEligible_deqhan = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_iqta }
+		localization_key = iqta_tax_decree_eligible_wrap_deqhan
+	}
+}
+
+IqtaDecreeEligible_maguh = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_iqta }
+		localization_key = iqta_tax_decree_eligible_wrap_maguh
+	}
+}
+
+IqtaDecreeEligible_muqata = {
+	type = character
+	text = {
+		trigger = { government_has_flag = government_is_iqta }
+		localization_key = iqta_tax_decree_eligible_wrap_muqata
+	}
+}
+
+# IQTA MOD: tooltip of the large decree icon in the Diwan contract (character scope = the taxpayer)
+IqtaTaxDecreeTooltip = {
+	type = character
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } }
+		localization_key = iqta_tax_decree_tt_default_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } }
+		localization_key = iqta_tax_decree_tt_strict_taxation_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_tt_jizya_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = iqta_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_tt_iqta_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = ghazi_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_tt_ghazi_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_tt_deqhan_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = maguh_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_tt_maguh_special_rights_tax_collector
+	}
+	text = {
+		trigger = { iqta_tax_decree_is_trigger = { DECREE = muqata_special_rights_tax_collector } }
+		localization_key = iqta_tax_decree_tt_muqata_special_rights_tax_collector
+	}
+}
+
+# IQTA MOD: Diwan council card names: the Diwan department name for a ruler of Arabic, Iranian, Turkic or Berber heritage
+# (one name for all four, except where a tradition had its own office), the plain department name for everyone else
+IqtaDeptTitle_CHANCELLOR = {
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_turkic } }
+		localization_key = IQTA_DIWAN_NAME_CHANCELLOR_TURKIC
+	}
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_NAME_CHANCELLOR
+	}
+	text = {
+		localization_key = IQTA_DEPT_CHANCELLOR
+	}
+}
+
+IqtaDeptTitle_STEWARD = {
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_arabic } }
+		localization_key = IQTA_DIWAN_NAME_STEWARD_ARABIC
+	}
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_iranian } }
+		localization_key = IQTA_DIWAN_NAME_STEWARD_IRANIAN
+	}
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_turkic } }
+		localization_key = IQTA_DIWAN_NAME_STEWARD_TURKIC
+	}
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_berber } }
+		localization_key = IQTA_DIWAN_NAME_STEWARD_BERBER
+	}
+	text = {
+		localization_key = IQTA_DEPT_STEWARD
+	}
+}
+
+IqtaDeptTitle_MARSHAL = {
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_iranian } }
+		localization_key = IQTA_DIWAN_NAME_MARSHAL_IRANIAN
+	}
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_NAME_MARSHAL
+	}
+	text = {
+		localization_key = IQTA_DEPT_MARSHAL
+	}
+}
+
+IqtaDeptTitle_SPYMASTER = {
+	type = character
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_NAME_SPYMASTER
+	}
+	text = {
+		localization_key = IQTA_DEPT_SPYMASTER
+	}
+}
+
+IqtaDeptTitle_QADI = {
+	type = character
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_NAME_QADI
+	}
+	text = {
+		localization_key = IQTA_DEPT_QADI
+	}
+}
+
+IqtaDeptTitle_KHASSA = {
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_berber } }
+		localization_key = IQTA_DIWAN_NAME_KHASSA_BERBER
+	}
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_NAME_KHASSA
+	}
+	text = {
+		localization_key = IQTA_DEPT_KHASSA
+	}
+}
+
+IqtaDeptTitle_MUSHRIF = {
+	type = character
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_NAME_MUSHRIF
+	}
+	text = {
+		localization_key = IQTA_DEPT_MUSHRIF
+	}
+}
+
+IqtaDeptTitle_SHURTA = {
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_iranian } }
+		localization_key = IQTA_DIWAN_NAME_SHURTA_IRANIAN
+	}
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_turkic } }
+		localization_key = IQTA_DIWAN_NAME_SHURTA_TURKIC
+	}
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_NAME_SHURTA
+	}
+	text = {
+		localization_key = IQTA_DEPT_SHURTA
+	}
+}
+
+IqtaDeptTitle_GRAND_VIZIER = {
+	type = character
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_NAME_GRAND_VIZIER
+	}
+	text = {
+		localization_key = IQTA_DEPT_GRAND_VIZIER
+	}
+}
+
+IqtaDcLawTop0 = { # IQTA MOD: as IqtaDcLaw0, with the Top Liege header (nothing when empty)
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_0_top_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+IqtaDcLawTopGap0 = { # IQTA MOD: as IqtaDcLaw0, with the Top Liege header (nothing when empty)
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_0_topgap_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+IqtaDcLawTop1 = { # IQTA MOD: as IqtaDcLaw1, with the Top Liege header (nothing when empty)
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_1_top_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+IqtaDcLawTopGap1 = { # IQTA MOD: as IqtaDcLaw1, with the Top Liege header (nothing when empty)
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_1_topgap_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+IqtaDcLawTop2 = { # IQTA MOD: as IqtaDcLaw2, with the Top Liege header (nothing when empty)
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_2_top_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+IqtaDcLawTopGap2 = { # IQTA MOD: as IqtaDcLaw2, with the Top Liege header (nothing when empty)
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_2_topgap_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+IqtaDcLawTop3 = { # IQTA MOD: as IqtaDcLaw3, with the Top Liege header (nothing when empty)
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_3_top_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+IqtaDcLawTopGap3 = { # IQTA MOD: as IqtaDcLaw3, with the Top Liege header (nothing when empty)
+	type = character
+	text = {
+		trigger = { top_liege ?= { iqta_diwan_council_trigger = yes } }
+		localization_key = iqta_dc_law_3_topgap_tt
+	}
+	text = {
+		trigger = { NOT = { top_liege ?= { iqta_diwan_council_trigger = yes } } }
+		localization_key = iqta_dc_law_none_tt
+	}
+}
+
+IqtaDeptCard_CHANCELLOR = { # IQTA MOD: as IqtaDeptTitle_CHANCELLOR, the Diwan names as glossary terms (council cards)
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_turkic } }
+		localization_key = IQTA_DIWAN_CARD_CHANCELLOR_TURKIC
+	}
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_CARD_CHANCELLOR
+	}
+	text = {
+		localization_key = IQTA_DEPT_CHANCELLOR
+	}
+}
+
+IqtaDeptCard_STEWARD = { # IQTA MOD: as IqtaDeptTitle_STEWARD, the Diwan names as glossary terms (council cards)
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_arabic } }
+		localization_key = IQTA_DIWAN_CARD_STEWARD_ARABIC
+	}
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_iranian } }
+		localization_key = IQTA_DIWAN_CARD_STEWARD_IRANIAN
+	}
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_turkic } }
+		localization_key = IQTA_DIWAN_CARD_STEWARD_TURKIC
+	}
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_berber } }
+		localization_key = IQTA_DIWAN_CARD_STEWARD_BERBER
+	}
+	text = {
+		localization_key = IQTA_DEPT_STEWARD
+	}
+}
+
+IqtaDeptCard_MARSHAL = { # IQTA MOD: as IqtaDeptTitle_MARSHAL, the Diwan names as glossary terms (council cards)
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_iranian } }
+		localization_key = IQTA_DIWAN_CARD_MARSHAL_IRANIAN
+	}
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_CARD_MARSHAL
+	}
+	text = {
+		localization_key = IQTA_DEPT_MARSHAL
+	}
+}
+
+IqtaDeptCard_SPYMASTER = { # IQTA MOD: as IqtaDeptTitle_SPYMASTER, the Diwan names as glossary terms (council cards)
+	type = character
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_CARD_SPYMASTER
+	}
+	text = {
+		localization_key = IQTA_DEPT_SPYMASTER
+	}
+}
+
+IqtaDeptCard_QADI = { # IQTA MOD: as IqtaDeptTitle_QADI, the Diwan names as glossary terms (council cards)
+	type = character
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_CARD_QADI
+	}
+	text = {
+		localization_key = IQTA_DEPT_QADI
+	}
+}
+
+IqtaDeptCard_KHASSA = { # IQTA MOD: as IqtaDeptTitle_KHASSA, the Diwan names as glossary terms (council cards)
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_berber } }
+		localization_key = IQTA_DIWAN_CARD_KHASSA_BERBER
+	}
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_CARD_KHASSA
+	}
+	text = {
+		localization_key = IQTA_DEPT_KHASSA
+	}
+}
+
+IqtaDeptCard_MUSHRIF = { # IQTA MOD: as IqtaDeptTitle_MUSHRIF, the Diwan names as glossary terms (council cards)
+	type = character
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_CARD_MUSHRIF
+	}
+	text = {
+		localization_key = IQTA_DEPT_MUSHRIF
+	}
+}
+
+IqtaDeptCard_SHURTA = { # IQTA MOD: as IqtaDeptTitle_SHURTA, the Diwan names as glossary terms (council cards)
+	type = character
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_iranian } }
+		localization_key = IQTA_DIWAN_CARD_SHURTA_IRANIAN
+	}
+	text = {
+		trigger = { culture = { has_cultural_pillar = heritage_turkic } }
+		localization_key = IQTA_DIWAN_CARD_SHURTA_TURKIC
+	}
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_CARD_SHURTA
+	}
+	text = {
+		localization_key = IQTA_DEPT_SHURTA
+	}
+}
+
+IqtaDeptCard_GRAND_VIZIER = { # IQTA MOD: as IqtaDeptTitle_GRAND_VIZIER, the Diwan names as glossary terms (council cards)
+	type = character
+	text = {
+		trigger = {
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_berber
+				}
+			}
+		}
+		localization_key = IQTA_DIWAN_CARD_GRAND_VIZIER
+	}
+	text = {
+		localization_key = IQTA_DEPT_GRAND_VIZIER
+	}
+}

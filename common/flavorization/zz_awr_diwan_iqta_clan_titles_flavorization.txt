@@ -1,0 +1,3759 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/flavorization/iqta_clan_titles_flavorization.txt
+# IQTA MOD: cultural titles for Diwan (iqta_government) rulers, replacing the old copies of 00_title_holders.txt and
+# 00_flavorization.txt. Each entry is a copy of a vanilla entry that lists clan_government, for iqta_government only,
+# with the same priority and rules; its name is the vanilla one (iqta_flavor_l_english.yml points to it).
+
+iqta_baron_feudal_male_hausan = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_baron_feudal_female_hausan = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_count_feudal_male_hausan = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_count_feudal_female_hausan = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_duke_feudal_male_hausan = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_duke_feudal_female_hausan = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_king_feudal_male_hausan = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_king_feudal_female_hausan = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_emperor_feudal_male_hausan = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_emperor_feudal_female_hausan = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_hausa }
+}
+
+iqta_duke_feudal_male_andalusian_independent = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 60
+	titles = { d_cordoba d_granada d_sevilla d_toledo d_beja d_badajoz d_algarve d_valencia d_mallorca d_murcia d_castilla d_cantabria d_aragon d_barcelona d_navarra d_viscaya d_leon d_asturias d_galicia d_porto d_coimbra  }
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_duke_feudal_female_andalusian_independent = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 60
+	titles = { d_cordoba d_granada d_sevilla d_toledo d_beja d_badajoz d_algarve d_valencia d_mallorca d_murcia d_castilla d_cantabria d_aragon d_barcelona d_navarra d_viscaya d_leon d_asturias d_galicia d_porto d_coimbra  }
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_duchy_feudal_andalusian_independent = {
+	type = title
+	tier = duchy
+	priority = 60
+	titles = { d_cordoba d_granada d_sevilla d_toledo d_beja d_badajoz d_algarve d_valencia d_mallorca d_murcia d_castilla d_cantabria d_aragon d_barcelona d_navarra d_viscaya d_leon d_asturias d_galicia d_porto d_coimbra  }
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_count_feudal_male_west_african_group_independent = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_count_feudal_female_west_african_group_independent = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_duchy_guanche = {
+	type = title
+	tier = duchy
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_guanches }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_kingdom_guanche = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_guanches }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_count_male_guanche = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 47
+	flavourization_rules = { 
+		only_independent = no	
+	}
+	governments = { iqta_government }
+	name_lists = { name_list_guanches }
+}
+
+iqta_king_male_guanche = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	flavourization_rules = { 
+		only_independent = no
+	}
+	governments = { iqta_government }
+	name_lists = { name_list_guanches }
+}
+
+iqta_emperor_male_guanche = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 47
+	flavourization_rules = { 
+		only_independent = no
+	}
+	governments = { iqta_government }
+	name_lists = { name_list_guanches }
+}
+
+iqta_count_female_guanche = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 47
+	flavourization_rules = { 
+		only_independent = no
+	}
+	governments = { iqta_government }
+	name_lists = { name_list_guanches }
+}
+
+iqta_king_female_guanche = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	flavourization_rules = { 
+		only_independent = no
+	}
+	governments = { iqta_government }
+	name_lists = { name_list_guanches }
+}
+
+iqta_emperor_female_guanche = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 47
+	flavourization_rules = { 
+		only_independent = no
+	}
+	governments = { iqta_government }
+	name_lists = { name_list_guanches }
+}
+
+iqta_baron_feudal_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_barony_feudal_arabic_group = {
+	type = title
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_county_feudal_arabic_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_duchy_feudal_arabic_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_arabic_group = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_muslim_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 48
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_muslim_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 48
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_muslim_arabic_group = {
+	type = title
+	tier = kingdom
+	priority = 48
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_empire_feudal_arabic_group = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_arabic }
+}
+
+iqta_baron_feudal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_barony_feudal_berber_group = {
+	type = title
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_county_feudal_berber_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_berber_group_independent = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_count_feudal_female_berber_group_independent = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_county_feudal_berber_group_independent = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_duke_feudal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_feudal_berber_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_berber_group = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+}
+
+iqta_emperor_feudal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+}
+
+iqta_empire_feudal_berber_group = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_berber }
+}
+
+iqta_baron_feudal_male_sahelian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_sahelian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_sahelian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_sahelian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_sahelian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_sahelian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_sahelian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_sahelian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_sahelian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+}
+
+iqta_emperor_feudal_female_sahelian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_sahelian }
+}
+
+iqta_baron_feudal_male_senegambian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_senegambian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_senegambian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_senegambian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_senegambian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_senegambian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_senegambian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_senegambian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_senegambian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+}
+
+iqta_emperor_feudal_female_senegambian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_senegambian }
+}
+
+iqta_baron_feudal_male_akan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_akan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_akan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_akan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_akan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_akan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_akan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_akan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_akan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+}
+
+iqta_emperor_feudal_female_akan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_akan }
+}
+
+iqta_baron_feudal_male_yoruba_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_yoruba_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_yoruba_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_yoruba_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_yoruba_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_yoruba_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_yoruba_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_yoruba_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_yoruba_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+}
+
+iqta_emperor_feudal_female_yoruba_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_yoruba }
+}
+
+iqta_baron_feudal_male_somalian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_somalian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_somalian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_somalian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_somalian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_somalian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_somalian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_somalian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_somalian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+}
+
+iqta_emperor_feudal_female_somalian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_somali name_list_afar }
+}
+
+iqta_baron_feudal_male_central_african_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_central_african_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_central_african_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_central_african_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_central_african_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_central_african_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_central_african_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_central_african_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_central_african_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+}
+
+iqta_emperor_feudal_female_central_african_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_central_african }
+}
+
+iqta_baron_feudal_male_beja = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_beja = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_beja = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_beja = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_beja = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_beja = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_beja = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_beja = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_beja = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+}
+
+iqta_emperor_feudal_female_beja = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_beja }
+}
+
+iqta_count_feudal_female_ethiopian = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_ethiopian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_ethiopian = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_ethiopian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_ethiopian = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_ethiopian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_female_ethiopian = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_ethiopian }
+}
+
+iqta_baron_feudal_male_turkish = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_turkish = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_barony_feudal_turkish = {
+	type = title
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_turkish = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_turkish = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_county_feudal_turkish = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_turkish = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_turkish = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_feudal_turkish = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_turkish = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_turkish = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_turkish = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_turkish = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+}
+
+iqta_emperor_feudal_female_turkish = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+}
+
+iqta_empire_feudal_turkish = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	name_lists = { name_list_turkish }
+}
+
+iqta_duke_khorezm_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	priority = 60
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	titles = { d_khorezm }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_khorezm_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	priority = 60
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	titles = { d_khorezm }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_khorezm_iranian_group = {
+	type = title
+	priority = 60
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	titles = { d_khorezm }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_barony_feudal_iranian_group = {
+	type = title
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_county_feudal_iranian_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_duchy_feudal_iranian_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_independent_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_duke_feudal_independent_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_duchy_feudal_independent_iranian_group = {
+	type = title
+	tier = duchy
+	priority = 28
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_king_feudal_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_iranian_group = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+}
+
+iqta_emperor_feudal_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+}
+
+iqta_empire_feudal_iranian_group = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+}
+
+iqta_baron_feudal_muslim_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 8
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_muslim_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 8
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_barony_feudal_muslim_iranian_group = {
+	type = title
+	tier = barony
+	priority = 8
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_muslim_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 19
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_muslim_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 19
+	governments = { iqta_government }
+	flavourization_rules = {
+		top_liege = no
+	}
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+}
+
+iqta_county_feudal_muslim_iranian_group = {
+	type = title
+	tier = county
+	priority = 19
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_muslim_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_muslim_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_feudal_muslim_iranian_group = {
+	type = title
+	tier = duchy
+	priority = 28
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_muslim_male_iranian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 48
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_muslim_female_iranian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 48
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_muslim_iranian_group = {
+	type = title
+	tier = kingdom
+	priority = 48
+	governments = { iqta_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_sogdian = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	name_lists = { name_list_sogdian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_male_mongol = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	name_lists = { name_list_mongol }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_altaic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_mongolic heritage_turkic }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_altaic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_mongolic heritage_turkic }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_altaic_group = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_mongolic heritage_turkic }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_altaic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_mongolic heritage_turkic }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_female_altaic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_mongolic heritage_turkic }
+}
+
+iqta_empire_feudal_altaic_group = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_mongolic heritage_turkic }
+}
+
+iqta_baron_feudal_male_dravidian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_dravidian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_barony_feudal_dravidian_group = {
+	type = title
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_dravidian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_count_feudal_female_dravidian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_count_feudal_male_muslim_dravidian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 19
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	religions = { islam_religion }
+	flavourization_rules = {
+		ignore_top_liege_government = yes
+	}
+}
+
+iqta_count_feudal_female_muslim_dravidian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 19
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_county_feudal_dravidian_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_samanta = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_samanta_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_dravidian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_duke_feudal_female_dravidian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_mahasamanta = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_mahasamanta_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_feudal_dravidian_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_muslim_male_dravidian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_muslim_female_dravidian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 28
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_feudal_muslim_dravidian_group = {
+	type = title
+	tier = duchy
+	priority = 28
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_dravidian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_king_feudal_female_dravidian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_mahasamantadhipati = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_mahasamantadhipati_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_muslim_dravidian_group = {
+	type = title
+	tier = kingdom
+	priority = 48
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_muslim_male_dravidian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 48
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_muslim_female_dravidian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 48
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_dravidian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_female_dravidian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_muslim_male_dravidian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 103
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_muslim_female_dravidian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 103
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_empire_feudal_muslim_dravidian_group = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan heritage_burman }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_male_tai_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_baron_feudal_female_tai_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_barony_feudal_tai_group = {
+	type = title
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_count_feudal_male_tai_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_count_feudal_female_tai_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_county_feudal_tai_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_duke_feudal_male_tai_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_duke_feudal_female_tai_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_duchy_feudal_tai_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_king_feudal_male_tai_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_king_feudal_female_tai_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+}
+
+iqta_emperor_feudal_male_tai_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_female_tai_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_tai }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_west_african_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_west_african_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_county_feudal_west_african_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_west_african_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_west_african_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_feudal_west_african_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_west_african_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_west_african_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_west_african_group = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_west_african }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_male_tibetan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 8
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_feudal_female_tibetan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 8
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_male_tibetan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_feudal_female_tibetan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_county_feudal_tibetan_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_tibetan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_female_tibetan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_feudal_tibetan_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_male_tibetan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_feudal_female_tibetan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_kingdom_feudal_tibetan_group = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_male_tibetan_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_feudal_female_tibetan_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_empire_feudal_tibetan_group = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_tibetan }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_clan_male_iberian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_clan_female_iberian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_barony_clan_iberian_group = {
+	type = title
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_clan_male_iberian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_clan_female_iberian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_county_clan_iberian_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_clan_male_iberian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_clan_female_iberian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_clan_iberian_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_clan_male_iberian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_clan_female_iberian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_kingdom_clan_iberian_group = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_clan_male_iberian_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_clan_female_iberian_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_empire_clan_iberian_group = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_iberian }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_feudal_male_swahili_sultan_independent = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 100
+	governments = { iqta_government }
+	name_lists = { name_list_swahili }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_duke_feudal_female_swahili_sultan_independent = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 100
+	governments = { iqta_government }
+	name_lists = { name_list_swahili }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_duchy_feudal_swahili_sultan_independent = {
+	type = title
+	tier = duchy
+	priority = 100
+	governments = { iqta_government }
+	name_lists = { name_list_swahili }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_baron_islamic_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_islamic_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_barony_islamic_clan = {
+	type = title
+	tier = barony
+	priority = 7
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_islamic_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 17
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_count_islamic_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 17
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_county_islamic_clan = {
+	type = title
+	tier = county
+	priority = 17
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_islamic_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duke_islamic_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_duchy_islamic_clan = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_islamic_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_king_islamic_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_kingdom_islamic_clan = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_islamic_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_emperor_islamic_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_empire_islamic_clan = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_government }
+	religions = { islam_religion }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_baron_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 6
+	governments = { iqta_government }
+}
+
+iqta_baron_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 6
+	governments = { iqta_government }
+}
+
+iqta_barony_clan = {
+	type = title
+	tier = barony
+	priority = 6
+	governments = { iqta_government }
+}
+
+iqta_count_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 16
+	governments = { iqta_government }
+}
+
+iqta_count_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 16
+	governments = { iqta_government }
+}
+
+iqta_county_clan = {
+	type = title
+	tier = county
+	priority = 16
+	governments = { iqta_government }
+}
+
+iqta_duke_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 26
+	governments = { iqta_government }
+}
+
+iqta_duke_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 26
+	governments = { iqta_government }
+}
+
+iqta_duchy_clan = {
+	type = title
+	tier = duchy
+	priority = 26
+	governments = { iqta_government }
+}
+
+iqta_king_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 46
+	governments = { iqta_government }
+}
+
+iqta_king_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 46
+	governments = { iqta_government }
+}
+
+iqta_kingdom_clan = {
+	type = title
+	tier = kingdom
+	priority = 46
+	governments = { iqta_government }
+}
+
+iqta_emperor_clan_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 101
+	governments = { iqta_government }
+}
+
+iqta_emperor_clan_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 101
+	governments = { iqta_government }
+}
+
+iqta_empire_clan = {
+	type = title
+	tier = empire
+	priority = 101
+	governments = { iqta_government }
+}
+
+iqta_hegemon_male_gok_mongolic = {
+	type = character
+	gender = male
+	special = holder
+	tier = hegemony
+	priority = 108
+	governments = { iqta_government }
+	heritages = { heritage_mongolic }
+}
+
+iqta_hegemon_female_gok_mongolic = {
+	type = character
+	gender = female
+	special = holder
+	tier = hegemony
+	priority = 108
+	governments = { iqta_government }
+	heritages = { heritage_mongolic }
+}
+
+iqta_hegemon_male_gok_turkic = {
+	type = character
+	gender = male
+	special = holder
+	tier = hegemony
+	priority = 108
+	governments = { iqta_government }
+	heritages = { heritage_turkic }
+}
+
+iqta_hegemon_female_gok_turkic = {
+	type = character
+	gender = female
+	special = holder
+	tier = hegemony
+	priority = 108
+	governments = { iqta_government }
+	heritages = { heritage_turkic }
+}
+
+iqta_hegemony_feudal_turkic = {
+	type = title
+	tier = hegemony
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_turkic }
+}
+
+iqta_hegemony_feudal_mongolic = {
+	type = title
+	tier = hegemony
+	priority = 102
+	governments = { iqta_government }
+	heritages = { heritage_mongolic }
+}
+
+iqta_dravidian_group_queen_mother = {
+	type = character
+	gender = female
+	special = queen_mother
+	tier = kingdom
+	priority = 42
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_government }
+	heritages = { heritage_dravidian heritage_indo_aryan }
+}
+
+iqta_prince = {
+	type = character
+	gender = male
+	special = ruler_child
+	tier = kingdom
+	governments = { iqta_government }
+	priority = 35
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_princess = {
+	type = character
+	gender = female
+	special = ruler_child
+	tier = kingdom
+	governments = { iqta_government }
+	priority = 35
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_prince_empire = {
+	type = character
+	gender = male
+	special = ruler_child
+	tier = empire
+	governments = { iqta_government }
+	priority = 35
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_princess_empire = {
+	type = character
+	gender = female
+	special = ruler_child
+	tier = empire
+	governments = { iqta_government }
+	priority = 35
+	flavourization_rules = { 
+		top_liege = no
+	}
+}

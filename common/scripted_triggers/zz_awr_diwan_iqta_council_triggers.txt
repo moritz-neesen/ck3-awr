@@ -1,0 +1,105 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_council_triggers.txt
+# IQTA MOD: the Diwan council (common/council_positions/iqta_dawawin_positions.txt, zzz_iqta_overrides.txt).
+# Root = the council owner.
+
+# An independent Diwan ruler of empire rank: he has the Diwan council (kings and vassals keep the vanilla council)
+iqta_diwan_council_trigger = {
+	government_has_flag = government_is_iqta
+	is_independent_ruler = yes
+	OR = {
+		highest_held_title_tier >= tier_empire
+		AND = { # Lawgiver (the Dawla legacy): kings too
+			highest_held_title_tier = tier_kingdom
+			dynasty ?= { has_dynasty_perk = iqta_dawla_legacy_4 }
+		}
+	}
+}
+
+# Council owner scope: a Muslim Diwan of Indian heritage (Indo-Aryan or Dravidian) - its seats take the titles of the
+# Delhi Sultanate
+iqta_indian_diwan_council_trigger = {
+	iqta_diwan_council_trigger = yes
+	religion = religion:islam_religion
+	culture = {
+		OR = {
+			has_cultural_pillar = heritage_indo_aryan
+			has_cultural_pillar = heritage_dravidian
+		}
+	}
+}
+
+# Qadi al-Qudat: Delegated Authority and up
+iqta_dc_tier1_trigger = {
+	iqta_diwan_council_trigger = yes
+	OR = {
+		has_realm_law = diwan_authority_1
+		has_realm_law = diwan_authority_2
+		has_realm_law = diwan_authority_3
+	}
+}
+
+# Diwan al-Zimam: Established Administration and up
+iqta_dc_tier2_trigger = {
+	iqta_diwan_council_trigger = yes
+	OR = {
+		has_realm_law = diwan_authority_2
+		has_realm_law = diwan_authority_3
+	}
+}
+
+# Diwan al-Khassa: Centralized Governance
+iqta_dc_tier3_trigger = {
+	iqta_diwan_council_trigger = yes
+	has_realm_law = diwan_authority_3
+}
+
+# A Diwan governor of the ruler (root = the vassal)
+iqta_dc_governor_trigger = {
+	government_has_flag = government_is_iqta
+	is_landed = yes
+}
+
+# A Notable of the Diwan of $LIEGE$ without a council seat (government opinion_of_liege). Root = the vassal.
+iqta_diwan_notable_without_seat_trigger = {
+	var:iqta_diwan_notable ?= $LIEGE$
+	NOT = { is_councillor_of = $LIEGE$ }
+}
+
+# IQTA MOD: the Grand Vizier. Root = the Grand Vizier; this = an official with a skill below his
+iqta_gv_can_learn_any_trigger = {
+	OR = {
+		diplomacy < root.diplomacy
+		martial < root.martial
+		stewardship < root.stewardship
+		intrigue < root.intrigue
+		learning < root.learning
+	}
+}
+
+# Character scope. COUNCIL_OWNER = the Diwan (or other) ruler considering them for Vizier.
+# True if they hold a noble family title, or are house head of a house that has one.
+iqta_has_noble_house_trigger = {
+	OR = {
+		any_held_title = { is_noble_family_title = yes }
+		AND = {
+			is_house_head = yes
+			exists = house
+			house = {
+				any_house_member = {
+					any_held_title = { is_noble_family_title = yes }
+				}
+			}
+		}
+	}
+}
+
+# IQTA MOD: an unlanded member of a Diwan noble house (a house one of whose members holds a noble family title):
+# the favoured Vizier (diarchy candidate score, common/diarchies/diarchy_types/zzz_iqta_overrides.txt)
+iqta_unlanded_noble_house_member_trigger = {
+	is_landed = no
+	house ?= {
+		any_house_member = {
+			any_held_title = { is_noble_family_title = yes }
+		}
+	}
+}

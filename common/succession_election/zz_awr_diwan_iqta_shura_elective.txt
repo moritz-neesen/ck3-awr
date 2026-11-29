@@ -1,0 +1,77 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/succession_election/iqta_shura_elective.txt
+# IQTA MOD: Shura (common/laws/iqta_shura_succession_laws.txt), after vanilla Tanistry (gaelic_elective).
+# Electors: the ruler, his councillors and his powerful vassals - those who loosen and bind (ahl al-hall wa'l-aqd).
+# Candidates: adult members of the ruler's dynasty, of his faith.
+# Root = elector, scope:candidate, scope:title, scope:holder, scope:holder_candidate.
+iqta_shura_elective = {
+	elector_vote_strength = {
+		base = 1
+		modifier = { # the ruler gets a total of 2
+			desc = tooltip_elective_current_ruler
+			add = 1
+			this = scope:holder
+		}
+		modifier = { # Powerful Vassal
+			desc = tooltip_feudal_vote_strength_powerful_vassal
+			add = {
+				value = 1
+				if = { # one more if the vassal is more powerful than the ruler
+					limit = {
+						max_military_strength > scope:holder.max_military_strength
+					}
+					add = 1
+				}
+			}
+			this != scope:holder
+			is_powerful_vassal = yes
+			liege = scope:holder
+		}
+		modifier = { # Regent Influence (the Grand Vizier)
+			desc = tooltip_feudal_vote_strength_is_diarch
+			add = 1
+			is_diarch_of_target = scope:holder
+		}
+	}
+
+	electors = {
+		character_sets = {
+			iqta_shura_electors_holder = {
+				type = holder
+			}
+			iqta_shura_electors_council = {
+				type = holder_council_members
+				limit = { is_adult = yes }
+			}
+			iqta_shura_electors_vassals = {
+				type = holder_direct_vassals
+				limit = {
+					is_adult = yes
+					is_powerful_vassal = yes
+				}
+			}
+		}
+	}
+
+	candidate_score = {
+		base = 0
+		elector_self_voting_pattern_feudal_elective_modifier = yes
+		holder_voting_pattern_feudal_elective_modifier = yes
+		elector_voting_pattern_circumstances_feudal_elective_modifier = yes
+		elector_voting_pattern_prestige_piety_feudal_elective_modifier = yes
+		elector_voting_pattern_traits_feudal_elective_modifier = yes
+		elector_voting_pattern_opinion_feudal_elective_modifier = yes
+		elector_voting_pattern_circumstances_misc_elective_modifier = yes
+	}
+
+	candidates = {
+		character_sets = {
+			iqta_shura_candidates_dynasty = {
+				type = holder_dynasty
+				limit = {
+					feudal_elective_potential_landless_dynastic_candidate_trigger = yes
+					faith = scope:holder.faith
+				}
+			}
+		}
+	}
+}

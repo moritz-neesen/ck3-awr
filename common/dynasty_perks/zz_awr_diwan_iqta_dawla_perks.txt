@@ -1,0 +1,87 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/dynasty_perks/iqta_dawla_perks.txt
+# IQTA MOD: the Dawla legacy (common/dynasty_legacies/iqta_dawla_legacies.txt), weakest to strongest
+
+iqta_dawla_legacy_1 = { # Heirs of the Caliphate
+	legacy = iqta_dawla_legacy_track
+
+	can_be_picked = { iqta_eligible_for_dawla_legacy_trigger = yes }
+
+	effect = {
+		custom_description_no_bullet = { text = iqta_dawla_legacy_1_effect }
+	}
+
+	character_modifier = {
+		monthly_piety_gain_mult = 0.1
+		monthly_prestige_gain_mult = 0.1
+	}
+
+	ai_chance = {
+		value = 11
+		if = {
+			limit = { government_has_flag = government_is_iqta }
+			multiply = 10
+		}
+		if = {
+			limit = { can_start_new_legacy_track_trigger = no }
+			multiply = 0
+		}
+	}
+}
+
+iqta_dawla_legacy_2 = { # Shura
+	legacy = iqta_dawla_legacy_track
+
+	can_be_picked = { iqta_eligible_for_dawla_legacy_trigger = yes }
+
+	effect = {
+		custom_description_no_bullet = { text = iqta_dawla_legacy_2_effect }
+	}
+
+	character_modifier = {
+		vassal_opinion = 5
+	}
+}
+
+iqta_dawla_legacy_3 = { # Hereditary Diploma
+	legacy = iqta_dawla_legacy_track
+
+	can_be_picked = { iqta_eligible_for_dawla_legacy_trigger = yes }
+
+	effect = {
+		custom_description_no_bullet = { text = iqta_dawla_legacy_3_effect }
+	}
+
+	character_modifier = {
+		legitimacy_gain_mult = 0.1
+	}
+}
+
+iqta_dawla_legacy_4 = { # Lawgiver
+	legacy = iqta_dawla_legacy_track
+
+	can_be_picked = { iqta_eligible_for_dawla_legacy_trigger = yes }
+
+	effect = {
+		custom_description_no_bullet = { text = iqta_dawla_legacy_4_effect }
+	}
+
+	character_modifier = {
+		governor_efficiency_add = 0.05
+	}
+}
+
+iqta_dawla_legacy_5 = { # Slave Corps
+	legacy = iqta_dawla_legacy_track
+
+	can_be_picked = { iqta_eligible_for_dawla_legacy_trigger = yes }
+
+	effect = {
+		custom_description_no_bullet = { text = iqta_dawla_legacy_5_mamluk_effect }
+		custom_description_no_bullet = { text = iqta_dawla_legacy_5_outsiders_effect }
+	}
+
+	character_modifier = {
+		archer_cavalry_damage_mult = 0.1
+		archer_cavalry_toughness_mult = 0.1
+	}
+}

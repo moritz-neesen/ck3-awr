@@ -1,0 +1,3 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_music_events.txt
+# IQTA MOD: no events (the Diwan war themes play from the on_declared_war_play_music override)
+namespace = iqta_music

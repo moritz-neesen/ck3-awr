@@ -1,0 +1,10 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/script_values/iqta_harem_values.txt
+# IQTA MOD: the Qahramana's salary: half the Keeper of the Harem's
+iqta_qahramana_salary_value = {
+	value = keeper_of_the_harem_total_salary_value
+	multiply = {
+		value = 0.5
+		desc = court_position_halved_salary
+		format = "BASE_VALUE_FORMAT_DECIMALS_MINUS_POSITIVE"
+	}
+}

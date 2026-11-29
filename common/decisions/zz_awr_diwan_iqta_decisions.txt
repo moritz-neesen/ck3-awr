@@ -1,0 +1,115 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/decisions/iqta_decisions.txt
+# IQTA MOD: Establish Hereditary Rule - an Iqta governor turns his lands into a hereditary Clan holding,
+# after the Japanese "Establish House Fief" (tgp_japan_establish_house_fief_decision).
+# Without permission (Petition Liege, house_fief petition) it is a crime against his liege and, as in Japan, the top ruler.
+iqta_claim_hereditary_rule_decision = {
+	decision_group_type = major
+	title = iqta_claim_hereditary_rule_decision
+	desc = iqta_claim_hereditary_rule_decision_desc
+	selection_tooltip = iqta_claim_hereditary_rule_decision_tooltip
+	confirm_text = iqta_claim_hereditary_rule_decision_confirm
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_cerimonial_decision.dds"
+	}
+	sort_order = 80
+
+	cost = {
+		prestige = {
+			value = 500
+			add = {
+				value = 250
+				multiply = domain_size
+			}
+		}
+		gold = {
+			value = 0
+			add = {
+				value = 50
+				multiply = domain_size
+			}
+		}
+	}
+
+	is_shown = {
+		government_has_flag = government_is_iqta
+		is_landed = yes
+		is_independent_ruler = no
+		liege ?= { government_has_flag = government_is_iqta }
+	}
+
+	is_valid = {
+		# His estate stands in his own province (players only; as Japan, the AI's estate is moved for it)
+		trigger_if = {
+			limit = { is_ai = no }
+			custom_tooltip = {
+				text = iqta_claim_hereditary_rule_estate_tt
+				domicile.domicile_location.county.holder ?= this
+			}
+		}
+		# No direct descendant serves as a governor
+		custom_tooltip = {
+			text = iqta_claim_hereditary_rule_descendant_tt
+			iqta_any_descendant_is_governor_trigger = no
+		}
+		# No direct descendant is his liege
+		custom_tooltip = {
+			text = create_cadet_branch_decision_liege_is_descendant
+			any_liege_or_above_is_descendant = no
+		}
+		# Not under the strongest Administrative Authority
+		custom_tooltip = {
+			text = iqta_claim_hereditary_rule_authority_tt
+			top_liege = { NOT = { has_realm_law = diwan_authority_3 } }
+		}
+		# The AI does not flip back right after accepting Demand Administrative Government
+		trigger_if = {
+			limit = { is_ai = yes }
+			NOR = {
+				var:demand_admin_accepted_ai_block ?= liege
+				var:demand_admin_accepted_ai_block ?= top_liege
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		highest_held_title_tier >= tier_county
+		NOT = { is_at_war_with = liege }
+	}
+
+	effect = {
+		hidden_effect = { # As Japan: move the AI's estate to his capital
+			if = {
+				limit = {
+					is_ai = yes
+					exists = domicile
+					is_landed = yes
+					domicile.domicile_location.county != capital_county
+				}
+				domicile = { move_domicile = root.capital_province }
+			}
+		}
+		# A crime against his liege and, as in Japan, against the top ruler, unless each gave his permission
+		iqta_become_clan_house_effect = { GRANTED = no }
+	}
+
+	# AI: a mirror of the Japanese Establish House Fief (tgp_japan_establish_house_fief_decision), with Iqta equivalents.
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 6
+		duchy = 6
+		kingdom = 6 # IQTA MOD: kingdom-level governors ("Diwan of X") may go hereditary too (Japan: 0)
+		empire = 6
+		hegemony = 0
+	}
+
+	ai_potential = {
+		is_landed = yes
+		government_has_flag = government_is_iqta
+	}
+
+	ai_will_do = {
+		base = -25
+		iqta_hereditary_ai_modifier = yes # The Japanese House Fief AI (common/scripted_modifiers/iqta_scripted_modifiers.txt)
+	}
+}

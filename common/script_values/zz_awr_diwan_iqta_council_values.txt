@@ -1,0 +1,59 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/script_values/iqta_council_values.txt
+# IQTA MOD: Notables of the Diwan (common/scripted_effects/iqta_council_effects.txt).
+
+# How many Notables an empire-level Diwan ruler has: one for each Diwan seat beyond the vanilla five (Sahib al-Shurta,
+# Qadi al-Qudat, Diwan al-Zimam, Diwan al-Khassa), so that the Powerful Vassals (5 at empire rank) and the Notables
+# together are as many as the council seats.
+iqta_notable_count_value = 4
+
+# Rank of a vassal, as the vanilla Powerful Vassal rank (NPowerfulVassal: military strength, tier x100, income x50), with
+# the same rubber banding for the sitting Notables (x1.25). Root = the vassal.
+iqta_notable_rank_value = {
+	value = max_military_strength
+	add = {
+		value = highest_held_title_tier
+		multiply = 100
+	}
+	add = {
+		value = monthly_character_income
+		multiply = 50
+	}
+	if = {
+		limit = { has_character_flag = iqta_notable_prev }
+		multiply = 1.25
+	}
+}
+
+# IQTA MOD: the Grand Vizier's tasks (common/council_tasks/iqta_dawawin_tasks.txt). Root = the Grand Vizier.
+# Aptitude he adds to every court official (Supervise Court Positions) and every tax collector (Supervise Tax
+# Collectors) while the task is active, as the vanilla Seneschal's Improve Court adds to the court.
+iqta_gv_court_aptitude_value = {
+	value = diplomacy
+	multiply = 0.5
+	min = 3
+	max = 15
+}
+iqta_gv_tax_aptitude_value = {
+	value = stewardship
+	multiply = 0.5
+	min = 3
+	max = 15
+}
+# Governor Efficiency (in %) he adds to every governor (Supervise Governors)
+iqta_gv_governor_efficiency_value = {
+	value = stewardship
+	multiply = 0.25
+	min = 1
+	max = 6
+}
+# Monthly chance (%) that one official raises a skill under him (as the vanilla Court Tutor's Improve Others)
+iqta_gv_improve_chance_diplomacy_value = {
+	value = 1
+	add = { value = diplomacy multiply = 0.5 }
+	max = 15
+}
+iqta_gv_improve_chance_stewardship_value = {
+	value = 1
+	add = { value = stewardship multiply = 0.5 }
+	max = 15
+}

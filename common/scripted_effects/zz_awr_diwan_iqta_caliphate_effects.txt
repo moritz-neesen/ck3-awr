@@ -1,0 +1,1093 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/iqta_caliphate_effects.txt
+# IQTA MOD: The Caliphate
+
+# Character scope: the ruler the Caliph invests. scope:iqta_caliph is the Caliph.
+# $LEGITIMACY$ = yes adds the one-time legitimacy of a sought investiture (the Protector's standing investiture does not)
+iqta_grant_caliphal_investiture_effect = {
+	if = { # IQTA MOD: never to one who defies the Caliph
+		limit = { iqta_defies_caliph_trigger = no }
+		iqta_grant_caliphal_investiture_granted_effect = { LEGITIMACY = $LEGITIMACY$ }
+	}
+}
+
+iqta_grant_caliphal_investiture_granted_effect = {
+	remove_character_modifier = iqta_caliphal_investiture_modifier
+	remove_character_modifier = iqta_caliphal_investiture_weak_modifier
+	remove_character_modifier = iqta_caliphal_investiture_supreme_modifier
+	# IQTA MOD: one investiture, worth the same whatever the Caliph's standing (as a vanilla coronation is worth the same
+	# whoever crowns); his standing decides how readily he grants it and how much it is sought
+	if = {
+		limit = { always = $LEGITIMACY$ }
+		add_legitimacy = {
+			value = medium_legitimacy_gain
+			multiply = 1.5
+		}
+	}
+	add_character_modifier = {
+		modifier = iqta_caliphal_investiture_modifier
+		years = 10
+	}
+	# IQTA MOD: to recognise him is to give up the Caliph's claims on his lands
+	if = {
+		limit = {
+			exists = scope:iqta_caliph
+			scope:iqta_caliph != this
+			any_held_title = { scope:iqta_caliph = { has_claim_on = prev } }
+		}
+		custom_tooltip = iqta_caliph_gives_up_claims_tt
+		hidden_effect = {
+			every_held_title = {
+				limit = { scope:iqta_caliph = { has_claim_on = prev } }
+				scope:iqta_caliph = { remove_claim = prev }
+			}
+		}
+	}
+	# Recognised for life by this Caliphate: never Unrecognised again under it, though the investiture itself runs out
+	if = {
+		limit = { exists = faith.religious_head_title }
+		set_variable = { name = iqta_recognised_by_hof value = faith.religious_head_title }
+	}
+	iqta_caliphate_unrecognised_refresh_effect = yes
+	trigger_event = {
+		id = iqta_caliphate.0020
+		days = 3651
+	}
+	# A king or emperor invested by the Caliph is a Sultan, and so are those who hold his realm after him
+	if = {
+		limit = {
+			highest_held_title_tier >= tier_kingdom
+			exists = primary_title
+		}
+		primary_title = { set_variable = iqta_sultanate }
+		iqta_sultan_naming_update_effect = yes
+	}
+	iqta_caliph_confer_laqab_effect = yes
+}
+
+# Caliph scope: the gifts sent with a request (Seek Investiture, Caliphal Diploma). A Caliph held by another ruler does
+# not keep them all, as the Buyid and Seljuk sultans held the Caliph's income: half go to a protector of his faith,
+# three quarters to a captor of another faith.
+iqta_caliph_receive_gifts_effect = {
+	if = {
+		limit = { iqta_caliph_overlord_trigger = yes }
+		if = {
+			limit = { is_ruler = yes }
+			liege = { save_scope_as = iqta_caliph_keeper }
+		}
+		else = {
+			host = { save_scope_as = iqta_caliph_keeper }
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:iqta_caliph_keeper
+			iqta_caliphate_captive_trigger = yes
+		}
+		add_gold = {
+			value = iqta_seek_investiture_gift_value
+			multiply = 0.25
+		}
+		scope:iqta_caliph_keeper = {
+			add_gold = {
+				value = iqta_seek_investiture_gift_value
+				multiply = 0.75
+			}
+		}
+	}
+	else_if = {
+		limit = { exists = scope:iqta_caliph_keeper }
+		add_gold = {
+			value = iqta_seek_investiture_gift_value
+			multiply = 0.5
+		}
+		scope:iqta_caliph_keeper = {
+			add_gold = {
+				value = iqta_seek_investiture_gift_value
+				multiply = 0.5
+			}
+		}
+	}
+	else = {
+		add_gold = iqta_seek_investiture_gift_value
+	}
+}
+
+# Character scope: a Caliph held by a ruler of his faith. That ruler always holds his investiture.
+iqta_caliphate_protector_investiture_effect = {
+	if = {
+		limit = { iqta_caliphate_protected_trigger = yes }
+		save_scope_as = iqta_caliph
+		if = {
+			limit = { is_ruler = yes }
+			liege = { save_scope_as = iqta_caliph_protector }
+		}
+		else = {
+			host = { save_scope_as = iqta_caliph_protector }
+		}
+		scope:iqta_caliph_protector = {
+			if = {
+				limit = {
+					is_ruler = yes
+					is_independent_ruler = yes
+					iqta_has_caliphal_investiture_trigger = no
+					iqta_can_hold_caliphal_investiture_trigger = yes
+				}
+				iqta_grant_caliphal_investiture_effect = { LEGITIMACY = no }
+			}
+		}
+	}
+}
+
+# Character scope: a ruler joins the defence of a Nominal Caliph. Needs scope:iqta_caliph and scope:iqta_caliph_attacker.
+iqta_caliph_defender_join_effect = {
+	save_temporary_scope_as = iqta_caliph_joiner
+	scope:iqta_caliph = {
+		every_character_war = {
+			limit = {
+				primary_defender = scope:iqta_caliph
+				primary_attacker = scope:iqta_caliph_attacker
+				NOT = { is_participant = scope:iqta_caliph_joiner }
+			}
+			hidden_effect = { set_called_to = scope:iqta_caliph_joiner }
+			add_defender = scope:iqta_caliph_joiner
+		}
+	}
+	iqta_caliph_defender_reward_effect = yes
+}
+
+# IQTA MOD: Character scope: has joined the defence of the Caliph (scope:iqta_caliph): marked for the war's end. Nothing
+# is given for joining; the rewards come only if the war is won (iqta_caliph_defenders_war_end_effect)
+iqta_caliph_defender_reward_effect = {
+	set_variable = {
+		name = iqta_caliph_defended
+		value = scope:iqta_caliph
+	}
+}
+
+# Character scope: a Nominal Caliph attacked from outside his realm. As in a defensive holy war, rulers of his faith in
+# reach may come to his defence: the AI sometimes does (more when he has recognised them, or zealous, devoted to him or
+# strong), players are asked. Needs scope:iqta_caliph and scope:iqta_caliph_attacker.
+iqta_caliph_call_defenders_effect = {
+	scope:iqta_caliph = { # the war, for vanilla's liege and vassal rule
+		random_character_war = {
+			limit = {
+				primary_defender = scope:iqta_caliph
+				primary_attacker = scope:iqta_caliph_attacker
+			}
+			save_scope_as = target
+		}
+	}
+	every_ruler = {
+		limit = {
+			iqta_caliph_defender_eligible_trigger = yes
+			exists = scope:target
+			can_join_war_liege_vassal_check_trigger = { WARRIOR = scope:iqta_caliph JOINER = this } # IQTA MOD: as vanilla allies
+		}
+		if = {
+			limit = { is_ai = no }
+			trigger_event = iqta_caliphate.0002
+		}
+		else = {
+			random = {
+				chance = {
+					value = 5
+					# What he owes the Caliph, and what they think of each other
+					if = {
+						limit = { iqta_caliphate_recognised_standing_trigger = yes }
+						add = 15
+					}
+					if = {
+						limit = { opinion = { target = scope:iqta_caliph value >= 50 } }
+						add = 15
+					}
+					else_if = {
+						limit = { opinion = { target = scope:iqta_caliph value >= 20 } }
+						add = 5
+					}
+					else_if = {
+						limit = { opinion = { target = scope:iqta_caliph value <= -50 } }
+						add = -30
+					}
+					else_if = {
+						limit = { opinion = { target = scope:iqta_caliph value <= -20 } }
+						add = -15
+					}
+					if = {
+						limit = { scope:iqta_caliph = { opinion = { target = prev value >= 50 } } }
+						add = 5
+					}
+					if = {
+						limit = { has_relation_friend = scope:iqta_caliph }
+						add = 20
+					}
+					if = {
+						limit = { has_relation_rival = scope:iqta_caliph }
+						add = -100
+					}
+					if = {
+						limit = { has_relation_rival = scope:iqta_caliph_attacker }
+						add = 15
+					}
+					if = {
+						limit = { has_relation_friend = scope:iqta_caliph_attacker }
+						add = -30
+					}
+					# His rite: a heretic has little love for the Caliph of the orthodox
+					if = {
+						limit = { iqta_heretical_rite_trigger = { CALIPH = scope:iqta_caliph } }
+						add = -20
+					}
+					else_if = {
+						limit = { iqta_other_rite_than_trigger = { CALIPH = scope:iqta_caliph } }
+						add = -5
+					}
+					# Against an attacker not of Islam, it is a holy war in all but name
+					if = {
+						limit = { scope:iqta_caliph_attacker = { NOT = { faith = { religion_tag = islam_religion } } } }
+						add = 15
+					}
+					# His personality, as vanilla AI values
+					if = {
+						limit = { ai_zeal >= 50 }
+						add = 15
+					}
+					else_if = {
+						limit = { ai_zeal <= -50 }
+						add = -15
+					}
+					if = {
+						limit = { ai_boldness >= 50 }
+						add = 10
+					}
+					else_if = {
+						limit = { ai_boldness <= -50 }
+						add = -10
+					}
+					if = {
+						limit = { ai_honor >= 50 }
+						add = 5
+					}
+					# Whether he can afford a war
+					if = {
+						limit = { is_at_war = yes }
+						add = -25
+					}
+					if = {
+						limit = { max_military_strength > scope:iqta_caliph_attacker.max_military_strength }
+						add = 15
+					}
+					else_if = {
+						limit = { max_military_strength < scope:iqta_caliph_attacker.iqta_half_military_strength }
+						add = -20
+					}
+					if = { # a Muslim attacker: the faithful are invited, not called, and few come (as al-Mustarshid in 1135)
+						limit = { scope:iqta_caliph_attacker = { faith = { religion_tag = islam_religion } } }
+						multiply = 0.5
+					}
+					min = 0
+					max = 90
+				}
+				iqta_caliph_defender_join_effect = yes
+			}
+		}
+	}
+}
+
+# Root = the casus belli of an ended war. Those who came to the defence of the Caliph (the primary defender) are rewarded
+# only if they bore at least a tenth of the defending side's war contribution and it is won (a lesser part: a little piety): piety as in a defensive holy war, the Caliph's opinion, robes of honour, the investiture (renewed
+# if it has run out) and his banners. A little piety on white peace; nothing on defeat.
+iqta_caliph_defenders_war_end_effect = {
+	root.war = { save_temporary_scope_as = iqta_ended_war }
+	# IQTA MOD: a tenth of the defending side's war contribution earns the full reward
+	set_local_variable = {
+		name = iqta_defence_total
+		value = 0
+	}
+	root.war = {
+		every_war_defender = {
+			save_temporary_scope_as = iqta_defence_member
+			change_local_variable = {
+				name = iqta_defence_total
+				add = "scope:iqta_ended_war.war_contribution(scope:iqta_defence_member)"
+			}
+		}
+	}
+	set_local_variable = {
+		name = iqta_defence_threshold
+		value = local_var:iqta_defence_total
+	}
+	change_local_variable = {
+		name = iqta_defence_threshold
+		multiply = 0.1
+	}
+	root.war = {
+		every_war_defender = {
+			limit = { var:iqta_caliph_defended ?= scope:defender }
+			save_temporary_scope_as = iqta_caliph_rewarded
+			set_local_variable = {
+				name = iqta_defence_own
+				value = "scope:iqta_ended_war.war_contribution(scope:iqta_caliph_rewarded)"
+			}
+			if = {
+				limit = {
+					always = $VICTORY$
+					local_var:iqta_defence_own > 0
+					local_var:iqta_defence_own >= local_var:iqta_defence_threshold
+				}
+				scope:defender = {
+					save_temporary_scope_as = iqta_caliph
+					add_opinion = {
+						target = scope:iqta_caliph_rewarded
+						modifier = iqta_defended_the_caliph_opinion
+					}
+				}
+				add_piety = major_piety_gain
+				iqta_answer_caliph_summons_effect = yes # IQTA MOD: robes of honour and the investiture
+				iqta_receive_alwiyah_effect = yes # IQTA MOD: the Caliph's banners for those who saved him
+			}
+			else_if = { # a lesser part in a victory, or a white peace
+				limit = {
+					OR = {
+						always = $WHITE_PEACE$
+						AND = {
+							always = $VICTORY$
+							local_var:iqta_defence_own > 0
+						}
+					}
+				}
+				add_piety = minor_piety_gain
+			}
+			remove_variable = iqta_caliph_defended
+		}
+	}
+}
+
+#############################################################
+# THE CALIPHATE SITUATION (common/situation/situations/iqta_caliphate_situation.txt)
+#############################################################
+
+# A Caliphate for each Caliph's title, like the Christian Church: one situation type per Islamic Head of Faith title
+# (common/situation/situations/iqta_caliphate_situation.txt). $TYPE$ = the situation type, $TITLE$ = its title.
+# Started once its title has a holder, in the state of his current standing.
+iqta_caliphate_situation_start_effect = {
+	if = {
+		limit = {
+			NOT = { exists = situation:$TYPE$ }
+			exists = $TITLE$.holder
+		}
+		$TITLE$.holder = { save_scope_as = iqta_caliph }
+		if = {
+			limit = { scope:iqta_caliph = { iqta_caliphate_captive_trigger = yes } }
+			start_situation = {
+				type = $TYPE$
+				start_phase = iqta_caliphate_captive
+				save_scope_as = iqta_new_caliphate
+			}
+		}
+		else_if = {
+			limit = { scope:iqta_caliph = { iqta_caliphate_protected_trigger = yes } }
+			start_situation = {
+				type = $TYPE$
+				start_phase = iqta_caliphate_protected
+				save_scope_as = iqta_new_caliphate
+			}
+		}
+		else_if = {
+			limit = { scope:iqta_caliph = { iqta_caliphate_ascending_trigger = yes } }
+			start_situation = {
+				type = $TYPE$
+				start_phase = iqta_caliphate_ascending
+				save_scope_as = iqta_new_caliphate
+			}
+		}
+		else_if = {
+			limit = { scope:iqta_caliph = { iqta_caliphate_supreme_trigger = yes } }
+			start_situation = {
+				type = $TYPE$
+				start_phase = iqta_caliphate_supreme
+				save_scope_as = iqta_new_caliphate
+			}
+		}
+		else = {
+			start_situation = {
+				type = $TYPE$
+				start_phase = iqta_caliphate_nominal
+				save_scope_as = iqta_new_caliphate
+			}
+		}
+	}
+	# Set up once, whether the game or this script started it
+	situation:$TYPE$ ?= {
+		if = {
+			limit = {
+				NOT = { has_variable = iqta_caliphate_title }
+				exists = $TITLE$.holder
+			}
+			set_variable = {
+				name = iqta_caliphate_title
+				value = $TITLE$
+			}
+			set_variable = {
+				name = iqta_caliphate_faith
+				value = $TITLE$.holder.faith
+			}
+			iqta_caliphate_situation_update_effect = yes
+		}
+	}
+}
+
+# Every Caliph's title with a holder and no Caliphate yet gets one (game start, and when such a title is gained)
+iqta_caliphate_situation_start_all_effect = {
+	iqta_caliphate_situation_start_effect = { TYPE = iqta_caliphate_sunni TITLE = title:d_sunni }
+	iqta_caliphate_situation_start_effect = { TYPE = iqta_caliphate_shiite TITLE = title:d_shiite }
+	iqta_caliphate_situation_start_effect = { TYPE = iqta_caliphate_masmudi TITLE = title:d_masmudi }
+	iqta_caliphate_situation_start_effect = { TYPE = iqta_caliphate_muwalladi TITLE = title:d_muwalladi }
+	# A Caliphate without a Caliph has no meaning: it ends (and starts again when the title has a holder)
+	iqta_caliphate_end_if_vacant_effect = { TYPE = iqta_caliphate_sunni TITLE = title:d_sunni }
+	iqta_caliphate_end_if_vacant_effect = { TYPE = iqta_caliphate_shiite TITLE = title:d_shiite }
+	iqta_caliphate_end_if_vacant_effect = { TYPE = iqta_caliphate_masmudi TITLE = title:d_masmudi }
+	iqta_caliphate_end_if_vacant_effect = { TYPE = iqta_caliphate_muwalladi TITLE = title:d_muwalladi }
+	# The spares: link any other Caliph's title; end a spare whose title is gone, vacant or no longer a Head of Faith
+	iqta_caliphate_spares_check_effect = yes
+}
+
+iqta_caliphate_end_if_vacant_effect = {
+	if = {
+		limit = { NOT = { exists = $TITLE$.holder } }
+		situation:$TYPE$ ?= { end_situation = yes }
+	}
+}
+
+# The Caliph's title is destroyed (no holder left): its Caliphate ends. $TITLE$ = the destroyed title.
+iqta_caliphate_end_for_title_effect = {
+	if = {
+		limit = { $TITLE$ = title:d_sunni }
+		situation:iqta_caliphate_sunni ?= { end_situation = yes }
+	}
+	else_if = {
+		limit = { $TITLE$ = title:d_shiite }
+		situation:iqta_caliphate_shiite ?= { end_situation = yes }
+	}
+	else_if = {
+		limit = { $TITLE$ = title:d_masmudi }
+		situation:iqta_caliphate_masmudi ?= { end_situation = yes }
+	}
+	else_if = {
+		limit = { $TITLE$ = title:d_muwalladi }
+		situation:iqta_caliphate_muwalladi ?= { end_situation = yes }
+	}
+	situation:iqta_caliphate_spare_1 ?= {
+		if = {
+			limit = { var:iqta_caliphate_title ?= $TITLE$ }
+			end_situation = yes
+		}
+	}
+	situation:iqta_caliphate_spare_2 ?= {
+		if = {
+			limit = { var:iqta_caliphate_title ?= $TITLE$ }
+			end_situation = yes
+		}
+	}
+	situation:iqta_caliphate_spare_3 ?= {
+		if = {
+			limit = { var:iqta_caliphate_title ?= $TITLE$ }
+			end_situation = yes
+		}
+	}
+	situation:iqta_caliphate_spare_4 ?= {
+		if = {
+			limit = { var:iqta_caliphate_title ?= $TITLE$ }
+			end_situation = yes
+		}
+	}
+	situation:iqta_caliphate_spare_5 ?= {
+		if = {
+			limit = { var:iqta_caliphate_title ?= $TITLE$ }
+			end_situation = yes
+		}
+	}
+}
+
+# Situation scope: the phase follows the Caliph's standing (run by iqta_caliphate_situation_refresh). Without a Caliph the phase stays as it was.
+iqta_caliphate_situation_update_effect = {
+	if = {
+		limit = {
+			var:iqta_caliphate_title ?= { exists = holder }
+		}
+		var:iqta_caliphate_title.holder = { save_scope_as = iqta_caliph }
+		set_variable = {
+			name = iqta_caliphate_faith
+			value = scope:iqta_caliph.faith
+		}
+		scope:iqta_caliph = { iqta_caliphate_unrecognised_refresh_all_effect = yes }
+		# A Caliph who rules a hegemony: the window shows his Demand Submission over emperors
+		if = {
+			limit = { scope:iqta_caliph = { highest_held_title_tier >= tier_hegemony } }
+			set_variable = iqta_caliph_hegemon
+		}
+		else_if = {
+			limit = { has_variable = iqta_caliph_hegemon }
+			remove_variable = iqta_caliph_hegemon
+		}
+		if = {
+			limit = {
+				scope:iqta_caliph = { iqta_caliphate_captive_trigger = yes }
+				NOT = { situation_current_phase = iqta_caliphate_captive }
+			}
+			trigger_situation_catalyst = catalyst_iqta_caliphate_becomes_captive
+		}
+		else_if = {
+			limit = {
+				scope:iqta_caliph = { iqta_caliphate_protected_trigger = yes }
+				NOT = { situation_current_phase = iqta_caliphate_protected }
+			}
+			trigger_situation_catalyst = catalyst_iqta_caliphate_becomes_protected
+		}
+		else_if = {
+			limit = {
+				scope:iqta_caliph = { iqta_caliphate_nominal_trigger = yes }
+				NOT = { situation_current_phase = iqta_caliphate_nominal }
+			}
+			trigger_situation_catalyst = catalyst_iqta_caliphate_becomes_nominal
+		}
+		else_if = {
+			limit = {
+				scope:iqta_caliph = { iqta_caliphate_ascending_trigger = yes }
+				NOT = { situation_current_phase = iqta_caliphate_ascending }
+			}
+			trigger_situation_catalyst = catalyst_iqta_caliphate_becomes_ascending
+		}
+		else_if = {
+			limit = {
+				scope:iqta_caliph = { iqta_caliphate_supreme_trigger = yes }
+				NOT = { situation_current_phase = iqta_caliphate_supreme }
+			}
+			trigger_situation_catalyst = catalyst_iqta_caliphate_becomes_supreme
+		}
+	}
+}
+
+# Character scope: a player who takes part in a Caliphate sees its introduction once
+iqta_caliphate_intro_for_player_effect = {
+	if = {
+		limit = {
+			is_ai = no
+			NOT = { has_variable = iqta_caliphate_intro_seen }
+		}
+		trigger_event = {
+			id = iqta_caliphate.0010
+			days = 1
+		}
+	}
+}
+
+# Situation scope (phase on_start): the player rulers of the faith hear that the Caliph's standing has changed.
+# Not when the Caliphate is first set up (var:iqta_caliphate_title is set just after).
+iqta_caliphate_state_change_notice_effect = {
+	if = {
+		limit = { var:iqta_caliphate_title ?= { exists = holder } }
+		var:iqta_caliphate_title.holder = { save_scope_as = iqta_caliph }
+		save_scope_value_as = {
+			name = iqta_caliphate_new_state
+			value = flag:$STATE$
+		}
+		every_situation_participant = {
+			limit = { is_ai = no }
+			trigger_event = iqta_caliphate.0011
+		}
+	}
+}
+
+# Character scope: the Sultan style (common/flavorization/iqta_sultan_flavorization.txt) follows the primary title
+iqta_sultan_naming_update_effect = {
+	# IQTA MOD: a primary title of King rank or higher becomes a sultanate when its holder is invested (a Duke invested
+	# who later rises to King), or when a Sultan's primary title changes (he forms a kingdom or empire of his own)
+	if = {
+		limit = {
+			is_alive = yes
+			highest_held_title_tier >= tier_kingdom
+			primary_title ?= {
+				tier >= tier_kingdom
+				NOT = { has_variable = iqta_sultanate }
+			}
+			OR = {
+				iqta_has_caliphal_investiture_trigger = yes
+				has_character_flag = iqta_sultan_flag
+			}
+		}
+		primary_title = { set_variable = iqta_sultanate }
+	}
+	if = {
+		limit = {
+			is_alive = yes
+			primary_title ?= { has_variable = iqta_sultanate }
+		}
+		if = {
+			limit = { NOT = { has_character_flag = iqta_sultan_flag } }
+			add_character_flag = iqta_sultan_flag
+		}
+	}
+	else_if = {
+		limit = { has_character_flag = iqta_sultan_flag }
+		remove_character_flag = iqta_sultan_flag
+	}
+}
+
+# Once per game: the houses that held the Caliph's grant of the sultanate when the game starts (the Seljuks from
+# 1058, the Ghaznavids, the Ayyubids) are Sultans already. Also runs once in a game saved before this existed.
+iqta_sultan_historical_seed_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = iqta_sultan_seeded } }
+		set_global_variable = iqta_sultan_seeded
+		every_ruler = {
+			limit = {
+				highest_held_title_tier >= tier_kingdom
+				exists = primary_title
+				faith = { religion_tag = islam_religion }
+				exists = dynasty
+				OR = {
+					dynasty = dynasty:613 # Seljuk
+					dynasty = dynasty:790 # Ghaznavid
+					dynasty = dynasty:24000 # Ayyubid
+				}
+			}
+			primary_title = { set_variable = iqta_sultanate }
+			iqta_sultan_naming_update_effect = yes
+		}
+	}
+}
+
+# Any scope: every Caliphate's phase follows its Caliph
+iqta_caliphate_situations_refresh_effect = {
+	situation:iqta_caliphate_sunni ?= { iqta_caliphate_situation_update_effect = yes }
+	situation:iqta_caliphate_shiite ?= { iqta_caliphate_situation_update_effect = yes }
+	situation:iqta_caliphate_masmudi ?= { iqta_caliphate_situation_update_effect = yes }
+	situation:iqta_caliphate_muwalladi ?= { iqta_caliphate_situation_update_effect = yes }
+	situation:iqta_caliphate_spare_1 ?= { iqta_caliphate_situation_update_effect = yes }
+	situation:iqta_caliphate_spare_2 ?= { iqta_caliphate_situation_update_effect = yes }
+	situation:iqta_caliphate_spare_3 ?= { iqta_caliphate_situation_update_effect = yes }
+	situation:iqta_caliphate_spare_4 ?= { iqta_caliphate_situation_update_effect = yes }
+	situation:iqta_caliphate_spare_5 ?= { iqta_caliphate_situation_update_effect = yes }
+}
+
+# Caliph scope (yearly): the rulers who pay him tribute keep his investiture, renewed as it runs out
+iqta_caliphate_tributaries_investiture_effect = {
+	if = {
+		limit = { iqta_is_caliph_trigger = yes }
+		save_scope_as = iqta_caliph
+		every_tributary = {
+			limit = {
+				is_ruler = yes # IQTA MOD: any tributary of his faith
+				faith.religious_head ?= scope:iqta_caliph
+				iqta_has_caliphal_investiture_trigger = no
+				iqta_can_hold_caliphal_investiture_trigger = yes
+			}
+			iqta_grant_caliphal_investiture_effect = { LEGITIMACY = no }
+		}
+	}
+}
+
+# Character scope: an independent ruler of an Islamic faith without his Caliph's investiture is "Unrecognised by the
+# Caliph" while the Caliph is Ascending or Supreme. Run when this can change: game start, the Caliph's standing changes,
+# the ruler gains or loses a title, changes faith or liege, gains the investiture, or it runs out (iqta_caliphate.0020).
+iqta_caliphate_unrecognised_refresh_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			is_ruler = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_kingdom # IQTA MOD: only kings and emperors
+			faith = { religion_tag = islam_religion }
+			faith.religious_head ?= {
+				this != prev
+				iqta_is_caliph_trigger = yes
+				iqta_caliphate_supreme_trigger = yes
+			}
+			in_diplomatic_range = faith.religious_head
+			iqta_caliphate_recognised_standing_trigger = no
+			iqta_can_hold_caliphal_investiture_trigger = yes
+		}
+		if = {
+			limit = { has_character_modifier = iqta_unrecognised_by_caliph_ascending_modifier }
+			remove_character_modifier = iqta_unrecognised_by_caliph_ascending_modifier
+		}
+		if = {
+			limit = { NOT = { has_character_modifier = iqta_unrecognised_by_caliph_supreme_modifier } }
+			add_character_modifier = iqta_unrecognised_by_caliph_supreme_modifier
+		}
+	}
+	else_if = {
+		limit = {
+			is_alive = yes
+			is_ruler = yes
+			is_landed = yes
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_kingdom # IQTA MOD: only kings and emperors
+			faith = { religion_tag = islam_religion }
+			faith.religious_head ?= {
+				this != prev
+				iqta_is_caliph_trigger = yes
+				iqta_caliphate_ascending_trigger = yes
+			}
+			in_diplomatic_range = faith.religious_head
+			iqta_caliphate_recognised_standing_trigger = no
+			iqta_can_hold_caliphal_investiture_trigger = yes
+		}
+		if = {
+			limit = { has_character_modifier = iqta_unrecognised_by_caliph_supreme_modifier }
+			remove_character_modifier = iqta_unrecognised_by_caliph_supreme_modifier
+		}
+		if = {
+			limit = { NOT = { has_character_modifier = iqta_unrecognised_by_caliph_ascending_modifier } }
+			add_character_modifier = iqta_unrecognised_by_caliph_ascending_modifier
+		}
+	}
+	else = {
+		if = {
+			limit = { has_character_modifier = iqta_unrecognised_by_caliph_ascending_modifier }
+			remove_character_modifier = iqta_unrecognised_by_caliph_ascending_modifier
+		}
+		if = {
+			limit = { has_character_modifier = iqta_unrecognised_by_caliph_supreme_modifier }
+			remove_character_modifier = iqta_unrecognised_by_caliph_supreme_modifier
+		}
+	}
+}
+
+# Caliph scope: his standing changed; the independent rulers of his faith are looked at again
+iqta_caliphate_unrecognised_refresh_all_effect = {
+	save_scope_as = iqta_unrec_caliph
+	every_independent_ruler = {
+		limit = {
+			OR = {
+				faith.religious_head ?= scope:iqta_unrec_caliph
+				has_character_modifier = iqta_unrecognised_by_caliph_ascending_modifier
+				has_character_modifier = iqta_unrecognised_by_caliph_supreme_modifier
+			}
+		}
+		iqta_caliphate_unrecognised_refresh_effect = yes
+	}
+}
+
+# IQTA MOD: the spare Caliphates (common/situation/situations/iqta_caliphate_situation.txt)
+
+# Title scope: a Muslim Head of Faith title with no Caliphate yet gets the first free spare
+iqta_caliphate_spare_link_effect = {
+	if = {
+		limit = {
+			exists = holder
+			holder = { iqta_is_caliph_trigger = yes }
+			holder.faith.religious_head_title ?= this
+			iqta_caliphate_title_has_situation_trigger = no
+		}
+		save_scope_as = iqta_spare_title
+		if = {
+			limit = { NOT = { exists = situation:iqta_caliphate_spare_1 } }
+			iqta_caliphate_spare_start_effect = { TYPE = iqta_caliphate_spare_1 }
+		}
+		else_if = {
+			limit = { NOT = { exists = situation:iqta_caliphate_spare_2 } }
+			iqta_caliphate_spare_start_effect = { TYPE = iqta_caliphate_spare_2 }
+		}
+		else_if = {
+			limit = { NOT = { exists = situation:iqta_caliphate_spare_3 } }
+			iqta_caliphate_spare_start_effect = { TYPE = iqta_caliphate_spare_3 }
+		}
+		else_if = {
+			limit = { NOT = { exists = situation:iqta_caliphate_spare_4 } }
+			iqta_caliphate_spare_start_effect = { TYPE = iqta_caliphate_spare_4 }
+		}
+		else_if = {
+			limit = { NOT = { exists = situation:iqta_caliphate_spare_5 } }
+			iqta_caliphate_spare_start_effect = { TYPE = iqta_caliphate_spare_5 }
+		}
+	}
+}
+
+# Starts spare $TYPE$ for scope:iqta_spare_title, in the state its Caliph is in
+iqta_caliphate_spare_start_effect = {
+	scope:iqta_spare_title.holder = { save_scope_as = iqta_caliph }
+	if = {
+		limit = { scope:iqta_caliph = { iqta_caliphate_captive_trigger = yes } }
+		start_situation = { type = $TYPE$ start_phase = iqta_caliphate_captive }
+	}
+	else_if = {
+		limit = { scope:iqta_caliph = { iqta_caliphate_protected_trigger = yes } }
+		start_situation = { type = $TYPE$ start_phase = iqta_caliphate_protected }
+	}
+	else_if = {
+		limit = { scope:iqta_caliph = { iqta_caliphate_ascending_trigger = yes } }
+		start_situation = { type = $TYPE$ start_phase = iqta_caliphate_ascending }
+	}
+	else_if = {
+		limit = { scope:iqta_caliph = { iqta_caliphate_supreme_trigger = yes } }
+		start_situation = { type = $TYPE$ start_phase = iqta_caliphate_supreme }
+	}
+	else = {
+		start_situation = { type = $TYPE$ start_phase = iqta_caliphate_nominal }
+	}
+	situation:$TYPE$ ?= {
+		set_variable = { name = iqta_caliphate_title value = scope:iqta_spare_title }
+		set_variable = { name = iqta_caliphate_faith value = scope:iqta_caliph.faith }
+		iqta_caliphate_situation_update_effect = yes
+	}
+}
+
+# Ends the spares that have lost their meaning, then links every Caliph's title that has no Caliphate
+iqta_caliphate_spares_check_effect = {
+	situation:iqta_caliphate_spare_1 ?= {
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = var:iqta_caliphate_title }
+					NOT = { exists = var:iqta_caliphate_title.holder }
+					NOT = { var:iqta_caliphate_title.holder.faith.religious_head_title ?= var:iqta_caliphate_title }
+				}
+			}
+			end_situation = yes
+		}
+	}
+	situation:iqta_caliphate_spare_2 ?= {
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = var:iqta_caliphate_title }
+					NOT = { exists = var:iqta_caliphate_title.holder }
+					NOT = { var:iqta_caliphate_title.holder.faith.religious_head_title ?= var:iqta_caliphate_title }
+				}
+			}
+			end_situation = yes
+		}
+	}
+	situation:iqta_caliphate_spare_3 ?= {
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = var:iqta_caliphate_title }
+					NOT = { exists = var:iqta_caliphate_title.holder }
+					NOT = { var:iqta_caliphate_title.holder.faith.religious_head_title ?= var:iqta_caliphate_title }
+				}
+			}
+			end_situation = yes
+		}
+	}
+	situation:iqta_caliphate_spare_4 ?= {
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = var:iqta_caliphate_title }
+					NOT = { exists = var:iqta_caliphate_title.holder }
+					NOT = { var:iqta_caliphate_title.holder.faith.religious_head_title ?= var:iqta_caliphate_title }
+				}
+			}
+			end_situation = yes
+		}
+	}
+	situation:iqta_caliphate_spare_5 ?= {
+		if = {
+			limit = {
+				OR = {
+					NOT = { exists = var:iqta_caliphate_title }
+					NOT = { exists = var:iqta_caliphate_title.holder }
+					NOT = { var:iqta_caliphate_title.holder.faith.religious_head_title ?= var:iqta_caliphate_title }
+				}
+			}
+			end_situation = yes
+		}
+	}
+	every_ruler = {
+		limit = {
+			iqta_is_caliph_trigger = yes
+			exists = faith.religious_head_title
+		}
+		faith.religious_head_title = { iqta_caliphate_spare_link_effect = yes }
+	}
+}
+
+# Character scope: the ruler loses the Caliph's investiture (he became a vassal, left the Caliph's faith, or made war on
+# the Caliph). Players are told. $FOR_LIFE$ = yes also ends his lifetime recognition (war on the Caliph).
+iqta_caliphal_investiture_lost_effect = {
+	if = {
+		limit = { always = $FOR_LIFE$ }
+		remove_variable = iqta_recognised_by_hof
+	}
+	if = {
+		limit = { iqta_has_caliphal_investiture_trigger = yes }
+		send_interface_toast = {
+			type = event_toast_effect_bad
+			title = iqta_caliphal_investiture_lost_toast
+			left_icon = root
+			remove_character_modifier = iqta_caliphal_investiture_modifier
+			remove_character_modifier = iqta_caliphal_investiture_weak_modifier
+			remove_character_modifier = iqta_caliphal_investiture_supreme_modifier
+		}
+	}
+	iqta_caliphate_unrecognised_refresh_effect = yes
+}
+
+# IQTA MOD: Character scope: the Caliph confers an honorific name (laqab) on a ruler who has none
+iqta_caliph_confer_laqab_effect = {
+	if = {
+		limit = { has_any_nickname = no }
+		random_list = {
+			# IQTA MOD: al-Dawla before about 1060 (the Buyids, Mahmud of Ghazni), al-Din after (the Seljuk age)
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_mu_izz_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_rukn_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_imad_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_adud_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_yamin_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_sayf_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_nasir_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_sharaf_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_baha_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_izz_al_dawla }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_rukn_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_nasir_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_izz_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_shams_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_nur_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_imad_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_sayf_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_ghiyath_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_mu_izz_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_jalal_al_din }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_jalal_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_samsam_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_musharraf_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_sultan_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_ala_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_husam_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_nizam_al_dawla }
+			1 = { modifier = { add = 3 current_year < 1060 } give_nickname = iqta_nick_zayn_al_dawla }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_salah_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_najm_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_asad_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_qutb_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_fakhr_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_taj_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_badr_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_sharaf_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_ala_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_muzaffar_al_din }
+			1 = { modifier = { add = 3 current_year >= 1060 } give_nickname = iqta_nick_zahir_al_din }
+		}
+	}
+}
+
+# IQTA MOD: Character scope: receives robes of honour (khil'ah) from the Caliph (scope:iqta_caliph): on adopting the
+# Diwan or winning a crown, for coming to his defence, or in answer to a victory proclamation. Robes are the Caliph's
+# recognition: recognised for life by this Caliphate, as the investiture recognises (never Unrecognised again under it)
+iqta_receive_khilah_effect = {
+	if = { # IQTA MOD: never to one who defies the Caliph
+		limit = { iqta_defies_caliph_trigger = no }
+		iqta_receive_khilah_granted_effect = yes
+	}
+}
+
+iqta_receive_khilah_granted_effect = {
+	remove_character_modifier = iqta_khilah_modifier # older saves
+	if = {
+		limit = { exists = faith.religious_head_title }
+		set_variable = { name = iqta_recognised_by_hof value = faith.religious_head_title }
+	}
+	iqta_caliphate_unrecognised_refresh_effect = yes
+	# IQTA MOD: to recognise him is to give up the Caliph's claims on his lands
+	if = {
+		limit = {
+			exists = scope:iqta_caliph
+			scope:iqta_caliph != this
+			any_held_title = { scope:iqta_caliph = { has_claim_on = prev } }
+		}
+		custom_tooltip = iqta_caliph_gives_up_claims_tt
+		hidden_effect = {
+			every_held_title = {
+				limit = { scope:iqta_caliph = { has_claim_on = prev } }
+				scope:iqta_caliph = { remove_claim = prev }
+			}
+		}
+	}
+	add_prestige = medium_prestige_gain
+	add_opinion = {
+		target = scope:iqta_caliph
+		modifier = iqta_khilah_received_opinion
+	}
+}
+
+# IQTA MOD: Character scope: the Caliph's black banners (alwiyah), granted to a sword of the Caliphate
+iqta_receive_alwiyah_effect = {
+	remove_character_modifier = iqta_alwiyah_modifier
+	add_character_modifier = {
+		modifier = iqta_alwiyah_modifier
+		years = 10
+	}
+}
+
+# IQTA MOD: Character scope: helped the Caliph (scope:iqta_caliph) win a war against those who attacked him
+# (iqta_caliph_defenders_war_end_effect): robes of honour, and the investiture if he lacks it.
+iqta_answer_caliph_summons_effect = {
+	iqta_receive_khilah_effect = yes
+	if = {
+		limit = {
+			iqta_can_hold_caliphal_investiture_trigger = yes
+			iqta_has_caliphal_investiture_trigger = no
+		}
+		iqta_grant_caliphal_investiture_effect = { LEGITIMACY = yes }
+	}
+}
+
+# IQTA MOD: Character scope: the victor of a war over $VANQUISHED$ (iqta_bashair_al_fath_eligible_trigger) is offered to
+# send the Caliph a proclamation of victory (events/iqta_caliphate_events.txt iqta_caliphate.0040)
+iqta_bashair_al_fath_start_effect = {
+	set_variable = {
+		name = iqta_bashair_cooldown
+		value = yes
+		years = 5
+	}
+	save_scope_as = iqta_victor
+	$VANQUISHED$ = { save_scope_as = iqta_vanquished }
+	faith.religious_head = { save_scope_as = iqta_caliph }
+	trigger_event = {
+		id = iqta_caliphate.0040
+		days = 3
+	}
+}
+
+# IQTA MOD: Character scope: a king or emperor of the Caliph's faith who has just adopted the Diwan, and whom the Caliph
+# has never recognised: a rising ruler. The Caliph is asked whether to send him robes of honour (iqta_caliphate.0065).
+# Fired by the change of government, or by a new crown (iqta_rising_ruler_khilah), never by a pulse.
+iqta_new_diwan_khilah_effect = {
+	if = {
+		limit = {
+			is_independent_ruler = yes
+			highest_held_title_tier >= tier_kingdom
+			faith = { religion_tag = islam_religion }
+			exists = faith.religious_head
+			NOT = { faith.religious_head = this }
+			faith.religious_head = { iqta_is_caliph_trigger = yes }
+			iqta_can_hold_caliphal_investiture_trigger = yes
+			iqta_caliphate_recognised_standing_trigger = no
+			iqta_defies_caliph_trigger = no # IQTA MOD: not one who defies the Caliph
+			NOT = { var:iqta_new_diwan_khilah_asked ?= faith.religious_head_title } # IQTA MOD: once per Caliphate
+			NOT = { has_global_variable = iqta_game_start_adoption } # IQTA MOD: not for realms that start as Diwan
+		}
+		set_variable = { name = iqta_new_diwan_khilah_asked value = faith.religious_head_title } # once per Caliphate
+		save_scope_as = iqta_khilah_candidate
+		faith.religious_head = {
+			trigger_event = {
+				id = iqta_caliphate.0065
+				days = 7
+			}
+		}
+	}
+}
+
+# IQTA MOD: Character scope: the rising ruler receives the Caliph's (scope:iqta_caliph) robes of honour, and with them
+# his recognition for life
+iqta_new_diwan_grant_khilah_effect = {
+	iqta_receive_khilah_effect = yes
+	if = {
+		limit = { is_ai = no }
+		trigger_event = iqta_caliphate.0060
+	}
+}

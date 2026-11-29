@@ -1,0 +1,230 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/traits/zzz_iqta_overrides.txt
+# IQTA MOD: single-object overrides (last loaded wins, so this file sorts after the vanilla files).
+# Each object below is the current vanilla object with the edits marked "# IQTA MOD"; everything else is untouched.
+### from common/traits/00_traits.txt
+lifestyle_scholar = {
+	icon = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = lifestyle_scholar.dds
+			}
+			triggered_desc = {
+				trigger = { faith = { religion_tag = christianity_religion } }
+				desc = lifestyle_scholar_christian.dds
+			}
+			triggered_desc = { # IQTA MOD: the Quran for Muslims
+				trigger = { faith = { religion = religion:islam_religion } }
+				desc = iqta_lifestyle_scholar_islamic.dds
+			}
+			desc = lifestyle_scholar.dds
+		}
+	}
+	minimum_age = 16
+	category = fame
+	flag = trait_can_be_replaced
+
+	learning = 1
+
+	monthly_lifestyle_xp_gain_mult = 0.05
+	trade_category_books_xp_gain_mult = 0.1
+
+	ruler_designer_cost = 15
+
+	rite_modifier = {
+		parameter = scholasticism_is_holy
+		monthly_piety_gain_mult = 0.1
+		zealot_opinion = 10
+		learning = 1
+	}
+
+	track = {
+		20 = {
+			trade_category_books_xp_gain_mult = 0.025
+			monthly_lifestyle_xp_gain_mult = 0.025
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+		40 = {
+			trade_category_books_xp_gain_mult = 0.025
+			monthly_lifestyle_xp_gain_mult = 0.025
+			clergy_opinion = 5
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+		60 = {
+			trade_category_books_xp_gain_mult = 0.025
+			monthly_lifestyle_xp_gain_mult = 0.025
+			clergy_opinion = 5
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+		80 = {
+			trade_category_books_xp_gain_mult = 0.025
+			learning = 1
+			monthly_lifestyle_xp_gain_mult = 0.05
+			clergy_opinion = 5
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+		100 = {
+			learning = 1
+			monthly_lifestyle_xp_gain_mult = 0.075
+			clergy_opinion = 5
+			rite_modifier = {
+				parameter = scholasticism_is_holy
+				monthly_piety_gain_mult = 0.1
+				zealot_opinion = 10
+				learning = 1
+			}
+		}
+	}
+
+	# Loc
+	name = {
+		first_valid = {
+			# Divine Interpreter
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value = 100
+					}
+				}
+				desc = trait_lifestyle_scholar_5
+			}
+			# Scholarly Eminence
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 80
+					}
+				}
+				desc = trait_lifestyle_scholar_4
+			}
+			# Doctor of Scripture
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 60
+					}
+				}
+				desc = trait_lifestyle_scholar_3
+			}
+			# Exegete
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 40
+					}
+				}
+				desc = trait_lifestyle_scholar_2
+			}
+			# Initiate
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value = 20
+					}
+				}
+				desc = trait_lifestyle_scholar_1
+			}
+			# Scholar
+			desc = trait_lifestyle_scholar
+		}
+	}
+
+	# Loc
+	desc = {
+		first_valid = {
+			# The trait can never go higher than the first level if it's not assigned to a character
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+			}
+			# Divine Interpreter
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value = 100
+					}
+				}
+				desc = trait_lifestyle_scholar_5_desc
+			}
+			# Scholastic Eminence 
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 80
+					}
+				}
+				desc = trait_lifestyle_scholar_4_desc
+			}
+			# Doctor of Scripture
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 60
+					}
+				}
+				desc = trait_lifestyle_scholar_3_desc
+			}
+			# Exegete
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 40
+					}
+				}
+				desc = trait_lifestyle_scholar_2_desc
+			}
+			# Initiate
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 20
+					}
+				}
+				desc = trait_lifestyle_scholar_1_desc
+			}
+			# 
+			desc = trait_lifestyle_scholar_desc
+		}
+	}
+}

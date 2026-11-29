@@ -1,0 +1,74 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/script_values/iqta_concubine_values.txt
+# IQTA MOD: how many concubines a Diwan ruler of an Islamic faith with Polygamy may keep: a hegemon 20, an emperor 10, a king 5
+iqta_concubine_cap_value = {
+	value = 0
+	if = {
+		limit = {
+			has_realm_law_flag = uses_diwan_authority
+			rite ?= { rite_has_doctrine = doctrine_polygamy }
+			is_male = yes # IQTA MOD: a woman keeps no concubines
+		}
+		if = {
+			limit = { highest_held_title_tier >= tier_hegemony }
+			value = 20
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_empire }
+			value = 10
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			value = 5
+		}
+	}
+}
+
+# vanilla's expectation (DESIRED_CONCUBINES_PER_TIER = { 0 0 0 1 2 3 3 }) a Muslim who may keep no concubines is spared:
+# how many he falls short of it (each costs 0.1 prestige a month; iqta_no_concubines_expected_N_modifier gives it back)
+iqta_concubines_not_expected_value = {
+	value = 0
+	if = {
+		limit = {
+			is_landed = yes
+			allowed_concubines = yes
+			iqta_concubine_rank_capped_trigger = yes
+			iqta_concubine_cap_value <= 0
+		}
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			value = 3
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			value = 2
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_duchy }
+			value = 1
+		}
+		subtract = number_of_concubines
+		min = 0
+	}
+}
+
+# concubines beyond vanilla's expectation of his rank (DESIRED_CONCUBINES_PER_TIER), within the harem's cap: each gives
+# back what a missing one costs (iqta_splendid_harem_N_modifier)
+iqta_concubines_beyond_expected_value = {
+	value = 0
+	if = {
+		limit = {
+			is_landed = yes
+			iqta_concubine_cap_value > 0
+		}
+		value = number_of_concubines
+		max = iqta_concubine_cap_value
+		if = {
+			limit = { highest_held_title_tier >= tier_empire }
+			subtract = 3
+		}
+		else = {
+			subtract = 2
+		}
+		min = 0
+	}
+}

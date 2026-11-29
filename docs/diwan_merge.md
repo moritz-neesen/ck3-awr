@@ -1,51 +1,58 @@
 ﻿# Diwan merged into AWR
 
-Source: "Diwan: Realms of Governors and Clans" by Hobo Sapien, Steam Workshop 3822970988, version 1.0.0, for CK3 1.20.
+Source: "Diwan: Realms of Governors and Clans" by Hobo Sapien, Steam Workshop 3822970988, version for CK3 1.21.0.3
+(downloaded 2026-11-29). The author's README is in `docs/diwan_readme_1.21.txt`.
 AWR is a private mod for six players; the merge saves a second subscription and checksum problems.
 **Do not load the original Diwan mod together with AWR** (duplicate objects and loc keys).
 
-## What changed against the original
-The original replaces 23 vanilla files completely. AWR uses single overrides wherever possible (see `docs/override_rules.md`):
+History: the first merge (Diwan 1.0.0 for CK3 1.20, 2026-10) was replaced on 2026-11-29 (issue 007). The old files
+are in `../../run/_to_delete/diwan_1.0.0/` (outside the mod folder).
 
-| Original (full vanilla copy) | AWR | Objects |
+## File names
+322 files, copied unchanged except one first line (`# AWR: Datei aus "Diwan ..." ... Original: <path>`) and the AWR
+lines named below.
+
+| Original | In AWR | Why |
 |---|---|---|
-| 19 files in `common/` | `zz_awr_diwan_<original name>` in the same folder (LIOS) | 380, of them 333 title-holder flavorization entries |
-| `events/.../petition_liege_events.txt`, `events/diarchy_events/diarchy_events.txt` | `events/awr_diwan_event_overrides.txt` with `id_override_priority = 1` | 4 events + 5 file-local scripted effects/triggers |
-| `gui/shared/lists.gui` | `gui/00_awr_diwan_types.gui` (FIOS, own `types` block) | 1 type |
-| `gui/interaction_modify_vassal_window.gui` | full copy (only possible way) | 1 window |
+| same path as a vanilla file (full replacement): `common/activities/activity_types/hunt.txt`, `common/buildings/holding_buildings/00_nomad_buildings.txt`, `common/domiciles/buildings/00_yurt_buildings.txt`, `common/holdings/00_holdings.txt`, `common/situation/situations/game_extra_nomads_{arabs,horn,sahel}.txt`, `data_binding/mpo_macros.txt`, `events/activities/petition_liege_activity/petition_liege_events.txt`, `gfx/interface/illustrations/scripted_illustrations/ingame.txt`, `gui/window_character.gui` | same path | must replace the vanilla file |
+| `common/**/zzz_X.txt`, `common/**/X.txt`, `events/X.txt`, `music/**/X.txt` | `zz_awr_diwan_X.txt` (leading `zzz_` dropped) | our prefix; still loads after vanilla (no vanilla file name starts with `zz`) |
+| `gui/00_iqta_X.gui` | `gui/00_awr_diwan_X.gui` | GUI types: the `00_` load position stays |
+| `gui/iqta_texticons.gui` | `gui/zz_awr_diwan_iqta_texticons.gui` | our prefix |
+| other `gui/` files (`window_iqta_caliphate.gui`, `window_succession_change_law.gui`, `event_window_widgets/...`) | same name | window and widget names can be referenced by name (`gui_window_name`) |
+| `localization/english/X_l_english.yml`, `localization/replace/english/...` | `zz_awr_diwan_X_l_english.yml` | our prefix |
+| `gfx/`, `music/*.ogg` | same path | referenced by path |
 
-- `@ai_skill_diff_lower_threshold` and `@ai_skill_diff_upper_threshold` are file-local constants of
-  `00_diarch_interactions.txt`; they are copied into `zz_awr_diwan_00_diarch_interactions.txt`.
-- Own files of the mod (`iqta_*`, icons, `iqta_defines.txt`) are copied unchanged, with a header line.
-- Localization: English copied (`awr_diwan_l_english.yml`, `replace/awr_diwan_replace_l_english.yml`; a stray `"` fixed),
-  German added (`awr_diwan_l_german.yml`, `replace/awr_diwan_replace_l_german.yml`), following `docs/conventions.md`.
+Not copied: `README.txt` (now `docs/diwan_readme_1.21.txt`), `descriptor.mod`, `thumbnail.png`,
+`common/buildings/00_nomad_buildings.txt` (empty placeholder of the author).
 
-## After a game update
-Compare every `zz_awr_diwan_*` object, the four events and the window with the new vanilla files.
-`iqta_defines.txt` repeats the full vanilla `GOVERNMENT_TYPES` list plus `iqta_government`: check it for new vanilla governments.
+German: `localization/german/zz_awr_diwan_*_l_german.yml` and `localization/replace/german/...` are generated from the
+English files: 204 of 5633 lines reuse our old German translation (where the English text did not change); all other
+lines are English (issue 010).
+
+## AWR changes to Diwan (plan B, see `docs/research_diwan_realms.md`)
+| Where | Change |
+|---|---|
+| `common/game_rules/zz_awr_diwan_iqta_game_rules.txt` | default of `iqta_diwan_adoption` = `iqta_diwan_adoption_decision` (original: `..._kingdoms`). Effect: no Clan realm turns Diwan on its own, at game start or later; a Clan king or emperor can still take the Diwan with "Adopt Administrative Government". The players can change the rule in the lobby. |
+| `history/titles/awr_diwan_titles.txt` (AWR) | Diwan at game start: Seljuks, Fatimids, Ghaznavids and selected governors (75 titles). Holder dates checked against 1.21: not changed. |
+| `common/on_action/awr_on_actions.txt` (AWR) | `on_game_start` -> `awr_diwan_game_start` -> `awr_diwan_setup_effect` |
+| `common/scripted_effects/awr_diwan_effects.txt` (AWR) | noble families, governor trait, start treasury, and (new) the mark `iqta_diwan_realm` on the primary title, which Diwan's own conversion sets, so that the realm stays Diwan when its ruler changes (`iqta_diwan_realm_keep`) |
+
+The old AWR changes to the Diwan decision and to `change_to_administrative_effect` are not necessary any more: the new
+version does the same through the game rule and the `on_government_change` hook `iqta_administrative_becomes_diwan`.
+The old event override file (`events/awr_diwan_event_overrides.txt`, petition events and `diarchy.1201`) and the full
+copy of `gui/interaction_modify_vassal_window.gui` are removed: the new version brings its own petition events and does
+not change `diarchy.1201` or the vassal window file.
+
+## After a Diwan update
+1. Download, then run `tools/diwan_copy.py` (adapt the paths at the top; rule table above).
+2. Apply the AWR line in the game rule file again.
+3. Compare the full replacement files with the vanilla version of the same game patch.
 
 ## Test
-1. `database_conflicts.log`: one "Overriding entry" line per `zz_awr_diwan_*` object (shows that LIOS works for
-   customizable localization, diarchy types, puppet types, tax slots and flavorization too).
-2. `error.log`: no duplicate event ID for the four events, no unknown scripted effect in `diarchy.1201`.
-3. In game: only the Great Seljuks, the Fatimids and the Ghaznavids are Diwan at game start (the Almoravids,
-   Western Karakhanids, Volga Bulgaria, Soomras and Zirids stay Clan); Nizar (41706) is a governor; no Diwan
-   letter at game start (`ep3_decisions_event.4060` / `.4065`); the rulers and their duchy-rank governor house heads
-   have a noble family title; the vassal contract window shows the Diwan block; German texts appear.
-4. Decision "Adopt Administrative Government" for a Clan king of Islamic faith or Arabic, Iranian or Turkic culture:
-   the Diwan option is shown and gives `iqta_government`.
-
-## AWR changes to Diwan's behaviour (2026-10-24, plan B in `docs/research_diwan_realms.md`)
-
-| Original | AWR |
-|---|---|
-| At game start, every independent Clan realm (Islam or Arabic/Iranian/Turkic culture, kingdom rank and up) is converted (`iqta_game_start_adopt`), with the vanilla letters to the vassals. | Diwan comes from title history: `history/titles/awr_diwan_titles.txt` (75 titles, generated from vanilla history). Only Seljuks, Fatimids, Ghaznavids and selected vassals. `awr_diwan_setup_effect` (on_game_start, no events) adds noble families, the governor trait and a start treasury. |
-| Quarterly check converts such realms later (`iqta_clan_realm_becomes_iqta`). | Removed. |
-| The decision `convert_to_administrative_decision` is hidden for such realms. | Shown, with an extra option "Diwan" (`go_iqta_government`, `flag:dynamic`), valid from kingdom rank for these realms. |
-
-Governors at start (all other vassals stay Clan):
-- Seljuks: Turkish amirs outside the Seljuk house (Atsiz, Eksuk, Ertigin, Murtaza). Seljuk princes and local dynasties stay Clan.
-- Fatimids: Ismaili holders (Haydar of Damascus, al-Majid, al-Mustali, Abdul-Madjid, Nizar, Badr of Acre, Beirut) and the Egyptian counts (Qusayr, Farama, Firaun).
-- Ghaznavids: Kemaladdin (Zamindawar), the princes Majdud and Izedyar, Abul Naim (Lahore).
-To change the list: edit `REALMS` in the generator (see the file header) or the history file directly.
-
+1. `error.log`: no line for `zz_awr_diwan_`, `awr_diwan_`, `iqta_`.
+2. Lobby: game rule "Diwan Adoption" shows "only by decision" as default.
+3. 1066: only Seljuks, Fatimids and Ghaznavids (and the governors in the title history) are Diwan; Almoravids,
+   Western Karakhanids, Volga Bulgaria, Soomras, Zirids stay Clan; Nizar (41706) is a governor; no Diwan letter at
+   game start (`ep3_decisions_event.4060`).
+4. A Clan king of Islamic faith: "Adopt Administrative Government" offers the Diwan.
+5. The Caliphate situation starts (issue 009 decides how it fits Nizar).

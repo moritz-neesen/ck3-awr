@@ -1,0 +1,2 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/succession_appointment/zzz_iqta_overrides.txt
+# IQTA MOD: no succession_appointment overrides (the Muslim-scholar governor preference was removed). Safe to delete.

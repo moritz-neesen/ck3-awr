@@ -1,0 +1,2343 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/council_tasks/zzz_iqta_overrides.txt
+# IQTA MOD: vanilla council tasks, copied whole (marked # IQTA MOD). In the Diwan council (iqta_diwan_council_trigger)
+# tasks leave their vanilla seat for the Diwan seat that does them (common/council_tasks/iqta_dawawin_tasks.txt; clones
+# are not affected, the check is on the vanilla seat): Increase Control and Manage Royal Guards (Marshal -> Shurta),
+# Fabricate Claim (Chaplain -> Qadi), Bestow Royal Favor (Chancellor -> Zimam), Develop County (Steward -> Khassa). Vanilla tasks are never locked; the Court Chaplain's Explore Cultures (a
+# Celestial task) is locked behind Diwan Authority and shown faded until then.
+task_bestow_royal_favor = {
+	position = councillor_chancellor
+	task_type = task_type_court
+	task_progress = task_progress_percentage
+	restart_on_finish = yes
+
+	is_shown = {
+		NOT = { # IQTA MOD: in the Diwan council the Diwan al-Zimam bestows royal favor (as the Minister of Personnel)
+			AND = {
+				has_council_position = councillor_chancellor
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+		}
+		has_dlc_feature = royal_court
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+			}
+			has_council_position = minister_personnel
+		}
+		scope:councillor_liege = {
+			trigger_if = {
+				limit = {
+					government_has_flag = government_is_republic
+				}
+				is_landed = yes
+			}
+		}
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_bestow_royal_favor.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		### Prestige effect
+		desc = task_bestow_royal_favor_prestige_effect_desc
+		# Bureaucrats tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+				scope:councillor.chancellor_bestow_royal_favor_opinion_gain_erudition_bonus >= 1
+			}
+			desc = task_bestoy_royal_favor_effect_desc_bureaucrats_bonus_prestige
+		}
+		# Family Business tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+				scope:councillor.chancellor_bestow_royal_favor_opinion_gain_family_business_bonus >= 1
+			}
+			desc = task_bestoy_royal_favor_effect_desc_family_business_bonus_prestige
+		}
+		# Fp3 Consulted House Member tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_consulted_house_bonus = yes
+				scope:councillor.chancellor_bestow_royal_favor_opinion_gain_consulted_house_bonus >= 1
+			}
+			desc = task_bestoy_royal_favor_effect_desc_consulted_house_bonus_prestige
+		}
+		### Opinion effect
+		desc = task_bestow_royal_favor_opinion_effect_desc
+		# Bureaucrats tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_bestoy_royal_favor_effect_desc_bureaucrats_bonus_opinion
+		}
+		# Family Business tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_bestoy_royal_favor_effect_desc_family_business_bonus_opinion
+		}
+		# Fp3 Consulted House Member tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			desc = task_bestoy_royal_favor_effect_desc_consulted_house_bonus_opinion
+		}
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					scope:councillor.diplomacy > mediocre_skill_rating
+				}
+				desc = task_increase_control_improved_vassal_opinion
+			}
+			triggered_desc = {
+				trigger = {
+					scope:councillor.diplomacy > mediocre_skill_rating
+				}
+				desc = task_increase_control_end_internal_war
+			}
+			triggered_desc = {
+				trigger = {
+					scope:councillor.diplomacy < high_skill_rating
+				}
+				desc = task_increase_control_lose_vassal_opinion
+			}
+			triggered_desc = {
+				trigger = {
+					scope:councillor.diplomacy < high_skill_rating
+					liege = {
+						any_vassal = {
+							government_has_flag = government_is_feudal
+							primary_title.tier > tier_barony
+						}
+					}
+				}
+				desc = task_increase_control_worsen_contract
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		liege = {
+			court_grandeur_current_level >= 2
+		}
+	}
+
+	on_start_task = {
+		scope:councillor.councillor_task_target = {
+			hidden_effect = {
+				send_interface_message = {
+					type = msg_chancellor_task_good
+					title = task_bestow_royal_favor
+					desc = task_bestow_royal_favor_target_message
+					left_icon = scope:councillor_liege
+					#Two different levels depending on the liege's CGV
+					if = {
+						limit = {
+							scope:councillor_liege = {
+								court_grandeur_current_level >= 7
+							}
+						}
+						add_character_modifier = {
+							modifier = chancellor_task_bestow_royal_favor_vassal_boosted_modifier
+						}
+					}
+					else = {
+						add_character_modifier = {
+							modifier = chancellor_task_bestow_royal_favor_vassal_modifier
+						}
+					}
+				}
+			}
+
+			# We check that you're still the target of this council task (this event will loop until you're not)
+			trigger_event = chancellor_task.0999
+		}
+	}
+
+	on_cancel_task = {
+		if = {
+			limit = {
+				OR = {
+					scope:councillor.councillor_task_target = { has_character_modifier = chancellor_task_bestow_royal_favor_vassal_boosted_modifier }
+					scope:councillor.councillor_task_target = { has_character_modifier = chancellor_task_bestow_royal_favor_vassal_modifier }
+				}
+			}
+			scope:councillor.councillor_task_target = {
+				send_interface_message = {
+					type = msg_chancellor_task_bad
+					title = task_bestow_royal_favor
+					desc = task_bestow_royal_favor_target_cancel_message
+					left_icon = scope:councillor_liege
+					if = {
+						limit = { has_character_modifier = chancellor_task_bestow_royal_favor_vassal_boosted_modifier }
+						remove_character_modifier = chancellor_task_bestow_royal_favor_vassal_boosted_modifier
+					}
+					else = { remove_character_modifier = chancellor_task_bestow_royal_favor_vassal_modifier }
+				}
+			}
+		}
+	}
+
+	council_owner_modifier = {
+		name = task_bestow_royal_favor_prestige_modifier
+		monthly_prestige = 1
+		scale = chancellor_bestow_royal_favor_prestige_total
+	}
+
+	monthly_on_action = task_bestow_royal_favor_side_effects
+
+	on_finish_task_court = {
+		scope:councillor_liege = {
+			trigger_event = chancellor_task.0991
+		}
+	}
+
+	valid_target_court = {
+		scope:target_character = {
+			custom_description = {
+				text = chancellor_will_not_increase_their_liege_opinion
+				this != scope:councillor_liege
+			}
+			trigger_if = { # For the sake of tooltips
+				limit = {
+					this != scope:councillor_liege
+				}
+				is_vassal_or_below_of = scope:councillor_liege
+			}
+			is_alive = yes
+			highest_held_title_tier >= tier_county
+			NOT = { is_at_war_with = scope:councillor_liege }
+		}
+	}
+
+	potential_target_court = {
+		scope:target_character = {
+			is_alive = yes
+			is_playable_character = yes
+			highest_held_title_tier >= tier_county
+			is_at_war_with_liege = no
+			NOT = { is_at_war_with = scope:councillor_liege }
+			custom_description = {
+				text = chancellor_will_not_increase_their_own_opinion
+				this != scope:councillor
+			}
+			trigger_if = {
+				limit = {
+					scope:councillor_liege = { is_ai = yes }
+				}
+				is_powerful_vassal = yes
+				is_vassal_of = scope:councillor_liege
+				OR = {
+					opinion = {
+						target = scope:councillor_liege
+						value <= 0
+					}
+					has_any_good_relationship_with_character_trigger = { CHARACTER = scope:councillor_liege }
+				}
+				NOT = {
+					opinion = {
+						target = scope:councillor_liege
+						value >= 100
+					}
+				}
+			}
+		}
+	}
+
+	progress = {
+		value = 0
+		add = {
+			value = scope:councillor.chancellor_bestow_royal_favor_progress_gain
+			desc = SCALED_COUNCILLOR_DIPLOMACY_VALUE
+		}
+		# Relation Bonuses/Penalties
+		if = {
+			limit = {
+				exists = scope:councillor_liege
+			}
+			if = { # Friend
+				limit = {
+					scope:councillor_liege = {
+						has_relation_friend = scope:councillor
+						NOT = { has_relation_best_friend = scope:councillor }
+					}
+				}
+				add = {
+					value = scope:councillor.chancellor_bestow_royal_favor_monthly_increase_friend_bonus
+					desc = COUNCILLOR_IS_YOUR_FRIEND
+				}
+			}
+			if = { # Best Friend
+				limit = {
+					scope:councillor_liege = {
+						has_relation_best_friend = scope:councillor
+					}
+				}
+				add = {
+					value = scope:councillor.chancellor_bestow_royal_favor_monthly_increase_best_friend_bonus
+					desc = COUNCILLOR_IS_YOUR_BEST_FRIEND
+				}
+			}
+			if = { # Rival
+				limit = {
+					scope:councillor_liege = {
+						has_relation_rival = scope:councillor
+						NOT = { has_relation_nemesis = scope:councillor }
+					}
+				}
+				add = {
+					value = scope:councillor.chancellor_bestow_royal_favor_monthly_increase_rival_bonus
+					desc = COUNCILLOR_IS_YOUR_RIVAL
+				}
+			}
+			if = { # Nemesis
+				limit = {
+					scope:councillor_liege = {
+						has_relation_nemesis = scope:councillor
+					}
+				}
+				add = {
+					value = scope:councillor.chancellor_bestow_royal_favor_monthly_increase_nemesis_bonus
+					desc = COUNCILLOR_IS_YOUR_NEMESIS
+				}
+			}
+			#other bonuses/penalties, from FP3
+			if = {
+				limit = {
+					councillor_liege_has_khvarenah_legacy_perk = yes
+				}
+				multiply = {
+					value = 1.2
+					desc = KHVARENAH_DYNASTY_PERK_BONUS_VALUE
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 1
+		if = { # Do this if you only have one vassal that dislike you (if you have more than one we likely want the AI to go for Domestic Affairs instead)
+			limit = {
+				scope:councillor_liege = {
+					any_powerful_vassal = {
+						opinion = {
+							target = scope:councillor_liege
+							value <= 0
+						}
+						count = 1
+					}
+				}
+			}
+			add = 100
+		}
+
+		if = { # We want some favoritism to show up
+			limit = {
+				scope:councillor_liege = {
+					NOT = { # But only if the realm is kinda stable
+						any_powerful_vassal = {
+							opinion = {
+								target = scope:councillor_liege
+								value <= 0
+							}
+						}
+					}
+					any_vassal = {
+						has_any_good_relationship_with_character_trigger = { CHARACTER = scope:councillor_liege }
+					}
+				}
+			}
+			add = 100
+		}
+
+		if = { # If you're already doing Domestic Affairs and multiple powerful vassals dislike you: keep doing what you're doing!
+			limit = {
+				scope:councillor = {
+					is_performing_council_task = task_domestic_affairs
+				}
+				scope:councillor_liege = {
+					any_powerful_vassal = {
+						opinion = {
+							target = scope:councillor_liege
+							value <= 0
+						}
+						count >= 2
+					}
+				}
+			}
+			add = -1000
+		}
+	}
+}
+
+task_fabricate_claim = {
+	position = councillor_court_chaplain
+
+	task_type = task_type_county
+	county_target = all
+	ai_county_target = neighbor_land
+	task_progress = task_progress_percentage
+	restart_on_finish = yes
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_fabricate_claim.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	is_shown = {
+		NOT = { # IQTA MOD: in the Diwan council the Qadi al-Qudat fabricates claims (as the Minister of Justice)
+			AND = {
+				has_council_position = councillor_court_chaplain
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+			}
+			has_council_position = minister_justice
+		}
+	}
+
+	effect_desc = {
+		desc = task_fabricate_claim_effect_desc
+
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					learning > mediocre_skill_rating
+				}
+				desc = task_fabricate_claim_duchy_claim
+			}
+			triggered_desc = {
+				trigger = {
+					learning < high_skill_rating
+				}
+				desc = task_fabricate_claim_vassal_opinion_loss
+			}
+			triggered_desc = {
+				trigger = {
+					learning < high_skill_rating
+				}
+				desc = task_fabricate_claim_piety_loss
+			}
+			triggered_desc = {
+				trigger = {
+					learning < high_skill_rating
+				}
+				desc = task_fabricate_claim_upset_target
+			}
+		}
+	}
+
+	progress = {
+		value = 0
+		add = {
+			value = court_chaplain_fabricate_claim_base
+			desc = COURT_CHAPLAIN_PROGRESS_BASE
+		}
+		add = {
+			value = scope:councillor.court_chaplain_fabricate_claim_monthly_increase_base
+			desc = SCALED_COUNCILLOR_LEARNING_VALUE
+		}
+		# Relation Bonuses/Penalties
+		if = { # Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_friend = scope:councillor
+					NOT = { has_relation_best_friend = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_monthly_increase_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_FRIEND
+			}
+		}
+		if = { # Best Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_best_friend = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_monthly_increase_best_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_BEST_FRIEND
+			}
+		}
+		if = { # Rival
+			limit = {
+				scope:councillor_liege = {
+					has_relation_rival = scope:councillor
+					NOT = { has_relation_nemesis = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_monthly_increase_rival_bonus
+				desc = COUNCILLOR_IS_YOUR_RIVAL
+			}
+		}
+		if = { # Nemesis
+			limit = {
+				scope:councillor_liege = {
+					has_relation_nemesis = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_monthly_increase_nemesis_bonus
+				desc = COUNCILLOR_IS_YOUR_NEMESIS
+			}
+		}
+
+		# Perk Bonuses
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					has_perk = accomplished_forger_perk
+					NOT = { government_has_flag = government_is_merchant }
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_perk_bonus_monthly_increase
+				desc = FABRICATE_CLAIM_PERK_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_dynasty_perk_bonus
+				desc = FABRICATE_CLAIM_DYNASTY_PERK_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_family_business_bonus
+				desc = FAMILY_BUSINESS_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_consulted_house_bonus
+				desc = FAMILY_BUSINESS_BONUS_VALUE
+			}
+		}
+
+		# Tradition Bonuses
+		if = {
+			limit = {
+				scope:councillor.liege = {
+					culture = {
+						has_cultural_parameter = languages_speed_up_claims
+					}
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_tradition_language_scholars_bonus
+				desc = FABRICATE_CLAIM_LANGUAGE_SCHOLARS_BONUS
+			}
+		}
+
+		if = { # Inspection Reward
+			limit = {
+				scope:councillor_liege = {
+					has_character_modifier = inspection_reward_focused_claims_modifier
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_inspection_reward_bonus
+				desc = FABRICATE_CLAIM_INSPECTION_BONUS
+			}
+		}
+
+		# tenet_transubstantiation
+		#De Corpore et Sanguine Domini: (...)Eucharist's transformation into the flesh and blood of Christ is possible because of the principle that God is truth; God is able to manipulate nature, as he created it
+		if = {
+			limit = {
+				scope:councillor.liege = {
+					rite = { rite_has_parameter = tenet_transubstantiation_faster_bishop_claims }
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_transubstantiation_bonus
+				desc = FABRICATE_CLAIM_TRANSUBSTANTIATION_BONUS
+			}
+		}
+
+		# Innovation Bonuses
+		if = {
+			limit = {
+				scope:councillor.liege = {
+					culture = {
+						has_innovation = innovation_land_grants
+					}
+				}
+			}
+			add = {
+				value = scope:councillor.court_chaplain_fabricate_claim_innovation_bonus_land_grants
+				desc = COURT_CHAPLAIN_FABRICATE_CLAIM_INNOVATION_BONUS_LAND_GRANTS
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:county
+				scope:county.holder.faith != scope:councillor.liege.faith
+			}
+			multiply = {
+				value = scope:councillor.court_chaplain_heretic_bonus
+				desc = "COURT_CHAPLAIN_FABRICATE_CLAIM_HERETIC_BONUS"
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:county
+				NOT = {
+					scope:county = {
+						is_neighbor_to_realm = scope:councillor_liege
+					}
+				}
+			}
+			multiply = {
+				value = scope:councillor.court_chaplain_fabricate_claim_not_adjacent_penalty
+				desc = "COURT_CHAPLAIN_FABRICATE_CLAIM_NOT_ADJACENT"
+			}
+		}
+		if = { #Progress penalty when fabricating on vassals
+			limit = {
+				exists = scope:county
+				scope:county.holder = {
+					target_is_liege_or_above = scope:councillor.liege
+				}
+			}
+			multiply = {
+				value = scope:councillor.court_chaplain_fabricate_claim_vassal_penalty
+				desc = "COURT_CHAPLAIN_FABRICATE_CLAIM_VASSAL_COUNTY"
+			}
+		}
+		# Misc Bonuses
+		if = { # FP3
+			limit = {
+				scope:councillor_liege = {
+					any_character_struggle = {
+						is_struggle_type = persian_struggle
+						is_struggle_phase = struggle_persia_phase_unrest
+					}
+				}
+			}
+			add = { # +25% of total
+				value = scope:councillor.court_chaplain_fabricate_claim_base_total
+				divide = 4
+				desc = FABRICATE_CLAIM_ANY_STRUGGLE_BONUS
+			}
+		}
+		add = {
+			value = scope:councillor.estate_increase_fabricate_speed
+			desc = estate_increase_fabricate_speed_desc
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					has_title = title:c_byzantion
+					title:c_byzantion = { has_county_modifier = pandidakterion_university_modifier }
+				}
+			}
+			multiply = {
+				value = 1.3
+				desc = pandidakterion_university_modifier
+			}
+		}
+	}
+
+	potential_county = {
+		scope:county.holder.top_liege = {
+			in_diplomatic_range = scope:councillor_liege
+		}
+		scope:county = {
+			is_landless_type_title = no
+			NOR = {
+				holder = scope:councillor_liege
+				scope:councillor_liege = {
+					has_claim_on = scope:county
+				}
+			}
+		}
+	}
+
+	on_start_task_county = {
+		#spawn a task contract to counter the missionary, if a nearby adventurer has the same faith as the county
+		if = {
+			limit = {
+				any_task_contract = {
+					task_contract_type = laamp_help_fabricate_claim_contract
+					NOT = {	task_contract_location = scope:county.title_province }
+				}
+				any_player = {
+					has_government = landless_adventurer_government
+					is_within_diplo_range = { CHARACTER = scope:councillor }
+					any_character_task_contract = {
+						task_contract_type = laamp_help_fabricate_claim_contract
+						count <= council_task_contracts_limit_value
+					}
+					can_create_task_contract = {
+						type_name = laamp_help_fabricate_claim_contract
+						employer = scope:councillor
+					}
+					save_temporary_scope_as = player_laamp
+				}
+			}
+			scope:player_laamp = {
+				create_task_contract = {
+					task_contract_type = laamp_help_fabricate_claim_contract
+					task_contract_tier = scope:councillor.task_contract_tier_value
+					location = scope:county.title_province
+					task_contract_employer = scope:councillor
+					target = scope:county.holder
+					destination = scope:county.title_province
+				}
+			}
+		}
+	}
+
+	on_finish_task_county = {
+		scope:county = {
+			holder = {
+				save_scope_as = county_holder
+			}
+		}
+		scope:councillor_liege = {
+			trigger_event = {
+				on_action = task_fabricate_claim_success_effect
+			}
+		}
+	}
+
+	monthly_on_action = task_fabricate_claim_side_effects
+
+	ai_target_score = {
+		value = 1000
+
+		if = {
+			limit = { # Vassals in the same realm
+				scope:councillor_liege = {
+					top_liege != this
+				}
+				scope:county.holder = {
+					top_liege != this
+				}
+				scope:county.holder.top_liege = scope:councillor_liege.top_liege
+			}
+
+			# power check
+			scope:county.holder ?= {
+				# find war target - who is direct vassal of lowest shared liege
+				ordered_liege_or_above = {
+					limit = {
+						scope:councillor_liege = { target_is_same_character_or_above = prev.liege }
+					}
+					order_by = {
+						value = 0
+						subtract = highest_held_title_tier
+					}
+					if = {
+						limit = { max_military_strength > scope:councillor_liege.council_task_fabricate_claim_relative_strength }
+						subtract = 10000
+					}
+					else = {
+						multiply = {
+							value = scope:councillor_liege.max_military_strength
+							divide = { value = max_military_strength min = 1 }
+						}
+					}
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				scope:county.holder.top_liege.max_military_strength > scope:councillor_liege.council_task_fabricate_claim_relative_strength
+			}
+			subtract = 10000
+		}
+		else = {
+			multiply = {
+				value = scope:councillor_liege.max_military_strength
+				divide = { value = scope:county.holder.top_liege.max_military_strength min = 1 }
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				scope:councillor = {
+					is_performing_council_task = task_fabricate_claim
+				}
+			}
+			add = 10000 # Always keep going if this is already chosen
+		}
+		else_if = {
+			limit = {
+				OR = {
+					ai_greed <= ai_honor
+					ai_greed <= 0
+					is_at_war = yes
+					gold < 100
+				}
+			}
+			subtract = 1000
+		}
+		else_if = { # If AI has good war, don't fabricate
+			limit = {
+				any_neighboring_and_across_water_top_liege_realm_owner = {
+					scope:councillor_liege = {
+						tier_difference = {
+							target = prev
+							value >= -1
+						}
+						NOR = {
+							is_allied_to = prev
+							has_truce = prev
+							has_relation_friend = prev
+							has_relation_lover = prev
+						}
+						current_military_strength > prev.current_military_strength
+						has_any_cb_on = prev
+					}
+				}
+			}
+			subtract = 1000
+		}
+		else = {
+			add = 100
+		}
+
+		# Agenda impact
+		if = {
+			limit = {
+				any_character_struggle = {
+					involvement = involved
+					is_struggle_type = iberian_struggle
+				}
+			}
+			add = {
+				value = 0
+				if = {
+					limit = {
+						any_character_struggle = {
+							phase_has_catalyst = catalyst_gain_claim_on_title_fp2
+						}
+						has_character_flag = agenda_towards_escalation
+					}
+					add = 200
+				}
+				else_if = {
+					limit = {
+						any_character_struggle = {
+							phase_has_catalyst = catalyst_gain_claim_on_title_fp2
+						}
+					}
+					add = -100
+				}
+			}
+		}
+
+		if = {
+			limit = {
+				any_character_struggle = {
+					involvement = involved
+					is_struggle_type = persian_struggle
+				}
+			}
+			add = {
+				value = 0
+				if = {
+					limit = {
+						any_character_struggle = {
+							phase_has_catalyst = catalyst_gain_claim_on_title_fp3
+						}
+						has_trait = fp3_struggle_detractor
+					}
+					add = 200
+				}
+				else_if = {
+					limit = {
+						any_character_struggle = {
+							phase_has_catalyst = catalyst_gain_claim_on_title_fp3
+						}
+					}
+					add = -100
+				}
+			}
+		}
+	}
+}
+
+task_develop_county = {
+	position = councillor_steward
+
+	task_type = task_type_county
+	county_target = realm
+	ai_county_target = domain
+	task_progress = task_progress_value
+	task_current_value = scope:councillor_liege.steward_develop_county_current_progress
+	task_max_value = 100
+	highlight_own_realm = yes
+
+	is_shown = {
+		scope:councillor_liege = {
+			trigger_if = {
+				limit = {
+					government_has_flag = government_is_republic
+				}
+				is_landed = yes
+			}
+		}
+		NOT = { # IQTA MOD: in the Diwan council the Diwan al-Khassa develops counties (as the Minister of Works)
+			AND = {
+				has_council_position = councillor_steward
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+			}
+			has_council_position = minister_works
+		}
+	}
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_increase_prosperity_county.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		triggered_desc = {
+			trigger = { council_task_not_started_in_county_trigger = yes }
+			desc = task_develop_county_current_status
+		}
+		desc = task_develop_county_complete_effect_desc
+		desc = task_develop_county_effect_desc
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					stewardship > mediocre_skill_rating
+					trigger_if = {
+						limit = {
+							exists = scope:county
+						}
+						scope:county = {
+							NOT = { has_county_modifier = steward_task_efficient_taxation_modifier }
+						}
+					}
+				}
+				desc = task_develop_county_efficient_taxation
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship > mediocre_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							county_control < county_control_baseline
+						}
+					}
+				}
+				desc = task_develop_county_increased_control
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							NOT = { has_county_modifier = steward_settler_resistance_modifier }
+						}
+					}
+				}
+				desc = task_develop_county_increased_control
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							NOT = { has_county_modifier = steward_construction_slowdown_modifier }
+						}
+					}
+				}
+				desc = task_develop_county_slow_construction
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							NOT = { has_county_modifier = steward_population_mismanaged_modifier }
+						}
+					}
+				}
+				desc = task_develop_county_loss_of_opinion
+			}
+			triggered_desc = {
+				trigger = {
+					stewardship < high_skill_rating
+					trigger_if = {
+						limit = { exists = scope:county }
+						scope:county = {
+							county_control > low_county_control
+						}
+					}
+				}
+				desc = task_develop_county_loss_of_control
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		tgp_natural_disaster_councillor_available_for_task_trigger = yes
+	}
+
+	# TOTAL PROGRESS MUST MATCH THE TOTAL OF THE COUNTY MODIFIERS BELOW
+	# Add all new progress values to the script value steward_develop_county_total
+	# Note that for Develop County, the County Modifiers apply the actual values, while progress is for player info only
+	progress = {
+		value = 0
+		add = {
+			value = steward_develop_county_base
+			desc = STEWARD_PROGRESS_BASE
+		}
+		add = {
+			value = scope:councillor.steward_develop_county_monthly_increase
+			desc = SCALED_COUNCILLOR_STEWARDSHIP_VALUE
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = { has_perk = planned_cultivation_perk }
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_perk_bonus_monthly_increase
+				desc = DEVELOP_COUNTY_PERK_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_erudition_bonus_monthly_increase
+				desc = ERUDITION_DYNASTY_PERK_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_family_business_monthly_increase
+				desc = FAMILY_BUSINESS_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_consulted_house_monthly_increase
+				desc = CONSULTED_HOUSE_BONUS_VALUE
+			}
+		}
+
+		# Relation Bonuses/Penalties
+		if = { # Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_friend = scope:councillor
+					NOT = { has_relation_best_friend = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_monthly_increase_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_FRIEND
+			}
+		}
+		if = { # Best Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_best_friend = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_monthly_increase_best_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_BEST_FRIEND
+			}
+		}
+		if = { # Rival
+			limit = {
+				scope:councillor_liege = {
+					has_relation_rival = scope:councillor
+					NOT = { has_relation_nemesis = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_monthly_increase_rival_bonus
+				desc = COUNCILLOR_IS_YOUR_RIVAL
+			}
+		}
+		if = { # Nemesis
+			limit = {
+				scope:councillor_liege = {
+					has_relation_nemesis = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_monthly_increase_nemesis_bonus
+				desc = COUNCILLOR_IS_YOUR_NEMESIS
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:county
+				scope:county.title_province = {
+					has_building_or_higher = manor_chamber_blocks_1
+				}
+			}
+			add = {
+				value = scope:councillor.manor_chamber_blocks_steward_develop_county_bonus
+				desc = MANOR_CHAMBER_BLOCKS_STEWARD_PROSPERITY_BONUS
+			}
+		}
+		if = { #Tribal penalty
+			limit = {
+				scope:councillor_liege = {
+					should_apply_tribal_prosperity_penalty_trigger = yes
+				}
+			}
+			add = {
+				value = scope:councillor.steward_develop_county_tribal_penalty
+				desc = DEVELOP_COUNTY_TRIBAL_PENALTY_VALUE
+			}
+		}
+		if = { # Prosperity reduces the speed.
+			limit = {
+				exists = scope:county
+				scope:county = {
+					prosperity_level > 0
+				}
+			}
+			add = {
+				value = scope:county.current_prosperity_penalty
+				desc = STEWARD_CURRENT_PROSPERITY_PENALTY
+			}
+		}
+
+		if = {
+			limit = { exists = scope:county }
+			multiply = {
+				value = scope:county.prosperity_rate_modifier
+				desc = STEWARD_COUNTY_SPEED_MODIFIERS
+			}
+		}
+
+		# Royal Architect
+		if = {
+			limit = {
+				scope:councillor_liege = { has_character_modifier = employer_booner_royal_architect_2_modifier }
+				OR = {
+					target_is_vassal_or_below = scope:target_character
+					this = scope:target_character
+				}
+			}
+			multiply = {
+				value = 1.1
+				desc = employer_booner_royal_architect_2_modifier
+			}
+		}
+		else_if = {
+			limit = {
+				scope:councillor_liege = { has_character_modifier = employer_booner_royal_architect_3_modifier }
+				OR = {
+					target_is_vassal_or_below = scope:target_character
+					this = scope:target_character
+				}
+			}
+			multiply = {
+				value = 1.1
+				desc = employer_booner_royal_architect_3_modifier
+			}
+		}
+	}
+	full_progress = steward_develop_county_full_progress
+	custom_other_loc = STEWARD_COUNTY_SPEED_OTHER
+
+	potential_county = {
+		scope:county = {
+			is_landless_type_title = no
+			prosperity_level < max_prosperity_level
+			trigger_if = {
+				limit = {
+					scope:councillor_liege = {
+						is_ai = yes
+						exists = capital_county
+					}
+				}
+				OR = {
+					this = scope:councillor_liege.capital_county
+					AND = {
+						holder = scope:councillor_liege
+						title_province = {
+							OR = {
+								terrain = oasis
+								terrain = farmlands
+								terrain = floodplains
+							}
+						}
+					}
+				}
+				OR = {
+					scope:councillor_liege = {
+						has_character_flag = vassal_directive_improve_prosperity
+						vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+					}
+					culture = scope:councillor_liege.culture
+					culture = {
+						cultural_acceptance = { target = scope:councillor_liege.culture value >= 50 }
+					}
+					scope:councillor_liege = {
+						primary_title.tier < tier_duchy
+					}
+					AND = {
+						scope:councillor_liege = {
+							has_character_flag = agenda_towards_deescalation
+						}
+						culture != scope:councillor_liege.culture
+					}
+				}
+			}
+		}
+	}
+
+	county_modifier = {
+		name = steward_develop_county_modifier
+		prosperity_growth = 100
+		holding_build_speed = -7
+		#holding_build_gold_cost = -1
+		build_speed = -7
+		district_build_speed = -7
+		#build_gold_cost = -1
+		scale = { value = steward_develop_county_total divide = 100 }
+	}
+
+	county_modifier = {
+		name = steward_develop_county_current_prosperity_modifier
+		prosperity_growth = 100
+		scale = {
+			value = 0
+			if = {
+				limit = { scope:county ?= { prosperity_level > 0 } }
+				add = scope:councillor.current_prosperity_penalty
+				divide = 100
+			}
+		}
+	}
+
+	county_modifier = {
+		name = steward_develop_county_tribal_penalty_modifier
+		prosperity_growth = 100
+		scale = {
+			value = 0
+			if = {
+				limit = {
+					scope:councillor_liege = {
+						should_apply_tribal_prosperity_penalty_trigger = yes
+					}
+				}
+				value = scope:councillor.steward_develop_county_tribal_penalty
+				divide = 100
+			}
+		}
+	}
+
+	on_start_task_county = {
+		# save current prosperity_level for catalyst purpose
+		if = {
+			limit = { exists = scope:county }
+			scope:county = {
+				set_variable = {
+					name = current_prosperity_level
+					value = prosperity_level
+				}
+			}
+		}
+	}
+
+	on_finish_task_county = {
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						exists = scope:county
+						scope:county = {
+							prosperity_level = max_prosperity_level
+						}
+					}
+					scope:councillor_liege = {
+						is_ai = yes
+					}
+				}
+			}
+			start_default_task = yes
+		}
+	}
+
+	monthly_on_action = task_develop_county_side_effects
+
+	on_monthly_county = {
+		scope:councillor_liege = {
+			# Check prosperity level progress
+			if = {
+				limit = {
+					exists = scope:county
+					scope:county = {
+						has_variable = current_prosperity_level
+						prosperity_level > var:current_prosperity_level
+					}
+				}
+				scope:county = {
+					set_variable = {
+						name = current_prosperity_level
+						value = prosperity_level
+					}
+				}
+
+				scope:councillor_liege = {
+					if = { # Try to make relevant AI's focus on Acceptance
+						limit = {
+							exists = primary_title
+							primary_title.tier >= tier_kingdom
+							NOT = {
+								has_focus = stewardship_domain_focus
+							}
+							any_sub_realm_county = {
+								culture = {
+									cultural_acceptance = { target = scope:councillor_liege.culture value < 52 }
+								}
+							}
+						}
+						add_character_flag = {
+							flag = no_ai_increase_prosperity
+							years = 15
+						}
+					}
+					else = {
+						add_character_flag = {
+							flag = no_ai_increase_prosperity
+							years = 5
+						}
+					}
+				}
+
+				# Struggle Catalyst
+				if = {
+					limit = {
+						exists = scope:county
+						# target someone from diff faith or culture
+						scope:county = {
+							NAND = {
+								faith = scope:councillor_liege.faith
+								culture = scope:councillor_liege.culture
+							}
+						}
+
+						any_character_struggle = {
+							involvement = involved
+							phase_has_catalyst = catalyst_improve_prosperity_vassal_diff_faith_culture
+						}
+					}
+					scope:councillor_liege = {
+						every_character_struggle = {
+							involvement = involved
+							activate_struggle_catalyst = {
+								catalyst = catalyst_improve_prosperity_vassal_diff_faith_culture
+								character = scope:councillor_liege
+							}
+						}
+					}
+					# Struggle Parameter
+					if = {
+						limit = {
+							scope:county.culture != scope:councillor_liege.culture
+							any_character_struggle = {
+								involvement = involved
+								has_struggle_phase_parameter = gain_acceptance_when_developing_other_culture_county
+							}
+						}
+						scope:county.culture = {
+							save_scope_as = current_culture
+							change_cultural_acceptance = {
+								target = scope:councillor_liege.culture
+								value = miniscule_cultural_acceptance_value
+								desc = cultural_acceptance_gain_from_phase_effects
+							}
+						}
+					}
+				}
+			}
+			else_if = { # fallback for previous save: the effect would trigger a month later
+				limit = {
+					exists = scope:county
+				}
+				scope:county = {
+					set_variable = {
+						name = current_prosperity_level
+						value = prosperity_level
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				scope:councillor = {
+					is_performing_council_task = task_develop_county
+				}
+			}
+			add = 10000 # Always keep going if this is already chosen
+		}
+		if = {
+			# Don't do this too often
+			limit = {
+				scope:councillor_liege = { has_character_flag = no_ai_increase_prosperity }
+			}
+			multiply = 0
+		}
+		else_if = {
+			limit = {
+				scope:councillor_liege.gold >= steward_increase_prosperity_value
+			}
+			add = 300
+		}
+		if = {
+			limit = {
+				scope:councillor_liege.gold < 10
+			}
+			multiply = 0
+		}
+
+		# AI directive
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_improve_prosperity
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+			}
+			add = 50000
+		}
+	}
+}
+
+task_manage_guards = {
+	position = councillor_marshal
+
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_manage_guards.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		desc = task_manage_guards_knights_desc
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_manage_guards_erudition_bonus_knights
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_manage_guards_family_business_bonus_knights
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			desc = task_manage_guards_consulted_house_bonus_knights
+		}
+		desc = task_manage_guards_scheme_desc
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_manage_guards_erudition_bonus_scheme
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_manage_guards_family_business_bonus_scheme
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			desc = task_manage_guards_consulted_house_bonus_scheme
+		}
+
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					martial > mediocre_skill_rating
+				}
+				desc = task_manage_guards_knight_improved
+			}
+			triggered_desc = {
+				trigger = {
+					martial > mediocre_skill_rating
+				}
+				desc = task_manage_guards_scheme_disrupted
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_manage_guards_knight_wounded
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_manage_guards_disorganized
+			}
+		}
+	}
+
+	is_shown = {
+		NOT = { # IQTA MOD: in the Diwan council the Sahib al-Shurta manages the royal guards
+			AND = {
+				has_council_position = councillor_marshal
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+		}
+		has_dlc_feature = royal_court
+	}
+
+	council_owner_modifier = {
+		name = task_manage_guards_knight_modifier
+		knight_effectiveness_mult = 1
+		scale = {
+			value = marshal_overtime_boost_scale
+			divide = 100
+		}
+	}
+	council_owner_modifier = {
+		name = task_manage_guards_scheme_modifier
+		enemy_hostile_scheme_success_chance_add = -1
+		scale = {
+			value = marshal_overtime_decrease_scale
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		scope:councillor_liege = {
+			court_grandeur_current_level >= 3
+		}
+	}
+
+	on_start_task = {
+		liege = {
+			set_variable = {
+				name = marshal_overtime_boost
+				value = 0
+			}
+			set_variable = {
+				name = marshal_overtime_decrease
+				value = 0
+			}
+		}
+	}
+
+	on_cancel_task = {
+		liege = {
+			remove_variable = marshal_overtime_boost
+			remove_variable = marshal_overtime_decrease
+		}
+	}
+
+	monthly_on_action = manage_guards_marshal_task_side_effects
+
+	on_monthly = {
+		if = {
+			limit = {
+				liege = { is_ai = no }
+			}
+			if = {
+				limit = {
+					liege = {
+						has_variable = marshal_overtime_boost
+						var:marshal_overtime_boost < marshal_overtime_boost_max
+					}
+				}
+				liege = {
+					change_variable = {
+						name = marshal_overtime_boost
+						add = root.marshal_overtime_boost_monthly_increase
+					}
+				}
+			}
+			if = {
+				limit = {
+					liege = {
+						has_variable = marshal_overtime_decrease
+						var:marshal_overtime_decrease > marshal_overtime_decrease_max
+					}
+				}
+				liege = {
+					change_variable = {
+						name = marshal_overtime_decrease
+						add = root.marshal_overtime_decrease_monthly_increase
+					}
+				}
+			}
+		}
+		else = {
+			liege = {
+				set_variable = {
+					name = marshal_overtime_boost
+					value = root.marshal_overtime_boost_monthly_increase
+				}
+				set_variable = {
+					name = marshal_overtime_decrease
+					value = root.marshal_overtime_decrease_monthly_increase
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+
+		#AI is more likely to do it the higher the court grandeur level
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 3
+				}
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 4
+				}
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 5
+				}
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 6
+				}
+			}
+			add = 15
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 7
+				}
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 8
+				}
+			}
+			add = 25
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 9
+				}
+			}
+			add = 30
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 10
+				}
+			}
+			add = 35
+		}
+
+		#AI keeps doing it once it started
+		if = {
+			limit = {
+				is_performing_council_task = task_manage_guards
+			}
+			add = martial
+		}
+	}
+}
+
+task_kurultai_culture_1 = {
+	position = councillor_kurultai_1
+
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	is_shown = {
+		trigger_if = {
+			limit = {
+				scope:councillor_liege = { tgp_has_access_to_ministry_trigger = yes }
+			}
+			has_council_position = councillor_court_chaplain
+		}
+		trigger_else_if = { # IQTA MOD: the Diwan council: the Court Chaplain, as the Minister of Rites, from Established Administration
+			limit = {
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+			has_council_position = councillor_court_chaplain
+		}
+		trigger_else = {
+			has_council_position = councillor_kurultai_1
+		}
+	}
+
+	asset = {
+		trigger = { tgp_has_access_to_ministry_trigger = no iqta_diwan_council_trigger = no } # IQTA MOD: the Diwan council uses the Minister of Rites' button
+		icon = "gfx/interface/icons/council_task_types/task_kurultai_culture.dds"
+		background = "gfx/interface/buttons/task_button_kurultai_bg.dds"
+		frame = "gfx/interface/buttons/task_button_kurultai_frame.dds"
+		glow = "gfx/interface/buttons/task_button_kurultai_glow.dds"
+	}
+
+	asset = {
+		trigger = { # IQTA MOD
+			OR = { tgp_has_access_to_ministry_trigger = yes iqta_diwan_council_trigger = yes }
+		}
+		icon = "gfx/interface/icons/council_task_types/task_culture_minister.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	is_valid_showing_failures_only = {
+		trigger_if = { # IQTA MOD: locked (shown faded) until the Diwan Authority it needs
+			limit = {
+				has_council_position = councillor_court_chaplain
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+			custom_tooltip = {
+				text = iqta_dc_locked_tier2_tt
+				scope:councillor_liege = { iqta_dc_tier2_trigger = yes }
+			}
+		}
+		custom_tooltip = {
+			text = task_kurultai_culture_only_one_target
+			liege_or_court_owner = {
+				NOR = {
+					cp:councillor_kurultai_2 ?= {
+						is_performing_council_task = task_kurultai_culture_2
+					}
+					cp:councillor_kurultai_3 ?= {
+						is_performing_council_task = task_kurultai_culture_3
+					}
+					cp:councillor_kurultai_4 ?= {
+						is_performing_council_task = task_kurultai_culture_4
+					}
+				}
+			}
+		}
+
+		tgp_natural_disaster_councillor_available_for_task_trigger = yes
+	}
+
+	on_start_task = {
+		liege = {
+			set_variable = {
+				name = kurultai_culture_variable_value
+				value = 0
+			}
+		}
+	}
+
+	on_cancel_task = {
+		if = {
+			limit = {
+				is_alive = yes
+				has_variable = kurultai_culture_variable_value
+			}
+			remove_variable = kurultai_culture_variable_value
+		}
+	}
+
+	on_monthly = {
+		if = {
+			limit = {
+				liege = { is_ai = no }
+			}
+			if = {
+				limit = {
+					liege = {
+						has_variable = kurultai_culture_variable_value
+					}
+				}
+				liege = {
+					if = {
+						limit = {
+							var:kurultai_culture_variable_value < root.kurultai_culture_max_value
+						}
+						change_variable = {
+							name = kurultai_culture_variable_value
+							add = root.kurultai_culture_monthly_increase
+						}
+					}
+					if = {
+						limit = {
+							var:kurultai_culture_variable_value > root.kurultai_culture_max_value
+						}
+						set_variable = {
+							name = kurultai_culture_variable_value
+							value = root.kurultai_culture_max_value
+						}
+					}
+				}
+			}
+			else = {
+				liege = {
+					set_variable = {
+						name = kurultai_culture_variable_value
+						value = 0
+					}
+				}
+			}
+		}
+	}
+
+	effect_desc = {
+		desc = task_kurultai_court_astrologer_effect_desc
+		desc = task_kurultai_culture_cooldown_effect_desc
+		# You have the Of the People perk
+		triggered_desc = {
+			trigger = {
+				liege = { has_perk = of_the_people_perk }
+			}
+			desc = task_kurultai_culture_1_of_the_people_bonus_desc
+		}
+		desc = task_kurultai_culture_hybridization_effect_desc
+		# You have the Of the People perk
+		triggered_desc = {
+			trigger = {
+				liege = { has_perk = of_the_people_perk }
+			}
+			desc = task_kurultai_culture_1_of_the_people_bonus_desc
+		}
+		desc = {
+			desc = council_task_possible_side_effects
+			## Positive
+			# Gain Cultural Acceptance 
+			triggered_desc = {
+				trigger = {
+					scope:councillor = {
+						learning >= low_skill_rating
+					}
+				}
+				desc = task_kurultai_cultures_increase_acceptance
+			}
+			# Gain Different Culture Opinion
+			triggered_desc = {
+				trigger = {
+					exists = root.capital_province
+					scope:councillor = {
+						learning >= high_skill_rating
+					}
+				}
+				desc = task_kurultai_cultures_increase_opinion
+			}
+			## Negative
+			# Lose Cultural Acceptance
+			triggered_desc = {
+				trigger = {
+					scope:councillor = {
+						learning <= very_high_skill_rating
+					}
+				}
+				desc = task_kurultai_cultures_decrease_acceptance
+			}
+			# Lose Different Opinion
+			triggered_desc = {
+				trigger = {
+					is_landed = yes
+					scope:councillor = {
+						learning <= decent_skill_rating
+					}
+				}
+				desc = task_kurultai_cultures_decrease_opinion
+			}
+		}
+	}
+
+	monthly_on_action = task_explore_cultures_on_action
+
+	ai_will_do = {
+		value = 0 # They will never do this
+		# AI directive
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					has_character_flag = vassal_directive_explore_cultures
+					vassal_is_valid_and_follows_directive_trigger = { VASSAL = this LIEGE = liege }
+				}
+			}
+			add = 10000
+			if = {
+				limit = {
+					scope:councillor_liege.cp:councillor_kurultai_2 ?= {
+						is_performing_council_task = task_kurultai_culture_2
+					}
+				}
+				divide = 4
+			}
+			if = {
+				limit = {
+					scope:councillor_liege.cp:councillor_kurultai_3 ?= {
+						is_performing_council_task = task_kurultai_culture_3
+					}
+				}
+				divide = 4
+			}
+			if = {
+				limit = {
+					scope:councillor_liege.cp:councillor_kurultai_4 ?= {
+						is_performing_council_task = task_kurultai_culture_4
+					}
+				}
+				divide = 4
+			}
+		}
+	}
+}
+
+task_increase_control = {
+	position = councillor_marshal
+
+	is_shown = { # IQTA MOD
+		NOT = { # IQTA MOD: in the Diwan council the Sahib al-Shurta increases control
+			AND = {
+				has_council_position = councillor_marshal
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+		}
+	}
+
+	task_type = task_type_county
+	county_target = realm
+	ai_county_target = domain
+	task_progress = task_progress_value
+	task_current_value = scope:councillor_liege.marshal_increase_control_current_progress
+	task_max_value = scope:councillor_liege.marshal_increase_control_max_progress
+	highlight_own_realm = yes
+	restart_on_finish = yes # If it "finishes" by removing a corruption modifier, there'll still be control to regain
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_increase_control.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		triggered_desc = {
+			trigger = { council_task_not_started_in_county_trigger = yes }
+			desc = task_increase_control_current_status
+		}
+		desc = task_increase_control_effect_desc
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					scope:councillor_liege = {
+						any_active_accolade = {
+							accolade_parameter = accolade_increase_control_bonus
+						}
+					}
+				}
+				desc = task_increase_control_acclaimed_knight_subdues_peasantry
+			}
+			triggered_desc = {
+				trigger = {
+					martial > mediocre_skill_rating
+				}
+				desc = task_increase_control_increase_opinion
+			}
+			triggered_desc = {
+				trigger = {
+					martial > mediocre_skill_rating
+				}
+				desc = task_increase_control_baron_opinion_increase
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_increase_control_lose_opinion
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_increase_control_lose_control
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_increase_control_baron_opinion_loss
+			}
+		}
+	}
+
+	# TOTAL PROGRESS MUST MATCH THE TOTAL OF THE COUNTY MODIFIERS BELOW
+	# Add all new progress values to the script value marshal_increase_control_total
+	# Note that for Increase Control, the County Modifiers apply the actual values, while progress is for player info only
+	progress = {
+		value = 0
+		add = {
+			value = marshal_increase_control_base
+			desc = INCREASE_CONTROL_BASE
+		}
+		add = {
+			value = scope:councillor.marshal_increase_county_control_monthly_change
+			desc = SCALED_COUNCILLOR_MARTIAL_VALUE
+		}
+		# Relation Bonuses/Penalties
+		if = { # Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_friend = scope:councillor
+					NOT = { has_relation_best_friend = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.marshal_increase_control_monthly_increase_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_FRIEND
+			}
+		}
+		if = { # Best Friend
+			limit = {
+				scope:councillor_liege = {
+					has_relation_best_friend = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.marshal_increase_control_monthly_increase_best_friend_bonus
+				desc = COUNCILLOR_IS_YOUR_BEST_FRIEND
+			}
+		}
+		if = { # Rival
+			limit = {
+				scope:councillor_liege = {
+					has_relation_rival = scope:councillor
+					NOT = { has_relation_nemesis = scope:councillor }
+				}
+			}
+			add = {
+				value = scope:councillor.marshal_increase_control_monthly_increase_rival_bonus
+				desc = COUNCILLOR_IS_YOUR_RIVAL
+			}
+		}
+		if = { # Nemesis
+			limit = {
+				scope:councillor_liege = {
+					has_relation_nemesis = scope:councillor
+				}
+			}
+			add = {
+				value = scope:councillor.marshal_increase_control_monthly_increase_nemesis_bonus
+				desc = COUNCILLOR_IS_YOUR_NEMESIS
+			}
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = { has_perk = strict_organization_perk }
+			}
+			add = {
+				value = scope:councillor.marshal_increase_county_control_perk_bonus_monthly_change
+				desc = INCREASE_CONTROL_PERK_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			add = {
+				value = scope:councillor.marshal_increase_county_control_erudition_bonus_monthly_change
+				desc = ERUDITION_DYNASTY_PERK_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			add = {
+				value = scope:councillor.marshal_increase_county_control_family_business_bonus_monthly_change
+				desc = FAMILY_BUSINESS_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			add = {
+				value = scope:councillor.marshal_increase_county_control_consulted_house_bonus_monthly_change
+				desc = CONSULTED_HOUSE_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				scope:councillor = { has_character_modifier = event_bonus_to_county_control }
+			}
+			add = {
+				value = scope:councillor.marshal_increase_county_control_experience_bonus_monthly_change
+				desc = INCREASE_COUNTY_CONTROL_EXPERIENCE_BONUS_VALUE
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:county
+				scope:county.title_province = {
+					province_has_district = manor_houses_district
+				}
+			}
+			add = {
+				value = scope:councillor.manor_houses_marshal_increase_control_bonus
+				desc = MANOR_HOUSES_MARSHAL_CONTROL_BONUS
+			}
+		}
+		if = {
+			limit = { exists = scope:county }
+			multiply = {
+				value = scope:county.monthly_county_control_change
+				desc = MARSHAL_COUNTY_SPEED_MODIFIERS
+			}
+		}
+		if = {
+			limit = {
+				exists = scope:county
+				scope:county = { has_county_modifier = petition_liege_county_control_modifier }
+			}
+			add = {
+				value = scope:councillor.petition_liege_county_control_modifier_value
+				desc = MARSHAL_INCREASE_CONTROL_LOCAL_COUNTY_MODIFIERS
+			}
+		}
+		#EP3
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					employs_court_position = court_jester_court_position
+					court_position:court_jester_court_position = {
+						has_character_flag = famous_mime_control
+					}
+				}
+			}
+			add = {
+				value = scope:councillor_liege.court_position:court_jester_court_position.marshal_court_jester_contribution_value
+				desc = MARSHAL_INCREASE_CONTROL_MIME_MODIFIER
+			}
+		}
+		# The Christian Church situation bonus
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					top_participant_group:the_christian_church ?= {
+						has_participant_group_parameter = the_christian_church_faster_county_control_task
+					}
+				}
+			}
+			multiply = {
+				value = pam_the_christian_church_faster_county_control_task_value
+				desc = pam_the_christian_church_faster_county_control_task_desc
+			}
+		}
+	}
+
+	full_progress = marshal_increase_control_full_progress
+	custom_other_loc = MARSHAL_COUNTY_SPEED_OTHER
+
+	potential_county = {
+		scope:county = {
+			is_landless_type_title = no
+			custom_description = {
+				text = potential_county_control_task_trigger
+				OR = {
+					county_control < county_control_baseline
+					has_county_corruption_trigger = yes
+				}
+			}
+		}
+	}
+
+	county_modifier = {
+		name = marshal_increase_control_modifier
+		monthly_control_change_when_below_baseline_add = 0.5
+		scale = marshal_increase_control_total
+	}
+
+	on_start_task_county = {
+		#spawn a task contract
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					top_liege = this
+				}
+				any_player = {
+					has_government = landless_adventurer_government
+					is_within_diplo_range = { CHARACTER = scope:councillor }
+					any_character_task_contract = {
+						task_contract_type = laamp_help_increase_control_contract
+						count <= council_task_contracts_limit_value
+					}
+					can_create_task_contract = {
+						type_name = laamp_help_increase_control_contract
+						employer = scope:councillor
+					}
+					save_temporary_scope_as = player_laamp
+				}
+			}
+			scope:player_laamp = {
+				create_task_contract = {
+					task_contract_type = laamp_help_increase_control_contract
+					task_contract_tier = scope:councillor.task_contract_tier_value
+					location = scope:county.title_province
+					task_contract_employer = scope:councillor
+					target = scope:councillor.liege
+					save_scope_as = task_contract
+				}
+			}
+		}
+	}
+	on_finish_task_county = {
+		if = {
+			limit = {
+				scope:county = {
+					has_county_corruption_trigger = yes
+				}
+			}
+			scope:county = {
+				marshal_remove_random_county_corruption_modifier_effect = yes
+				change_county_control = -10
+			}
+		}
+	}
+
+	monthly_on_action = increase_control_monthly_on_action
+
+	on_monthly_county = {
+		random = {
+			chance = scope:councillor.marshal_remove_county_corruption_chance
+			scope:county = {
+				marshal_remove_random_county_corruption_modifier_effect = yes
+			}
+		}
+	}
+
+	ai_target_score = {
+		value = 10
+		scope:county = {
+			if = {
+				limit = { county_control < county_control_baseline }
+				add = {
+					value = county_control_baseline
+					subtract = county_control
+					multiply = 10
+				}
+			}
+			add = {
+				value = county_corruption_modifier_count
+				multiply = 100
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 1000 # Highest prio
+		if = { # Keep doing Organize levies if you're at war
+			limit = {
+				scope:councillor_liege = {
+					is_at_war = no
+				}
+			}
+			add = 19000
+		}
+		if = { # Keep doing Organize levies if you're at war
+			limit = {
+				is_performing_council_task = task_organize_levies
+				scope:councillor_liege = {
+					is_at_war = yes
+				}
+			}
+			add = -1000
+		}
+		if = { # Stop doing this if Organize levies could help you lose less gold during a war
+			limit = {
+				NOT = {
+					is_performing_council_task = task_organize_levies
+				}
+				scope:councillor_liege = {
+					is_at_war = yes
+					monthly_character_income < monthly_character_expenses
+				}
+			}
+			add = -1000
+		}
+	}
+}

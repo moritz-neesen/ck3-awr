@@ -1,7 +1,8 @@
 ﻿# Alle Wege führen nach Rom – Einrichtung der Diwan-Reiche zum Spielstart (Plan B, docs/research_diwan_realms.md)
 # Die Regierung kommt aus history/titles/awr_diwan_titles.txt. Dieser Effekt ergänzt, was die Vanilla-Umwandlung
 # (change_to_administrative_effect) sonst gibt: Adelsfamilie, Statthalter-Merkmal, Startkasse.
-# Aufruf: on_game_start (common/on_action/iqta_on_actions.txt). Keine Ereignisse, keine Briefe.
+# Aufruf: on_game_start (common/on_action/awr_on_actions.txt, awr_diwan_game_start). Keine Ereignisse, keine Briefe.
+# Spielregel iqta_diwan_adoption steht bei uns auf "decision" (zz_awr_diwan_iqta_game_rules.txt): keine automatische Umwandlung.
 
 awr_diwan_setup_effect = {
 	every_ruler = {
@@ -10,6 +11,8 @@ awr_diwan_setup_effect = {
 			top_liege = this
 		}
 		save_scope_as = awr_diwan_ruler
+		# Markierung wie in iqta_clan_realm_becomes_iqta_effect: das Reich bleibt Diwan bei Herrscherwechsel (iqta_diwan_realm_keep)
+		primary_title ?= { set_variable = iqta_diwan_realm }
 		# Herrscher: eigene Adelsfamilie (wie convert_to_administrative_from_feudalism_game_start_effect)
 		if = {
 			limit = {

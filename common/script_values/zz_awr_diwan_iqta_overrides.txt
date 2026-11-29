@@ -1,0 +1,1338 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/script_values/zzz_iqta_overrides.txt
+# IQTA MOD: single-object overrides (last loaded wins, so this file sorts after the vanilla files).
+# Each object below is the current vanilla object with the edits marked "# IQTA MOD"; everything else in the vanilla
+# files is untouched. See README "VANILLA OBJECTS OVERRIDDEN".
+### from common/script_values/07_ep3_values.txt
+admin_title_troop_command_cost_value = {
+	save_temporary_scope_as = recipient_title
+
+	# Base cost - Set in 00_defines.txt
+	value = {
+		value = define:NAdministrative|BASE_REASSIGN_COST
+		format = "BASE_VALUE_FORMAT"
+		desc = "BASE_VALUE"
+	}
+
+	if = { # Increase cost based on the total number of regiments - The first three regiments are not accounted for, we consider them a part of the base cost
+		limit = {
+			scope:recipient_title = {
+				OR = {
+					any_owned_title_maa_regiment = {
+						count > 3
+					}
+					any_owned_title_maa_regiment = {
+						maa_size > 3
+					}
+					AND = {
+						any_owned_title_maa_regiment = {
+							count > 2
+						}
+						any_owned_title_maa_regiment = {
+							maa_size > 1
+						}
+					}
+					AND = {
+						any_owned_title_maa_regiment = {
+							count > 1
+						}
+						any_owned_title_maa_regiment = {
+							maa_size > 2
+						}
+					}
+				}
+			}
+		}
+		add = {
+			value = define:NAdministrative|BASE_REASSIGN_COST
+			multiply = {
+				value = {
+					scope:recipient_title = {
+						every_title_maa_regiment = {
+							add = maa_size
+						}
+					}
+					subtract = 3
+					divide = 20
+				}
+			}
+			desc = ADMIN_TITLE_TROOP_COST_ARMY_SIZE_DESC
+		}
+	}
+
+	# You are fighting a defensive war
+	if = {
+		limit = {
+			scope:actor = {
+				any_character_war = {
+					is_war_leader = scope:actor
+					is_defender = scope:actor
+				}
+			}
+		}
+		subtract = {
+			value = define:NAdministrative|BASE_REASSIGN_COST
+			multiply = 0.25
+			desc = ADMIN_TITLE_TROOP_COST_DEFENDER_DESC
+		}
+	}
+	# You are fighting an offensive war, and the troop owner is far away
+	else_if = {
+		limit = {
+			scope:recipient_title.holder = { top_liege != this }
+			scope:actor = {
+				any_war_enemy = {
+					realm_to_title_distance_squared = {
+						target = scope:recipient_title
+						value > 100000
+					}
+				}
+			}
+		}
+		add = {
+			value = define:NAdministrative|BASE_REASSIGN_COST
+			multiply = 0.25
+			desc = ADMIN_TITLE_TROOP_COST_ATTACKER_DESC
+		}
+	}
+
+	# The Troop owner is inside the war goal
+	if = {
+		limit = {
+			holder = {
+				target_is_liege_or_above = scope:actor
+				OR = {
+					any_held_title = { is_contested = yes }
+					any_vassal = {
+						any_held_title = { is_contested = yes }
+					}
+				}
+			}
+		}
+		subtract = {
+			value = define:NAdministrative|BASE_REASSIGN_COST
+			multiply = 0.25
+			desc = ADMIN_TITLE_TROOP_COST_OWNER_IN_WAR_GOAL_DESC
+		}
+	}
+
+	# If you are independent - The cost is reduced with your laws
+	# Imperial Bureaucracy for admin, and Army Command Structure for celestial
+	if = { # Admin
+		limit = {
+			scope:actor = {
+				top_liege = this
+				OR = {
+					realm_law_use_imperial_bureaucracy = yes
+					realm_law_use_diwan_authority = yes # IQTA MOD
+				}
+			}
+		}
+		if = {
+			limit = {
+				scope:actor = {
+					has_realm_law_flag = admin_title_troop_cost_reduction_high
+				}
+			}
+			subtract = {
+				value = define:NAdministrative|BASE_REASSIGN_COST
+				multiply = admin_law_cost_reduction_high_value
+				desc = ADMIN_TITLE_TROOP_COST_LAW_2_DESC
+			}
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					has_realm_law_flag = admin_title_troop_cost_reduction
+				}
+			}
+			subtract = {
+				value = define:NAdministrative|BASE_REASSIGN_COST
+				multiply = admin_law_cost_reduction_value
+				desc = ADMIN_TITLE_TROOP_COST_LAW_1_DESC
+			}
+		}
+	}
+	else_if = { # Celestial
+		limit = {
+			scope:actor = {
+				top_liege = this
+				realm_law_use_celestial_bureaucracy = yes
+			}
+		}
+		if = {
+			limit = {
+				scope:actor = {
+					has_realm_law_flag = admin_title_troop_cost_reduction_very_high
+				}
+			}
+			subtract = {
+				value = define:NAdministrative|BASE_REASSIGN_COST
+				multiply = admin_law_cost_reduction_very_high_value
+				desc = ADMIN_TITLE_TROOP_COST_LAW_3_CELESTIAL_DESC
+			}
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					has_realm_law_flag = admin_title_troop_cost_reduction_high
+				}
+			}
+			subtract = {
+				value = define:NAdministrative|BASE_REASSIGN_COST
+				multiply = admin_law_cost_reduction_high_value
+				desc = ADMIN_TITLE_TROOP_COST_LAW_2_CELESTIAL_DESC
+			}
+		}
+		else_if = {
+			limit = {
+				scope:actor = {
+					has_realm_law_flag = admin_title_troop_cost_reduction
+				}
+			}
+			subtract = {
+				value = define:NAdministrative|BASE_REASSIGN_COST
+				multiply = admin_law_cost_reduction_value
+				desc = ADMIN_TITLE_TROOP_COST_LAW_1_CELESTIAL_DESC
+			}
+		}
+	}
+
+	# In Meritocratic governments, we prefer to not let the AI borrow from players, since they can be
+	# called in via 'request_military_aid_interaction' / 'send_military_aid_interaction'
+	if = {
+		limit = {
+			scope:actor = {
+				government_has_flag = government_has_merit
+				is_ai = yes
+			}
+			scope:recipient_title = {
+				holder = {
+					is_ai = no
+				}
+			}
+		}
+		multiply = 100000
+	}
+}
+
+### from common/script_values/07_appointment_values.txt
+appointment_score_governor = {
+	if = {
+		limit = { # IQTA MOD: only with a liege (an error otherwise)
+			exists = liege
+			is_at_war_with = liege
+		}
+		add = {
+			value = -9999
+			desc = game_concept_revolt
+		}
+	}
+	if = {
+		limit = { has_trait = governor }
+		add = {
+			value = 5
+			if = {
+				limit = {
+					has_trait_xp = { trait = governor value >= 25 }
+				}
+				add = 5
+			}
+			if = {
+				limit = {
+					has_trait_xp = { trait = governor value >= 50 }
+				}
+				add = 5
+			}
+			if = {
+				limit = {
+					has_trait_xp = { trait = governor value >= 75 }
+				}
+				add = 5
+			}
+			desc = governor_trait_desc_short
+		}
+	}
+	# RITE BASED
+	if = {
+		limit = {
+			exists = top_liege.primary_title.state_rite
+		}
+		top_liege.primary_title.state_rite = {
+			save_temporary_scope_as = target_rite
+		}
+	}
+	else = {
+		top_liege.rite = {
+			save_temporary_scope_as = target_rite
+		}
+	}
+	# RITE HOSTILITY
+	if = {
+		limit = { #Change to faith acceptance
+			scope:target_rite ?= {
+				rite_hostility_level = {
+					target = root.rite
+					value = faith_astray_level
+				}
+			}
+		}
+		subtract = {
+			value = 10
+			desc = astray_faith_succession_desc
+		}
+	}
+	if = {
+		limit = { #Change to faith acceptance
+			scope:target_rite ?= {
+				rite_hostility_level = {
+					target = root.rite
+					value = faith_hostile_level
+				}
+			}
+		}
+		subtract = {
+			value = 25
+			desc = hostile_faith_succession_desc
+		}
+	}
+	if = {
+		limit = { #Change to faith acceptance
+			scope:target_rite ?= {
+				rite_hostility_level = {
+					target = root.rite
+					value >= faith_evil_level
+				}
+			}
+		}
+		subtract = {
+			value = 50
+			desc = evil_faith_sucession_desc
+		}
+	}
+	# IQTA MOD: a Mamluk is the natural holder of a Frontier or Military governorship (+30, more by rank)
+	if = {
+		limit = {
+			has_trait = iqta_mamluk
+			exists = scope:title
+			scope:title.holder ?= {
+				OR = {
+					vassal_contract_has_flag = admin_theme_frontier
+					vassal_contract_has_flag = admin_theme_military
+				}
+			}
+		}
+		add = { # more for a proven man: Veteran +40, Amir +50
+			value = 30
+			if = {
+				limit = {
+					has_trait_xp = {
+						trait = iqta_mamluk
+						value >= 100
+					}
+				}
+				add = 20
+			}
+			else_if = {
+				limit = {
+					has_trait_xp = {
+						trait = iqta_mamluk
+						value >= 40
+					}
+				}
+				add = 10
+			}
+			desc = IQTA_APPOINTMENT_MAMLUK_FRONTIER
+		}
+	}
+}
+
+### from common/script_values/00_court_position_values.txt
+general_aptitude_bonus = {
+	add = general_aptitude_bonus_exclude_other_court_position
+	# so they can not bonus on themselves recursively
+	if = {
+		limit = { exists = liege }
+		liege = {
+			# Seneschal
+			if = {
+				limit = {
+					court_position:seneschal_court_position ?= {
+						has_variable = performing_improve_court
+					}
+				}
+				add = {
+					value = court_position:seneschal_court_position.seneschal_improve_court_value
+					desc = seneschal_improve_court_aptitude_desc
+				}
+			}
+			# Yeke Jarquchi
+			if = {
+				limit = {
+					court_position:yeke_jarquchi_court_position ?= {
+						has_variable = performing_improve_court
+					}
+				}
+				add = {
+					value = court_position:yeke_jarquchi_court_position.yeke_jarquchi_improve_court_value
+					desc = yeke_jarquchi_improve_court_aptitude_desc
+				}
+			}
+			if = {
+				limit = {
+					court_position:khlon_glan_court_position ?= {
+						has_variable = performing_improve_court
+					}
+				}
+				add = {
+					value = court_position:khlon_glan_court_position.khlon_glan_improve_court_value
+					desc = khlon_glan_improve_court_aptitude_desc
+				}
+			}
+		}
+		# IQTA MOD: the Grand Vizier supervising the court (Supervise Court Positions)
+		if = {
+			limit = {
+				liege_or_court_owner.cp:iqta_grand_vizier ?= { is_performing_council_task = iqta_task_supervise_court }
+			}
+			add = {
+				value = liege_or_court_owner.cp:iqta_grand_vizier.iqta_gv_court_aptitude_value
+				desc = iqta_gv_supervised_aptitude_desc
+			}
+		}
+	}
+	# House Unity
+	if = {
+		limit = { court_position_liege_has_consulted_house_bonus = yes }
+		add = {
+			value = court_position_consulted_house_bonus_aptitude_value
+			desc = unity_consulted_house_member_desc
+		}
+	}
+}
+
+### from common/script_values/00_dlc_fp3_script_values.txt
+tax_collector_aptitude_score = {
+	value = base_tax_collector_aptitude_score
+
+	# Bureaucratic District
+	if = {
+		limit = {
+			liege.capital_province ?= {
+				has_building_or_higher = diwan_al_zimam_1
+			}
+		}
+		add = {
+			value = 0
+			if = {
+				limit = {
+					liege.capital_province = { has_building_or_higher = diwan_al_zimam_5 }
+				}
+				add = bureaucratic_tax_collector_aptitude_tier_5
+			}
+			else_if = {
+				limit = {
+					liege.capital_province = { has_building_or_higher = diwan_al_zimam_4 }
+				}
+				add = bureaucratic_tax_collector_aptitude_tier_4
+			}
+			else_if = {
+				limit = {
+					liege.capital_province = { has_building_or_higher = diwan_al_zimam_3 }
+				}
+				add = bureaucratic_tax_collector_aptitude_tier_3
+			}
+			else_if = {
+				limit = {
+					liege.capital_province = { has_building_or_higher = diwan_al_zimam_2 }
+				}
+				add = bureaucratic_tax_collector_aptitude_tier_2
+			}
+			else = {
+				add = bureaucratic_tax_collector_aptitude_tier_1
+			}
+			desc = diwan_al_zimam_tax_collector_aptitude_desc
+		}
+	}
+
+	# IQTA MOD: the Grand Vizier supervising the tax collectors (Supervise Tax Collectors)
+	if = {
+		limit = {
+			liege ?= { cp:iqta_grand_vizier ?= { is_performing_council_task = iqta_task_supervise_tax_collectors } }
+		}
+		add = {
+			value = liege.cp:iqta_grand_vizier.iqta_gv_tax_aptitude_value
+			desc = iqta_gv_supervised_aptitude_desc
+		}
+	}
+
+	# Viziers
+	if = {
+		limit = {
+			liege ?= {
+				exists = diarch
+				has_diarchy_active_parameter = diarch_aptitude_helps_tax_collectors_toggle
+			}
+		}
+		# Are we the vizier? If yes, we get a flat boost tied to our Scales of Power swing.
+		if = {
+			limit = { this = liege.diarch }
+			add = {
+				value = diarch_aptitude_helps_tax_collectors_buffed_by_swing_value
+				desc = diarchy_tax_collector_boost.scales_of_power
+			}
+		}
+		# Else we're someone different, so we get a fraction of the vizier's aptitude added to our own.
+		else = {
+			## Plenty of vizier's aptitude.
+			if = {
+				limit = {
+					liege = { has_diarchy_active_parameter = diarch_aptitude_helps_tax_collectors_t4 }
+				}
+				add = {
+					value = {
+						value = liege.diarch.base_tax_collector_aptitude_score
+						# But remove the buff the vizier got from the SoP swing or things'll get ridiculous.
+						subtract = diarch_aptitude_helps_tax_collectors_buffed_by_swing_value
+						# Now, reduce according to the correct percentage.
+						multiply = diarch_aptitude_helps_tax_collectors_t4_value
+						# Just in case, let's min things.
+						min = 1
+					}
+					desc = diarchy_tax_collector_boost.diarch_aptitude.t4
+				}
+			}
+			## Most of vizier's aptitude.
+			else_if = {
+				limit = {
+					liege = { has_diarchy_active_parameter = diarch_aptitude_helps_tax_collectors_t3 }
+				}
+				add = {
+					value = {
+						value = liege.diarch.base_tax_collector_aptitude_score
+						# But remove the buff the vizier got from the SoP swing or things'll get ridiculous.
+						subtract = diarch_aptitude_helps_tax_collectors_buffed_by_swing_value
+						# Now, reduce according to the correct percentage.
+						multiply = diarch_aptitude_helps_tax_collectors_t3_value
+						# Just in case, let's min things.
+						min = 1
+					}
+					desc = diarchy_tax_collector_boost.diarch_aptitude.t3
+				}
+			}
+			## Some of vizier's aptitude.
+			else_if = {
+				limit = {
+					liege = { has_diarchy_active_parameter = diarch_aptitude_helps_tax_collectors_t2 }
+				}
+				add = {
+					value = {
+						value = liege.diarch.base_tax_collector_aptitude_score
+						# But remove the buff the vizier got from the SoP swing or things'll get ridiculous.
+						subtract = diarch_aptitude_helps_tax_collectors_buffed_by_swing_value
+						# Now, reduce according to the correct percentage.
+						multiply = diarch_aptitude_helps_tax_collectors_t2_value
+						# Just in case, let's min things.
+						min = 1
+					}
+					desc = diarchy_tax_collector_boost.diarch_aptitude.t2
+				}
+			}
+			## A little of vizier's aptitude.
+			else_if = {
+				limit = {
+					liege = { has_diarchy_active_parameter = diarch_aptitude_helps_tax_collectors_t1 }
+				}
+				add = {
+					value = {
+						value = liege.diarch.base_tax_collector_aptitude_score
+						# But remove the buff the vizier got from the SoP swing or things'll get ridiculous.
+						subtract = diarch_aptitude_helps_tax_collectors_buffed_by_swing_value
+						# Now, reduce according to the correct percentage.
+						multiply = diarch_aptitude_helps_tax_collectors_t1_value
+						# Just in case, let's min things.
+						min = 1
+					}
+					desc = diarchy_tax_collector_boost.diarch_aptitude.t1
+				}
+			}
+		}
+	}
+}
+
+### from common/script_values/99_casus_belli_values.txt
+common_cb_cost_multiplier_core = {
+	value = 1
+
+	# Bellum Justum Perk
+	if = {
+		limit = {
+			scope:attacker = {
+				has_perk = bellum_justum_perk
+			}
+		}
+		multiply = {
+			add = bellum_justum_discount_percentage
+			divide = 100
+			desc = CB_ATTACKER_BELLUM_JUSTUM
+		}
+	}
+	# Dynasty Warfare Perk
+	if = {
+		limit = {
+			scope:attacker = {
+				has_dynasty = yes
+				dynasty = {
+					has_dynasty_perk = warfare_legacy_2
+				}
+			}
+		}
+		multiply = {
+			value = warfare_legacy_2_discount
+			desc = CB_ATTACKER_DYNASTY_WARFARE
+		}
+	}
+	#Confederation vassals against fellow vassals
+	if = {
+		limit = {
+			scope:attacker = {
+				OR = {
+					government_has_flag = government_is_tribal
+					government_has_flag = government_is_nomadic
+					government_has_flag = government_is_herder
+				}
+			}
+			scope:attacker.top_liege = {
+				is_confederation_member = yes
+			}
+			scope:defender.top_liege = {
+				this = scope:attacker.top_liege
+			}
+		}
+		multiply = {
+			add = confederation_cb_cost_value
+			desc = CB_CONFEDERATION_VASSALS
+		}
+	}
+	# Culture
+	if = {
+		limit = {
+			scope:attacker = {
+				culture = {
+					has_cultural_parameter = cheaper_cbs
+				}
+			}
+		}
+		multiply = {
+			value = 0.8
+			desc = "CB_ATTACKER_CULTURE"
+		}
+	}
+
+	if = {
+		limit = {
+			scope:attacker = { government_has_flag = government_is_tribal }
+		}
+		multiply = {
+			value = 0.5
+			desc = CB_TRIBAL_COST
+		}
+	}
+
+	# Clan Unity modifiers
+	if = {
+		limit = {
+			scope:attacker = {
+				government_has_flag = government_is_clan
+				exists = scope:attacker.house
+			}
+		}
+		if = {
+			limit = {
+				scope:attacker.house = {
+					has_house_unity_parameter = unity_antagonistic_cb_cost
+				}
+			}
+			multiply = {
+				value = unity_antagonistic_cb_cost_value
+				desc = CB_UNITY_COST
+			}
+		}
+		if = {
+			limit = {
+				scope:attacker.house = {
+					has_house_unity_parameter = unity_competitive_cb_cost
+				}
+			}
+			multiply = {
+				value = unity_competitive_cb_cost_value
+				desc = CB_UNITY_COST
+			}
+		}
+		if = {
+			limit = {
+				scope:attacker.house = {
+					has_house_unity_parameter = unity_friendly_cb_cost
+				}
+			}
+			multiply = {
+				value = unity_friendly_cb_cost_value
+				desc = CB_UNITY_COST
+			}
+		}
+		if = {
+			limit = {
+				scope:attacker.house = {
+					has_house_unity_parameter = unity_harmonious_cb_cost
+				}
+			}
+			multiply = {
+				value = unity_harmonious_cb_cost_value
+				desc = CB_UNITY_COST
+			}
+		}
+	}
+
+	# Special increase for Persia if Concession is reached
+	if = {
+		limit = {
+			exists = global_var:fp3_struggle_ending
+			global_var:fp3_struggle_ending = flag:fp3_struggle_concession_ending
+			OR = {
+				scope:attacker = {
+					capital_province ?= {
+						geographical_region = world_persian_empire
+					}
+				}
+				scope:defender = {
+					capital_province ?= {
+						geographical_region = world_persian_empire
+					}
+				}
+			}
+		}
+		multiply = {
+			value = 1
+			add = {
+				if = {
+					limit = {
+						scope:attacker = {
+							house ?= {
+								OR = {
+									has_house_modifier = fp3_house_modifier_frontier_ambitions
+									has_house_modifier = fp3_house_modifier_rebuilding_efforts
+								}
+							}
+						}
+					}
+					add = 0.5
+				}
+				if = {
+					limit = {
+						scope:defender = {
+							house ?= {
+								OR = {
+									has_house_modifier = fp3_house_modifier_frontier_ambitions
+									has_house_modifier = fp3_house_modifier_rebuilding_efforts
+								}
+							}
+						}
+					}
+					add = 0.5
+				}
+			}
+			desc = CB_STRUGGLE_CONCESSION_ENDING
+		}
+	}
+
+	if = {
+		limit = {
+			scope:attacker = {
+				house ?= { has_house_modifier = fp3_house_modifier_frontier_ambitions }
+			}
+			NOT = {
+				scope:defender = {
+					capital_province ?= {
+						geographical_region = world_persian_empire
+					}
+				}
+			}
+		}
+		multiply = 0.5
+	}
+
+	if = {
+		limit = {
+			OR = {
+				has_game_rule = hard_difficulty
+				has_game_rule = very_hard_difficulty
+			}
+			scope:attacker = {
+				is_ai = yes
+				prestige > 0
+				prestige_level > 0
+			}
+			scope:defender = {
+				is_ai = no
+			}
+		}
+		multiply = {
+			value = 0
+			desc = hard_difficulty
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_game_rule = hard_difficulty
+				has_game_rule = very_hard_difficulty
+			}
+			scope:attacker = {
+				is_ai = yes
+				prestige > 0
+				prestige_level > 0
+			}
+		}
+		multiply = {
+			value = 0.5
+			desc = hard_difficulty
+		}
+	}
+
+	if = {
+		limit = {
+			has_game_rule = no_cost_casus_belli_costs
+		}
+		multiply = {
+			value = 0
+			desc = CB_GAME_RULE_NO_COST
+		}
+	}
+
+	if = {
+		limit = {
+			scope:attacker = {
+				ai_should_get_conqueror_bonuses = yes
+			}
+		}
+		multiply = {
+			value = 0
+			desc = ai_conqueror_modifier
+		}
+	}
+	#Pissed off by a severed head
+	if = {
+		limit = {
+			scope:defender = {
+				save_temporary_scope_as = head_giver
+			}
+			scope:attacker = {
+				has_variable = severed_head_cb_revenge
+				var:severed_head_cb_revenge = {
+					this = scope:head_giver
+				}
+			}
+		}
+		multiply = {
+			value = 0.25
+			desc = severed_head_revenge_modifier
+		}
+	}
+	# Imperial Policy Japan
+	if = {
+		limit = {
+			scope:attacker.top_liege = {
+				has_realm_law_flag = vassal_internal_wars_cost_doubled
+				this = scope:defender.top_liege
+			}
+		}
+		multiply = {
+			value = 1
+			add = tgp_disarmament_law_increased_cb_cost_value
+			desc = disarmament_law_increased_cb_cost_desc
+		}
+	}
+	# Attacking a Republic
+	if = {
+		limit = {
+			scope:defender = {
+				government_has_flag = government_is_republic
+			}
+		}
+		multiply = {
+			value = 1
+			add = gdp_attacking_republic_cb_cost_value
+			desc = gdp_attacking_republic_cb_cost_desc
+		}
+	}
+
+	# IQTA MOD: The Caliphate. A Caliph held by a ruler of another faith: rulers of his faith pay less to fight for the
+	# titles that contain him. An independent Caliph of kingdom or empire rank pays less for wars in the Caliphal Heartlands.
+	if = {
+		limit = {
+			scope:attacker = {
+				faith = { religion_tag = islam_religion }
+				exists = faith.religious_head
+			}
+		}
+		if = {
+			limit = {
+				scope:attacker != scope:attacker.faith.religious_head
+				scope:attacker.faith.religious_head = { iqta_caliphate_captive_trigger = yes }
+				# Only wars against the Caliph's captor (his liege, or the host of a landless Caliph)
+				OR = {
+					scope:defender = scope:attacker.faith.religious_head.liege
+					scope:defender = scope:attacker.faith.religious_head.host
+				}
+			}
+			multiply = {
+				value = 0.25
+				desc = IQTA_CB_CALIPH_CAPTIVE
+			}
+		}
+		else_if = {
+			limit = {
+				scope:attacker = scope:attacker.faith.religious_head
+				scope:attacker = { iqta_caliphate_ascending_trigger = yes }
+				# External wars only: not against his own vassals
+				scope:defender = { NOT = { target_is_liege_or_above = scope:attacker } }
+				# IQTA MOD: only against non-Muslims and rulers he has not recognised
+				scope:defender = {
+					OR = {
+						NOT = { faith = { religion_tag = islam_religion } }
+						iqta_caliphate_recognised_standing_trigger = no
+					}
+				}
+				exists = scope:attacker.primary_title.empire
+				any_in_list = {
+					list = target_titles
+					iqta_caliphal_heartlands_title_trigger = yes
+					iqta_title_in_de_jure_empire_trigger = { EMPIRE = scope:attacker.primary_title.empire }
+				}
+			}
+			multiply = {
+				value = 0.25
+				desc = IQTA_CB_CALIPH_ASCENDING
+			}
+		}
+		else_if = {
+			limit = {
+				scope:attacker = scope:attacker.faith.religious_head
+				scope:attacker = { iqta_caliphate_supreme_trigger = yes }
+				# External wars only: not against his own vassals
+				scope:defender = { NOT = { target_is_liege_or_above = scope:attacker } }
+				# IQTA MOD: only against non-Muslims and rulers he has not recognised
+				scope:defender = {
+					OR = {
+						NOT = { faith = { religion_tag = islam_religion } }
+						iqta_caliphate_recognised_standing_trigger = no
+					}
+				}
+				any_in_list = {
+					list = target_titles
+					iqta_caliphal_heartlands_title_trigger = yes
+				}
+			}
+			multiply = {
+				value = 0.25
+				desc = IQTA_CB_CALIPH_SUPREME
+			}
+		}
+	}
+}
+
+### from common/script_values/99_court_chaplain_values.txt
+court_chaplain_conversion_factors = {
+	value = 1
+	if = {
+		limit = { exists = scope:county.title_province }
+		multiply = {
+			value = 1
+			subtract = {
+				value = scope:county.title_province.province_size_level
+				multiply = convert_faith_settlement_size_penalty_step
+			}
+			desc = COURT_CHAPLAIN_CONVERSION_SETTLEMENT_SIZE
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county.faith
+			exists = scope:councillor.faith
+			scope:councillor.faith = {
+				faith_hostility_level = {
+					target = scope:county.faith
+					value >= faith_evil_level
+				}
+			}
+		}
+		multiply = {
+			value = convert_faith_hostility_evil_mult
+			desc = COURT_CHAPLAIN_CONVERSION_HOSTILITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county.faith
+			exists = scope:councillor.faith
+			scope:councillor.faith = {
+				faith_hostility_level = {
+					target = scope:county.faith
+					value >= faith_hostile_level
+				}
+			}
+		}
+		multiply = {
+			value = convert_faith_hostility_hostile_mult
+			desc = COURT_CHAPLAIN_CONVERSION_HOSTILITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county.faith
+			exists = scope:councillor.faith
+			scope:councillor.faith = {
+				faith_hostility_level = {
+					target = scope:county.faith
+					value >= faith_astray_level
+				}
+			}
+		}
+		multiply = {
+			value = convert_faith_hostility_astray_mult
+			desc = COURT_CHAPLAIN_CONVERSION_HOSTILITY
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.culture = {
+				OR = {
+					is_divergent_culture = yes
+					is_hybrid_culture = yes
+				}
+			}
+			scope:councillor_liege.culture = { has_same_culture_heritage = scope:county.culture }
+		}
+		multiply = {
+			value = convert_faith_divergence_shared_root_mult
+			desc = COURT_CHAPLAIN_CONVERSION_DIVERGENCE
+		}
+	}
+	if = {
+		limit = {
+			exists = scope:county
+			scope:county.culture = scope:councillor_liege.culture
+		}
+		multiply = {
+			value = convert_faith_cultural_same_culture_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = { has_same_culture_heritage = scope:county.culture }
+		}
+		multiply = {
+			value = convert_faith_cultural_same_heritage_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = {
+				cultural_acceptance = { target = scope:county.culture value < 25 }
+			}
+		}
+		multiply = {
+			value = convert_faith_cultural_acceptance_alien_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = {
+				cultural_acceptance = { target = scope:county.culture value < 50 }
+			}
+		}
+		multiply = {
+			value = convert_faith_cultural_acceptance_low_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+	else_if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege.culture = {
+				cultural_acceptance = { target = scope:county.culture value < 75 }
+			}
+		}
+		multiply = {
+			value = convert_faith_cultural_acceptance_mid_mult
+			desc = COURT_CHAPLAIN_CONVERSION_CULTURAL_SIMILARITY
+		}
+	}
+
+	if = {
+		limit = {
+			scope:councillor.faith = {
+				has_doctrine_parameter = unreformed
+			}
+		}
+		multiply = {
+			value = conversion_unreformed_faith_penalty
+			desc = COURT_CHAPLAIN_CONVERSION_UNREFORMED_FAITH_PENALTY
+		}
+	}
+
+	# Off-rite Chaplain: applies on every path (faith and rite) when the Chaplain's rite differs from the Liege's.
+	if = {
+		limit = {
+			scope:councillor.rite != scope:councillor_liege.rite
+		}
+		multiply = {
+			value = chaplain_off_rite_conversion_penalty
+			desc = COURT_CHAPLAIN_CONVERSION_OFF_RITE_CHAPLAIN_PENALTY
+		}
+	}
+
+	# Additive fervor is 0 on same faith
+	if = {
+		limit = {
+			exists = scope:county
+			exists = scope:councillor.faith
+			exists = scope:councillor_liege.faith
+			exists = scope:county.faith
+			OR = {
+				scope:county.faith = scope:councillor_liege.faith
+				scope:county.faith = scope:councillor.faith
+			}
+		}
+		multiply = {
+			value = rite_conversion_fervor_mult
+			desc = COURT_CHAPLAIN_CONVERSION_RITE_FERVOR_IMPACT
+		}
+	}
+
+	# Faster conversion for FP2 Hostility ending, if county is in Iberia and faith was involved
+	if = {
+		limit = {
+			exists = scope:councillor.liege.house
+			scope:councillor.liege.house = {
+				OR = {
+					has_house_modifier = fp2_struggle_hostility_house_faith_modifier
+					has_house_modifier = fp2_struggle_hostility_house_combined_modifier
+				}
+			}
+			any_in_global_list = {
+				variable = fp2_struggle_ending_faith_list
+				this = scope:county.faith
+			}
+			scope:county.title_province = { geographical_region = world_europe_west_iberia }
+		}
+		multiply = {
+			value = fp2_struggle_hostility_conversion_value
+			desc = fp2_struggle_hostility_faith_conversion_task_desc
+		}
+	}
+	# Faster conversion of infidels for FP2 Council Toledo Conversion
+	if = {
+		limit = {
+			scope:councillor.liege = { has_character_modifier = fp2_council_conversion_modifier }
+			scope:county.religion != scope:councillor.liege.religion
+		}
+		multiply = {
+			value = council_toledo_conversion_modifier_value
+			desc = council_toledo_conversion_task_desc
+		}
+	}
+	# Faster conversion of heretics for FP2 Council Toledo Heresies
+	if = {
+		limit = {
+			scope:councillor.liege = { has_character_modifier = fp2_council_conversion_modifier }
+			scope:county.rite != rite:mozarabic_church
+			scope:county.faith = {
+				religion = scope:councillor.liege.religion
+				NOT = { exists = religious_head }
+			}
+		}
+		multiply = {
+			value = council_toledo_conversion_modifier_value
+			desc = council_toledo_heresies_task_desc
+		}
+	}
+
+	# Faster conversion of Persian counties with the FP3 Promote Persian Scripture decision
+	if = {
+		limit = {
+			scope:councillor.liege = {
+				has_character_modifier = fp3_promoted_persian_scripture_modifier
+				is_ai = no #this is so that we don't get AI converting and homogenizing Persia too quickly
+			}
+			scope:county.culture = { has_cultural_pillar = heritage_iranian }
+		}
+		multiply = {
+			value = promote_persian_scripture_conversion_modifier_value
+			desc = fp3_promote_persian_scripture_task_desc
+		}
+	}
+
+	# FP3 faster conversion struggle ending rewards
+	if = {
+		limit = {
+			exists = global_var:fp3_struggle_ending_assertion_school
+			switch = {
+				trigger = global_var:fp3_struggle_ending_assertion_school
+				flag:sunni = {
+					scope:councillor.liege.rite = { rite_has_doctrine = muhammad_succession_sunni_doctrine }
+				}
+				flag:shia = {
+					scope:councillor.liege.rite = { rite_has_doctrine = muhammad_succession_shia_doctrine }
+				}
+				flag:muhakkima = {
+					scope:councillor.liege.rite = { rite_has_doctrine = muhammad_succession_muhakkima_doctrine }
+				}
+				flag:zandaqa = {
+					scope:councillor.liege.rite = { rite_has_doctrine = muhammad_succession_zandaqa_doctrine }
+				}
+			}
+		}
+		multiply = {
+			value = fp3_struggle_ending_conversion_modifier_value
+			desc = fp3_struggle_ending_conversion_modifier_desc
+		}
+	}
+	# Court events
+	if = { #court.6010
+		limit = {
+			scope:councillor.liege = {
+				var:6010_harsh_conversion ?= scope:county.faith
+			}
+		}
+		multiply = {
+			value = 1.2
+			desc = court_6010_harsh_conversions
+		}
+	}
+	if = { #court.6010
+		limit = {
+			scope:councillor.liege = {
+				var:6010_tolerant_conversion ?= scope:county.faith
+			}
+		}
+		multiply = {
+			value = 0.8
+			desc = court_6010_tolerant_conversions
+		}
+	}
+	#If someone has done some buddhist teaching in this province
+	if = {
+		limit = {
+			scope:county ?= {
+				has_county_modifier = buddhist_teachings_conversion_modifier
+			}
+			scope:councillor.liege.religion = religion:buddhism_religion
+		}
+		multiply = {
+			value = 2
+			desc = buddhist_teachings_conversion_modifier
+		}
+	}
+	# State Rite Boost
+	if = {
+		limit = {
+			scope:councillor.top_liege.primary_title.state_rite ?= {
+				this != scope:county.rite
+				this = scope:councillor.top_liege.rite
+			}
+		}
+		multiply = {
+			value = ep3_state_faith_conversion_mult_value
+			desc = ep3_convert_county_to_state_faith
+		}
+	}
+
+	# The Christian Church situation bonus
+	if = {
+		limit = {
+			scope:councillor_liege = {
+				top_participant_group:the_christian_church ?= {
+					has_participant_group_parameter = the_christian_church_county_conversion_bonus
+				}
+			}
+		}
+		multiply = {
+			value = pam_the_christian_church_county_conversion_bonus_value
+			desc = pam_the_christian_church_county_conversion_bonus_desc
+		}
+	}
+
+	# The Christian Church situation malus
+	if = {
+		limit = {
+			scope:councillor_liege = {
+				top_participant_group:the_christian_church ?= {
+					has_participant_group_parameter = the_christian_church_county_conversion_malus
+				}
+			}
+		}
+		multiply = {
+			value = pam_the_christian_church_county_conversion_malus_value
+			desc = pam_the_christian_church_county_conversion_bonus_desc # Intentional, it just states the phase name
+		}
+	}
+
+	# Conversion speed game rules
+	if = {
+		limit = {
+			has_game_rule = slower_faith_conversion_speed
+		}
+		multiply = {
+			value = slower_game_rule_value
+			desc = GAME_RULE_SLOWER_REASON
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = significantly_slower_faith_conversion_speed
+		}
+		multiply = {
+			value = significantly_slower_game_rule_value
+			desc = GAME_RULE_SIGNIFICANTLY_SLOWER_REASON
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = faster_faith_conversion_speed
+		}
+		multiply = {
+			value = faster_game_rule_value
+			desc = GAME_RULE_FASTER_REASON
+		}
+	}
+	else_if = {
+		limit = {
+			has_game_rule = significantly_faster_faith_conversion_speed
+		}
+		multiply = {
+			value = significantly_faster_game_rule_value
+			desc = GAME_RULE_SIGNIFICANTLY_FASTER_REASON
+		}
+	}
+
+	# IQTA MOD: Protected Dhimma - Muslim conversion of a county of another religion in the realm is slower
+	if = {
+		limit = {
+			exists = scope:county
+			scope:councillor_liege = { religion = religion:islam_religion }
+			NOT = { scope:county.faith.religion = religion:islam_religion }
+			scope:councillor_liege.top_liege = { iqta_keeps_protected_dhimma_trigger = yes }
+		}
+		multiply = {
+			value = 0.75
+			desc = IQTA_CONVERSION_DHIMMA_PENALTY
+		}
+	}
+}

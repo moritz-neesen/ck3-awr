@@ -1,0 +1,7 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/situation/catalysts/iqta_caliphate_catalysts.txt
+# IQTA MOD: The Caliphate. Fired by iqta_caliphate_situation_update_effect when the Caliph's standing changes.
+catalyst_iqta_caliphate_becomes_captive = {}
+catalyst_iqta_caliphate_becomes_protected = {}
+catalyst_iqta_caliphate_becomes_nominal = {}
+catalyst_iqta_caliphate_becomes_ascending = {}
+catalyst_iqta_caliphate_becomes_supreme = {}

@@ -1,0 +1,67 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/decisions/iqta_buy_concubines_decision.txt
+# IQTA MOD: Buy Concubines (events/iqta_concubine_market_events.txt). The slave market of a non-Muslim land within
+# diplomatic range: one excellent, two great or three good women, for the harem.
+iqta_buy_concubines_decision = {
+	desc = iqta_buy_concubines_decision_desc
+	confirm_text = iqta_buy_concubines_decision_confirm
+	selection_tooltip = iqta_buy_concubines_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+	sort_order = 88 # beside Favor Purchased Outsiders (89)
+	decision_group_type = courtier
+
+	is_shown = {
+		is_landed = yes
+		iqta_allowed_concubines_trigger = yes
+	}
+
+	is_valid = {
+		iqta_allowed_more_concubines_trigger = yes
+		custom_tooltip = {
+			text = iqta_cm_market_tt
+			iqta_po_concubine_market_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+	}
+
+	cooldown = { years = 3 }
+
+	cost = { gold = medium_gold_value }
+
+	effect = {
+		custom_tooltip = iqta_buy_concubines_decision_effect_tt
+		trigger_event = iqta_concubine_market.0001
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	ai_potential = {
+		is_adult = yes
+		is_at_war = no
+		number_of_concubines < iqta_cm_ai_desired_value
+		gold >= medium_gold_value_twice
+	}
+
+	ai_will_do = { # IQTA MOD: urgent below what his rank expects; beyond it, 20 for each one short of his wish
+		base = 0
+		modifier = {
+			add = 100
+			number_of_concubines < number_of_desired_concubines
+		}
+		modifier = {
+			add = iqta_cm_ai_wish_weight_value
+			number_of_concubines >= number_of_desired_concubines
+		}
+	}
+}

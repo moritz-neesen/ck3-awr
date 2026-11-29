@@ -1,0 +1,381 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/flavorization/iqta_sultan_flavorization.txt
+# IQTA MOD: Sultan priority 160 (kings) and 165 (emperors): above cultural titles, including Community Title Project's
+# (142-154), so the Caliph's investiture always shows; below the Caliphate's own names (500).
+# IQTA MOD: Sultan. The Caliph's investiture made a Sultan: a king or emperor invested by the Caliph marks his primary
+# title (title var:iqta_sultanate) and its holders carry iqta_sultan_flag (iqta_sultan_naming_update_effect), so his
+# successors keep the style. These copies of the vanilla Sultan entries (Arabic Muslim kings, Turkic kings and emperors)
+# need that flag and outrank them by one; without it the vanilla entries read Malik (localization/replace).
+
+iqta_sultan_king_feudal_muslim_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_king_feudal_muslim_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_kingdom_feudal_muslim_arabic_group = {
+	type = title
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government iqta_government iqta_desert_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_king_feudal_male_turkish = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government administrative_government iqta_government iqta_desert_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_sultan_king_feudal_female_turkish = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government administrative_government iqta_government iqta_desert_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_sultan_kingdom_feudal_turkish = {
+	type = title
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government administrative_government iqta_government iqta_desert_government }
+	name_lists = { name_list_turkish }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_sultan_emperor_feudal_male_turkish = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government administrative_government iqta_government iqta_desert_government }
+	name_lists = { name_list_turkish }
+}
+
+iqta_sultan_emperor_feudal_female_turkish = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government administrative_government iqta_government iqta_desert_government }
+	name_lists = { name_list_turkish }
+}
+
+# IQTA MOD: Indian Muslim Sultans (Indo-Aryan and Dravidian heritage), as the Delhi and Bengal Sultanates: invested
+# kings and emperors
+
+iqta_sultan_king_muslim_male_indian = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_indo_aryan heritage_dravidian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_king_muslim_female_indian = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_indo_aryan heritage_dravidian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_kingdom_muslim_indian = {
+	type = title
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government iqta_government iqta_desert_government }
+	heritages = { heritage_indo_aryan heritage_dravidian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_emperor_muslim_male_indian = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_indo_aryan heritage_dravidian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_emperor_muslim_female_indian = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_indo_aryan heritage_dravidian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_empire_muslim_indian = {
+	type = title
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government iqta_government iqta_desert_government }
+	heritages = { heritage_indo_aryan heritage_dravidian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+# IQTA MOD: Arabic emperors and Iranian kings and emperors invested by the Caliph are Sultans too
+
+iqta_sultan_emperor_muslim_male_arabic = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_emperor_muslim_female_arabic = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_king_muslim_male_iranian = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_king_muslim_female_iranian = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_kingdom_muslim_iranian = {
+	type = title
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_emperor_muslim_male_iranian = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_emperor_muslim_female_iranian = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_iranian }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+# IQTA MOD: Berbers invested by the Caliph: Sultans as kings, Amir al-Muslimin as emperors (the Almoravids)
+
+iqta_sultan_king_muslim_male_berber = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_berber }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_king_muslim_female_berber = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_berber }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_kingdom_muslim_berber = {
+	type = title
+	tier = kingdom
+	priority = 160
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_berber }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_emperor_muslim_male_berber = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_berber }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_sultan_emperor_muslim_female_berber = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 165
+	flag = iqta_sultan_flag
+	governments = { feudal_government clan_government tribal_government administrative_government iqta_government iqta_desert_government }
+	heritages = { heritage_berber }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}

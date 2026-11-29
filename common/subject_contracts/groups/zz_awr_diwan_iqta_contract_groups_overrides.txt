@@ -1,0 +1,106 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/subject_contracts/groups/zzz_iqta_contract_groups_overrides.txt
+# IQTA MOD: whole copies of vanilla subject contract groups (subject_contract_groups.txt). Added: iqta_dhimmi_rights, the
+# obligations of Protected Dhimma (common/laws/iqta_dhimma_laws.txt) for non-Muslim vassals who are neither governors nor
+# Clans; never shown in the contract window, set and lifted by the law (iqta_dhimma_rights_refresh_effect). Loaded after
+# vanilla (zzz_). The Consolidation of Power compatibility patch carries its own feudal_vassal.
+feudal_vassal = {
+	contracts = {
+		feudal_government_taxes
+		feudal_government_levies
+		special_contract
+		religious_rights
+		fortification_rights
+		coinage_rights
+		succession_rights
+		war_declaration_rights
+		council_rights
+		kurultai_rights
+		title_revocation_rights
+		jizya_special_rights
+		iqta_dhimmi_rights # IQTA MOD
+	}
+}
+
+japan_feudal_vassal = {
+	contracts = {
+		feudal_government_taxes
+		feudal_government_levies
+		special_contract
+		religious_rights
+		fortification_rights
+		coinage_rights
+		succession_rights
+		war_declaration_rights
+		council_rights
+		kurultai_rights
+		title_revocation_rights
+		jizya_special_rights
+		iqta_dhimmi_rights # IQTA MOD
+	}
+}
+
+republic_vassal = {
+	contracts = {
+		republic_government_obligations
+		republic_government_salaries
+		republic_government_treasury_conversion
+		republic_government_free_city
+		republic_government_defensive_obligation
+		republic_government_war_aids
+		iqta_dhimmi_rights # IQTA MOD
+	}
+}
+
+theocracy_vassal = {
+	contracts = {
+		theocracy_government_obligations
+		iqta_dhimmi_rights # IQTA MOD
+	}
+}
+
+tribal_vassal = {
+	contracts = {
+		tribal_government_obligations
+		iqta_dhimmi_rights # IQTA MOD
+	}
+}
+
+nomad_vassal = {
+	contracts = {
+		nomad_government_herd
+		nomad_government_taxes
+		liege_war_participation_obligation
+		council_rights
+		kurultai_rights
+		war_declaration_rights
+		iqta_dhimmi_rights # IQTA MOD
+	}
+}
+
+herder_vassal = {
+	contracts = {
+		herder_government_obligations
+		iqta_dhimmi_rights # IQTA MOD
+	}
+}
+
+mandala_vassal = {
+	contracts = {
+		mandala_government_taxes
+		mandala_government_piety
+		mandala_government_levies
+		religious_rights
+		fortification_rights
+		coinage_rights
+		succession_rights
+		title_revocation_rights
+		iqta_dhimmi_rights # IQTA MOD
+	}
+}
+
+wanua_vassal = {
+	contracts = {
+		wanua_obligations
+		iqta_dhimmi_rights # IQTA MOD
+	}
+}

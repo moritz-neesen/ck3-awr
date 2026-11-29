@@ -1,0 +1,103 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/laws/iqta_dhimma_laws.txt
+# IQTA MOD: the Dhimma (common/law_groups/00_iqta_law_groups.txt). Whether a Diwan realm keeps the covenant with its
+# non-Muslim subjects: Protected Dhimma or Encouraged Conversion (the default). Muslim Diwan realms only. Faiths that take
+# the jizya start with Protected Dhimma; a Pluralistic faith or a tolerant culture may also adopt it
+# (iqta_can_keep_protected_dhimma_trigger). A realm that no longer qualifies keeps the law it has.
+# Protected: Muslim lieges in the realm cannot convert counties held by dhimmi rulers (task_conversion_valid_county_trigger;
+# counties held by Muslim rulers may still convert) nor press
+# dhimmi rulers to convert (valid_demand_conversion_conditions_trigger); both in common/scripted_triggers/zzz_iqta_overrides.txt.
+# It also keeps dhimmi vassals in holy wars, like a Pluralistic faith (religious_cb_holder_under_target_can_be_vassalized there).
+# Changing it costs piety as vanilla Church Authority (increase_church_authority_piety_cost: grows with the realm, eased by
+# learning), needs peace, and cannot be done again for 20 years, as vanilla Crown and Church Authority.
+
+@iqta_dhimma_cooldown_years = 20 # as vanilla Crown and Church Authority
+
+iqta_protected_dhimma = {
+	law_group_type = iqta_dhimma_law
+	index = 0
+
+	# Muslim realms only
+	potential = {
+		religion = religion:islam_religion
+	}
+
+	can_have = {
+		iqta_can_keep_protected_dhimma_trigger = yes
+	}
+
+	# Faiths that take the jizya start with it (iqta_dhimma_default_law_effect)
+	should_start_with = {
+		iqta_takes_jizya_trigger = yes
+	}
+
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+	}
+
+	can_pass = {
+		iqta_dhimma_law_can_change_trigger = yes
+	}
+
+	pass_cost = {
+		piety = increase_church_authority_piety_cost
+	}
+
+	on_pass = {
+		set_variable = {
+			name = iqta_dhimma_law_cooldown
+			years = @iqta_dhimma_cooldown_years
+		}
+	}
+
+	on_after_pass = {
+		iqta_dhimma_realm_refresh_effect = yes
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { ai_zeal < 50 }
+			value = 100
+		}
+	}
+}
+
+iqta_encouraged_conversion = {
+	law_group_type = iqta_dhimma_law
+	index = 1
+
+	potential = {
+		religion = religion:islam_religion
+	}
+
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+	}
+
+	can_pass = {
+		iqta_dhimma_law_can_change_trigger = yes
+	}
+
+	pass_cost = {
+		piety = increase_church_authority_piety_cost
+	}
+
+	on_pass = {
+		set_variable = {
+			name = iqta_dhimma_law_cooldown
+			years = @iqta_dhimma_cooldown_years
+		}
+	}
+
+	on_after_pass = {
+		iqta_dhimma_realm_refresh_effect = yes
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = { ai_zeal >= 75 }
+			value = 100
+		}
+	}
+}

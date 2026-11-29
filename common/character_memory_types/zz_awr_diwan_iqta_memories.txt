@@ -1,0 +1,23 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/character_memory_types/iqta_memories.txt
+# IQTA MOD: character memories for Diwan actions (shown in character history; check with any_memory = { has_memory_type = X }).
+# They last a lifetime (100 years), so they also record whether a character has already done it.
+
+iqta_established_hereditary_rule_memory = {
+	categories = { iqta }
+	icon = "title.dds"
+	participants = { liege }
+	description = { first_valid = { desc = iqta_established_hereditary_rule_memory_desc } }
+	second_perspective_description = { first_valid = { desc = iqta_established_hereditary_rule_memory_desc_second_perspective } }
+	third_perspective_description = { first_valid = { desc = iqta_established_hereditary_rule_memory_desc_third_perspective } }
+	duration = { years = 100 }
+}
+
+iqta_inherited_as_clan_memory = {
+	categories = { iqta }
+	icon = "title.dds"
+	participants = { liege }
+	description = { first_valid = { desc = iqta_inherited_as_clan_memory_desc } }
+	second_perspective_description = { first_valid = { desc = iqta_inherited_as_clan_memory_desc_second_perspective } }
+	third_perspective_description = { first_valid = { desc = iqta_inherited_as_clan_memory_desc_third_perspective } }
+	duration = { years = 100 }
+}

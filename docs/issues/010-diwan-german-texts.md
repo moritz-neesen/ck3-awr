@@ -12,3 +12,5 @@ We have German texts only for the old content.
 
 Work: translate after `docs/conventions.md`. The Mamluk titles file is mostly names; check if it needs a
 translation at all. Do this last, when 008 and 009 decided what stays.
+
+Status 2026-11-29: German files exist (generated, English fallback); 204 of 5633 lines are translated.

@@ -1,0 +1,52 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_heir_petition_triggers.txt
+# IQTA MOD: the heir petition (events/iqta_heir_petition_events.txt)
+
+# Character scope: the ruler, who may be petitioned to name an heir
+iqta_hp_ruler_trigger = {
+	is_alive = yes
+	is_adult = yes
+	is_independent_ruler = yes
+	government_has_flag = government_is_iqta
+	can_designate_heir_trigger = yes
+	primary_title ?= {
+		NOT = { has_title_law_flag = elective_succession_law }
+	}
+	NOT = { has_diarchy_active_parameter = diarchy_is_co_rulership }
+	exists = primary_heir
+}
+
+# Character scope: a son the ruler ($RULER$) may name his heir in place of his primary heir (as Designate Heir)
+iqta_hp_son_trigger = {
+	is_alive = yes
+	is_child_of = $RULER$
+	is_male = yes # a son (a daughter could not be named in his place)
+	is_adult = yes # of age: no petition for a child
+	house ?= $RULER$.house
+	NOT = { this = $RULER$.primary_heir }
+	NOT = { this = $RULER$.designated_heir }
+	is_eunuch_trigger = no
+	NOR = {
+		has_trait = disinherited
+		has_trait = adopted_no_inheritance
+		has_trait = devoted
+		has_trait = order_member
+		has_trait = bastard
+	}
+	top_liege ?= $RULER$.top_liege
+}
+
+# Character scope: a wife or concubine of the ruler ($RULER$) who may petition for her son
+iqta_hp_mother_trigger = {
+	is_alive = yes
+	is_ai = yes
+	is_imprisoned = no
+	is_adult = yes
+	OR = {
+		is_spouse_of = $RULER$
+		is_concubine_of = $RULER$
+	}
+	NOT = { has_variable = iqta_hp_petitioned }
+	any_child = {
+		iqta_hp_son_trigger = { RULER = $RULER$ }
+	}
+}

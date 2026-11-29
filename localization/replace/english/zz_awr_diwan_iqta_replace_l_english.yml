@@ -1,0 +1,43 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: localization/replace/english/iqta_replace_l_english.yml
+l_english:
+ # IQTA MOD: Clan tax decree renamed (vanilla "Iqta Grant")
+ iqta_special_rights_tax_collector:0 "Iqta"
+ government_is_clan:0 "Has house politics: [house_unity|E], [viziers|E] and clan succession"
+ # IQTA MOD: the House Fief petition also serves Iqta governors (hereditary rule)
+ petition_liege.0101.t.house_fief:0 "$petition_liege_header$ [petition_vassal.Custom('IqtaHouseFiefName')]"
+ petition_liege_house_fief_allowed:0 "The [petition_vassal.Custom('IqtaHouseFiefDecision')] [decision|E] is no longer considered a [crime_i|E][crime|E] for #V 10 years#!\n[petition_liege.GetTitledFirstName] may not revoke your new [petition_vassal.Custom('IqtaHouseFiefHolding')] for #V 10 years#!, unless you are a [criminal|E]"
+ petition_liege.0101.desc.house_fief:0 "grant me hereditary rights and the opportunity to rule my own [petition_vassal.Custom('IqtaHouseFiefHolding')], so that the realm at large can prosper.""
+ # IQTA MOD: the Diwan effect of a divided ruling house (events/iqta_inheritance_events.txt)
+ clan_antagonistic_partition_succession_law_effects:0 "\nUnder $clan_antagonistic_partition_succession_law$, your [titles|E] will be divided equally between your children.\n\n[vassals|E] from your [house|E] gain a [claim|E] on your [primary_title|E]\n\nIn a [iqta|E] realm, your heirs who inherit lands inside it #N become [clan|E] houses#! instead of [governors|E]\n\n#weak $partition_base_desc$#!"
+ clan_competitive_partition_succession_law_effects:0 "\nUnder $clan_competitive_partition_succession_law$, your [titles|E] will be divided equally between your children.\n\n[vassals|E] from your [house|E] gain a [claim|E] on your [primary_title|E]\n\nIn a [iqta|E] realm, your heirs who inherit lands inside it #N may choose#! to become [clan|E] houses instead of [governors|E], a crime against the new ruler\n\n#weak $partition_base_desc$#!"
+ task_manage_talent_court_position_appointed_t:0 "Official Appointed: [court_position]"
+ petition_liege_house_fief_allowed_flag_tt:0 "[recipient.GetShortUIName|U] [titles|E] may not be revoked within #V 10 years#! of establishing hereditary rule with [puppet_or_actor.GetShortUINamePossessive] permission, unless they are a [criminal|E] #weak ([GetCurrentDateWithDiff( GetVarTimeRemaining( recipient.MakeScope, 'petition_liege_house_fief_allowed_flag') )] remaining)#!"
+
+ # IQTA MOD: the vanilla seats' flavour text follows the Diwan council (common/customizable_localization/iqta_custom_loc.txt)
+ councillor_chancellor_desc:0 "[GetPlayer.Custom('IqtaDcDescChancellor')]"
+ councillor_steward_desc:0 "[GetPlayer.Custom('IqtaDcDescSteward')]"
+ councillor_marshal_desc:0 "[GetPlayer.Custom('IqtaDcDescMarshal')]"
+ councillor_spymaster_desc:0 "[GetPlayer.Custom('IqtaDcDescSpymaster')]"
+ # IQTA MOD: vanilla decree flavor texts, plus who may take the decree under a Diwan liege (shown only to a Diwan player)
+ default_tax_collector_flavor_desc:0 "A standard tax. Taxpayers pay no more, and no less, than what they are expected to.[GetPlayer.Custom('IqtaDecreeEligible_default')]"
+ strict_taxation_tax_collector_flavor_desc:0 "Zakat is a luxury tax, usually enforced upon the wealthy as a means to provide additional income for the state and to help those in need.[GetPlayer.Custom('IqtaDecreeEligible_strict')]"
+ jizya_special_rights_tax_collector_flavor_desc:0 "$IQTA_TERM_JIZYA_CAP$ is a special tax assigned to $IQTA_TERM_DHIMMIS$, religious minorities, in return for the privilege to practice their errant faith in peace.[GetPlayer.Custom('IqtaDecreeEligible_jizya')]"
+ iqta_special_rights_tax_collector_flavor_desc:0 "Iqta is a tax farming system where local magnates are given wide authority to collect taxes on behalf of the state.[GetPlayer.Custom('IqtaDecreeEligible_iqta')]"
+ ghazi_special_rights_tax_collector_flavor_desc:0 "Warriors of the faith and the frontier, the Ghazi collect income from plunder and brigandage, and wage a never-ending war against the religious enemies of the state.[GetPlayer.Custom('IqtaDecreeEligible_ghazi')]"
+ deqhan_special_rights_tax_collector_flavor_desc:0 "Persian magnates within an ancient, decentralized tax collection system, the deqhans closely manage their lands to promote productivity - and their own prestige.[GetPlayer.Custom('IqtaDecreeEligible_deqhan')]"
+ maguh_special_rights_tax_collector_flavor_desc:0 "An old Sassanian form of district administration, the maguh promote local prosperity in exchange for reduced taxes to the state.[GetPlayer.Custom('IqtaDecreeEligible_maguh')]"
+ muqata_special_rights_tax_collector_flavor_desc:0 "Muqata is a tax system where distant lands are given greater autonomy and are taxed less, to promote stability and long-term prosperity.[GetPlayer.Custom('IqtaDecreeEligible_muqata')]"
+ # IQTA MOD: the Caliphate's phases are the Caliph's states. Each vanilla text below is kept as iqta_vn_<key>
+ # (localization/english/iqta_caliphate_l_english.yml) and shown for every other situation.
+ SITUATION_TOOLTIP_CURRENT_PHASE:0 "[SelectLocalization( Or( Or( Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_sunni' ).Self ), ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_shiite' ).Self ) ), Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_masmudi' ).Self ), ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_muwalladi' ).Self ) ) ), Or( Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_1' ).Self ), ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_2' ).Self ) ), Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_3' ).Self ), Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_4' ).Self ), ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_5' ).Self ) ) ) ) ), 'IQTA_CALIPHATE_STATE_LABEL', 'iqta_vn_SITUATION_PHASE_LABEL' )]: [SituationPhase.GetName|V]"
+ SITUATION_LIST_SITUATION_PHASE:0 "[SelectLocalization( Or( Or( Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_sunni' ).Self ), ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_shiite' ).Self ) ), Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_masmudi' ).Self ), ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_muwalladi' ).Self ) ) ), Or( Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_1' ).Self ), ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_2' ).Self ) ), Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_3' ).Self ), Or( ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_4' ).Self ), ObjectsEqual( Situation.GetType.Self, GetSituationType( 'iqta_caliphate_spare_5' ).Self ) ) ) ) ), 'IQTA_CALIPHATE_STATE_LABEL', 'iqta_vn_SITUATION_LIST_PHASE_LABEL' )]: [Situation.GetTopCurrentPhase.GetName]"
+ # IQTA MOD: Sultan is the style of an invested ruler (common/flavorization/iqta_sultan_flavorization.txt); without the
+ # Caliph's investiture these kings and emperors are Maliks
+ king_feudal_muslim_male_arabic_group:0 "Malik"
+ king_feudal_muslim_female_arabic_group:0 "Malika"
+ kingdom_feudal_muslim_arabic_group:0 "Malikate"
+ king_feudal_male_turkish:0 "Malik"
+ king_feudal_female_turkish:0 "Malika"
+ kingdom_feudal_turkish:0 "Malikate"
+ emperor_feudal_male_turkish:0 "Malik al-Muazzam"
+ emperor_feudal_female_turkish:0 "Malika al-Muazzama"

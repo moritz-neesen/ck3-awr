@@ -1,0 +1,276 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/iqta_mamluk_effects.txt
+# IQTA MOD: Mamluk ranks (common/traits/iqta_traits.txt, iqta_mamluk track)
+#   Ghulam          0 XP   the trait's base bonuses
+#   Seasoned Mamluk 40 XP   more influence; may promote a Mamluk from his Mamluk Elite (iqta_promote_mamluk_elite_decision)
+#   Mamluk Amir   100 XP   more influence; may lead the Mamluk Military Coup (common/factions/iqta_factions.txt)
+# XP comes from service, once a year (iqta_mamluk_yearly_service_effect, random_yearly_everyone_pulse: his office, and
+# a year commanding an army or riding as a knight in a war) and from battles (on_combat_end_winner / _loser). Roughly 7 years to Veteran and 17 to Amir for a man in office and at war.
+
+# Root = a Mamluk. Adds XP points of service and promotes him when he crosses a rank.
+iqta_mamluk_add_service_xp_effect = {
+	if = {
+		limit = {
+			has_trait_xp = {
+				trait = iqta_mamluk
+				value < 40
+			}
+		}
+		save_temporary_scope_value_as = { name = iqta_mamluk_was_rank value = 1 }
+	}
+	else_if = {
+		limit = {
+			has_trait_xp = {
+				trait = iqta_mamluk
+				value < 100
+			}
+		}
+		save_temporary_scope_value_as = { name = iqta_mamluk_was_rank value = 2 }
+	}
+	else = {
+		save_temporary_scope_value_as = { name = iqta_mamluk_was_rank value = 3 }
+	}
+	add_trait_xp = {
+		trait = iqta_mamluk
+		value = $XP$
+	}
+	if = {
+		limit = {
+			scope:iqta_mamluk_was_rank = 1
+			has_trait_xp = {
+				trait = iqta_mamluk
+				value >= 40
+			}
+		}
+		iqta_mamluk_veteran_effect = yes
+	}
+	if = {
+		limit = {
+			scope:iqta_mamluk_was_rank <= 2
+			has_trait_xp = {
+				trait = iqta_mamluk
+				value >= 100
+			}
+		}
+		iqta_mamluk_amir_effect = yes
+	}
+}
+
+# Root = a Mamluk, once a year: his best office, and a year at war
+iqta_mamluk_yearly_service_effect = {
+	if = {
+		limit = { is_diarch = yes } # regent
+		iqta_mamluk_add_service_xp_effect = { XP = 6 }
+	}
+	else_if = {
+		limit = { is_governor = yes }
+		iqta_mamluk_add_service_xp_effect = { XP = 5 }
+	}
+	else_if = {
+		limit = {
+			OR = {
+				is_councillor = yes
+				is_landed = yes
+			}
+		}
+		iqta_mamluk_add_service_xp_effect = { XP = 4 }
+	}
+	else_if = {
+		limit = { has_any_court_position = yes }
+		iqta_mamluk_add_service_xp_effect = { XP = 3 }
+	}
+	if = { # a year in the field: commanding an army, or riding as a knight in a war
+		limit = {
+			is_adult = yes
+			is_imprisoned = no
+			OR = {
+				is_commanding_army = yes
+				AND = {
+					is_knight = yes
+					liege_or_court_owner ?= { is_at_war = yes }
+				}
+			}
+		}
+		iqta_mamluk_add_service_xp_effect = { XP = 3 }
+	}
+	iqta_mamluk_land_demand_check_effect = yes
+}
+
+# Root = the Mamluk, just made Seasoned Mamluk: he may now promote men of his Mamluk Elite to Mamluks of his own
+# (iqta_promote_mamluk_elite_decision)
+iqta_mamluk_veteran_effect = {
+	iqta_mamluk_rank_message_effect = { RANK = veteran }
+}
+
+# Root = the Mamluk, just made Mamluk Amir
+iqta_mamluk_amir_effect = {
+	iqta_mamluk_rank_message_effect = { RANK = amir }
+}
+
+# The news, to the Mamluk and to his liege (players only)
+iqta_mamluk_rank_message_effect = {
+	save_scope_as = iqta_mamluk_promoted
+	if = {
+		limit = { is_ai = no }
+		send_interface_message = {
+			type = event_generic_good
+			title = iqta_mamluk_rank_$RANK$_msg
+			desc = iqta_mamluk_rank_$RANK$_msg_desc_self
+			left_icon = scope:iqta_mamluk_promoted
+		}
+	}
+	liege_or_court_owner ?= {
+		if = {
+			limit = {
+				is_ai = no
+				this != scope:iqta_mamluk_promoted
+			}
+			send_interface_message = {
+				type = event_generic_neutral
+				title = iqta_mamluk_rank_$RANK$_msg
+				desc = iqta_mamluk_rank_$RANK$_msg_desc
+				left_icon = scope:iqta_mamluk_promoted
+			}
+		}
+	}
+}
+
+# Root = a Mamluk, once a year (after his service XP): an unlanded Mamluk at a Diwan court who has waited long enough
+# asks for land (iqta_mamluk.0020): a Frontier or Military governorship, gold to wait five more years, or a refusal that
+# every unlanded Mamluk of the court resents. One demand per court a year.
+iqta_mamluk_land_demand_check_effect = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_adult = yes
+			is_imprisoned = no
+			is_landed = no
+			NOT = { has_variable = iqta_mamluk_waiting }
+			court_owner ?= {
+				is_landed = yes
+				government_has_flag = government_is_iqta
+				NOT = { has_character_flag = iqta_mamluk_demand_this_year }
+			}
+		}
+		save_scope_as = iqta_mamluk_claimant
+		court_owner = {
+			add_character_flag = {
+				flag = iqta_mamluk_demand_this_year
+				years = 1
+			}
+			trigger_event = iqta_mamluk.0020
+		}
+	}
+}
+
+# Root = the ruler who refused; scope:iqta_mamluk_claimant and every other unlanded adult Mamluk of root's court resent it
+iqta_mamluk_refused_effect = {
+	scope:iqta_mamluk_claimant = {
+		add_opinion = {
+			target = root
+			modifier = iqta_mamluk_denied_opinion
+		}
+	}
+	every_courtier = {
+		limit = {
+			has_trait = iqta_mamluk
+			is_adult = yes
+			is_landed = no
+			this != scope:iqta_mamluk_claimant
+		}
+		custom = iqta_mamluk_followers_resent_tt
+		add_opinion = {
+			target = root
+			modifier = iqta_mamluk_denied_opinion
+		}
+	}
+	scope:iqta_mamluk_claimant = { # he asks again in three years
+		set_variable = {
+			name = iqta_mamluk_waiting
+			years = 3
+		}
+	}
+}
+
+# Root = a Seasoned Mamluk or Amir (iqta_promote_mamluk_elite_decision): the best man of his Mamluk Elite leaves the
+# ranks (one soldier fewer, refilled as any loss) and becomes his Mamluk, a Ghulam at his court, bound to him as a
+# purchased Mamluk is to his buyer.
+iqta_promote_mamluk_elite_effect = {
+	save_scope_as = iqta_mamluk_promoter
+	random_maa_regiment = {
+		limit = {
+			is_maa_type = iqta_mamluks
+			is_title_maa_regiment = no
+			maa_current_troops_count >= 1
+		}
+		change_maa_troops_count = -1
+	}
+	create_character = {
+		location = root.capital_province
+		culture = root.culture
+		faith = root.faith
+		gender_female_chance = 0
+		dynasty = none
+		age = { 18 26 }
+		martial = { 8 14 }
+		prowess = { 12 18 }
+		random_traits_list = {
+			count = 1
+			education_martial_2 = {}
+			education_martial_3 = {}
+		}
+		random_traits = yes
+		save_scope_as = iqta_mamluk_promoted_man
+	}
+	scope:iqta_mamluk_promoted_man = {
+		add_trait = iqta_mamluk
+		set_variable = {
+			name = iqta_mamluk_master
+			value = scope:iqta_mamluk_promoter
+		}
+		set_variable = {
+			name = iqta_mamluk_waiting
+			years = 3
+		}
+		add_opinion = {
+			target = scope:iqta_mamluk_promoter
+			modifier = grateful_opinion
+			opinion = 60
+		}
+	}
+	add_courtier = scope:iqta_mamluk_promoted_man
+	add_hook = {
+		type = loyalty_hook
+		target = scope:iqta_mamluk_promoted_man
+	}
+}
+
+# Root = a ruler. A primary title under Mamluk Succession is renamed "Mamluk <name>" (Sultanate of Mamluk Egypt): the
+# name key iqta_mamluk_n_<title> (localization/english/iqta_mamluk_titles_l_english.yml) is found through customizable
+# localization IqtaMamlukTitleKey and set with vanilla set_title_name_dynamic, which keeps the key, so the name and its
+# adjective survive saving and loading. Set again on each check (it also repairs names from earlier versions). Realms
+# created in play have no such key and keep their names. A title that has left Mamluk Succession takes back its own.
+iqta_mamluk_title_naming_effect = {
+	primary_title ?= {
+		if = {
+			limit = {
+				has_title_law = iqta_mamluk_succession_law
+				iqta_mamluk_title_has_name_trigger = yes
+				OR = {
+					has_variable = iqta_mamluk_named
+					has_custom_title_name = no
+				}
+			}
+			set_title_name_dynamic = iqta_mamluk_title_name
+			set_variable = iqta_mamluk_named
+		}
+	}
+	every_held_title = {
+		limit = {
+			has_variable = iqta_mamluk_named
+			NOT = { has_title_law = iqta_mamluk_succession_law }
+		}
+		reset_title_name = yes
+		remove_variable = iqta_mamluk_named
+	}
+}
+

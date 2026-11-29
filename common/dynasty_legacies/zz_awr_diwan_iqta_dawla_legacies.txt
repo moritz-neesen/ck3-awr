@@ -1,0 +1,20 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/dynasty_legacies/iqta_dawla_legacies.txt
+# IQTA MOD: the Dawla legacy (common/dynasty_perks/iqta_dawla_perks.txt): for dynasties whose head rules a Diwan realm;
+# always shown once its first perk is taken, as vanilla's regional legacies
+iqta_dawla_legacy_track = {
+	is_shown = {
+		OR = {
+			has_game_rule = unrestricted_dynasty_legacies_all
+			AND = {
+				has_game_rule = unrestricted_dynasty_legacies_player_only
+				is_ai = no
+			}
+			dynasty = {
+				OR = {
+					dynast = { government_has_flag = government_is_iqta }
+					has_dynasty_perk = iqta_dawla_legacy_1
+				}
+			}
+		}
+	}
+}

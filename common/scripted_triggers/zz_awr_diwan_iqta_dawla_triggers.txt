@@ -1,0 +1,5 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_dawla_triggers.txt
+# IQTA MOD: the Dawla legacy (common/dynasty_perks/iqta_dawla_perks.txt). Character scope: the dynasty head may pick its perks
+iqta_eligible_for_dawla_legacy_trigger = {
+	government_has_flag = government_is_iqta
+}

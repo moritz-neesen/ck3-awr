@@ -1,0 +1,20 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_authority_events.txt
+namespace = iqta_authority
+
+# IQTA MOD: Diwan Authority changes are announced in the message feed; this file holds one hidden helper.
+
+# A day after a Diwan's throne was taken from a living holder (iqta_diwan_authority_usurped): the new ruler keeps the
+# Diwan's level, less one. If he is still Clan, iqta_clan_realm_becomes_iqta_effect applies it when he turns Diwan.
+iqta_authority.0100 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		has_variable = iqta_da_inherited_level
+		has_government = iqta_government
+	}
+
+	immediate = {
+		iqta_diwan_authority_carry_over_effect = yes
+	}
+}

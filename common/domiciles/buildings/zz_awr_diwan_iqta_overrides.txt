@@ -1,0 +1,2 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/domiciles/buildings/zzz_iqta_overrides.txt
+# IQTA MOD: the Paiza Office change now lives in 00_yurt_buildings.txt (whole-file copy). Safe to delete.

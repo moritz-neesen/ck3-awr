@@ -1,0 +1,409 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/tax_slots/obligations/zzz_iqta_overrides.txt
+# IQTA MOD: single-object overrides (last loaded wins, so this file sorts after the vanilla files).
+# Each object below is the current vanilla object with the edits marked "# IQTA MOD"; everything else in the vanilla
+# files is untouched. See README "VANILLA OBJECTS OVERRIDDEN".
+### from common/tax_slots/obligations/clan_tax_collector.txt
+default_tax_collector = {
+	on_added = { # IQTA MOD: shown in the character window
+		iqta_tax_display_set_decree_effect = { DECREE = default_tax_collector }
+	}
+	flag = iqta_decree_default_tax_collector # IQTA MOD: lets script and the character window tell this decree apart
+	tax_factor = 0.2
+	levies_factor = 0.2
+	# IQTA MOD: Diwan governors (any administration); everyone else by vanilla rules
+	is_vassal_valid = {
+		trigger_if = {
+			limit = { scope:liege = { government_has_flag = government_is_iqta } }
+			custom_description = {
+				text = iqta_tax_valid_for_default_tt
+				subject = scope:vassal
+				scope:vassal = { iqta_tax_valid_for_default_trigger = yes }
+			}
+		}
+	}
+	ai_will_do = {
+		value = default_tax_obligation_ai_will_do
+
+		# Always take at least one default tax collector slot
+		if = {
+			limit = { scope:num_slots_with_obligation = 0 }
+			add = 100
+		}
+		if = {
+			limit = { scope:liege.culture = { has_cultural_parameter = unlock_tax_obligation_deqhan } }
+			add = -1000
+		}
+	}
+}
+
+strict_taxation_tax_collector = {
+	on_added = { # IQTA MOD: shown in the character window
+		iqta_tax_display_set_decree_effect = { DECREE = strict_taxation_tax_collector }
+	}
+	flag = iqta_decree_strict_taxation_tax_collector # IQTA MOD: lets script and the character window tell this decree apart
+	tax_factor = 0.4
+	levies_factor = 0.2
+	# IQTA MOD: Balanced / Metropolitan / Princely governors; everyone else by vanilla rules
+	is_vassal_valid = {
+		trigger_if = {
+			limit = { scope:liege = { government_has_flag = government_is_iqta } }
+			custom_description = {
+				text = iqta_tax_valid_for_strict_tt
+				subject = scope:vassal
+				scope:vassal = { iqta_tax_valid_for_strict_trigger = yes }
+			}
+		}
+	}
+
+	liege_modifier = {
+		domain_tax_mult = 0.01
+	}
+
+	subject_modifier = {
+		opinion_of_liege = -30
+		monthly_piety_gain_mult = 0.1
+	}
+
+	ai_will_do = {
+		value = tax_obligation_base_ai_will_do
+		if = {
+			limit = {
+				scope:liege = {
+					ai_greed >= 75 # The AI has to be very greedy
+					ai_compassion <= 0 # And not kind enough to have qualms about it
+				}
+			}
+			add = 2
+		}
+		if = {
+			limit = { scope:liege.culture = { has_cultural_parameter = unlock_tax_obligation_deqhan } }
+			add = -1
+		}
+	}
+}
+
+jizya_special_rights_tax_collector = {
+	on_added = { # IQTA MOD: shown in the character window
+		iqta_tax_display_set_decree_effect = { DECREE = jizya_special_rights_tax_collector }
+	}
+	flag = iqta_decree_jizya_special_rights_tax_collector # IQTA MOD: lets script and the character window tell this decree apart
+	is_valid = {
+		scope:liege.faith = {
+			has_doctrine_parameter = unlock_jizya_contract
+		}
+	}
+
+	is_vassal_valid = {
+		custom_description = {
+			text = vassal_has_the_wrong_religion
+			subject = scope:vassal
+			scope:vassal.religion != scope:liege.religion
+		}
+		# IQTA MOD: under Diwan, Jizya is never for governors
+		trigger_if = {
+			limit = { scope:liege = { government_has_flag = government_is_iqta } }
+			custom_description = {
+				text = iqta_tax_valid_for_jizya_tt
+				subject = scope:vassal
+				scope:vassal = { iqta_tax_valid_for_jizya_trigger = yes }
+			}
+		}
+	}
+
+	tax_factor = 1
+	levies_factor = -0.75
+
+	subject_modifier = {
+		monthly_prestige = -0.2
+	}
+
+	flag = vassal_contract_cannot_revoke_titles
+	flag = religiously_protected
+
+	ai_will_do = {
+		value = tax_obligation_base_ai_will_do
+		if = {
+			limit = {
+				scope:num_slots_with_obligation = 0 # And only if we don't have Jizya already
+
+				scope:liege = {
+					OR = {
+						# The AI has at least this many vassals to warrant Jizya being used
+						any_vassal = {
+							count >= tax_obligation_half_of_slot
+							government_has_flag = government_is_clan
+							religion != scope:liege.religion
+						}
+
+						# Or a large enough portion of their vassals are of another religion
+						any_vassal = {
+							percent >= 0.25
+							government_has_flag = government_is_clan
+							religion != scope:liege.religion
+						}
+					}
+				}
+			}
+			add = 5
+		}
+	}
+}
+
+iqta_special_rights_tax_collector = {
+	on_added = { # IQTA MOD: shown in the character window
+		iqta_tax_display_set_decree_effect = { DECREE = iqta_special_rights_tax_collector }
+	}
+	flag = iqta_decree_iqta_special_rights_tax_collector # IQTA MOD: lets script and the character window tell this decree apart
+	levies_factor = 0.1
+	# IQTA MOD: Balanced / Military / Frontier / Princely governors; everyone else by vanilla rules
+	is_vassal_valid = {
+		trigger_if = {
+			limit = { scope:liege = { government_has_flag = government_is_iqta } }
+			custom_description = {
+				text = iqta_tax_valid_for_iqta_tt
+				subject = scope:vassal
+				scope:vassal = { iqta_tax_valid_for_iqta_trigger = yes }
+			}
+		}
+	}
+
+	liege_modifier = {
+		#men_at_arms_maintenance = -0.01
+		#men_at_arms_recruitment_cost = -0.01
+		maa_damage_mult = 0.01
+	}
+
+	subject_modifier = {
+		men_at_arms_maintenance = -0.05
+		men_at_arms_recruitment_cost = -0.1
+		opinion_of_liege = 15
+	}
+
+	ai_will_do = {
+		value = tax_obligation_base_ai_will_do
+
+		scope:liege = {
+			if = {
+				limit = {
+					AND = {
+						ai_greed <= 0 # The AI shouldn't be greedy, since they won't care in that case
+						ai_compassion >= 0 # The AI has to the somewhat compassionate to consider being nice to their vassals
+					}
+				}
+				if = {
+					limit = { # Increase the score a lot if there are several vassal who REALLY doesn't like their liege
+						any_vassal = {
+							count >= tax_obligation_half_of_slot
+							opinion = {
+								target = scope:liege
+								value <= -80
+							}
+						}
+					}
+					add = 4
+				}
+				else_if = {
+					limit = { # Increase it only slightly if the vassals only somewhat dislike their liege
+						any_vassal = {
+							count >= tax_obligation_half_of_slot
+							opinion = {
+								target = scope:liege
+								value <= -40
+							}
+						}
+					}
+					add = 2
+				}
+			}
+		}
+	}
+}
+
+ghazi_special_rights_tax_collector = {
+	on_added = { # IQTA MOD: shown in the character window
+		iqta_tax_display_set_decree_effect = { DECREE = ghazi_special_rights_tax_collector }
+	}
+	flag = iqta_decree_ghazi_special_rights_tax_collector # IQTA MOD: lets script and the character window tell this decree apart
+	tax_factor = 0.1
+
+	is_vassal_valid = {
+		custom_description = {
+			text = vassal_has_the_wrong_faith
+			subject = scope:vassal
+			scope:vassal.faith = scope:liege.faith
+		}
+		# IQTA MOD: Balanced / Military / Frontier governors; everyone else by vanilla rules
+		trigger_if = {
+			limit = { scope:liege = { government_has_flag = government_is_iqta } }
+			custom_description = {
+				text = iqta_tax_valid_for_ghazi_tt
+				subject = scope:vassal
+				scope:vassal = { iqta_tax_valid_for_ghazi_trigger = yes }
+			}
+		}
+	}
+
+	liege_modifier = {
+		monthly_piety_gain_mult = 0.02
+		zealot_opinion = 1
+	}
+
+	subject_modifier = {
+		monthly_piety = 0.5
+		monthly_war_income_mult = 0.1
+		monthly_control_change_when_above_baseline_mult = -0.1
+		army_siege_value_mult = 0.15
+		raid_speed = 0.15
+		ai_war_cooldown = -0.5
+		ai_war_chance = 1
+		ai_zeal = 50
+		ai_energy = 25
+	}
+
+	flag = vassal_contract_cheaper_religious_war
+	flag = vassal_contract_increase_prestige_cb_cost
+	flag = vassal_contract_allow_raiding
+
+	ai_will_do = {
+		value = tax_obligation_base_ai_will_do
+
+		if = {
+			limit = {
+				scope:liege = {
+					ai_has_warlike_personality = yes # AI should like wars to use Ghazi
+					ai_zeal >= 0
+					any_vassal = {
+						count >= {
+							value = scope:num_vassal_slots
+							divide = 100
+							multiply = 90
+						}
+						faith = scope:liege.faith
+					}
+				}
+			}
+			add = 2
+		}
+	}
+}
+
+deqhan_special_rights_tax_collector = {
+	on_added = { # IQTA MOD: shown in the character window
+		iqta_tax_display_set_decree_effect = { DECREE = deqhan_special_rights_tax_collector }
+	}
+	flag = iqta_decree_deqhan_special_rights_tax_collector # IQTA MOD: lets script and the character window tell this decree apart
+	is_shown = {
+		has_fp3_dlc_trigger = yes
+	}
+	is_valid = {
+		scope:liege.culture = { has_cultural_parameter = unlock_tax_obligation_deqhan }
+	}
+	tax_factor = 0.35
+	levies_factor = 0.35
+	# IQTA MOD: Balanced / Metropolitan / Princely governors; everyone else by vanilla rules
+	is_vassal_valid = {
+		trigger_if = {
+			limit = { scope:liege = { government_has_flag = government_is_iqta } }
+			custom_description = {
+				text = iqta_tax_valid_for_deqhan_tt
+				subject = scope:vassal
+				scope:vassal = { iqta_tax_valid_for_deqhan_trigger = yes }
+			}
+		}
+	}
+
+	liege_modifier = {
+		legitimacy_gain_mult = 0.01
+	}
+
+	subject_modifier = {
+		monthly_prestige_gain_mult = 0.2
+	}
+
+	ai_will_do = {
+		value = tax_obligation_base_ai_will_do
+		add = 3
+	}
+}
+
+maguh_special_rights_tax_collector = {
+	on_added = { # IQTA MOD: shown in the character window
+		iqta_tax_display_set_decree_effect = { DECREE = maguh_special_rights_tax_collector }
+	}
+	flag = iqta_decree_maguh_special_rights_tax_collector # IQTA MOD: lets script and the character window tell this decree apart
+	is_shown = {
+		has_fp3_dlc_trigger = yes
+	}
+
+	is_valid = {
+		scope:liege = {
+			dynasty ?= {
+				has_dynasty_perk = fp3_khvarenah_legacy_4
+			}
+		}
+	}
+	# IQTA MOD: Balanced / Metropolitan / Naval / Princely governors; everyone else by vanilla rules
+	is_vassal_valid = {
+		trigger_if = {
+			limit = { scope:liege = { government_has_flag = government_is_iqta } }
+			custom_description = {
+				text = iqta_tax_valid_for_maguh_tt
+				subject = scope:vassal
+				scope:vassal = { iqta_tax_valid_for_maguh_trigger = yes }
+			}
+		}
+	}
+
+	liege_modifier = {
+		prosperity_growth_factor = 0.01
+	}
+
+	subject_modifier = {
+		character_capital_county_monthly_prosperity_growth_add = 0.1
+		holding_build_gold_cost = -0.1
+		build_gold_cost = -0.1
+		opinion_of_liege = 15
+	}
+
+	ai_will_do = {
+		value = tax_obligation_base_ai_will_do
+		add = 1
+	}
+}
+
+muqata_special_rights_tax_collector = {
+	on_added = { # IQTA MOD: shown in the character window
+		iqta_tax_display_set_decree_effect = { DECREE = muqata_special_rights_tax_collector }
+	}
+	flag = iqta_decree_muqata_special_rights_tax_collector # IQTA MOD: lets script and the character window tell this decree apart
+	is_shown = {
+		has_fp3_dlc_trigger = yes
+	}
+	# IQTA MOD: Balanced / Metropolitan / Naval / Princely governors; everyone else by vanilla rules
+	is_vassal_valid = {
+		trigger_if = {
+			limit = { scope:liege = { government_has_flag = government_is_iqta } }
+			custom_description = {
+				text = iqta_tax_valid_for_muqata_tt
+				subject = scope:vassal
+				scope:vassal = { iqta_tax_valid_for_muqata_trigger = yes }
+			}
+		}
+	}
+
+	liege_modifier = {
+		monthly_prestige = 0.1
+	}
+
+	subject_modifier = {
+		prosperity_growth_factor = 0.1
+		popular_opinion_add = 10
+		opinion_of_liege = 30
+		epidemic_resistance = 10
+		travel_danger = -5
+	}
+
+	ai_will_do = {
+		value = tax_obligation_base_ai_will_do
+	}
+}

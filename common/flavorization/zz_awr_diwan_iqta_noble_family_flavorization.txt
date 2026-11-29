@@ -1,0 +1,25 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/flavorization/iqta_noble_family_flavorization.txt
+# IQTA MOD: a Diwan family title is "the X Family", not the duchy-tier name ("Duchy", or the governors' "Vilayet"/"Wilayah"
+# of common/flavorization/iqta_diwan_flavorization.txt, which noble family titles would otherwise take as duchy-tier
+# Diwan titles). Highest priority among the Diwan entries; only for noble family titles.
+iqta_noble_family_duchy = {
+	type = title
+	tier = duchy
+	priority = 1000
+	governments = { iqta_government }
+	special_title = noble_family
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_noble_family_county = {
+	type = title
+	tier = county
+	priority = 1000
+	governments = { iqta_government }
+	special_title = noble_family
+	flavourization_rules = {
+		top_liege = no
+	}
+}

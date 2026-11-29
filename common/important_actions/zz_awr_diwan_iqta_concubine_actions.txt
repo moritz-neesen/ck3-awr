@@ -1,0 +1,48 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/important_actions/iqta_concubine_actions.txt
+# IQTA MOD: Too Few Concubines, when none can be taken from court or dungeon (vanilla's action_can_take_concubine):
+# buy them (common/decisions/iqta_buy_concubines_decision.txt)
+action_iqta_buy_concubines = {
+	icon = action_can_take_concubine # vanilla's
+	priority = 450
+	check_create_action = {
+		if = {
+			limit = {
+				allowed_concubines = yes
+				allowed_more_concubines = yes
+				is_adult = yes
+				number_of_concubines < number_of_desired_concubines
+				NOR = {
+					any_prisoner = {
+						save_temporary_scope_as = concubine
+						root = {
+							is_character_interaction_valid = {
+								recipient = scope:concubine
+								interaction = make_concubine_interaction
+							}
+						}
+					}
+					any_courtier = {
+						is_at_home = yes
+						save_temporary_scope_as = concubine
+						root = {
+							is_character_interaction_valid = {
+								recipient = scope:concubine
+								interaction = make_concubine_interaction
+							}
+						}
+					}
+				}
+				can_execute_decision = decision:iqta_buy_concubines_decision
+				gold >= medium_gold_value # only when he can pay for it (the decision's cost)
+			}
+			try_create_important_action = {
+				important_action_type = action_iqta_buy_concubines
+				actor = root
+			}
+		}
+	}
+
+	effect = {
+		decision:iqta_buy_concubines_decision = { open_view_data = decision_detail }
+	}
+}

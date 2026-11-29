@@ -1,0 +1,20 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: data_binding/mpo_macros.txt
+# IQTA MOD: whole-file copy of vanilla data_binding/mpo_macros.txt; only IsNomad changed
+macro = {
+	description = "Is the character a Nomad?"
+	definition = "IsNomad(TargetCharacter)"
+	# IQTA MOD: the Nomadic Clan (iqta_desert_government) is a Nomad too: dominance laws, Majlis, tent and migration screens as vanilla Nomadic
+	replace_with = "And( Or( TargetCharacter.GetGovernment.IsType( 'nomad_government' ), TargetCharacter.GetGovernment.IsType( 'iqta_desert_government' ) ), TargetCharacter.GetDomicile.GetType.IsDomicileType('yurt') )"
+}
+
+macro = {
+	description = "Is the character a Herder?"
+	definition = "IsHerder(TargetCharacter)"
+	replace_with = "TargetCharacter.GetGovernment.IsType( 'herder_government' )"
+}
+
+macro = {
+	description = "Can the character Raze holdings?"
+	definition = "CanRazeHoldings(TargetCharacter)"
+	replace_with = "TargetCharacter.GetGovernment.HasGovernmentFlag( 'can_raze_holdings' )"
+}

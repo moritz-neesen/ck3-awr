@@ -1,0 +1,61 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/messages/iqta_messages.txt
+# IQTA MOD: Diwan Authority messages (message feed, under the Law filter)
+iqta_msg_diwan_authority_good = {
+	display = feed
+	icon = "law"
+	title = event_message_title
+	desc = event_message_text_and_effect
+	style = good
+	message_filter_type = law_changed
+}
+
+iqta_msg_diwan_authority_bad = {
+	display = feed
+	icon = "law"
+	title = event_message_title
+	desc = event_message_text_and_effect
+	style = bad
+	message_filter_type = law_changed
+}
+
+# A Diwan court position lost its holder because Diwan Authority fell (iqta_diwan_court_positions_check_effect)
+iqta_msg_court_position_lost = {
+	display = feed
+	icon = "a_catch_all_councillor_icon"
+	title = event_message_title
+	desc = event_message_text_and_effect
+	style = bad
+	message_filter_type = court_position
+}
+
+# Diwan Authority has risen / fallen one level (iqta_diwan_authority_rise_notify_effect / _fall_notify_effect).
+# Sounds: the Royal Court grandeur level up / level down toasts (players without Royal Court may hear nothing).
+iqta_msg_diwan_authority_risen = {
+	display = feed
+	icon = "law"
+	title = event_message_title
+	desc = event_message_text_and_effect
+	style = good
+	message_filter_type = law_changed
+	soundeffect = "event:/DLC/EP1/SFX/UI/Notifications/court_grandeur_toast_lvl_up"
+}
+
+iqta_msg_diwan_authority_fallen = {
+	display = feed
+	icon = "law"
+	title = event_message_title
+	desc = event_message_text_and_effect
+	style = bad
+	message_filter_type = law_changed
+	soundeffect = "event:/DLC/EP1/SFX/UI/Notifications/court_grandeur_toast_lvl_down"
+}
+
+# A vassal has become a Notable of the Diwan (iqta_diwan_notables_update_effect)
+iqta_msg_notable = {
+	display = feed
+	icon = "a_catch_all_councillor_icon"
+	title = event_message_title
+	desc = event_message_text_and_effect
+	style = neutral
+	message_filter_type = council_task
+}

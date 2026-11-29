@@ -1,0 +1,120 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_outsiders_triggers.txt
+# IQTA MOD: Favor Purchased Outsiders (common/decisions/iqta_outsiders_decisions.txt)
+
+# Culture scope: the origins of each choice
+iqta_po_aghawat_culture_trigger = { # Eunuchs (key aghawat): the "black" eunuchs of the Nile, the Horn and the Zanj coast, and
+	# the "white" eunuchs of the Greeks, as at the Abbasid, Fatimid and Buyid courts (the Slavs come with the Saqaliba)
+	OR = {
+		has_cultural_pillar = heritage_east_african
+		has_cultural_pillar = heritage_bantu
+		has_cultural_pillar = heritage_byzantine
+	}
+}
+
+iqta_po_saqaliba_culture_trigger = { # Saqaliba: the Slavs
+	OR = {
+		has_cultural_pillar = heritage_west_slavic
+		has_cultural_pillar = heritage_east_slavic
+		has_cultural_pillar = heritage_south_slavic
+	}
+}
+
+iqta_po_mamluk_turkic_culture_trigger = { # Mamluk Warriors: the Turks of the steppe
+	has_cultural_pillar = heritage_turkic
+}
+
+iqta_po_mamluk_caucasian_culture_trigger = { # Mamluk Warriors: the Caucasus (the game has no Circassian culture; Georgian and Alan
+	# stand in) and the Armenians (Armenian ghulams served the Fatimids; Badr al-Jamali began as one)
+	OR = {
+		this = culture:georgian
+		this = culture:alan
+		this = culture:armenian
+	}
+}
+
+# Culture scope: the origins of the choice taken (scope:iqta_po_<choice> = yes, as the vanilla decision's widget)
+iqta_po_chosen_culture_trigger = {
+	OR = {
+		AND = {
+			scope:iqta_po_aghawat ?= yes
+			iqta_po_aghawat_culture_trigger = yes
+		}
+		AND = {
+			scope:iqta_po_saqaliba ?= yes
+			iqta_po_saqaliba_culture_trigger = yes
+		}
+		AND = {
+			scope:iqta_po_mamluk ?= yes
+			OR = {
+				iqta_po_mamluk_turkic_culture_trigger = yes
+				iqta_po_mamluk_caucasian_culture_trigger = yes
+			}
+		}
+	}
+}
+
+# Character scope (root, the buyer): a market is open - a culture of this origin holds lands under a foreign ruler
+# within diplomatic range. CULTURE = one of the culture triggers above.
+iqta_po_market_trigger = {
+	any_independent_ruler = {
+		NOT = { this = root.top_liege }
+		in_diplomatic_range = root
+		any_realm_county = {
+			culture = { $CULTURE$ = yes }
+		}
+	}
+}
+
+# Character scope: a ruler whose counties are markets for the choice taken
+iqta_po_market_ruler_trigger = {
+	NOT = { this = root.top_liege }
+	in_diplomatic_range = root
+}
+
+# AI (iqta_po_need_*_value): a court position he could fill that is empty, or held by someone of low aptitude
+iqta_po_court_gap_trigger = {
+	OR = {
+		can_employ_court_position_type = $POS$
+		any_court_position_holder = {
+			type = $POS$
+			aptitude = {
+				court_position = $POS$
+				value <= 1
+			}
+		}
+	}
+}
+
+# AI: a councillor seat empty or held by a weak hand (skill below 10)
+iqta_po_weak_councillor_trigger = {
+	OR = {
+		NOT = { exists = cp:$SEAT$ }
+		cp:$SEAT$ ?= { $SKILL$ < 10 }
+	}
+}
+
+# Character scope (a vassal of root): a Frontier or Military governor a newly bought Mamluk could replace
+# (not a Mamluk himself, not of a dominant family - vanilla Retire Governor cannot remove those either)
+iqta_po_replaceable_governor_trigger = {
+	is_governor = yes
+	OR = {
+		vassal_contract_has_flag = admin_theme_frontier
+		vassal_contract_has_flag = admin_theme_military
+	}
+	NOT = { has_trait = iqta_mamluk }
+	NOT = { house ?= { is_dominant_family = yes } }
+	NOT = { is_at_war_with = root }
+}
+
+# Concubines: any non-Muslim land under a foreign ruler within diplomatic range (county scope / character scope, root the buyer)
+iqta_po_concubine_county_trigger = { # IQTA MOD: a land of another religion than the buyer's (root)
+	faith = { NOT = { religion = root.religion } }
+}
+
+iqta_po_concubine_market_trigger = {
+	any_independent_ruler = {
+		NOT = { this = root.top_liege }
+		in_diplomatic_range = root
+		any_realm_county = { iqta_po_concubine_county_trigger = yes }
+	}
+}

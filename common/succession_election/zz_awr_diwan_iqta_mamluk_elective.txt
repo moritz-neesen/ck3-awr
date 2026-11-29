@@ -1,0 +1,114 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/succession_election/iqta_mamluk_elective.txt
+# IQTA MOD: Mamluk Succession (common/laws/iqta_mamluk_succession_laws.txt), after the vanilla feudal_elective.
+# Candidates: the ruler's Mamluk vassals and Mamluk councillors (with the trait); the designated heir alone if there is
+# one; the ruler's close family only when no Mamluk can be chosen.
+# Electors: the ruler and his Mamluk vassals; an Amir's vote counts double.
+# Root = elector, scope:candidate, scope:title, scope:holder, scope:holder_candidate.
+
+iqta_mamluk_elective = {
+	elector_vote_strength = {
+		base = 1
+		modifier = {
+			desc = iqta_mamluk_elective_vote_amir
+			add = 1
+			iqta_mamluk_amir_check_trigger = yes
+		}
+	}
+
+	electors = {
+		character_sets = {
+			iqta_mamluk_electors_holder = {
+				type = holder
+			}
+			iqta_mamluk_electors_vassals = {
+				type = holder_direct_vassals
+				limit = {
+					has_trait = iqta_mamluk
+					is_adult = yes
+				}
+			}
+		}
+		max = 10
+	}
+
+	candidate_score_value = {
+		value = 0
+		if = { # himself
+			limit = { scope:candidate = root }
+			add = 100
+		}
+		if = { # bought by the same master: brothers of the household (khushdash)
+			limit = {
+				scope:candidate != root
+				exists = var:iqta_mamluk_master
+				scope:candidate.var:iqta_mamluk_master ?= root.var:iqta_mamluk_master
+			}
+			add = 25
+		}
+		if = { # rank
+			limit = { scope:candidate = { iqta_mamluk_amir_check_trigger = yes } }
+			add = 80
+		}
+		else_if = {
+			limit = {
+				scope:candidate = {
+					has_trait = iqta_mamluk
+					has_trait_xp = {
+						trait = iqta_mamluk
+						value >= 40
+					}
+				}
+			}
+			add = 40
+		}
+		add = { # a soldier's choice
+			value = scope:candidate.martial
+			multiply = 2
+		}
+		if = {
+			limit = { scope:candidate != root }
+			add = {
+				value = "opinion(scope:candidate)"
+				multiply = 0.5
+			}
+		}
+		if = { # the dying ruler's own pick weighs with his vassals
+			limit = {
+				root != scope:holder
+				exists = scope:holder_candidate
+				scope:candidate = scope:holder_candidate
+			}
+			add = 15
+		}
+	}
+
+	candidates = {
+		character_sets = {
+			iqta_mamluk_candidates_vassals = {
+				type = holder_direct_vassals
+			}
+			iqta_mamluk_candidates_council = {
+				type = holder_council_members
+			}
+			iqta_mamluk_candidates_family = {
+				type = holder_close_or_extended_family
+			}
+		}
+		limit = {
+			trigger_if = { # Designate Heir: he alone
+				limit = { exists = scope:holder.designated_heir }
+				this = scope:holder.designated_heir
+			}
+			trigger_else_if = { # Mamluks only, while there is one to choose
+				limit = {
+					scope:holder = { iqta_mamluk_succession_has_mamluks_trigger = yes }
+				}
+				has_trait = iqta_mamluk
+				is_adult = yes
+			}
+			trigger_else = { # none left: the ruler's close family
+				is_close_family_of = scope:holder
+			}
+		}
+	}
+}

@@ -1,0 +1,573 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: gui/00_iqta_change_law.gui
+# IQTA MOD: law window type overrides (1.21 window_change_law.gui). GUI types are "first loaded wins", so this file is
+# named 00_ to load before the vanilla .gui files. The Dhimma Law (a law with an icon) shows its icon on its button like
+# a Clan succession law, its own Powerful Vassal line, and Protected Dhimma shows its effects on governors, Clans and
+# other vassals as icons with tooltips under the law buttons.
+
+types IqtaLawChangeWindow {
+	type button_default_law_choice = button_law_choice_base { # IQTA MOD: copy of vanilla (window_change_law.gui)
+		visible = "[And( GuiLaw.IsWidgetVisible(PdxGuiWidget.Self), Not( Law.HasIcon ) )]" # IQTA MOD: laws with an icon use button_iqta_icon_law_choice
+		size = { 140 80 }
+	}
+
+	type button_iqta_icon_law_choice = button_law_choice_base {
+		visible = "[And( GuiLaw.IsWidgetVisible(PdxGuiWidget.Self), Law.HasIcon )]"
+		size = { 140 160 }
+
+		blockoverride "content" {
+			icon = {
+				size = { 55 55 }
+				position = { 42 12 }
+				texture = "[Law.GetIcon]"
+
+				modify_texture = {
+					texture = "gfx/interface/colors/colors_textured.dds"
+					blend_mode = add
+					framesize = { 96 96 }
+					spritetype = corneredtiled
+				}
+			}
+		}
+	}
+
+	type vbox_select_law_section = vbox { # IQTA MOD: copy of vanilla (window_change_law.gui): the Dhimma Law
+		spacing = 20
+
+		text_single = {
+			layoutpolicy_horizontal = expanding
+			autoresize = no
+
+			text = "LAW_CHANGE_WINDOW_CHOOSE_NEW"
+			default_format = "#weak"
+			align = center
+		}
+
+		vbox = {
+			visible = "[DataModelHasItems(LawChangeWindow.GetPartitionLaws)]"
+			ignoreinvisible = yes
+			spacing = 14
+
+			text_single = {
+				text = "LAW_CHANGE_WINDOW_PARTITION_LAWS"
+			}
+
+			hbox = {
+				datamodel = "[LawChangeWindow.GetPartitionLaws]"
+				visible = "[Not(LawChangeWindow.HasVotingSession)]"
+				spacing = 10
+
+				item = {
+					vbox = {
+						visible = "[Not(LawChangeWindow.HasVotingSession)]"
+						button_default_law_choice = {}
+						button_clan_law_choice = {}
+					}
+				}
+			}
+
+			hbox = {
+				datamodel = "[LawChangeWindow.GetPartitionLaws]"
+				visible = "[LawChangeWindow.HasVotingSession]"
+				spacing = 10
+
+				item = {
+					vbox = {
+						visible = "[LawChangeWindow.HasVotingSession]"
+						enabled = "[Not( LawChangeWindow.IsCurrentlyProposedLaw( GuiLaw.Self ) )]"
+						button_law_choice_no_negatives = {}
+					}
+				}
+			}
+		}
+
+		vbox = {
+			visible = "[DataModelHasItems(LawChangeWindow.GetAppointmentLaws)]"
+			spacing = 14
+			ignoreinvisible = yes
+
+			text_single = {
+				text = "LAW_CHANGE_WINDOW_APPOINTMENT_LAWS"
+			}
+
+			fixedgridbox = {
+				visible = "[Not(LawChangeWindow.HasVotingSession)]"
+				datamodel = "[LawChangeWindow.GetAppointmentLaws]"
+				addcolumn = 160
+				addrow = 90
+				datamodel_wrap = 3
+				flipdirection = yes
+
+				item = {
+					container = {
+						button_default_law_choice = {}
+						button_clan_law_choice = {}
+					}
+				}
+			}
+
+			fixedgridbox = {
+				visible = "[LawChangeWindow.HasVotingSession]"
+				datamodel = "[LawChangeWindow.GetAppointmentLaws]"
+				addcolumn = 160
+				addrow = 90
+				datamodel_wrap = 3
+				flipdirection = yes
+
+				item = {
+					container = {
+						button_law_choice_no_negatives = {
+							visible = "[Not( LawChangeWindow.IsCurrentlyProposedLaw( GuiLaw.Self ) )]"
+						}
+					}
+				}
+			}
+		}
+
+		vbox = {
+			visible = "[DataModelHasItems(LawChangeWindow.GetElectiveLaws)]"
+			spacing = 14
+			ignoreinvisible = yes
+
+			text_single = {
+				text = "LAW_CHANGE_WINDOW_ELECTIVE_LAWS"
+			}
+
+			fixedgridbox = {
+				visible = "[Not(LawChangeWindow.HasVotingSession)]"
+				addcolumn = 160
+				addrow = 90
+				datamodel_wrap = 3
+				flipdirection = yes
+
+				datamodel = "[LawChangeWindow.GetElectiveLaws]"
+				item = {
+					container = {
+						button_default_law_choice = {}
+						button_clan_law_choice = {}
+					}
+				}
+			}
+
+			fixedgridbox = {
+				visible = "[LawChangeWindow.HasVotingSession]"
+				addcolumn = 160
+				addrow = 90
+				datamodel_wrap = 3
+				flipdirection = yes
+
+				datamodel = "[LawChangeWindow.GetElectiveLaws]"
+				item = {
+					container = {
+						button_law_choice_no_negatives = {
+							visible = "[Not( LawChangeWindow.IsCurrentlyProposedLaw( GuiLaw.Self ) )]"
+						}
+					}
+				}
+			}
+		}
+
+		vbox = {
+			visible = "[DataModelHasItems(LawChangeWindow.GetSingleHeirLaws)]"
+			spacing = 14
+			ignoreinvisible = yes
+			margin_left = 10
+			text_single = {
+				text = "LAW_CHANGE_WINDOW_SINGLE_HEIR_LAWS"
+			}
+
+			fixedgridbox = {
+				visible = "[Not(LawChangeWindow.HasVotingSession)]"
+				datamodel = "[LawChangeWindow.GetSingleHeirLaws]"
+				addcolumn = 160
+				addrow = 90
+
+				datamodel_wrap = 3
+				flipdirection = yes
+
+				item = {
+					container = {
+						button_default_law_choice = {}
+						button_clan_law_choice = {}
+					}
+				}
+			}
+
+			fixedgridbox = {
+				visible = "[LawChangeWindow.HasVotingSession]"
+				datamodel = "[LawChangeWindow.GetSingleHeirLaws]"
+				addcolumn = 160
+				addrow = 90
+				datamodel_wrap = 3
+				flipdirection = yes
+
+				item = {
+					container = {
+						enabled = "[Not( LawChangeWindow.IsCurrentlyProposedLaw( GuiLaw.Self ) )]"
+						button_law_choice_no_negatives = {}
+					}
+				}
+			}
+		}
+
+		vbox = {
+			visible = "[DataModelHasItems(LawChangeWindow.GetOtherLaws)]"
+			margin_left = 12
+			margin_top = 16
+			margin_right = 12
+
+			flowcontainer = {
+				datamodel = "[LawChangeWindow.GetOtherLaws]"
+				visible = "[Not(LawChangeWindow.HasVotingSession)]"
+				wrap_count = 3
+				spacing = 10
+				ignoreinvisible = yes
+
+				item = {
+					container = {
+						visible = "[Not(LawChangeWindow.HasVotingSession)]"
+						button_default_law_choice = {}
+						button_clan_law_choice = {}
+						button_iqta_icon_law_choice = {} # IQTA MOD
+					}
+				}
+			}
+
+			flowcontainer = {
+				datamodel = "[LawChangeWindow.GetOtherLaws]"
+				visible = "[LawChangeWindow.HasVotingSession]"
+				wrap_count = 3
+				spacing = 10
+				ignoreinvisible = yes
+
+				item = {
+					container = {
+						enabled = "[Not( LawChangeWindow.IsCurrentlyProposedLaw( GuiLaw.Self ) )]"
+						button_law_choice_no_negatives = {}
+					}
+				}
+			}
+		}
+
+		# IQTA MOD: Protected Dhimma shows its effects on each kind of vassal as icons with tooltips - governors, Clans,
+		# the others (as the groups of a situation)
+		vbox = {
+			visible = "[And( EqualTo_string( LawChangeWindow.GetSelectedLaw.GetLaw.GetLawGroup.GetKey, 'iqta_dhimma_law' ), EqualTo_int32( LawChangeWindow.GetSelectedLaw.GetLaw.GetIndexInLawGroup, '(int32)0' ) )]"
+			layoutpolicy_vertical = expanding
+			spacing = 10
+
+			expand = {}
+
+			text_single = {
+				text = "IQTA_DHIMMA_GROUPS_HEADER"
+				default_format = "#bold"
+			}
+
+		hbox = {
+			margin = { 12 4 }
+			spacing = 50
+
+				vbox = {
+					spacing = 2
+					widget = {
+						size = { 72 72 }
+						tooltip = "IQTA_DHIMMA_GROUP_GOVERNORS_TT"
+
+						icon_round_button_base = {
+							parentanchor = center
+							size = { 100% 100% }
+						}
+
+						icon = {
+							parentanchor = center
+							size = { 56 56 }
+							texture = "gfx/interface/icons/government_types/iqta_government.dds"
+						}
+					}
+					text_single = {
+						text = "IQTA_DHIMMA_GROUP_GOVERNORS_SHORT"
+						default_format = "#high"
+						align = center
+					}
+				}
+				vbox = {
+					spacing = 2
+					widget = {
+						size = { 72 72 }
+						tooltip = "IQTA_DHIMMA_GROUP_CLANS_TT"
+
+						icon_round_button_base = {
+							parentanchor = center
+							size = { 100% 100% }
+						}
+
+						icon = {
+							parentanchor = center
+							size = { 56 56 }
+							texture = "gfx/interface/icons/government_types/clan_government.dds"
+						}
+					}
+					text_single = {
+						text = "IQTA_DHIMMA_GROUP_CLANS_SHORT"
+						default_format = "#high"
+						align = center
+					}
+				}
+				vbox = {
+					spacing = 2
+					widget = {
+						size = { 72 72 }
+						tooltip = "IQTA_DHIMMA_GROUP_OTHERS_TT"
+
+						icon_round_button_base = {
+							parentanchor = center
+							size = { 100% 100% }
+						}
+
+						icon = {
+							parentanchor = center
+							size = { 56 56 }
+							texture = "gfx/interface/icons/character_interactions/icon_vassal.dds"
+						}
+					}
+					text_single = {
+						text = "IQTA_DHIMMA_GROUP_OTHERS_SHORT"
+						default_format = "#high"
+						align = center
+					}
+				}
+		}
+
+			expand = {}
+		}
+
+		hbox = {
+			visible = "[And( DynastyHouse.IsValid, DynastyHouse.HasHouseUnity)]"
+			datacontext = "[LawChangeWindow.GetDynastyHouse]"
+			datacontext = "[DynastyHouse.GetCurrentHouseUnityStage]"
+			datacontext = "[DynastyHouse.GetHouseUnityType]"
+
+			margin = { 20 10 }
+			spacing = 5
+
+			background = {
+				using = Background_Area_Dark
+				alpha = 0.6
+			}
+
+			text_single = {
+				text = "HOUSE_UNITY_VALUE_TT_TITLE"
+				align = nobaseline
+			}
+
+			text_single = {
+				text = "[DynastyHouse.GetHouseUnityValue|0]"
+				align = nobaseline
+			}
+
+			spacer =  {
+				size = { 40 1 }
+			}
+
+			text_single = {
+				text = "[HouseUnityStage.GetName]"
+				align = nobaseline
+			}
+
+			icon = {
+				size = { 40 40 }
+				texture = "[HouseUnityStage.GetIcon]"
+			}
+		}
+		expand = {}
+	}
+
+	type vbox_approving_powerful_vassals = vbox { # IQTA MOD: copy of vanilla (window_change_law.gui): the Dhimma Law line
+		layoutpolicy_vertical = expanding
+		layoutpolicy_horizontal = expanding
+		margin = { 0 20 }
+		min_width = 300
+
+		background = {
+			using = Background_Area
+		}
+
+		vbox = {
+			spacing = 6
+
+			text_label_center = {
+				text = "LAW_CHANGE_WINDOW_POWERFUL_VASSALS_APPROVE"
+			}
+
+			text_multi = {
+				visible = "[Not( EqualTo_string( LawChangeWindow.GetSelectedLaw.GetLaw.GetLawGroup.GetKey, 'iqta_dhimma_law' ) )]" # IQTA MOD
+				text = "LAW_CHANGE_WINDOW_POWERFUL_VASSALS_DESC"
+				default_format = "#weak"
+				autoresize = yes
+				max_width = 250
+			}
+			# IQTA MOD: the Dhimma Law is not a Succession Law
+			text_multi = {
+				visible = "[EqualTo_string( LawChangeWindow.GetSelectedLaw.GetLaw.GetLawGroup.GetKey, 'iqta_dhimma_law' )]"
+				text = "IQTA_DHIMMA_LAW_CHANGE_WINDOW_POWERFUL_VASSALS_DESC"
+				default_format = "#weak"
+				autoresize = yes
+				max_width = 250
+			}
+
+			spacer = {
+				size = { 0 20 }
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+
+				fixedgridbox = {
+					datamodel = "[LawChangeWindow.GetApprovingMembers]"
+					layoutpolicy_horizontal = expanding
+
+					addcolumn = 120
+					addrow = 155
+					datamodel_wrap = 2
+					flipdirection = yes
+
+					item = {
+						flowcontainer_powerful_vassal_approve = {}
+					}
+				}
+			}
+		}
+		expand = {}
+	}
+
+	type vbox_dissenting_powerful_vassals = vbox { # IQTA MOD: copy of vanilla (window_change_law.gui): the Dhimma Law line
+		layoutpolicy_vertical = expanding
+		layoutpolicy_horizontal = expanding
+
+		margin = { 0 20 }
+		min_width = 300
+
+		background = {
+			using = Background_Area
+		}
+
+		vbox = {
+			spacing = 6
+
+			text_label_center = {
+				text = "LAW_CHANGE_WINDOW_POWERFUL_VASSALS_DISAPPROVE"
+			}
+
+			text_multi = {
+				visible = "[Not( EqualTo_string( LawChangeWindow.GetSelectedLaw.GetLaw.GetLawGroup.GetKey, 'iqta_dhimma_law' ) )]" # IQTA MOD
+				text = "LAW_CHANGE_WINDOW_POWERFUL_VASSALS_DESC"
+				default_format = "#weak"
+				autoresize = yes
+				max_width = 250
+			}
+			# IQTA MOD: the Dhimma Law is not a Succession Law
+			text_multi = {
+				visible = "[EqualTo_string( LawChangeWindow.GetSelectedLaw.GetLaw.GetLawGroup.GetKey, 'iqta_dhimma_law' )]"
+				text = "IQTA_DHIMMA_LAW_CHANGE_WINDOW_POWERFUL_VASSALS_DESC"
+				default_format = "#weak"
+				autoresize = yes
+				max_width = 250
+			}
+
+			spacer = {
+				size = { 0 20 }
+			}
+
+			vbox = {
+				layoutpolicy_horizontal = expanding
+				margin_left = 28
+
+				fixedgridbox = {
+					datamodel = "[LawChangeWindow.GetDissentingMembers]"
+					layoutpolicy_horizontal = expanding
+
+					addcolumn = 120
+					addrow = 155
+					datamodel_wrap = 2
+					flipdirection = yes
+
+					item = {
+						flowcontainer_powerful_vassal_disapprove = {}
+					}
+				}
+			}
+		}
+		expand = {}
+	}
+
+	type vbox_law_desc = vbox { # IQTA MOD: copy of vanilla (window_change_law.gui): darker for the Dhimma Law
+		layoutpolicy_horizontal = expanding
+		layoutpolicy_vertical = expanding
+		margin = { 5 0 }
+		margin_top = 8
+		spacing = 10
+
+		block "law_datacontext" {}
+
+		scrollbox = {
+			background = { # IQTA MOD
+				visible = "[EqualTo_string( LawChangeWindow.GetSelectedLaw.GetLaw.GetLawGroup.GetKey, 'iqta_dhimma_law' )]"
+				using = Background_Area_Dark
+				alpha = 0.9
+			}
+			min_width = 300
+			layoutpolicy_horizontal = expanding
+			layoutpolicy_vertical = expanding
+
+			blockoverride "scrollbox_content"
+			{
+				vbox = {
+					layoutpolicy_horizontal = expanding
+
+					vbox = {
+						block "show_current_law" {}
+
+						layoutpolicy_horizontal = expanding
+						margin = { 25 15 }
+						margin_top = 5
+						spacing = 4
+
+						text_single = {
+							visible = "[LawChangeWindow.HasVotingSession]"
+							text = "LAW_CHANGE_WINDOW_SUBSTITUTED_LAW"
+							layoutpolicy_horizontal = expanding
+						}
+
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							autoresize = no
+
+							text = "LAW_CHANGE_WINDOW_LAW_VOTED_ON"
+							align = nobaseline
+							using = Font_Size_Medium
+							default_format = "#high"
+						}
+
+						text_single = {
+							layoutpolicy_horizontal = expanding
+							autoresize = no
+
+							text = "[Law.GetSubName]"
+							visible = "[Law.HasSubName]"
+							align = nobaseline
+							default_format = "#low"
+						}
+					}
+
+					text_multi = {
+						layoutpolicy_horizontal = expanding
+						autoresize = yes
+						max_width = 500
+						margin_right = 40
+						text = "[Law.GetEffectDescription]"
+					}
+				}
+			}
+			expand = {}
+		}
+	}
+}

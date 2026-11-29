@@ -1,0 +1,12 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/game_rules/iqta_game_rules.txt
+# IQTA MOD: which Clan realms take the Diwan (iqta_diwan_tier_allowed_trigger, iqta_diwan_auto_adoption_trigger)
+iqta_diwan_adoption = {
+	categories = { tweaks }
+
+	default = iqta_diwan_adoption_decision # AWR: Plan B – Diwan zum Start nur aus history/titles/awr_diwan_titles.txt, danach nur über die Entscheidung (Original: iqta_diwan_adoption_kingdoms)
+
+	iqta_diwan_adoption_kingdoms = {} # Clan kingdoms and empires take it on their own
+	iqta_diwan_adoption_empires = {} # only Clan empires, on their own
+	iqta_diwan_adoption_decision = {} # kingdoms and empires, only by the Adopt Administrative Government decision
+	iqta_diwan_adoption_disabled = {} # never: Clan and Administrative stay as in vanilla
+}

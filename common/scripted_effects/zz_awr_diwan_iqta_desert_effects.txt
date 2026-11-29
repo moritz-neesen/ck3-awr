@@ -1,0 +1,48 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/iqta_desert_effects.txt
+# IQTA MOD: Nomadic Clan (common/governments/iqta_desert_government_types.txt)
+
+# Character scope: Way of the Desert instead of vanilla Way of the Nomad (common/traits/iqta_traits.txt)
+iqta_desert_way_give_effect = {
+	if = {
+		limit = { has_trait = nomadic_philosophy }
+		remove_trait = nomadic_philosophy
+	}
+	if = {
+		limit = { NOT = { has_trait = iqta_desert_way } }
+		add_trait = iqta_desert_way
+	}
+}
+
+# Character scope: a vanilla Nomadic ruler of the Arabian, Sahel or Horn of Africa nomad region becomes a Nomadic Clan. Same tent
+# (domicile), herd, obedience, laws and holdings: only the government changes.
+# Hard guard: never convert a Diwan realm or a character that still carries Diwan marks.
+# (This was the path that let the Abbasid Empire turn entirely Nomadic Clan after a title revocation.)
+iqta_become_desert_nomad_effect = {
+	if = {
+		limit = {
+			OR = {
+				primary_title ?= { has_variable = iqta_diwan_realm }
+				has_variable = iqta_recent_diwan_conversion
+				has_realm_law = iqta_diwan_rulers_0
+				has_realm_law = iqta_diwan_rulers_1
+				has_realm_law = iqta_diwan_rulers_2
+				has_realm_law = iqta_diwan_rulers_3
+				has_variable = iqta_est_saved
+			}
+		}
+		# Abort – this character belongs to a Diwan realm and must not become Nomadic Clan
+	}
+	else = {
+		change_government = iqta_desert_government
+		# Way of the Desert for him and his dynasty in Nomadic Clan realms
+		iqta_desert_way_give_effect = yes
+		dynasty ?= {
+			every_dynasty_member = {
+				limit = {
+					top_liege ?= { has_government = iqta_desert_government }
+				}
+				iqta_desert_way_give_effect = yes
+			}
+		}
+	}
+}

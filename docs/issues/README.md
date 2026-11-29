@@ -18,8 +18,8 @@ Rules:
 | [004](004-famine-effects-prosperity.md) | Fatimid crisis: famine effects use development | break | 1 | - | done |
 | [005](005-remerge-small-overrides.md) | Merge four small `zz_awr_*` overrides with vanilla 1.21 | merge | 2 | - | done |
 | [006](006-hud-gui-remerge.md) | Merge `gui/hud.gui` with vanilla 1.21 | merge | 2 | - | done |
-| [007](007-diwan-merge-new-version.md) | Diwan: replace the old merged copy with the new version | decision: done / work: open | 2 | - | open |
-| [008](008-diwan-plan-b-title-history.md) | Diwan: apply plan B again (title history, no automatic conversion) | work | 2 | 007 | open |
+| [007](007-diwan-merge-new-version.md) | Diwan: replace the old merged copy with the new version | decision: done / work: open | 2 | - | done |
+| [008](008-diwan-plan-b-title-history.md) | Diwan: apply plan B again (title history, no automatic conversion) | work | 2 | 007 | done |
 | [009](009-diwan-caliphate-vs-nizar.md) | Diwan: fit the new Caliphate situation to Nizar and the Fatimid crisis | design | 3 | 007 | open |
 | [010](010-diwan-german-texts.md) | Diwan: German texts for the new version | work | 4 | 007 | open |
 | [011](011-rome-split-both-counties.md) | Rome is split: treat `c_roma` and `c_roma_urbs` as Rome | work | 2 | - | open |

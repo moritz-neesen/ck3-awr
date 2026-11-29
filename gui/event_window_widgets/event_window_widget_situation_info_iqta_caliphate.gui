@@ -1,0 +1,87 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: gui/event_window_widgets/event_window_widget_situation_info_iqta_caliphate.gui
+# IQTA MOD: event window widget for the introduction of the Caliphate (events/iqta_caliphate_events.txt, 0010)
+# Required controller: situation_info
+
+vbox = {
+	name = "event_window_widget_situation_info_iqta_caliphate"
+	EventWindowWidget = {
+		blockoverride "situation_info_content"
+		{
+			hbox = {
+				datacontext = "[EventWindowCustomWidgetSituationInfo.GetSituation]"
+				datacontext = "[Situation.GetTopSubRegion.GetCurrentPhase]"
+				datacontext = "[SituationPhase.GetType]"
+				datacontext = "[GetPlayer]"
+
+				layoutpolicy_vertical = expanding
+				layoutpolicy_horizontal = fixed
+				spacing = 15
+
+				### The Caliph's current state
+				SituationInfo = {
+					blockoverride "situation_tooltip"
+					{
+						tooltipwidget = {
+							cooltip_situation_phase_type = {}
+						}
+						using = tooltip_ne
+					}
+
+					blockoverride "situation_icon"
+					{
+						texture = "[SituationPhaseType.GetIcon]"
+					}
+
+					blockoverride "situation_text"
+					{
+						text = "IQTA_CALIPHATE_EVENT_CURRENT_STATE"
+					}
+				}
+
+				### Your group
+				SituationInfo = {
+					datacontext = "[Situation.GetParticipantGroupByCharacter( Character.Self )]"
+					datacontext = "[SituationParticipantGroup.GetType]"
+					visible = "[SituationParticipantGroup.IsValid]"
+
+					blockoverride "situation_tooltip"
+					{
+						tooltipwidget = {
+							using = situation_participant_group_type_tooltip
+						}
+						using = tooltip_ne
+					}
+
+					blockoverride "situation_icon"
+					{
+						texture = "[Character.GetFaith.GetIcon]"
+					}
+
+					blockoverride "situation_text"
+					{
+						text = "[SituationParticipantGroup.GetNameNoTooltip]"
+					}
+				}
+
+				### Seek Investiture
+				SituationInfo = {
+					blockoverride "situation_tooltip"
+					{
+						tooltip = "game_concept_iqta_caliphal_investiture_desc"
+						using = tooltip_ne
+					}
+
+					blockoverride "situation_icon"
+					{
+						texture = "gfx/interface/icons/character_interactions/iqta_seek_investiture.dds"
+					}
+
+					blockoverride "situation_text"
+					{
+						text = "game_concept_iqta_caliphal_investiture"
+					}
+				}
+			}
+		}
+	}
+}

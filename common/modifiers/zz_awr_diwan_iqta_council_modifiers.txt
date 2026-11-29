@@ -1,0 +1,28 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/modifiers/iqta_council_modifiers.txt
+# IQTA MOD: Notables of the Diwan (common/scripted_effects/iqta_council_effects.txt): a marker, as the Powerful Vassal
+# icon; it has no effect of its own.
+iqta_diwan_notable_modifier = {
+	icon = council_mixed
+}
+
+# IQTA MOD: a councillor supervised by the Grand Vizier (Supervise the Council): +2 to the skill of his seat
+iqta_gv_supervised_diplomacy = {
+	icon = diplomacy_positive
+	diplomacy = 2
+}
+iqta_gv_supervised_martial = {
+	icon = martial_positive
+	martial = 2
+}
+iqta_gv_supervised_stewardship = {
+	icon = stewardship_positive
+	stewardship = 2
+}
+iqta_gv_supervised_intrigue = {
+	icon = intrigue_positive
+	intrigue = 2
+}
+iqta_gv_supervised_learning = {
+	icon = learning_positive
+	learning = 2
+}

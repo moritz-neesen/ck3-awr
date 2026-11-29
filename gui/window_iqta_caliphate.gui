@@ -1,0 +1,922 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: gui/window_iqta_caliphate.gui
+######################################################
+################### THE CALIPHATE ####################
+######################################################
+# IQTA MOD: the window of the Caliphate situation (common/situation/situations/iqta_caliphate_situation.txt).
+# The Caliph and his liege on the left, the current state with its effects on the right, the other states below.
+# var:iqta_caliphate_faith on the situation is the faith; its Head of Faith is the Caliph.
+
+window = {
+	name = "window_iqta_caliphate"
+	widgetid = "window_iqta_caliphate"
+	datacontext = "[SituationWindow.GetSituation]"
+	datacontext = "[GetVariableSystem]"
+	parentanchor = top|right
+	layer = windows_layer
+	movable = no
+	allow_outside = yes
+
+	using = Window_Size_MainTab
+
+	state = {
+		name = _show
+		using = Animation_FadeIn_Quick
+		# IQTA MOD: open on the player's own group
+		on_start = "[SituationWindow.AccessParticipantCharacterList.SetSelectedParticipantGroup( SituationWindow.GetSituation.GetTopSubRegion.GetCharacterParticipantGroup( GetPlayer ).Self )]"
+		using = Sound_WindowShow_Standard
+		using = Window_Position_MainTab
+	}
+
+	state = {
+		name = _hide
+		using = Animation_FadeOut_Quick
+		using = Sound_WindowHide_Standard
+		using = Window_Position_MainTab_Hide
+	}
+
+	margin_widget = {
+		size = { 100% 100% }
+		margin = { 0 26 }
+		margin_right = 13
+
+		widget = {
+			size = { 100% 100% }
+
+			vbox = {
+				using = Window_Margins
+				layoutpolicy_vertical = expanding
+				layoutpolicy_horizontal = expanding
+				spacing = 6
+
+				header_pattern = {
+					layoutpolicy_horizontal = expanding
+
+					blockoverride "header_text"
+					{
+						text = "[Situation.GetNameNoTooltip]"
+					}
+
+					blockoverride "button_back"
+					{
+						onclick = "[OpenGameView( 'situations' )]"
+					}
+
+					blockoverride "button_close"
+					{
+						onclick = "[SituationWindow.Close]"
+					}
+				}
+
+				scrollbox = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+
+					blockoverride "scrollbox_content"
+					{
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							spacing = 6
+							margin_right = 22 # IQTA MOD: keep clear of the scrollbar
+
+						### ILLUSTRATION ###
+						widget = {
+							layoutpolicy_horizontal = expanding
+							size = { 0 130 }
+							scissor = yes
+
+							icon = {
+								size = { 100% 260 }
+								parentanchor = center
+								texture = "gfx/interface/illustrations/event_scenes/mosque.dds"
+								alpha = 0.8
+
+								modify_texture = {
+									texture = "gfx/interface/component_masks/mask_fade_vertical.dds"
+									blend_mode = alphamultiply
+								}
+							}
+
+							icon = {
+								size = { 363 68 }
+								parentanchor = bottom|hcenter
+								texture = "gfx/interface/iqta_caliphate/iqta_caliphate_banner.dds"
+
+								icon = {
+									datacontext = "[Situation.MakeScope.Var( 'iqta_caliphate_faith' ).Faith]"
+									position = { 18 8 }
+									size = { 44 44 }
+									texture = "[Faith.GetIcon]"
+									tooltip = "[Faith.GetName]"
+								}
+
+								text_single = {
+									parentanchor = center
+									position = { 22 -4 }
+									text = "IQTA_CALIPHATE_WINDOW_BANNER"
+									using = Font_Type_Flavor
+									using = Font_Size_Big
+									align = nobaseline
+									max_width = 270
+								}
+							}
+						}
+
+						### CALIPH AND CURRENT STATE ###
+						hbox = {
+							name = "iqta_caliphate_main"
+							layoutpolicy_horizontal = expanding
+							margin = { 15 15 }
+							spacing = 15
+
+							background = {
+								using = Background_Area
+							}
+
+							### The Caliph ###
+							vbox = {
+								name = "iqta_caliph"
+								datacontext = "[Situation.MakeScope.Var( 'iqta_caliphate_faith' ).Faith]"
+								layoutpolicy_vertical = expanding
+								min_width = 175
+								spacing = 6
+
+								vbox = {
+									visible = "[Faith.GetReligiousHead.IsValid]"
+									datacontext = "[Faith.GetReligiousHead]"
+									spacing = 6
+
+									widget = {
+										size = { 175 205 }
+
+										portrait_torso = {
+											position = { -10 0 }
+										}
+
+										widget = {
+											name = "iqta_caliph_liege"
+											visible = "[Not( Character.IsIndependentRuler )]"
+											parentanchor = bottom|right
+											size = { 70 80 }
+
+											portrait_head_small = {
+												datacontext = "[Faith.GetReligiousHead.GetLiege]"
+												parentanchor = center
+											}
+										}
+									}
+
+									text_single = {
+										layoutpolicy_horizontal = expanding
+										text = "[Character.GetNameNoTooltip]"
+										max_width = 175
+										align = nobaseline
+									}
+
+									hbox = {
+										layoutpolicy_horizontal = expanding
+										visible = "[Not( Character.IsIndependentRuler )]"
+										spacing = 4
+
+										icon = {
+											size = { 22 22 }
+											texture = "gfx/interface/icons/character_interactions/icon_liege.dds"
+										}
+
+										text_single = {
+											layoutpolicy_horizontal = expanding
+											text = "IQTA_CALIPHATE_WINDOW_LIEGE"
+											default_format = "#weak"
+											max_width = 149
+											align = nobaseline
+										}
+									}
+
+									text_single = {
+										layoutpolicy_horizontal = expanding
+										visible = "[Character.IsIndependentRuler]"
+										text = "IQTA_CALIPHATE_WINDOW_INDEPENDENT"
+										default_format = "#weak"
+										max_width = 175
+										align = nobaseline
+									}
+
+									button_primary = {
+										size = { 175 40 }
+										visible = "[Character.IsPlayerInteractionShown( 'iqta_seek_investiture_interaction' )]"
+										enabled = "[Character.IsPlayerInteractionValid( 'iqta_seek_investiture_interaction' )]"
+										onclick = "[Character.OpenPlayerInteraction( 'iqta_seek_investiture_interaction' )]"
+										tooltip = "[Character.GetPlayerInteractionTooltip( 'iqta_seek_investiture_interaction' )]"
+										text = "iqta_seek_investiture_interaction"
+									}
+								}
+
+								text_multi = {
+									visible = "[Not( Faith.GetReligiousHead.IsValid )]"
+									layoutpolicy_horizontal = expanding
+									autoresize = yes
+									max_width = 175
+									text = "IQTA_CALIPHATE_WINDOW_VACANT"
+									default_format = "#weak"
+								}
+
+								expand = {}
+							}
+
+							### Current state ###
+							vbox = {
+								name = "iqta_caliphate_state"
+								datacontext = "[Situation.GetTopSubRegion.GetCurrentPhase.GetType]"
+								layoutpolicy_horizontal = expanding
+								layoutpolicy_vertical = expanding
+								spacing = 8
+
+								hbox = {
+									layoutpolicy_horizontal = expanding
+									spacing = 10
+
+									widget = {
+										size = { 100 119 }
+
+										tooltipwidget = {
+											cooltip_situation_phase_type = {}
+										}
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -10 }
+											size = { 84 84 }
+											texture = "[SituationPhaseType.GetIllustration]"
+										}
+
+										icon = {
+											size = { 100% 100% }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+
+									vbox = {
+										layoutpolicy_horizontal = expanding
+										layoutpolicy_vertical = expanding
+
+										expand = {}
+
+										text_single = {
+											layoutpolicy_horizontal = expanding
+											text = "[SituationPhaseType.GetNameNoTooltip]"
+											using = Font_Type_Flavor
+											using = Font_Size_Big
+											align = nobaseline
+										}
+
+										text_multi = {
+											layoutpolicy_horizontal = expanding
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_captive' )]"
+											autoresize = yes
+											max_width = 230
+											text = "iqta_caliphate_captive_desc"
+											default_format = "#weak"
+										}
+
+										text_multi = {
+											layoutpolicy_horizontal = expanding
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_protected' )]"
+											autoresize = yes
+											max_width = 230
+											text = "iqta_caliphate_protected_desc"
+											default_format = "#weak"
+										}
+
+										text_multi = {
+											layoutpolicy_horizontal = expanding
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_nominal' )]"
+											autoresize = yes
+											max_width = 230
+											text = "iqta_caliphate_nominal_desc"
+											default_format = "#weak"
+										}
+
+										text_multi = {
+											layoutpolicy_horizontal = expanding
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_ascending' )]"
+											autoresize = yes
+											max_width = 230
+											text = "iqta_caliphate_ascending_desc"
+											default_format = "#weak"
+										}
+
+										text_multi = {
+											layoutpolicy_horizontal = expanding
+											visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_supreme' )]"
+											autoresize = yes
+											max_width = 230
+											text = "iqta_caliphate_supreme_desc"
+											default_format = "#weak"
+										}
+
+										expand = {}
+									}
+								}
+
+								divider_light = {
+									layoutpolicy_horizontal = expanding
+								}
+
+								vbox = {
+									name = "iqta_caliphate_effects"
+									layoutpolicy_horizontal = expanding
+									spacing = 4
+
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_protected' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/character_interactions/icon_liege.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_protector_investiture" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_protected' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/icon_gold.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_gifts_protector" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_captive' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/icon_gold.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_gifts_captor" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_ascending' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/character_interactions/demand_submission.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_submission_dukes" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[And( EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_supreme' ), Not( Situation.MakeScope.Var( 'iqta_caliph_hegemon' ).IsSet ) )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/character_interactions/demand_submission.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_submission_kings" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[And( EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_supreme' ), Situation.MakeScope.Var( 'iqta_caliph_hegemon' ).IsSet )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/character_interactions/demand_submission.dds" }
+										blockoverride "effect_text" { text = "IQTA_CALIPHATE_SUBMISSION_EMPERORS" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_ascending' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/casus_bellis/de_jure_cb.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_ascending_cb" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_supreme' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/casus_bellis/de_jure_cb.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_supreme_cb" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_captive' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/character_interactions/prison.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_captive_cb" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_nominal' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/character_interactions/icon_ally.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_defenders" }
+									}
+									hbox_iqta_caliphate_effect = {
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/character_interactions/iqta_seek_investiture.dds" }
+										blockoverride "effect_text" { text = "IQTA_CALIPHATE_EFFECT_INVESTITURE" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_ascending' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/modifiers/learning_negative.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_unrecognised_ascending" }
+									}
+									hbox_iqta_caliphate_effect = {
+										visible = "[EqualTo_string( SituationPhaseType.GetKey, 'iqta_caliphate_supreme' )]"
+										blockoverride "effect_icon" { texture = "gfx/interface/icons/modifiers/learning_negative.dds" }
+										blockoverride "effect_text" { text = "situation_parameter_iqta_caliphate_param_unrecognised_supreme" }
+									}
+								}
+
+								divider_light = {
+									layoutpolicy_horizontal = expanding
+								}
+
+								text_multi = {
+									layoutpolicy_horizontal = expanding
+									visible = "[Situation.GetParticipantGroupByCharacter( GetPlayer.Self ).IsValid]"
+									autoresize = yes
+									max_width = 320
+									text = "IQTA_CALIPHATE_WINDOW_YOUR_GROUP"
+								}
+
+								text_multi = {
+									layoutpolicy_horizontal = expanding
+									visible = "[Not( Situation.GetParticipantGroupByCharacter( GetPlayer.Self ).IsValid )]"
+									autoresize = yes
+									max_width = 320
+									text = "IQTA_CALIPHATE_WINDOW_NOT_YOURS"
+									default_format = "#weak"
+								}
+
+								expand = {}
+							}
+						}
+
+						### THE OTHER STATES ###
+						hbox = {
+							name = "iqta_caliphate_states"
+							layoutpolicy_horizontal = expanding
+							datacontext = "[Situation.GetTopSubRegion.GetCurrentPhase.GetType]"
+							margin = { 15 8 }
+							spacing = 6
+
+							background = {
+								using = Background_Area
+							}
+
+							text_single = {
+								layoutpolicy_vertical = expanding
+								text = "IQTA_CALIPHATE_WINDOW_STATES"
+								default_format = "#weak"
+								align = nobaseline
+							}
+
+							expand = {}
+
+							vbox = {
+								tooltip = "IQTA_CALIPHATE_STATE_TT_CAPTIVE"
+								spacing = 2
+
+								widget = {
+									size = { 62 74 }
+
+									# current state
+									widget = {
+										size = { 100% 100% }
+										visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_captive' )]"
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -6 }
+											size = { 52 52 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+										}
+
+										icon = {
+											size = { 100% 100% }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+
+									# another state, dulled
+									widget = {
+										size = { 100% 100% }
+										visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_captive' ) )]"
+										alpha = 0.5
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -7 }
+											size = { 40 40 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+										}
+
+										icon = {
+											parentanchor = bottom|hcenter
+											size = { 50 60 }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+								}
+
+								text_single = {
+									visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_captive' )]"
+									text = "iqta_caliphate_captive"
+									align = center|nobaseline
+									max_width = 70
+								}
+
+								text_single = {
+									visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_captive' ) )]"
+									text = "iqta_caliphate_captive"
+									default_format = "#weak"
+									alpha = 0.6
+									align = center|nobaseline
+									max_width = 70
+								}
+							}
+
+							vbox = {
+								tooltip = "IQTA_CALIPHATE_STATE_TT_PROTECTED"
+								spacing = 2
+
+								widget = {
+									size = { 62 74 }
+
+									# current state
+									widget = {
+										size = { 100% 100% }
+										visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_protected' )]"
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -6 }
+											size = { 52 52 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+										}
+
+										icon = {
+											size = { 100% 100% }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+
+									# another state, dulled
+									widget = {
+										size = { 100% 100% }
+										visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_protected' ) )]"
+										alpha = 0.5
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -7 }
+											size = { 40 40 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+										}
+
+										icon = {
+											parentanchor = bottom|hcenter
+											size = { 50 60 }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+								}
+
+								text_single = {
+									visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_protected' )]"
+									text = "iqta_caliphate_protected"
+									align = center|nobaseline
+									max_width = 70
+								}
+
+								text_single = {
+									visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_protected' ) )]"
+									text = "iqta_caliphate_protected"
+									default_format = "#weak"
+									alpha = 0.6
+									align = center|nobaseline
+									max_width = 70
+								}
+							}
+
+							vbox = {
+								tooltip = "IQTA_CALIPHATE_STATE_TT_NOMINAL"
+								spacing = 2
+
+								widget = {
+									size = { 62 74 }
+
+									# current state
+									widget = {
+										size = { 100% 100% }
+										visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_nominal' )]"
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -6 }
+											size = { 52 52 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+										}
+
+										icon = {
+											size = { 100% 100% }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+
+									# another state, dulled
+									widget = {
+										size = { 100% 100% }
+										visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_nominal' ) )]"
+										alpha = 0.5
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -7 }
+											size = { 40 40 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+										}
+
+										icon = {
+											parentanchor = bottom|hcenter
+											size = { 50 60 }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+								}
+
+								text_single = {
+									visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_nominal' )]"
+									text = "iqta_caliphate_nominal"
+									align = center|nobaseline
+									max_width = 70
+								}
+
+								text_single = {
+									visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_nominal' ) )]"
+									text = "iqta_caliphate_nominal"
+									default_format = "#weak"
+									alpha = 0.6
+									align = center|nobaseline
+									max_width = 70
+								}
+							}
+
+							vbox = {
+								tooltip = "IQTA_CALIPHATE_STATE_TT_ASCENDING"
+								spacing = 2
+
+								widget = {
+									size = { 62 74 }
+
+									# current state
+									widget = {
+										size = { 100% 100% }
+										visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_ascending' )]"
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -6 }
+											size = { 52 52 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+										}
+
+										icon = {
+											size = { 100% 100% }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+
+									# another state, dulled
+									widget = {
+										size = { 100% 100% }
+										visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_ascending' ) )]"
+										alpha = 0.5
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -7 }
+											size = { 40 40 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+										}
+
+										icon = {
+											parentanchor = bottom|hcenter
+											size = { 50 60 }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+								}
+
+								text_single = {
+									visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_ascending' )]"
+									text = "iqta_caliphate_ascending"
+									align = center|nobaseline
+									max_width = 70
+								}
+
+								text_single = {
+									visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_ascending' ) )]"
+									text = "iqta_caliphate_ascending"
+									default_format = "#weak"
+									alpha = 0.6
+									align = center|nobaseline
+									max_width = 70
+								}
+							}
+
+							vbox = {
+								tooltip = "IQTA_CALIPHATE_STATE_TT_SUPREME"
+								spacing = 2
+
+								widget = {
+									size = { 62 74 }
+
+									# current state
+									widget = {
+										size = { 100% 100% }
+										visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_supreme' )]"
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -6 }
+											size = { 52 52 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+										}
+
+										icon = {
+											size = { 100% 100% }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+
+									# another state, dulled
+									widget = {
+										size = { 100% 100% }
+										visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_supreme' ) )]"
+										alpha = 0.5
+
+										icon = {
+											parentanchor = bottom|hcenter
+											position = { 0 -7 }
+											size = { 40 40 }
+											texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+										}
+
+										icon = {
+											parentanchor = bottom|hcenter
+											size = { 50 60 }
+											texture = "gfx/interface/window_the_christian_church/phase_frame.dds"
+										}
+									}
+								}
+
+								text_single = {
+									visible = "[EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_supreme' )]"
+									text = "iqta_caliphate_supreme"
+									align = center|nobaseline
+									max_width = 70
+								}
+
+								text_single = {
+									visible = "[Not( EqualTo_string( Situation.GetTopSubRegion.GetCurrentPhase.GetType.GetKey, 'iqta_caliphate_supreme' ) )]"
+									text = "iqta_caliphate_supreme"
+									default_format = "#weak"
+									alpha = 0.6
+									align = center|nobaseline
+									max_width = 70
+								}
+							}
+						}
+
+
+						### THE RULERS OF THE CALIPHATE (IQTA MOD): a tab for each group and its rulers, as the Christian Church window ###
+						vbox = {
+							name = "iqta_caliphate_groups"
+							layoutpolicy_horizontal = expanding
+							datacontext = "[SituationWindow.AccessParticipantCharacterList]"
+							margin = { 15 10 }
+							spacing = 8
+
+							background = {
+								using = Background_Area
+							}
+
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "IQTA_CALIPHATE_WINDOW_GROUPS"
+								using = Font_Size_Medium
+							}
+
+							# The tabs (the Caliph's own group, first, is left out)
+							hbox = {
+								layoutpolicy_horizontal = expanding
+
+								hbox = {
+									spacing = 8
+									datamodel = "[DataModelSkipFirst( Situation.GetTopSubRegion.GetParticipantGroups, '(int32)1' )]"
+	
+									item = {
+										button = {
+											visible = "[SituationParticipantGroup.IsValid]"
+											size = { 58 58 }
+											onclick = "[SituationParticipantCharacterList.SetSelectedParticipantGroup( SituationParticipantGroup.Self )]"
+											tooltip = "IQTA_CALIPHATE_WINDOW_GROUP_TT"
+	
+											icon = {
+												visible = "[SituationParticipantCharacterList.IsParticipantGroupSelected( SituationParticipantGroup.Self )]"
+												parentanchor = center
+												texture = "gfx/interface/buttons/button_round_frame.dds"
+												size = { 66 66 }
+												color = { 0.75 0.75 0.65 1 }
+												modify_texture = {
+													texture = "gfx/interface/colors/gold.dds"
+													alpha = 1
+												}
+											}
+	
+											icon_round_button_base = {
+												parentanchor = center
+												size = { 100% 100% }
+												enabled = "[Not( SituationParticipantCharacterList.IsParticipantGroupSelected( SituationParticipantGroup.Self ) )]"
+											}
+	
+											icon = {
+												parentanchor = center
+												size = { 46 46 }
+												texture = "[SituationParticipantGroup.GetType.GetIcon]"
+												alpha = "[Select_float( SituationParticipantCharacterList.IsParticipantGroupSelected( SituationParticipantGroup.Self ), '(float)1.0', '(float)0.7' )]"
+											}
+	
+											text_single = {
+												parentanchor = bottom|hcenter
+												position = { 0 6 }
+												text = "[GetDataModelSize( SituationParticipantGroup.GetCharacters )|V]"
+												align = nobaseline
+												background = {
+													margin = { 5 0 }
+													using = Background_Area_Dark
+												}
+											}
+										}
+									}
+								}
+
+								expand = {}
+							}
+
+							# The selected group: its name, what it is, and all its rulers
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								datacontext = "[SituationParticipantCharacterList.GetSelectedParticipantGroup]"
+								spacing = 6
+
+								text_single = {
+									visible = "[Not( And( SituationParticipantGroup.IsValid, Not( ObjectsEqual( SituationParticipantGroup.GetType.Self, Situation.GetParticipantGroupByCharacter( Situation.MakeScope.Var( 'iqta_caliphate_faith' ).Faith.GetReligiousHead.Self ).GetType.Self ) ) ) )]"
+									layoutpolicy_horizontal = expanding
+									text = "IQTA_CALIPHATE_WINDOW_GROUP_PICK"
+									default_format = "#weak"
+								}
+
+								vbox = {
+									visible = "[And( SituationParticipantGroup.IsValid, Not( ObjectsEqual( SituationParticipantGroup.GetType.Self, Situation.GetParticipantGroupByCharacter( Situation.MakeScope.Var( 'iqta_caliphate_faith' ).Faith.GetReligiousHead.Self ).GetType.Self ) ) )]"
+									layoutpolicy_horizontal = expanding
+									spacing = 6
+
+									text_single = {
+										layoutpolicy_horizontal = expanding
+										text = "IQTA_CALIPHATE_WINDOW_GROUP_HEADER"
+									}
+
+									text_multi = {
+										layoutpolicy_horizontal = expanding
+										autoresize = yes
+										max_width = 480
+										text = "[SituationParticipantGroup.GetType.GetDescription]"
+										default_format = "#weak"
+									}
+
+									text_single = {
+										visible = "[IsDataModelEmpty( SituationParticipantGroup.GetCharacters )]"
+										layoutpolicy_horizontal = expanding
+										text = "IQTA_CALIPHATE_WINDOW_GROUP_EMPTY"
+										default_format = "#low"
+									}
+
+									fixedgridbox = {
+										visible = "[Not( IsDataModelEmpty( SituationParticipantGroup.GetCharacters ) )]"
+										datamodel = "[SituationParticipantGroup.GetCharacters]"
+										addcolumn = 62
+										addrow = 84
+										datamodel_wrap = 8
+										flipdirection = yes
+
+										item = {
+											portrait_head_small = {}
+										}
+									}
+								}
+							}
+						}
+						}
+					}
+				}
+				expand = {}
+			}
+		}
+	}
+
+}
+
+types IqtaCaliphateTypes
+{
+	# One effect line of the current state: icon and text
+	type hbox_iqta_caliphate_effect = hbox {
+		layoutpolicy_horizontal = expanding
+		margin = { 6 5 }
+		spacing = 8
+
+		# a faint band behind each effect, as the struggle window does
+		background = {
+			using = Background_Area_Dark
+			alpha = 0.5
+		}
+
+		icon = {
+			size = { 26 26 }
+			block "effect_icon" {}
+		}
+
+		text_multi = {
+			layoutpolicy_horizontal = expanding
+			autoresize = yes
+			max_width = 278
+			block "effect_text" {}
+		}
+	}
+}

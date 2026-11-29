@@ -1,0 +1,106 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_concubine_market_events.txt
+# IQTA MOD: Buy Concubines (common/decisions/iqta_buy_concubines_decision.txt)
+namespace = iqta_concubine_market
+
+# The market: the nearest non-Muslim land under a foreign ruler within diplomatic range
+iqta_concubine_market.0001 = {
+	type = character_event
+	title = iqta_buy_concubines_decision
+	desc = iqta_concubine_market.0001.desc
+	theme = realm
+	left_portrait = {
+		character = scope:iqta_cm_e1
+		animation = personality_content
+	}
+	right_portrait = {
+		character = scope:iqta_cm_g1
+		animation = personality_honorable
+	}
+	lower_left_portrait = scope:iqta_cm_o1
+	lower_center_portrait = scope:iqta_cm_o2
+	lower_right_portrait = scope:iqta_cm_o3
+
+	immediate = {
+		every_independent_ruler = {
+			limit = {
+				NOT = { this = root.top_liege }
+				in_diplomatic_range = root
+			}
+			every_realm_county = {
+				limit = { iqta_po_concubine_county_trigger = yes }
+				add_to_list = iqta_cm_counties
+			}
+		}
+		ordered_in_list = {
+			list = iqta_cm_counties
+			order_by = iqta_po_market_nearness_value
+			save_scope_as = iqta_cm_county
+		}
+		hidden_effect = {
+			iqta_cm_create_effect = { QUALITY = excellent }
+			scope:iqta_cm_new = { save_scope_as = iqta_cm_e1 }
+			iqta_cm_create_effect = { QUALITY = great }
+			scope:iqta_cm_new = { save_scope_as = iqta_cm_g1 }
+			iqta_cm_create_effect = { QUALITY = great }
+			iqta_cm_create_effect = { QUALITY = good }
+			scope:iqta_cm_new = { save_scope_as = iqta_cm_o1 }
+			iqta_cm_create_effect = { QUALITY = good }
+			scope:iqta_cm_new = { save_scope_as = iqta_cm_o2 }
+			iqta_cm_create_effect = { QUALITY = good }
+			scope:iqta_cm_new = { save_scope_as = iqta_cm_o3 }
+		}
+	}
+
+	option = { # one excellent
+		name = iqta_concubine_market.0001.a
+		iqta_cm_buy_effect = { QUALITY = excellent }
+		hidden_effect = {
+			iqta_cm_dismiss_effect = { QUALITY = great }
+			iqta_cm_dismiss_effect = { QUALITY = good }
+		}
+		ai_chance = {
+			base = 50
+			modifier = { # near his wish: the finest
+				add = 100
+				iqta_cm_ai_shortfall_value <= 1
+			}
+		}
+	}
+
+	option = { # two great
+		name = iqta_concubine_market.0001.b
+		iqta_cm_buy_effect = { QUALITY = great }
+		hidden_effect = {
+			iqta_cm_dismiss_effect = { QUALITY = excellent }
+			iqta_cm_dismiss_effect = { QUALITY = good }
+		}
+		ai_chance = {
+			base = 30
+		}
+	}
+
+	option = { # three good
+		name = iqta_concubine_market.0001.c
+		iqta_cm_buy_effect = { QUALITY = good }
+		hidden_effect = {
+			iqta_cm_dismiss_effect = { QUALITY = excellent }
+			iqta_cm_dismiss_effect = { QUALITY = great }
+		}
+		ai_chance = {
+			base = 20
+			modifier = { # far short of his wish: as many as he can
+				add = 150
+				iqta_cm_ai_shortfall_value >= 3
+			}
+			modifier = { # few sons: more chances of children
+				add = 50
+				NOT = {
+					any_child = {
+						count >= 2
+						is_male = yes
+					}
+				}
+			}
+		}
+	}
+}

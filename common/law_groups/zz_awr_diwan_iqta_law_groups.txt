@@ -1,0 +1,2 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/law_groups/iqta_law_groups.txt
+# IQTA MOD: moved to 00_iqta_law_groups.txt. Safe to delete.

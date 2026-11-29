@@ -1,0 +1,354 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/iqta_outsiders_effects.txt
+# IQTA MOD: Favor Purchased Outsiders (common/decisions/iqta_outsiders_decisions.txt, events/iqta_outsiders_events.txt)
+# Built after the vanilla Favor Skilled Outsiders (events/dlc/fp3/fp3_misc_decision_events.txt, fp3_misc_decisions.0031/0032).
+
+# The scandal, as vanilla (favour_skilled_outsiders_decision_apply_opinions_effect, same triggers and lines) at half the
+# weight: bought servants threaten the nobility less than minorities raised over them. scope:outsider_select = the batch leader.
+iqta_po_apply_opinions_effect = {
+	every_vassal = {
+		custom = favour_skilled_outsiders_decision.tt.upset_elites.courtly_non_heritage
+		limit = { favour_skilled_outsiders_decision_grab_courtlies_trigger = yes }
+		add_opinion = {
+			target = root
+			modifier = upset_elites_opinion
+			opinion = -20
+		}
+	}
+	every_councillor = {
+		custom = favour_skilled_outsiders_decision.tt.upset_elites.landless_councillor_non_heritage
+		limit = { favour_skilled_outsiders_decision_grab_landless_councillors_trigger = yes }
+		add_opinion = {
+			target = root
+			modifier = upset_elites_opinion
+			opinion = -15
+		}
+	}
+	every_vassal = {
+		custom = favour_skilled_outsiders_decision.tt.upset_elites.non_courtly_non_heritage
+		limit = { favour_skilled_outsiders_decision_non_courtlies_trigger = yes }
+		add_opinion = {
+			target = root
+			modifier = upset_elites_opinion
+			opinion = -10
+		}
+	}
+}
+
+# Root = the buyer. One servant of the chosen kind for batch BATCH (a or b), from scope:iqta_po_batch_$BATCH$_county.
+iqta_po_create_char_effect = {
+	if = {
+		limit = { scope:iqta_po_aghawat ?= yes } # Eunuchs of the household, raised in the faith
+		create_character = {
+			location = scope:iqta_po_batch_$BATCH$_county.title_province
+			culture = scope:iqta_po_batch_$BATCH$_county.culture
+			faith = root.faith
+			gender_female_chance = 0
+			dynasty = none
+			age = { 20 35 }
+			intrigue = { 6 12 }
+			stewardship = { 6 12 }
+			random_traits_list = {
+				count = 1
+				education_intrigue_1 = {}
+				education_intrigue_2 = {}
+				education_stewardship_1 = {}
+				education_stewardship_2 = {}
+			}
+			random_traits = yes
+			save_scope_as = iqta_po_new_char
+		}
+	}
+	else_if = {
+		limit = { scope:iqta_po_saqaliba ?= yes } # officials and guards, raised in the faith; some made eunuchs
+		create_character = {
+			location = scope:iqta_po_batch_$BATCH$_county.title_province
+			culture = scope:iqta_po_batch_$BATCH$_county.culture
+			faith = root.faith
+			gender_female_chance = 0
+			dynasty = none
+			age = { 18 30 }
+			stewardship = { 6 12 }
+			prowess = { 8 14 }
+			random_traits_list = {
+				count = 1
+				education_stewardship_1 = {}
+				education_stewardship_2 = {}
+			}
+			random_traits = yes
+			save_scope_as = iqta_po_new_char
+		}
+		scope:iqta_po_new_char = {
+			random = {
+				chance = 30
+				add_trait = eunuch_1
+			}
+		}
+	}
+	else = { # Mamluk Warriors: boys raised to the saddle and the bow, in the faith
+		create_character = {
+			location = scope:iqta_po_batch_$BATCH$_county.title_province
+			culture = scope:iqta_po_batch_$BATCH$_county.culture
+			faith = root.faith
+			gender_female_chance = 0
+			dynasty = none
+			age = { 16 22 }
+			martial = { 6 12 }
+			prowess = { 10 16 }
+			random_traits_list = {
+				count = 1
+				education_martial_1 = {}
+				education_martial_2 = {}
+			}
+			random_traits = yes
+			save_scope_as = iqta_po_new_char
+		}
+	}
+	scope:iqta_po_new_char = {
+		add_to_list = iqta_po_batch_$BATCH$_list
+		if = { # IQTA MOD: schooled in his court's language
+			limit = { NOT = { knows_language_of_culture = root.culture } }
+			learn_language_of_culture = root.culture
+		}
+		# The marks of their trade, given after creation (not through create_character)
+		if = {
+			limit = { scope:iqta_po_aghawat ?= yes }
+			add_trait = eunuch_1
+		}
+		else_if = {
+			limit = { scope:iqta_po_mamluk ?= yes }
+			add_trait = iqta_mamluk
+			if = {
+				limit = { has_trait = iqta_mamluk }
+				debug_log = "IQTA Mamluk created"
+			}
+			else = {
+				debug_log = "IQTA Mamluk trait FAILED"
+			}
+		}
+	}
+}
+
+# Batch B is fewer but better, as vanilla: education two steps up, the two skills of the choice a little higher
+iqta_po_improve_batch_b_effect = {
+	every_in_list = {
+		list = iqta_po_batch_b_list
+		if = {
+			limit = { has_trait = education_intrigue_1 }
+			remove_trait = education_intrigue_1
+			add_trait = education_intrigue_3
+		}
+		else_if = {
+			limit = { has_trait = education_intrigue_2 }
+			remove_trait = education_intrigue_2
+			add_trait = education_intrigue_4
+		}
+		if = {
+			limit = { has_trait = education_stewardship_1 }
+			remove_trait = education_stewardship_1
+			add_trait = education_stewardship_3
+		}
+		else_if = {
+			limit = { has_trait = education_stewardship_2 }
+			remove_trait = education_stewardship_2
+			add_trait = education_stewardship_4
+		}
+		if = {
+			limit = { has_trait = education_martial_1 }
+			remove_trait = education_martial_1
+			add_trait = education_martial_3
+		}
+		else_if = {
+			limit = { has_trait = education_martial_2 }
+			remove_trait = education_martial_2
+			add_trait = education_martial_4
+		}
+		if = {
+			limit = { has_trait = education_learning_1 }
+			remove_trait = education_learning_1
+			add_trait = education_learning_3
+		}
+		else_if = {
+			limit = { has_trait = education_learning_2 }
+			remove_trait = education_learning_2
+			add_trait = education_learning_4
+		}
+		if = {
+			limit = { has_trait = education_diplomacy_1 }
+			remove_trait = education_diplomacy_1
+			add_trait = education_diplomacy_3
+		}
+		else_if = {
+			limit = { has_trait = education_diplomacy_2 }
+			remove_trait = education_diplomacy_2
+			add_trait = education_diplomacy_4
+		}
+		if = {
+			limit = { scope:iqta_po_aghawat ?= yes }
+			add_intrigue_skill = 3
+			add_stewardship_skill = 3
+		}
+		else_if = {
+			limit = { scope:iqta_po_saqaliba ?= yes }
+			add_stewardship_skill = 3
+			add_prowess_skill = 3
+		}
+		else = {
+			add_martial_skill = 3
+			add_prowess_skill = 3
+		}
+		force_character_skill_recalculation = yes
+	}
+}
+
+# The batch taken: grateful, and bound to the master who bought them (as vanilla fp3_misc_decisions_0031_apply_opinion_to_batch_effect)
+iqta_po_apply_batch_effect = {
+	every_in_list = {
+		list = iqta_po_batch_$BATCH$_list
+		custom = fp3_misc_decisions.0031.tt.all_outsiders
+		add_opinion = {
+			target = root
+			modifier = grateful_opinion
+			opinion = 80
+		}
+		if = { # a Mamluk's master is the one who bought him (the coup weighs it)
+			limit = { has_trait = iqta_mamluk }
+			set_variable = {
+				name = iqta_mamluk_master
+				value = root
+			}
+			set_variable = { # three years at court before he asks for land (iqta_mamluk.0020)
+				name = iqta_mamluk_waiting
+				years = 3
+			}
+		}
+		custom_tooltip = {
+			text = fp3_misc_decisions.0031.tt.all_outsiders.you_gain_hook
+			root = {
+				add_hook = {
+					type = loyalty_hook
+					target = prev
+				}
+			}
+		}
+	}
+}
+
+# The batch left behind goes back to the market
+iqta_po_dismiss_batch_effect = {
+	every_in_list = {
+		list = iqta_po_batch_$BATCH$_list
+		silent_disappearance_effect = yes
+	}
+}
+
+# Root = the buyer; scope:outsider_select = the Mamluk, scope:iqta_po_weak_governor = the governor he replaces.
+# The governor is removed as by vanilla Retire Governor (governor_removal_interaction): his and his house's resentment,
+# a rivalry for a powerful family. The Mamluk takes his governorship and its lands, with the same Frontier or Military
+# administration.
+iqta_po_install_mamluk_governor_effect = {
+	scope:iqta_po_weak_governor = {
+		if = {
+			limit = { vassal_contract_has_flag = admin_theme_frontier }
+			save_scope_value_as = { name = iqta_po_was_frontier value = yes }
+		}
+		if = {
+			limit = {
+				house ?= {
+					OR = {
+						is_powerful_family = yes
+						is_dominant_family = yes
+					}
+				}
+				can_set_relation_rival_trigger = { CHARACTER = root }
+			}
+			progress_towards_rival_effect = {
+				REASON = rival_deposed_governor
+				CHARACTER = root
+				OPINION = 0
+			}
+		}
+		add_opinion = {
+			target = root
+			modifier = demanded_my_resignation_opinion
+		}
+		custom_tooltip = demanded_my_resignation_house_tt
+		hidden_effect = {
+			house ?= {
+				if = {
+					limit = { this != root.house }
+					every_house_member = {
+						limit = {
+							is_ai = yes
+							this != scope:iqta_po_weak_governor
+						}
+						if = {
+							limit = {
+								house = {
+									OR = {
+										is_powerful_family = yes
+										is_dominant_family = yes
+									}
+								}
+							}
+							add_opinion = {
+								target = root
+								modifier = demanded_my_house_members_resignation_opinion
+								opinion = -20
+							}
+						}
+						else = {
+							add_opinion = {
+								target = root
+								modifier = demanded_my_house_members_resignation_opinion
+								opinion = -15
+							}
+						}
+					}
+				}
+			}
+		}
+		every_held_title = {
+			limit = {
+				is_landless_type_title = no
+				is_noble_family_title = no
+				tier >= tier_county # a capital barony goes with its county
+			}
+			add_to_list = iqta_po_governor_titles
+		}
+	}
+	create_title_and_vassal_change = {
+		type = appointment
+		save_scope_as = iqta_po_change
+		add_claim_on_loss = no
+	}
+	every_in_list = {
+		list = iqta_po_governor_titles
+		change_title_holder_include_vassals = {
+			holder = scope:outsider_select
+			change = scope:iqta_po_change
+		}
+	}
+	resolve_title_and_vassal_change = scope:iqta_po_change
+	scope:outsider_select = {
+		if = {
+			limit = {
+				scope:iqta_po_was_frontier ?= yes
+				any_sub_realm_county = { # still a frontier (as the Frontier administration's is_valid)
+					any_neighboring_county = {
+						holder = { top_liege != root.top_liege }
+					}
+				}
+			}
+			vassal_contract_set_obligation_level = {
+				type = iqta_provinces
+				level = iqta_province_thughur
+			}
+		}
+		else = {
+			vassal_contract_set_obligation_level = {
+				type = iqta_provinces
+				level = iqta_province_jund
+			}
+		}
+	}
+}

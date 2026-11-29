@@ -1,0 +1,380 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/iqta_council_effects.txt
+# IQTA MOD: Notables of the Diwan. The vanilla Powerful Vassals are 5 at empire rank and cannot be raised for one
+# government only, so an empire-level Diwan ruler (iqta_diwan_council_trigger) also has Notables: the next strongest
+# vassals after the Powerful Vassals, one for each Diwan seat beyond the vanilla five (iqta_notable_count_value). Like a
+# Powerful Vassal, a Notable wants a seat on the council: -40 opinion of his liege while he has none (government
+# opinion_of_liege, common/governments/iqta_government_types.txt). Marked with variable iqta_diwan_notable (= his liege)
+# and modifier iqta_diwan_notable_modifier; the liege is told when a vassal becomes a Notable.
+# Updated quarterly (iqta_diwan_notables, quarterly_playable_pulse). Root = the ruler.
+iqta_diwan_notables_update_effect = {
+	save_scope_as = iqta_notable_liege
+	# the sitting Notables are cleared (and remembered for a day, for the rubber banding and the message)
+	every_vassal = {
+		limit = { has_variable = iqta_diwan_notable }
+		add_character_flag = { flag = iqta_notable_prev days = 1 }
+		iqta_diwan_notable_clear_effect = yes
+	}
+	if = {
+		limit = { iqta_diwan_council_trigger = yes }
+		ordered_vassal = {
+			limit = {
+				is_landed = yes
+				is_powerful_vassal = no
+			}
+			order_by = iqta_notable_rank_value
+			max = scope:iqta_notable_liege.iqta_notable_count_value
+			check_range_bounds = no
+			set_variable = { name = iqta_diwan_notable value = scope:iqta_notable_liege }
+			add_character_modifier = iqta_diwan_notable_modifier
+			if = {
+				limit = {
+					NOT = { has_character_flag = iqta_notable_prev }
+					scope:iqta_notable_liege = { is_ai = no }
+				}
+				save_scope_as = iqta_new_notable
+				scope:iqta_notable_liege = {
+					send_interface_message = {
+						type = iqta_msg_notable
+						title = iqta_new_notable_msg
+						desc = iqta_new_notable_msg_desc
+						left_icon = scope:iqta_new_notable
+					}
+				}
+			}
+		}
+	}
+}
+
+iqta_diwan_notable_clear_effect = {
+	remove_variable = iqta_diwan_notable
+	remove_character_modifier = iqta_diwan_notable_modifier
+}
+
+# The Diwan council seats (Qadi al-Qudat, Diwan al-Zimam, Diwan al-Khassa, Sahib al-Shurta). Run when Diwan Authority
+# changes (iqta_diwan_court_positions_check_effect: remembers them once the council exists) and when the ruler loses a
+# title or his government (iqta_dc_seats_lost_check). When the ruler is no longer an empire-level Diwan ruler, the seats
+# are dissolved: the player is told, and their holders lose their posts (told too) without the penalties of a dismissal.
+# Root = the ruler.
+iqta_dc_seats_check_effect = {
+	iqta_dc_seat_check_effect = { SEAT = iqta_qadi TRIGGER = iqta_diwan_council_trigger NAME = qadi }
+	iqta_dc_seat_check_effect = { SEAT = iqta_mushrif TRIGGER = iqta_diwan_council_trigger NAME = zimam }
+	iqta_dc_seat_check_effect = { SEAT = iqta_khassa TRIGGER = iqta_diwan_council_trigger NAME = khassa }
+	iqta_dc_seat_check_effect = { SEAT = iqta_shurta TRIGGER = iqta_diwan_council_trigger NAME = shurta }
+}
+
+iqta_dc_seat_check_effect = {
+	if = {
+		limit = { $TRIGGER$ = yes }
+		set_variable = iqta_dc_open_$NAME$
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_variable = iqta_dc_open_$NAME$
+				exists = cp:$SEAT$
+			}
+		}
+		remove_variable = iqta_dc_open_$NAME$
+		if = {
+			limit = { is_ai = no }
+			send_interface_message = {
+				type = iqta_msg_court_position_lost
+				title = iqta_dc_dissolved_$NAME$_msg
+				desc = iqta_dc_dissolved_$NAME$_msg_desc
+				left_icon = root
+			}
+		}
+		if = {
+			limit = { exists = cp:$SEAT$ }
+			cp:$SEAT$ = { save_scope_as = iqta_dc_lost_holder }
+			if = {
+				limit = { is_ai = no }
+				send_interface_message = {
+					type = iqta_msg_court_position_lost
+					title = iqta_dc_lost_post_msg
+					desc = iqta_dc_lost_post_$NAME$_msg_desc
+					left_icon = scope:iqta_dc_lost_holder
+				}
+			}
+			always_fire_councillor_skip_effects = scope:iqta_dc_lost_holder
+		}
+	}
+}
+
+#############################################################
+# GRAND VIZIER (common/council_tasks/iqta_dawawin_tasks.txt)
+#############################################################
+# Root = the Grand Vizier, scope:target_character = the official, scope:notification_character = his liege.
+# As the vanilla Court Tutor's Improve Others (court_tutor_improve_others_skill_effect): the liege is told, and the
+# official gains 1 in the skill.
+iqta_gv_improve_skill_effect = {
+	scope:notification_character = {
+		send_interface_toast = {
+			type = event_royal_court_good_with_text
+			title = iqta_gv_improved_title
+			desc = iqta_gv_improved_desc
+			left_icon = root
+			right_icon = scope:target_character
+
+			scope:target_character = { add_$SKILL$_skill = 1 }
+		}
+	}
+}
+
+# Any skill of the official below the Grand Vizier's (governors and tax collectors: every skill counts for them)
+iqta_gv_improve_any_skill_effect = {
+	random_list = {
+		1 = {
+			trigger = { scope:target_character.diplomacy < root.diplomacy }
+			iqta_gv_improve_skill_effect = { SKILL = diplomacy }
+		}
+		1 = {
+			trigger = { scope:target_character.martial < root.martial }
+			iqta_gv_improve_skill_effect = { SKILL = martial }
+		}
+		1 = {
+			trigger = { scope:target_character.stewardship < root.stewardship }
+			iqta_gv_improve_skill_effect = { SKILL = stewardship }
+		}
+		1 = {
+			trigger = { scope:target_character.intrigue < root.intrigue }
+			iqta_gv_improve_skill_effect = { SKILL = intrigue }
+		}
+		1 = {
+			trigger = { scope:target_character.learning < root.learning }
+			iqta_gv_improve_skill_effect = { SKILL = learning }
+		}
+	}
+}
+
+# The skill of the official's seat (Supervise the Council)
+iqta_gv_improve_seat_skill_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:target_character.diplomacy < root.diplomacy
+				scope:target_character = {
+					OR = {
+						has_council_position = councillor_chancellor
+						has_council_position = iqta_mushrif
+					}
+				}
+			}
+			iqta_gv_improve_skill_effect = { SKILL = diplomacy }
+		}
+		1 = {
+			trigger = {
+				scope:target_character.martial < root.martial
+				scope:target_character = {
+					OR = {
+						has_council_position = councillor_marshal
+						has_council_position = iqta_shurta
+					}
+				}
+			}
+			iqta_gv_improve_skill_effect = { SKILL = martial }
+		}
+		1 = {
+			trigger = {
+				scope:target_character.stewardship < root.stewardship
+				scope:target_character = {
+					OR = {
+						has_council_position = councillor_steward
+						has_council_position = iqta_khassa
+					}
+				}
+			}
+			iqta_gv_improve_skill_effect = { SKILL = stewardship }
+		}
+		1 = {
+			trigger = {
+				scope:target_character.intrigue < root.intrigue
+				scope:target_character = {
+					OR = {
+						has_council_position = councillor_spymaster
+					}
+				}
+			}
+			iqta_gv_improve_skill_effect = { SKILL = intrigue }
+		}
+		1 = {
+			trigger = {
+				scope:target_character.learning < root.learning
+				scope:target_character = {
+					OR = {
+						has_council_position = councillor_court_chaplain
+						has_council_position = iqta_qadi
+					}
+				}
+			}
+			iqta_gv_improve_skill_effect = { SKILL = learning }
+		}
+	}
+}
+
+# The skill of the official's court position (Supervise Court Positions; the vanilla Court Tutor's lists)
+iqta_gv_improve_court_skill_effect = {
+	random_list = {
+		1 = {
+			trigger = {
+				scope:target_character.martial < root.martial
+				scope:target_character = {
+					OR = {
+						has_court_position = akolouthos_court_position
+						has_court_position = garuda_court_position
+						has_court_position = master_of_horse_court_position
+						has_court_position = boyan_court_position
+						has_court_position = siege_engineer_court_position
+						has_court_position = cherbi_court_position
+						has_court_position = keeper_of_the_horses_court_position
+					}
+				}
+			}
+			iqta_gv_improve_skill_effect = { SKILL = martial }
+		}
+		1 = {
+			trigger = {
+				scope:target_character.diplomacy < root.diplomacy
+				scope:target_character = {
+					OR = {
+						has_court_position = cultural_emissary_court_position
+						has_court_position = lady_in_waiting_court_position
+						has_court_position = cupbearer_court_position
+						has_court_position = chief_eunuch_court_position
+						has_court_position = court_jester_court_position
+						has_court_position = court_poet_court_position
+						has_court_position = court_musician_court_position
+						has_court_position = chronicler_court_position
+						has_court_position = grand_preceptor_court_position
+						has_court_position = grand_guardian_court_position
+						has_court_position = grand_mentor_court_position
+						has_court_position = fire_dragon_engineer_court_position
+						has_court_position = keeper_of_the_harem_court_position
+						has_court_position = yeke_jarquchi_court_position
+						has_court_position = foreign_emissary_court_position
+					}
+				}
+			}
+			iqta_gv_improve_skill_effect = { SKILL = diplomacy }
+		}
+		1 = {
+			trigger = {
+				scope:target_character.stewardship < root.stewardship
+				scope:target_character = {
+					OR = {
+						has_court_position = bookmaker_court_position
+						has_court_position = keeper_of_swans_court_position
+						has_court_position = court_gardener_court_position
+						has_court_position = travel_leader_court_position
+						has_court_position = royal_architect_court_position
+						has_court_position = seneschal_court_position
+						has_court_position = yurtchi_court_position
+					}
+				}
+			}
+			iqta_gv_improve_skill_effect = { SKILL = stewardship }
+		}
+		1 = {
+			trigger = {
+				scope:target_character.learning < root.learning
+				scope:target_character = {
+					OR = {
+						has_court_position = court_physician_court_position
+						has_court_position = chief_qadi_court_position
+						has_court_position = antiquarian_court_position
+						has_court_position = wet_nurse_court_position
+						has_court_position = high_almoner_court_position
+						has_court_position = court_artificer_court_position
+						has_court_position = cave_hermit_court_position
+						has_court_position = court_brewmaster_court_position
+						has_court_position = court_astrologer_court_position
+					}
+				}
+			}
+			iqta_gv_improve_skill_effect = { SKILL = learning }
+		}
+	}
+}
+
+# Root = a councillor of the liege of the Grand Vizier: +2 to the skill of his seat while supervised (refreshed monthly)
+iqta_gv_councillor_supervised_effect = {
+	if = {
+		limit = { has_character_modifier = iqta_gv_supervised_diplomacy }
+		remove_character_modifier = iqta_gv_supervised_diplomacy
+	}
+	if = {
+		limit = { has_character_modifier = iqta_gv_supervised_martial }
+		remove_character_modifier = iqta_gv_supervised_martial
+	}
+	if = {
+		limit = { has_character_modifier = iqta_gv_supervised_stewardship }
+		remove_character_modifier = iqta_gv_supervised_stewardship
+	}
+	if = {
+		limit = { has_character_modifier = iqta_gv_supervised_intrigue }
+		remove_character_modifier = iqta_gv_supervised_intrigue
+	}
+	if = {
+		limit = { has_character_modifier = iqta_gv_supervised_learning }
+		remove_character_modifier = iqta_gv_supervised_learning
+	}
+	if = {
+		limit = {
+			OR = {
+				has_council_position = councillor_chancellor
+				has_council_position = iqta_mushrif
+			}
+		}
+		add_character_modifier = {
+			modifier = iqta_gv_supervised_diplomacy
+			days = 60
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_council_position = councillor_marshal
+				has_council_position = iqta_shurta
+			}
+		}
+		add_character_modifier = {
+			modifier = iqta_gv_supervised_martial
+			days = 60
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_council_position = councillor_steward
+				has_council_position = iqta_khassa
+			}
+		}
+		add_character_modifier = {
+			modifier = iqta_gv_supervised_stewardship
+			days = 60
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_council_position = councillor_spymaster
+			}
+		}
+		add_character_modifier = {
+			modifier = iqta_gv_supervised_intrigue
+			days = 60
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_council_position = councillor_court_chaplain
+				has_council_position = iqta_qadi
+			}
+		}
+		add_character_modifier = {
+			modifier = iqta_gv_supervised_learning
+			days = 60
+		}
+	}
+}

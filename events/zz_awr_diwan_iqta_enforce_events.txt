@@ -1,0 +1,424 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_enforce_events.txt
+# IQTA MOD: Enforce the Diwan. A player's Clan house is asked to stand with a house that refused the diwan
+# (after char_interaction.0232, the call of a vassal who refused imprisonment). Sent by iqta_enforce_rally_clans_effect.
+namespace = iqta_enforce
+
+iqta_enforce.0001 = {
+	type = letter_event
+	opening = {
+		desc = call_ally.0100.opening
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { # an arrest, revocation or retraction refused
+				trigger = {
+					scope:recipient = {
+						any_character_war = {
+							using_cb = refused_liege_demand_war
+							casus_belli = {
+								primary_attacker = scope:recipient
+								primary_defender = scope:actor
+							}
+						}
+					}
+				}
+				desc = iqta_enforce.0001.desc_defiance
+			}
+			desc = iqta_enforce.0001.desc
+		}
+	}
+	sender = {
+		character = scope:recipient
+		animation = anger
+	}
+
+	trigger = {
+		NOT = { this = scope:recipient }
+		is_imprisoned = no
+		iqta_enforce_clan_eligible_trigger = { LIEGE = scope:actor REBEL = scope:recipient }
+	}
+
+	immediate = {
+		scope:actor = { save_scope_as = liege_temp }
+		scope:recipient = { save_scope_as = rebel_temp }
+	}
+
+	option = { # You will not stand alone!
+		name = iqta_enforce.0001.a
+		custom_tooltip = iqta_enforce.0001.a.tt
+		scope:liege_temp = {
+			every_character_war = {
+				limit = {
+					using_cb = iqta_demand_iqta_cb
+					casus_belli = {
+						primary_attacker = scope:liege_temp
+						primary_defender = scope:rebel_temp
+					}
+					root = { is_participant_in_war = prev }
+				}
+				remove_participant = root
+			}
+			every_character_war = { # an arrest or revocation refused: the house attacks
+				limit = {
+					using_cb = refused_liege_demand_war
+					casus_belli = {
+						primary_attacker = scope:rebel_temp
+						primary_defender = scope:liege_temp
+					}
+					root = { is_participant_in_war = prev }
+				}
+				remove_participant = root
+			}
+		}
+		iqta_enforce_join_war_effect = yes
+		ai_chance = { base = 50 }
+	}
+	option = { # You are the traitor!
+		name = iqta_enforce.0001.b
+		scope:recipient = {
+			add_opinion = {
+				target = root
+				modifier = sided_with_tyrant_opinion
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# IQTA MOD: the Clan house's answer to a Diwan ruler's Demand Administrative Government: a copy of vanilla
+# ep3_interactions_events.0005 (accept / ask a favour / ask gold / refuse), sent instead of it for a Diwan ruler and a
+# landed Clan house. Its Refuse option is vanilla (no war); asking a favour sends iqta_enforce.0003, whose Refuse is war.
+iqta_enforce.0002 = {
+	type = letter_event
+	opening = ep3_interactions_events.0005.opening
+	desc = {
+		desc = ep3_interactions_events.0005.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:hereditary = yes }
+				desc = ep3_interactions_events.0005.hereditary
+			}
+			desc = ep3_interactions_events.0005.fallback
+		}
+	}
+	sender = scope:actor
+	
+	trigger = {
+		exists = scope:demanded_administration
+		scope:recipient.primary_title = scope:demanded_administration
+		scope:recipient = { target_is_liege_or_above = scope:actor }
+	}
+
+	#Accept
+	option = {
+		name = ep3_interactions_events.0005.a
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = demand_admin_interaction_accept
+				left_icon = scope:recipient
+				change_to_administrative_interaction_effect = yes
+			}
+		}
+		stress_and_fulfillment_impact = {
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 0
+			demand_admin_acceptance_modifier = yes
+			modifier = { # We increase the value to compensate for the potentially high AI values in the other options
+				factor = 2
+				always = yes
+			}
+		}
+	}
+
+	#Favor
+	option = {
+		name = ep3_interactions_events.0005.b
+		trigger = {
+			NOT = {
+				has_hook_of_type = {
+					target = scope:actor
+					type = favor_hook
+				}
+			}
+			scope:hook = no
+		}
+		show_as_unavailable = { scope:hook = yes }
+		custom_description_no_bullet = {
+			text = if_actor_accepts_desc
+			object = scope:actor
+		}
+		show_as_tooltip = {
+			add_hook = {
+				target = scope:actor
+				type = favor_hook
+			}
+			change_to_administrative_interaction_effect = yes
+		}
+		scope:actor = {
+			trigger_event = {
+				id = iqta_enforce.0003 # IQTA MOD: the copy whose Refuse means war, as in Japan
+				days = 5
+			}
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = {
+					value = 50
+					# This goes double for your Powerful Vassals. A better contract is likely to be much more important than a short-term payout.
+					if = {
+						limit = { is_powerful_vassal_of = scope:actor }
+						add = 100
+					}
+				}
+				this.liege = scope:actor
+			}
+			modifier = {
+				has_trait = ambitious
+				add = 50
+			}
+		}
+	}
+
+	#Gold
+	option = {
+		name = ep3_interactions_events.0005.c
+		trigger = { scope:hook = no }
+		show_as_unavailable = { scope:hook = yes }
+		save_scope_value_as = {
+			name = gold
+			value = yes
+		}
+		custom_description_no_bullet = {
+			text = if_actor_accepts_desc
+			object = scope:actor
+		}
+		show_as_tooltip = {
+			change_to_administrative_interaction_effect = yes
+		}
+		scope:actor = {
+			trigger_event = {
+				id = ep3_interactions_events.0002
+				days = 5
+			}
+		}
+		ai_chance = {
+			base = 100
+			modifier = {
+				add = 50 # More likely to ask for gold if they're poor
+				scope:recipient.short_term_gold < medium_gold_value
+			}
+			modifier = {
+				add = { # Much more likely to ask for gold if involved in one of their own wars (they want to win).
+					value = 50
+					if = {
+						# Especially true if they're in debt!
+						limit = { gold < 0 }
+						add = 150
+					}
+				}
+				is_at_war = yes
+				any_character_war = { is_war_leader = scope:recipient }
+			}
+			modifier = {
+				has_trait = greedy
+				add = 50
+			}
+			modifier = {
+				ai_greed < high_negative_ai_value
+				add = -50
+			}
+		}
+	}
+
+	#Refuse
+	option = {
+		name = ep3_interactions_events.0005.d
+		trigger = { scope:hook = no }
+		show_as_unavailable = { scope:hook = yes }
+		scope:actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = demand_admin_interaction_refuse
+				left_icon = scope:recipient
+				custom_tooltip = demand_admin_interaction_vassal_refuses
+			}
+			if = {
+				limit = { is_ai = yes }
+				add_opinion = {
+					modifier = angry_opinion
+					target = scope:recipient
+					opinion = -15
+				}
+			}
+		}
+		ai_chance = {
+			base = 20
+			opinion_modifier = {
+				opinion_target = scope:actor
+				multiplier = -0.5
+			}
+			modifier = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 1
+				}
+				add = -15
+			}
+			modifier = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 2
+				}
+				add = -30
+			}
+			modifier = {
+				has_trait = stubborn
+				add = 25
+			}
+			modifier = {
+				has_trait = arrogant
+				add = 25
+			}
+			modifier = {
+				has_trait = ambitious
+				add = -25
+			}
+		}
+	}
+}
+
+# IQTA MOD: a copy of ep3_interactions_events.0001 (the ruler answers a Clan house that asked a favour for taking up the
+# Diwan, iqta_enforce.0002). As in Japan, refusing means war (Enforce the Diwan).
+iqta_enforce.0003 = {
+	type = letter_event
+	opening = ep3_interactions_events.0001.opening
+	desc = {
+		desc = ep3_interactions_events.0001.desc
+		desc = ep3_interactions_events.0001.favor
+	}
+	sender = scope:recipient
+
+	trigger = {
+		exists = scope:demanded_administration
+		scope:recipient.primary_title = scope:demanded_administration
+		scope:recipient = { target_is_liege_or_above = scope:actor }
+	}
+
+	#Accept
+	option = {
+		name = ep3_interactions_events.0001.a
+		scope:recipient = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = ep3_interactions_events.0001.accept_toast
+				left_icon = scope:actor
+				right_icon = scope:demanded_administration
+				add_hook = {
+					target = scope:actor
+					type = favor_hook
+				}
+				change_to_administrative_interaction_effect = yes
+			}
+		}
+		stress_and_fulfillment_impact = {
+			arrogant = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 75
+			opinion_modifier = {
+				opinion_target = scope:recipient
+				multiplier = 0.5
+			}
+		}
+	}
+
+	#Refuse
+	option = {
+		name = ep3_interactions_events.0001.b
+		scope:recipient = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = ep3_interactions_events.0001.refuse_toast
+				left_icon = scope:actor
+				right_icon = scope:demanded_administration
+				# IQTA MOD: as in Japan, refusing his price means war (Enforce the Diwan), and fellow Clan houses may stand with him
+				custom_tooltip = iqta_demand_iqta_cb_refuse_price_tt
+				custom_tooltip = iqta_demand_iqta_cb_rally_warning_tt
+				hidden_effect = {
+					if = { # not if they are already at war with each other
+						limit = { scope:actor = { NOT = { is_at_war_with = scope:recipient } } }
+						scope:actor = {
+							start_war = {
+								casus_belli = iqta_demand_iqta_cb
+								target = scope:recipient
+							}
+						}
+						iqta_enforce_rally_clans_effect = yes
+					}
+				}
+				# Opinion
+				if = {
+					limit = {
+						scope:actor = { is_ai = yes }
+					}
+					reverse_add_opinion = {
+						target = scope:actor
+						modifier = angry_opinion
+						opinion = -25
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 10
+		}
+	}
+
+	#Use a Hook to force it through
+	option = {
+		name = religious_interaction.2012.c
+		trigger = { has_strong_usable_hook = scope:recipient }
+		scope:recipient = {	
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = ep3_interactions_events.0001.force_toast
+				left_icon = scope:actor
+				right_icon = scope:demanded_administration
+				scope:actor = { use_hook = scope:recipient }
+				change_to_administrative_interaction_effect = yes
+			}
+		}
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_rationality = 1
+			}
+		}
+	}
+}
+
+# Hidden, a day after a Clan house refused a Diwan ruler's arrest, revocation or retraction and went to war
+# (iqta_clan_rebel_rally): the other Clan houses decide whether to stand with it, as for Enforce the Diwan.
+# Root = the ruler; scope:actor = the ruler, scope:recipient = the house.
+iqta_enforce.0010 = {
+	hidden = yes
+	trigger = {
+		scope:recipient = {
+			is_alive = yes
+			any_character_war = {
+				using_cb = refused_liege_demand_war
+				casus_belli = {
+					primary_attacker = scope:recipient
+					primary_defender = scope:actor
+				}
+			}
+		}
+	}
+	immediate = {
+		iqta_enforce_rally_clans_effect = yes
+	}
+}

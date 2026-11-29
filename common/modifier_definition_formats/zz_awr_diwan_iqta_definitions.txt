@@ -1,0 +1,13 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/modifier_definition_formats/iqta_definitions.txt
+# IQTA MOD: formatting for the Diwan government's generated modifiers (as clan_government_* in 00_government_definitions.txt)
+iqta_government_tax_contribution_mult = {
+	decimals = 0
+	prefix = MOD_GOLD_PREFIX
+	percent = yes
+}
+
+iqta_government_levy_contribution_mult = {
+	decimals = 0
+	prefix = MOD_SOLDIER_PREFIX
+	percent = yes
+}

@@ -1,0 +1,4655 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/customizable_localization/iqta_mamluk_title_names.txt
+# IQTA MOD: the name key of "Mamluk <name>" for a vanilla title (localization/english/iqta_mamluk_titles_l_english.yml).
+# Scope: the title. Used once by set_title_name_dynamic (iqta_mamluk_title_naming_effect), which keeps the resulting
+# key as the title's name, so the name and its adjective survive saving and loading.
+IqtaMamlukTitleKey = {
+	type = landed_title
+	text = {
+		trigger = { this = title:h_roman_empire }
+		localization_key = iqta_mamluk_k_h_roman_empire
+	}
+	text = {
+		trigger = { this = title:h_eastern_roman_empire }
+		localization_key = iqta_mamluk_k_h_eastern_roman_empire
+	}
+	text = {
+		trigger = { this = title:h_dar_al_islam }
+		localization_key = iqta_mamluk_k_h_dar_al_islam
+	}
+	text = {
+		trigger = { this = title:h_india }
+		localization_key = iqta_mamluk_k_h_india
+	}
+	text = {
+		trigger = { this = title:k_papal_state }
+		localization_key = iqta_mamluk_k_k_papal_state
+	}
+	text = {
+		trigger = { this = title:k_orthodox }
+		localization_key = iqta_mamluk_k_k_orthodox
+	}
+	text = {
+		trigger = { this = title:k_fashion }
+		localization_key = iqta_mamluk_k_k_fashion
+	}
+	text = {
+		trigger = { this = title:d_iconoclast }
+		localization_key = iqta_mamluk_k_d_iconoclast
+	}
+	text = {
+		trigger = { this = title:d_patriarchate_in_the_east }
+		localization_key = iqta_mamluk_k_d_patriarchate_in_the_east
+	}
+	text = {
+		trigger = { this = title:d_coptic_papacy }
+		localization_key = iqta_mamluk_k_d_coptic_papacy
+	}
+	text = {
+		trigger = { this = title:d_apostolic_church }
+		localization_key = iqta_mamluk_k_d_apostolic_church
+	}
+	text = {
+		trigger = { this = title:d_conversos }
+		localization_key = iqta_mamluk_k_d_conversos
+	}
+	text = {
+		trigger = { this = title:d_manichean }
+		localization_key = iqta_mamluk_k_d_manichean
+	}
+	text = {
+		trigger = { this = title:k_danelaw }
+		localization_key = iqta_mamluk_k_k_danelaw
+	}
+	text = {
+		trigger = { this = title:k_daneland }
+		localization_key = iqta_mamluk_k_k_daneland
+	}
+	text = {
+		trigger = { this = title:k_mediterranean_sea }
+		localization_key = iqta_mamluk_k_k_mediterranean_sea
+	}
+	text = {
+		trigger = { this = title:d_sunni }
+		localization_key = iqta_mamluk_k_d_sunni
+	}
+	text = {
+		trigger = { this = title:d_shiite }
+		localization_key = iqta_mamluk_k_d_shiite
+	}
+	text = {
+		trigger = { this = title:d_imami }
+		localization_key = iqta_mamluk_k_d_imami
+	}
+	text = {
+		trigger = { this = title:d_ismaili }
+		localization_key = iqta_mamluk_k_d_ismaili
+	}
+	text = {
+		trigger = { this = title:d_nizari }
+		localization_key = iqta_mamluk_k_d_nizari
+	}
+	text = {
+		trigger = { this = title:d_zayidi }
+		localization_key = iqta_mamluk_k_d_zayidi
+	}
+	text = {
+		trigger = { this = title:d_masmudi }
+		localization_key = iqta_mamluk_k_d_masmudi
+	}
+	text = {
+		trigger = { this = title:d_muwalladi }
+		localization_key = iqta_mamluk_k_d_muwalladi
+	}
+	text = {
+		trigger = { this = title:d_ghulat }
+		localization_key = iqta_mamluk_k_d_ghulat
+	}
+	text = {
+		trigger = { this = title:e_golden_horde }
+		localization_key = iqta_mamluk_k_e_golden_horde
+	}
+	text = {
+		trigger = { this = title:e_ilkhanate }
+		localization_key = iqta_mamluk_k_e_ilkhanate
+	}
+	text = {
+		trigger = { this = title:e_chagatai }
+		localization_key = iqta_mamluk_k_e_chagatai
+	}
+	text = {
+		trigger = { this = title:e_red_horde }
+		localization_key = iqta_mamluk_k_e_red_horde
+	}
+	text = {
+		trigger = { this = title:e_white_horde }
+		localization_key = iqta_mamluk_k_e_white_horde
+	}
+	text = {
+		trigger = { this = title:e_aarlud_khanate }
+		localization_key = iqta_mamluk_k_e_aarlud_khanate
+	}
+	text = {
+		trigger = { this = title:e_togskol_khanate }
+		localization_key = iqta_mamluk_k_e_togskol_khanate
+	}
+	text = {
+		trigger = { this = title:e_baruun_khanate }
+		localization_key = iqta_mamluk_k_e_baruun_khanate
+	}
+	text = {
+		trigger = { this = title:e_great_yuan }
+		localization_key = iqta_mamluk_k_e_great_yuan
+	}
+	text = {
+		trigger = { this = title:e_blue_horde }
+		localization_key = iqta_mamluk_k_e_blue_horde
+	}
+	text = {
+		trigger = { this = title:e_omnod_dalai_khanate }
+		localization_key = iqta_mamluk_k_e_omnod_dalai_khanate
+	}
+	text = {
+		trigger = { this = title:e_uyghur_khanate }
+		localization_key = iqta_mamluk_k_e_uyghur_khanate
+	}
+	text = {
+		trigger = { this = title:e_kirghiz_khanate }
+		localization_key = iqta_mamluk_k_e_kirghiz_khanate
+	}
+	text = {
+		trigger = { this = title:e_mongol_empire }
+		localization_key = iqta_mamluk_k_e_mongol_empire
+	}
+	text = {
+		trigger = { this = title:e_great_liao }
+		localization_key = iqta_mamluk_k_e_great_liao
+	}
+	text = {
+		trigger = { this = title:e_kara_khitai }
+		localization_key = iqta_mamluk_k_e_kara_khitai
+	}
+	text = {
+		trigger = { this = title:e_jin }
+		localization_key = iqta_mamluk_k_e_jin
+	}
+	text = {
+		trigger = { this = title:e_timurids }
+		localization_key = iqta_mamluk_k_e_timurids
+	}
+	text = {
+		trigger = { this = title:k_bosporan_kingdom }
+		localization_key = iqta_mamluk_k_k_bosporan_kingdom
+	}
+	text = {
+		trigger = { this = title:k_naiman }
+		localization_key = iqta_mamluk_k_k_naiman
+	}
+	text = {
+		trigger = { this = title:d_karaism }
+		localization_key = iqta_mamluk_k_d_karaism
+	}
+	text = {
+		trigger = { this = title:d_haymanot }
+		localization_key = iqta_mamluk_k_d_haymanot
+	}
+	text = {
+		trigger = { this = title:d_malabarism }
+		localization_key = iqta_mamluk_k_d_malabarism
+	}
+	text = {
+		trigger = { this = title:d_samaritan }
+		localization_key = iqta_mamluk_k_d_samaritan
+	}
+	text = {
+		trigger = { this = title:d_kabarism }
+		localization_key = iqta_mamluk_k_d_kabarism
+	}
+	text = {
+		trigger = { this = title:d_mazdayasna }
+		localization_key = iqta_mamluk_k_d_mazdayasna
+	}
+	text = {
+		trigger = { this = title:d_zurvanism }
+		localization_key = iqta_mamluk_k_d_zurvanism
+	}
+	text = {
+		trigger = { this = title:d_gayomarthianism }
+		localization_key = iqta_mamluk_k_d_gayomarthianism
+	}
+	text = {
+		trigger = { this = title:d_khurmazta }
+		localization_key = iqta_mamluk_k_d_khurmazta
+	}
+	text = {
+		trigger = { this = title:d_mazdakism }
+		localization_key = iqta_mamluk_k_d_mazdakism
+	}
+	text = {
+		trigger = { this = title:d_khurramism }
+		localization_key = iqta_mamluk_k_d_khurramism
+	}
+	text = {
+		trigger = { this = title:d_urartuism }
+		localization_key = iqta_mamluk_k_d_urartuism
+	}
+	text = {
+		trigger = { this = title:k_sakya_trizin }
+		localization_key = iqta_mamluk_k_k_sakya_trizin
+	}
+	text = {
+		trigger = { this = title:k_guiyi }
+		localization_key = iqta_mamluk_k_k_guiyi
+	}
+	text = {
+		trigger = { this = title:k_switzerland }
+		localization_key = iqta_mamluk_k_k_switzerland
+	}
+	text = {
+		trigger = { this = title:k_austria }
+		localization_key = iqta_mamluk_k_k_austria
+	}
+	text = {
+		trigger = { this = title:k_carantania }
+		localization_key = iqta_mamluk_k_k_carantania
+	}
+	text = {
+		trigger = { this = title:k_visigoths }
+		localization_key = iqta_mamluk_k_k_visigoths
+	}
+	text = {
+		trigger = { this = title:e_outremer }
+		localization_key = iqta_mamluk_k_e_outremer
+	}
+	text = {
+		trigger = { this = title:k_toledo }
+		localization_key = iqta_mamluk_k_k_toledo
+	}
+	text = {
+		trigger = { this = title:d_knights_templar }
+		localization_key = iqta_mamluk_k_d_knights_templar
+	}
+	text = {
+		trigger = { this = title:d_teutonic_order }
+		localization_key = iqta_mamluk_k_d_teutonic_order
+	}
+	text = {
+		trigger = { this = title:d_knights_hospitaller }
+		localization_key = iqta_mamluk_k_d_knights_hospitaller
+	}
+	text = {
+		trigger = { this = title:d_knights_of_st_lazarus }
+		localization_key = iqta_mamluk_k_d_knights_of_st_lazarus
+	}
+	text = {
+		trigger = { this = title:d_sword_brethren }
+		localization_key = iqta_mamluk_k_d_sword_brethren
+	}
+	text = {
+		trigger = { this = title:d_knights_of_the_tau }
+		localization_key = iqta_mamluk_k_d_knights_of_the_tau
+	}
+	text = {
+		trigger = { this = title:d_knights_of_the_holy_sepulchre }
+		localization_key = iqta_mamluk_k_d_knights_of_the_holy_sepulchre
+	}
+	text = {
+		trigger = { this = title:d_hashshashin }
+		localization_key = iqta_mamluk_k_d_hashshashin
+	}
+	text = {
+		trigger = { this = title:d_bektashi }
+		localization_key = iqta_mamluk_k_d_bektashi
+	}
+	text = {
+		trigger = { this = title:d_haruriyyah }
+		localization_key = iqta_mamluk_k_d_haruriyyah
+	}
+	text = {
+		trigger = { this = title:d_jomsvikings }
+		localization_key = iqta_mamluk_k_d_jomsvikings
+	}
+	text = {
+		trigger = { this = title:d_immortals }
+		localization_key = iqta_mamluk_k_d_immortals
+	}
+	text = {
+		trigger = { this = title:d_zealots }
+		localization_key = iqta_mamluk_k_d_zealots
+	}
+	text = {
+		trigger = { this = title:d_holy_sepulchre }
+		localization_key = iqta_mamluk_k_d_holy_sepulchre
+	}
+	text = {
+		trigger = { this = title:d_knights_of_the_first_patriarchate }
+		localization_key = iqta_mamluk_k_d_knights_of_the_first_patriarchate
+	}
+	text = {
+		trigger = { this = title:d_order_of_the_holy_virgin }
+		localization_key = iqta_mamluk_k_d_order_of_the_holy_virgin
+	}
+	text = {
+		trigger = { this = title:d_saint_anthony }
+		localization_key = iqta_mamluk_k_d_saint_anthony
+	}
+	text = {
+		trigger = { this = title:d_saint_addai }
+		localization_key = iqta_mamluk_k_d_saint_addai
+	}
+	text = {
+		trigger = { this = title:d_saint_patrick }
+		localization_key = iqta_mamluk_k_d_saint_patrick
+	}
+	text = {
+		trigger = { this = title:d_sky_lords }
+		localization_key = iqta_mamluk_k_d_sky_lords
+	}
+	text = {
+		trigger = { this = title:d_spirit_guardians }
+		localization_key = iqta_mamluk_k_d_spirit_guardians
+	}
+	text = {
+		trigger = { this = title:d_warriors_perun }
+		localization_key = iqta_mamluk_k_d_warriors_perun
+	}
+	text = {
+		trigger = { this = title:d_chosen_perkunas }
+		localization_key = iqta_mamluk_k_d_chosen_perkunas
+	}
+	text = {
+		trigger = { this = title:d_sons_kaleva }
+		localization_key = iqta_mamluk_k_d_sons_kaleva
+	}
+	text = {
+		trigger = { this = title:d_huitzilopochtli }
+		localization_key = iqta_mamluk_k_d_huitzilopochtli
+	}
+	text = {
+		trigger = { this = title:d_knights_santiago }
+		localization_key = iqta_mamluk_k_d_knights_santiago
+	}
+	text = {
+		trigger = { this = title:d_knights_alcantara }
+		localization_key = iqta_mamluk_k_d_knights_alcantara
+	}
+	text = {
+		trigger = { this = title:d_knights_calatrava }
+		localization_key = iqta_mamluk_k_d_knights_calatrava
+	}
+	text = {
+		trigger = { this = title:d_knights_aviz }
+		localization_key = iqta_mamluk_k_d_knights_aviz
+	}
+	text = {
+		trigger = { this = title:d_knights_of_st_thomas }
+		localization_key = iqta_mamluk_k_d_knights_of_st_thomas
+	}
+	text = {
+		trigger = { this = title:d_knights_of_the_red_star }
+		localization_key = iqta_mamluk_k_d_knights_of_the_red_star
+	}
+	text = {
+		trigger = { this = title:d_followers_arjuna }
+		localization_key = iqta_mamluk_k_d_followers_arjuna
+	}
+	text = {
+		trigger = { this = title:d_ashokas_chosen }
+		localization_key = iqta_mamluk_k_d_ashokas_chosen
+	}
+	text = {
+		trigger = { this = title:d_bulls_rishabha }
+		localization_key = iqta_mamluk_k_d_bulls_rishabha
+	}
+	text = {
+		trigger = { this = title:d_zun_warriors }
+		localization_key = iqta_mamluk_k_d_zun_warriors
+	}
+	text = {
+		trigger = { this = title:d_safavid_order }
+		localization_key = iqta_mamluk_k_d_safavid_order
+	}
+	text = {
+		trigger = { this = title:d_benedictine_order }
+		localization_key = iqta_mamluk_k_d_benedictine_order
+	}
+	text = {
+		trigger = { this = title:d_cluniacs }
+		localization_key = iqta_mamluk_k_d_cluniacs
+	}
+	text = {
+		trigger = { this = title:d_camaldolese }
+		localization_key = iqta_mamluk_k_d_camaldolese
+	}
+	text = {
+		trigger = { this = title:d_cistercians }
+		localization_key = iqta_mamluk_k_d_cistercians
+	}
+	text = {
+		trigger = { this = title:d_columban_benedictines }
+		localization_key = iqta_mamluk_k_d_columban_benedictines
+	}
+	text = {
+		trigger = { this = title:d_pastoral_benedictines }
+		localization_key = iqta_mamluk_k_d_pastoral_benedictines
+	}
+	text = {
+		trigger = { this = title:d_eremetic_benedictines }
+		localization_key = iqta_mamluk_k_d_eremetic_benedictines
+	}
+	text = {
+		trigger = { this = title:d_anianian_benedictines }
+		localization_key = iqta_mamluk_k_d_anianian_benedictines
+	}
+	text = {
+		trigger = { this = title:d_st_denis_benedictines }
+		localization_key = iqta_mamluk_k_d_st_denis_benedictines
+	}
+	text = {
+		trigger = { this = title:d_maurian_benedictines }
+		localization_key = iqta_mamluk_k_d_maurian_benedictines
+	}
+	text = {
+		trigger = { this = title:d_gallic_benedictines }
+		localization_key = iqta_mamluk_k_d_gallic_benedictines
+	}
+	text = {
+		trigger = { this = title:d_latin_benedictines }
+		localization_key = iqta_mamluk_k_d_latin_benedictines
+	}
+	text = {
+		trigger = { this = title:d_corbine_benedictines }
+		localization_key = iqta_mamluk_k_d_corbine_benedictines
+	}
+	text = {
+		trigger = { this = title:d_ulaid_monasteries }
+		localization_key = iqta_mamluk_k_d_ulaid_monasteries
+	}
+	text = {
+		trigger = { this = title:d_gaelic_columbans }
+		localization_key = iqta_mamluk_k_d_gaelic_columbans
+	}
+	text = {
+		trigger = { this = title:d_brythonic_abbeys }
+		localization_key = iqta_mamluk_k_d_brythonic_abbeys
+	}
+	text = {
+		trigger = { this = title:d_midlands_monasteries }
+		localization_key = iqta_mamluk_k_d_midlands_monasteries
+	}
+	text = {
+		trigger = { this = title:e_latin_empire }
+		localization_key = iqta_mamluk_k_e_latin_empire
+	}
+	text = {
+		trigger = { this = title:e_beth_nahrain }
+		localization_key = iqta_mamluk_k_e_beth_nahrain
+	}
+	text = {
+		trigger = { this = title:e_slavia }
+		localization_key = iqta_mamluk_k_e_slavia
+	}
+	text = {
+		trigger = { this = title:e_armenia }
+		localization_key = iqta_mamluk_k_e_armenia
+	}
+	text = {
+		trigger = { this = title:e_viet }
+		localization_key = iqta_mamluk_k_e_viet
+	}
+	text = {
+		trigger = { this = title:e_majapahit }
+		localization_key = iqta_mamluk_k_e_majapahit
+	}
+	text = {
+		trigger = { this = title:e_ruucuu }
+		localization_key = iqta_mamluk_k_e_ruucuu
+	}
+	text = {
+		trigger = { this = title:e_north_sea }
+		localization_key = iqta_mamluk_k_e_north_sea
+	}
+	text = {
+		trigger = { this = title:e_carthage }
+		localization_key = iqta_mamluk_k_e_carthage
+	}
+	text = {
+		trigger = { this = title:k_pechenegs }
+		localization_key = iqta_mamluk_k_k_pechenegs
+	}
+	text = {
+		trigger = { this = title:k_carthage }
+		localization_key = iqta_mamluk_k_k_carthage
+	}
+	text = {
+		trigger = { this = title:k_tripolitania }
+		localization_key = iqta_mamluk_k_k_tripolitania
+	}
+	text = {
+		trigger = { this = title:k_mauretania }
+		localization_key = iqta_mamluk_k_k_mauretania
+	}
+	text = {
+		trigger = { this = title:k_carthago_nova }
+		localization_key = iqta_mamluk_k_k_carthago_nova
+	}
+	text = {
+		trigger = { this = title:d_zaragoza }
+		localization_key = iqta_mamluk_k_d_zaragoza
+	}
+	text = {
+		trigger = { this = title:d_erzerum }
+		localization_key = iqta_mamluk_k_d_erzerum
+	}
+	text = {
+		trigger = { this = title:d_amalfi }
+		localization_key = iqta_mamluk_k_d_amalfi
+	}
+	text = {
+		trigger = { this = title:d_belgrade }
+		localization_key = iqta_mamluk_k_d_belgrade
+	}
+	text = {
+		trigger = { this = title:d_pronsk }
+		localization_key = iqta_mamluk_k_d_pronsk
+	}
+	text = {
+		trigger = { this = title:d_sandomiersk }
+		localization_key = iqta_mamluk_k_d_sandomiersk
+	}
+	text = {
+		trigger = { this = title:d_swiss }
+		localization_key = iqta_mamluk_k_d_swiss
+	}
+	text = {
+		trigger = { this = title:d_yungdrung_bon }
+		localization_key = iqta_mamluk_k_d_yungdrung_bon
+	}
+	text = {
+		trigger = { this = title:e_hre }
+		localization_key = iqta_mamluk_k_e_hre
+	}
+	text = {
+		trigger = { this = title:k_hansa }
+		localization_key = iqta_mamluk_k_k_hansa
+	}
+	text = {
+		trigger = { this = title:e_britannia }
+		localization_key = iqta_mamluk_k_e_britannia
+	}
+	text = {
+		trigger = { this = title:k_england }
+		localization_key = iqta_mamluk_k_k_england
+	}
+	text = {
+		trigger = { this = title:d_bedford }
+		localization_key = iqta_mamluk_k_d_bedford
+	}
+	text = {
+		trigger = { this = title:d_northumberland }
+		localization_key = iqta_mamluk_k_d_northumberland
+	}
+	text = {
+		trigger = { this = title:d_lancaster }
+		localization_key = iqta_mamluk_k_d_lancaster
+	}
+	text = {
+		trigger = { this = title:d_york }
+		localization_key = iqta_mamluk_k_d_york
+	}
+	text = {
+		trigger = { this = title:d_norfolk }
+		localization_key = iqta_mamluk_k_d_norfolk
+	}
+	text = {
+		trigger = { this = title:d_hereford }
+		localization_key = iqta_mamluk_k_d_hereford
+	}
+	text = {
+		trigger = { this = title:d_gloucester }
+		localization_key = iqta_mamluk_k_d_gloucester
+	}
+	text = {
+		trigger = { this = title:d_canterbury }
+		localization_key = iqta_mamluk_k_d_canterbury
+	}
+	text = {
+		trigger = { this = title:d_somerset }
+		localization_key = iqta_mamluk_k_d_somerset
+	}
+	text = {
+		trigger = { this = title:d_cornwall }
+		localization_key = iqta_mamluk_k_d_cornwall
+	}
+	text = {
+		trigger = { this = title:k_wales }
+		localization_key = iqta_mamluk_k_k_wales
+	}
+	text = {
+		trigger = { this = title:d_gwynedd }
+		localization_key = iqta_mamluk_k_d_gwynedd
+	}
+	text = {
+		trigger = { this = title:d_powys }
+		localization_key = iqta_mamluk_k_d_powys
+	}
+	text = {
+		trigger = { this = title:d_deheubarth }
+		localization_key = iqta_mamluk_k_d_deheubarth
+	}
+	text = {
+		trigger = { this = title:k_scotland }
+		localization_key = iqta_mamluk_k_k_scotland
+	}
+	text = {
+		trigger = { this = title:d_albany }
+		localization_key = iqta_mamluk_k_d_albany
+	}
+	text = {
+		trigger = { this = title:d_the_isles }
+		localization_key = iqta_mamluk_k_d_the_isles
+	}
+	text = {
+		trigger = { this = title:d_galloway }
+		localization_key = iqta_mamluk_k_d_galloway
+	}
+	text = {
+		trigger = { this = title:d_western_isles }
+		localization_key = iqta_mamluk_k_d_western_isles
+	}
+	text = {
+		trigger = { this = title:d_lothian }
+		localization_key = iqta_mamluk_k_d_lothian
+	}
+	text = {
+		trigger = { this = title:d_moray }
+		localization_key = iqta_mamluk_k_d_moray
+	}
+	text = {
+		trigger = { this = title:k_ireland }
+		localization_key = iqta_mamluk_k_k_ireland
+	}
+	text = {
+		trigger = { this = title:d_meath }
+		localization_key = iqta_mamluk_k_d_meath
+	}
+	text = {
+		trigger = { this = title:d_ulster }
+		localization_key = iqta_mamluk_k_d_ulster
+	}
+	text = {
+		trigger = { this = title:d_connacht }
+		localization_key = iqta_mamluk_k_d_connacht
+	}
+	text = {
+		trigger = { this = title:d_leinster }
+		localization_key = iqta_mamluk_k_d_leinster
+	}
+	text = {
+		trigger = { this = title:d_munster }
+		localization_key = iqta_mamluk_k_d_munster
+	}
+	text = {
+		trigger = { this = title:k_cornwall }
+		localization_key = iqta_mamluk_k_k_cornwall
+	}
+	text = {
+		trigger = { this = title:k_mann_the_isles }
+		localization_key = iqta_mamluk_k_k_mann_the_isles
+	}
+	text = {
+		trigger = { this = title:k_cumbria }
+		localization_key = iqta_mamluk_k_k_cumbria
+	}
+	text = {
+		trigger = { this = title:d_cumbria }
+		localization_key = iqta_mamluk_k_d_cumbria
+	}
+	text = {
+		trigger = { this = title:e_germany }
+		localization_key = iqta_mamluk_k_e_germany
+	}
+	text = {
+		trigger = { this = title:k_saxony }
+		localization_key = iqta_mamluk_k_k_saxony
+	}
+	text = {
+		trigger = { this = title:d_angria }
+		localization_key = iqta_mamluk_k_d_angria
+	}
+	text = {
+		trigger = { this = title:d_westfalen }
+		localization_key = iqta_mamluk_k_d_westfalen
+	}
+	text = {
+		trigger = { this = title:d_ostfalen }
+		localization_key = iqta_mamluk_k_d_ostfalen
+	}
+	text = {
+		trigger = { this = title:d_holstein }
+		localization_key = iqta_mamluk_k_d_holstein
+	}
+	text = {
+		trigger = { this = title:k_frisia }
+		localization_key = iqta_mamluk_k_k_frisia
+	}
+	text = {
+		trigger = { this = title:d_holland }
+		localization_key = iqta_mamluk_k_d_holland
+	}
+	text = {
+		trigger = { this = title:d_gelre }
+		localization_key = iqta_mamluk_k_d_gelre
+	}
+	text = {
+		trigger = { this = title:d_utrecht }
+		localization_key = iqta_mamluk_k_d_utrecht
+	}
+	text = {
+		trigger = { this = title:d_frisia }
+		localization_key = iqta_mamluk_k_d_frisia
+	}
+	text = {
+		trigger = { this = title:k_lotharingia }
+		localization_key = iqta_mamluk_k_k_lotharingia
+	}
+	text = {
+		trigger = { this = title:d_luxembourg }
+		localization_key = iqta_mamluk_k_d_luxembourg
+	}
+	text = {
+		trigger = { this = title:d_brabant }
+		localization_key = iqta_mamluk_k_d_brabant
+	}
+	text = {
+		trigger = { this = title:d_julich }
+		localization_key = iqta_mamluk_k_d_julich
+	}
+	text = {
+		trigger = { this = title:d_upper_lorraine }
+		localization_key = iqta_mamluk_k_d_upper_lorraine
+	}
+	text = {
+		trigger = { this = title:d_lower_lorraine }
+		localization_key = iqta_mamluk_k_d_lower_lorraine
+	}
+	text = {
+		trigger = { this = title:d_bar }
+		localization_key = iqta_mamluk_k_d_bar
+	}
+	text = {
+		trigger = { this = title:k_bavaria }
+		localization_key = iqta_mamluk_k_k_bavaria
+	}
+	text = {
+		trigger = { this = title:d_bavaria }
+		localization_key = iqta_mamluk_k_d_bavaria
+	}
+	text = {
+		trigger = { this = title:d_nordgau }
+		localization_key = iqta_mamluk_k_d_nordgau
+	}
+	text = {
+		trigger = { this = title:d_salzburg }
+		localization_key = iqta_mamluk_k_d_salzburg
+	}
+	text = {
+		trigger = { this = title:d_augsburg }
+		localization_key = iqta_mamluk_k_d_augsburg
+	}
+	text = {
+		trigger = { this = title:d_steyermark }
+		localization_key = iqta_mamluk_k_d_steyermark
+	}
+	text = {
+		trigger = { this = title:d_osterreich }
+		localization_key = iqta_mamluk_k_d_osterreich
+	}
+	text = {
+		trigger = { this = title:d_tyrol }
+		localization_key = iqta_mamluk_k_d_tyrol
+	}
+	text = {
+		trigger = { this = title:d_carinthia }
+		localization_key = iqta_mamluk_k_d_carinthia
+	}
+	text = {
+		trigger = { this = title:d_krain }
+		localization_key = iqta_mamluk_k_d_krain
+	}
+	text = {
+		trigger = { this = title:k_east_francia }
+		localization_key = iqta_mamluk_k_k_east_francia
+	}
+	text = {
+		trigger = { this = title:d_west_franconia }
+		localization_key = iqta_mamluk_k_d_west_franconia
+	}
+	text = {
+		trigger = { this = title:d_east_franconia }
+		localization_key = iqta_mamluk_k_d_east_franconia
+	}
+	text = {
+		trigger = { this = title:d_hesse }
+		localization_key = iqta_mamluk_k_d_hesse
+	}
+	text = {
+		trigger = { this = title:d_currezia }
+		localization_key = iqta_mamluk_k_d_currezia
+	}
+	text = {
+		trigger = { this = title:d_alsace }
+		localization_key = iqta_mamluk_k_d_alsace
+	}
+	text = {
+		trigger = { this = title:d_swabia }
+		localization_key = iqta_mamluk_k_d_swabia
+	}
+	text = {
+		trigger = { this = title:d_anhalt }
+		localization_key = iqta_mamluk_k_d_anhalt
+	}
+	text = {
+		trigger = { this = title:d_thuringia }
+		localization_key = iqta_mamluk_k_d_thuringia
+	}
+	text = {
+		trigger = { this = title:e_illyria }
+		localization_key = iqta_mamluk_k_e_illyria
+	}
+	text = {
+		trigger = { this = title:e_macedonia }
+		localization_key = iqta_mamluk_k_e_macedonia
+	}
+	text = {
+		trigger = { this = title:e_anatolia }
+		localization_key = iqta_mamluk_k_e_anatolia
+	}
+	text = {
+		trigger = { this = title:e_oriens }
+		localization_key = iqta_mamluk_k_e_oriens
+	}
+	text = {
+		trigger = { this = title:e_aegyptus }
+		localization_key = iqta_mamluk_k_e_aegyptus
+	}
+	text = {
+		trigger = { this = title:e_africa }
+		localization_key = iqta_mamluk_k_e_africa
+	}
+	text = {
+		trigger = { this = title:e_byzantium }
+		localization_key = iqta_mamluk_k_e_byzantium
+	}
+	text = {
+		trigger = { this = title:k_saruhan }
+		localization_key = iqta_mamluk_k_k_saruhan
+	}
+	text = {
+		trigger = { this = title:k_trinacria }
+		localization_key = iqta_mamluk_k_k_trinacria
+	}
+	text = {
+		trigger = { this = title:k_tekke }
+		localization_key = iqta_mamluk_k_k_tekke
+	}
+	text = {
+		trigger = { this = title:k_trebizond }
+		localization_key = iqta_mamluk_k_k_trebizond
+	}
+	text = {
+		trigger = { this = title:k_ottoman }
+		localization_key = iqta_mamluk_k_k_ottoman
+	}
+	text = {
+		trigger = { this = title:k_rum }
+		localization_key = iqta_mamluk_k_k_rum
+	}
+	text = {
+		trigger = { this = title:k_mentese }
+		localization_key = iqta_mamluk_k_k_mentese
+	}
+	text = {
+		trigger = { this = title:k_karaman }
+		localization_key = iqta_mamluk_k_k_karaman
+	}
+	text = {
+		trigger = { this = title:k_germiyan }
+		localization_key = iqta_mamluk_k_k_germiyan
+	}
+	text = {
+		trigger = { this = title:k_eretnid }
+		localization_key = iqta_mamluk_k_k_eretnid
+	}
+	text = {
+		trigger = { this = title:k_aydin }
+		localization_key = iqta_mamluk_k_k_aydin
+	}
+	text = {
+		trigger = { this = title:k_candar }
+		localization_key = iqta_mamluk_k_k_candar
+	}
+	text = {
+		trigger = { this = title:k_thessalonika }
+		localization_key = iqta_mamluk_k_k_thessalonika
+	}
+	text = {
+		trigger = { this = title:d_thrace }
+		localization_key = iqta_mamluk_k_d_thrace
+	}
+	text = {
+		trigger = { this = title:d_strymon }
+		localization_key = iqta_mamluk_k_d_strymon
+	}
+	text = {
+		trigger = { this = title:d_aegean_islands }
+		localization_key = iqta_mamluk_k_d_aegean_islands
+	}
+	text = {
+		trigger = { this = title:d_thessalonika }
+		localization_key = iqta_mamluk_k_d_thessalonika
+	}
+	text = {
+		trigger = { this = title:d_thessaly }
+		localization_key = iqta_mamluk_k_d_thessaly
+	}
+	text = {
+		trigger = { this = title:k_epirus }
+		localization_key = iqta_mamluk_k_k_epirus
+	}
+	text = {
+		trigger = { this = title:d_epirus }
+		localization_key = iqta_mamluk_k_d_epirus
+	}
+	text = {
+		trigger = { this = title:d_dyrrachion }
+		localization_key = iqta_mamluk_k_d_dyrrachion
+	}
+	text = {
+		trigger = { this = title:d_cephalonia }
+		localization_key = iqta_mamluk_k_d_cephalonia
+	}
+	text = {
+		trigger = { this = title:k_hellas }
+		localization_key = iqta_mamluk_k_k_hellas
+	}
+	text = {
+		trigger = { this = title:d_athens }
+		localization_key = iqta_mamluk_k_d_athens
+	}
+	text = {
+		trigger = { this = title:d_achaia }
+		localization_key = iqta_mamluk_k_d_achaia
+	}
+	text = {
+		trigger = { this = title:k_krete }
+		localization_key = iqta_mamluk_k_k_krete
+	}
+	text = {
+		trigger = { this = title:d_krete }
+		localization_key = iqta_mamluk_k_d_krete
+	}
+	text = {
+		trigger = { this = title:k_croatia }
+		localization_key = iqta_mamluk_k_k_croatia
+	}
+	text = {
+		trigger = { this = title:d_dalmatia }
+		localization_key = iqta_mamluk_k_d_dalmatia
+	}
+	text = {
+		trigger = { this = title:d_croatia }
+		localization_key = iqta_mamluk_k_d_croatia
+	}
+	text = {
+		trigger = { this = title:d_slavonia }
+		localization_key = iqta_mamluk_k_d_slavonia
+	}
+	text = {
+		trigger = { this = title:d_bosna }
+		localization_key = iqta_mamluk_k_d_bosna
+	}
+	text = {
+		trigger = { this = title:d_lower_bosna }
+		localization_key = iqta_mamluk_k_d_lower_bosna
+	}
+	text = {
+		trigger = { this = title:d_usora }
+		localization_key = iqta_mamluk_k_d_usora
+	}
+	text = {
+		trigger = { this = title:d_ragusa }
+		localization_key = iqta_mamluk_k_d_ragusa
+	}
+	text = {
+		trigger = { this = title:k_serbia }
+		localization_key = iqta_mamluk_k_k_serbia
+	}
+	text = {
+		trigger = { this = title:d_rashka }
+		localization_key = iqta_mamluk_k_d_rashka
+	}
+	text = {
+		trigger = { this = title:d_macva }
+		localization_key = iqta_mamluk_k_d_macva
+	}
+	text = {
+		trigger = { this = title:d_duklja }
+		localization_key = iqta_mamluk_k_d_duklja
+	}
+	text = {
+		trigger = { this = title:k_bosnia }
+		localization_key = iqta_mamluk_k_k_bosnia
+	}
+	text = {
+		trigger = { this = title:k_albania }
+		localization_key = iqta_mamluk_k_k_albania
+	}
+	text = {
+		trigger = { this = title:k_bulgaria }
+		localization_key = iqta_mamluk_k_k_bulgaria
+	}
+	text = {
+		trigger = { this = title:d_vidin }
+		localization_key = iqta_mamluk_k_d_vidin
+	}
+	text = {
+		trigger = { this = title:d_turnovo }
+		localization_key = iqta_mamluk_k_d_turnovo
+	}
+	text = {
+		trigger = { this = title:d_dobrudja }
+		localization_key = iqta_mamluk_k_d_dobrudja
+	}
+	text = {
+		trigger = { this = title:d_bulgaria }
+		localization_key = iqta_mamluk_k_d_bulgaria
+	}
+	text = {
+		trigger = { this = title:d_philippopolis }
+		localization_key = iqta_mamluk_k_d_philippopolis
+	}
+	text = {
+		trigger = { this = title:k_cyprus }
+		localization_key = iqta_mamluk_k_k_cyprus
+	}
+	text = {
+		trigger = { this = title:d_cyprus }
+		localization_key = iqta_mamluk_k_d_cyprus
+	}
+	text = {
+		trigger = { this = title:k_nikaea }
+		localization_key = iqta_mamluk_k_k_nikaea
+	}
+	text = {
+		trigger = { this = title:d_opsikion }
+		localization_key = iqta_mamluk_k_d_opsikion
+	}
+	text = {
+		trigger = { this = title:d_ephese }
+		localization_key = iqta_mamluk_k_d_ephese
+	}
+	text = {
+		trigger = { this = title:d_thracesia }
+		localization_key = iqta_mamluk_k_d_thracesia
+	}
+	text = {
+		trigger = { this = title:d_optimatoi }
+		localization_key = iqta_mamluk_k_d_optimatoi
+	}
+	text = {
+		trigger = { this = title:d_bucellaria }
+		localization_key = iqta_mamluk_k_d_bucellaria
+	}
+	text = {
+		trigger = { this = title:k_anatolia }
+		localization_key = iqta_mamluk_k_k_anatolia
+	}
+	text = {
+		trigger = { this = title:d_cilicia }
+		localization_key = iqta_mamluk_k_d_cilicia
+	}
+	text = {
+		trigger = { this = title:d_cibyrrhaeot }
+		localization_key = iqta_mamluk_k_d_cibyrrhaeot
+	}
+	text = {
+		trigger = { this = title:d_anatolia }
+		localization_key = iqta_mamluk_k_d_anatolia
+	}
+	text = {
+		trigger = { this = title:d_cappadocia }
+		localization_key = iqta_mamluk_k_d_cappadocia
+	}
+	text = {
+		trigger = { this = title:d_charsianon }
+		localization_key = iqta_mamluk_k_d_charsianon
+	}
+	text = {
+		trigger = { this = title:k_pontus }
+		localization_key = iqta_mamluk_k_k_pontus
+	}
+	text = {
+		trigger = { this = title:d_paphlagonia }
+		localization_key = iqta_mamluk_k_d_paphlagonia
+	}
+	text = {
+		trigger = { this = title:d_armeniac }
+		localization_key = iqta_mamluk_k_d_armeniac
+	}
+	text = {
+		trigger = { this = title:d_sebasteia }
+		localization_key = iqta_mamluk_k_d_sebasteia
+	}
+	text = {
+		trigger = { this = title:d_chaldia }
+		localization_key = iqta_mamluk_k_d_chaldia
+	}
+	text = {
+		trigger = { this = title:k_armenia }
+		localization_key = iqta_mamluk_k_k_armenia
+	}
+	text = {
+		trigger = { this = title:d_mesopotamia }
+		localization_key = iqta_mamluk_k_d_mesopotamia
+	}
+	text = {
+		trigger = { this = title:d_vaspurakan }
+		localization_key = iqta_mamluk_k_d_vaspurakan
+	}
+	text = {
+		trigger = { this = title:d_greater_armenia }
+		localization_key = iqta_mamluk_k_d_greater_armenia
+	}
+	text = {
+		trigger = { this = title:k_georgia }
+		localization_key = iqta_mamluk_k_k_georgia
+	}
+	text = {
+		trigger = { this = title:d_tao-klarjeti }
+		localization_key = iqta_mamluk_k_d_tao-klarjeti
+	}
+	text = {
+		trigger = { this = title:d_abkhazia }
+		localization_key = iqta_mamluk_k_d_abkhazia
+	}
+	text = {
+		trigger = { this = title:d_georgia }
+		localization_key = iqta_mamluk_k_d_georgia
+	}
+	text = {
+		trigger = { this = title:k_sicily }
+		localization_key = iqta_mamluk_k_k_sicily
+	}
+	text = {
+		trigger = { this = title:d_sicily }
+		localization_key = iqta_mamluk_k_d_sicily
+	}
+	text = {
+		trigger = { this = title:d_benevento }
+		localization_key = iqta_mamluk_k_d_benevento
+	}
+	text = {
+		trigger = { this = title:d_capua }
+		localization_key = iqta_mamluk_k_d_capua
+	}
+	text = {
+		trigger = { this = title:d_apulia }
+		localization_key = iqta_mamluk_k_d_apulia
+	}
+	text = {
+		trigger = { this = title:d_salerno }
+		localization_key = iqta_mamluk_k_d_salerno
+	}
+	text = {
+		trigger = { this = title:d_calabria }
+		localization_key = iqta_mamluk_k_d_calabria
+	}
+	text = {
+		trigger = { this = title:k_venice }
+		localization_key = iqta_mamluk_k_k_venice
+	}
+	text = {
+		trigger = { this = title:d_venice }
+		localization_key = iqta_mamluk_k_d_venice
+	}
+	text = {
+		trigger = { this = title:k_armenian_principality }
+		localization_key = iqta_mamluk_k_k_armenian_principality
+	}
+	text = {
+		trigger = { this = title:k_old_armenia }
+		localization_key = iqta_mamluk_k_k_old_armenia
+	}
+	text = {
+		trigger = { this = title:e_italy }
+		localization_key = iqta_mamluk_k_e_italy
+	}
+	text = {
+		trigger = { this = title:k_genoa }
+		localization_key = iqta_mamluk_k_k_genoa
+	}
+	text = {
+		trigger = { this = title:k_pisa }
+		localization_key = iqta_mamluk_k_k_pisa
+	}
+	text = {
+		trigger = { this = title:k_naples }
+		localization_key = iqta_mamluk_k_k_naples
+	}
+	text = {
+		trigger = { this = title:k_italy }
+		localization_key = iqta_mamluk_k_k_italy
+	}
+	text = {
+		trigger = { this = title:d_friuli }
+		localization_key = iqta_mamluk_k_d_friuli
+	}
+	text = {
+		trigger = { this = title:d_verona }
+		localization_key = iqta_mamluk_k_d_verona
+	}
+	text = {
+		trigger = { this = title:d_piedmonte }
+		localization_key = iqta_mamluk_k_d_piedmonte
+	}
+	text = {
+		trigger = { this = title:d_lombardia }
+		localization_key = iqta_mamluk_k_d_lombardia
+	}
+	text = {
+		trigger = { this = title:d_genoa }
+		localization_key = iqta_mamluk_k_d_genoa
+	}
+	text = {
+		trigger = { this = title:d_emilia }
+		localization_key = iqta_mamluk_k_d_emilia
+	}
+	text = {
+		trigger = { this = title:d_pisa }
+		localization_key = iqta_mamluk_k_d_pisa
+	}
+	text = {
+		trigger = { this = title:d_toscana }
+		localization_key = iqta_mamluk_k_d_toscana
+	}
+	text = {
+		trigger = { this = title:d_istria }
+		localization_key = iqta_mamluk_k_d_istria
+	}
+	text = {
+		trigger = { this = title:k_sardinia }
+		localization_key = iqta_mamluk_k_k_sardinia
+	}
+	text = {
+		trigger = { this = title:d_corsica }
+		localization_key = iqta_mamluk_k_d_corsica
+	}
+	text = {
+		trigger = { this = title:d_sardinia }
+		localization_key = iqta_mamluk_k_d_sardinia
+	}
+	text = {
+		trigger = { this = title:k_romagna }
+		localization_key = iqta_mamluk_k_k_romagna
+	}
+	text = {
+		trigger = { this = title:d_romagna }
+		localization_key = iqta_mamluk_k_d_romagna
+	}
+	text = {
+		trigger = { this = title:d_ancona }
+		localization_key = iqta_mamluk_k_d_ancona
+	}
+	text = {
+		trigger = { this = title:d_spoleto }
+		localization_key = iqta_mamluk_k_d_spoleto
+	}
+	text = {
+		trigger = { this = title:d_latium }
+		localization_key = iqta_mamluk_k_d_latium
+	}
+	text = {
+		trigger = { this = title:e_scandinavia }
+		localization_key = iqta_mamluk_k_e_scandinavia
+	}
+	text = {
+		trigger = { this = title:k_sweden }
+		localization_key = iqta_mamluk_k_k_sweden
+	}
+	text = {
+		trigger = { this = title:d_svealand }
+		localization_key = iqta_mamluk_k_d_svealand
+	}
+	text = {
+		trigger = { this = title:d_bergslagen }
+		localization_key = iqta_mamluk_k_d_bergslagen
+	}
+	text = {
+		trigger = { this = title:d_vastergotland }
+		localization_key = iqta_mamluk_k_d_vastergotland
+	}
+	text = {
+		trigger = { this = title:d_ostergotland }
+		localization_key = iqta_mamluk_k_d_ostergotland
+	}
+	text = {
+		trigger = { this = title:d_smaland }
+		localization_key = iqta_mamluk_k_d_smaland
+	}
+	text = {
+		trigger = { this = title:d_norrland }
+		localization_key = iqta_mamluk_k_d_norrland
+	}
+	text = {
+		trigger = { this = title:d_gotland }
+		localization_key = iqta_mamluk_k_d_gotland
+	}
+	text = {
+		trigger = { this = title:k_sapmi }
+		localization_key = iqta_mamluk_k_k_sapmi
+	}
+	text = {
+		trigger = { this = title:d_aarjetje }
+		localization_key = iqta_mamluk_k_d_aarjetje
+	}
+	text = {
+		trigger = { this = title:d_vuovdisamieana }
+		localization_key = iqta_mamluk_k_d_vuovdisamieana
+	}
+	text = {
+		trigger = { this = title:d_duortnoseatnu }
+		localization_key = iqta_mamluk_k_d_duortnoseatnu
+	}
+	text = {
+		trigger = { this = title:d_giemajohka }
+		localization_key = iqta_mamluk_k_d_giemajohka
+	}
+	text = {
+		trigger = { this = title:d_guoldat }
+		localization_key = iqta_mamluk_k_d_guoldat
+	}
+	text = {
+		trigger = { this = title:k_denmark }
+		localization_key = iqta_mamluk_k_k_denmark
+	}
+	text = {
+		trigger = { this = title:d_sjaelland }
+		localization_key = iqta_mamluk_k_d_sjaelland
+	}
+	text = {
+		trigger = { this = title:d_skane }
+		localization_key = iqta_mamluk_k_d_skane
+	}
+	text = {
+		trigger = { this = title:d_jylland }
+		localization_key = iqta_mamluk_k_d_jylland
+	}
+	text = {
+		trigger = { this = title:d_slesvig }
+		localization_key = iqta_mamluk_k_d_slesvig
+	}
+	text = {
+		trigger = { this = title:k_norway }
+		localization_key = iqta_mamluk_k_k_norway
+	}
+	text = {
+		trigger = { this = title:d_viken }
+		localization_key = iqta_mamluk_k_d_viken
+	}
+	text = {
+		trigger = { this = title:d_agder }
+		localization_key = iqta_mamluk_k_d_agder
+	}
+	text = {
+		trigger = { this = title:d_vestlandi }
+		localization_key = iqta_mamluk_k_d_vestlandi
+	}
+	text = {
+		trigger = { this = title:d_trandalog }
+		localization_key = iqta_mamluk_k_d_trandalog
+	}
+	text = {
+		trigger = { this = title:d_dalir }
+		localization_key = iqta_mamluk_k_d_dalir
+	}
+	text = {
+		trigger = { this = title:d_halogaland }
+		localization_key = iqta_mamluk_k_d_halogaland
+	}
+	text = {
+		trigger = { this = title:d_iceland }
+		localization_key = iqta_mamluk_k_d_iceland
+	}
+	text = {
+		trigger = { this = title:d_northern_isles }
+		localization_key = iqta_mamluk_k_d_northern_isles
+	}
+	text = {
+		trigger = { this = title:d_jamtland }
+		localization_key = iqta_mamluk_k_d_jamtland
+	}
+	text = {
+		trigger = { this = title:k_finland }
+		localization_key = iqta_mamluk_k_k_finland
+	}
+	text = {
+		trigger = { this = title:d_finland }
+		localization_key = iqta_mamluk_k_d_finland
+	}
+	text = {
+		trigger = { this = title:d_savo }
+		localization_key = iqta_mamluk_k_d_savo
+	}
+	text = {
+		trigger = { this = title:d_pohjanmaa }
+		localization_key = iqta_mamluk_k_d_pohjanmaa
+	}
+	text = {
+		trigger = { this = title:d_karelia }
+		localization_key = iqta_mamluk_k_d_karelia
+	}
+	text = {
+		trigger = { this = title:e_wendish_empire }
+		localization_key = iqta_mamluk_k_e_wendish_empire
+	}
+	text = {
+		trigger = { this = title:k_pomerania }
+		localization_key = iqta_mamluk_k_k_pomerania
+	}
+	text = {
+		trigger = { this = title:d_pommerania }
+		localization_key = iqta_mamluk_k_d_pommerania
+	}
+	text = {
+		trigger = { this = title:d_nordmark }
+		localization_key = iqta_mamluk_k_d_nordmark
+	}
+	text = {
+		trigger = { this = title:d_pomerelia }
+		localization_key = iqta_mamluk_k_d_pomerelia
+	}
+	text = {
+		trigger = { this = title:d_ostmark }
+		localization_key = iqta_mamluk_k_d_ostmark
+	}
+	text = {
+		trigger = { this = title:k_lithuania }
+		localization_key = iqta_mamluk_k_k_lithuania
+	}
+	text = {
+		trigger = { this = title:d_lithuanians }
+		localization_key = iqta_mamluk_k_d_lithuanians
+	}
+	text = {
+		trigger = { this = title:d_prussia }
+		localization_key = iqta_mamluk_k_d_prussia
+	}
+	text = {
+		trigger = { this = title:d_masuria }
+		localization_key = iqta_mamluk_k_d_masuria
+	}
+	text = {
+		trigger = { this = title:d_courland }
+		localization_key = iqta_mamluk_k_d_courland
+	}
+	text = {
+		trigger = { this = title:d_samogitia }
+		localization_key = iqta_mamluk_k_d_samogitia
+	}
+	text = {
+		trigger = { this = title:d_latgalians }
+		localization_key = iqta_mamluk_k_d_latgalians
+	}
+	text = {
+		trigger = { this = title:k_esthonia }
+		localization_key = iqta_mamluk_k_k_esthonia
+	}
+	text = {
+		trigger = { this = title:d_esthonia }
+		localization_key = iqta_mamluk_k_d_esthonia
+	}
+	text = {
+		trigger = { this = title:d_livonia }
+		localization_key = iqta_mamluk_k_d_livonia
+	}
+	text = {
+		trigger = { this = title:k_livonia }
+		localization_key = iqta_mamluk_k_k_livonia
+	}
+	text = {
+		trigger = { this = title:e_west_slavia }
+		localization_key = iqta_mamluk_k_e_west_slavia
+	}
+	text = {
+		trigger = { this = title:k_moravia }
+		localization_key = iqta_mamluk_k_k_moravia
+	}
+	text = {
+		trigger = { this = title:k_poland }
+		localization_key = iqta_mamluk_k_k_poland
+	}
+	text = {
+		trigger = { this = title:d_lesser_poland }
+		localization_key = iqta_mamluk_k_d_lesser_poland
+	}
+	text = {
+		trigger = { this = title:d_wielkopolska }
+		localization_key = iqta_mamluk_k_d_wielkopolska
+	}
+	text = {
+		trigger = { this = title:d_mazovia }
+		localization_key = iqta_mamluk_k_d_mazovia
+	}
+	text = {
+		trigger = { this = title:d_upper_silesia }
+		localization_key = iqta_mamluk_k_d_upper_silesia
+	}
+	text = {
+		trigger = { this = title:d_lower_silesia }
+		localization_key = iqta_mamluk_k_d_lower_silesia
+	}
+	text = {
+		trigger = { this = title:d_kuyavia }
+		localization_key = iqta_mamluk_k_d_kuyavia
+	}
+	text = {
+		trigger = { this = title:k_bohemia }
+		localization_key = iqta_mamluk_k_k_bohemia
+	}
+	text = {
+		trigger = { this = title:d_bohemia }
+		localization_key = iqta_mamluk_k_d_bohemia
+	}
+	text = {
+		trigger = { this = title:d_moravia }
+		localization_key = iqta_mamluk_k_d_moravia
+	}
+	text = {
+		trigger = { this = title:k_galicia-volhynia }
+		localization_key = iqta_mamluk_k_k_galicia-volhynia
+	}
+	text = {
+		trigger = { this = title:d_volhynia }
+		localization_key = iqta_mamluk_k_d_volhynia
+	}
+	text = {
+		trigger = { this = title:d_halych }
+		localization_key = iqta_mamluk_k_d_halych
+	}
+	text = {
+		trigger = { this = title:d_cherven_cities }
+		localization_key = iqta_mamluk_k_d_cherven_cities
+	}
+	text = {
+		trigger = { this = title:k_sorbia }
+		localization_key = iqta_mamluk_k_k_sorbia
+	}
+	text = {
+		trigger = { this = title:d_meissen }
+		localization_key = iqta_mamluk_k_d_meissen
+	}
+	text = {
+		trigger = { this = title:d_lausitz }
+		localization_key = iqta_mamluk_k_d_lausitz
+	}
+	text = {
+		trigger = { this = title:e_russia }
+		localization_key = iqta_mamluk_k_e_russia
+	}
+	text = {
+		trigger = { this = title:k_ruthenia }
+		localization_key = iqta_mamluk_k_k_ruthenia
+	}
+	text = {
+		trigger = { this = title:d_kiev }
+		localization_key = iqta_mamluk_k_d_kiev
+	}
+	text = {
+		trigger = { this = title:d_turov }
+		localization_key = iqta_mamluk_k_d_turov
+	}
+	text = {
+		trigger = { this = title:d_pereyaslavl }
+		localization_key = iqta_mamluk_k_d_pereyaslavl
+	}
+	text = {
+		trigger = { this = title:d_chernigov }
+		localization_key = iqta_mamluk_k_d_chernigov
+	}
+	text = {
+		trigger = { this = title:d_karachev }
+		localization_key = iqta_mamluk_k_d_karachev
+	}
+	text = {
+		trigger = { this = title:d_novosil }
+		localization_key = iqta_mamluk_k_d_novosil
+	}
+	text = {
+		trigger = { this = title:k_novgorod }
+		localization_key = iqta_mamluk_k_k_novgorod
+	}
+	text = {
+		trigger = { this = title:d_novgorod }
+		localization_key = iqta_mamluk_k_d_novgorod
+	}
+	text = {
+		trigger = { this = title:d_vepsia }
+		localization_key = iqta_mamluk_k_d_vepsia
+	}
+	text = {
+		trigger = { this = title:d_luki }
+		localization_key = iqta_mamluk_k_d_luki
+	}
+	text = {
+		trigger = { this = title:k_white_rus }
+		localization_key = iqta_mamluk_k_k_white_rus
+	}
+	text = {
+		trigger = { this = title:d_grodno }
+		localization_key = iqta_mamluk_k_d_grodno
+	}
+	text = {
+		trigger = { this = title:d_pinsk }
+		localization_key = iqta_mamluk_k_d_pinsk
+	}
+	text = {
+		trigger = { this = title:d_minsk }
+		localization_key = iqta_mamluk_k_d_minsk
+	}
+	text = {
+		trigger = { this = title:d_polotsk }
+		localization_key = iqta_mamluk_k_d_polotsk
+	}
+	text = {
+		trigger = { this = title:d_smolensk }
+		localization_key = iqta_mamluk_k_d_smolensk
+	}
+	text = {
+		trigger = { this = title:k_opolye }
+		localization_key = iqta_mamluk_k_k_opolye
+	}
+	text = {
+		trigger = { this = title:d_opolye }
+		localization_key = iqta_mamluk_k_d_opolye
+	}
+	text = {
+		trigger = { this = title:d_ryazan }
+		localization_key = iqta_mamluk_k_d_ryazan
+	}
+	text = {
+		trigger = { this = title:d_nizhny_novgorod }
+		localization_key = iqta_mamluk_k_d_nizhny_novgorod
+	}
+	text = {
+		trigger = { this = title:k_bjarmaland }
+		localization_key = iqta_mamluk_k_k_bjarmaland
+	}
+	text = {
+		trigger = { this = title:d_biarmia }
+		localization_key = iqta_mamluk_k_d_biarmia
+	}
+	text = {
+		trigger = { this = title:d_chudia }
+		localization_key = iqta_mamluk_k_d_chudia
+	}
+	text = {
+		trigger = { this = title:d_vologda }
+		localization_key = iqta_mamluk_k_d_vologda
+	}
+	text = {
+		trigger = { this = title:d_ustyug }
+		localization_key = iqta_mamluk_k_d_ustyug
+	}
+	text = {
+		trigger = { this = title:e_caspian-pontic_steppe }
+		localization_key = iqta_mamluk_k_e_caspian-pontic_steppe
+	}
+	text = {
+		trigger = { this = title:k_pontic_steppe }
+		localization_key = iqta_mamluk_k_k_pontic_steppe
+	}
+	text = {
+		trigger = { this = title:d_yedisan }
+		localization_key = iqta_mamluk_k_d_yedisan
+	}
+	text = {
+		trigger = { this = title:d_kizilyedisan }
+		localization_key = iqta_mamluk_k_d_kizilyedisan
+	}
+	text = {
+		trigger = { this = title:d_levedia }
+		localization_key = iqta_mamluk_k_d_levedia
+	}
+	text = {
+		trigger = { this = title:d_red_levedia }
+		localization_key = iqta_mamluk_k_d_red_levedia
+	}
+	text = {
+		trigger = { this = title:d_don_valley }
+		localization_key = iqta_mamluk_k_d_don_valley
+	}
+	text = {
+		trigger = { this = title:d_tana }
+		localization_key = iqta_mamluk_k_d_tana
+	}
+	text = {
+		trigger = { this = title:d_crimea }
+		localization_key = iqta_mamluk_k_d_crimea
+	}
+	text = {
+		trigger = { this = title:k_caucasus }
+		localization_key = iqta_mamluk_k_k_caucasus
+	}
+	text = {
+		trigger = { this = title:d_khazaria }
+		localization_key = iqta_mamluk_k_d_khazaria
+	}
+	text = {
+		trigger = { this = title:d_azov }
+		localization_key = iqta_mamluk_k_d_azov
+	}
+	text = {
+		trigger = { this = title:d_alania }
+		localization_key = iqta_mamluk_k_d_alania
+	}
+	text = {
+		trigger = { this = title:d_ciscaucasia }
+		localization_key = iqta_mamluk_k_d_ciscaucasia
+	}
+	text = {
+		trigger = { this = title:k_caspian_steppe }
+		localization_key = iqta_mamluk_k_k_caspian_steppe
+	}
+	text = {
+		trigger = { this = title:d_itil }
+		localization_key = iqta_mamluk_k_d_itil
+	}
+	text = {
+		trigger = { this = title:d_pecheneg }
+		localization_key = iqta_mamluk_k_d_pecheneg
+	}
+	text = {
+		trigger = { this = title:d_mugodzhar_hills }
+		localization_key = iqta_mamluk_k_d_mugodzhar_hills
+	}
+	text = {
+		trigger = { this = title:d_aqtobe }
+		localization_key = iqta_mamluk_k_d_aqtobe
+	}
+	text = {
+		trigger = { this = title:d_atyrau }
+		localization_key = iqta_mamluk_k_d_atyrau
+	}
+	text = {
+		trigger = { this = title:d_manatau }
+		localization_key = iqta_mamluk_k_d_manatau
+	}
+	text = {
+		trigger = { this = title:k_magyar }
+		localization_key = iqta_mamluk_k_k_magyar
+	}
+	text = {
+		trigger = { this = title:e_volga-ural }
+		localization_key = iqta_mamluk_k_e_volga-ural
+	}
+	text = {
+		trigger = { this = title:k_volga_bulgaria }
+		localization_key = iqta_mamluk_k_k_volga_bulgaria
+	}
+	text = {
+		trigger = { this = title:d_volga_bulgaria }
+		localization_key = iqta_mamluk_k_d_volga_bulgaria
+	}
+	text = {
+		trigger = { this = title:d_kazan }
+		localization_key = iqta_mamluk_k_d_kazan
+	}
+	text = {
+		trigger = { this = title:d_jalmat }
+		localization_key = iqta_mamluk_k_d_jalmat
+	}
+	text = {
+		trigger = { this = title:d_bugurslan }
+		localization_key = iqta_mamluk_k_d_bugurslan
+	}
+	text = {
+		trigger = { this = title:d_martyuba }
+		localization_key = iqta_mamluk_k_d_martyuba
+	}
+	text = {
+		trigger = { this = title:k_mordvinia }
+		localization_key = iqta_mamluk_k_k_mordvinia
+	}
+	text = {
+		trigger = { this = title:d_mordvinia }
+		localization_key = iqta_mamluk_k_d_mordvinia
+	}
+	text = {
+		trigger = { this = title:d_saran }
+		localization_key = iqta_mamluk_k_d_saran
+	}
+	text = {
+		trigger = { this = title:d_voronezh }
+		localization_key = iqta_mamluk_k_d_voronezh
+	}
+	text = {
+		trigger = { this = title:d_chuvashia }
+		localization_key = iqta_mamluk_k_d_chuvashia
+	}
+	text = {
+		trigger = { this = title:d_khopyor }
+		localization_key = iqta_mamluk_k_d_khopyor
+	}
+	text = {
+		trigger = { this = title:d_tambov }
+		localization_key = iqta_mamluk_k_d_tambov
+	}
+	text = {
+		trigger = { this = title:k_permia }
+		localization_key = iqta_mamluk_k_k_permia
+	}
+	text = {
+		trigger = { this = title:d_perm }
+		localization_key = iqta_mamluk_k_d_perm
+	}
+	text = {
+		trigger = { this = title:d_ural }
+		localization_key = iqta_mamluk_k_d_ural
+	}
+	text = {
+		trigger = { this = title:d_udmurtia }
+		localization_key = iqta_mamluk_k_d_udmurtia
+	}
+	text = {
+		trigger = { this = title:k_bashkiria }
+		localization_key = iqta_mamluk_k_k_bashkiria
+	}
+	text = {
+		trigger = { this = title:d_bashkiria }
+		localization_key = iqta_mamluk_k_d_bashkiria
+	}
+	text = {
+		trigger = { this = title:d_sakmara }
+		localization_key = iqta_mamluk_k_d_sakmara
+	}
+	text = {
+		trigger = { this = title:d_uraltau }
+		localization_key = iqta_mamluk_k_d_uraltau
+	}
+	text = {
+		trigger = { this = title:d_vogulia }
+		localization_key = iqta_mamluk_k_d_vogulia
+	}
+	text = {
+		trigger = { this = title:e_siberia }
+		localization_key = iqta_mamluk_k_e_siberia
+	}
+	text = {
+		trigger = { this = title:k_yugra }
+		localization_key = iqta_mamluk_k_k_yugra
+	}
+	text = {
+		trigger = { this = title:d_ostyaki }
+		localization_key = iqta_mamluk_k_d_ostyaki
+	}
+	text = {
+		trigger = { this = title:d_konda }
+		localization_key = iqta_mamluk_k_d_konda
+	}
+	text = {
+		trigger = { this = title:d_pelym }
+		localization_key = iqta_mamluk_k_d_pelym
+	}
+	text = {
+		trigger = { this = title:d_kazym }
+		localization_key = iqta_mamluk_k_d_kazym
+	}
+	text = {
+		trigger = { this = title:k_sibir }
+		localization_key = iqta_mamluk_k_k_sibir
+	}
+	text = {
+		trigger = { this = title:d_sibir }
+		localization_key = iqta_mamluk_k_d_sibir
+	}
+	text = {
+		trigger = { this = title:d_ishim }
+		localization_key = iqta_mamluk_k_d_ishim
+	}
+	text = {
+		trigger = { this = title:d_tara }
+		localization_key = iqta_mamluk_k_d_tara
+	}
+	text = {
+		trigger = { this = title:d_lanikaz }
+		localization_key = iqta_mamluk_k_d_lanikaz
+	}
+	text = {
+		trigger = { this = title:k_ob }
+		localization_key = iqta_mamluk_k_k_ob
+	}
+	text = {
+		trigger = { this = title:d_salair }
+		localization_key = iqta_mamluk_k_d_salair
+	}
+	text = {
+		trigger = { this = title:d_aley }
+		localization_key = iqta_mamluk_k_d_aley
+	}
+	text = {
+		trigger = { this = title:d_altaishan }
+		localization_key = iqta_mamluk_k_d_altaishan
+	}
+	text = {
+		trigger = { this = title:d_ala_tau }
+		localization_key = iqta_mamluk_k_d_ala_tau
+	}
+	text = {
+		trigger = { this = title:d_vasyugan_mire }
+		localization_key = iqta_mamluk_k_d_vasyugan_mire
+	}
+	text = {
+		trigger = { this = title:d_baraba_steppe }
+		localization_key = iqta_mamluk_k_d_baraba_steppe
+	}
+	text = {
+		trigger = { this = title:d_kulyndy_steppe }
+		localization_key = iqta_mamluk_k_d_kulyndy_steppe
+	}
+	text = {
+		trigger = { this = title:e_mongolia }
+		localization_key = iqta_mamluk_k_e_mongolia
+	}
+	text = {
+		trigger = { this = title:k_otuken }
+		localization_key = iqta_mamluk_k_k_otuken
+	}
+	text = {
+		trigger = { this = title:d_orkhon }
+		localization_key = iqta_mamluk_k_d_orkhon
+	}
+	text = {
+		trigger = { this = title:d_ogrash }
+		localization_key = iqta_mamluk_k_d_ogrash
+	}
+	text = {
+		trigger = { this = title:d_selenga_valley }
+		localization_key = iqta_mamluk_k_d_selenga_valley
+	}
+	text = {
+		trigger = { this = title:d_EM_onon }
+		localization_key = iqta_mamluk_k_d_EM_onon
+	}
+	text = {
+		trigger = { this = title:d_EM_yujuelu }
+		localization_key = iqta_mamluk_k_d_EM_yujuelu
+	}
+	text = {
+		trigger = { this = title:d_EM_wajiezi }
+		localization_key = iqta_mamluk_k_d_EM_wajiezi
+	}
+	text = {
+		trigger = { this = title:k_naimania }
+		localization_key = iqta_mamluk_k_k_naimania
+	}
+	text = {
+		trigger = { this = title:d_ovorkhangai }
+		localization_key = iqta_mamluk_k_d_ovorkhangai
+	}
+	text = {
+		trigger = { this = title:d_arkhangai }
+		localization_key = iqta_mamluk_k_d_arkhangai
+	}
+	text = {
+		trigger = { this = title:d_khovsgol }
+		localization_key = iqta_mamluk_k_d_khovsgol
+	}
+	text = {
+		trigger = { this = title:d_gobi_altai }
+		localization_key = iqta_mamluk_k_d_gobi_altai
+	}
+	text = {
+		trigger = { this = title:d_ubsunur_hollow }
+		localization_key = iqta_mamluk_k_d_ubsunur_hollow
+	}
+	text = {
+		trigger = { this = title:d_zavkhan }
+		localization_key = iqta_mamluk_k_d_zavkhan
+	}
+	text = {
+		trigger = { this = title:d_khovd }
+		localization_key = iqta_mamluk_k_d_khovd
+	}
+	text = {
+		trigger = { this = title:k_tuva }
+		localization_key = iqta_mamluk_k_k_tuva
+	}
+	text = {
+		trigger = { this = title:d_togina }
+		localization_key = iqta_mamluk_k_d_togina
+	}
+	text = {
+		trigger = { this = title:d_tannu_ola }
+		localization_key = iqta_mamluk_k_d_tannu_ola
+	}
+	text = {
+		trigger = { this = title:d_katu_yaryk }
+		localization_key = iqta_mamluk_k_d_katu_yaryk
+	}
+	text = {
+		trigger = { this = title:d_western_sayan }
+		localization_key = iqta_mamluk_k_d_western_sayan
+	}
+	text = {
+		trigger = { this = title:k_khakassia }
+		localization_key = iqta_mamluk_k_k_khakassia
+	}
+	text = {
+		trigger = { this = title:d_khakass_hollow }
+		localization_key = iqta_mamluk_k_d_khakass_hollow
+	}
+	text = {
+		trigger = { this = title:d_blue_khakassia }
+		localization_key = iqta_mamluk_k_d_blue_khakassia
+	}
+	text = {
+		trigger = { this = title:d_shoria }
+		localization_key = iqta_mamluk_k_d_shoria
+	}
+	text = {
+		trigger = { this = title:d_kargassia }
+		localization_key = iqta_mamluk_k_d_kargassia
+	}
+	text = {
+		trigger = { this = title:d_eastern_sayan }
+		localization_key = iqta_mamluk_k_d_eastern_sayan
+	}
+	text = {
+		trigger = { this = title:k_buryatia }
+		localization_key = iqta_mamluk_k_k_buryatia
+	}
+	text = {
+		trigger = { this = title:d_uda_valley }
+		localization_key = iqta_mamluk_k_d_uda_valley
+	}
+	text = {
+		trigger = { this = title:d_dauria }
+		localization_key = iqta_mamluk_k_d_dauria
+	}
+	text = {
+		trigger = { this = title:d_bargujin_tukum }
+		localization_key = iqta_mamluk_k_d_bargujin_tukum
+	}
+	text = {
+		trigger = { this = title:d_baigaluuls }
+		localization_key = iqta_mamluk_k_d_baigaluuls
+	}
+	text = {
+		trigger = { this = title:d_tsagaanbaigal }
+		localization_key = iqta_mamluk_k_d_tsagaanbaigal
+	}
+	text = {
+		trigger = { this = title:k_angara }
+		localization_key = iqta_mamluk_k_k_angara
+	}
+	text = {
+		trigger = { this = title:d_yenisei_kan }
+		localization_key = iqta_mamluk_k_d_yenisei_kan
+	}
+	text = {
+		trigger = { this = title:d_chuna_valley }
+		localization_key = iqta_mamluk_k_d_chuna_valley
+	}
+	text = {
+		trigger = { this = title:d_lena }
+		localization_key = iqta_mamluk_k_d_lena
+	}
+	text = {
+		trigger = { this = title:d_angara }
+		localization_key = iqta_mamluk_k_d_angara
+	}
+	text = {
+		trigger = { this = title:k_gobi }
+		localization_key = iqta_mamluk_k_k_gobi
+	}
+	text = {
+		trigger = { this = title:d_em_tataria }
+		localization_key = iqta_mamluk_k_d_em_tataria
+	}
+	text = {
+		trigger = { this = title:d_em_wuguguo }
+		localization_key = iqta_mamluk_k_d_em_wuguguo
+	}
+	text = {
+		trigger = { this = title:d_gobi_dadaels }
+		localization_key = iqta_mamluk_k_d_gobi_dadaels
+	}
+	text = {
+		trigger = { this = title:d_gobi_shatuoguo }
+		localization_key = iqta_mamluk_k_d_gobi_shatuoguo
+	}
+	text = {
+		trigger = { this = title:d_gobi_ongi }
+		localization_key = iqta_mamluk_k_d_gobi_ongi
+	}
+	text = {
+		trigger = { this = title:e_tartaria }
+		localization_key = iqta_mamluk_k_e_tartaria
+	}
+	text = {
+		trigger = { this = title:k_zhetysu }
+		localization_key = iqta_mamluk_k_k_zhetysu
+	}
+	text = {
+		trigger = { this = title:d_zhetysu }
+		localization_key = iqta_mamluk_k_d_zhetysu
+	}
+	text = {
+		trigger = { this = title:d_alakol }
+		localization_key = iqta_mamluk_k_d_alakol
+	}
+	text = {
+		trigger = { this = title:d_tarbagatai }
+		localization_key = iqta_mamluk_k_d_tarbagatai
+	}
+	text = {
+		trigger = { this = title:d_ili-alatau }
+		localization_key = iqta_mamluk_k_d_ili-alatau
+	}
+	text = {
+		trigger = { this = title:k_cuman }
+		localization_key = iqta_mamluk_k_k_cuman
+	}
+	text = {
+		trigger = { this = title:d_turgay }
+		localization_key = iqta_mamluk_k_d_turgay
+	}
+	text = {
+		trigger = { this = title:d_kokturgay }
+		localization_key = iqta_mamluk_k_d_kokturgay
+	}
+	text = {
+		trigger = { this = title:d_saryarka }
+		localization_key = iqta_mamluk_k_d_saryarka
+	}
+	text = {
+		trigger = { this = title:d_qyzylsaryarka }
+		localization_key = iqta_mamluk_k_d_qyzylsaryarka
+	}
+	text = {
+		trigger = { this = title:d_kazakh }
+		localization_key = iqta_mamluk_k_d_kazakh
+	}
+	text = {
+		trigger = { this = title:k_qara_dala }
+		localization_key = iqta_mamluk_k_k_qara_dala
+	}
+	text = {
+		trigger = { this = title:d_atbasar }
+		localization_key = iqta_mamluk_k_d_atbasar
+	}
+	text = {
+		trigger = { this = title:d_kurgan }
+		localization_key = iqta_mamluk_k_d_kurgan
+	}
+	text = {
+		trigger = { this = title:d_kush-murun }
+		localization_key = iqta_mamluk_k_d_kush-murun
+	}
+	text = {
+		trigger = { this = title:d_tobol-ishim }
+		localization_key = iqta_mamluk_k_d_tobol-ishim
+	}
+	text = {
+		trigger = { this = title:k_saryarka }
+		localization_key = iqta_mamluk_k_k_saryarka
+	}
+	text = {
+		trigger = { this = title:d_karkaraly }
+		localization_key = iqta_mamluk_k_d_karkaraly
+	}
+	text = {
+		trigger = { this = title:d_tokumbay }
+		localization_key = iqta_mamluk_k_d_tokumbay
+	}
+	text = {
+		trigger = { this = title:d_karabas }
+		localization_key = iqta_mamluk_k_d_karabas
+	}
+	text = {
+		trigger = { this = title:d_betpa }
+		localization_key = iqta_mamluk_k_d_betpa
+	}
+	text = {
+		trigger = { this = title:k_kipchak }
+		localization_key = iqta_mamluk_k_k_kipchak
+	}
+	text = {
+		trigger = { this = title:d_semey }
+		localization_key = iqta_mamluk_k_d_semey
+	}
+	text = {
+		trigger = { this = title:d_jinghiz }
+		localization_key = iqta_mamluk_k_d_jinghiz
+	}
+	text = {
+		trigger = { this = title:d_degelen }
+		localization_key = iqta_mamluk_k_d_degelen
+	}
+	text = {
+		trigger = { this = title:d_kentarlau }
+		localization_key = iqta_mamluk_k_d_kentarlau
+	}
+	text = {
+		trigger = { this = title:k_dzungaria }
+		localization_key = iqta_mamluk_k_k_dzungaria
+	}
+	text = {
+		trigger = { this = title:d_kara_khoja }
+		localization_key = iqta_mamluk_k_d_kara_khoja
+	}
+	text = {
+		trigger = { this = title:d_beshbalik }
+		localization_key = iqta_mamluk_k_d_beshbalik
+	}
+	text = {
+		trigger = { this = title:d_altay }
+		localization_key = iqta_mamluk_k_d_altay
+	}
+	text = {
+		trigger = { this = title:d_akaltay }
+		localization_key = iqta_mamluk_k_d_akaltay
+	}
+	text = {
+		trigger = { this = title:d_gurbantunggut }
+		localization_key = iqta_mamluk_k_d_gurbantunggut
+	}
+	text = {
+		trigger = { this = title:d_naiman_gobi }
+		localization_key = iqta_mamluk_k_d_naiman_gobi
+	}
+	text = {
+		trigger = { this = title:e_turan }
+		localization_key = iqta_mamluk_k_e_turan
+	}
+	text = {
+		trigger = { this = title:k_khotan }
+		localization_key = iqta_mamluk_k_k_khotan
+	}
+	text = {
+		trigger = { this = title:d_khotan }
+		localization_key = iqta_mamluk_k_d_khotan
+	}
+	text = {
+		trigger = { this = title:d_kashgar }
+		localization_key = iqta_mamluk_k_d_kashgar
+	}
+	text = {
+		trigger = { this = title:d_karashar }
+		localization_key = iqta_mamluk_k_d_karashar
+	}
+	text = {
+		trigger = { this = title:d_charkliq }
+		localization_key = iqta_mamluk_k_d_charkliq
+	}
+	text = {
+		trigger = { this = title:d_loulan }
+		localization_key = iqta_mamluk_k_d_loulan
+	}
+	text = {
+		trigger = { this = title:k_oghuz_il }
+		localization_key = iqta_mamluk_k_k_oghuz_il
+	}
+	text = {
+		trigger = { this = title:d_transcaspiana }
+		localization_key = iqta_mamluk_k_d_transcaspiana
+	}
+	text = {
+		trigger = { this = title:d_garabogazkol }
+		localization_key = iqta_mamluk_k_d_garabogazkol
+	}
+	text = {
+		trigger = { this = title:d_jemba }
+		localization_key = iqta_mamluk_k_d_jemba
+	}
+	text = {
+		trigger = { this = title:d_aral_il }
+		localization_key = iqta_mamluk_k_d_aral_il
+	}
+	text = {
+		trigger = { this = title:d_barsuki }
+		localization_key = iqta_mamluk_k_d_barsuki
+	}
+	text = {
+		trigger = { this = title:d_aral_karakum }
+		localization_key = iqta_mamluk_k_d_aral_karakum
+	}
+	text = {
+		trigger = { this = title:k_syr_darya }
+		localization_key = iqta_mamluk_k_k_syr_darya
+	}
+	text = {
+		trigger = { this = title:d_syr_darya }
+		localization_key = iqta_mamluk_k_d_syr_darya
+	}
+	text = {
+		trigger = { this = title:d_chah }
+		localization_key = iqta_mamluk_k_d_chah
+	}
+	text = {
+		trigger = { this = title:d_muyunkum }
+		localization_key = iqta_mamluk_k_d_muyunkum
+	}
+	text = {
+		trigger = { this = title:d_talas_alatau }
+		localization_key = iqta_mamluk_k_d_talas_alatau
+	}
+	text = {
+		trigger = { this = title:k_transoxiana }
+		localization_key = iqta_mamluk_k_k_transoxiana
+	}
+	text = {
+		trigger = { this = title:d_soghd }
+		localization_key = iqta_mamluk_k_d_soghd
+	}
+	text = {
+		trigger = { this = title:d_badakhshan }
+		localization_key = iqta_mamluk_k_d_badakhshan
+	}
+	text = {
+		trigger = { this = title:d_khuttal }
+		localization_key = iqta_mamluk_k_d_khuttal
+	}
+	text = {
+		trigger = { this = title:d_osrushana }
+		localization_key = iqta_mamluk_k_d_osrushana
+	}
+	text = {
+		trigger = { this = title:d_ferghana }
+		localization_key = iqta_mamluk_k_d_ferghana
+	}
+	text = {
+		trigger = { this = title:d_khorezm }
+		localization_key = iqta_mamluk_k_d_khorezm
+	}
+	text = {
+		trigger = { this = title:d_uzboy }
+		localization_key = iqta_mamluk_k_d_uzboy
+	}
+	text = {
+		trigger = { this = title:e_bactria }
+		localization_key = iqta_mamluk_k_e_bactria
+	}
+	text = {
+		trigger = { this = title:e_persia }
+		localization_key = iqta_mamluk_k_e_persia
+	}
+	text = {
+		trigger = { this = title:k_persia }
+		localization_key = iqta_mamluk_k_k_persia
+	}
+	text = {
+		trigger = { this = title:d_isfahan }
+		localization_key = iqta_mamluk_k_d_isfahan
+	}
+	text = {
+		trigger = { this = title:d_kirman }
+		localization_key = iqta_mamluk_k_d_kirman
+	}
+	text = {
+		trigger = { this = title:d_yazd }
+		localization_key = iqta_mamluk_k_d_yazd
+	}
+	text = {
+		trigger = { this = title:d_rayy }
+		localization_key = iqta_mamluk_k_d_rayy
+	}
+	text = {
+		trigger = { this = title:d_hamadan }
+		localization_key = iqta_mamluk_k_d_hamadan
+	}
+	text = {
+		trigger = { this = title:d_fars }
+		localization_key = iqta_mamluk_k_d_fars
+	}
+	text = {
+		trigger = { this = title:d_hormuz }
+		localization_key = iqta_mamluk_k_d_hormuz
+	}
+	text = {
+		trigger = { this = title:d_khuzestan }
+		localization_key = iqta_mamluk_k_d_khuzestan
+	}
+	text = {
+		trigger = { this = title:d_kermanshah }
+		localization_key = iqta_mamluk_k_d_kermanshah
+	}
+	text = {
+		trigger = { this = title:k_khorasan }
+		localization_key = iqta_mamluk_k_k_khorasan
+	}
+	text = {
+		trigger = { this = title:d_nishapur }
+		localization_key = iqta_mamluk_k_d_nishapur
+	}
+	text = {
+		trigger = { this = title:d_merv }
+		localization_key = iqta_mamluk_k_d_merv
+	}
+	text = {
+		trigger = { this = title:d_ghur }
+		localization_key = iqta_mamluk_k_d_ghur
+	}
+	text = {
+		trigger = { this = title:d_herat }
+		localization_key = iqta_mamluk_k_d_herat
+	}
+	text = {
+		trigger = { this = title:d_balkh }
+		localization_key = iqta_mamluk_k_d_balkh
+	}
+	text = {
+		trigger = { this = title:d_nasa }
+		localization_key = iqta_mamluk_k_d_nasa
+	}
+	text = {
+		trigger = { this = title:d_kohestan }
+		localization_key = iqta_mamluk_k_d_kohestan
+	}
+	text = {
+		trigger = { this = title:k_daylam }
+		localization_key = iqta_mamluk_k_k_daylam
+	}
+	text = {
+		trigger = { this = title:d_daylam }
+		localization_key = iqta_mamluk_k_d_daylam
+	}
+	text = {
+		trigger = { this = title:d_tabaristan }
+		localization_key = iqta_mamluk_k_d_tabaristan
+	}
+	text = {
+		trigger = { this = title:d_gurgan }
+		localization_key = iqta_mamluk_k_d_gurgan
+	}
+	text = {
+		trigger = { this = title:d_azerbaijan }
+		localization_key = iqta_mamluk_k_d_azerbaijan
+	}
+	text = {
+		trigger = { this = title:d_shirvan }
+		localization_key = iqta_mamluk_k_d_shirvan
+	}
+	text = {
+		trigger = { this = title:k_makran }
+		localization_key = iqta_mamluk_k_k_makran
+	}
+	text = {
+		trigger = { this = title:d_makran }
+		localization_key = iqta_mamluk_k_d_makran
+	}
+	text = {
+		trigger = { this = title:d_jabal_kufs }
+		localization_key = iqta_mamluk_k_d_jabal_kufs
+	}
+	text = {
+		trigger = { this = title:d_sistan }
+		localization_key = iqta_mamluk_k_d_sistan
+	}
+	text = {
+		trigger = { this = title:k_kabulistan }
+		localization_key = iqta_mamluk_k_k_kabulistan
+	}
+	text = {
+		trigger = { this = title:d_kabul }
+		localization_key = iqta_mamluk_k_d_kabul
+	}
+	text = {
+		trigger = { this = title:d_zabulistan }
+		localization_key = iqta_mamluk_k_d_zabulistan
+	}
+	text = {
+		trigger = { this = title:k_mesopotamia }
+		localization_key = iqta_mamluk_k_k_mesopotamia
+	}
+	text = {
+		trigger = { this = title:d_samarra }
+		localization_key = iqta_mamluk_k_d_samarra
+	}
+	text = {
+		trigger = { this = title:d_wasit }
+		localization_key = iqta_mamluk_k_d_wasit
+	}
+	text = {
+		trigger = { this = title:d_kufa }
+		localization_key = iqta_mamluk_k_d_kufa
+	}
+	text = {
+		trigger = { this = title:d_basra }
+		localization_key = iqta_mamluk_k_d_basra
+	}
+	text = {
+		trigger = { this = title:d_baghdad }
+		localization_key = iqta_mamluk_k_d_baghdad
+	}
+	text = {
+		trigger = { this = title:k_jazira }
+		localization_key = iqta_mamluk_k_k_jazira
+	}
+	text = {
+		trigger = { this = title:d_diyarrabia }
+		localization_key = iqta_mamluk_k_d_diyarrabia
+	}
+	text = {
+		trigger = { this = title:d_diyarmudar }
+		localization_key = iqta_mamluk_k_d_diyarmudar
+	}
+	text = {
+		trigger = { this = title:d_diyarbakr }
+		localization_key = iqta_mamluk_k_d_diyarbakr
+	}
+	text = {
+		trigger = { this = title:d_euphrates }
+		localization_key = iqta_mamluk_k_d_euphrates
+	}
+	text = {
+		trigger = { this = title:d_kurdistan }
+		localization_key = iqta_mamluk_k_d_kurdistan
+	}
+	text = {
+		trigger = { this = title:e_carpathia }
+		localization_key = iqta_mamluk_k_e_carpathia
+	}
+	text = {
+		trigger = { this = title:k_dacia }
+		localization_key = iqta_mamluk_k_k_dacia
+	}
+	text = {
+		trigger = { this = title:d_transylvanian_alps }
+		localization_key = iqta_mamluk_k_d_transylvanian_alps
+	}
+	text = {
+		trigger = { this = title:d_muntenia }
+		localization_key = iqta_mamluk_k_d_muntenia
+	}
+	text = {
+		trigger = { this = title:d_oltenia }
+		localization_key = iqta_mamluk_k_d_oltenia
+	}
+	text = {
+		trigger = { this = title:k_moldavia }
+		localization_key = iqta_mamluk_k_k_moldavia
+	}
+	text = {
+		trigger = { this = title:d_bukovina }
+		localization_key = iqta_mamluk_k_d_bukovina
+	}
+	text = {
+		trigger = { this = title:d_moldova }
+		localization_key = iqta_mamluk_k_d_moldova
+	}
+	text = {
+		trigger = { this = title:d_bugeac }
+		localization_key = iqta_mamluk_k_d_bugeac
+	}
+	text = {
+		trigger = { this = title:k_hungary }
+		localization_key = iqta_mamluk_k_k_hungary
+	}
+	text = {
+		trigger = { this = title:d_visegrad }
+		localization_key = iqta_mamluk_k_d_visegrad
+	}
+	text = {
+		trigger = { this = title:d_somogy }
+		localization_key = iqta_mamluk_k_d_somogy
+	}
+	text = {
+		trigger = { this = title:d_nyitra }
+		localization_key = iqta_mamluk_k_d_nyitra
+	}
+	text = {
+		trigger = { this = title:d_ungvar }
+		localization_key = iqta_mamluk_k_d_ungvar
+	}
+	text = {
+		trigger = { this = title:d_transcarpathia }
+		localization_key = iqta_mamluk_k_d_transcarpathia
+	}
+	text = {
+		trigger = { this = title:d_transylvania }
+		localization_key = iqta_mamluk_k_d_transylvania
+	}
+	text = {
+		trigger = { this = title:d_bihar }
+		localization_key = iqta_mamluk_k_d_bihar
+	}
+	text = {
+		trigger = { this = title:d_temes }
+		localization_key = iqta_mamluk_k_d_temes
+	}
+	text = {
+		trigger = { this = title:d_bacs }
+		localization_key = iqta_mamluk_k_d_bacs
+	}
+	text = {
+		trigger = { this = title:d_gyor }
+		localization_key = iqta_mamluk_k_d_gyor
+	}
+	text = {
+		trigger = { this = title:d_syrmia }
+		localization_key = iqta_mamluk_k_d_syrmia
+	}
+	text = {
+		trigger = { this = title:e_france }
+		localization_key = iqta_mamluk_k_e_france
+	}
+	text = {
+		trigger = { this = title:k_france }
+		localization_key = iqta_mamluk_k_k_france
+	}
+	text = {
+		trigger = { this = title:d_valois }
+		localization_key = iqta_mamluk_k_d_valois
+	}
+	text = {
+		trigger = { this = title:d_berry }
+		localization_key = iqta_mamluk_k_d_berry
+	}
+	text = {
+		trigger = { this = title:d_anjou }
+		localization_key = iqta_mamluk_k_d_anjou
+	}
+	text = {
+		trigger = { this = title:d_normandy }
+		localization_key = iqta_mamluk_k_d_normandy
+	}
+	text = {
+		trigger = { this = title:d_orleans }
+		localization_key = iqta_mamluk_k_d_orleans
+	}
+	text = {
+		trigger = { this = title:d_champagne }
+		localization_key = iqta_mamluk_k_d_champagne
+	}
+	text = {
+		trigger = { this = title:d_burgundy }
+		localization_key = iqta_mamluk_k_d_burgundy
+	}
+	text = {
+		trigger = { this = title:d_flanders }
+		localization_key = iqta_mamluk_k_d_flanders
+	}
+	text = {
+		trigger = { this = title:k_aquitaine }
+		localization_key = iqta_mamluk_k_k_aquitaine
+	}
+	text = {
+		trigger = { this = title:d_gascogne }
+		localization_key = iqta_mamluk_k_d_gascogne
+	}
+	text = {
+		trigger = { this = title:d_aquitaine }
+		localization_key = iqta_mamluk_k_d_aquitaine
+	}
+	text = {
+		trigger = { this = title:d_toulouse }
+		localization_key = iqta_mamluk_k_d_toulouse
+	}
+	text = {
+		trigger = { this = title:d_languedoc }
+		localization_key = iqta_mamluk_k_d_languedoc
+	}
+	text = {
+		trigger = { this = title:d_armagnac }
+		localization_key = iqta_mamluk_k_d_armagnac
+	}
+	text = {
+		trigger = { this = title:d_poitou }
+		localization_key = iqta_mamluk_k_d_poitou
+	}
+	text = {
+		trigger = { this = title:d_auvergne }
+		localization_key = iqta_mamluk_k_d_auvergne
+	}
+	text = {
+		trigger = { this = title:d_bourbon }
+		localization_key = iqta_mamluk_k_d_bourbon
+	}
+	text = {
+		trigger = { this = title:k_brittany }
+		localization_key = iqta_mamluk_k_k_brittany
+	}
+	text = {
+		trigger = { this = title:d_brittany }
+		localization_key = iqta_mamluk_k_d_brittany
+	}
+	text = {
+		trigger = { this = title:k_burgundy }
+		localization_key = iqta_mamluk_k_k_burgundy
+	}
+	text = {
+		trigger = { this = title:d_provence }
+		localization_key = iqta_mamluk_k_d_provence
+	}
+	text = {
+		trigger = { this = title:d_savoie }
+		localization_key = iqta_mamluk_k_d_savoie
+	}
+	text = {
+		trigger = { this = title:d_dauphine }
+		localization_key = iqta_mamluk_k_d_dauphine
+	}
+	text = {
+		trigger = { this = title:d_upper_burgundy }
+		localization_key = iqta_mamluk_k_d_upper_burgundy
+	}
+	text = {
+		trigger = { this = title:d_transjurania }
+		localization_key = iqta_mamluk_k_d_transjurania
+	}
+	text = {
+		trigger = { this = title:e_spain }
+		localization_key = iqta_mamluk_k_e_spain
+	}
+	text = {
+		trigger = { this = title:k_andalusia }
+		localization_key = iqta_mamluk_k_k_andalusia
+	}
+	text = {
+		trigger = { this = title:d_cordoba }
+		localization_key = iqta_mamluk_k_d_cordoba
+	}
+	text = {
+		trigger = { this = title:d_granada }
+		localization_key = iqta_mamluk_k_d_granada
+	}
+	text = {
+		trigger = { this = title:d_sevilla }
+		localization_key = iqta_mamluk_k_d_sevilla
+	}
+	text = {
+		trigger = { this = title:d_toledo }
+		localization_key = iqta_mamluk_k_d_toledo
+	}
+	text = {
+		trigger = { this = title:k_badajoz }
+		localization_key = iqta_mamluk_k_k_badajoz
+	}
+	text = {
+		trigger = { this = title:d_beja }
+		localization_key = iqta_mamluk_k_d_beja
+	}
+	text = {
+		trigger = { this = title:d_badajoz }
+		localization_key = iqta_mamluk_k_d_badajoz
+	}
+	text = {
+		trigger = { this = title:d_algarve }
+		localization_key = iqta_mamluk_k_d_algarve
+	}
+	text = {
+		trigger = { this = title:k_valencia }
+		localization_key = iqta_mamluk_k_k_valencia
+	}
+	text = {
+		trigger = { this = title:d_valencia }
+		localization_key = iqta_mamluk_k_d_valencia
+	}
+	text = {
+		trigger = { this = title:d_mallorca }
+		localization_key = iqta_mamluk_k_d_mallorca
+	}
+	text = {
+		trigger = { this = title:d_murcia }
+		localization_key = iqta_mamluk_k_d_murcia
+	}
+	text = {
+		trigger = { this = title:k_castille }
+		localization_key = iqta_mamluk_k_k_castille
+	}
+	text = {
+		trigger = { this = title:d_castilla }
+		localization_key = iqta_mamluk_k_d_castilla
+	}
+	text = {
+		trigger = { this = title:d_cantabria }
+		localization_key = iqta_mamluk_k_d_cantabria
+	}
+	text = {
+		trigger = { this = title:k_aragon }
+		localization_key = iqta_mamluk_k_k_aragon
+	}
+	text = {
+		trigger = { this = title:d_aragon }
+		localization_key = iqta_mamluk_k_d_aragon
+	}
+	text = {
+		trigger = { this = title:d_barcelona }
+		localization_key = iqta_mamluk_k_d_barcelona
+	}
+	text = {
+		trigger = { this = title:k_navarra }
+		localization_key = iqta_mamluk_k_k_navarra
+	}
+	text = {
+		trigger = { this = title:d_navarra }
+		localization_key = iqta_mamluk_k_d_navarra
+	}
+	text = {
+		trigger = { this = title:d_viscaya }
+		localization_key = iqta_mamluk_k_d_viscaya
+	}
+	text = {
+		trigger = { this = title:k_asturias }
+		localization_key = iqta_mamluk_k_k_asturias
+	}
+	text = {
+		trigger = { this = title:k_leon }
+		localization_key = iqta_mamluk_k_k_leon
+	}
+	text = {
+		trigger = { this = title:d_leon }
+		localization_key = iqta_mamluk_k_d_leon
+	}
+	text = {
+		trigger = { this = title:d_asturias }
+		localization_key = iqta_mamluk_k_d_asturias
+	}
+	text = {
+		trigger = { this = title:k_spanish_galicia }
+		localization_key = iqta_mamluk_k_k_spanish_galicia
+	}
+	text = {
+		trigger = { this = title:d_galicia }
+		localization_key = iqta_mamluk_k_d_galicia
+	}
+	text = {
+		trigger = { this = title:k_portugal }
+		localization_key = iqta_mamluk_k_k_portugal
+	}
+	text = {
+		trigger = { this = title:d_porto }
+		localization_key = iqta_mamluk_k_d_porto
+	}
+	text = {
+		trigger = { this = title:d_coimbra }
+		localization_key = iqta_mamluk_k_d_coimbra
+	}
+	text = {
+		trigger = { this = title:e_maghreb }
+		localization_key = iqta_mamluk_k_e_maghreb
+	}
+	text = {
+		trigger = { this = title:k_maghreb }
+		localization_key = iqta_mamluk_k_k_maghreb
+	}
+	text = {
+		trigger = { this = title:d_marrakesh }
+		localization_key = iqta_mamluk_k_d_marrakesh
+	}
+	text = {
+		trigger = { this = title:d_sous }
+		localization_key = iqta_mamluk_k_d_sous
+	}
+	text = {
+		trigger = { this = title:d_tafilalt }
+		localization_key = iqta_mamluk_k_d_tafilalt
+	}
+	text = {
+		trigger = { this = title:d_fes }
+		localization_key = iqta_mamluk_k_d_fes
+	}
+	text = {
+		trigger = { this = title:d_rif }
+		localization_key = iqta_mamluk_k_d_rif
+	}
+	text = {
+		trigger = { this = title:d_canarias }
+		localization_key = iqta_mamluk_k_d_canarias
+	}
+	text = {
+		trigger = { this = title:k_canarias }
+		localization_key = iqta_mamluk_k_k_canarias
+	}
+	text = {
+		trigger = { this = title:k_tahert }
+		localization_key = iqta_mamluk_k_k_tahert
+	}
+	text = {
+		trigger = { this = title:d_tlemcen }
+		localization_key = iqta_mamluk_k_d_tlemcen
+	}
+	text = {
+		trigger = { this = title:d_tahert }
+		localization_key = iqta_mamluk_k_d_tahert
+	}
+	text = {
+		trigger = { this = title:d_alger }
+		localization_key = iqta_mamluk_k_d_alger
+	}
+	text = {
+		trigger = { this = title:d_bejaia }
+		localization_key = iqta_mamluk_k_d_bejaia
+	}
+	text = {
+		trigger = { this = title:d_zab }
+		localization_key = iqta_mamluk_k_d_zab
+	}
+	text = {
+		trigger = { this = title:d_mzab }
+		localization_key = iqta_mamluk_k_d_mzab
+	}
+	text = {
+		trigger = { this = title:k_africa }
+		localization_key = iqta_mamluk_k_k_africa
+	}
+	text = {
+		trigger = { this = title:d_kairouan }
+		localization_key = iqta_mamluk_k_d_kairouan
+	}
+	text = {
+		trigger = { this = title:d_tunis }
+		localization_key = iqta_mamluk_k_d_tunis
+	}
+	text = {
+		trigger = { this = title:d_kroumerie }
+		localization_key = iqta_mamluk_k_d_kroumerie
+	}
+	text = {
+		trigger = { this = title:d_gabes }
+		localization_key = iqta_mamluk_k_d_gabes
+	}
+	text = {
+		trigger = { this = title:d_jerid }
+		localization_key = iqta_mamluk_k_d_jerid
+	}
+	text = {
+		trigger = { this = title:d_tripolitania }
+		localization_key = iqta_mamluk_k_d_tripolitania
+	}
+	text = {
+		trigger = { this = title:d_syrte }
+		localization_key = iqta_mamluk_k_d_syrte
+	}
+	text = {
+		trigger = { this = title:k_anbiya }
+		localization_key = iqta_mamluk_k_k_anbiya
+	}
+	text = {
+		trigger = { this = title:d_zammour }
+		localization_key = iqta_mamluk_k_d_zammour
+	}
+	text = {
+		trigger = { this = title:d_adrar }
+		localization_key = iqta_mamluk_k_d_adrar
+	}
+	text = {
+		trigger = { this = title:d_touat }
+		localization_key = iqta_mamluk_k_d_touat
+	}
+	text = {
+		trigger = { this = title:d_taghaza }
+		localization_key = iqta_mamluk_k_d_taghaza
+	}
+	text = {
+		trigger = { this = title:k_sahara }
+		localization_key = iqta_mamluk_k_k_sahara
+	}
+	text = {
+		trigger = { this = title:d_tadmekka }
+		localization_key = iqta_mamluk_k_d_tadmekka
+	}
+	text = {
+		trigger = { this = title:d_ghat }
+		localization_key = iqta_mamluk_k_d_ghat
+	}
+	text = {
+		trigger = { this = title:d_air }
+		localization_key = iqta_mamluk_k_d_air
+	}
+	text = {
+		trigger = { this = title:d_kawar }
+		localization_key = iqta_mamluk_k_d_kawar
+	}
+	text = {
+		trigger = { this = title:d_tibesti }
+		localization_key = iqta_mamluk_k_d_tibesti
+	}
+	text = {
+		trigger = { this = title:d_fezzan }
+		localization_key = iqta_mamluk_k_d_fezzan
+	}
+	text = {
+		trigger = { this = title:e_arabia }
+		localization_key = iqta_mamluk_k_e_arabia
+	}
+	text = {
+		trigger = { this = title:k_israel }
+		localization_key = iqta_mamluk_k_k_israel
+	}
+	text = {
+		trigger = { this = title:k_arabia }
+		localization_key = iqta_mamluk_k_k_arabia
+	}
+	text = {
+		trigger = { this = title:d_jawf }
+		localization_key = iqta_mamluk_k_d_jawf
+	}
+	text = {
+		trigger = { this = title:d_amman }
+		localization_key = iqta_mamluk_k_d_amman
+	}
+	text = {
+		trigger = { this = title:d_shammar }
+		localization_key = iqta_mamluk_k_d_shammar
+	}
+	text = {
+		trigger = { this = title:d_medina }
+		localization_key = iqta_mamluk_k_d_medina
+	}
+	text = {
+		trigger = { this = title:d_mecca }
+		localization_key = iqta_mamluk_k_d_mecca
+	}
+	text = {
+		trigger = { this = title:d_asir }
+		localization_key = iqta_mamluk_k_d_asir
+	}
+	text = {
+		trigger = { this = title:d_najd }
+		localization_key = iqta_mamluk_k_d_najd
+	}
+	text = {
+		trigger = { this = title:d_yamama }
+		localization_key = iqta_mamluk_k_d_yamama
+	}
+	text = {
+		trigger = { this = title:d_al-hasa }
+		localization_key = iqta_mamluk_k_d_al-hasa
+	}
+	text = {
+		trigger = { this = title:d_bahrain }
+		localization_key = iqta_mamluk_k_d_bahrain
+	}
+	text = {
+		trigger = { this = title:d_oman }
+		localization_key = iqta_mamluk_k_d_oman
+	}
+	text = {
+		trigger = { this = title:k_yemen }
+		localization_key = iqta_mamluk_k_k_yemen
+	}
+	text = {
+		trigger = { this = title:d_sanaa }
+		localization_key = iqta_mamluk_k_d_sanaa
+	}
+	text = {
+		trigger = { this = title:d_jawf-al-yamani }
+		localization_key = iqta_mamluk_k_d_jawf-al-yamani
+	}
+	text = {
+		trigger = { this = title:d_taizz }
+		localization_key = iqta_mamluk_k_d_taizz
+	}
+	text = {
+		trigger = { this = title:d_hadramawt }
+		localization_key = iqta_mamluk_k_d_hadramawt
+	}
+	text = {
+		trigger = { this = title:d_mahra }
+		localization_key = iqta_mamluk_k_d_mahra
+	}
+	text = {
+		trigger = { this = title:d_socotra }
+		localization_key = iqta_mamluk_k_d_socotra
+	}
+	text = {
+		trigger = { this = title:k_egypt }
+		localization_key = iqta_mamluk_k_k_egypt
+	}
+	text = {
+		trigger = { this = title:d_cyrenaica }
+		localization_key = iqta_mamluk_k_d_cyrenaica
+	}
+	text = {
+		trigger = { this = title:d_alexandria }
+		localization_key = iqta_mamluk_k_d_alexandria
+	}
+	text = {
+		trigger = { this = title:d_delta }
+		localization_key = iqta_mamluk_k_d_delta
+	}
+	text = {
+		trigger = { this = title:d_cairo }
+		localization_key = iqta_mamluk_k_d_cairo
+	}
+	text = {
+		trigger = { this = title:d_al-wahat }
+		localization_key = iqta_mamluk_k_d_al-wahat
+	}
+	text = {
+		trigger = { this = title:d_al-said }
+		localization_key = iqta_mamluk_k_d_al-said
+	}
+	text = {
+		trigger = { this = title:d_eastern_desert }
+		localization_key = iqta_mamluk_k_d_eastern_desert
+	}
+	text = {
+		trigger = { this = title:d_sinai }
+		localization_key = iqta_mamluk_k_d_sinai
+	}
+	text = {
+		trigger = { this = title:k_jerusalem }
+		localization_key = iqta_mamluk_k_k_jerusalem
+	}
+	text = {
+		trigger = { this = title:d_oultrejourdain }
+		localization_key = iqta_mamluk_k_d_oultrejourdain
+	}
+	text = {
+		trigger = { this = title:d_palestine }
+		localization_key = iqta_mamluk_k_d_palestine
+	}
+	text = {
+		trigger = { this = title:d_urdunn }
+		localization_key = iqta_mamluk_k_d_urdunn
+	}
+	text = {
+		trigger = { this = title:k_syria }
+		localization_key = iqta_mamluk_k_k_syria
+	}
+	text = {
+		trigger = { this = title:d_aleppo }
+		localization_key = iqta_mamluk_k_d_aleppo
+	}
+	text = {
+		trigger = { this = title:d_edessa }
+		localization_key = iqta_mamluk_k_d_edessa
+	}
+	text = {
+		trigger = { this = title:d_homs }
+		localization_key = iqta_mamluk_k_d_homs
+	}
+	text = {
+		trigger = { this = title:d_antioch }
+		localization_key = iqta_mamluk_k_d_antioch
+	}
+	text = {
+		trigger = { this = title:d_lebanon }
+		localization_key = iqta_mamluk_k_d_lebanon
+	}
+	text = {
+		trigger = { this = title:d_damascus }
+		localization_key = iqta_mamluk_k_d_damascus
+	}
+	text = {
+		trigger = { this = title:d_palmyra }
+		localization_key = iqta_mamluk_k_d_palmyra
+	}
+	text = {
+		trigger = { this = title:e_abyssinia }
+		localization_key = iqta_mamluk_k_e_abyssinia
+	}
+	text = {
+		trigger = { this = title:k_abyssinia }
+		localization_key = iqta_mamluk_k_k_abyssinia
+	}
+	text = {
+		trigger = { this = title:d_aksum }
+		localization_key = iqta_mamluk_k_d_aksum
+	}
+	text = {
+		trigger = { this = title:d_dahlaks }
+		localization_key = iqta_mamluk_k_d_dahlaks
+	}
+	text = {
+		trigger = { this = title:d_lasta }
+		localization_key = iqta_mamluk_k_d_lasta
+	}
+	text = {
+		trigger = { this = title:d_gondar }
+		localization_key = iqta_mamluk_k_d_gondar
+	}
+	text = {
+		trigger = { this = title:d_gojjam }
+		localization_key = iqta_mamluk_k_d_gojjam
+	}
+	text = {
+		trigger = { this = title:d_showa }
+		localization_key = iqta_mamluk_k_d_showa
+	}
+	text = {
+		trigger = { this = title:k_nubia }
+		localization_key = iqta_mamluk_k_k_nubia
+	}
+	text = {
+		trigger = { this = title:d_nobatia }
+		localization_key = iqta_mamluk_k_d_nobatia
+	}
+	text = {
+		trigger = { this = title:d_makuria }
+		localization_key = iqta_mamluk_k_d_makuria
+	}
+	text = {
+		trigger = { this = title:d_shamir }
+		localization_key = iqta_mamluk_k_d_shamir
+	}
+	text = {
+		trigger = { this = title:d_alwa }
+		localization_key = iqta_mamluk_k_d_alwa
+	}
+	text = {
+		trigger = { this = title:d_sennar }
+		localization_key = iqta_mamluk_k_d_sennar
+	}
+	text = {
+		trigger = { this = title:k_blemmyia }
+		localization_key = iqta_mamluk_k_k_blemmyia
+	}
+	text = {
+		trigger = { this = title:d_naqis }
+		localization_key = iqta_mamluk_k_d_naqis
+	}
+	text = {
+		trigger = { this = title:d_bazin }
+		localization_key = iqta_mamluk_k_d_bazin
+	}
+	text = {
+		trigger = { this = title:d_baqlin }
+		localization_key = iqta_mamluk_k_d_baqlin
+	}
+	text = {
+		trigger = { this = title:k_damot }
+		localization_key = iqta_mamluk_k_k_damot
+	}
+	text = {
+		trigger = { this = title:d_damot }
+		localization_key = iqta_mamluk_k_d_damot
+	}
+	text = {
+		trigger = { this = title:d_kaffa }
+		localization_key = iqta_mamluk_k_d_kaffa
+	}
+	text = {
+		trigger = { this = title:d_sharka }
+		localization_key = iqta_mamluk_k_d_sharka
+	}
+	text = {
+		trigger = { this = title:k_adal }
+		localization_key = iqta_mamluk_k_k_adal
+	}
+	text = {
+		trigger = { this = title:d_dawaro }
+		localization_key = iqta_mamluk_k_d_dawaro
+	}
+	text = {
+		trigger = { this = title:d_adal }
+		localization_key = iqta_mamluk_k_d_adal
+	}
+	text = {
+		trigger = { this = title:d_mora }
+		localization_key = iqta_mamluk_k_d_mora
+	}
+	text = {
+		trigger = { this = title:d_danakil }
+		localization_key = iqta_mamluk_k_d_danakil
+	}
+	text = {
+		trigger = { this = title:d_zaila }
+		localization_key = iqta_mamluk_k_d_zaila
+	}
+	text = {
+		trigger = { this = title:d_sanaag }
+		localization_key = iqta_mamluk_k_d_sanaag
+	}
+	text = {
+		trigger = { this = title:e_azania }
+		localization_key = iqta_mamluk_k_e_azania
+	}
+	text = {
+		trigger = { this = title:k_ajuraan }
+		localization_key = iqta_mamluk_k_k_ajuraan
+	}
+	text = {
+		trigger = { this = title:d_hafun }
+		localization_key = iqta_mamluk_k_d_hafun
+	}
+	text = {
+		trigger = { this = title:d_mogadishu }
+		localization_key = iqta_mamluk_k_d_mogadishu
+	}
+	text = {
+		trigger = { this = title:d_west_ajuraan }
+		localization_key = iqta_mamluk_k_d_west_ajuraan
+	}
+	text = {
+		trigger = { this = title:k_bale }
+		localization_key = iqta_mamluk_k_k_bale
+	}
+	text = {
+		trigger = { this = title:d_shabelle }
+		localization_key = iqta_mamluk_k_d_shabelle
+	}
+	text = {
+		trigger = { this = title:d_bali }
+		localization_key = iqta_mamluk_k_d_bali
+	}
+	text = {
+		trigger = { this = title:d_samalo }
+		localization_key = iqta_mamluk_k_d_samalo
+	}
+	text = {
+		trigger = { this = title:k_zanj }
+		localization_key = iqta_mamluk_k_k_zanj
+	}
+	text = {
+		trigger = { this = title:d_pate }
+		localization_key = iqta_mamluk_k_d_pate
+	}
+	text = {
+		trigger = { this = title:d_mombasa }
+		localization_key = iqta_mamluk_k_d_mombasa
+	}
+	text = {
+		trigger = { this = title:d_bonde_la_ufa }
+		localization_key = iqta_mamluk_k_d_bonde_la_ufa
+	}
+	text = {
+		trigger = { this = title:d_zanzibar }
+		localization_key = iqta_mamluk_k_d_zanzibar
+	}
+	text = {
+		trigger = { this = title:e_kanem_bornu }
+		localization_key = iqta_mamluk_k_e_kanem_bornu
+	}
+	text = {
+		trigger = { this = title:k_kanem }
+		localization_key = iqta_mamluk_k_k_kanem
+	}
+	text = {
+		trigger = { this = title:d_kanem }
+		localization_key = iqta_mamluk_k_d_kanem
+	}
+	text = {
+		trigger = { this = title:d_bornu }
+		localization_key = iqta_mamluk_k_d_bornu
+	}
+	text = {
+		trigger = { this = title:d_kagha }
+		localization_key = iqta_mamluk_k_d_kagha
+	}
+	text = {
+		trigger = { this = title:k_sao }
+		localization_key = iqta_mamluk_k_k_sao
+	}
+	text = {
+		trigger = { this = title:d_baguirmi }
+		localization_key = iqta_mamluk_k_d_baguirmi
+	}
+	text = {
+		trigger = { this = title:d_salamat }
+		localization_key = iqta_mamluk_k_d_salamat
+	}
+	text = {
+		trigger = { this = title:d_wandala }
+		localization_key = iqta_mamluk_k_d_wandala
+	}
+	text = {
+		trigger = { this = title:k_hausaland }
+		localization_key = iqta_mamluk_k_k_hausaland
+	}
+	text = {
+		trigger = { this = title:d_kano }
+		localization_key = iqta_mamluk_k_d_kano
+	}
+	text = {
+		trigger = { this = title:d_katsina }
+		localization_key = iqta_mamluk_k_d_katsina
+	}
+	text = {
+		trigger = { this = title:d_kebbi }
+		localization_key = iqta_mamluk_k_d_kebbi
+	}
+	text = {
+		trigger = { this = title:d_gobir }
+		localization_key = iqta_mamluk_k_d_gobir
+	}
+	text = {
+		trigger = { this = title:k_darfur }
+		localization_key = iqta_mamluk_k_k_darfur
+	}
+	text = {
+		trigger = { this = title:d_darfur }
+		localization_key = iqta_mamluk_k_d_darfur
+	}
+	text = {
+		trigger = { this = title:d_west_darfur }
+		localization_key = iqta_mamluk_k_d_west_darfur
+	}
+	text = {
+		trigger = { this = title:d_wadai }
+		localization_key = iqta_mamluk_k_d_wadai
+	}
+	text = {
+		trigger = { this = title:d_kordofan }
+		localization_key = iqta_mamluk_k_d_kordofan
+	}
+	text = {
+		trigger = { this = title:e_mali }
+		localization_key = iqta_mamluk_k_e_mali
+	}
+	text = {
+		trigger = { this = title:k_songhay }
+		localization_key = iqta_mamluk_k_k_songhay
+	}
+	text = {
+		trigger = { this = title:d_kawkaw }
+		localization_key = iqta_mamluk_k_d_kawkaw
+	}
+	text = {
+		trigger = { this = title:d_timbuktu }
+		localization_key = iqta_mamluk_k_d_timbuktu
+	}
+	text = {
+		trigger = { this = title:d_dendi }
+		localization_key = iqta_mamluk_k_d_dendi
+	}
+	text = {
+		trigger = { this = title:k_gurma }
+		localization_key = iqta_mamluk_k_k_gurma
+	}
+	text = {
+		trigger = { this = title:d_lower_gurma }
+		localization_key = iqta_mamluk_k_d_lower_gurma
+	}
+	text = {
+		trigger = { this = title:d_upper_gurma }
+		localization_key = iqta_mamluk_k_d_upper_gurma
+	}
+	text = {
+		trigger = { this = title:d_yatenga }
+		localization_key = iqta_mamluk_k_d_yatenga
+	}
+	text = {
+		trigger = { this = title:k_ghana }
+		localization_key = iqta_mamluk_k_k_ghana
+	}
+	text = {
+		trigger = { this = title:d_wagadu }
+		localization_key = iqta_mamluk_k_d_wagadu
+	}
+	text = {
+		trigger = { this = title:d_mema }
+		localization_key = iqta_mamluk_k_d_mema
+	}
+	text = {
+		trigger = { this = title:d_tagant }
+		localization_key = iqta_mamluk_k_d_tagant
+	}
+	text = {
+		trigger = { this = title:d_diafunu }
+		localization_key = iqta_mamluk_k_d_diafunu
+	}
+	text = {
+		trigger = { this = title:d_kaniaga }
+		localization_key = iqta_mamluk_k_d_kaniaga
+	}
+	text = {
+		trigger = { this = title:k_mali }
+		localization_key = iqta_mamluk_k_k_mali
+	}
+	text = {
+		trigger = { this = title:d_manding }
+		localization_key = iqta_mamluk_k_d_manding
+	}
+	text = {
+		trigger = { this = title:d_bambuk }
+		localization_key = iqta_mamluk_k_d_bambuk
+	}
+	text = {
+		trigger = { this = title:d_futa_jalon }
+		localization_key = iqta_mamluk_k_d_futa_jalon
+	}
+	text = {
+		trigger = { this = title:d_loma }
+		localization_key = iqta_mamluk_k_d_loma
+	}
+	text = {
+		trigger = { this = title:k_takrur }
+		localization_key = iqta_mamluk_k_k_takrur
+	}
+	text = {
+		trigger = { this = title:d_takrur }
+		localization_key = iqta_mamluk_k_d_takrur
+	}
+	text = {
+		trigger = { this = title:d_silla }
+		localization_key = iqta_mamluk_k_d_silla
+	}
+	text = {
+		trigger = { this = title:d_djolof }
+		localization_key = iqta_mamluk_k_d_djolof
+	}
+	text = {
+		trigger = { this = title:k_jenne }
+		localization_key = iqta_mamluk_k_k_jenne
+	}
+	text = {
+		trigger = { this = title:d_jenne }
+		localization_key = iqta_mamluk_k_d_jenne
+	}
+	text = {
+		trigger = { this = title:d_bobo }
+		localization_key = iqta_mamluk_k_d_bobo
+	}
+	text = {
+		trigger = { this = title:k_kaabu }
+		localization_key = iqta_mamluk_k_k_kaabu
+	}
+	text = {
+		trigger = { this = title:d_kaabu }
+		localization_key = iqta_mamluk_k_d_kaabu
+	}
+	text = {
+		trigger = { this = title:d_wuli }
+		localization_key = iqta_mamluk_k_d_wuli
+	}
+	text = {
+		trigger = { this = title:d_kasa }
+		localization_key = iqta_mamluk_k_d_kasa
+	}
+	text = {
+		trigger = { this = title:e_guinea }
+		localization_key = iqta_mamluk_k_e_guinea
+	}
+	text = {
+		trigger = { this = title:k_guinea }
+		localization_key = iqta_mamluk_k_k_guinea
+	}
+	text = {
+		trigger = { this = title:d_sapi }
+		localization_key = iqta_mamluk_k_d_sapi
+	}
+	text = {
+		trigger = { this = title:d_kono }
+		localization_key = iqta_mamluk_k_d_kono
+	}
+	text = {
+		trigger = { this = title:d_bassa }
+		localization_key = iqta_mamluk_k_d_bassa
+	}
+	text = {
+		trigger = { this = title:d_toro }
+		localization_key = iqta_mamluk_k_d_toro
+	}
+	text = {
+		trigger = { this = title:d_wenyon }
+		localization_key = iqta_mamluk_k_d_wenyon
+	}
+	text = {
+		trigger = { this = title:d_kru }
+		localization_key = iqta_mamluk_k_d_kru
+	}
+	text = {
+		trigger = { this = title:k_kong }
+		localization_key = iqta_mamluk_k_k_kong
+	}
+	text = {
+		trigger = { this = title:d_worodugu }
+		localization_key = iqta_mamluk_k_d_worodugu
+	}
+	text = {
+		trigger = { this = title:d_kong }
+		localization_key = iqta_mamluk_k_d_kong
+	}
+	text = {
+		trigger = { this = title:d_lobi }
+		localization_key = iqta_mamluk_k_d_lobi
+	}
+	text = {
+		trigger = { this = title:k_akan }
+		localization_key = iqta_mamluk_k_k_akan
+	}
+	text = {
+		trigger = { this = title:d_ashanti }
+		localization_key = iqta_mamluk_k_d_ashanti
+	}
+	text = {
+		trigger = { this = title:d_adiukru }
+		localization_key = iqta_mamluk_k_d_adiukru
+	}
+	text = {
+		trigger = { this = title:d_gyaman }
+		localization_key = iqta_mamluk_k_d_gyaman
+	}
+	text = {
+		trigger = { this = title:d_brong }
+		localization_key = iqta_mamluk_k_d_brong
+	}
+	text = {
+		trigger = { this = title:d_eweland }
+		localization_key = iqta_mamluk_k_d_eweland
+	}
+	text = {
+		trigger = { this = title:k_gur }
+		localization_key = iqta_mamluk_k_k_gur
+	}
+	text = {
+		trigger = { this = title:d_dagomba }
+		localization_key = iqta_mamluk_k_d_dagomba
+	}
+	text = {
+		trigger = { this = title:d_wagadugu }
+		localization_key = iqta_mamluk_k_d_wagadugu
+	}
+	text = {
+		trigger = { this = title:d_mamprusi }
+		localization_key = iqta_mamluk_k_d_mamprusi
+	}
+	text = {
+		trigger = { this = title:k_borgu }
+		localization_key = iqta_mamluk_k_k_borgu
+	}
+	text = {
+		trigger = { this = title:d_borgu }
+		localization_key = iqta_mamluk_k_d_borgu
+	}
+	text = {
+		trigger = { this = title:d_savalu }
+		localization_key = iqta_mamluk_k_d_savalu
+	}
+	text = {
+		trigger = { this = title:k_yorubaland }
+		localization_key = iqta_mamluk_k_k_yorubaland
+	}
+	text = {
+		trigger = { this = title:d_ibadan }
+		localization_key = iqta_mamluk_k_d_ibadan
+	}
+	text = {
+		trigger = { this = title:d_oyo }
+		localization_key = iqta_mamluk_k_d_oyo
+	}
+	text = {
+		trigger = { this = title:d_ife }
+		localization_key = iqta_mamluk_k_d_ife
+	}
+	text = {
+		trigger = { this = title:d_benin }
+		localization_key = iqta_mamluk_k_d_benin
+	}
+	text = {
+		trigger = { this = title:k_igbo-benue }
+		localization_key = iqta_mamluk_k_k_igbo-benue
+	}
+	text = {
+		trigger = { this = title:d_igboland }
+		localization_key = iqta_mamluk_k_d_igboland
+	}
+	text = {
+		trigger = { this = title:d_nupe }
+		localization_key = iqta_mamluk_k_d_nupe
+	}
+	text = {
+		trigger = { this = title:d_kwararafa }
+		localization_key = iqta_mamluk_k_d_kwararafa
+	}
+	text = {
+		trigger = { this = title:e_hindustan }
+		localization_key = iqta_mamluk_k_e_hindustan
+	}
+	text = {
+		trigger = { this = title:e_rajastan }
+		localization_key = iqta_mamluk_k_e_rajastan
+	}
+	text = {
+		trigger = { this = title:k_sindh }
+		localization_key = iqta_mamluk_k_k_sindh
+	}
+	text = {
+		trigger = { this = title:d_sauvira }
+		localization_key = iqta_mamluk_k_d_sauvira
+	}
+	text = {
+		trigger = { this = title:d_bhakkar }
+		localization_key = iqta_mamluk_k_d_bhakkar
+	}
+	text = {
+		trigger = { this = title:k_punjab }
+		localization_key = iqta_mamluk_k_k_punjab
+	}
+	text = {
+		trigger = { this = title:d_multan }
+		localization_key = iqta_mamluk_k_d_multan
+	}
+	text = {
+		trigger = { this = title:d_lahore }
+		localization_key = iqta_mamluk_k_d_lahore
+	}
+	text = {
+		trigger = { this = title:d_gandhara }
+		localization_key = iqta_mamluk_k_d_gandhara
+	}
+	text = {
+		trigger = { this = title:k_delhi }
+		localization_key = iqta_mamluk_k_k_delhi
+	}
+	text = {
+		trigger = { this = title:d_kuru }
+		localization_key = iqta_mamluk_k_d_kuru
+	}
+	text = {
+		trigger = { this = title:d_haritanaka }
+		localization_key = iqta_mamluk_k_d_haritanaka
+	}
+	text = {
+		trigger = { this = title:d_mathura }
+		localization_key = iqta_mamluk_k_d_mathura
+	}
+	text = {
+		trigger = { this = title:d_vodamayutja }
+		localization_key = iqta_mamluk_k_d_vodamayutja
+	}
+	text = {
+		trigger = { this = title:k_gujarat }
+		localization_key = iqta_mamluk_k_k_gujarat
+	}
+	text = {
+		trigger = { this = title:d_gurjara_mandala }
+		localization_key = iqta_mamluk_k_d_gurjara_mandala
+	}
+	text = {
+		trigger = { this = title:d_anartta }
+		localization_key = iqta_mamluk_k_d_anartta
+	}
+	text = {
+		trigger = { this = title:d_saurashtra }
+		localization_key = iqta_mamluk_k_d_saurashtra
+	}
+	text = {
+		trigger = { this = title:d_lata }
+		localization_key = iqta_mamluk_k_d_lata
+	}
+	text = {
+		trigger = { this = title:k_rajputana }
+		localization_key = iqta_mamluk_k_k_rajputana
+	}
+	text = {
+		trigger = { this = title:d_maru }
+		localization_key = iqta_mamluk_k_d_maru
+	}
+	text = {
+		trigger = { this = title:d_jangladesh }
+		localization_key = iqta_mamluk_k_d_jangladesh
+	}
+	text = {
+		trigger = { this = title:d_stravani }
+		localization_key = iqta_mamluk_k_d_stravani
+	}
+	text = {
+		trigger = { this = title:d_medapata }
+		localization_key = iqta_mamluk_k_d_medapata
+	}
+	text = {
+		trigger = { this = title:d_ajmer }
+		localization_key = iqta_mamluk_k_d_ajmer
+	}
+	text = {
+		trigger = { this = title:k_malwa }
+		localization_key = iqta_mamluk_k_k_malwa
+	}
+	text = {
+		trigger = { this = title:d_dadhipadra }
+		localization_key = iqta_mamluk_k_d_dadhipadra
+	}
+	text = {
+		trigger = { this = title:d_akara_dasarna }
+		localization_key = iqta_mamluk_k_d_akara_dasarna
+	}
+	text = {
+		trigger = { this = title:d_anupa }
+		localization_key = iqta_mamluk_k_d_anupa
+	}
+	text = {
+		trigger = { this = title:k_kosala }
+		localization_key = iqta_mamluk_k_k_kosala
+	}
+	text = {
+		trigger = { this = title:d_kanyakubja }
+		localization_key = iqta_mamluk_k_d_kanyakubja
+	}
+	text = {
+		trigger = { this = title:d_saryupara }
+		localization_key = iqta_mamluk_k_d_saryupara
+	}
+	text = {
+		trigger = { this = title:d_jejakabhukti }
+		localization_key = iqta_mamluk_k_d_jejakabhukti
+	}
+	text = {
+		trigger = { this = title:k_himalaya }
+		localization_key = iqta_mamluk_k_k_himalaya
+	}
+	text = {
+		trigger = { this = title:d_kurmanchal }
+		localization_key = iqta_mamluk_k_d_kurmanchal
+	}
+	text = {
+		trigger = { this = title:d_khasa }
+		localization_key = iqta_mamluk_k_d_khasa
+	}
+	text = {
+		trigger = { this = title:d_nepal }
+		localization_key = iqta_mamluk_k_d_nepal
+	}
+	text = {
+		trigger = { this = title:d_limbuwan }
+		localization_key = iqta_mamluk_k_d_limbuwan
+	}
+	text = {
+		trigger = { this = title:k_kashmir }
+		localization_key = iqta_mamluk_k_k_kashmir
+	}
+	text = {
+		trigger = { this = title:d_kasmira }
+		localization_key = iqta_mamluk_k_d_kasmira
+	}
+	text = {
+		trigger = { this = title:d_pamir }
+		localization_key = iqta_mamluk_k_d_pamir
+	}
+	text = {
+		trigger = { this = title:e_bengal }
+		localization_key = iqta_mamluk_k_e_bengal
+	}
+	text = {
+		trigger = { this = title:k_bengal }
+		localization_key = iqta_mamluk_k_k_bengal
+	}
+	text = {
+		trigger = { this = title:d_gauda }
+		localization_key = iqta_mamluk_k_d_gauda
+	}
+	text = {
+		trigger = { this = title:d_varendra }
+		localization_key = iqta_mamluk_k_d_varendra
+	}
+	text = {
+		trigger = { this = title:d_vanga }
+		localization_key = iqta_mamluk_k_d_vanga
+	}
+	text = {
+		trigger = { this = title:d_nadia }
+		localization_key = iqta_mamluk_k_d_nadia
+	}
+	text = {
+		trigger = { this = title:d_suhma }
+		localization_key = iqta_mamluk_k_d_suhma
+	}
+	text = {
+		trigger = { this = title:k_kamarupa }
+		localization_key = iqta_mamluk_k_k_kamarupa
+	}
+	text = {
+		trigger = { this = title:d_kamarupanagara }
+		localization_key = iqta_mamluk_k_d_kamarupanagara
+	}
+	text = {
+		trigger = { this = title:d_sutiya }
+		localization_key = iqta_mamluk_k_d_sutiya
+	}
+	text = {
+		trigger = { this = title:d_para_lauhitya }
+		localization_key = iqta_mamluk_k_d_para_lauhitya
+	}
+	text = {
+		trigger = { this = title:k_bihar }
+		localization_key = iqta_mamluk_k_k_bihar
+	}
+	text = {
+		trigger = { this = title:d_magadha }
+		localization_key = iqta_mamluk_k_d_magadha
+	}
+	text = {
+		trigger = { this = title:d_tirabhukti }
+		localization_key = iqta_mamluk_k_d_tirabhukti
+	}
+	text = {
+		trigger = { this = title:d_kasi }
+		localization_key = iqta_mamluk_k_d_kasi
+	}
+	text = {
+		trigger = { this = title:d_jharkand }
+		localization_key = iqta_mamluk_k_d_jharkand
+	}
+	text = {
+		trigger = { this = title:k_gondwana }
+		localization_key = iqta_mamluk_k_k_gondwana
+	}
+	text = {
+		trigger = { this = title:d_dahala }
+		localization_key = iqta_mamluk_k_d_dahala
+	}
+	text = {
+		trigger = { this = title:d_ratanpur }
+		localization_key = iqta_mamluk_k_d_ratanpur
+	}
+	text = {
+		trigger = { this = title:k_orissa }
+		localization_key = iqta_mamluk_k_k_orissa
+	}
+	text = {
+		trigger = { this = title:d_tosali }
+		localization_key = iqta_mamluk_k_d_tosali
+	}
+	text = {
+		trigger = { this = title:d_daksina_kosala }
+		localization_key = iqta_mamluk_k_d_daksina_kosala
+	}
+	text = {
+		trigger = { this = title:d_kalinga }
+		localization_key = iqta_mamluk_k_d_kalinga
+	}
+	text = {
+		trigger = { this = title:d_dandakaranya }
+		localization_key = iqta_mamluk_k_d_dandakaranya
+	}
+	text = {
+		trigger = { this = title:e_deccan }
+		localization_key = iqta_mamluk_k_e_deccan
+	}
+	text = {
+		trigger = { this = title:k_bene_israel }
+		localization_key = iqta_mamluk_k_k_bene_israel
+	}
+	text = {
+		trigger = { this = title:k_maharastra }
+		localization_key = iqta_mamluk_k_k_maharastra
+	}
+	text = {
+		trigger = { this = title:d_devagiri }
+		localization_key = iqta_mamluk_k_d_devagiri
+	}
+	text = {
+		trigger = { this = title:d_vidharba }
+		localization_key = iqta_mamluk_k_d_vidharba
+	}
+	text = {
+		trigger = { this = title:d_konkana }
+		localization_key = iqta_mamluk_k_d_konkana
+	}
+	text = {
+		trigger = { this = title:d_nasikya }
+		localization_key = iqta_mamluk_k_d_nasikya
+	}
+	text = {
+		trigger = { this = title:d_rattapadi }
+		localization_key = iqta_mamluk_k_d_rattapadi
+	}
+	text = {
+		trigger = { this = title:k_karnata }
+		localization_key = iqta_mamluk_k_k_karnata
+	}
+	text = {
+		trigger = { this = title:d_kalyani }
+		localization_key = iqta_mamluk_k_d_kalyani
+	}
+	text = {
+		trigger = { this = title:d_gangavadi }
+		localization_key = iqta_mamluk_k_d_gangavadi
+	}
+	text = {
+		trigger = { this = title:d_nulambavadi }
+		localization_key = iqta_mamluk_k_d_nulambavadi
+	}
+	text = {
+		trigger = { this = title:d_raichur_doab }
+		localization_key = iqta_mamluk_k_d_raichur_doab
+	}
+	text = {
+		trigger = { this = title:k_tamilakam }
+		localization_key = iqta_mamluk_k_k_tamilakam
+	}
+	text = {
+		trigger = { this = title:d_pandya_nadu }
+		localization_key = iqta_mamluk_k_d_pandya_nadu
+	}
+	text = {
+		trigger = { this = title:d_chola_nadu }
+		localization_key = iqta_mamluk_k_d_chola_nadu
+	}
+	text = {
+		trigger = { this = title:d_chera_nadu }
+		localization_key = iqta_mamluk_k_d_chera_nadu
+	}
+	text = {
+		trigger = { this = title:d_tondai_nadu }
+		localization_key = iqta_mamluk_k_d_tondai_nadu
+	}
+	text = {
+		trigger = { this = title:k_andhra }
+		localization_key = iqta_mamluk_k_k_andhra
+	}
+	text = {
+		trigger = { this = title:d_udayagiri }
+		localization_key = iqta_mamluk_k_d_udayagiri
+	}
+	text = {
+		trigger = { this = title:d_vengi }
+		localization_key = iqta_mamluk_k_d_vengi
+	}
+	text = {
+		trigger = { this = title:k_telingana }
+		localization_key = iqta_mamluk_k_k_telingana
+	}
+	text = {
+		trigger = { this = title:d_warangal }
+		localization_key = iqta_mamluk_k_d_warangal
+	}
+	text = {
+		trigger = { this = title:d_racakonda }
+		localization_key = iqta_mamluk_k_d_racakonda
+	}
+	text = {
+		trigger = { this = title:k_lanka }
+		localization_key = iqta_mamluk_k_k_lanka
+	}
+	text = {
+		trigger = { this = title:d_dakhina_desa }
+		localization_key = iqta_mamluk_k_d_dakhina_desa
+	}
+	text = {
+		trigger = { this = title:d_ruhunu }
+		localization_key = iqta_mamluk_k_d_ruhunu
+	}
+	text = {
+		trigger = { this = title:d_sinhala }
+		localization_key = iqta_mamluk_k_d_sinhala
+	}
+	text = {
+		trigger = { this = title:e_tibet }
+		localization_key = iqta_mamluk_k_e_tibet
+	}
+	text = {
+		trigger = { this = title:k_u }
+		localization_key = iqta_mamluk_k_k_u
+	}
+	text = {
+		trigger = { this = title:d_yarlung }
+		localization_key = iqta_mamluk_k_d_yarlung
+	}
+	text = {
+		trigger = { this = title:d_lhasa }
+		localization_key = iqta_mamluk_k_d_lhasa
+	}
+	text = {
+		trigger = { this = title:d_nagchu }
+		localization_key = iqta_mamluk_k_d_nagchu
+	}
+	text = {
+		trigger = { this = title:d_conyi }
+		localization_key = iqta_mamluk_k_d_conyi
+	}
+	text = {
+		trigger = { this = title:k_tsang }
+		localization_key = iqta_mamluk_k_k_tsang
+	}
+	text = {
+		trigger = { this = title:d_xigaze }
+		localization_key = iqta_mamluk_k_d_xigaze
+	}
+	text = {
+		trigger = { this = title:d_sagya }
+		localization_key = iqta_mamluk_k_d_sagya
+	}
+	text = {
+		trigger = { this = title:d_ngamring }
+		localization_key = iqta_mamluk_k_d_ngamring
+	}
+	text = {
+		trigger = { this = title:d_nyima }
+		localization_key = iqta_mamluk_k_d_nyima
+	}
+	text = {
+		trigger = { this = title:k_kham }
+		localization_key = iqta_mamluk_k_k_kham
+	}
+	text = {
+		trigger = { this = title:d_qamdo }
+		localization_key = iqta_mamluk_k_d_qamdo
+	}
+	text = {
+		trigger = { this = title:d_boyul }
+		localization_key = iqta_mamluk_k_d_boyul
+	}
+	text = {
+		trigger = { this = title:d_nyingchi }
+		localization_key = iqta_mamluk_k_d_nyingchi
+	}
+	text = {
+		trigger = { this = title:d_nangqen }
+		localization_key = iqta_mamluk_k_d_nangqen
+	}
+	text = {
+		trigger = { this = title:d_lhatok }
+		localization_key = iqta_mamluk_k_d_lhatok
+	}
+	text = {
+		trigger = { this = title:d_lingtsang }
+		localization_key = iqta_mamluk_k_d_lingtsang
+	}
+	text = {
+		trigger = { this = title:d_dege }
+		localization_key = iqta_mamluk_k_d_dege
+	}
+	text = {
+		trigger = { this = title:d_batang }
+		localization_key = iqta_mamluk_k_d_batang
+	}
+	text = {
+		trigger = { this = title:d_litang }
+		localization_key = iqta_mamluk_k_d_litang
+	}
+	text = {
+		trigger = { this = title:k_amdo }
+		localization_key = iqta_mamluk_k_k_amdo
+	}
+	text = {
+		trigger = { this = title:d_xining }
+		localization_key = iqta_mamluk_k_d_xining
+	}
+	text = {
+		trigger = { this = title:d_tuyuhun }
+		localization_key = iqta_mamluk_k_d_tuyuhun
+	}
+	text = {
+		trigger = { this = title:d_nagormo }
+		localization_key = iqta_mamluk_k_d_nagormo
+	}
+	text = {
+		trigger = { this = title:d_amdo }
+		localization_key = iqta_mamluk_k_d_amdo
+	}
+	text = {
+		trigger = { this = title:d_zadoi }
+		localization_key = iqta_mamluk_k_d_zadoi
+	}
+	text = {
+		trigger = { this = title:d_qumarleb }
+		localization_key = iqta_mamluk_k_d_qumarleb
+	}
+	text = {
+		trigger = { this = title:d_aksay }
+		localization_key = iqta_mamluk_k_d_aksay
+	}
+	text = {
+		trigger = { this = title:k_gyalrong }
+		localization_key = iqta_mamluk_k_k_gyalrong
+	}
+	text = {
+		trigger = { this = title:d_gyalrong }
+		localization_key = iqta_mamluk_k_d_gyalrong
+	}
+	text = {
+		trigger = { this = title:d_chakla }
+		localization_key = iqta_mamluk_k_d_chakla
+	}
+	text = {
+		trigger = { this = title:d_golog }
+		localization_key = iqta_mamluk_k_d_golog
+	}
+	text = {
+		trigger = { this = title:d_malho }
+		localization_key = iqta_mamluk_k_d_malho
+	}
+	text = {
+		trigger = { this = title:d_gainlho }
+		localization_key = iqta_mamluk_k_d_gainlho
+	}
+	text = {
+		trigger = { this = title:k_guge }
+		localization_key = iqta_mamluk_k_k_guge
+	}
+	text = {
+		trigger = { this = title:d_ngari }
+		localization_key = iqta_mamluk_k_d_ngari
+	}
+	text = {
+		trigger = { this = title:d_kinnaur }
+		localization_key = iqta_mamluk_k_d_kinnaur
+	}
+	text = {
+		trigger = { this = title:d_purang }
+		localization_key = iqta_mamluk_k_d_purang
+	}
+	text = {
+		trigger = { this = title:k_maryul }
+		localization_key = iqta_mamluk_k_k_maryul
+	}
+	text = {
+		trigger = { this = title:d_ladakh }
+		localization_key = iqta_mamluk_k_d_ladakh
+	}
+	text = {
+		trigger = { this = title:d_zanskar }
+		localization_key = iqta_mamluk_k_d_zanskar
+	}
+	text = {
+		trigger = { this = title:d_baltiyul }
+		localization_key = iqta_mamluk_k_d_baltiyul
+	}
+	text = {
+		trigger = { this = title:d_aksai_chin }
+		localization_key = iqta_mamluk_k_d_aksai_chin
+	}
+	text = {
+		trigger = { this = title:d_rutog }
+		localization_key = iqta_mamluk_k_d_rutog
+	}
+	text = {
+		trigger = { this = title:k_lhomon }
+		localization_key = iqta_mamluk_k_k_lhomon
+	}
+	text = {
+		trigger = { this = title:d_bumthang }
+		localization_key = iqta_mamluk_k_d_bumthang
+	}
+	text = {
+		trigger = { this = title:d_paro }
+		localization_key = iqta_mamluk_k_d_paro
+	}
+	text = {
+		trigger = { this = title:d_monyul }
+		localization_key = iqta_mamluk_k_d_monyul
+	}
+	text = {
+		trigger = { this = title:d_lhoyul }
+		localization_key = iqta_mamluk_k_d_lhoyul
+	}
+	text = {
+		trigger = { this = title:d_dzayul }
+		localization_key = iqta_mamluk_k_d_dzayul
+	}
+	text = {
+		trigger = { this = title:e_andong }
+		localization_key = iqta_mamluk_k_e_andong
+	}
+	text = {
+		trigger = { this = title:k_balhae }
+		localization_key = iqta_mamluk_k_k_balhae
+	}
+	text = {
+		trigger = { this = title:d_BAL_parhae }
+		localization_key = iqta_mamluk_k_d_BAL_parhae
+	}
+	text = {
+		trigger = { this = title:d_BAL_moe_su }
+		localization_key = iqta_mamluk_k_d_BAL_moe_su
+	}
+	text = {
+		trigger = { this = title:d_BAL_buyeo }
+		localization_key = iqta_mamluk_k_d_BAL_buyeo
+	}
+	text = {
+		trigger = { this = title:d_BAL_amnok_jangryeong }
+		localization_key = iqta_mamluk_k_d_BAL_amnok_jangryeong
+	}
+	text = {
+		trigger = { this = title:d_BAL_southern_balhae }
+		localization_key = iqta_mamluk_k_d_BAL_southern_balhae
+	}
+	text = {
+		trigger = { this = title:d_LIAO_dongjing }
+		localization_key = iqta_mamluk_k_d_LIAO_dongjing
+	}
+	text = {
+		trigger = { this = title:k_shiwei }
+		localization_key = iqta_mamluk_k_k_shiwei
+	}
+	text = {
+		trigger = { this = title:d_SW_qingxingan }
+		localization_key = iqta_mamluk_k_d_SW_qingxingan
+	}
+	text = {
+		trigger = { this = title:d_SW_lingxiguo }
+		localization_key = iqta_mamluk_k_d_SW_lingxiguo
+	}
+	text = {
+		trigger = { this = title:d_SW_ruzheguo }
+		localization_key = iqta_mamluk_k_d_SW_ruzheguo
+	}
+	text = {
+		trigger = { this = title:d_SW_puyudao }
+		localization_key = iqta_mamluk_k_d_SW_puyudao
+	}
+	text = {
+		trigger = { this = title:d_SW_sushenguo }
+		localization_key = iqta_mamluk_k_d_SW_sushenguo
+	}
+	text = {
+		trigger = { this = title:d_SW_heicheziguo }
+		localization_key = iqta_mamluk_k_d_SW_heicheziguo
+	}
+	text = {
+		trigger = { this = title:d_SW_dashiweiguo }
+		localization_key = iqta_mamluk_k_d_SW_dashiweiguo
+	}
+	text = {
+		trigger = { this = title:k_khitan }
+		localization_key = iqta_mamluk_k_k_khitan
+	}
+	text = {
+		trigger = { this = title:d_LIAO_linhuang }
+		localization_key = iqta_mamluk_k_d_LIAO_linhuang
+	}
+	text = {
+		trigger = { this = title:d_LIAO_shangjing }
+		localization_key = iqta_mamluk_k_d_LIAO_shangjing
+	}
+	text = {
+		trigger = { this = title:k_luzhen }
+		localization_key = iqta_mamluk_k_k_luzhen
+	}
+	text = {
+		trigger = { this = title:d_BAL_dongpyeong }
+		localization_key = iqta_mamluk_k_d_BAL_dongpyeong
+	}
+	text = {
+		trigger = { this = title:d_BAL_cheolli }
+		localization_key = iqta_mamluk_k_d_BAL_cheolli
+	}
+	text = {
+		trigger = { this = title:d_BAL_hoewon }
+		localization_key = iqta_mamluk_k_d_BAL_hoewon
+	}
+	text = {
+		trigger = { this = title:d_BAL_yeojintang }
+		localization_key = iqta_mamluk_k_d_BAL_yeojintang
+	}
+	text = {
+		trigger = { this = title:d_BAL_anwon }
+		localization_key = iqta_mamluk_k_d_BAL_anwon
+	}
+	text = {
+		trigger = { this = title:k_raole }
+		localization_key = iqta_mamluk_k_k_raole
+	}
+	text = {
+		trigger = { this = title:d_LIAO_zhongjing }
+		localization_key = iqta_mamluk_k_d_LIAO_zhongjing
+	}
+	text = {
+		trigger = { this = title:d_liaoxi }
+		localization_key = iqta_mamluk_k_d_liaoxi
+	}
+	text = {
+		trigger = { this = title:d_yanyun_yuyi }
+		localization_key = iqta_mamluk_k_d_yanyun_yuyi
+	}
+	text = {
+		trigger = { this = title:e_amur }
+		localization_key = iqta_mamluk_k_e_amur
+	}
+	text = {
+		trigger = { this = title:k_amur }
+		localization_key = iqta_mamluk_k_k_amur
+	}
+	text = {
+		trigger = { this = title:d_eman_boli }
+		localization_key = iqta_mamluk_k_d_eman_boli
+	}
+	text = {
+		trigger = { this = title:d_eman_sikhotebei }
+		localization_key = iqta_mamluk_k_d_eman_sikhotebei
+	}
+	text = {
+		trigger = { this = title:d_eman_samagero }
+		localization_key = iqta_mamluk_k_d_eman_samagero
+	}
+	text = {
+		trigger = { this = title:d_eman_nivkhia }
+		localization_key = iqta_mamluk_k_d_eman_nivkhia
+	}
+	text = {
+		trigger = { this = title:d_eman_amar }
+		localization_key = iqta_mamluk_k_d_eman_amar
+	}
+	text = {
+		trigger = { this = title:d_eman_bureya }
+		localization_key = iqta_mamluk_k_d_eman_bureya
+	}
+	text = {
+		trigger = { this = title:k_aynumosir }
+		localization_key = iqta_mamluk_k_k_aynumosir
+	}
+	text = {
+		trigger = { this = title:d_menas }
+		localization_key = iqta_mamluk_k_d_menas
+	}
+	text = {
+		trigger = { this = title:d_sum }
+		localization_key = iqta_mamluk_k_d_sum
+	}
+	text = {
+		trigger = { this = title:k_hitakami }
+		localization_key = iqta_mamluk_k_k_hitakami
+	}
+	text = {
+		trigger = { this = title:d_hitakami }
+		localization_key = iqta_mamluk_k_d_hitakami
+	}
+	text = {
+		trigger = { this = title:d_nushiro }
+		localization_key = iqta_mamluk_k_d_nushiro
+	}
+	text = {
+		trigger = { this = title:e_srivijaya }
+		localization_key = iqta_mamluk_k_e_srivijaya
+	}
+	text = {
+		trigger = { this = title:k_yavakadvipa }
+		localization_key = iqta_mamluk_k_k_yavakadvipa
+	}
+	text = {
+		trigger = { this = title:d_JAV_mataram }
+		localization_key = iqta_mamluk_k_d_JAV_mataram
+	}
+	text = {
+		trigger = { this = title:d_JAV_taruma }
+		localization_key = iqta_mamluk_k_d_JAV_taruma
+	}
+	text = {
+		trigger = { this = title:d_IDO_bali }
+		localization_key = iqta_mamluk_k_d_IDO_bali
+	}
+	text = {
+		trigger = { this = title:k_malayadvipa }
+		localization_key = iqta_mamluk_k_k_malayadvipa
+	}
+	text = {
+		trigger = { this = title:d_SUM_palembang }
+		localization_key = iqta_mamluk_k_d_SUM_palembang
+	}
+	text = {
+		trigger = { this = title:d_SUM_jambi }
+		localization_key = iqta_mamluk_k_d_SUM_jambi
+	}
+	text = {
+		trigger = { this = title:d_SUM_riau }
+		localization_key = iqta_mamluk_k_d_SUM_riau
+	}
+	text = {
+		trigger = { this = title:d_SUM_aceh }
+		localization_key = iqta_mamluk_k_d_SUM_aceh
+	}
+	text = {
+		trigger = { this = title:d_SUM_minangkabau }
+		localization_key = iqta_mamluk_k_d_SUM_minangkabau
+	}
+	text = {
+		trigger = { this = title:d_nias }
+		localization_key = iqta_mamluk_k_d_nias
+	}
+	text = {
+		trigger = { this = title:d_handumans }
+		localization_key = iqta_mamluk_k_d_handumans
+	}
+	text = {
+		trigger = { this = title:k_hujung_medini }
+		localization_key = iqta_mamluk_k_k_hujung_medini
+	}
+	text = {
+		trigger = { this = title:d_MAL_langkasuka }
+		localization_key = iqta_mamluk_k_d_MAL_langkasuka
+	}
+	text = {
+		trigger = { this = title:d_MAL_pahang }
+		localization_key = iqta_mamluk_k_d_MAL_pahang
+	}
+	text = {
+		trigger = { this = title:d_laamp_anangapida }
+		localization_key = iqta_mamluk_k_d_laamp_anangapida
+	}
+	text = {
+		trigger = { this = title:d_laamp_ziyar }
+		localization_key = iqta_mamluk_k_d_laamp_ziyar
+	}
+	text = {
+		trigger = { this = title:d_laamp_ahwazi }
+		localization_key = iqta_mamluk_k_d_laamp_ahwazi
+	}
+	text = {
+		trigger = { this = title:d_laamp_guttorm }
+		localization_key = iqta_mamluk_k_d_laamp_guttorm
+	}
+	text = {
+		trigger = { this = title:d_laamp_hrolfr }
+		localization_key = iqta_mamluk_k_d_laamp_hrolfr
+	}
+	text = {
+		trigger = { this = title:d_laamp_ubbe }
+		localization_key = iqta_mamluk_k_d_laamp_ubbe
+	}
+	text = {
+		trigger = { this = title:d_laamp_enian }
+		localization_key = iqta_mamluk_k_d_laamp_enian
+	}
+	text = {
+		trigger = { this = title:d_laamp_sevener_caliph }
+		localization_key = iqta_mamluk_k_d_laamp_sevener_caliph
+	}
+	text = {
+		trigger = { this = title:d_laamp_twelver_caliph }
+		localization_key = iqta_mamluk_k_d_laamp_twelver_caliph
+	}
+	text = {
+		trigger = { this = title:d_laamp_qutid }
+		localization_key = iqta_mamluk_k_d_laamp_qutid
+	}
+	text = {
+		trigger = { this = title:d_laamp_sabbah }
+		localization_key = iqta_mamluk_k_d_laamp_sabbah
+	}
+	text = {
+		trigger = { this = title:d_laamp_wake }
+		localization_key = iqta_mamluk_k_d_laamp_wake
+	}
+	text = {
+		trigger = { this = title:d_laamp_el_cid }
+		localization_key = iqta_mamluk_k_d_laamp_el_cid
+	}
+	text = {
+		trigger = { this = title:d_laamp_henry_of_skalitz }
+		localization_key = iqta_mamluk_k_d_laamp_henry_of_skalitz
+	}
+	text = {
+		trigger = { this = title:d_laamp_crispin }
+		localization_key = iqta_mamluk_k_d_laamp_crispin
+	}
+	text = {
+		trigger = { this = title:d_laamp_suleyman }
+		localization_key = iqta_mamluk_k_d_laamp_suleyman
+	}
+	text = {
+		trigger = { this = title:d_laamp_wallada }
+		localization_key = iqta_mamluk_k_d_laamp_wallada
+	}
+	text = {
+		trigger = { this = title:d_laamp_danishmend }
+		localization_key = iqta_mamluk_k_d_laamp_danishmend
+	}
+	text = {
+		trigger = { this = title:d_laamp_voiteh }
+		localization_key = iqta_mamluk_k_d_laamp_voiteh
+	}
+	text = {
+		trigger = { this = title:d_laamp_aelfwine }
+		localization_key = iqta_mamluk_k_d_laamp_aelfwine
+	}
+	text = {
+		trigger = { this = title:d_laamp_karatzas }
+		localization_key = iqta_mamluk_k_d_laamp_karatzas
+	}
+	text = {
+		trigger = { this = title:d_laamp_kalbid }
+		localization_key = iqta_mamluk_k_d_laamp_kalbid
+	}
+	text = {
+		trigger = { this = title:d_laamp_du_leon }
+		localization_key = iqta_mamluk_k_d_laamp_du_leon
+	}
+	text = {
+		trigger = { this = title:d_laamp_kizil_buga }
+		localization_key = iqta_mamluk_k_d_laamp_kizil_buga
+	}
+	text = {
+		trigger = { this = title:d_laamp_ali_ibn_reverter }
+		localization_key = iqta_mamluk_k_d_laamp_ali_ibn_reverter
+	}
+	text = {
+		trigger = { this = title:d_laamp_andronikos_komnenos }
+		localization_key = iqta_mamluk_k_d_laamp_andronikos_komnenos
+	}
+	text = {
+		trigger = { this = title:d_laamp_asen }
+		localization_key = iqta_mamluk_k_d_laamp_asen
+	}
+	text = {
+		trigger = { this = title:d_laamp_mieszko }
+		localization_key = iqta_mamluk_k_d_laamp_mieszko
+	}
+	text = {
+		trigger = { this = title:d_laamp_raimon_brun }
+		localization_key = iqta_mamluk_k_d_laamp_raimon_brun
+	}
+	text = {
+		trigger = { this = title:d_laamp_lalibela }
+		localization_key = iqta_mamluk_k_d_laamp_lalibela
+	}
+	text = {
+		trigger = { this = title:d_laamp_muhammad_bakhtiyar }
+		localization_key = iqta_mamluk_k_d_laamp_muhammad_bakhtiyar
+	}
+	text = {
+		trigger = { this = title:d_laamp_raoul }
+		localization_key = iqta_mamluk_k_d_laamp_raoul
+	}
+	text = {
+		trigger = { this = title:k_adiukru }
+		localization_key = iqta_mamluk_k_k_adiukru
+	}
+	text = {
+		trigger = { this = title:k_toro }
+		localization_key = iqta_mamluk_k_k_toro
+	}
+	text = {
+		trigger = { this = title:k_winideheim }
+		localization_key = iqta_mamluk_k_k_winideheim
+	}
+	text = {
+		trigger = { this = title:k_cossack }
+		localization_key = iqta_mamluk_k_k_cossack
+	}
+}

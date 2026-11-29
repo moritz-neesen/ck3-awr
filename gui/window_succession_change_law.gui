@@ -1,0 +1,3 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: gui/window_succession_change_law.gui
+# IQTA MOD: no longer used. 1.21 replaced the succession law window with window_change_law.gui; the Dhimma Law edits are
+# in 00_iqta_change_law.gui. Kept empty so older copies of this file are replaced. Safe to delete.

@@ -1,6 +1,6 @@
 ﻿# 007 - Diwan: replace the old merged copy with the new version
 
-- Status: open
+- Status: done (not tested in game)
 - Type: decision: done / work: open
 - Priority: 2 (1 = first)
 - Depends on: -
@@ -30,3 +30,13 @@ Replace the old merged copy (Diwan 1.0.0 for CK3 1.20) with the new Workshop ver
 Follow-up issues: 008 (plan B), 009 (Caliphate situation), 010 (German texts).
 
 Note: the new `iqta_defines.txt` already has `merchant_government`; it replaces the quick fix of 001.
+
+## Done (2026-11-29)
+- 84 old Diwan files moved to `../../run/_to_delete/diwan_1.0.0/` (git shows them as deleted).
+- 322 new files copied with our prefix; rule table and exceptions in `docs/diwan_merge.md`.
+- German files generated with English fallback (204 old translations reused); the rest is issue 010.
+- Checks: no file of AWR-own code refers to an old Diwan object that is gone; no duplicate loc key (English 6692,
+  German 6692); no file with two BOMs; no target file name collides with a non-Diwan file.
+- `is_governor` (used in `awr_diwan_effects.txt`) is not removed: in 1.21 it is a code trigger (vanilla
+  `game_start.txt` uses it), thus the scan hit was false.
+Not yet tested in game (issue 019).

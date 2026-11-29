@@ -1,0 +1,36 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/laws/iqta_shura_succession_laws.txt
+# IQTA MOD: Shura, a title succession law beside the vanilla elective laws (common/laws/01_title_succession_laws.txt),
+# unlocked by Shura (the Dawla legacy, common/dynasty_perks/iqta_dawla_perks.txt). The ruler, his councillors and his
+# powerful vassals choose the heir from among his dynasty (common/succession_election/iqta_shura_elective.txt).
+iqta_shura_succession_law = {
+	law_group_type = title_succession_laws
+	index = 41
+
+	can_have = {
+		government_has_flag = government_is_iqta
+		is_independent_ruler = yes # independent Diwan rulers only
+		highest_held_title_tier >= tier_duchy
+	}
+	can_pass = {
+		can_change_title_law_trigger = yes
+		custom_description = {
+			text = iqta_succession_laws_must_have_shura_perk
+			dynasty ?= { has_dynasty_perk = iqta_dawla_legacy_2 }
+		}
+	}
+	can_title_have = {
+		can_title_have_law_general_trigger = yes
+	}
+	succession = {
+		order_of_succession = election
+		election_type = iqta_shura_elective
+	}
+	flag = elective_succession_law
+	title_allegiance_opinion = 5
+	revoke_cost = {
+		prestige = change_title_succession_law_prestige_cost
+	}
+	pass_cost = {
+		prestige = change_title_succession_law_prestige_cost
+	}
+}

@@ -1,0 +1,591 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_caliphate_events.txt
+# IQTA MOD: The Caliphate. A Nominal Caliph attacked: rulers of his faith may come to his defence.
+namespace = iqta_caliphate
+
+# Hidden, on the Caliph a day after the war starts (iqta_caliph_defence_call). scope:iqta_caliph_attacker is the attacker.
+iqta_caliphate.0001 = {
+	hidden = yes
+	trigger = {
+		iqta_is_caliph_trigger = yes
+		iqta_caliphate_nominal_trigger = yes
+		exists = scope:iqta_caliph_attacker
+		any_character_war = {
+			primary_defender = root
+			primary_attacker = scope:iqta_caliph_attacker
+		}
+	}
+	immediate = {
+		save_scope_as = iqta_caliph
+		iqta_caliph_call_defenders_effect = yes
+	}
+}
+
+# A player ruler of the Caliph's faith is asked to defend him
+iqta_caliphate.0002 = {
+	type = letter_event
+	opening = { desc = iqta_caliphate.0002.opening }
+	desc = {
+		first_valid = {
+			triggered_desc = { # a Muslim attacker: an invitation, not a call to holy war
+				trigger = { scope:iqta_caliph_attacker = { faith = { religion_tag = islam_religion } } }
+				desc = iqta_caliphate.0002.desc.muslim
+			}
+			triggered_desc = {
+				trigger = { iqta_has_caliphal_investiture_trigger = yes }
+				desc = iqta_caliphate.0002.desc
+			}
+			triggered_desc = {
+				trigger = { iqta_caliphate_recognised_standing_trigger = yes }
+				desc = iqta_caliphate.0002.desc.recognised
+			}
+			desc = iqta_caliphate.0002.desc.faithful
+		}
+	}
+	sender = scope:iqta_caliph
+	trigger = { iqta_caliph_defender_eligible_trigger = yes }
+
+	option = { # Join his defence: rewarded only for fighting in a war he wins (iqta_caliph_defenders_war_end_effect)
+		name = iqta_caliphate.0002.a
+		trait = zealous
+		trait = brave
+		iqta_caliph_defender_join_effect = yes
+		custom_tooltip = iqta_caliphate.0002.a.tt
+		show_as_tooltip = {
+			add_piety = major_piety_gain
+			add_character_modifier = {
+				modifier = iqta_alwiyah_modifier
+				years = 10
+			}
+		}
+		custom_tooltip = iqta_caliphate.0002.a.tt.investiture
+		stress_impact = {
+			craven = minor_stress_impact_gain
+			cynical = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_zeal = 0.5
+				ai_boldness = 0.5
+			}
+		}
+	}
+	option = { # Stay out of it
+		name = iqta_caliphate.0002.b
+		trait = cynical
+		trait = craven
+		stress_impact = {
+			zealous = medium_stress_impact_gain
+			brave = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_zeal = -0.5
+				ai_boldness = -0.5
+			}
+		}
+	}
+}
+
+# The Caliphate, for a player ruler of the faith: once, when he first takes part in it (game start or joining later)
+iqta_caliphate.0010 = {
+	type = character_event
+	window = fullscreen_event
+	queue_icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	queue_name = iqta_caliphate.0010.t
+	title = iqta_caliphate.0010.t
+	desc = iqta_caliphate.0010.desc
+	theme = faith
+	override_background = { reference = fp3_fullscreen_intro }
+	override_sound = { reference = "event:/DLC/FP2/SFX/UI/fp2_struggle_ui_intro_animate" }
+	trigger = {
+		is_ai = no
+		NOT = { has_variable = iqta_caliphate_intro_seen }
+		any_character_situation = { iqta_caliphate_situation_trigger = yes }
+	}
+
+	widgets = {
+		widget = {
+			gui = "event_window_widget_situation_info_iqta_caliphate"
+			container = "dynamic_content_widget"
+			controller = situation_info
+			setup_scope = {
+				random_character_situation = {
+					limit = { iqta_caliphate_situation_trigger = yes }
+					save_scope_as = situation
+				}
+			}
+		}
+	}
+
+	immediate = {
+		set_variable = iqta_caliphate_intro_seen
+		save_scope_value_as = {
+			name = start
+			value = yes
+		}
+	}
+
+	option = {
+		name = iqta_caliphate.0010.a
+		clicksound = "event:/DLC/FP2/SFX/UI/fp2_struggle_start_select"
+	}
+}
+
+# The Caliph's standing changes: player rulers of the faith hear of it. scope:iqta_caliphate_new_state = flag:<state>
+iqta_caliphate.0011 = {
+	type = character_event
+	title = {
+		first_valid = {
+			triggered_desc = { trigger = { scope:iqta_caliphate_new_state = flag:captive } desc = catalyst_iqta_caliphate_becomes_captive }
+			triggered_desc = { trigger = { scope:iqta_caliphate_new_state = flag:protected } desc = catalyst_iqta_caliphate_becomes_protected }
+			triggered_desc = { trigger = { scope:iqta_caliphate_new_state = flag:nominal } desc = catalyst_iqta_caliphate_becomes_nominal }
+			triggered_desc = { trigger = { scope:iqta_caliphate_new_state = flag:ascending } desc = catalyst_iqta_caliphate_becomes_ascending }
+			desc = catalyst_iqta_caliphate_becomes_supreme
+		}
+	}
+	desc = {
+		first_valid = {
+			triggered_desc = { trigger = { scope:iqta_caliphate_new_state = flag:captive } desc = iqta_caliphate.0011.desc.captive }
+			triggered_desc = { trigger = { scope:iqta_caliphate_new_state = flag:protected } desc = iqta_caliphate.0011.desc.protected }
+			triggered_desc = { trigger = { scope:iqta_caliphate_new_state = flag:nominal } desc = iqta_caliphate.0011.desc.nominal }
+			triggered_desc = { trigger = { scope:iqta_caliphate_new_state = flag:ascending } desc = iqta_caliphate.0011.desc.ascending }
+			desc = iqta_caliphate.0011.desc.supreme
+		}
+	}
+	theme = faith
+	left_portrait = {
+		character = scope:iqta_caliph
+		animation = personality_rational
+	}
+	trigger = {
+		is_ai = no
+		exists = scope:iqta_caliph
+		exists = scope:iqta_caliphate_new_state
+	}
+
+	option = {
+		name = iqta_caliphate.0011.a
+	}
+}
+
+# Hidden: the Caliphal Investiture has run out; is the ruler unrecognised again?
+iqta_caliphate.0020 = {
+	hidden = yes
+	immediate = { iqta_caliphate_unrecognised_refresh_effect = yes }
+}
+
+# Hidden: a Muslim ruler gained a title that may be a new Head of Faith title (a Rite's Caliph, a reformed faith's
+# head). A day later the faith knows its head: give his title a spare Caliphate if it has none.
+iqta_caliphate.0030 = {
+	hidden = yes
+	trigger = {
+		iqta_is_caliph_trigger = yes
+		exists = faith.religious_head_title
+	}
+	immediate = {
+		faith.religious_head_title = { iqta_caliphate_spare_link_effect = yes }
+	}
+}
+
+#############################################################
+# IQTA MOD: Victory proclamations
+#############################################################
+
+# The victor of a war over a king or emperor not of Islam (iqta_bashair_al_fath_start_effect). scope:iqta_victor = root,
+# scope:iqta_vanquished, scope:iqta_caliph.
+iqta_caliphate.0040 = {
+	type = character_event
+	title = iqta_caliphate.0040.t
+	desc = iqta_caliphate.0040.desc
+	theme = faith
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:iqta_caliph
+		animation = personality_rational
+	}
+	trigger = {
+		exists = scope:iqta_caliph
+		exists = scope:iqta_vanquished
+		is_independent_ruler = yes
+		faith.religious_head ?= scope:iqta_caliph
+		NOT = { is_at_war_with = scope:iqta_caliph }
+	}
+
+	option = { # The proclamation, with a share of the spoils
+		name = iqta_caliphate.0040.a
+		trigger = { gold >= iqta_bashair_spoils_value }
+		pay_short_term_gold = {
+			target = scope:iqta_caliph
+			gold = iqta_bashair_spoils_value
+		}
+		add_piety = medium_piety_gain
+		save_scope_value_as = { name = iqta_bashair_spoils value = yes }
+		scope:iqta_caliph = {
+			trigger_event = {
+				id = iqta_caliphate.0041
+				days = { 10 20 }
+			}
+		}
+		trait = generous
+		trait = zealous
+		stress_impact = {
+			greedy = medium_stress_impact_gain
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = {
+				ai_zeal = 0.5
+				ai_greed = -0.5
+			}
+			modifier = { add = 20 opinion = { target = scope:iqta_caliph value >= 50 } }
+			modifier = { add = -30 opinion = { target = scope:iqta_caliph value <= -25 } }
+			modifier = { add = 10 scope:iqta_caliph = { opinion = { target = root value >= 50 } } }
+			modifier = { add = -20 iqta_heretical_rite_trigger = { CALIPH = scope:iqta_caliph } }
+			modifier = { factor = 0.3 gold < iqta_bashair_ai_reserve_value } # keep a reserve
+			modifier = { factor = 0 has_relation_rival = scope:iqta_caliph }
+		}
+	}
+	option = { # The proclamation alone
+		name = iqta_caliphate.0040.b
+		add_piety = minor_piety_gain
+		save_scope_value_as = { name = iqta_bashair_spoils value = no }
+		scope:iqta_caliph = {
+			trigger_event = {
+				id = iqta_caliphate.0041
+				days = { 10 20 }
+			}
+		}
+		trait = greedy
+		ai_chance = {
+			base = 30
+			ai_value_modifier = {
+				ai_greed = 0.5
+			}
+			modifier = { add = 10 opinion = { target = scope:iqta_caliph value <= -25 } }
+			modifier = { factor = 0 has_relation_rival = scope:iqta_caliph }
+		}
+	}
+	option = { # The victory is ours alone: nothing is sent to the Caliph
+		name = iqta_caliphate.0040.c
+		trait = arrogant
+		add_prestige = minor_prestige_gain
+		stress_impact = {
+			zealous = minor_stress_impact_gain
+			humble = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 5
+			ai_value_modifier = {
+				ai_zeal = -0.5
+			}
+			modifier = { add = 25 has_trait = arrogant }
+			modifier = { add = 50 has_relation_rival = scope:iqta_caliph }
+			modifier = { add = 30 opinion = { target = scope:iqta_caliph value <= -50 } }
+			modifier = { add = 15 iqta_heretical_rite_trigger = { CALIPH = scope:iqta_caliph } }
+		}
+	}
+}
+
+# The Caliph receives the proclamation. scope:iqta_victor, scope:iqta_vanquished, scope:iqta_bashair_spoils (yes/no).
+iqta_caliphate.0041 = {
+	type = letter_event
+	opening = { desc = iqta_caliphate.0041.opening }
+	desc = {
+		desc = iqta_caliphate.0041.desc
+		triggered_desc = {
+			trigger = { scope:iqta_bashair_spoils ?= yes }
+			desc = iqta_caliphate.0041.desc.spoils
+		}
+	}
+	sender = scope:iqta_victor
+	trigger = {
+		iqta_is_caliph_trigger = yes
+		exists = scope:iqta_victor
+		scope:iqta_victor = {
+			is_alive = yes
+			faith.religious_head ?= root
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		save_scope_as = iqta_caliph
+		add_prestige = minor_prestige_gain
+		add_piety = minor_piety_gain # IQTA MOD: a victory of the faith, read in his name
+		add_opinion = {
+			target = scope:iqta_victor
+			modifier = iqta_proclaimed_victory_opinion
+		}
+	}
+
+	option = { # An honorific title and the black banners
+		name = iqta_caliphate.0041.a
+		trait = generous
+		scope:iqta_victor = {
+			if = {
+				limit = { has_any_nickname = no }
+				iqta_caliph_confer_laqab_effect = yes
+			}
+			else = { add_prestige = minor_prestige_gain }
+			iqta_receive_alwiyah_effect = yes
+			add_prestige = major_prestige_gain
+			add_opinion = {
+				target = scope:iqta_caliph
+				modifier = iqta_honoured_by_caliph_opinion
+			}
+			if = {
+				limit = { is_ai = no }
+				save_scope_value_as = { name = iqta_bashair_reward value = flag:full }
+				trigger_event = { id = iqta_caliphate.0042 days = 15 }
+			}
+		}
+		ai_chance = {
+			base = 50
+			ai_value_modifier = {
+				ai_greed = -0.25
+			}
+			modifier = { add = 40 scope:iqta_bashair_spoils ?= yes }
+			modifier = { add = 20 opinion = { target = scope:iqta_victor value >= 50 } }
+			modifier = { add = -40 opinion = { target = scope:iqta_victor value <= -25 } }
+			modifier = { add = 10 scope:iqta_victor = { opinion = { target = root value >= 50 } } }
+			modifier = { add = 15 scope:iqta_victor.max_military_strength > root.max_military_strength } # a Caliph courts the powerful
+			modifier = { add = -40 scope:iqta_victor = { iqta_heretical_rite_trigger = { CALIPH = root } } }
+			modifier = { factor = 0 has_relation_rival = scope:iqta_victor }
+		}
+	}
+	option = { # Robes of honour
+		name = iqta_caliphate.0041.b
+		scope:iqta_victor = {
+			iqta_receive_khilah_effect = yes
+			if = {
+				limit = { is_ai = no }
+				save_scope_value_as = { name = iqta_bashair_reward value = flag:robes }
+				trigger_event = { id = iqta_caliphate.0042 days = 15 }
+			}
+		}
+		ai_chance = {
+			base = 35
+			modifier = { add = 15 opinion = { target = scope:iqta_victor value <= -25 } }
+			modifier = { add = 10 scope:iqta_victor = { iqta_other_rite_than_trigger = { CALIPH = root } } }
+			modifier = { factor = 0 has_relation_rival = scope:iqta_victor }
+		}
+	}
+	option = { # Acknowledge it, and no more
+		name = iqta_caliphate.0041.c
+		trait = arrogant
+		stress_impact = {
+			generous = minor_stress_impact_gain
+			humble = minor_stress_impact_gain
+		}
+		scope:iqta_victor = {
+			if = {
+				limit = { is_ai = no }
+				save_scope_value_as = { name = iqta_bashair_reward value = flag:none }
+				trigger_event = { id = iqta_caliphate.0042 days = 15 }
+			}
+		}
+		ai_chance = {
+			base = 5
+			ai_value_modifier = {
+				ai_greed = 0.25
+			}
+			modifier = { add = 100 has_relation_rival = scope:iqta_victor }
+			modifier = { add = 40 opinion = { target = scope:iqta_victor value <= -50 } }
+			modifier = { add = 20 has_trait = arrogant }
+			modifier = { add = 40 scope:iqta_victor = { iqta_heretical_rite_trigger = { CALIPH = root } } }
+		}
+	}
+}
+
+# The Caliph's answer reaches a player victor. scope:iqta_caliph, scope:iqta_bashair_reward (flag:full/robes/none).
+iqta_caliphate.0042 = {
+	type = letter_event
+	opening = { desc = iqta_caliphate.0042.opening }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:iqta_bashair_reward ?= flag:full }
+				desc = iqta_caliphate.0042.desc.full
+			}
+			triggered_desc = {
+				trigger = { scope:iqta_bashair_reward ?= flag:robes }
+				desc = iqta_caliphate.0042.desc.robes
+			}
+			desc = iqta_caliphate.0042.desc.none
+		}
+	}
+	sender = scope:iqta_caliph
+	trigger = { exists = scope:iqta_caliph }
+
+	option = {
+		name = {
+			trigger = { scope:iqta_bashair_reward ?= flag:none }
+			text = iqta_caliphate.0042.b
+		}
+		name = {
+			trigger = { NOT = { scope:iqta_bashair_reward ?= flag:none } }
+			text = iqta_caliphate.0042.a
+		}
+	}
+}
+
+#############################################################
+# IQTA MOD: The Caliph's letters
+#############################################################
+
+# The Caliph's diploma of investiture (Seek Investiture accepted, for a player). scope:iqta_caliph.
+iqta_caliphate.0050 = {
+	type = letter_event
+	opening = { desc = iqta_caliphate.0050.opening }
+	desc = {
+		desc = iqta_caliphate.0050.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:iqta_caliph = { faith.religious_head_title ?= title:d_sunni } }
+				desc = iqta_caliphate.0050.desc.banners_black
+			}
+			triggered_desc = {
+				trigger = { scope:iqta_caliph = { faith.religious_head_title ?= title:d_shiite } }
+				desc = iqta_caliphate.0050.desc.banners_white
+			}
+			desc = iqta_caliphate.0050.desc.banners
+		}
+		desc = iqta_caliphate.0050.desc.regalia
+		triggered_desc = {
+			trigger = { highest_held_title_tier >= tier_kingdom }
+			desc = iqta_caliphate.0050.desc.sultan
+		}
+		desc = iqta_caliphate.0050.desc.end
+	}
+	sender = scope:iqta_caliph
+	trigger = { exists = scope:iqta_caliph }
+
+	option = {
+		name = iqta_caliphate.0050.a
+	}
+}
+
+# Robes of honour arrive from the Caliph for a player who has just adopted the Diwan or won a crown (iqta_new_diwan_khilah_effect).
+# scope:iqta_caliph.
+iqta_caliphate.0060 = {
+	type = letter_event
+	opening = { desc = iqta_caliphate.0060.opening }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { government_has_flag = government_is_iqta }
+				desc = iqta_caliphate.0060.desc
+			}
+			desc = iqta_caliphate.0060.desc.crown
+		}
+	}
+	sender = scope:iqta_caliph
+	trigger = { exists = scope:iqta_caliph }
+
+	option = {
+		name = iqta_caliphate.0060.a
+	}
+}
+
+# The Caliph hears that a king or emperor of his faith he has never recognised has adopted the Diwan or won a crown
+# (iqta_new_diwan_khilah_effect). Send him robes of honour? scope:iqta_khilah_candidate.
+iqta_caliphate.0065 = {
+	type = character_event
+	title = iqta_caliphate.0065.t
+	desc = {
+		first_valid = {
+			triggered_desc = { # IQTA MOD: he has joined the faith
+				trigger = { scope:iqta_khilah_candidate = { has_character_flag = iqta_khilah_convert } }
+				desc = iqta_caliphate.0065.desc.convert
+			}
+			triggered_desc = {
+				trigger = { scope:iqta_khilah_candidate = { government_has_flag = government_is_iqta } }
+				desc = iqta_caliphate.0065.desc
+			}
+			desc = iqta_caliphate.0065.desc.crown
+		}
+	}
+	theme = diplomacy
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:iqta_khilah_candidate
+		animation = personality_honorable
+	}
+	trigger = {
+		iqta_is_caliph_trigger = yes
+		exists = scope:iqta_khilah_candidate
+		scope:iqta_khilah_candidate = {
+			is_alive = yes
+			is_independent_ruler = yes
+			faith.religious_head ?= root
+			iqta_caliphate_recognised_standing_trigger = no
+			NOT = { is_at_war_with = root }
+		}
+	}
+
+	immediate = {
+		save_scope_as = iqta_caliph
+	}
+
+	option = { # Send him robes of honour
+		name = iqta_caliphate.0065.a
+		trigger = { gold >= iqta_khilah_cost_value }
+		remove_short_term_gold = iqta_khilah_cost_value
+		add_prestige = minor_prestige_gain # IQTA MOD: generosity is a show of power
+		scope:iqta_khilah_candidate = { iqta_new_diwan_grant_khilah_effect = yes }
+		trait = generous
+		stress_impact = {
+			greedy = minor_stress_impact_gain
+		}
+		ai_chance = {
+			# IQTA MOD: as vanilla's head of faith weighs an anointment (coronation_anointment_request): a low base, half his opinion
+			base = 20
+			ai_value_modifier = {
+				ai_greed = -0.5
+			}
+			opinion_modifier = {
+				opinion_target = scope:iqta_khilah_candidate
+				multiplier = 0.5
+			}
+			modifier = { add = 25 has_relation_friend = scope:iqta_khilah_candidate }
+			modifier = { add = 50 has_relation_best_friend = scope:iqta_khilah_candidate }
+			modifier = { add = 10 scope:iqta_khilah_candidate = { has_trait = zealous } }
+			modifier = { add = -50 scope:iqta_khilah_candidate = { has_trait = murderer } }
+			modifier = { add = -50 scope:iqta_khilah_candidate = { has_trait = incestuous } }
+			modifier = { add = -30 scope:iqta_khilah_candidate = { has_trait = kinslayer_3 } }
+			modifier = { add = -15 scope:iqta_khilah_candidate = { OR = { has_trait = kinslayer_1 has_trait = kinslayer_2 } } }
+			modifier = { add = 15 scope:iqta_khilah_candidate.max_military_strength > root.max_military_strength } # a strong ruler is worth winning
+			modifier = { add = -50 scope:iqta_khilah_candidate = { iqta_heretical_rite_trigger = { CALIPH = root } } }
+			modifier = { add = -10 scope:iqta_khilah_candidate = { iqta_other_rite_than_trigger = { CALIPH = root } } }
+			modifier = { factor = 0 scope:iqta_khilah_candidate = { has_trait = fp3_struggle_detractor } } # IQTA MOD: he speaks against the Caliph
+			modifier = { factor = 0 has_relation_rival = scope:iqta_khilah_candidate }
+			modifier = { factor = 0 has_relation_nemesis = scope:iqta_khilah_candidate }
+			modifier = { factor = 0.25 scope:iqta_khilah_candidate = { any_held_title = { root = { has_claim_on = prev } } } } # IQTA MOD: he wants those lands
+		}
+	}
+	option = { # Let him come asking
+		name = iqta_caliphate.0065.b
+		trait = arrogant
+		trait = greedy
+		stress_impact = {
+			generous = minor_stress_impact_gain
+		}
+		ai_chance = {
+			base = 30
+			ai_value_modifier = {
+				ai_greed = 0.5
+			}
+			modifier = { add = 30 has_trait = arrogant }
+			modifier = { add = 30 scope:iqta_khilah_candidate = { iqta_heretical_rite_trigger = { CALIPH = root } } }
+			modifier = { add = 20 opinion = { target = scope:iqta_khilah_candidate value <= -25 } }
+		}
+	}
+}

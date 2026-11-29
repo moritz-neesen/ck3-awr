@@ -1,0 +1,74 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/script_values/iqta_heir_petition_values.txt
+# IQTA MOD: the heir petition (events/iqta_heir_petition_events.txt). Root = the ruler, scope:iqta_hp_mother,
+# scope:iqta_hp_son, scope:iqta_hp_old_heir.
+
+# How strongly she presses, and how readily an AI ruler grants it
+iqta_hp_leverage_value = {
+	value = 0
+	if = {
+		limit = { has_relation_soulmate = scope:iqta_hp_mother }
+		add = 60
+	}
+	else_if = {
+		limit = { has_relation_lover = scope:iqta_hp_mother }
+		add = 35
+	}
+	if = {
+		limit = { scope:iqta_hp_mother = { has_hook = root } }
+		add = 20
+	}
+	add = {
+		value = "opinion(scope:iqta_hp_mother)"
+		divide = 2
+	}
+	add = scope:iqta_hp_mother.diplomacy
+	add = scope:iqta_hp_mother.intrigue
+	if = { # her family's power: a powerful vassal of her house, or her father a vassal of the ruler
+		limit = {
+			scope:iqta_hp_mother = {
+				OR = {
+					house ?= {
+						any_house_member = {
+							is_powerful_vassal = yes
+							liege ?= root
+						}
+					}
+					father ?= { is_vassal_of = root }
+				}
+			}
+		}
+		add = 20
+	}
+	add = { # her son's merit against the heir's
+		value = scope:iqta_hp_son.diplomacy
+		add = scope:iqta_hp_son.martial
+		add = scope:iqta_hp_son.stewardship
+		add = scope:iqta_hp_son.intrigue
+		add = scope:iqta_hp_son.learning
+		subtract = scope:iqta_hp_old_heir.diplomacy
+		subtract = scope:iqta_hp_old_heir.martial
+		subtract = scope:iqta_hp_old_heir.stewardship
+		subtract = scope:iqta_hp_old_heir.intrigue
+		subtract = scope:iqta_hp_old_heir.learning
+	}
+}
+
+# Naming him: influence as Designate Heir (designate_heir_admin_influence_cost)
+iqta_hp_influence_cost_value = designate_heir_admin_influence_cost
+
+# Unity lost by naming him, the more the more divided the house
+iqta_hp_unity_loss_value = {
+	value = minor_unity_loss
+	if = {
+		limit = { house ?= { has_house_unity_stage = antagonistic } }
+		value = major_unity_loss
+	}
+	else_if = {
+		limit = { house ?= { has_house_unity_stage = competitive } }
+		value = major_unity_loss
+	}
+	else_if = {
+		limit = { house ?= { has_house_unity_stage = impassive } }
+		value = medium_unity_loss
+	}
+}

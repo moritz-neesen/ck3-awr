@@ -1,0 +1,544 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_triggers.txt
+# IQTA MOD scripted triggers
+
+# Character scope. Clan unity succession and House Seniority are for the independent Iqta ruler;
+# Iqta governors (administrative mechanic, not independent) use Appointment Succession instead.
+iqta_clan_unity_succession_allowed_trigger = {
+	trigger_if = {
+		limit = { government_has_mechanic = administrative }
+		is_independent_ruler = yes
+	}
+}
+
+# Character scope. Holds one of the titles vanilla treats as the Caliphate (with the Almohadi and Muwalladi
+# Caliphates, the head of faith titles of those faiths).
+iqta_is_caliph_trigger = {
+	OR = {
+		has_title = title:d_sunni
+		has_title = title:d_shiite
+		has_title = title:h_dar_al_islam
+		has_title = title:d_masmudi
+		has_title = title:d_muwalladi
+	}
+}
+
+# Character scope. Is or was a Caliph (needs a naming update).
+iqta_caliph_naming_relevant_trigger = {
+	OR = {
+		iqta_is_caliph_trigger = yes
+		has_character_flag = iqta_caliph_kingdom_flag
+		has_character_flag = iqta_caliph_empire_flag
+		has_character_flag = iqta_caliph_hegemony_flag
+	}
+}
+
+#############################################################
+# HEREDITARY RULE (an Iqta governor turned Clan)
+#############################################################
+
+# Character scope. A direct descendant (down to great-great-grandchildren) serves as an Iqta governor
+# (as any_descendants_are_governors for Ritsuryo).
+iqta_is_iqta_governor_trigger = {
+	government_has_flag = government_is_iqta
+	is_independent_ruler = no
+	is_landed = yes
+}
+iqta_any_descendant_is_governor_trigger = {
+	any_child = {
+		OR = {
+			iqta_is_iqta_governor_trigger = yes
+			any_child = {
+				OR = {
+					iqta_is_iqta_governor_trigger = yes
+					any_child = {
+						OR = {
+							iqta_is_iqta_governor_trigger = yes
+							any_child = { iqta_is_iqta_governor_trigger = yes }
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+# Character scope. An independent Clan ruler of a Muslim / Arabic, Iranian, Turkic realm of kingdom rank and up:
+# his realm turns Iqta (iqta_clan_realm_becomes_iqta_effect).
+iqta_clan_realm_should_become_iqta_trigger = {
+	iqta_clan_realm_can_become_iqta_trigger = yes
+	is_at_war = no # not in the middle of a war; checked again next quarter
+	# Prevent repeated conversion after a nomad settles / conquers (New Era spam + estate rebuild loop)
+	NOT = { primary_title ?= { has_variable = iqta_diwan_realm } }
+	NOT = { has_variable = iqta_recent_diwan_conversion }
+}
+
+# The same, at war or not (game start: every such realm starts as Diwan)
+iqta_clan_realm_can_become_iqta_trigger = {
+	is_independent_ruler = yes
+	is_landed = yes
+	iqta_is_clan_house_trigger = yes
+	iqta_diwan_auto_adoption_trigger = yes # IQTA MOD: the Diwan Adoption game rule
+	ep3_is_clan_inclined_trigger = yes
+	# Also block if already marked (safety for game-start and delayed checks)
+	NOT = { primary_title ?= { has_variable = iqta_diwan_realm } }
+}
+
+# Diwan Authority (common/laws/iqta_diwan_laws.txt)
+realm_law_use_diwan_authority = {
+	government_has_flag = government_uses_diwan_authority
+}
+
+# Character scope. A Clan house.
+iqta_is_clan_house_trigger = {
+	has_government = clan_government
+}
+
+# Enforce the Diwan (iqta_demand_iqta_cb) and a refused liege demand: a fellow Clan house or Nomadic Clan of the realm
+# that could stand with the refusing house.
+# Character scope (the candidate). LIEGE = the ruler enforcing the Diwan, REBEL = the house that refused.
+iqta_enforce_clan_eligible_trigger = {
+	is_landed = yes
+	highest_held_title_tier > tier_barony
+	OR = {
+		iqta_is_clan_house_trigger = yes
+		government_has_flag = government_is_iqta_desert # IQTA MOD: the Nomadic Clans of the realm may stand with the house too
+	}
+	NOT = { this = $REBEL$ }
+	NOT = { is_liege_or_above_of = $REBEL$ } # IQTA MOD: the house's own liege does not take its side against the Diwan
+	is_vassal_of = $LIEGE$
+	is_imprisoned = no
+	NOR = {
+		is_at_war_with = $REBEL$
+		is_at_war_with = $LIEGE$
+	}
+}
+
+# AI choice, after the vanilla rebels' call (war_for_imprison_effect, vassal_would_join_rebel_faction_* triggers):
+# friends and lovers of the house, and houses that hate the ruler, stand with it; the loyal and the cowed do not.
+# And, as the house blocs of Japan follow their members to war whatever the law (bloc_member_join_war_effect), Clan
+# solidarity: a Clan house not bound to the ruler (no strong hook, no alliance, not his heir or of his house, opinion
+# of him below 25) stands with a fellow house it does not dislike.
+iqta_enforce_would_rally_trigger = {
+	iqta_enforce_clan_eligible_trigger = { LIEGE = $LIEGE$ REBEL = $REBEL$ }
+	is_available_quick = {
+		ai = yes
+		incapable = no
+		imprisoned = no
+	}
+	NOR = {
+		opinion = {
+			target = $LIEGE$
+			value >= 80
+		}
+		dread_modified_ai_boldness = {
+			dreaded_character = $LIEGE$
+			value <= -50
+		}
+	}
+	OR = {
+		# Clan solidarity
+		AND = {
+			opinion = {
+				target = $LIEGE$
+				value < 25
+			}
+			opinion = {
+				target = $REBEL$
+				value >= 0
+			}
+			NOR = {
+				is_allied_to = $LIEGE$
+				is_primary_heir_of = $LIEGE$
+				house ?= $LIEGE$.house
+				$LIEGE$ = { has_strong_hook = prev }
+				has_relation_lover = $LIEGE$
+				has_relation_friend = $LIEGE$
+			}
+		}
+		# Friends and lovers of the house (unless also of the ruler)
+		AND = {
+			OR = {
+				has_relation_lover = $REBEL$
+				has_relation_friend = $REBEL$
+			}
+			NOR = {
+				has_relation_lover = $LIEGE$
+				has_relation_friend = $LIEGE$
+			}
+		}
+		# Houses that hate the ruler and do not hate the house
+		AND = {
+			OR = {
+				opinion = {
+					target = $REBEL$
+					value >= -25
+				}
+				AND = {
+					has_game_rule = hard_difficulty
+					$LIEGE$ = { is_ai = no }
+					opinion = {
+						target = $REBEL$
+						value >= -50
+					}
+				}
+				AND = {
+					has_game_rule = very_hard_difficulty
+					$LIEGE$ = { is_ai = no }
+					opinion = {
+						target = $REBEL$
+						value >= -75
+					}
+				}
+			}
+			OR = {
+				opinion = {
+					target = $LIEGE$
+					value <= -40
+				}
+				AND = {
+					has_game_rule = hard_difficulty
+					$LIEGE$ = { is_ai = no }
+					opinion = {
+						target = $LIEGE$
+						value <= -20
+					}
+				}
+				AND = {
+					has_game_rule = very_hard_difficulty
+					$LIEGE$ = { is_ai = no }
+					opinion = {
+						target = $LIEGE$
+						value <= 0
+					}
+				}
+			}
+		}
+	}
+}
+
+# Tax jurisdiction decree of a taxpayer (character scope). The decree's contract flag (iqta_decree_*, set in
+# common/tax_slots/obligations/clan_tax_collector.txt) is the source; var:iqta_tax_decree is the fallback.
+iqta_has_any_decree_flag_trigger = {
+	OR = {
+		vassal_contract_has_flag = iqta_decree_default_tax_collector
+		vassal_contract_has_flag = iqta_decree_strict_taxation_tax_collector
+		vassal_contract_has_flag = iqta_decree_jizya_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_iqta_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_ghazi_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_deqhan_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_maguh_special_rights_tax_collector
+		vassal_contract_has_flag = iqta_decree_muqata_special_rights_tax_collector
+	}
+}
+
+iqta_tax_decree_is_trigger = {
+	OR = {
+		vassal_contract_has_flag = iqta_decree_$DECREE$
+		AND = {
+			iqta_has_any_decree_flag_trigger = no
+			var:iqta_tax_decree ?= flag:$DECREE$
+		}
+	}
+}
+
+# Diwan court positions: copies of the vanilla validity triggers (00_court_position_triggers.txt) for the Diwan
+# Poet, Scholar and Eunuch. The Diwan Poet and Scholar count as full-time jobs, as their vanilla twins do
+# (court_position_does_not_already_have_a_job_trigger, common/scripted_triggers/zzz_iqta_overrides.txt).
+iqta_diwan_poet_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	custom_tooltip = {
+		text = NONE_NOT_THE_SPOUSE_OF_CHARACTER_COURT_POSITION
+		NOT = { is_spouse_of = $EMPLOYER$ }
+	}
+	custom_tooltip = {
+		text = none_does_not_have_a_full_time_job
+		trigger_if = {
+			limit = { NOT = { has_court_position = iqta_diwan_poet_court_position } }
+			court_position_does_not_already_have_a_job_trigger = yes # This positions is considered a job, and cannot be held at the same time as another similar position
+		}
+	}
+}
+iqta_diwan_scholar_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	is_adult = yes
+	is_landed = no #A requirement for inspirations
+	custom_tooltip = {
+		text = none_does_not_have_a_full_time_job
+		trigger_if = {
+			limit = { NOT = { has_court_position = iqta_diwan_scholar_court_position } }
+			court_position_does_not_already_have_a_job_trigger = yes # This positions is considered a job, and cannot be held at the same time as another similar position
+		}
+	}
+}
+iqta_diwan_eunuch_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	is_landed = no
+	is_eunuch_trigger = yes
+	NOT = { has_court_position = chief_eunuch_court_position } # not also the Chief Eunuch
+}
+
+# IQTA MOD: Mamluk ranks (common/traits/iqta_traits.txt). Character scope.
+iqta_mamluk_veteran_trigger = { # Seasoned Mamluk or Amir
+	has_trait = iqta_mamluk
+	has_trait_xp = {
+		trait = iqta_mamluk
+		value >= 40
+	}
+}
+
+iqta_mamluk_amir_trigger = {
+	custom_tooltip = {
+		text = iqta_mamluk_amir_trigger_tt
+		has_trait = iqta_mamluk
+		has_trait_xp = {
+			trait = iqta_mamluk
+			value >= 100
+		}
+	}
+}
+
+# Character scope: a Mamluk Amir (no tooltip; for scripted values and elections)
+iqta_mamluk_amir_check_trigger = {
+	has_trait = iqta_mamluk
+	has_trait_xp = {
+		trait = iqta_mamluk
+		value >= 100
+	}
+}
+
+# Character scope (a ruler under Mamluk Succession): an adult Mamluk among his direct vassals or councillors, so his
+# title can pass to a Mamluk (common/succession_election/iqta_mamluk_elective.txt)
+iqta_mamluk_succession_has_mamluks_trigger = {
+	OR = {
+		any_vassal = {
+			has_trait = iqta_mamluk
+			is_adult = yes
+		}
+		any_councillor = {
+			has_trait = iqta_mamluk
+			is_adult = yes
+		}
+	}
+}
+
+# Character scope. A Diwan player whose heritage has a Diwan war theme (music/in_game/iqta_music.txt)
+iqta_has_diwan_war_theme_trigger = {
+	is_ai = no
+	OR = {
+		government_has_flag = government_is_iqta_desert # the Nomadic Clan's theme, whatever the heritage
+		AND = {
+			government_has_flag = government_is_iqta
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_turkic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_berber
+					has_cultural_pillar = heritage_indo_aryan
+				}
+			}
+		}
+	}
+}
+
+# Character scope. One of the vanilla administrative governments that vanilla change_to_administrative_effect may pick
+# (Administrative, or Meritocratic, Steppe Administrative or Celestial by the neighbours and region); where the Diwan
+# applies, the mod moves such a ruler to the Diwan. Other mods' administrative governments are left alone.
+iqta_vanilla_admin_government_trigger = {
+	OR = {
+		has_government = administrative_government
+		has_government = meritocratic_government
+		has_government = steppe_admin_government
+		has_government = celestial_government
+	}
+}
+
+# IQTA MOD: the Diwan Authority of an independent, empire-level Diwan ruler, for the wars he may wage
+# (common/casus_belli_types/zzz_iqta_overrides.txt; only checked for the independent ruler). Kings are never "at least" any level: they keep the Clan
+# wars and get no administrative Expansion. Root = the character.
+iqta_da_at_least_1_trigger = {
+	top_liege = {
+		highest_held_title_tier >= tier_empire
+		OR = {
+			has_realm_law = diwan_authority_1
+			has_realm_law = diwan_authority_2
+			has_realm_law = diwan_authority_3
+		}
+	}
+}
+iqta_da_at_least_2_trigger = {
+	top_liege = {
+		highest_held_title_tier >= tier_empire
+		OR = {
+			has_realm_law = diwan_authority_2
+			has_realm_law = diwan_authority_3
+		}
+	}
+}
+iqta_da_at_least_3_trigger = {
+	top_liege = {
+		highest_held_title_tier >= tier_empire
+		has_realm_law = diwan_authority_3
+	}
+}
+iqta_da_below_1_trigger = { iqta_da_at_least_1_trigger = no }
+iqta_da_below_2_trigger = { iqta_da_at_least_2_trigger = no }
+iqta_da_below_3_trigger = { iqta_da_at_least_3_trigger = no }
+
+# Character scope: his realm stands at exactly this Diwan Authority level ($LEVEL$ = 0-3). Read from the Diwan top liege,
+# whose law his governors share (the game syncs their copy of the law later); a Diwan ruler under a non-Diwan top liege
+# reads his own.
+iqta_diwan_authority_level_is_trigger = {
+	trigger_if = {
+		limit = {
+			top_liege != this
+			top_liege = { government_has_flag = government_is_iqta }
+		}
+		top_liege = {
+			has_realm_law = diwan_authority_$LEVEL$
+		}
+	}
+	trigger_else = {
+		has_realm_law = diwan_authority_$LEVEL$
+	}
+}
+
+# IQTA MOD: the Dhimma law (common/laws/iqta_dhimma_laws.txt). Dhimmi: not of Islam.
+iqta_is_dhimmi_trigger = {
+	NOT = { religion = religion:islam_religion }
+}
+
+# Character scope: his faith taxes non-believers (the jizya), as vanilla checks it (00_councillor_triggers.txt)
+iqta_takes_jizya_trigger = {
+	OR = {
+		rite = { rite_has_tenet = tenet_tax_nonbelievers }
+		faith = { has_doctrine = special_doctrine_jizya }
+	}
+}
+
+# Character scope: a Muslim ruler who may keep Protected Dhimma - his faith takes the jizya or is Pluralistic, or his
+# culture is tolerant of other faiths (Religion Blending, the tolerance traditions, Religious Hospitality)
+iqta_can_keep_protected_dhimma_trigger = {
+	religion = religion:islam_religion
+	OR = {
+		iqta_takes_jizya_trigger = yes
+		rite = { rite_has_doctrine = doctrine_pluralism_pluralistic }
+		culture = {
+			OR = {
+				has_cultural_parameter = less_likely_to_force_conversion
+				has_cultural_tradition = tradition_religion_blending
+				has_cultural_tradition = tradition_tgp_religious_hospitality
+			}
+		}
+	}
+}
+
+# Character scope (a top liege): he keeps Protected Dhimma
+iqta_keeps_protected_dhimma_trigger = {
+	has_realm_law = iqta_protected_dhimma
+}
+
+# County scope: a dhimmi county held by a dhimmi ruler, in a realm whose top liege keeps Protected Dhimma.
+# Counties held by Muslim rulers may still be converted.
+iqta_dhimma_protected_county_trigger = {
+	NOT = { faith.religion = religion:islam_religion }
+	exists = holder
+	holder = {
+		iqta_is_dhimmi_trigger = yes
+		NOT = { government_has_mechanic = administrative } # governors are not covered
+	}
+	holder.top_liege = { iqta_keeps_protected_dhimma_trigger = yes }
+}
+
+# Character scope: a landed dhimmi ruler inside the realm of $REALM$'s top liege, who keeps Protected Dhimma
+iqta_dhimma_protected_ruler_trigger = {
+	is_ruler = yes
+	is_landed = yes
+	iqta_is_dhimmi_trigger = yes # governors too: Demand Conversion is blocked for them (revocation leaves them out)
+	top_liege = $REALM$.top_liege
+	top_liege = { iqta_keeps_protected_dhimma_trigger = yes }
+}
+
+# Subject contract scope (scope:liege, scope:subject): a non-Muslim vassal of a Muslim liege in a realm that keeps
+# Protected Dhimma - the law, not vanilla Jizya Status, gives his privileges and obligations
+iqta_dhimma_protected_subject_trigger = {
+	scope:liege = {
+		religion = religion:islam_religion
+		top_liege = { iqta_keeps_protected_dhimma_trigger = yes }
+	}
+	scope:subject = { iqta_is_dhimmi_trigger = yes }
+}
+
+# Character scope: a non-Muslim landed vassal of a Muslim liege in a realm that keeps Protected Dhimma (governors too)
+iqta_dhimma_privileged_vassal_trigger = {
+	is_ruler = yes
+	is_landed = yes
+	iqta_is_dhimmi_trigger = yes
+	exists = liege
+	liege = { religion = religion:islam_religion }
+	top_liege = { iqta_keeps_protected_dhimma_trigger = yes }
+}
+
+# Character scope: a non-Muslim vassal neither a governor nor a Clan - Vassal Opinion +20 under Protected Dhimma
+iqta_dhimma_opinion_vassal_trigger = {
+	iqta_dhimma_privileged_vassal_trigger = yes
+	NOT = { government_has_mechanic = administrative }
+	NOT = { government_has_flag = government_is_clan }
+}
+
+# Character scope: one whose contract holds the obligations of Protected Dhimma (iqta_dhimmi_rights) - not a governor nor
+# a Clan, of a government whose contract group carries it
+iqta_dhimma_obligated_vassal_trigger = {
+	iqta_dhimma_privileged_vassal_trigger = yes
+	iqta_dhimma_rights_government_trigger = yes
+}
+
+# Character scope: a government whose vassal contract carries iqta_dhimmi_rights
+# (common/subject_contracts/groups/zzz_iqta_contract_groups_overrides.txt)
+iqta_dhimma_rights_government_trigger = {
+	OR = {
+		has_government = feudal_government
+		has_government = japan_feudal_government
+		has_government = republic_government
+		has_government = theocracy_government
+		has_government = tribal_government
+		has_government = nomad_government
+		has_government = herder_government
+		has_government = mandala_government
+		has_government = wanua_government
+		has_government = iqta_desert_government
+	}
+}
+
+# Character scope: may change the Dhimma law now (peace, and 20 years since the last change)
+iqta_dhimma_law_can_change_trigger = {
+	custom_tooltip = {
+		text = iqta_dhimma_law_cooldown_tt
+		NOT = { has_variable = iqta_dhimma_law_cooldown }
+	}
+	custom_tooltip = {
+		text = iqta_dhimma_law_war_tt
+		is_at_war = no
+	}
+}
+
+# IQTA MOD: Character scope. The Diwan Adoption game rule (common/game_rules/iqta_game_rules.txt): may this Clan ruler's
+# realm take the Diwan at all, by his rank (by the Adopt Administrative Government decision, or on its own)
+iqta_diwan_tier_allowed_trigger = {
+	NOT = { has_game_rule = iqta_diwan_adoption_disabled }
+	trigger_if = {
+		limit = { has_game_rule = iqta_diwan_adoption_empires }
+		highest_held_title_tier >= tier_empire
+	}
+	trigger_else = {
+		highest_held_title_tier >= tier_kingdom
+	}
+}
+
+# IQTA MOD: Character scope. Does his realm take the Diwan on its own, without the decision (the game rule), and has he
+# not abandoned it (Adopt Feudalism or Clan ways, iqta_diwan_abandoned on his primary title)?
+iqta_diwan_auto_adoption_trigger = {
+	iqta_diwan_tier_allowed_trigger = yes
+	NOT = { has_game_rule = iqta_diwan_adoption_decision }
+	NOT = { primary_title ?= { has_variable = iqta_diwan_abandoned } }
+}

@@ -1,0 +1,1027 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/character_interactions/zzz_iqta_concubine_interactions.txt
+# IQTA MOD: vanilla (00_marriage_interactions.txt), with the Diwan rank cap on concubines
+ai_make_concubine_interaction = {
+	hidden = yes
+
+	ai_targets = {
+		ai_recipients = prisoners
+	}
+	ai_targets = {
+		ai_recipients = courtiers
+		max = 10
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+		owner_attracted = yes # Not optimal, but saves a lot of performance
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 60
+		duchy = 12
+		kingdom = 12
+		empire = 12
+		hegemony = 3
+	}
+
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			iqta_allowed_more_concubines_trigger = yes # IQTA MOD: the Diwan rank cap
+			is_playable_character = yes
+			NOR = {
+				has_trait = chaste
+				has_sexuality = asexual
+				has_trait = celibate
+			}
+			fertility > 0
+			is_adult = yes
+		}
+	}
+
+	is_shown = {
+		make_concubine_is_shown_trigger = yes
+	}
+
+	is_valid_showing_failures_only = {
+		make_concubine_is_valid_trigger = yes
+	}
+
+	auto_accept = yes
+
+	ai_will_do = {
+		base = 0
+
+		modifier = { # Basic Filtering
+			add = 100
+			scope:actor = {
+				number_of_concubines < number_of_desired_concubines
+			}
+			scope:recipient = {
+				can_have_children_with = { CHARACTER = scope:actor } # Only if you can have kids since this is about fertility and genetic traits
+				fertility > 0.2
+				is_young_character = yes
+			}
+		}
+
+		modifier = {
+			add = 100
+			scope:recipient = {
+				is_imprisoned_by = scope:actor
+				can_have_children_with = { CHARACTER = scope:actor } # Only if you can have kids since this is about fertility and genetic traits
+				OR = {
+					is_lowborn = no
+					num_of_good_genetic_traits > 0
+				}
+				fertility > 0.1
+				trigger_if = {
+					limit = {
+						is_female = yes
+					}
+					is_aging_character = no
+				}
+			}
+		}
+
+		modifier = {
+			add = 100
+			scope:actor = {
+				allowed_to_marry_same_sex_trigger = yes
+				sex_same_as = scope:recipient
+				is_attracted_to_gender_of = scope:recipient
+				OR = { #If they're not in need of kids, or someone who they can have kids with
+					any_child = {
+						count >= 2
+					}
+					any_consort = {
+						can_have_children_with = { CHARACTER = scope:actor }
+						fertility > 0.1
+					}
+				}
+			}
+		}
+
+		modifier = { #Even if you're allowed to take same-sex concubines we don't want the AI to do so without a good reason if they're not attracted to the person
+			add = -200
+			scope:actor = {
+				allowed_to_marry_same_sex_trigger = yes
+				sex_same_as = scope:recipient
+				NOT = { is_attracted_to_gender_of = scope:recipient }
+			}
+		}
+
+		modifier = { # If they don't have a batch of kids and opposite sex consorts to handle that situation
+			add = -200
+			scope:actor = {
+				allowed_to_marry_same_sex_trigger = yes
+				sex_same_as = scope:recipient
+				NOT = {
+					any_child = {
+						count >= 2
+					}
+				}
+				NOT = {
+					any_consort = {
+						can_have_children_with = { CHARACTER = scope:actor }
+						fertility > 0.1
+					}
+				}
+			}
+		}
+
+		# Unity modifiers
+		evaluate_action_increasing_house_unity = {
+			VALUE = 100
+		}
+
+		modifier = { # Incest Filtering: Hard NO!
+			factor = 0
+			scope:actor = {
+				relation_with_character_is_incestuous_in_my_rite_trigger = { CHARACTER = scope:recipient }
+				NOR = {
+					accepts_incest_with_trigger = { CHARACTER = scope:recipient }
+					sexually_liberal_trigger = yes
+					AND = {
+						primary_heir ?= { dynasty != root.dynasty	}
+						NOT = {
+							primary_title = {
+								any_title_heir = {	dynasty = root.dynasty 	}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		modifier = { # Incest Filtering: Not likely, but keep the door open...
+			factor = 0.2
+			scope:actor = {
+				relation_with_character_is_incestuous_in_my_rite_trigger = { CHARACTER = scope:recipient }
+				OR = {
+					accepts_incest_with_trigger = { CHARACTER = scope:recipient }
+					sexually_liberal_trigger = yes
+					AND = {
+						primary_heir ?= { dynasty != root.dynasty	}
+						NOT = {
+							primary_title = {
+								any_title_heir = {	dynasty = root.dynasty 	}
+							}
+						}
+					}
+				}
+			}
+		}
+
+		modifier = { # Less likely if married to a player and the target is the player heir
+			factor = 0.4
+			scope:actor = {
+				any_spouse = {
+					is_ai = no
+					scope:recipient = {
+						OR = {
+							is_primary_heir_of = prev
+							is_heir_of = prev
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			save_scope_as = secondary_actor
+		}
+		scope:recipient = {
+			save_scope_as = secondary_recipient
+		}
+		concubine_on_accept_effect = yes
+
+		# If we're a clan this interaction affects unity
+		add_house_unity_interaction_effect = {
+			CHARACTER = scope:actor
+			TARGET = scope:recipient
+			VALUE = minor_unity_gain
+			DESC = clan_unity_concubinage.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+}
+
+find_concubine = {
+	category = interaction_category_diplomacy
+	icon = concubine_icon
+
+	desc = find_concubine_desc
+
+	interface = concubine_list
+
+	needs_recipient_to_open = no
+
+	redirect = {
+		scope:puppet_or_actor = { # The UI will open to the already filled left first if we don't tell it we've got "our side" actor which is always ourselves
+			save_scope_as = secondary_actor
+		}
+		if = {
+			limit = {
+				# This is needed for the UI to function properly. Initially UI opens with player as both actor and recipient
+				# After UI opens with empty recipient, player can click on a candidate
+				# When candidate is selected both primary and secondary recipient must be set for the interaction to work
+				scope:puppet_or_actor != scope:recipient
+			}
+			scope:recipient = {
+				save_scope_as = secondary_recipient
+			}
+		}
+	}
+
+	populate_recipient_list = {
+		scope:puppet_or_actor = {
+			every_courtier = {
+				limit = {
+					can_become_concubine_of_character_trigger = { CHARACTER = scope:puppet_or_actor } iqta_lawful_concubine_trigger = { CHARACTER = scope:puppet_or_actor } # IQTA MOD: bought or a non-Muslim captive
+				}
+				add_to_list = characters
+			}
+			every_prisoner = {
+				limit = {
+					NOT = { is_in_list = characters }
+					can_become_concubine_of_character_trigger = { CHARACTER = scope:puppet_or_actor } iqta_lawful_concubine_trigger = { CHARACTER = scope:puppet_or_actor } # IQTA MOD: bought or a non-Muslim captive
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	is_shown = {
+		scope:puppet_or_actor ?= {
+			iqta_allowed_concubines_trigger = yes # IQTA MOD: the Diwan rank cap
+			is_adult = yes
+			trigger_if = { #So that we show the recipient list, but can also only use this on ourselves, we have to do this check in the beginning
+				limit = {
+					NOT = { exists = scope:secondary_recipient }
+				}
+				scope:puppet_or_actor = scope:recipient
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:puppet_or_actor != scope:recipient
+			}
+			scope:puppet_or_actor ?= {
+				trigger_if = {
+					limit = {
+						allowed_to_marry_same_sex_trigger = no
+					}
+					sex_opposite_of = scope:recipient
+				}
+				NOT = { relation_with_character_is_incestuous_in_my_rite_trigger = { CHARACTER = scope:recipient } }
+			}
+			scope:recipient = {
+				can_become_concubine_of_character_trigger = { CHARACTER = scope:puppet_or_actor } iqta_lawful_concubine_trigger = { CHARACTER = scope:puppet_or_actor } # IQTA MOD: bought or a non-Muslim captive
+				is_adult = yes
+				OR = {
+					is_imprisoned_by = scope:puppet_or_actor
+					is_courtier_of = scope:puppet_or_actor
+				}
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_description = {
+			text = take_concubine_allowed_more
+			object = scope:recipient
+			scope:puppet_or_actor = {
+				iqta_allowed_more_concubines_trigger = yes # IQTA MOD: the Diwan rank cap
+			}
+		}
+		custom_description = {
+			text = take_concubine_available_character_opp
+			object = scope:puppet_or_actor
+			scope:puppet_or_actor = {
+				OR = {
+					any_courtier = {
+						can_become_concubine_of_character_trigger = { CHARACTER = scope:puppet_or_actor } iqta_lawful_concubine_trigger = { CHARACTER = scope:puppet_or_actor } # IQTA MOD: bought or a non-Muslim captive
+					}
+					any_prisoner = {
+						can_become_concubine_of_character_trigger = { CHARACTER = scope:puppet_or_actor } iqta_lawful_concubine_trigger = { CHARACTER = scope:puppet_or_actor } # IQTA MOD: bought or a non-Muslim captive
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:puppet_or_actor != scope:recipient
+			}
+			scope:recipient = {
+				can_become_concubine_of_character_trigger = { CHARACTER = scope:puppet_or_actor } iqta_lawful_concubine_trigger = { CHARACTER = scope:puppet_or_actor } # IQTA MOD: bought or a non-Muslim captive
+			}
+		}
+	}
+
+	can_be_picked = {
+		is_adult = yes
+	}
+
+	auto_accept = yes
+
+	ai_will_do = {
+		base = 0
+	}
+
+	on_accept = {
+		concubine_on_accept_effect = yes
+
+		# If we're a clan this interaction affects unity
+		add_house_unity_interaction_effect = {
+			CHARACTER = scope:puppet_or_actor
+			TARGET = scope:recipient
+			VALUE = minor_unity_gain
+			DESC = clan_unity_concubinage.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+}
+
+offer_concubine = {
+	category = interaction_category_diplomacy
+	icon = concubine_icon
+
+	desc = offer_concubine_desc
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+		ai_recipients = suzerain
+		ai_recipients = liege
+		max = 5
+	}
+	ai_target_quick_trigger = {
+		adult = yes
+	}
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 36
+		kingdom = 0
+		empire = 0
+		hegemony = 0
+	}
+
+	greeting = positive
+	notification_text = OFFER_CONCUBINE_NOTIFICATION
+
+	#interface = concubine_list
+
+	populate_recipient_list = {
+		scope:puppet_or_actor = {
+			every_courtier = {
+				limit = {
+					can_be_offered_as_concubine_to_character_trigger = {
+						GIVER = scope:puppet_or_actor
+						CHARACTER = scope:recipient
+					}
+				}
+				add_to_list = characters
+			}
+			every_prisoner = {
+				limit = {
+					NOT = { is_in_list = characters }
+					can_be_offered_as_concubine_to_character_trigger = {
+						GIVER = scope:puppet_or_actor
+						CHARACTER = scope:recipient
+					}
+				}
+				add_to_list = characters
+			}
+		}
+	}
+
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			iqta_allowed_concubines_trigger = yes # IQTA MOD: the Diwan rank cap
+			NOR = {
+				has_trait = greedy
+				ai_greed > very_high_positive_ai_value
+			}
+			is_adult = yes
+			is_at_war = no
+			is_incapable = no
+		}
+	}
+
+	is_shown = {
+		scope:puppet_or_actor != scope:recipient
+		scope:recipient = {
+			NOT = { government_has_flag = government_is_herder }
+			iqta_allowed_concubines_trigger = yes # IQTA MOD: the Diwan rank cap
+			is_adult = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		custom_description = {
+			text = take_concubine_available_character_opp
+			object = scope:recipient
+			scope:puppet_or_actor = {
+				OR = {
+					any_courtier = {
+						can_be_offered_as_concubine_to_character_trigger = {
+							GIVER = scope:puppet_or_actor
+							CHARACTER = scope:recipient
+						}
+					}
+					any_prisoner = {
+						can_be_offered_as_concubine_to_character_trigger = {
+							GIVER = scope:puppet_or_actor
+							CHARACTER = scope:recipient
+						}
+					}
+				}
+			}
+		}
+		custom_description = {
+			text = take_concubine_allowed_more
+			object = scope:recipient
+			scope:recipient = {
+				iqta_allowed_more_concubines_trigger = yes # IQTA MOD: the Diwan rank cap
+			}
+		}
+
+		#limit range for landless adventurers/merchants
+		exceptional_diplo_range_trigger = {
+			CHARACTER = scope:puppet_or_actor
+			TARGET = scope:recipient
+		}
+	}
+
+	can_be_picked = {
+		is_adult = yes
+	}
+
+	can_send = {
+		custom_description = {
+			text = character_unavailable_to_be_offered_as_concubine
+			object = scope:secondary_recipient
+			scope:secondary_recipient = {
+				can_be_offered_as_concubine_to_character_trigger = {
+					GIVER = scope:puppet_or_actor
+					CHARACTER = scope:recipient
+				}
+			}
+		}
+	}
+
+	auto_accept = no
+
+	ai_accept = {
+		base = 50
+
+		modifier = {
+			add = {
+				value = 50
+				multiply = scope:secondary_recipient.num_of_good_genetic_traits
+			}
+			scope:secondary_recipient = {
+				num_of_good_genetic_traits > 0
+				trigger_if = {
+					limit = {
+						is_female = yes
+					}
+					is_aging_character = no
+				}
+			}
+			desc = AI_POSITIVE_TRAIT_REASON
+		}
+
+		modifier = {
+			add = {
+				value = 50
+			}
+			scope:secondary_recipient = {
+				is_lowborn = no
+				trigger_if = {
+					limit = {
+						is_female = yes
+					}
+					is_aging_character = no
+				}
+			}
+			desc = AI_DYNASTY_PRESTIGE_REASON_NOBLE
+		}
+
+		modifier = {
+			add = {
+				value = -50
+				multiply = scope:secondary_recipient.num_of_bad_genetic_traits
+			}
+			scope:secondary_recipient = {
+				num_of_bad_genetic_traits > 0
+
+				trigger_if = {
+					limit = {
+						is_female = yes
+					}
+					is_aging_character = no
+				}
+			}
+			desc = AI_NEGATIVE_TRAIT_REASON
+		}
+
+		modifier = {
+			add = {
+				value = -50
+			}
+			scope:secondary_recipient = {
+				is_lowborn = yes
+				num_of_good_genetic_traits = 0
+				trigger_if = {
+					limit = {
+						is_female = yes
+					}
+					is_aging_character = no
+				}
+			}
+			desc = AI_DYNASTY_PRESTIGE_REASON_LOWBORN_NO_POSITIVE_TRAIT
+		}
+
+		opinion_modifier = { # Opinion of you
+			who = scope:recipient
+			opinion_target = scope:puppet_or_actor
+			multiplier = 1.0
+			desc = AI_OPINION_REASON
+		}
+
+		opinion_modifier = { # Opinion of concubine
+			who = scope:recipient
+			opinion_target = scope:secondary_recipient
+			multiplier = 0.25
+			desc = AI_OPINION_REASON
+		}
+
+		compare_modifier = { # Recipient is reluctant to marry old women (procreation is a key factor)
+			trigger = {
+				scope:secondary_recipient = {
+					is_young_character = no
+					is_female = yes
+				}
+			}
+			target = scope:secondary_recipient
+			value = age
+			multiplier = -5.0
+			step = 1
+			offset = -29
+			desc = MARRY_AGE
+		}
+
+		modifier = { # A Recipient is unwilling to take a same-sex concubine if their faith doesn't support it
+			add = -1000
+
+			scope:recipient = {
+				allowed_to_marry_same_sex_trigger = no
+				sex_same_as = scope:secondary_recipient
+			}
+			desc = SAME_SEX_MARRIAGE_FAITH_REASON_RECIPIENT
+		}
+
+		modifier = { # Unwilling if they don't have a batch of kids and opposite sex consorts to handle that situation
+			add = -200
+			scope:recipient = {
+				allowed_to_marry_same_sex_trigger = yes
+				sex_same_as = scope:secondary_recipient
+				trigger_if = {
+					limit = {
+						NOT = {
+							any_consort = {
+								can_have_children_with = { CHARACTER = scope:recipient }
+								fertility > 0.1
+							}
+						}
+					}
+					any_child = { is_player_heir_of = root }
+				}
+				trigger_else = {
+					always = no
+				}
+			}
+			desc = AI_NO_FERTILITY_REASON
+		}
+
+		modifier = {
+			add = 50
+			scope:recipient = {
+				is_attracted_to_gender_of = scope:secondary_recipient
+			}
+			desc = AI_ATTRACTION_REASON
+		}
+
+		modifier = { # A Recipient is more likely to agree if you're their liege
+			add = 40
+			scope:puppet_or_actor = { is_landed = yes }
+			scope:recipient = {
+				is_landed = yes
+				target_is_liege_or_above = scope:puppet_or_actor
+			}
+			desc = LIEGE_REASON
+		}
+
+		#More/Less likely based on difference in rank between actor and recipient
+		modifier = {
+			add = 20
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = 1
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+		modifier = {
+			add = 30
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = 2
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+		modifier = {
+			add = 40
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = 3
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+		modifier = {
+			add = 50
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = 4
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+		modifier = {
+			add = 60
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = 5
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+		modifier = {
+			add = -20
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = -1
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+		modifier = {
+			add = -30
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = -2
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+		modifier = {
+			add = -40
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = -3
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+		modifier = {
+			add = -50
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = -4
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+		modifier = {
+			add = -60
+			scope:puppet_or_actor = {
+				tier_difference = {
+					target = scope:recipient
+					value = -5
+				}
+			}
+			desc = AI_RANK_DIFF
+		}
+
+		modifier = {
+			add = intimidated_reason_value
+			scope:recipient = {
+				target_is_liege_or_above = scope:puppet_or_actor
+				has_dread_level_towards = {
+					target = scope:puppet_or_actor
+					level = 1
+				}
+			}
+			desc = INTIMIDATED_REASON
+		}
+		modifier = {
+			add = cowed_reason_value
+			scope:recipient = {
+				target_is_liege_or_above = scope:puppet_or_actor
+				has_dread_level_towards = {
+					target = scope:puppet_or_actor
+					level = 2
+				}
+			}
+			desc = COWED_REASON
+		}
+
+		modifier = {
+			add = intimidated_external_reason_value
+			scope:recipient = {
+				NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+				has_dread_level_towards = {
+					target = scope:puppet_or_actor
+					level = 1
+				}
+			}
+			desc = INTIMIDATED_REASON
+		}
+		modifier = {
+			add = cowed_external_reason_value
+			scope:recipient = {
+				NOT = { target_is_liege_or_above = scope:puppet_or_actor }
+				has_dread_level_towards = {
+					target = scope:puppet_or_actor
+					level = 2
+				}
+			}
+			desc = COWED_REASON
+		}
+		modifier = {
+			add = -250
+			scope:secondary_recipient = {
+				has_std_trigger = yes
+			}
+			desc = AI_STD_REASON
+		}
+		modifier = {
+			add = -250
+			scope:secondary_recipient = {
+				has_trait_with_flag = epidemic_disease
+			}
+			desc = AI_CONTAGIOUS_REASON
+		}
+		modifier = {
+			add = -5000
+			scope:secondary_recipient = {
+				fertility <= 0
+			}
+			desc = AI_FERTILITY_REASON
+		}
+		modifier = {
+			scope:hook = yes
+			add = 500
+			scope:puppet_or_actor = { NOT = { has_strong_hook = scope:recipient } }
+			desc = SCHEME_WEAK_HOOK_USED
+		}
+		modifier = {
+			scope:hook = yes
+			add = 1000
+			scope:puppet_or_actor = { has_strong_hook = scope:recipient }
+			desc = SCHEME_STRONG_HOOK_USED
+		}
+
+		# Unity modifiers
+		evaluate_action_increasing_house_unity = {
+			VALUE = 100
+		}
+	}
+
+	ai_will_do = {
+		base = 0
+
+		modifier = { # Basic Filtering
+			add = 100
+			scope:recipient = {
+				number_of_concubines < number_of_desired_concubines
+			}
+			scope:secondary_recipient = {
+				trigger_if = {
+					limit = {
+						allowed_to_marry_same_sex_trigger = no
+					}
+					sex_opposite_of = scope:recipient
+				}
+				fertility > 0.2
+				is_young_character = yes
+				NOR = {
+					is_councillor_of = scope:actor
+					is_of_major_interest_trigger = {
+						CHARACTER = scope:actor
+					}
+					is_concubine_of = scope:actor
+				}
+			}
+		}
+
+		modifier = { # If secondary_recipient is close to actor, a good character, or if actor should take them as concubine
+			add = -100
+			scope:secondary_recipient = {
+				is_of_minor_interest_trigger = {
+					CHARACTER = scope:actor
+				}
+				AND = {
+					can_become_concubine_of_character_trigger = { CHARACTER = scope:actor }
+					scope:actor = { number_of_concubines < number_of_desired_concubines }
+				}
+			}
+		}
+
+		modifier = { # If secondary_recipient could be an agent...
+			add = 25
+			scope:actor = {
+				any_scheme = {
+					scheme_target_character ?= scope:recipient
+					save_temporary_scope_as = scheme_check
+				}
+			}
+			scope:secondary_recipient = {
+				char_can_fit_into_scheme_trigger = { SCHEME = scope:scheme_check }
+			}
+		}
+
+		modifier = { # More likely if it's a neighboring ruler that you want to like you
+			add = 50
+			scope:recipient = {
+				any_neighboring_top_liege_realm_owner = { this = scope:actor }
+				max_military_strength > scope:actor.max_military_strength
+			}
+		}
+
+		modifier = { # More likely if it's your friend and it's a nice concubine
+			add = 50
+			scope:recipient = {
+				has_relation_friend = scope:actor
+			}
+			scope:secondary_recipient = {
+				fertility > 0.2
+				is_young_character = yes
+				OR = {
+					has_trait = lustful
+					num_of_good_genetic_traits > 0
+				}
+			}
+		}
+
+		modifier = { #Even if they're allowed to take same-sex concubines we don't want the AI to suggest it without a good reason if they're not attracted to the person
+			add = -200
+			scope:recipient = {
+				allowed_to_marry_same_sex_trigger = yes
+				sex_same_as = scope:secondary_recipient
+				NOT = { is_attracted_to_gender_of = scope:secondary_recipient }
+			}
+		}
+
+		# Unity modifiers
+		evaluate_action_increasing_house_unity = {
+			VALUE = 100
+		}
+
+		modifier = { # No if it's a same-sex concubinage and actor isn't accepting of it
+			factor = 0
+			scope:actor = {
+				allowed_to_marry_same_sex_trigger = no
+				scope:recipient = { sex_same_as = scope:secondary_recipient }
+			}
+		}
+
+		modifier = { # No if it's a same-sex concubinage and recipient isn't accepting of it
+			factor = 0
+			scope:recipient = {
+				allowed_to_marry_same_sex_trigger = no
+				sex_same_as = scope:secondary_recipient
+			}
+		}
+
+		modifier = { # Age considerations
+			factor = 0
+			scope:recipient = {
+				OR = {
+					age >= scope:secondary_actor.age_plus_10
+					age <= scope:secondary_actor.age_minus_10
+					scope:secondary_actor.age >= 30 # Concubines are meant to be young...
+				}
+			}
+		}
+
+		modifier = { # Incest Filtering: Hard NO!
+			factor = 0
+			scope:recipient = {
+				relation_with_character_is_incestuous_in_my_rite_trigger = { CHARACTER = scope:secondary_recipient }
+				NOR = {
+					accepts_incest_with_trigger = { CHARACTER = scope:secondary_recipient }
+					sexually_liberal_trigger = yes
+				}
+			}
+		}
+
+		modifier = { # Incest Filtering: Not likely, but keep the door open...
+			factor = 0.2
+			scope:recipient = {
+				relation_with_character_is_incestuous_in_my_rite_trigger = { CHARACTER = scope:secondary_recipient }
+				OR = {
+					accepts_incest_with_trigger = { CHARACTER = scope:secondary_recipient }
+					sexually_liberal_trigger = yes
+				}
+			}
+		}
+
+		modifier = { # Faith considerations
+			factor = 0
+			scope:recipient = {
+				faith = {
+					faith_hostility_level = {
+						target = scope:actor.faith
+						value >= faith_hostile_level
+					}
+				}
+				NOT = {
+					has_relation_friend = scope:actor
+				}
+			}
+		}
+	}
+
+	on_send = {
+		scope:secondary_recipient = { # to block the same character from being offered twice
+			add_character_flag = {
+				flag = has_been_offered_as_concubine
+				days = 5
+			}
+		}
+	}
+
+	on_accept = {
+		concubine_offer_on_accept_effect = yes
+
+		# If we're a clan this interaction affects unity
+		add_house_unity_interaction_effect = {
+			CHARACTER = scope:puppet_or_actor
+			TARGET = scope:recipient
+			VALUE = minor_unity_gain
+			DESC = clan_unity_concubinage_offer.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+
+	on_decline = {
+		scope:puppet_or_actor = {
+			send_interface_toast = {
+				type = event_toast_effect_bad
+				title = msg_concubine_offer_rejected_title
+				right_icon = scope:recipient
+				left_icon = scope:secondary_recipient
+				custom_tooltip = msg_concubine_offer_rejected
+			}
+		}
+
+		# If we're a clan this interaction affects unity
+		add_house_unity_interaction_effect = {
+			CHARACTER = scope:puppet_or_actor
+			TARGET = scope:recipient
+			VALUE = medium_unity_loss
+			DESC = clan_unity_concubinage_offer_decline.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+
+	send_options_exclusive = no
+	send_option = {
+		is_valid = {
+			scope:puppet_or_actor = {
+				has_usable_hook = scope:recipient
+			}
+		}
+		flag = hook
+		localization = SCHEME_HOOK
+	}
+	should_use_extra_icon = {
+		scope:puppet_or_actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+}

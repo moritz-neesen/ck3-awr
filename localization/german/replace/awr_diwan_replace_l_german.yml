@@ -1,9 +1,0 @@
-﻿l_german:
- # Übernommen aus "Diwan: Realms of Governors and Clans" von Hobo Sapien (Workshop 3822970988, v1.0.0)
- # IQTA MOD: Clan tax decree renamed (vanilla "Iqta Grant")
- iqta_special_rights_tax_collector:0 "Iqta"
- government_is_clan:0 "Hat Hauspolitik: [house_unity|E], [viziers|E] und Clan-Nachfolge"
- # IQTA MOD: the House Fief petition also serves Iqta governors (hereditary rule)
- petition_liege.0101.t.house_fief:0 "$petition_liege_header$ [petition_vassal.Custom('IqtaHouseFiefName')]"
- petition_liege_house_fief_allowed:0 "Die [decision|E] [petition_vassal.Custom('IqtaHouseFiefDecision')] gilt #V 10 Jahre#! lang nicht mehr als [crime_i|E][crime|E]\n[petition_liege.GetTitledFirstName] kann Euch Euer neues [petition_vassal.Custom('IqtaHouseFiefHolding')] #V 10 Jahre#! lang nicht entziehen, es sei denn, Ihr seid ein [criminal|E]"
- petition_liege.0101.desc.house_fief:0 "mir erbliche Rechte zu gewähren und die Gelegenheit, mein eigenes [petition_vassal.Custom('IqtaHouseFiefHolding')] zu regieren, damit das ganze Reich gedeiht."

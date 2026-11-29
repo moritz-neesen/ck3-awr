@@ -1,0 +1,107 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/game_concepts/iqta_game_concepts.txt
+# IQTA MOD: the Iqta government concept (icon: gfx/interface/icons/government_types/iqta_government.dds)
+iqta = {
+	texture = "gfx/interface/icons/government_types/iqta_government.dds"
+	parent = government
+	alias = { iqta_government iqta_i }
+}
+
+# IQTA MOD: Diwan Authority, Iqta's authority laws
+diwan_authority = {
+	texture = "gfx/interface/icons/laws/diwan_authority_2.dds"
+	parent = iqta
+	alias = { diwan_authorities }
+}
+
+# IQTA MOD: one concept per tax jurisdiction decree, so the decree named in the Diwan contract shows its tooltip
+iqta_decree_default_tax_collector = {
+	texture = "gfx/interface/icons/tax_slot_obligations/default_tax_collector.dds"
+	parent = tax_decree
+}
+
+iqta_decree_strict_taxation_tax_collector = {
+	texture = "gfx/interface/icons/tax_slot_obligations/strict_taxation_tax_collector.dds"
+	parent = tax_decree
+}
+
+iqta_decree_jizya_special_rights_tax_collector = {
+	texture = "gfx/interface/icons/tax_slot_obligations/jizya_special_rights_tax_collector.dds"
+	parent = tax_decree
+}
+
+iqta_decree_iqta_special_rights_tax_collector = {
+	texture = "gfx/interface/icons/tax_slot_obligations/iqta_special_rights_tax_collector.dds"
+	parent = tax_decree
+}
+
+iqta_decree_ghazi_special_rights_tax_collector = {
+	texture = "gfx/interface/icons/tax_slot_obligations/ghazi_special_rights_tax_collector.dds"
+	parent = tax_decree
+}
+
+iqta_decree_deqhan_special_rights_tax_collector = {
+	texture = "gfx/interface/icons/tax_slot_obligations/deqhan_special_rights_tax_collector.dds"
+	parent = tax_decree
+}
+
+iqta_decree_maguh_special_rights_tax_collector = {
+	texture = "gfx/interface/icons/tax_slot_obligations/maguh_special_rights_tax_collector.dds"
+	parent = tax_decree
+}
+
+iqta_decree_muqata_special_rights_tax_collector = {
+	texture = "gfx/interface/icons/tax_slot_obligations/muqata_special_rights_tax_collector.dds"
+	parent = tax_decree
+}
+
+# IQTA MOD: the Nomadic Clan government concept (icon: gfx/interface/icons/government_types/iqta_desert_government.dds)
+iqta_desert = {
+	texture = "gfx/interface/icons/government_types/iqta_desert_government.dds"
+	parent = government
+	alias = { iqta_desert_government iqta_desert_i }
+}
+
+# IQTA MOD: The Caliphate (common/situation/situations/iqta_caliphate_situation.txt)
+iqta_caliphal_heartlands = {
+	texture = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	parent = head_of_faith
+}
+
+iqta_caliphal_investiture = {
+	texture = "gfx/interface/icons/character_interactions/iqta_seek_investiture.dds"
+	parent = head_of_faith
+}
+
+iqta_unrecognised_rulers = {
+	alias = { iqta_unrecognised_ruler }
+	texture = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+	parent = iqta_caliphal_investiture
+}
+
+iqta_lesser_amirs = {
+	texture = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+	parent = iqta_caliphal_investiture
+}
+
+iqta_distant_rulers = {
+	texture = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+	parent = iqta_caliphal_investiture
+}
+
+# IQTA MOD: the Dhimma law (common/laws/iqta_dhimma_laws.txt)
+iqta_dhimma_law = {
+	alias = { iqta_dhimma_laws }
+	texture = "gfx/interface/icons/laws/iqta_protected_dhimma.dds"
+}
+
+# IQTA MOD: the Diwan council (common/council_positions/iqta_dawawin_positions.txt)
+iqta_diwan_council = {
+	texture = "gfx/interface/icons/laws/iqta_diwan_authority_emblem.dds"
+	parent = iqta
+}
+
+# IQTA MOD: Shura, a succession law of the Dawla legacy (common/laws/iqta_shura_succession_laws.txt)
+iqta_shura = {
+	texture = "gfx/interface/icons/dynasty/iqta_dawla_legacy_track.dds"
+	parent = iqta
+}

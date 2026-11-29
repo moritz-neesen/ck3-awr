@@ -1,0 +1,84 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/modifiers/iqta_harem_modifiers.txt
+# IQTA MOD: a Muslim who may keep no concubines (only a Diwan king or greater whose faith keeps Polygamy may) is not held
+# to vanilla's expectation of them: this gives back the prestige the engine takes for each one short (0.1 a month)
+iqta_no_concubines_expected_1_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.1
+}
+iqta_no_concubines_expected_2_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.2
+}
+iqta_no_concubines_expected_3_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.3
+}
+# IQTA MOD: each concubine beyond what vanilla expects of his rank: the 0.1 prestige a month a missing one costs
+iqta_splendid_harem_1_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.1
+}
+iqta_splendid_harem_2_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.2
+}
+iqta_splendid_harem_3_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.3
+}
+iqta_splendid_harem_4_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.4
+}
+iqta_splendid_harem_5_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+}
+iqta_splendid_harem_6_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.6
+}
+iqta_splendid_harem_7_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.7
+}
+iqta_splendid_harem_8_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.8
+}
+iqta_splendid_harem_9_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.9
+}
+iqta_splendid_harem_10_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1
+}
+iqta_splendid_harem_11_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1.1
+}
+iqta_splendid_harem_12_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1.2
+}
+iqta_splendid_harem_13_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1.3
+}
+iqta_splendid_harem_14_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1.4
+}
+iqta_splendid_harem_15_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1.5
+}
+iqta_splendid_harem_16_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1.6
+}
+iqta_splendid_harem_17_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 1.7
+}

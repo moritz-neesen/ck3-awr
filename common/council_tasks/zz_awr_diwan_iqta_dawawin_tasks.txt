@@ -1,0 +1,649 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/council_tasks/iqta_dawawin_tasks.txt
+# IQTA MOD: tasks of the Diwan council (common/council_positions/iqta_dawawin_positions.txt). Every task sits on one seat,
+# on a seat of its own skill; every seat has a default task from the vanilla or Celestial tasks:
+#   Diwan al-Insha (Chancellor, diplomacy):    Foreign Affairs*, Domestic Affairs, Integrate Title
+#   Diwan al-Kharaj (Steward, stewardship):    Collect Taxes*, Promote Culture, Accept Culture, Convince De Jure
+#   Diwan al-Jaysh (Marshal, martial):         Organize Levies*, Train Commanders, Lead Troops [Delegated]
+#   Diwan al-Barid (Spymaster, intrigue):      Disrupt Schemes*, Support Schemes, Find Secrets
+#   Court Chaplain (learning):                 Religious Relations*, Conversion, Explore Cultures [Established]
+#   Sahib al-Shurta (martial):                  Manage Royal Guards*, Increase Control
+#   Qadi al-Qudat (learning):                  Justify Rule*, Fabricate Claim (from the Chaplain)
+#   Diwan al-Zimam (diplomacy):                Manage Talent*, Bestow Royal Favor (from the Chancellor)
+#   Diwan al-Khassa (stewardship):              Support Great Projects*, Develop County (from the Steward)
+# (* default; [..] a Celestial task locked until that Diwan Authority, shown faded; vanilla tasks are never locked: a task
+# moved to a Diwan seat leaves its vanilla seat, common/council_tasks/zzz_iqta_overrides.txt).
+### DIWAN AL-JAYSH (Marshal, in the Grand Marshal's place): keeps Organize Levies (default) and Train Commanders, gains Lead Troops
+iqta_task_lead_troops = { # the Grand Marshal's Lead Troops for the Diwan al-Jaysh (Marshal), Diwan council only; not default; locked (faded) until Delegated Authority
+	position = councillor_marshal
+
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_lead_troops.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+	
+	is_shown = {
+		scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+	}
+
+	is_valid_showing_failures_only = { # IQTA MOD
+		trigger_if = { # IQTA MOD: locked (shown faded) until the Diwan Authority it needs
+			limit = {
+				has_council_position = councillor_marshal
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+			custom_tooltip = {
+				text = iqta_dc_locked_tier1_tt
+				scope:councillor_liege = { iqta_dc_tier1_trigger = yes }
+			}
+		}
+	}
+
+	effect_desc = {
+		### Additive command modifiers
+		desc = task_lead_troops_effect_desc
+		desc = task_lead_troops_effect_martial_bonus
+		# Disciples tooltip
+		triggered_desc = {
+			trigger = {
+				num_of_relation_disciple > 0
+			}
+			desc = task_lead_troops_effect_disciple_bonus
+		}
+		# Bureaucrats tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_lead_troops_effect_erudition_bonus_desc
+		}
+		# Family Business tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_lead_troops_effect_family_business_bonus_desc
+		}
+		
+		### Multiplicative command modifiers
+		desc = task_lead_troops_mult_effect_desc
+		desc = task_lead_troops_mult_effect_martial_bonus
+		# Disciples tooltip
+		triggered_desc = {
+			trigger = {
+				num_of_relation_disciple > 0
+			}
+			desc = task_lead_troops_mult_effect_disciple_bonus
+		}
+		# Bureaucrats tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_lead_troops_mult_effect_erudition_bonus_desc
+		}
+		# Family Business tooltip
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_lead_troops_mult_effect_family_business_bonus_desc
+		}
+	}
+	
+	# Percentaged based modifiers
+	councillor_modifier = {
+		name = iqta_task_lead_troops_modifier
+		hard_casualty_modifier = -0.01
+		enemy_hard_casualty_modifier = 0.01
+		#maa_damage_mult = 0.01
+		#maa_pursuit_add = 1
+		advantage = 1
+		scale = task_lead_troops_total_scale_value
+	}
+
+	monthly_on_action = organize_the_levies_marshal_task_side_effects
+
+	ai_will_do = {
+		value = 1 # Always a good backup
+	}
+}
+
+### SAHIB AL-SHURTA: Manage Royal Guards (default) and Increase Control from the Marshal
+iqta_task_manage_guards = { # Manage Royal Guards, copied as the default task of the Sahib al-Shurta (the Marshal gives it up)
+	default_task = yes
+	position = iqta_shurta
+
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/task_manage_guards.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+	
+	effect_desc = {
+		desc = task_manage_guards_knights_desc
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_manage_guards_erudition_bonus_knights
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_manage_guards_family_business_bonus_knights
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			desc = task_manage_guards_consulted_house_bonus_knights
+		}
+		desc = task_manage_guards_scheme_desc
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_erudition_legacy_5_perk = yes
+			}
+			desc = task_manage_guards_erudition_bonus_scheme
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_family_business_bonus = yes
+			}
+			desc = task_manage_guards_family_business_bonus_scheme
+		}
+		triggered_desc = {
+			trigger = {
+				councillor_liege_has_consulted_house_bonus = yes
+			}
+			desc = task_manage_guards_consulted_house_bonus_scheme
+		}
+
+		desc = {
+			desc = council_task_possible_side_effects
+			triggered_desc = {
+				trigger = {
+					martial > mediocre_skill_rating
+				}
+				desc = task_manage_guards_knight_improved
+			}
+			triggered_desc = {
+				trigger = {
+					martial > mediocre_skill_rating
+				}
+				desc = task_manage_guards_scheme_disrupted
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_manage_guards_knight_wounded
+			}
+			triggered_desc = {
+				trigger = {
+					martial < high_skill_rating
+				}
+				desc = task_manage_guards_disorganized
+			}
+		}
+	}
+
+
+	council_owner_modifier = {
+		name = task_manage_guards_knight_modifier
+		knight_effectiveness_mult = 1
+		scale = {
+			value = marshal_overtime_boost_scale
+			divide = 100
+		}
+	}
+	council_owner_modifier = {
+		name = task_manage_guards_scheme_modifier
+		enemy_hostile_scheme_success_chance_add = -1
+		scale = {
+			value = marshal_overtime_decrease_scale
+		}
+	}
+	
+	is_valid_showing_failures_only = {
+		scope:councillor_liege = {
+			court_grandeur_current_level >= 3
+		}
+	}
+
+	on_start_task = {
+		liege = {
+			set_variable = { 
+				name = marshal_overtime_boost
+				value = 0 
+			}
+			set_variable = { 
+				name = marshal_overtime_decrease
+				value = 0 
+			}
+		}
+	}
+
+	on_cancel_task = {
+		liege = {
+			remove_variable = marshal_overtime_boost
+			remove_variable = marshal_overtime_decrease
+		}
+	}
+
+	monthly_on_action = manage_guards_marshal_task_side_effects
+
+	on_monthly = {
+		if = {
+			limit = {
+				liege = { is_ai = no }
+			}
+			if = {
+				limit = {
+					liege = {
+						has_variable = marshal_overtime_boost
+						var:marshal_overtime_boost < marshal_overtime_boost_max
+					}
+				}
+				liege = {
+					change_variable = {
+						name = marshal_overtime_boost
+						add = root.marshal_overtime_boost_monthly_increase
+					}
+				}
+			}
+			if = {
+				limit = {
+					liege = {
+						has_variable = marshal_overtime_decrease
+						var:marshal_overtime_decrease > marshal_overtime_decrease_max
+					}
+				}
+				liege = {
+					change_variable = {
+						name = marshal_overtime_decrease
+						add = root.marshal_overtime_decrease_monthly_increase
+					}
+				}
+			}
+		}
+		else = {
+			liege = {
+				set_variable = {
+					name = marshal_overtime_boost
+					value = root.marshal_overtime_boost_monthly_increase
+				}
+				set_variable = {
+					name = marshal_overtime_decrease
+					value = root.marshal_overtime_decrease_monthly_increase
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+
+		#AI is more likely to do it the higher the court grandeur level
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 3
+				}
+			}
+			add = 1
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 4
+				}
+			}
+			add = 5
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 5
+				}
+			}
+			add = 10
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 6
+				}
+			}
+			add = 15
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 7
+				}
+			}
+			add = 20
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 8
+				}
+			}
+			add = 25
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 9
+				}
+			}
+			add = 30
+		}
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					court_grandeur_current_level = 10
+				}
+			}
+			add = 35
+		}
+
+		#AI keeps doing it once it started
+		if = {
+			limit = {
+				is_performing_council_task = task_manage_guards
+			}
+			add = martial
+		}
+	}
+}
+
+iqta_task_increase_control = { # Increase Control, taken from the Marshal
+	position = iqta_shurta
+	clone = task_increase_control
+}
+
+### DIWAN AL-ZIMAM / AL-ISTIFA (audit; the Minister of Personnel's tasks)
+iqta_task_manage_talent = { # Manage Talent (default)
+	position = iqta_mushrif
+	clone = task_manage_talent
+}
+
+iqta_task_bestow_royal_favor = { # Bestow Royal Favor, from the Chancellor
+	position = iqta_mushrif
+	clone = task_bestow_royal_favor
+}
+
+### QADI AL-QUDAT (Minister of Justice)
+iqta_task_justify_rule = { # Justify Rule (default)
+	position = iqta_qadi
+	clone = task_justify_rule
+}
+
+
+iqta_task_fabricate_claim = { # Fabricate Claim, from the Court Chaplain
+	position = iqta_qadi
+	clone = task_fabricate_claim
+}
+
+### DIWAN AL-KHASSA (Minister of Works)
+iqta_task_great_projects = { # Support Great Projects (default)
+	position = iqta_khassa
+	clone = task_great_projects
+}
+
+iqta_task_develop_county = { # Develop County, from the Steward
+	position = iqta_khassa
+	clone = task_develop_county
+}
+
+
+### GRAND VIZIER (iqta_grand_vizier, Diwan council only; the Vizierate diarch, who cannot be changed). Default: Assist Ruler
+### (iqta_task_gv_assist_ruler, a copy of vanilla task_vizier_default). His own tasks raise the aptitude of the realm's officials while active, and, as the
+### vanilla Court Tutor's Improve Others, now and then raise the skill of one of them (only up to his own skill).
+### Unlocked (shown faded until then) by his power over the ruler on the Scales of Power: court positions always, tax
+### collectors 20, governors 40, the council 60.
+iqta_task_gv_assist_ruler = { # Assist Ruler for the Grand Vizier (vanilla task_vizier_default, with the Scales of Power gain)
+	default_task = yes
+	position = iqta_grand_vizier
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/iqta_task_vizier_default.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	effect_desc = {
+		desc = task_vizier_default_effect_desc
+		desc = iqta_gv_assist_ruler_effect_desc
+	}
+
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	council_owner_modifier = {
+		name = task_vizier_default_diplomacy_modifier
+		diplomacy = 1
+		scale = vizier_default_task_diplomacy_scale
+	}
+
+	council_owner_modifier = {
+		name = task_vizier_default_martial_modifier
+		martial = 1
+		scale = vizier_default_task_martial_scale
+	}
+
+	council_owner_modifier = {
+		name = task_vizier_default_stewardship_modifier
+		stewardship = 1
+		scale = vizier_default_task_stewardship_scale
+	}
+
+	council_owner_modifier = {
+		name = task_vizier_default_intrigue_modifier
+		intrigue = 1
+		scale = vizier_default_task_intrigue_scale
+	}
+
+	council_owner_modifier = {
+		name = task_vizier_default_learning_modifier
+		learning = 1
+		scale = vizier_default_task_learning_scale
+	}
+
+	monthly_on_action = iqta_gv_assist_ruler_monthly # fires the vanilla spouse_councillor_default_on_action too
+
+	ai_will_do = {
+		value = 1 # Always a good backup
+	}
+}
+
+iqta_task_supervise_court = {
+	position = iqta_grand_vizier
+
+	skill = diplomacy
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/iqta_task_supervise_court.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	is_shown = {
+		scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+	}
+
+	effect_desc = iqta_task_supervise_court_effect_desc
+
+	monthly_on_action = iqta_gv_supervise_court_monthly
+
+	ai_will_do = {
+		value = 3
+		if = { # keeps doing it once started
+			limit = { is_performing_council_task = iqta_task_supervise_court }
+			add = 10
+		}
+	}
+}
+
+iqta_task_supervise_tax_collectors = {
+	position = iqta_grand_vizier
+
+	skill = stewardship
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/iqta_task_supervise_tax_collectors.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	is_shown = {
+		scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+	}
+
+	is_valid_showing_failures_only = { # IQTA MOD: locked (shown faded) until the Vizier holds enough power over the ruler
+		trigger_if = {
+			limit = {
+				has_council_position = iqta_grand_vizier
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+			custom_tooltip = {
+				text = iqta_gv_locked_20_tt
+				scope:councillor_liege = {
+					has_diarchy_type = vizierate
+					diarchy_swing >= 20
+				}
+			}
+		}
+	}
+
+	effect_desc = iqta_task_supervise_tax_collectors_effect_desc
+
+	monthly_on_action = iqta_gv_supervise_tax_collectors_monthly
+
+	ai_will_do = {
+		value = 2
+		if = { # keeps doing it once started
+			limit = { is_performing_council_task = iqta_task_supervise_tax_collectors }
+			add = 10
+		}
+	}
+}
+
+iqta_task_supervise_governors = {
+	position = iqta_grand_vizier
+
+	skill = stewardship
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/iqta_task_supervise_governors.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	is_shown = {
+		scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+	}
+
+	is_valid_showing_failures_only = { # IQTA MOD: locked (shown faded) until the Vizier holds enough power over the ruler
+		trigger_if = {
+			limit = {
+				has_council_position = iqta_grand_vizier
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+			custom_tooltip = {
+				text = iqta_gv_locked_40_tt
+				scope:councillor_liege = {
+					has_diarchy_type = vizierate
+					diarchy_swing >= 40
+				}
+			}
+		}
+	}
+
+	effect_desc = iqta_task_supervise_governors_effect_desc
+
+	council_owner_modifier = { # 1.21: every governor of the realm (was a line in the governor_efficiency script value)
+		name = iqta_gv_supervised_governor_desc
+		realm_governor_efficiency_add = 0.01
+		scale = iqta_gv_governor_efficiency_value
+	}
+
+	monthly_on_action = iqta_gv_supervise_governors_monthly
+
+	ai_will_do = {
+		value = 2
+		if = { # keeps doing it once started
+			limit = { is_performing_council_task = iqta_task_supervise_governors }
+			add = 10
+		}
+	}
+}
+
+iqta_task_supervise_council = {
+	position = iqta_grand_vizier
+
+	skill = diplomacy
+	task_type = task_type_general
+	task_progress = task_progress_infinite
+
+	asset = {
+		icon = "gfx/interface/icons/council_task_types/iqta_task_supervise_council.dds"
+		background = "gfx/interface/buttons/button_round_bg.dds"
+		frame = "gfx/interface/buttons/button_round_frame.dds"
+		glow = "gfx/particles/halo.dds"
+	}
+
+	is_shown = {
+		scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+	}
+
+	is_valid_showing_failures_only = { # IQTA MOD: locked (shown faded) until the Vizier holds enough power over the ruler
+		trigger_if = {
+			limit = {
+				has_council_position = iqta_grand_vizier
+				scope:councillor_liege = { iqta_diwan_council_trigger = yes }
+			}
+			custom_tooltip = {
+				text = iqta_gv_locked_60_tt
+				scope:councillor_liege = {
+					has_diarchy_type = vizierate
+					diarchy_swing >= 60
+				}
+			}
+		}
+	}
+
+	effect_desc = iqta_task_supervise_council_effect_desc
+
+	monthly_on_action = iqta_gv_supervise_council_monthly
+
+	ai_will_do = {
+		value = 2
+		if = { # keeps doing it once started
+			limit = { is_performing_council_task = iqta_task_supervise_council }
+			add = 10
+		}
+	}
+}

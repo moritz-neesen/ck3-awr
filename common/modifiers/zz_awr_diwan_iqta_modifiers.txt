@@ -1,0 +1,200 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/modifiers/iqta_modifiers.txt
+# IQTA MOD: character modifiers
+
+# Diwan Authority: DISPLAY COPIES ONLY, never given to a character. The Diwan Authority tooltips show them
+# ([GetModifier(...).GetDescWithEffects]); the effects themselves are the hidden laws of common/laws/iqta_diwan_hidden_laws.txt,
+# which must keep the same values.
+# Every Diwan ruler, top liege and governor alike, at the level his realm law holds (as vanilla Administrative Authority
+# and Ritsuryo law modifiers reach both): the laws' opinions and vassal contributions, added up as the cumulative laws are.
+iqta_diwan_authority_rulers_0_modifier = {
+	icon = diplomacy_positive
+	belligerent_opinion = -10
+	barons_and_minor_landholders_opinion = 20
+	glory_hound_opinion = 10
+	parochial_opinion = 10
+	courtly_opinion = 5
+	levy_size = 0.25
+	knight_limit = 5
+	men_at_arms_maintenance = -0.5
+	mercenary_hire_cost_mult = -2
+	title_creation_cost_mult = 0.5
+}
+iqta_diwan_authority_rulers_1_modifier = {
+	icon = diplomacy_positive
+	belligerent_opinion = -5
+	barons_and_minor_landholders_opinion = -10
+	glory_hound_opinion = -5
+	parochial_opinion = -5
+	minority_opinion = -10
+	levy_size = 0.17
+	knight_limit = 3
+	men_at_arms_maintenance = -0.33
+	mercenary_hire_cost_mult = -1.33
+	title_creation_cost_mult = 0.33
+}
+iqta_diwan_authority_rulers_2_modifier = {
+	icon = diplomacy_positive
+	belligerent_opinion = 5
+	barons_and_minor_landholders_opinion = -20
+	glory_hound_opinion = -15
+	parochial_opinion = -15
+	courtly_opinion = -5
+	zealot_opinion = -10
+	minority_opinion = -20
+	republic_government_tax_contribution_add = 0.05
+	levy_size = 0.08
+	knight_limit = 2
+	men_at_arms_maintenance = -0.17
+	mercenary_hire_cost_mult = -0.67
+	title_creation_cost_mult = 0.17
+}
+iqta_diwan_authority_rulers_3_modifier = {
+	icon = diplomacy_positive
+	belligerent_opinion = 20
+	barons_and_minor_landholders_opinion = -40
+	glory_hound_opinion = -40
+	parochial_opinion = -40
+	courtly_opinion = -15
+	zealot_opinion = -30
+	minority_opinion = -50
+	republic_government_tax_contribution_add = 0.1
+}
+
+# The top liege alone: what Diwan Authority eases of vanilla Administrative's extra men-at-arms costs.
+iqta_diwan_authority_military_0_modifier = {
+	icon = martial_positive
+	men_at_arms_maintenance = -1.5
+	men_at_arms_recruitment_cost = -1
+}
+iqta_diwan_authority_military_1_modifier = {
+	icon = martial_positive
+	men_at_arms_maintenance = -1
+	men_at_arms_recruitment_cost = -0.67
+}
+iqta_diwan_authority_military_2_modifier = {
+	icon = martial_positive
+	men_at_arms_maintenance = -0.5
+	men_at_arms_recruitment_cost = -0.33
+}
+
+# Diwan Authority by kind of effect and by whom it reaches (the level icons and law tooltips): display copies of the hidden laws
+iqta_da_court_rulers_0_modifier = {
+	icon = diplomacy_positive
+	belligerent_opinion = -10
+	barons_and_minor_landholders_opinion = 20
+	glory_hound_opinion = 10
+	parochial_opinion = 10
+	courtly_opinion = 5
+}
+iqta_da_eco_rulers_0_modifier = {
+	icon = stewardship_positive
+	build_gold_cost = -0.5
+	district_build_gold_cost = -0.5
+	holding_build_gold_cost = -0.5
+	title_creation_cost_mult = 0.5
+	feudal_government_tax_contribution_mult = 0.5
+	feudal_government_levy_contribution_mult = 0.5
+	clan_government_tax_contribution_mult = 0.5
+	clan_government_levy_contribution_mult = 0.5
+}
+iqta_da_mil_rulers_0_modifier = {
+	icon = martial_negative
+	levy_size = 0.25
+	knight_limit = 5
+	men_at_arms_maintenance = -0.5
+	mercenary_hire_cost_mult = -2
+	men_at_arms_limit = 2
+	men_at_arms_cap = 2
+}
+iqta_da_mil_top_0_modifier = {
+	icon = martial_negative
+	men_at_arms_maintenance = -1.5
+	men_at_arms_recruitment_cost = -1
+}
+iqta_da_court_rulers_1_modifier = {
+	icon = diplomacy_positive
+	belligerent_opinion = -5
+	barons_and_minor_landholders_opinion = -10
+	glory_hound_opinion = -5
+	parochial_opinion = -5
+	minority_opinion = -10
+}
+iqta_da_eco_rulers_1_modifier = {
+	icon = stewardship_positive
+	build_gold_cost = -0.33
+	district_build_gold_cost = -0.33
+	holding_build_gold_cost = -0.33
+	title_creation_cost_mult = 0.33
+	feudal_government_tax_contribution_mult = 0.33
+	feudal_government_levy_contribution_mult = 0.33
+	clan_government_tax_contribution_mult = 0.33
+	clan_government_levy_contribution_mult = 0.33
+}
+iqta_da_mil_rulers_1_modifier = {
+	icon = martial_negative
+	levy_size = 0.17
+	knight_limit = 3
+	men_at_arms_maintenance = -0.33
+	mercenary_hire_cost_mult = -1.33
+	men_at_arms_limit = 1
+	men_at_arms_cap = 1
+}
+iqta_da_mil_top_1_modifier = {
+	icon = martial_negative
+	men_at_arms_maintenance = -1
+	men_at_arms_recruitment_cost = -0.67
+}
+iqta_da_court_rulers_2_modifier = {
+	icon = diplomacy_positive
+	belligerent_opinion = 5
+	barons_and_minor_landholders_opinion = -20
+	glory_hound_opinion = -15
+	parochial_opinion = -15
+	courtly_opinion = -5
+	zealot_opinion = -10
+	minority_opinion = -20
+}
+iqta_da_eco_rulers_2_modifier = {
+	icon = stewardship_positive
+	vassal_tax_contribution_mult = 0.1
+	vassal_levy_contribution_mult = 0.1
+	republic_government_tax_contribution_add = 0.05
+	build_gold_cost = -0.17
+	district_build_gold_cost = -0.17
+	holding_build_gold_cost = -0.17
+	title_creation_cost_mult = 0.17
+	feudal_government_tax_contribution_mult = 0.17
+	feudal_government_levy_contribution_mult = 0.17
+	clan_government_tax_contribution_mult = 0.17
+	clan_government_levy_contribution_mult = 0.17
+}
+iqta_da_mil_rulers_2_modifier = {
+	icon = martial_negative
+	levy_size = 0.08
+	knight_limit = 2
+	men_at_arms_maintenance = -0.17
+	mercenary_hire_cost_mult = -0.67
+	men_at_arms_limit = 1
+	men_at_arms_cap = 1
+}
+iqta_da_mil_top_2_modifier = {
+	icon = martial_negative
+	men_at_arms_maintenance = -0.5
+	men_at_arms_recruitment_cost = -0.33
+}
+iqta_da_court_rulers_3_modifier = {
+	icon = diplomacy_positive
+	belligerent_opinion = 20
+	barons_and_minor_landholders_opinion = -40
+	glory_hound_opinion = -40
+	parochial_opinion = -40
+	courtly_opinion = -15
+	zealot_opinion = -30
+	minority_opinion = -50
+}
+iqta_da_eco_rulers_3_modifier = {
+	icon = stewardship_positive
+	vassal_tax_contribution_mult = 0.25
+	vassal_levy_contribution_mult = 0.25
+	republic_government_tax_contribution_add = 0.1
+}

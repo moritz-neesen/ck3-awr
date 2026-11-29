@@ -1,0 +1,31 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/opinion_modifiers/iqta_heir_petition_opinions.txt
+# IQTA MOD: the heir petition (events/iqta_heir_petition_events.txt)
+
+# The heir passed over for his half-brother, and his mother
+iqta_hp_passed_over_opinion = {
+	opinion = -40
+	decaying = yes
+	years = 25
+}
+iqta_hp_rival_named_opinion = {
+	opinion = -30
+	decaying = yes
+	years = 20
+}
+# Her son named heir
+iqta_hp_son_named_opinion = {
+	opinion = 30
+	decaying = yes
+	years = 20
+}
+# Refused
+iqta_hp_refused_opinion = {
+	opinion = -15
+	decaying = yes
+	years = 10
+}
+iqta_hp_rebuked_opinion = {
+	opinion = -40
+	decaying = yes
+	years = 15
+}

@@ -1,0 +1,1564 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/on_action/iqta_on_actions.txt
+# IQTA MOD on_actions
+# These append to the vanilla on_actions without replacing them.
+
+on_game_start_after_lobby = {
+	on_actions = {
+		iqta_game_start_adopt
+		iqta_game_start_caliph_naming
+		iqta_game_start_tax_display
+		iqta_game_start_diwan_authority
+		iqta_game_start_estate_memory
+		iqta_game_start_mamluk_lineage
+		iqta_game_start_desert_nomads
+		iqta_game_start_caliphate
+		iqta_game_start_concubine_children
+		iqta_game_start_concubines_not_expected
+	}
+}
+
+# A Caliph's title destroyed: its Caliphate ends
+on_title_destroyed = {
+	on_actions = { iqta_caliphate_title_destroyed }
+}
+
+# A Caliph who becomes someone's vassal, or independent
+on_vassal_change = {
+	on_actions = { iqta_caliphate_situation_refresh iqta_caliphate_unrecognised_refresh iqta_investiture_lost_vassal iqta_dhimma_vassal_change iqta_diwan_vassalized }
+}
+
+yearly_global_pulse = {
+	on_actions = { iqta_caliphate_situation_yearly }
+}
+
+yearly_playable_pulse = {
+	on_actions = {
+		iqta_tax_display_refresh # no on_action fires when a tax collector is reassigned
+		iqta_tax_jurisdiction_cleanup
+		iqta_desert_way_yearly
+		iqta_caliphate_yearly
+		iqta_sultan_naming_update
+		iqta_heir_petition_yearly
+	}
+}
+
+# Only checks that follow continuous change: Diwan Authority follows the realm's share of counties, the Notables follow
+# the vassals' strength. Everything else runs on the event that causes it.
+quarterly_playable_pulse = {
+	on_actions = {
+		iqta_diwan_authority_share_check
+		iqta_diwan_notables
+		iqta_diwan_authority_modifiers_refresh
+		iqta_concubines_not_expected_refresh
+		iqta_settled_ruler_stays_settled # IQTA MOD: a Diwan realm turned Nomadic is restored
+		iqta_anticaliph_loses_recognition
+	}
+}
+
+on_war_started = {
+	on_actions = { iqta_clan_rebel_rally iqta_caliph_defence_call iqta_investiture_lost_war }
+}
+
+on_birth_child = {
+	on_actions = {
+		iqta_mamluk_lineage_birth
+		iqta_desert_way_birth
+		iqta_concubine_child_birth
+	}
+}
+
+on_death = {
+	on_actions = { iqta_estate_memory_pass iqta_dawla_hereditary_diploma }
+}
+
+on_title_gain = {
+	on_actions = {
+		iqta_dhimma_title_gain
+		iqta_caliphate_spare_title_gain
+		iqta_caliphate_unrecognised_refresh
+		iqta_caliphate_situation_refresh
+		iqta_caliph_naming_update
+		iqta_sultan_naming_update
+		iqta_caliphate_situation_title_gain
+		iqta_rising_ruler_khilah
+		iqta_diwan_authority_usurped
+		iqta_mamluk_household
+		iqta_mamluk_title_naming
+		iqta_diwan_realm_mark_clear
+		iqta_diwan_realm_keep
+		iqta_clan_realm_becomes_iqta_delayed
+		iqta_desert_nomad_convert
+		iqta_diwan_authority_modifiers_refresh
+		# NEW: immediately destroy any nomad camp title that lands on a settled (Diwan/Clan/etc) ruler
+		# Prevents the "Abbasid Empire becomes Nomadic Clan after revoking from a Nomadic Clan vassal" bug
+		iqta_settled_ruler_rejects_nomad_title
+		iqta_desert_vassal_not_feudal
+	}
+}
+
+
+random_yearly_everyone_pulse = {
+	on_actions = { iqta_mamluk_yearly_service }
+}
+
+on_combat_end_winner = {
+	on_actions = { iqta_mamluk_battle_won }
+}
+
+on_combat_end_loser = {
+	on_actions = { iqta_mamluk_battle_lost }
+}
+
+on_government_change = {
+	on_actions = {
+		iqta_administrative_becomes_diwan
+		iqta_estate_memory_left_diwan
+		iqta_estate_memory_became_diwan
+		iqta_new_governor_grace
+		iqta_hereditary_permission_story_end
+		iqta_dc_seats_lost_check
+		iqta_settled_ruler_stays_settled
+		iqta_desert_nomad_convert
+		iqta_desert_nomad_left
+		iqta_desert_nomad_keep_title
+		iqta_desert_herder_stays_nomad
+		iqta_diwan_authority_modifiers_refresh
+		iqta_dhimma_government_change
+	}
+}
+
+on_title_gain_inheritance = {
+	on_actions = { iqta_inheritance_house_unity iqta_dhimma_inheritance }
+}
+
+on_title_lost = {
+	on_actions = {
+		iqta_caliphate_unrecognised_refresh
+		iqta_caliphate_situation_refresh
+		iqta_caliph_naming_update
+		iqta_sultan_naming_update
+		iqta_estate_memory
+		iqta_dc_seats_lost_check
+	}
+}
+
+on_primary_title_change = {
+	on_actions = { iqta_caliph_naming_update iqta_sultan_naming_update iqta_diwan_authority_remember }
+}
+
+# A Muslim / Arabic, Iranian, Turkic Clan realm of kingdom rank and up turns Iqta on its own, as if it had taken the
+# vanilla "Adopt Administrative Government" decision; its vassals follow by the vanilla rules.
+# At game start (even at war); then a day after a title gain, a change of faith or culture, or the end of a war.
+iqta_game_start_adopt = {
+	effect = {
+		set_global_variable = { # IQTA MOD: realms that start as Diwan are not rising rulers: no robes of honour (kept a few days, for the
+			name = iqta_game_start_adoption # government change and estate on_actions that follow the adoption)
+			value = yes
+			days = 5
+		}
+		every_independent_ruler = {
+			limit = { iqta_clan_realm_can_become_iqta_trigger = yes } # at game start, even those at war
+			iqta_clan_realm_becomes_iqta_effect = yes
+		}
+	}
+}
+
+iqta_clan_realm_becomes_iqta = {
+	trigger = { iqta_clan_realm_should_become_iqta_trigger = yes }
+	effect = { iqta_clan_realm_becomes_iqta_effect = yes }
+}
+
+# A Diwan realm stays a Diwan when it changes hands. A new ruler who comes to its throne from outside the realm (a claimant
+# who wins his war, a usurping regent, a courtier) is given his government by the game, which picks vanilla
+# Administrative for a realm of governors; he takes the Diwan instead (iqta_diwan_realm_keep_effect). On title gain.
+iqta_diwan_realm_keep = {
+	trigger = { is_independent_ruler = yes }
+	effect = { iqta_diwan_realm_keep_effect = yes }
+}
+
+# A Diwan realm's title taken into another realm (as a lesser title, or by a vassal) no longer marks a Diwan realm
+iqta_diwan_realm_mark_clear = {
+	trigger = {
+		scope:title ?= { has_variable = iqta_diwan_realm }
+		NOT = { government_has_flag = government_is_iqta }
+		OR = {
+			is_independent_ruler = no
+			primary_title != scope:title
+		}
+	}
+	effect = {
+		scope:title = { remove_variable = iqta_diwan_realm }
+	}
+}
+
+# Caliphate naming (see common/flavorization/iqta_caliphate_flavorization.txt)
+iqta_caliph_naming_update = {
+	trigger = { iqta_caliph_naming_relevant_trigger = yes }
+	effect = { iqta_caliph_naming_update_effect = yes }
+}
+
+iqta_game_start_caliph_naming = {
+	effect = {
+		title:d_sunni.holder ?= { iqta_caliph_naming_update_effect = yes }
+		title:d_shiite.holder ?= { iqta_caliph_naming_update_effect = yes }
+		title:h_dar_al_islam.holder ?= { iqta_caliph_naming_update_effect = yes }
+		title:d_masmudi.holder ?= { iqta_caliph_naming_update_effect = yes }
+		title:d_muwalladi.holder ?= { iqta_caliph_naming_update_effect = yes }
+	}
+}
+
+# Tax jurisdiction shown in the character window (see iqta_tax_display_* in iqta_effects.txt):
+# re-link taxpayers to their collectors at game start and yearly, for Diwan rulers
+iqta_game_start_tax_display = {
+	effect = {
+		every_ruler = {
+			limit = { has_government = iqta_government }
+			iqta_tax_display_refresh_effect = yes
+		}
+	}
+}
+
+iqta_tax_display_refresh = {
+	trigger = { has_government = iqta_government }
+	effect = { iqta_tax_display_refresh_effect = yes }
+}
+
+# Diwan Authority follows the Diwan's size, rising and falling on its own (iqta_diwan_authority_set_effect)
+iqta_diwan_authority_share_check = {
+	trigger = {
+		has_government = iqta_government
+		is_independent_ruler = yes
+		OR = {
+			NOT = { iqta_diwan_authority_allowed_level = iqta_diwan_authority_current_level }
+			has_variable = iqta_diwan_authority_progress
+		}
+	}
+	effect = { iqta_diwan_authority_set_effect = { SILENT = no } }
+}
+
+iqta_game_start_diwan_authority = {
+	effect = {
+		every_independent_ruler = {
+			limit = { has_government = iqta_government }
+			iqta_diwan_authority_game_start_effect = yes
+		}
+		every_ruler = {
+			limit = { government_has_flag = government_uses_diwan_authority }
+			iqta_dhimma_default_law_effect = yes
+		}
+		every_independent_ruler = {
+			limit = { iqta_keeps_protected_dhimma_trigger = yes }
+			iqta_dhimma_realm_refresh_effect = yes
+		}
+	}
+}
+
+# A divided ruling house: Diwan heirs may take their inheritance as Clan (events/iqta_inheritance_events.txt)
+iqta_inheritance_house_unity = {
+	# no trigger here: a newly landed heir may only get his government during the inheritance; the event checks a day on
+	events = {
+		delay = { days = 1 }
+		iqta_inheritance.0001
+	}
+}
+
+# Petition Liege granted (house_fief petition, var petition_liege_house_fief_allowed_flag): a player governor sees his
+# permission as the story "Permission for Hereditary Rule" (common/story_cycles/iqta_story_cycles.txt)
+petition_liege_0201 = {
+	on_actions = {
+		delay = { days = 2 }
+		iqta_hereditary_permission_story_start
+	}
+}
+
+iqta_hereditary_permission_story_start = {
+	trigger = {
+		is_ai = no
+		has_government = iqta_government
+		exists = var:petition_liege_house_fief_allowed_flag
+		NOT = { any_owned_story = { type = iqta_hereditary_permission_story } }
+	}
+	effect = {
+		create_story = iqta_hereditary_permission_story
+	}
+}
+
+# Diwan Authority survives a change of dynasty, as the diwans of the caliphs, the Ayyubids and the Mamluks did: the
+# primary title remembers its ruler's level (whenever it changes, or the primary title changes), and whoever takes it from a living holder (a claimant, a
+# usurper, a conqueror who makes it his primary title) keeps that level, less one for the provinces testing the new
+# dynasty (never below 1). An heir keeps his predecessor's laws by vanilla inheritance.
+iqta_diwan_authority_remember = {
+	trigger = {
+		has_government = iqta_government
+		is_independent_ruler = yes
+		exists = primary_title
+	}
+	effect = {
+		save_temporary_scope_value_as = { name = iqta_da_level value = iqta_diwan_authority_current_level }
+		primary_title = { set_variable = { name = iqta_da_level value = scope:iqta_da_level } }
+	}
+}
+
+# root: the new holder; scope:title; scope:previous_holder
+iqta_diwan_authority_usurped = {
+	trigger = {
+		exists = scope:previous_holder
+		scope:previous_holder = { is_alive = yes }
+		scope:title = {
+			has_variable = iqta_da_level
+			var:iqta_da_level >= 1
+		}
+		is_independent_ruler = yes
+		primary_title ?= scope:title
+	}
+	effect = {
+		set_variable = {
+			name = iqta_da_inherited_level
+			value = scope:title.var:iqta_da_level # the throne's level; the carry-over then drops it one, with the usual message
+			years = 2
+		}
+		# a day later, once his government and laws have settled
+		trigger_event = { id = iqta_authority.0100 days = 1 }
+	}
+}
+
+# A Mamluk's first land comes with his household: one Mamluk Elite regiment, free (once per Mamluk)
+iqta_mamluk_household = {
+	trigger = {
+		has_trait = iqta_mamluk
+		is_landed = yes
+		NOT = { has_variable = iqta_mamluk_household_given }
+	}
+	effect = {
+		set_variable = iqta_mamluk_household_given
+		create_maa_regiment = {
+			type = iqta_mamluks
+			check_can_recruit = no
+		}
+		send_interface_message = {
+			type = event_generic_good
+			title = iqta_mamluk_household_msg
+			desc = iqta_mamluk_household_msg_desc
+			left_icon = root
+		}
+	}
+}
+
+# Mamluk ranks (common/scripted_effects/iqta_mamluk_effects.txt): a year of service
+iqta_mamluk_yearly_service = {
+	trigger = { has_trait = iqta_mamluk }
+	effect = { iqta_mamluk_yearly_service_effect = yes }
+}
+
+# Mamluk ranks: a battle won, for the Mamluks who commanded or fought in it as knights (root = the winning side)
+iqta_mamluk_battle_won = {
+	effect = {
+		every_side_commander = {
+			limit = { has_trait = iqta_mamluk }
+			add_to_list = iqta_mamluk_battle_commanders
+			iqta_mamluk_add_service_xp_effect = { XP = 3 }
+		}
+		every_side_knight = {
+			limit = {
+				has_trait = iqta_mamluk
+				NOT = { is_in_list = iqta_mamluk_battle_commanders }
+			}
+			iqta_mamluk_add_service_xp_effect = { XP = 1 }
+		}
+	}
+}
+
+
+# "Mamluk <name>" for a primary title under Mamluk Succession, and the old name back when it leaves it
+# (iqta_mamluk_title_naming_effect): on title gain, and when the law is passed or revoked (its on_pass / on_revoke)
+iqta_mamluk_title_naming = {
+	trigger = {
+		OR = {
+			primary_title ?= { has_title_law = iqta_mamluk_succession_law }
+			any_held_title = { has_variable = iqta_mamluk_named }
+		}
+	}
+	effect = { iqta_mamluk_title_naming_effect = yes }
+}
+
+# Mamluk ranks: a battle lost still teaches its commander (root = the losing side)
+iqta_mamluk_battle_lost = {
+	effect = {
+		every_side_commander = {
+			limit = { has_trait = iqta_mamluk }
+			iqta_mamluk_add_service_xp_effect = { XP = 1 }
+		}
+	}
+}
+
+# A ruler who has just become Administrative becomes Diwan instead when (as vanilla change_to_administrative_effect
+# picks Ritsuryo, Celestial or Meritocratic by the liege's government): he is a vassal of a Diwan realm, or an independent
+# Clan ruler of a Muslim / Arabic, Iranian, Turkic realm of kingdom rank and up (iqta_clan_realm_becomes_iqta_effect, the
+# vanilla "Adopt Administrative Government" decision). Done after vanilla's conversion rather than by overriding it, so
+# other mods' changes to change_to_administrative_effect keep working. Root = the character, scope:old_government.
+iqta_administrative_becomes_diwan = {
+	trigger = {
+		iqta_vanilla_admin_government_trigger = yes
+		NOT = { has_character_flag = iqta_chose_government } # IQTA MOD: he chose his government (Adopt Administrative)
+		OR = {
+			AND = {
+				top_liege != this
+				top_liege = { government_has_flag = government_is_iqta }
+			}
+			AND = {
+				top_liege = this
+				scope:old_government = government_type:clan_government
+				iqta_diwan_tier_allowed_trigger = yes # IQTA MOD: the Diwan Adoption game rule
+				ep3_is_clan_inclined_trigger = yes
+			}
+			AND = { # a Diwan ruler made Administrative by a new noble family title (founding a cadet house, as other mods' noble family effects do)
+				top_liege = this
+				scope:old_government = government_type:iqta_government
+			}
+		}
+	}
+	effect = {
+		iqta_become_diwan_effect = yes
+		if = { # IQTA MOD: an independent Clan ruler who adopts the Diwan: the Caliph's robes of honour
+			limit = {
+				top_liege = this
+				scope:old_government = government_type:clan_government
+			}
+			iqta_new_diwan_khilah_effect = yes
+		}
+	}
+}
+
+# Estate memory (common/scripted_effects/iqta_estate_memory_effects.txt): a Diwan character's estate is recorded, and
+# rebuilt when he (or his heir) returns to the Diwan from Clan
+iqta_estate_memory = {
+	effect = { iqta_estate_memory_pulse_effect = yes }
+}
+
+iqta_estate_memory_left_diwan = {
+	trigger = {
+		scope:old_government = government_type:iqta_government
+		NOT = { government_has_flag = government_is_iqta }
+		has_variable = iqta_est_saved
+	}
+	effect = { set_variable = iqta_est_pending }
+}
+
+iqta_estate_memory_pass = {
+	trigger = {
+		has_variable = iqta_est_pending
+		exists = primary_heir
+		primary_heir = {
+			NOT = { has_variable = iqta_est_pending }
+			NOT = {
+				AND = {
+					government_has_flag = government_is_iqta
+					has_domicile = yes
+				}
+			}
+		}
+	}
+	effect = {
+		primary_heir = { save_scope_as = iqta_est_heir }
+		iqta_estate_memory_pass_effect = { HEIR = scope:iqta_est_heir }
+	}
+}
+
+# Mamluk Lineage (common/legends/legend_seeds/iqta_legend_seeds.txt): a child of a Mamluk, or of a Mamluk's descendant,
+# remembers the nearest Mamluk forebear (the father's line first). Root = the child.
+iqta_mamluk_lineage_birth = {
+	effect = {
+		if = {
+			limit = { father ?= { has_trait = iqta_mamluk } }
+			set_variable = { name = iqta_mamluk_ancestor value = father }
+		}
+		else_if = {
+			limit = { mother ?= { has_trait = iqta_mamluk } }
+			set_variable = { name = iqta_mamluk_ancestor value = mother }
+		}
+		else_if = {
+			limit = { exists = father.var:iqta_mamluk_ancestor }
+			set_variable = { name = iqta_mamluk_ancestor value = father.var:iqta_mamluk_ancestor }
+		}
+		else_if = {
+			limit = { exists = mother.var:iqta_mamluk_ancestor }
+			set_variable = { name = iqta_mamluk_ancestor value = mother.var:iqta_mamluk_ancestor }
+		}
+	}
+}
+
+# Characters alive at game start (iqta_game_start_mamluk_lineage): found among the ancestors (five generations)
+iqta_mamluk_lineage_backfill = {
+	trigger = {
+		NOT = { exists = var:iqta_mamluk_ancestor }
+		NOT = { has_trait = iqta_mamluk }
+		any_ancestor = { has_trait = iqta_mamluk }
+	}
+	effect = {
+		random_ancestor = {
+			limit = { has_trait = iqta_mamluk }
+			save_scope_as = iqta_mamluk_forebear
+		}
+		set_variable = { name = iqta_mamluk_ancestor value = scope:iqta_mamluk_forebear }
+	}
+}
+
+# A Clan house that refuses a Diwan ruler's arrest, revocation or retraction (vanilla refused_liege_demand_war) is not
+# left alone: a day later the other Clan houses decide whether to stand with it (iqta_enforce.0010)
+iqta_clan_rebel_rally = {
+	trigger = {
+		scope:war ?= { using_cb = refused_liege_demand_war }
+		scope:defender = { government_has_flag = government_is_iqta }
+		scope:attacker = {
+			is_vassal_of = scope:defender
+			iqta_is_clan_house_trigger = yes
+		}
+	}
+	effect = {
+		scope:defender = { save_scope_as = actor }
+		scope:attacker = { save_scope_as = recipient }
+		scope:defender = {
+			trigger_event = {
+				id = iqta_enforce.0010
+				days = 1
+			}
+		}
+	}
+}
+
+# Notables of the Diwan (common/scripted_effects/iqta_council_effects.txt). Root = a playable character: an empire-level
+# Diwan ruler names his Notables; a former liege's Notable who left him is cleared.
+iqta_diwan_notables = {
+	effect = {
+		if = {
+			limit = {
+				has_variable = iqta_diwan_notable
+				NOT = { var:iqta_diwan_notable ?= liege }
+			}
+			iqta_diwan_notable_clear_effect = yes
+		}
+		if = {
+			limit = {
+				OR = {
+					iqta_diwan_council_trigger = yes
+					any_vassal = { has_variable = iqta_diwan_notable }
+				}
+			}
+			iqta_diwan_notables_update_effect = yes
+		}
+	}
+}
+
+# The Diwan council seats when the ruler stops being an empire-level Diwan ruler (lost the empire title or the Diwan
+# government): the open seats are dissolved and their holders told (iqta_dc_seats_check_effect, also run when Diwan
+# Authority changes). Only for a ruler who had an open seat. Root = the ruler.
+iqta_dc_seats_lost_check = {
+	trigger = {
+		iqta_diwan_council_trigger = no
+		OR = {
+			has_variable = iqta_dc_open_qadi
+			has_variable = iqta_dc_open_zimam
+			has_variable = iqta_dc_open_khassa
+			has_variable = iqta_dc_open_shurta
+		}
+	}
+	effect = {
+		iqta_dc_seats_check_effect = yes
+	}
+}
+
+# Events that replace periodic checks
+on_faith_conversion = {
+	on_actions = {
+		iqta_caliphate_unrecognised_refresh
+		iqta_caliphate_situation_refresh
+		iqta_caliph_naming_update
+		iqta_clan_realm_becomes_iqta_delayed
+		iqta_investiture_lost_faith
+		iqta_dhimma_faith_change
+		iqta_convert_khilah
+	}
+}
+
+on_character_culture_change = {
+	on_actions = { iqta_clan_realm_becomes_iqta_delayed }
+}
+
+on_war_won_attacker = {
+	on_actions = { iqta_clan_realm_war_ended iqta_caliph_defenders_defeat iqta_bashair_al_fath_attacker }
+}
+
+on_war_won_defender = {
+	on_actions = { iqta_clan_realm_war_ended iqta_caliph_defenders_victory iqta_bashair_al_fath_defender }
+}
+
+on_war_white_peace = {
+	on_actions = { iqta_clan_realm_war_ended iqta_caliph_defenders_white_peace }
+}
+
+on_domicile_building_completed = {
+	on_actions = { iqta_estate_memory_building }
+}
+
+# A Clan realm that may turn Diwan (iqta_clan_realm_should_become_iqta_trigger) is checked a day after it gains a title,
+# changes faith or culture, or ends a war (root = the ruler)
+# Only schedule when currently eligible – prevents the flood of delayed events from a large conquest
+# (the original cause of the New Era + estate rebuild loop after nomadic migration into Persia)
+iqta_clan_realm_becomes_iqta_delayed = {
+	trigger = { iqta_clan_realm_should_become_iqta_trigger = yes }
+	effect = {
+		trigger_event = { on_action = iqta_clan_realm_becomes_iqta days = 1 }
+	}
+}
+
+# root = none; scope:attacker, scope:defender (the war leaders)
+iqta_clan_realm_war_ended = {
+	effect = {
+		scope:attacker ?= {
+			if = {
+				limit = { iqta_clan_realm_should_become_iqta_trigger = yes }
+				trigger_event = { on_action = iqta_clan_realm_becomes_iqta days = 1 }
+			}
+		}
+		scope:defender ?= {
+			if = {
+				limit = { iqta_clan_realm_should_become_iqta_trigger = yes }
+				trigger_event = { on_action = iqta_clan_realm_becomes_iqta days = 1 }
+			}
+		}
+	}
+}
+
+# Estate memory: recorded when an estate building is finished (root = the domicile, scope:owner) and at game start
+iqta_estate_memory_building = {
+	effect = {
+		scope:owner ?= { iqta_estate_memory_pulse_effect = yes }
+	}
+}
+
+iqta_game_start_estate_memory = {
+	effect = {
+		every_ruler = {
+			limit = {
+				government_has_flag = government_is_iqta
+				government_has_flag = government_has_estate
+				NOT = { government_has_flag = government_is_nomadic }
+				NOT = { government_has_flag = government_is_iqta_desert }
+			}
+			iqta_estate_memory_pulse_effect = yes
+		}
+	}
+}
+
+# A character who becomes Diwan again: his remembered estate is rebuilt (a day later, once his new estate exists)
+# Explicitly excludes nomads / desert nomads – they have yurts, never estates.
+iqta_estate_memory_became_diwan = {
+	trigger = {
+		government_has_flag = government_is_iqta
+		government_has_flag = government_has_estate
+		NOT = { government_has_flag = government_is_nomadic }
+		NOT = { government_has_flag = government_is_iqta_desert }
+		NOT = { scope:old_government = government_type:iqta_government }
+	}
+	effect = {
+		trigger_event = { on_action = iqta_estate_memory days = 1 }
+	}
+}
+
+# The hereditary rule permission story ends when its owner leaves the Diwan
+iqta_hereditary_permission_story_end = {
+	trigger = {
+		NOT = { government_has_flag = government_is_iqta }
+		any_owned_story = { type = iqta_hereditary_permission_story }
+	}
+	effect = {
+		every_owned_story = {
+			limit = { story_type = iqta_hereditary_permission_story }
+			end_story = yes
+		}
+	}
+}
+
+# Mamluk lineage of the characters alive at game start (later births: iqta_mamluk_lineage_birth)
+iqta_game_start_mamluk_lineage = {
+	effect = {
+		every_living_character = {
+			limit = {
+				NOT = { exists = var:iqta_mamluk_ancestor }
+				NOT = { has_trait = iqta_mamluk }
+				any_ancestor = { has_trait = iqta_mamluk }
+			}
+			trigger_event = { on_action = iqta_mamluk_lineage_backfill }
+		}
+	}
+}
+
+# A Clan house that joins the Diwan under a Diwan liege - by any road: accepting Demand Administrative Government, the
+# talks after it (iqta_enforce.0002 / .0003), a hook, or following its liege - does not seize hereditary rule again for
+# ten years (the AI block vanilla sets only when the demand itself is accepted; read by Establish Hereditary Rule)
+iqta_new_governor_grace = {
+	trigger = {
+		is_ai = yes
+		government_has_flag = government_is_iqta
+		NOT = { scope:old_government = government_type:iqta_government }
+		exists = liege
+		liege = { government_has_flag = government_is_iqta }
+	}
+	effect = {
+		set_variable = {
+			name = demand_admin_accepted_ai_block
+			value = liege
+			years = 10
+		}
+	}
+}
+
+# IQTA MOD: the Grand Vizier's tasks (common/council_tasks/iqta_dawawin_tasks.txt), fired monthly by the task. Root = the
+# Grand Vizier. Now and then one official he supervises raises a skill (only below the Grand Vizier's own), as the
+# vanilla Court Tutor's Improve Others.
+iqta_gv_supervise_governors_monthly = {
+	effect = {
+		scope:councillor_liege = { save_scope_as = notification_character }
+		random = {
+			chance = root.iqta_gv_improve_chance_stewardship_value
+			scope:councillor_liege = {
+				random_vassal = {
+					limit = {
+						is_governor = yes
+						iqta_gv_can_learn_any_trigger = yes
+					}
+					save_scope_as = target_character
+				}
+			}
+			if = {
+				limit = { exists = scope:target_character }
+				iqta_gv_improve_any_skill_effect = yes
+			}
+		}
+	}
+}
+
+iqta_gv_supervise_council_monthly = {
+	effect = {
+		scope:councillor_liege = { save_scope_as = notification_character }
+		scope:councillor_liege = {
+			every_councillor = {
+				limit = { NOT = { this = root } }
+				iqta_gv_councillor_supervised_effect = yes
+			}
+		}
+		random = {
+			chance = root.iqta_gv_improve_chance_diplomacy_value
+			scope:councillor_liege = {
+				random_councillor = {
+					limit = {
+						NOT = { this = root }
+						NOT = { has_council_position = councillor_spouse }
+						iqta_gv_can_learn_any_trigger = yes
+					}
+					save_scope_as = target_character
+				}
+			}
+			if = {
+				limit = { exists = scope:target_character }
+				iqta_gv_improve_seat_skill_effect = yes
+			}
+		}
+	}
+}
+
+iqta_gv_supervise_court_monthly = {
+	effect = {
+		scope:councillor_liege = { save_scope_as = notification_character }
+		random = {
+			chance = root.iqta_gv_improve_chance_diplomacy_value
+			scope:councillor_liege = {
+				random_court_position_holder = {
+					limit = {
+						NOT = { this = root }
+						iqta_gv_can_learn_any_trigger = yes
+					}
+					save_scope_as = target_character
+				}
+			}
+			if = {
+				limit = { exists = scope:target_character }
+				iqta_gv_improve_court_skill_effect = yes
+			}
+		}
+	}
+}
+
+iqta_gv_supervise_tax_collectors_monthly = {
+	effect = {
+		scope:councillor_liege = { save_scope_as = notification_character }
+		random = {
+			chance = root.iqta_gv_improve_chance_stewardship_value
+			scope:councillor_liege = {
+				random_courtier = {
+					limit = {
+						is_tax_collector = yes
+						NOT = { this = root }
+						iqta_gv_can_learn_any_trigger = yes
+					}
+					save_scope_as = target_character
+				}
+			}
+			if = {
+				limit = { exists = scope:target_character }
+				iqta_gv_improve_any_skill_effect = yes
+			}
+		}
+	}
+}
+
+# IQTA MOD: Assist Ruler (task_vizier_default), monthly. Root = the Vizier. Keeps the vanilla on_action, and in a Diwan
+# council the Grand Vizier steadily gains power over the ruler on the Scales of Power (+1 a month, up to 80).
+iqta_gv_assist_ruler_monthly = {
+	on_actions = { spouse_councillor_default_on_action }
+	effect = {
+		if = {
+			limit = {
+				scope:councillor_liege = {
+					iqta_diwan_council_trigger = yes
+					has_diarchy_type = vizierate
+					diarchy_swing < 80
+				}
+				scope:councillor_liege.diarch ?= root
+			}
+			scope:councillor_liege = { change_diarchy_swing = 1 }
+		}
+	}
+}
+
+#############################################################
+# DESERT NOMADS (common/governments/iqta_desert_government_types.txt)
+#############################################################
+
+# A vanilla Nomadic ruler whose capital is in the Arabian, Sahel or Horn of Africa nomad region (vanilla game rules) becomes Desert
+# Nomads: when he takes the Nomadic government (vanilla game start, rebels, migration), and on title gain (a capital
+# moved into the region). Steppe nomads elsewhere stay vanilla.
+iqta_desert_nomad_convert = {
+	trigger = {
+		has_government = nomad_government
+		iqta_desert_region_realm_trigger = yes
+		iqta_nomadic_capital_trigger = yes # a true nomad, camped on a nomadic holding (not a settled ruler)
+		NOT = { primary_title ?= { has_variable = iqta_diwan_realm } } # IQTA MOD: not a Diwan realm made Nomadic by a camp title
+	}
+	effect = { iqta_become_desert_nomad_effect = yes }
+}
+
+# At game start, after vanilla made the region Nomadic (on_game_start_after_lobby)
+iqta_game_start_desert_nomads = {
+	effect = {
+		every_ruler = {
+			limit = {
+				has_government = nomad_government
+				iqta_desert_region_realm_trigger = yes
+				iqta_nomadic_capital_trigger = yes
+			}
+			iqta_become_desert_nomad_effect = yes
+		}
+	}
+}
+
+# A settled ruler who takes a vassal's nomadic camp title (revoking it, or winning the war over it) is made Nomadic by
+# the game although his capital and lands are settled. He keeps his own government, and the camp title is destroyed,
+# as vanilla does yearly for AI rulers left holding one with the wrong government (on_government_change).
+# Strengthened after reports that a Diwan (Abbasid) top liege could permanently become Nomadic Clan and drag the
+# whole empire with him when revoking from a Nomadic Clan vassal.
+iqta_settled_ruler_stays_settled = {
+	trigger = {
+		government_has_flag = government_is_nomadic
+		is_landed = yes
+		# Not while he is already being restored: the restoration itself changes his government (and the domicile
+		# conversion re-creates titles), which fires on_government_change again and looped until the game crashed
+		NOT = { has_character_flag = iqta_settling_now }
+		# Prefer the original check, but also catch cases where old_government is missing or capital is briefly wrong
+		OR = {
+			AND = {
+				exists = scope:old_government
+				NOR = {
+					scope:old_government = government_type:nomad_government
+					scope:old_government = government_type:iqta_desert_government
+					scope:old_government = government_type:herder_government
+					scope:old_government = government_type:landless_adventurer_government
+				}
+				any_held_title = { # IQTA MOD: he still holds settled lands (the game moves his capital to the camp)
+					tier = tier_county
+					title_province = {
+						NOR = {
+							has_holding_type = nomad_holding
+							has_holding_type = herder_holding
+						}
+					}
+				}
+			}
+			# Fallback: any independent Diwan realm that somehow became nomadic must be restored
+			primary_title ?= { has_variable = iqta_diwan_realm }
+			# Or any character who still carries Diwan Authority laws / estate memory
+			has_realm_law = iqta_diwan_rulers_0
+			has_realm_law = iqta_diwan_rulers_1
+			has_realm_law = iqta_diwan_rulers_2
+			has_realm_law = iqta_diwan_rulers_3
+			has_variable = iqta_est_saved
+		}
+	}
+	effect = {
+		add_character_flag = { flag = iqta_settling_now days = 1 }
+		save_scope_as = iqta_settled_ruler
+		every_held_title = {
+			limit = { is_nomad_title = yes }
+			scope:iqta_settled_ruler = { destroy_title = prev }
+		}
+		# IQTA MOD: his capital back to a settled county whose seat the Diwan may hold (castle, city or temple-citadel;
+		# a tribal or temple seat makes the Diwan illegal, and he would fall to Clan)
+		if = {
+			limit = {
+				capital_province ?= {
+					NOR = {
+						has_holding_type = castle_holding
+						has_holding_type = city_holding
+						has_holding_type = temple_citadel_holding
+					}
+				}
+			}
+			random_held_title = {
+				limit = {
+					tier = tier_county
+					title_province = {
+						OR = {
+							has_holding_type = castle_holding
+							has_holding_type = city_holding
+							has_holding_type = temple_citadel_holding
+						}
+					}
+				}
+				save_scope_as = iqta_settled_capital
+			}
+			if = {
+				limit = { exists = scope:iqta_settled_capital }
+				set_realm_capital = scope:iqta_settled_capital
+			}
+		}
+		# Prefer restoring the exact previous government; if unknown, force Diwan when the realm is marked as such
+		if = {
+			limit = {
+				OR = {
+					AND = { # IQTA MOD: on_government_change only (the quarterly check has no old government)
+						exists = scope:old_government
+						scope:old_government = government_type:iqta_government
+					}
+					primary_title ?= { has_variable = iqta_diwan_realm }
+					has_realm_law = iqta_diwan_rulers_0
+					has_realm_law = iqta_diwan_rulers_1
+					has_realm_law = iqta_diwan_rulers_2
+					has_realm_law = iqta_diwan_rulers_3
+				}
+			}
+			iqta_become_diwan_effect = yes
+			# If the game would not let him be Diwan, he becomes Clan rather than staying Nomadic
+			if = {
+				limit = { government_has_flag = government_is_nomadic }
+				change_government = clan_government
+			}
+		}
+		else_if = {
+			limit = { exists = scope:old_government }
+			switch = {
+				trigger = scope:old_government
+				government_type:clan_government = { change_government = clan_government }
+				government_type:feudal_government = { change_government = feudal_government }
+				government_type:tribal_government = { change_government = tribal_government }
+				government_type:administrative_government = { change_government = administrative_government }
+				government_type:theocracy_government = { change_government = theocracy_government }
+				government_type:republic_government = { change_government = republic_government }
+				government_type:steppe_admin_government = { change_government = steppe_admin_government }
+				fallback = { assign_feudal_governments_effect = yes }
+			}
+		}
+		else = {
+			# Last resort for a settled capital: go back to Clan (safe default for Muslim/Iranian realms)
+			change_government = clan_government
+		}
+	}
+}
+
+# Proactive title-gain guard: any settled ruler (especially Diwan) who receives a nomad camp title
+# immediately destroys it. This catches the contamination at the source instead of waiting for
+# the government change to fire and then trying to undo it.
+iqta_settled_ruler_rejects_nomad_title = {
+	trigger = {
+		is_landed = yes
+		NOT = { government_has_flag = government_is_nomadic }
+		NOT = { government_has_flag = government_is_herder }
+		any_held_title = { is_nomad_title = yes }
+	}
+	effect = {
+		every_held_title = {
+			limit = { is_nomad_title = yes }
+			root = { destroy_title = prev }
+		}
+	}
+}
+
+# Vanilla on_government_change destroys the nomadic title of anyone who leaves the Nomadic government; a ruler who
+# becomes a Nomadic Clan gets it back (as vanilla creates it for every landed nomad at game start)
+iqta_desert_nomad_keep_title = {
+	trigger = {
+		scope:old_government = government_type:nomad_government
+		has_government = iqta_desert_government
+		is_landed = yes
+		NOT = { any_held_title = { is_nomad_title = yes } }
+	}
+	effect = {
+		save_scope_as = holder
+		create_nomad_title = {
+			name = nomad_title_name
+			holder = scope:holder
+			government = iqta_desert_government
+			save_scope_as = new_nomad_title # IQTA MOD: required, or no title is made (and with no camp title the clan cannot migrate)
+		}
+	}
+}
+
+# A Nomadic Clan who settles loses his nomadic titles, as vanilla does for Nomadic (on_government_change)
+iqta_desert_nomad_left = {
+	trigger = {
+		scope:old_government = government_type:iqta_desert_government
+		NOT = { government_has_flag = government_is_nomadic }
+	}
+	effect = {
+		every_held_title = {
+			limit = { is_nomad_title = yes }
+			root = { destroy_title = prev }
+		}
+		# Vanilla settling decisions (settle_people_decision, step_away_from_the_steppe_decision, settle_the_steppe_decision)
+		# settle the Nomadic and Herder vassals whose capitals are settled lands; Nomadic Clan vassals are settled the same way
+		every_vassal_or_below = {
+			limit = {
+				has_government = iqta_desert_government
+				iqta_nomadic_capital_trigger = no
+			}
+			nomad_domicile_refund_effect = yes
+			nomad_convert_herds_to_gold_special_troops_effect = yes
+			if = {
+				limit = { capital_province ?= { has_holding_type = tribal_holding } }
+				assign_tribal_governments_effect = yes
+			}
+			else = { assign_feudal_governments_effect = yes }
+		}
+	}
+}
+
+# A Herder of the Arabian, Sahel or Horn of Africa nomad region who is given a settled government while he holds only
+# nomadic lands becomes a Nomadic Clan (vanilla makes him Nomadic yearly: "Anyone who *only* holds Nomadic lands should
+# become Nomadic", yearly_on_actions.txt)
+iqta_desert_herder_stays_nomad = {
+	trigger = {
+		scope:old_government = government_type:herder_government
+		NOR = {
+			government_has_flag = government_is_nomadic
+			government_has_flag = government_is_herder
+		}
+		is_landed = yes
+		highest_held_title_tier >= tier_county
+		iqta_desert_region_capital_trigger = yes
+		iqta_nomadic_capital_trigger = yes
+		NOT = {
+			any_held_title = {
+				tier = tier_county
+				is_landless_type_title = no
+				title_province = {
+					NOR = {
+						has_holding_type = nomad_holding
+						has_holding_type = herder_holding
+					}
+				}
+			}
+		}
+	}
+	effect = {
+		save_scope_as = holder
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				title_province = { has_holding_type = herder_holding }
+			}
+			title_province = { set_holding_type = nomad_holding }
+		}
+		iqta_become_desert_nomad_effect = yes
+		if = {
+			limit = { NOT = { any_held_title = { is_nomad_title = yes } } }
+			create_nomad_title = {
+				name = nomad_title_name
+				holder = scope:holder
+				government = iqta_desert_government
+				save_scope_as = new_nomad_title
+			}
+		}
+	}
+}
+
+# Way of the Desert (common/traits/iqta_traits.txt) passes to the children of a parent who has it, instead of
+# vanilla Way of the Nomad (on_birth_child, root = the child)
+iqta_desert_way_birth = {
+	trigger = {
+		OR = {
+			mother ?= { has_trait = iqta_desert_way }
+			father ?= { has_trait = iqta_desert_way }
+		}
+	}
+	effect = { iqta_desert_way_give_effect = yes }
+}
+
+# A Nomadic Clan ruler who has vanilla Way of the Nomad (from a steppe parent) takes Way of the Desert instead
+iqta_desert_way_yearly = {
+	trigger = {
+		has_government = iqta_desert_government
+		has_trait = nomadic_philosophy
+	}
+	effect = { iqta_desert_way_give_effect = yes }
+}
+
+# The Diwan Authority modifiers (iqta_diwan_authority_modifiers_refresh_effect), kept up as rulers inherit, are vassalized,
+# win independence or change government, and as governors' laws follow their liege's
+iqta_diwan_authority_modifiers_refresh = {
+	trigger = {
+		OR = {
+			government_has_flag = government_is_iqta
+			has_character_modifier = iqta_diwan_authority_rulers_0_modifier
+			has_character_modifier = iqta_diwan_authority_rulers_1_modifier
+			has_character_modifier = iqta_diwan_authority_rulers_2_modifier
+			has_character_modifier = iqta_diwan_authority_rulers_3_modifier
+			has_character_modifier = iqta_diwan_authority_military_0_modifier
+			has_character_modifier = iqta_diwan_authority_military_1_modifier
+			has_character_modifier = iqta_diwan_authority_military_2_modifier
+		}
+	}
+	effect = { iqta_diwan_authority_modifiers_refresh_effect = yes }
+}
+
+
+# Diwan: drop taxpayers whose government/admin type no longer matches their jurisdiction decree
+iqta_tax_jurisdiction_cleanup = {
+	trigger = { government_has_flag = government_is_iqta }
+	effect = { iqta_tax_cleanup_invalid_taxpayers_effect = yes }
+}
+
+# IQTA MOD: a Muslim who becomes a Scholar (lifestyle_scholar) reads the Quran in its own tongue: he learns Arabic at once,
+# as vanilla Christian clergy learn their liturgical language when they take vows (on_trait_gained, root = the character)
+on_trait_gained = {
+	on_actions = { iqta_scholar_learns_arabic }
+}
+
+iqta_scholar_learns_arabic = {
+	trigger = {
+		scope:trait = trait:lifestyle_scholar
+		faith = { religion_tag = islam_religion }
+		NOT = { knows_language = language_arabic }
+	}
+	effect = {
+		learn_language = language_arabic
+	}
+}
+
+#############################################################
+# THE CALIPHATE (common/scripted_triggers/iqta_caliphate_triggers.txt)
+#############################################################
+
+# The ruler who holds a Caliph of his own faith (Protected) always holds the Caliph's investiture
+iqta_game_start_caliphate = {
+	effect = {
+		iqta_caliphate_situation_start_all_effect = yes
+		iqta_sultan_historical_seed_effect = yes
+		every_independent_ruler = { iqta_caliphate_unrecognised_refresh_effect = yes }
+		every_ruler = {
+			limit = { iqta_is_caliph_trigger = yes }
+			iqta_caliphate_protector_investiture_effect = yes
+			iqta_caliphate_tributaries_investiture_effect = yes
+		}
+	}
+}
+
+# The Sultan style follows the primary title (common/flavorization/iqta_sultan_flavorization.txt)
+iqta_sultan_naming_update = {
+	effect = { iqta_sultan_naming_update_effect = yes }
+}
+
+iqta_caliphate_situation_yearly = {
+	effect = {
+		iqta_sultan_historical_seed_effect = yes # once, for a game saved before the Sultan style existed
+	}
+}
+
+# A ruler's titles, faith or liege changed: is he Unrecognised by a strong Caliph?
+iqta_caliphate_unrecognised_refresh = {
+	effect = { iqta_caliphate_unrecognised_refresh_effect = yes }
+}
+
+# The Caliph's standing may have changed (his titles, his liege, his or his liege's faith): his Caliphate follows
+iqta_caliphate_situation_refresh = {
+	trigger = {
+		OR = {
+			iqta_is_caliph_trigger = yes
+			any_vassal = { iqta_is_caliph_trigger = yes }
+			any_courtier = { iqta_is_caliph_trigger = yes }
+		}
+	}
+	effect = { iqta_caliphate_situations_refresh_effect = yes }
+}
+
+iqta_caliphate_title_destroyed = {
+	effect = { iqta_caliphate_end_for_title_effect = { TITLE = scope:landed_title } }
+}
+
+# A Caliph's title gains a holder: its Caliphate starts, if it has none yet
+iqta_caliphate_situation_title_gain = {
+	trigger = {
+		scope:title = {
+			OR = {
+				this = title:d_sunni
+				this = title:d_shiite
+				this = title:d_masmudi
+				this = title:d_muwalladi
+			}
+		}
+	}
+	effect = { iqta_caliphate_situation_start_all_effect = yes }
+}
+
+iqta_caliphate_yearly = {
+	trigger = { iqta_is_caliph_trigger = yes }
+	effect = {
+		iqta_caliphate_protector_investiture_effect = yes
+		iqta_caliphate_tributaries_investiture_effect = yes
+		# Diplomatic range shifts as realms change
+		iqta_caliphate_unrecognised_refresh_all_effect = yes
+	}
+}
+
+# A Nominal Caliph attacked from outside his realm (not by his vassals, nor in a civil war): as in a defensive holy war,
+# rulers of his faith in reach may come to his defence, whatever the casus belli
+iqta_caliph_defence_call = {
+	trigger = {
+		scope:defender = {
+			iqta_is_caliph_trigger = yes
+			iqta_caliphate_nominal_trigger = yes
+		}
+		scope:attacker = { NOT = { top_liege = scope:defender } }
+		scope:war = { using_civil_war_cb_trigger = no }
+	}
+	effect = {
+		scope:attacker = { save_scope_as = iqta_caliph_attacker }
+		scope:defender = {
+			trigger_event = {
+				id = iqta_caliphate.0001
+				days = 1
+			}
+		}
+	}
+}
+
+iqta_caliph_defenders_victory = {
+	effect = { iqta_caliph_defenders_war_end_effect = { VICTORY = yes WHITE_PEACE = no } }
+}
+iqta_caliph_defenders_defeat = {
+	effect = { iqta_caliph_defenders_war_end_effect = { VICTORY = no WHITE_PEACE = no } }
+}
+iqta_caliph_defenders_white_peace = {
+	effect = { iqta_caliph_defenders_war_end_effect = { VICTORY = no WHITE_PEACE = yes } }
+}
+
+# IQTA MOD: a ruler recognised by the Caliph wins a war over a king or emperor not of Islam: he may send the Caliph a
+# victory proclamation with a share of the spoils. Fired by the war's end, never by a pulse.
+iqta_bashair_al_fath_attacker = {
+	trigger = {
+		scope:attacker ?= { iqta_bashair_al_fath_eligible_trigger = { VANQUISHED = scope:defender } }
+	}
+	effect = {
+		scope:attacker = { iqta_bashair_al_fath_start_effect = { VANQUISHED = scope:defender } }
+	}
+}
+iqta_bashair_al_fath_defender = {
+	trigger = {
+		scope:defender ?= { iqta_bashair_al_fath_eligible_trigger = { VANQUISHED = scope:attacker } }
+	}
+	effect = {
+		scope:defender = { iqta_bashair_al_fath_start_effect = { VANQUISHED = scope:attacker } }
+	}
+}
+
+# IQTA MOD: a Muslim gains a title with no land of its own (as Head of Faith titles are): a day later, see whether it
+# is a new Caliph's title that needs a spare Caliphate (events/iqta_caliphate_events.txt, iqta_caliphate.0030)
+iqta_caliphate_spare_title_gain = {
+	trigger = {
+		faith = { religion_tag = islam_religion }
+		exists = scope:title
+		scope:title = {
+			tier >= tier_duchy
+			NOT = { exists = title_capital_county }
+			iqta_caliphate_title_has_situation_trigger = no
+		}
+	}
+	events = { delay = { days = 1 } iqta_caliphate.0030 }
+}
+
+# IQTA MOD: a Nomadic Clan gives its settled lands to Clan or Tribal vassals, never Feudal. When the AI grants a settled
+# county and no listed government scores (vanilla grant_vassal_ai_will_do needs the liege inclined to settle, and the
+# grant cooldown blocks every grant after the first), the game grants with the default government, Feudal for a
+# castle. Such a vassal is made Clan, or Tribal on a tribal holding, as soon as he gains the title.
+iqta_desert_vassal_not_feudal = {
+	trigger = {
+		has_government = feudal_government
+		liege ?= { has_government = iqta_desert_government }
+	}
+	effect = { iqta_desert_vassal_settled_government_effect = yes }
+}
+
+# The Caliph's investiture is for independent rulers of his faith who keep faith with him: it is lost on becoming a
+# vassal, on leaving the Caliph's faith, and on making war on the Caliph
+iqta_investiture_lost_vassal = {
+	trigger = {
+		iqta_has_caliphal_investiture_trigger = yes
+		is_independent_ruler = no
+	}
+	effect = { iqta_caliphal_investiture_lost_effect = { FOR_LIFE = no } }
+}
+
+iqta_investiture_lost_faith = {
+	trigger = {
+		iqta_has_caliphal_investiture_trigger = yes
+		NOT = { faith.religious_head_title ?= scope:old_faith.religious_head_title }
+	}
+	effect = { iqta_caliphal_investiture_lost_effect = { FOR_LIFE = no } }
+}
+
+iqta_investiture_lost_war = {
+	trigger = {
+		scope:attacker = {
+			iqta_caliphate_recognised_standing_trigger = yes
+			faith.religious_head ?= scope:defender
+		}
+	}
+	effect = {
+		scope:attacker = { iqta_caliphal_investiture_lost_effect = { FOR_LIFE = yes } }
+	}
+}
+
+# Protected Dhimma: privileges (Vassal Opinion +20) and obligations (iqta_dhimmi_rights) follow the vassal's liege, faith,
+# government and inheritance (iqta_dhimma_rights_refresh_effect); the law itself refreshes the realm when it changes
+iqta_dhimma_vassal_change = {
+	effect = {
+		if = {
+			limit = {
+				exists = scope:old_liege
+				has_opinion_modifier = { target = scope:old_liege modifier = iqta_dhimma_protected_opinion }
+			}
+			remove_opinion = { target = scope:old_liege modifier = iqta_dhimma_protected_opinion }
+		}
+		iqta_dhimma_rights_refresh_effect = yes
+		every_vassal_or_below = { iqta_dhimma_rights_refresh_effect = yes }
+	}
+}
+
+iqta_dhimma_faith_change = {
+	effect = {
+		iqta_dhimma_rights_refresh_effect = yes
+		every_vassal_or_below = { iqta_dhimma_rights_refresh_effect = yes }
+	}
+}
+
+iqta_dhimma_government_change = {
+	effect = {
+		iqta_dhimma_rights_refresh_effect = yes
+		every_vassal_or_below = { iqta_dhimma_rights_refresh_effect = yes }
+	}
+}
+
+iqta_dhimma_inheritance = {
+	trigger = { scope:title = root.primary_title }
+	effect = {
+		iqta_dhimma_rights_refresh_effect = yes
+		every_vassal_or_below = { iqta_dhimma_rights_refresh_effect = yes }
+	}
+}
+
+iqta_dhimma_title_gain = {
+	trigger = {
+		exists = liege
+		iqta_is_dhimmi_trigger = yes
+	}
+	effect = { iqta_dhimma_rights_refresh_effect = yes }
+}
+
+# IQTA MOD: a ruler of the Caliph's faith wins a crown (creates, usurps or conquers a kingdom or empire, or breaks free with
+# one): a rising ruler the Caliph has never recognised. The Caliph is asked whether to send him robes of honour
+# (iqta_new_diwan_khilah_effect, once in his life). Not on inheritance, election or appointment.
+iqta_rising_ruler_khilah = {
+	trigger = {
+		scope:title.tier >= tier_kingdom
+		OR = {
+			scope:transfer_type = flag:created
+			scope:transfer_type = flag:usurped
+			scope:transfer_type = flag:conquest
+			scope:transfer_type = flag:conquest_holy_war
+			scope:transfer_type = flag:conquest_claim
+			scope:transfer_type = flag:conquest_populist
+			scope:transfer_type = flag:independency
+			scope:transfer_type = flag:faction_demand
+		}
+	}
+	effect = {
+		iqta_new_diwan_khilah_effect = yes
+	}
+}
+
+# IQTA MOD: a King or Emperor who joins a Caliphate by changing his faith: the Caliph decides whether to send him robes
+# of honour, as for a rising ruler (iqta_new_diwan_khilah_effect)
+iqta_convert_khilah = {
+	trigger = {
+		exists = faith.religious_head_title
+		NOT = { faith.religious_head_title ?= scope:old_faith.religious_head_title }
+	}
+	effect = {
+		add_character_flag = { flag = iqta_khilah_convert days = 30 } # the Caliph's letter names his conversion
+		iqta_new_diwan_khilah_effect = yes
+	}
+}
+
+# A Muslim father's children by his concubines are his equal heirs, as in Islamic law (a concubine's son was free,
+# legitimate and a full heir; most Abbasid Caliphs were): no vanilla Child of a Concubine trait (on_birth_child, root = the child)
+iqta_concubine_child_birth = {
+	trigger = {
+		has_trait = child_of_concubine
+		father ?= { iqta_concubine_heir_father_trigger = yes }
+	}
+	effect = { iqta_remove_concubine_child_trait_effect = yes }
+}
+
+iqta_game_start_concubine_children = {
+	effect = {
+		every_ruler = {
+			limit = { iqta_concubine_heir_father_trigger = yes }
+			every_child = {
+				limit = { has_trait = child_of_concubine }
+				iqta_remove_concubine_child_trait_effect = yes
+			}
+		}
+	}
+}
+
+# A Muslim who may keep no concubines is spared vanilla's expectation of them (common/modifiers/iqta_harem_modifiers.txt);
+# kept to the shortfall as rank, government, faith and concubines change
+iqta_concubines_not_expected_refresh = {
+	effect = { iqta_concubines_not_expected_refresh_effect = yes }
+}
+
+iqta_game_start_concubines_not_expected = {
+	effect = {
+		every_ruler = {
+			limit = {
+				OR = {
+					iqta_concubines_not_expected_value > 0
+					iqta_concubines_beyond_expected_value > 0
+				}
+			}
+			iqta_concubines_not_expected_refresh_effect = yes
+		}
+	}
+}
+
+# Hereditary Diploma (the Dawla legacy): a ruler of the dynasty who dies holding the Caliph's investiture - his heir, of the
+# dynasty, receives it anew a day after he inherits (iqta_dawla.0001). Root = the late ruler.
+iqta_dawla_hereditary_diploma = {
+	trigger = {
+		iqta_has_caliphal_investiture_trigger = yes
+		dynasty ?= { has_dynasty_perk = iqta_dawla_legacy_3 }
+		exists = primary_heir
+		primary_heir.dynasty ?= dynasty
+	}
+	effect = {
+		primary_heir = {
+			trigger_event = {
+				id = iqta_dawla.0001
+				days = 1
+			}
+		}
+	}
+}
+
+# The heir petition (events/iqta_heir_petition_events.txt): now and then a wife or concubine of an independent Diwan
+# ruler asks him to name her son his heir; the more ambitious the mother, the likelier. Root = the ruler.
+iqta_heir_petition_yearly = {
+	trigger = {
+		iqta_hp_ruler_trigger = yes
+		any_consort = { iqta_hp_mother_trigger = { RULER = root } }
+	}
+	effect = {
+		random = {
+			chance = 15
+			random_consort = {
+				limit = { iqta_hp_mother_trigger = { RULER = root } }
+				weight = {
+					base = 10
+					modifier = {
+						add = 20
+						OR = {
+							has_trait = ambitious
+							has_trait = greedy
+							has_trait = arrogant
+						}
+					}
+					modifier = {
+						factor = 0.3
+						OR = {
+							has_trait = content
+							has_trait = humble
+						}
+					}
+				}
+				save_scope_as = iqta_hp_mother
+				ordered_child = {
+					limit = { iqta_hp_son_trigger = { RULER = root } }
+					order_by = age
+					save_scope_as = iqta_hp_son
+				}
+			}
+			primary_heir = { save_scope_as = iqta_hp_old_heir }
+			trigger_event = iqta_heir_petition.0001
+		}
+	}
+}
+
+# IQTA MOD: a Diwan ruler under a new liege who is not Administrative takes his liege's ways, as vanilla does when an
+# Administrative vassal's liege leaves Administrative (on_liege_government_change)
+iqta_diwan_vassalized = {
+	trigger = {
+		government_has_flag = government_is_iqta
+		is_independent_ruler = no
+		liege = { NOT = { government_has_mechanic = administrative } }
+	}
+	effect = {
+		liege = {
+			save_scope_as = gov_liege
+			primary_title ?= { save_scope_as = gov_liege_title }
+		}
+		trigger_event = {
+			id = ep3_admin_events.0003
+			days = 1
+		}
+	}
+}
+
+# IQTA MOD: one who backs or follows an anti-caliph loses the Caliph's investiture and his lifetime recognition
+iqta_anticaliph_loses_recognition = {
+	trigger = {
+		iqta_follows_anticaliph_trigger = yes
+		OR = {
+			iqta_has_caliphal_investiture_trigger = yes
+			has_variable = iqta_recognised_by_hof
+		}
+	}
+	effect = { iqta_caliphal_investiture_lost_effect = { FOR_LIFE = yes } }
+}

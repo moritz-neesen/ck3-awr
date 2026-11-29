@@ -1,0 +1,43 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_concubine_triggers.txt
+# IQTA MOD: concubines in Islamic faiths: a Diwan ruler whose rite keeps Polygamy, by rank (iqta_concubine_cap_value);
+# none for others, as in vanilla (rites with the Concubines doctrine keep vanilla's own count)
+iqta_concubine_rank_capped_trigger = {
+	faith = { has_doctrine = special_doctrine_is_islamic_faith }
+	rite ?= { NOT = { rite_has_doctrine = doctrine_concubines } }
+}
+
+iqta_allowed_concubines_trigger = {
+	allowed_concubines = yes
+	trigger_if = {
+		limit = { iqta_concubine_rank_capped_trigger = yes }
+		iqta_concubine_cap_value > 0
+	}
+}
+
+iqta_allowed_more_concubines_trigger = {
+	allowed_more_concubines = yes
+	trigger_if = {
+		limit = { iqta_concubine_rank_capped_trigger = yes }
+		number_of_concubines < iqta_concubine_cap_value
+	}
+}
+
+# Character scope: a father whose children by concubines are his equal heirs (any Muslim father, as Islamic law held)
+iqta_concubine_heir_father_trigger = {
+	faith = { has_doctrine = special_doctrine_is_islamic_faith }
+}
+
+# Character scope: the woman; $CHARACTER$ = her would-be master. Under Islamic law a concubine is a woman he owns: bought in
+# the slave markets (var:iqta_bought_concubine) or a non-Muslim captive; a free woman may only be married
+iqta_lawful_concubine_trigger = {
+	trigger_if = {
+		limit = { $CHARACTER$ = { iqta_concubine_rank_capped_trigger = yes } }
+		OR = {
+			has_variable = iqta_bought_concubine
+			AND = {
+				is_imprisoned_by = $CHARACTER$
+				NOT = { religion = religion:islam_religion }
+			}
+		}
+	}
+}

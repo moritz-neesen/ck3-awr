@@ -1,0 +1,883 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/court_positions/types/zzz_iqta_overrides.txt
+# IQTA MOD: vanilla court positions overridden one by one. Each is the current vanilla position; the IQTA MOD lines are
+# the only changes.
+#   - yurtchi_court_position, cherbi_court_position, yeke_jarquchi_court_position (00_mpo_court_positions.txt):
+#     steppe offices (the yurt camp, the Kheshig guard, the Yassa law), not for Desert Nomads
+yurtchi_court_position = { ### MPO # IQTA MOD: copy of vanilla (00_mpo_court_positions.txt)
+	sort_order = {
+		value = 100
+		if = {
+			limit = {
+				has_mpo_dlc_trigger = yes
+				government_has_flag = government_is_nomadic
+			}
+			add = 270
+		}
+	}
+	max_available_positions = 1
+	skill = stewardship
+
+	court_position_asset = {
+		trigger = {
+			NOT = { culture = { has_cultural_pillar = heritage_mongolic } }
+		}
+		animation = steward
+		background = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+		localization_key = yurtchi_court_position_fallback
+	}
+
+	court_position_asset = {
+		animation = steward
+		background = "gfx/interface/illustrations/event_scenes/mpo_tent_interior_mongol.dds"
+	}
+
+	opinion = {
+		value = regular_court_position_opinion
+	}
+
+	# How high the aptitude has to be to reach the 5 different modifier levels
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	# How good is this character in this position? root scope is the holder of the court position
+	aptitude = {
+		value = 1
+		# Skill
+		add = {
+			value = stewardship
+			multiply = 2.5
+			max = 50
+			desc = court_position_skill_stewardship
+		}
+		add = {
+			value = learning
+			max = 50
+			desc = court_position_skill_learning
+		}
+		# Positive
+		if = {
+			limit = {
+				has_trait = administrator
+			}
+			add = {
+				value = 15
+				desc = court_position_administrator_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = overseer
+			}
+			add = {
+				value = 15
+				desc = court_position_overseer_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = diligent
+			}
+			add = {
+				value = 15
+				desc = court_position_diligent_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = greedy
+			}
+			add = {
+				value = 15
+				desc = court_position_diligent_trait
+			}
+		}
+		# Negative
+		if = {
+			limit = {
+				has_trait = lazy
+			}
+			add = {
+				value = -15
+				desc = court_position_lazy_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = generous
+			}
+			add = {
+				value = -15
+				desc = court_position_generous_trait
+			}
+		}
+
+		add = court_position_aptitude_low_penalty_value
+		add = general_aptitude_bonus
+	}
+
+	is_shown = {
+		government_has_flag = government_is_nomadic
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD: a steppe office, not for Desert Nomads
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	valid_position = {
+		highest_held_title_tier >= tier_county
+		government_has_flag = government_is_nomadic
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			is_courtier_of = scope:liege
+			government_has_flag = government_is_nomadic
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			liege = scope:liege # To ensure invalidation if they leave court
+			yurtchi_validity_trigger = { EMPLOYER = scope:liege }
+		}
+	}
+
+	revoke_cost = { # root is the liege, no other scopes are passed here!
+		prestige = {
+			value = major_court_position_prestige_revoke_cost
+			if = {
+				limit = { free_court_position_revoke_trigger = { POS = yurtchi } }
+				multiply = 0
+			}
+		}
+	}
+
+	salary = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = yurtchi_total_salary_value
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = yurtchi_total_salary_value
+			}
+		}
+		prestige = {
+			value = yurtchi_prestige_salary_value
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = yurtchi_total_salary_value
+		}
+		prestige = {
+			value = yurtchi_prestige_salary_value
+		}
+		round = no
+	}
+
+	# These modifiers are employed based on what level the aptitude reaches (levels are defined as breakpoints)
+	scaling_employer_modifiers = {
+		terrible = {
+			domicile_build_gold_cost = -0.02
+			domicile_build_speed = -0.02
+			men_at_arms_maintenance = -0.01
+		}
+		poor = {
+			domicile_build_gold_cost = -0.05
+			domicile_build_speed = -0.05
+			men_at_arms_maintenance = -0.02
+		}
+		average = {
+			domicile_build_gold_cost = -0.08
+			domicile_build_speed = -0.08
+			men_at_arms_maintenance = -0.04
+		}
+		good = {
+			domicile_build_gold_cost = -0.14
+			domicile_build_speed = -0.14
+			men_at_arms_maintenance = -0.07
+		}
+		excellent = {
+			domicile_build_gold_cost = -0.2
+			domicile_build_speed = -0.2
+			men_at_arms_maintenance = -0.1
+		}
+	}
+
+	modifier = {
+		domicile_build_gold_cost = -0.1
+		domicile_build_speed = -0.1
+		monthly_stewardship_lifestyle_xp_gain_mult = 0.1
+	}
+
+	on_court_position_received = {
+		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = yurtchi_court_position }
+	}
+	on_court_position_revoked = {
+		basic_revoked_court_position_effect = yes
+	}
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+	}
+
+	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
+	ai_position_score = {
+		value = 100
+		add = court_position_debt_considerations_value
+	}
+	ai_candidate_score = {
+		value = 100
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+		add = adjust_court_position_score_for_unity
+
+		if = { # To stop petitioned positions immediately being fired by the AI
+			limit = {
+				court_position_petition_ai_weight_trigger = { ROLE = yurtchi }
+			}
+			add = 1000
+		}
+	}
+}
+
+cherbi_court_position = { ### MPO # IQTA MOD: copy of vanilla (00_mpo_court_positions.txt)
+	sort_order = {
+		value = 100
+		if = {
+			limit = {
+				has_mpo_dlc_trigger = yes
+				government_has_flag = government_is_nomadic
+			}
+			add = 100
+		}
+	}
+	max_available_positions = 1
+	skill = prowess
+
+	court_position_asset = {
+		trigger = {
+			NOT = { culture = { has_cultural_pillar = heritage_mongolic } }
+		}
+		animation = personality_bold
+		background = "gfx/interface/illustrations/event_scenes/mpo_hunt_steppe.dds"
+		localization_key = cherbi_court_position_fallback
+	}
+
+	court_position_asset = {
+		animation = personality_bold
+		background = "gfx/interface/illustrations/event_scenes/mpo_hunt_steppe.dds"
+	}
+
+	opinion = {
+		value = regular_court_position_opinion
+	}
+
+	# How high the aptitude has to be to reach the 5 different modifier levels
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	# How good is this character in this position? root scope is the holder of the court position
+	aptitude = {
+		value = 1
+		# Skill
+		add = {
+			value = prowess
+			multiply = 2.5
+			max = 50
+			desc = court_position_skill_prowess
+		}
+		add = {
+			value = martial
+			multiply = 0.5
+			max = 50
+			desc = court_position_skill_martial
+		}
+		add = {
+			value = intrigue
+			multiply = 0.5
+			max = 50
+			desc = court_position_skill_intrigue
+		}
+		# Positive
+		if = {
+			limit = {
+				has_perk = praetorian_guard_perk
+			}
+			add = {
+				value = 15
+				desc = court_position_bodyguard_modifier
+			}
+		}
+		if = {
+			limit = {
+				liege ?= { has_perk = praetorian_guard_perk }
+			}
+			add = {
+				value = 15
+				desc = court_position_bodyguard_liege_modifier
+			}
+		}
+		if = {
+			limit = {
+				has_trait = gallant
+			}
+			add = {
+				value = 15
+				desc = court_position_gallant_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = lifestyle_blademaster
+				has_trait_xp = {
+					trait = lifestyle_blademaster
+					value >= 100
+				}
+			}
+			add = {
+				value = 15
+				desc = court_position_blademaster_3_trait
+			}
+		}
+		else_if = {
+			limit = {
+				has_trait = lifestyle_blademaster
+				has_trait_xp = {
+					trait = lifestyle_blademaster
+					value >= 50
+				}
+			}
+			add = {
+				value = 10
+				desc = court_position_blademaster_2_trait
+			}
+		}
+		else_if = {
+			limit = {
+				has_trait = lifestyle_blademaster
+			}
+			add = {
+				value = 5
+				desc = court_position_blademaster_1_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = loyal
+			}
+			add = {
+				value = 15
+				desc = court_position_loyal_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = diligent
+			}
+			add = {
+				value = 15
+				desc = court_position_diligent_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = brave
+			}
+			add = {
+				value = 15
+				desc = court_position_brave_trait
+			}
+		}
+
+		# Negative
+		if = {
+			limit = {
+				has_trait = disloyal
+			}
+			add = {
+				value = -15
+				desc = court_position_disloyal_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = lazy
+			}
+			add = {
+				value = -15
+				desc = court_position_lazy_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = craven
+			}
+			add = {
+				value = -15
+				desc = court_position_craven_trait
+			}
+		}
+
+		add = court_position_aptitude_low_penalty_value
+		add = general_aptitude_bonus
+	}
+
+	is_shown = {
+		government_has_flag = government_is_nomadic
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD: a steppe office, not for Desert Nomads
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	valid_position = {
+		highest_held_title_tier >= tier_county
+		government_has_flag = government_is_nomadic
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			is_courtier_of = scope:liege
+			government_has_flag = government_is_nomadic
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			liege = scope:liege # To ensure invalidation if they leave court
+			cherbi_validity_trigger = { EMPLOYER = scope:liege }
+		}
+	}
+
+	revoke_cost = { # root is the liege, no other scopes are passed here!
+		prestige = {
+			value = major_court_position_prestige_revoke_cost
+			if = {
+				limit = { free_court_position_revoke_trigger = { POS = cherbi } }
+				multiply = 0
+			}
+		}
+	}
+
+	salary = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = cherbi_total_salary_value
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = cherbi_total_salary_value
+			}
+		}
+		prestige = {
+			value = cherbi_prestige_salary_value
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = cherbi_total_salary_value
+		}
+		prestige = {
+			value = cherbi_prestige_salary_value
+		}
+		round = no
+	}
+
+	is_powerful_agent = yes
+
+	# These modifiers are employed based on what level the aptitude reaches (levels are defined as breakpoints)
+	scaling_employer_modifiers = {
+		terrible = {
+			archer_cavalry_toughness_add = 1
+		}
+		poor = {
+			knight_limit = 1
+			archer_cavalry_toughness_add = 1
+		}
+		average = {
+			knight_limit = 2
+			archer_cavalry_toughness_add = 2
+		}
+		good = {
+			knight_limit = 2
+			archer_cavalry_toughness_add = 2
+		}
+		excellent = {
+			knight_limit = 3
+			archer_cavalry_toughness_add = 3
+		}
+	}
+
+	custom_scaling_employer_modifier_description = {
+		terrible = cherbi_custom_modifier_terrible
+		poor = cherbi_custom_modifier_poor
+		average = cherbi_custom_modifier_average
+		good = cherbi_custom_modifier_good
+		excellent = cherbi_custom_modifier_excellent
+		range = cherbi_custom_modifier_range
+	}
+
+	modifier = {
+		monthly_prestige = 1
+		dread_baseline_add = 15
+		enemy_hostile_scheme_success_chance_max_add = -15
+	}
+
+	on_court_position_received = {
+		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = cherbi_court_position }
+	}
+	on_court_position_revoked = {
+		basic_revoked_court_position_effect = yes
+	}
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+	}
+
+	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
+	ai_position_score = {
+		value = 100
+		add = court_position_debt_considerations_value
+	}
+	ai_candidate_score = {
+		value = 100
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+		add = adjust_court_position_score_for_unity
+
+		if = { # To stop petitioned positions immediately being fired by the AI
+			limit = {
+				court_position_petition_ai_weight_trigger = { ROLE = cherbi }
+			}
+			add = 1000
+		}
+	}
+}
+
+yeke_jarquchi_court_position = { ### MPO # IQTA MOD: copy of vanilla (00_mpo_court_positions.txt)
+	sort_order = {
+		value = 100
+		if = {
+			limit = {
+				has_mpo_dlc_trigger = yes
+				government_has_flag = government_is_nomadic
+			}
+			add = 300
+		}
+	}
+	max_available_positions = 1
+	skill = diplomacy
+
+	court_position_asset = {
+		trigger = {
+			culture = { has_cultural_pillar = heritage_mongolic }
+		}
+		animation = debating
+		background = "gfx/interface/illustrations/event_scenes/mpo_hunt_steppe.dds"
+		localization_key = yeke_jarquchi_court_position
+	}
+
+	court_position_asset = {
+		trigger = {
+			culture = { has_cultural_pillar = heritage_turkic }
+		}
+		animation = debating
+		background = "gfx/interface/illustrations/event_scenes/mpo_hunt_steppe.dds"
+		localization_key = yeke_jarquchi_court_position_turkic
+	}
+
+	court_position_asset = {
+		animation = debating
+		background = "gfx/interface/illustrations/event_scenes/mpo_hunt_steppe.dds"
+		localization_key = yeke_jarquchi_court_position_fallback
+	}
+
+	opinion = {
+		value = regular_court_position_opinion
+	}
+
+	# How high the aptitude has to be to reach the 5 different modifier levels
+	aptitude_level_breakpoints = { 20 40 60 80 }
+
+	# How good is this character in this position? root scope is the holder of the court position
+	aptitude = {
+		value = 1
+		# Skill
+		add = {
+			value = diplomacy
+			multiply = 2.5
+			max = 50
+			desc = court_position_skill_diplomacy
+		}
+		add = {
+			value = learning
+			max = 50
+			desc = court_position_skill_learning
+		}
+
+		# Positive
+		if = {
+			limit = {
+				has_trait = administrator
+			}
+			add = {
+				value = 15
+				desc = court_position_administrator_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = overseer
+			}
+			add = {
+				value = 15
+				desc = court_position_overseer_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = stubborn
+			}
+			add = {
+				value = 15
+				desc = court_position_stubborn_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = just
+			}
+			add = {
+				value = 15
+				desc = court_position_just_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = honest
+			}
+			add = {
+				value = 15
+				desc = court_position_honest_trait
+			}
+		}
+
+		# Negative
+		if = {
+			limit = {
+				has_trait = fickle
+			}
+			add = {
+				value = -15
+				desc = court_position_fickle_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = callous
+			}
+			add = {
+				value = -15
+				desc = court_position_callous_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = sadistic
+			}
+			add = {
+				value = -15
+				desc = court_position_sadistic_trait
+			}
+		}
+		if = {
+			limit = {
+				has_trait = deceitful
+			}
+			add = {
+				value = -15
+				desc = court_position_deceitful_trait
+			}
+		}
+
+		add = court_position_aptitude_low_penalty_value
+		add = general_aptitude_bonus_exclude_other_court_position
+	}
+
+	is_shown = {
+		government_has_flag = government_is_nomadic
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD: a steppe office, not for Desert Nomads
+	}
+
+	# Is this an available position for this court? (root is court owner)
+	valid_position = {
+		highest_held_title_tier >= tier_county
+		government_has_flag = government_is_nomadic
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD
+	}
+
+	is_shown_character = {
+		scope:employee = {
+			is_courtier_of = scope:liege
+			government_has_flag = government_is_nomadic
+			court_position_employee_shown_trigger = yes
+		}
+	}
+
+	valid_character = {
+		scope:employee = {
+			liege = scope:liege # To ensure invalidation if they leave court
+			yeke_jarquchi_validity_trigger = { EMPLOYER = scope:liege }
+		}
+	}
+
+	revoke_cost = { # root is the liege, no other scopes are passed here!
+		prestige = {
+			value = major_court_position_prestige_revoke_cost
+			if = {
+				limit = { free_court_position_revoke_trigger = { POS = yeke_jarquchi } }
+				multiply = 0
+			}
+		}
+	}
+
+	salary = {
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = no
+					}
+				}
+				add = yeke_jarquchi_total_salary_value
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					scope:liege = {
+						has_treasury = yes
+					}
+				}
+				add = yeke_jarquchi_total_salary_value
+			}
+		}
+		prestige = {
+			value = yeke_jarquchi_prestige_salary_value
+		}
+		round = no
+	}
+
+	received_salary = {
+		gold = {
+			value = yeke_jarquchi_total_salary_value
+		}
+		prestige = {
+			value = yeke_jarquchi_prestige_salary_value
+		}
+		round = no
+	}
+
+	# These modifiers are employed based on what level the aptitude reaches (levels are defined as breakpoints)
+	scaling_employer_modifiers = {
+		terrible = {
+			monthly_control_change_when_below_baseline_add = 0.1
+			monthly_legitimacy_add = 0.1
+		}
+		poor = {
+			monthly_control_change_when_below_baseline_add = 0.2
+			monthly_legitimacy_add = 0.2
+		}
+		average = {
+			monthly_control_change_when_below_baseline_add = 0.3
+			monthly_legitimacy_add = 0.3
+		}
+		good = {
+			monthly_control_change_when_below_baseline_add = 0.4
+			monthly_legitimacy_add = 0.5
+		}
+		excellent = {
+			monthly_control_change_when_below_baseline_add = 0.5
+			monthly_legitimacy_add = 0.7
+		}
+	}
+
+	modifier = {
+		monthly_control_change_when_below_baseline_mult = 0.2
+		monthly_diplomacy_lifestyle_xp_gain_mult = 0.1
+	}
+
+	custom_scaling_employer_modifier_description = {
+		terrible = yeke_jarquchi_custom_modifier_terrible
+		poor = yeke_jarquchi_custom_modifier_poor
+		average = yeke_jarquchi_custom_modifier_average
+		good = yeke_jarquchi_custom_modifier_good
+		excellent = yeke_jarquchi_custom_modifier_excellent
+		range = yeke_jarquchi_custom_modifier_range
+	}
+
+	on_court_position_received = {
+		basic_gained_court_position_effect = yes
+		pam_celestial_hierarchy_hire_fulfillment_effect = { COURT_POSITION = yeke_jarquchi_court_position }
+	}
+	on_court_position_revoked = {
+		basic_revoked_court_position_effect = yes
+	}
+	on_court_position_invalidated = {
+		basic_invalidated_court_position_effect = yes
+	}
+
+	# Scripted value to determine whether an AI will hire/fire a position or not. Hires over 0, fires under -50. Look in _court_positions.info for more extensive documentation!
+	ai_position_score = {
+		value = 100
+		add = court_position_debt_considerations_value
+	}
+	ai_candidate_score = {
+		value = 100
+		add = scope:base_value
+		add = court_position_candidate_score_base_value
+		add = court_position_candidate_aptitude_value
+		add = adjust_court_position_score_for_unity
+
+		if = { # To stop petitioned positions immediately being fired by the AI
+			limit = {
+				court_position_petition_ai_weight_trigger = { ROLE = yeke_jarquchi }
+			}
+			add = 1000
+		}
+	}
+}

@@ -1,0 +1,158 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/iqta_concubine_market_effects.txt
+# IQTA MOD: Buy Concubines (events/iqta_concubine_market_events.txt). Root = the buyer.
+
+# A woman of the market: scope:iqta_cm_county, $QUALITY$ = excellent, great or good: a beauty schooled in the arts of
+# the court (Intrigue or Diplomacy), sometimes a poet. Saved as scope:iqta_cm_new and added to list iqta_cm_$QUALITY$.
+iqta_cm_create_effect = {
+	iqta_cm_create_$QUALITY$_effect = yes
+	scope:iqta_cm_new = {
+		set_variable = iqta_bought_concubine # his by purchase (iqta_lawful_concubine_trigger)
+		add_to_list = iqta_cm_$QUALITY$
+		if = { # IQTA MOD: schooled in his court's language
+			limit = { NOT = { knows_language_of_culture = root.culture } }
+			learn_language_of_culture = root.culture
+		}
+	}
+}
+
+iqta_cm_create_excellent_effect = {
+	create_character = {
+		location = scope:iqta_cm_county.title_province
+		culture = scope:iqta_cm_county.culture
+		faith = scope:iqta_cm_county.faith # IQTA MOD: of her own land's faith, not converted
+		gender_female_chance = 100
+		dynasty = none
+		age = { 16 22 }
+		random_traits = no
+		trait = beauty_good_3
+		intrigue = { 13 18 }
+		diplomacy = { 13 18 }
+		random_traits_list = {
+			count = 1
+			education_intrigue_4 = {}
+			education_diplomacy_4 = {}
+		}
+		random_traits_list = {
+			count = 3
+			ambitious = {}
+			deceitful = {}
+			gregarious = {}
+			lustful = {}
+			calm = {}
+			patient = {}
+			compassionate = {}
+			fickle = {}
+			vengeful = {}
+		}
+		save_scope_as = iqta_cm_new
+	}
+	scope:iqta_cm_new = {
+		random = {
+			chance = 50
+			add_trait = lifestyle_poet
+		}
+	}
+}
+
+iqta_cm_create_great_effect = {
+	create_character = {
+		location = scope:iqta_cm_county.title_province
+		culture = scope:iqta_cm_county.culture
+		faith = scope:iqta_cm_county.faith # IQTA MOD: of her own land's faith, not converted
+		gender_female_chance = 100
+		dynasty = none
+		age = { 16 22 }
+		random_traits = no
+		trait = beauty_good_2
+		intrigue = { 9 14 }
+		diplomacy = { 9 14 }
+		random_traits_list = {
+			count = 1
+			education_intrigue_3 = {}
+			education_diplomacy_3 = {}
+		}
+		random_traits_list = {
+			count = 3
+			ambitious = {}
+			deceitful = {}
+			gregarious = {}
+			lustful = {}
+			calm = {}
+			patient = {}
+			compassionate = {}
+			fickle = {}
+			vengeful = {}
+		}
+		save_scope_as = iqta_cm_new
+	}
+	scope:iqta_cm_new = {
+		random = {
+			chance = 25
+			add_trait = lifestyle_poet
+		}
+	}
+}
+
+iqta_cm_create_good_effect = {
+	create_character = {
+		location = scope:iqta_cm_county.title_province
+		culture = scope:iqta_cm_county.culture
+		faith = scope:iqta_cm_county.faith # IQTA MOD: of her own land's faith, not converted
+		gender_female_chance = 100
+		dynasty = none
+		age = { 16 22 }
+		random_traits = no
+		trait = beauty_good_1
+		intrigue = { 6 10 }
+		diplomacy = { 6 10 }
+		random_traits_list = {
+			count = 1
+			education_intrigue_2 = {}
+			education_diplomacy_2 = {}
+		}
+		random_traits_list = {
+			count = 3
+			ambitious = {}
+			deceitful = {}
+			gregarious = {}
+			lustful = {}
+			calm = {}
+			patient = {}
+			compassionate = {}
+			fickle = {}
+			vengeful = {}
+		}
+		save_scope_as = iqta_cm_new
+	}
+	scope:iqta_cm_new = {
+		random = {
+			chance = 10
+			add_trait = lifestyle_poet
+		}
+	}
+}
+
+# The chosen women: to court, and into the harem while it has room
+iqta_cm_buy_effect = {
+	every_in_list = {
+		list = iqta_cm_$QUALITY$
+		root = { add_courtier = prev }
+	}
+	custom_tooltip = iqta_cm_harem_tt
+	hidden_effect = {
+		every_in_list = {
+			list = iqta_cm_$QUALITY$
+			if = {
+				limit = { root = { iqta_allowed_more_concubines_trigger = yes } }
+				root = { make_concubine = prev }
+			}
+		}
+	}
+}
+
+iqta_cm_dismiss_effect = {
+	every_in_list = {
+		list = iqta_cm_$QUALITY$
+		silent_disappearance_effect = yes
+	}
+}

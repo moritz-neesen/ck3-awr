@@ -1,0 +1,10 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/script_values/iqta_concubine_gui_values.txt
+# IQTA MOD: the family tab (gui/window_character.gui) shows concubines only if above 0: the Diwan rank cap in Islamic
+# faiths (none for others, nor below king), 1 (vanilla's own count decides) elsewhere
+iqta_concubine_gui_value = {
+	value = 1
+	if = {
+		limit = { iqta_concubine_rank_capped_trigger = yes }
+		value = iqta_concubine_cap_value
+	}
+}

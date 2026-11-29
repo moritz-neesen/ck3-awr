@@ -1,0 +1,144 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_tax_triggers.txt
+# IQTA MOD: who may sit in which Diwan tax jurisdiction (clan_tax_slot decrees).
+# Character scope = the vassal (taxpayer). Liege is expected as scope:liege when in obligation is_vassal_valid.
+
+iqta_tax_is_clan_house_vassal_trigger = {
+	has_government = clan_government
+}
+
+iqta_tax_is_nomadic_clan_vassal_trigger = {
+	government_has_flag = government_is_iqta_desert
+}
+
+# Diwan governor (landed iqta subject, not the independent top liege)
+iqta_tax_is_diwan_governor_trigger = {
+	government_has_flag = government_is_iqta
+	is_independent_ruler = no
+	is_landed = yes
+}
+
+iqta_tax_gov_balanced_trigger = {
+	iqta_tax_is_diwan_governor_trigger = yes
+	vassal_contract_has_flag = admin_theme_balanced
+}
+
+iqta_tax_gov_metropolitan_trigger = {
+	iqta_tax_is_diwan_governor_trigger = yes
+	vassal_contract_has_flag = admin_theme_civilian
+}
+
+iqta_tax_gov_military_trigger = {
+	iqta_tax_is_diwan_governor_trigger = yes
+	vassal_contract_has_flag = admin_theme_military
+}
+
+iqta_tax_gov_frontier_trigger = {
+	iqta_tax_is_diwan_governor_trigger = yes
+	vassal_contract_has_flag = admin_theme_frontier
+}
+
+iqta_tax_gov_naval_trigger = {
+	iqta_tax_is_diwan_governor_trigger = yes
+	vassal_contract_has_flag = admin_theme_naval
+}
+
+iqta_tax_gov_princely_trigger = {
+	iqta_tax_is_diwan_governor_trigger = yes
+	vassal_contract_has_flag = admin_theme_imperial
+}
+
+# --- Per decree: may this character be a taxpayer under a Diwan liege? ---
+# Only Diwan governors (by administration) are restricted.
+# Everyone else (Clan houses, feudal, temple, city, tribal...) follows the vanilla rules alone.
+# Jizya: never for governors. (Nomadic Clans pay through the vanilla nomad contract, never a jurisdiction.)
+
+iqta_tax_valid_for_default_trigger = {
+	trigger_if = {
+		limit = { iqta_tax_is_diwan_governor_trigger = yes }
+		OR = {
+			iqta_tax_gov_balanced_trigger = yes
+			iqta_tax_gov_metropolitan_trigger = yes
+			iqta_tax_gov_military_trigger = yes
+			iqta_tax_gov_frontier_trigger = yes
+			iqta_tax_gov_naval_trigger = yes
+			iqta_tax_gov_princely_trigger = yes
+		}
+	}
+}
+
+iqta_tax_valid_for_strict_trigger = {
+	trigger_if = {
+		limit = { iqta_tax_is_diwan_governor_trigger = yes }
+		OR = {
+			iqta_tax_gov_balanced_trigger = yes
+			iqta_tax_gov_metropolitan_trigger = yes
+			iqta_tax_gov_princely_trigger = yes
+		}
+	}
+}
+
+iqta_tax_valid_for_jizya_trigger = {
+	trigger_if = {
+		limit = { iqta_tax_is_diwan_governor_trigger = yes }
+		always = no
+	}
+}
+
+iqta_tax_valid_for_iqta_trigger = {
+	trigger_if = {
+		limit = { iqta_tax_is_diwan_governor_trigger = yes }
+		OR = {
+			iqta_tax_gov_balanced_trigger = yes
+			iqta_tax_gov_military_trigger = yes
+			iqta_tax_gov_frontier_trigger = yes
+			iqta_tax_gov_princely_trigger = yes
+		}
+	}
+}
+
+iqta_tax_valid_for_ghazi_trigger = {
+	trigger_if = {
+		limit = { iqta_tax_is_diwan_governor_trigger = yes }
+		OR = {
+			iqta_tax_gov_balanced_trigger = yes
+			iqta_tax_gov_military_trigger = yes
+			iqta_tax_gov_frontier_trigger = yes
+		}
+	}
+}
+
+iqta_tax_valid_for_deqhan_trigger = {
+	trigger_if = {
+		limit = { iqta_tax_is_diwan_governor_trigger = yes }
+		OR = {
+			iqta_tax_gov_balanced_trigger = yes
+			iqta_tax_gov_metropolitan_trigger = yes
+			iqta_tax_gov_princely_trigger = yes
+		}
+	}
+}
+
+iqta_tax_valid_for_maguh_trigger = {
+	trigger_if = {
+		limit = { iqta_tax_is_diwan_governor_trigger = yes }
+		OR = {
+			iqta_tax_gov_balanced_trigger = yes
+			iqta_tax_gov_metropolitan_trigger = yes
+			iqta_tax_gov_naval_trigger = yes
+			iqta_tax_gov_princely_trigger = yes
+		}
+	}
+}
+
+iqta_tax_valid_for_muqata_trigger = {
+	trigger_if = {
+		limit = { iqta_tax_is_diwan_governor_trigger = yes }
+		OR = {
+			iqta_tax_gov_balanced_trigger = yes
+			iqta_tax_gov_metropolitan_trigger = yes
+			iqta_tax_gov_naval_trigger = yes
+			iqta_tax_gov_princely_trigger = yes
+		}
+	}
+}
+

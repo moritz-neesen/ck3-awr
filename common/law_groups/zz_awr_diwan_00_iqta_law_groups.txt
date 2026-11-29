@@ -1,0 +1,52 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/law_groups/00_iqta_law_groups.txt
+# IQTA MOD: named 00_ so the Diwan Authority group is defined before vanilla crowned_laws (00_realm_law_groups.txt)
+# and the laws screen lists it first, as vanilla lists Administrative Authority before Crown Authority.
+# Diwan Authority - Iqta's own authority laws, a variant of Administrative Authority after Japan's Ritsuryo bureaucracy.
+diwan_authority = {
+	required_government_flag = { government_uses_diwan_authority }
+	default = diwan_authority_1
+	cumulative = yes
+	flag = realm_law
+	flag = iqta_auto_authority # IQTA MOD: shown as information, not buttons (gui/window_my_realm.gui)
+}
+
+# The Byzantine provincial laws (governors' wars and border schemes), for Iqta
+iqta_province_war_law = {
+	required_government_flag = { government_uses_diwan_authority }
+	default = iqta_province_war_law_0
+	cumulative = yes
+	flag = admin_law
+}
+
+iqta_province_border_law = {
+	required_government_flag = { government_uses_diwan_authority }
+	default = iqta_province_border_law_0
+	cumulative = no
+	flag = admin_law
+}
+
+# What each Diwan Authority level does, held as hidden laws (no realm_law flag: not listed on the laws screen) so that,
+# as with vanilla law effects, it is no character modifier on the ruler. Set by iqta_diwan_authority_modifiers_refresh_effect;
+# shown in the Diwan Authority tooltips through the display copies in common/modifiers/iqta_modifiers.txt.
+# Every Diwan ruler, top liege and governor alike, at his realm's level: the opinions and vassal contributions.
+iqta_diwan_rulers_law = {
+	required_government_flag = { government_uses_diwan_authority }
+	default = iqta_diwan_rulers_0
+	cumulative = no
+}
+
+# The top liege alone (as vanilla budget laws, is_independent_ruler): what his level lifts of the Administrative burden.
+iqta_diwan_military_law = {
+	required_government_flag = { government_uses_diwan_authority }
+	default = iqta_diwan_military_3
+	cumulative = no
+}
+
+# IQTA MOD: the Dhimma - whether a Diwan realm keeps the covenant with its non-Muslim subjects (common/laws/iqta_dhimma_laws.txt).
+# Encouraged Conversion is the default; faiths that take the jizya start with Protected Dhimma (iqta_dhimma_default_law_effect)
+iqta_dhimma_law = {
+	required_government_flag = { government_uses_diwan_authority }
+	default = iqta_encouraged_conversion
+	cumulative = no
+	flag = church_policy # listed with Succession, Gender and Border Wars laws, changed through the law change window
+}

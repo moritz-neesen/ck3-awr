@@ -1,0 +1,184 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/factions/iqta_factions.txt
+# IQTA MOD: the Mamluk Military Coup, after the vanilla Liberty Faction (common/factions/00_factions.txt).
+# Led by a Mamluk Amir (iqta_mamluk track at 100), joined by landed Mamluks of the same liege. Its demand
+# (events/iqta_mamluk_events.txt, iqta_mamluk.0001): the liege buys them off - a strong hook for the leader, a hook for
+# every member and a 10-year truce - or refuses, and the coup goes to war (iqta_mamluk_coup_war): if it wins, the lead
+# Amir takes the liege's realm. Any liege, any government; Diwan Authority plays no part.
+
+iqta_mamluk_coup_faction = {
+	casus_belli = iqta_mamluk_coup_war
+
+	desc = iqta_mamluk_coup_faction_desc
+	short_effect_desc = iqta_mamluk_coup_faction_short_effect_desc
+
+	sort_order = 5
+
+	discontent_progress = {
+		base = 0
+		common_discontent_progress_modifier = yes
+	}
+
+	power_threshold = {
+		base = 80
+
+		modifier = {
+			add = 20
+			faction_target = {
+				has_perk = hard_rule_perk
+			}
+			desc = "FACTION_POWER_HARD_RULE"
+		}
+
+		dynamic_power_threshold_scripted_modifier = {
+			FACTION_TYPE1 = claimant_faction
+			FACTION_TYPE2 = independence_faction
+			FACTION_TYPE3 = liberty_faction
+		}
+	}
+
+	demand = {
+		save_scope_as = faction
+		faction_leader = { save_scope_as = faction_leader }
+		faction_target = { save_scope_as = faction_target }
+
+		# The human members hear that the demand goes out
+		every_faction_member = {
+			limit = {
+				is_ai = no
+				this != scope:faction.faction_leader
+			}
+			trigger_event = iqta_mamluk.0005
+		}
+
+		# The demand arrives in 5 days
+		faction_target = {
+			trigger_event = {
+				id = iqta_mamluk.0001
+				days = 5
+			}
+		}
+	}
+
+	ai_demand_chance = {
+		base = 0
+		# As the Liberty Faction: from 30% at the threshold, rising with power, much faster once stronger than the liege
+		compare_modifier = {
+			value = faction_power
+			multiplier = 0.375
+		}
+		compare_modifier = {
+			trigger = { faction_power > 110 }
+			value = faction_power
+			multiplier = 0.75
+		}
+		# Soldiers strike when the liege is busy elsewhere
+		modifier = {
+			add = 25
+			faction_target = {
+				any_war_enemy = {
+					NOT = { target_is_liege_or_above = root.faction_target }
+				}
+			}
+		}
+	}
+
+	is_character_valid = {
+		common_character_validity_trigger = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+		has_trait = iqta_mamluk
+		has_valid_faction_members_trigger = yes
+	}
+
+	can_character_create_ui = {
+		base_faction_trigger = { FACTION_TYPE = iqta_mamluk_coup_faction }
+		common_can_character_create_trigger = {
+			FACTION_TARGET = scope:target
+		}
+		iqta_mamluk_amir_trigger = yes
+		trigger_if = {
+			limit = {
+				scope:target = { government_has_mechanic = administrative }
+			}
+			is_vassal_of = scope:target.top_liege
+		}
+	}
+
+	can_character_create = {
+		common_can_character_create_trigger = {
+			FACTION_TARGET = scope:target
+		}
+		iqta_mamluk_amir_trigger = yes
+		trigger_if = {
+			limit = {
+				scope:target = { government_has_mechanic = administrative }
+			}
+			is_vassal_of = scope:target.top_liege
+		}
+	}
+
+	can_character_join = {
+		common_can_character_join_trigger = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+		custom_tooltip = {
+			text = iqta_mamluk_coup_only_mamluks_tt
+			has_trait = iqta_mamluk
+		}
+		trigger_if = {
+			limit = {
+				scope:faction.faction_target = { government_has_mechanic = administrative }
+			}
+			is_vassal_of = scope:faction.faction_target
+		}
+	}
+
+	can_character_become_leader = {
+		can_become_leader_of_faction_trigger = yes
+		iqta_mamluk_amir_trigger = yes
+	}
+
+	ai_create_score = {
+		base = 0
+
+		common_create_faction_blockers = {
+			FACTION_TARGET = scope:target
+			FLAG = iqta_recent_mamluk_coup
+		}
+
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = 0
+			THRESHOLD = 80
+		}
+
+		iqta_mamluk_coup_faction_modifiers = {
+			FACTION_TARGET = scope:target
+		}
+	}
+
+	ai_join_score = {
+		base = 0
+
+		common_join_faction_blockers = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+
+		common_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+			OPINION_MULTIPLIER = -1
+			MAX_OPINION = 0
+			POWER = scope:faction.faction_power
+			THRESHOLD = scope:faction.faction_power_threshold
+		}
+
+		iqta_mamluk_coup_faction_modifiers = {
+			FACTION_TARGET = scope:faction.faction_target
+		}
+	}
+
+	county_allow_join = no
+	county_allow_create = no
+}

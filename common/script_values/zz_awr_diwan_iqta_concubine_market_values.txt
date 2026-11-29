@@ -1,0 +1,63 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/script_values/iqta_concubine_market_values.txt
+# IQTA MOD: Buy Concubines (common/decisions/iqta_buy_concubines_decision.txt)
+# The AI keeps as many concubines as vanilla expects of its rank (DESIRED_CONCUBINES_PER_TIER = { 0 0 0 1 2 3 3 }), within
+# the Diwan cap
+# His desire for a greater harem: traits and wealth
+iqta_cm_ai_desire_value = {
+	value = 0
+	if = { limit = { has_trait = lustful } add = 2 }
+	if = { limit = { has_trait = gregarious } add = 1 }
+	if = { limit = { has_trait = arrogant } add = 1 }
+	if = { limit = { has_trait = ambitious } add = 1 }
+	if = { limit = { has_trait = chaste } add = -2 }
+	if = { limit = { has_trait = temperate } add = -1 }
+	if = { limit = { has_trait = shy } add = -1 }
+	if = { limit = { has_trait = humble } add = -1 }
+	if = { limit = { has_trait = greedy } add = -1 }
+	if = {
+		limit = { gold >= massive_gold_value }
+		add = 2
+	}
+	else_if = {
+		limit = { gold >= major_gold_value }
+		add = 1
+	}
+	min = 0
+}
+
+# How many he wants: vanilla's expected number (DESIRED_CONCUBINES_PER_TIER = { 0 0 0 1 2 3 3 }) plus his desire times
+# his rank (king 1, emperor 2, hegemon 3), within the Diwan cap
+iqta_cm_ai_desired_value = {
+	value = 0
+	if = {
+		limit = { highest_held_title_tier >= tier_hegemony }
+		value = iqta_cm_ai_desire_value
+		multiply = 3
+		add = 3
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		value = iqta_cm_ai_desire_value
+		multiply = 2
+		add = 3
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		value = iqta_cm_ai_desire_value
+		add = 2
+	}
+	max = iqta_concubine_cap_value
+}
+
+# How far short of it he is
+iqta_cm_ai_shortfall_value = {
+	value = iqta_cm_ai_desired_value
+	subtract = number_of_concubines
+}
+
+# Beyond what his rank expects: 20 for each one short of his wish (the decision's ai_will_do)
+iqta_cm_ai_wish_weight_value = {
+	value = iqta_cm_ai_shortfall_value
+	multiply = 20
+	min = 0
+}

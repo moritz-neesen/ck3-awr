@@ -1,0 +1,199 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_heir_petition_events.txt
+# IQTA MOD: the heir petition. A wife or concubine of an independent Diwan ruler asks him to name her son his heir.
+# Fired yearly (common/on_action/iqta_on_actions.txt, iqta_heir_petition_yearly). Root = the ruler.
+namespace = iqta_heir_petition
+
+iqta_heir_petition.0001 = {
+	type = character_event
+	title = iqta_heir_petition.0001.t
+	desc = {
+		desc = iqta_heir_petition.0001.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_relation_soulmate = scope:iqta_hp_mother }
+				desc = iqta_heir_petition.0001.desc.soulmate
+			}
+			triggered_desc = {
+				trigger = { has_relation_lover = scope:iqta_hp_mother }
+				desc = iqta_heir_petition.0001.desc.lover
+			}
+			triggered_desc = {
+				trigger = { scope:iqta_hp_mother = { has_strong_hook = root } }
+				desc = iqta_heir_petition.0001.desc.hook
+			}
+			desc = iqta_heir_petition.0001.desc.plain
+		}
+	}
+	theme = family
+	left_portrait = {
+		character = scope:iqta_hp_mother
+		animation = beg
+	}
+	right_portrait = {
+		character = scope:iqta_hp_son
+		animation = personality_bold
+	}
+	lower_right_portrait = scope:iqta_hp_old_heir
+
+	trigger = {
+		iqta_hp_ruler_trigger = yes
+		scope:iqta_hp_mother = { iqta_hp_mother_trigger = { RULER = root } }
+		scope:iqta_hp_son = { iqta_hp_son_trigger = { RULER = root } }
+		scope:iqta_hp_old_heir ?= primary_heir
+	}
+
+	immediate = {
+		scope:iqta_hp_mother = {
+			set_variable = {
+				name = iqta_hp_petitioned
+				years = 5
+			}
+		}
+	}
+
+	option = { # name him heir
+		name = iqta_heir_petition.0001.a
+		trigger = {
+			OR = {
+				influence >= iqta_hp_influence_cost_value
+				scope:iqta_hp_mother = { has_strong_hook = root } # compelled
+			}
+		}
+		show_as_unavailable = { always = yes }
+		if = {
+			limit = { scope:iqta_hp_mother = { has_strong_hook = root } }
+			scope:iqta_hp_mother = { use_hook = root }
+		}
+		change_influence = {
+			value = iqta_hp_influence_cost_value
+			multiply = -1
+		}
+		set_designated_heir = scope:iqta_hp_son
+		stress_impact = { # setting aside the rightful heir
+			just = medium_stress_impact_gain
+			stubborn = minor_stress_impact_gain
+		}
+		house ?= {
+			add_unity_value = {
+				value = root.iqta_hp_unity_loss_value
+				character = root
+				desc = iqta_hp_unity_desc
+			}
+		}
+		scope:iqta_hp_old_heir = {
+			add_opinion = {
+				target = root
+				modifier = iqta_hp_passed_over_opinion
+			}
+			if = {
+				limit = {
+					exists = mother
+					mother = {
+						is_alive = yes
+						this != scope:iqta_hp_mother
+					}
+				}
+				mother = {
+					add_opinion = {
+						target = root
+						modifier = iqta_hp_rival_named_opinion
+					}
+				}
+			}
+		}
+		scope:iqta_hp_mother = {
+			add_opinion = {
+				target = root
+				modifier = iqta_hp_son_named_opinion
+			}
+		}
+		scope:iqta_hp_son = {
+			add_opinion = {
+				target = root
+				modifier = iqta_hp_son_named_opinion
+			}
+		}
+		ai_chance = {
+			base = 0
+			modifier = {
+				add = iqta_hp_leverage_value
+				always = yes
+			}
+			modifier = { # bound by a strong hook
+				add = 1000
+				scope:iqta_hp_mother = { has_strong_hook = root }
+			}
+			ai_value_modifier = {
+				ai_compassion = 0.5
+				ai_rationality = -0.5
+				ai_energy = 0.25
+			}
+		}
+	}
+
+	option = { # refuse
+		name = iqta_heir_petition.0001.b
+		trigger = {
+			NOT = { scope:iqta_hp_mother = { has_strong_hook = root } }
+		}
+		scope:iqta_hp_mother = {
+			add_opinion = {
+				target = root
+				modifier = iqta_hp_refused_opinion
+			}
+		}
+		stress_impact = { # turning her away
+			compassionate = minor_stress_impact_gain
+			gregarious = minor_stress_impact_gain
+		}
+		if = { # a lover may turn away
+			limit = { has_relation_lover = scope:iqta_hp_mother }
+			random = {
+				chance = 25
+				remove_relation_lover = scope:iqta_hp_mother
+			}
+		}
+		if = { # refusing a soulmate weighs on him
+			limit = { has_relation_soulmate = scope:iqta_hp_mother }
+			stress_impact = {
+				base = medium_stress_impact_gain
+			}
+		}
+		custom_tooltip = iqta_heir_petition.0001.c.tt
+		hidden_effect = {
+			scope:iqta_hp_mother = {
+				random = {
+					chance = 10
+					modifier = {
+						add = 20
+						OR = {
+							has_trait = ambitious
+							has_trait = vengeful
+							has_trait = callous
+							has_trait = sadistic
+						}
+					}
+					modifier = {
+						factor = 0
+						OR = {
+							has_trait = compassionate
+							has_trait = content
+						}
+					}
+					start_scheme = {
+						type = murder
+						target_character = scope:iqta_hp_old_heir
+					}
+				}
+			}
+		}
+		ai_chance = {
+			base = 40
+			ai_value_modifier = {
+				ai_rationality = 0.5
+				ai_compassion = -0.5
+				ai_boldness = 0.25
+			}
+		}
+	}
+}

@@ -1,0 +1,266 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_outsiders_events.txt
+# IQTA MOD: Favor Purchased Outsiders (common/decisions/iqta_outsiders_decisions.txt), after the vanilla
+# Favor Skilled Outsiders (fp3_misc_decisions.0032 picks and creates, fp3_misc_decisions.0031 shows the two batches).
+namespace = iqta_outsiders
+
+# The markets: every county of the chosen origin under a foreign ruler within diplomatic range. Two batches, from the
+# nearest culture and the next nearest (else both from one): A three servants, B two better ones.
+iqta_outsiders.0002 = {
+	hidden = yes
+
+	immediate = {
+		every_independent_ruler = {
+			limit = { iqta_po_market_ruler_trigger = yes }
+			every_realm_county = {
+				limit = { culture = { iqta_po_chosen_culture_trigger = yes } }
+				add_to_list = iqta_po_counties
+				culture = { add_to_list = iqta_po_cultures }
+			}
+		}
+		if = {
+			limit = {
+				list_size = {
+					name = iqta_po_counties
+					value >= 1
+				}
+			}
+			# The nearest markets: batch A from the culture whose lands lie closest to the buyer's capital, batch B from
+			# the next closest culture (else the same one). A big realm in range may stretch far beyond it; its distant
+			# peoples are only bought when nothing nearer is on offer.
+			ordered_in_list = {
+				list = iqta_po_counties
+				order_by = iqta_po_market_nearness_value
+				save_scope_as = iqta_po_batch_a_county
+			}
+			scope:iqta_po_batch_a_county.culture = { save_scope_as = iqta_po_culture_a }
+			if = {
+				limit = {
+					any_in_list = {
+						list = iqta_po_counties
+						NOT = { culture = scope:iqta_po_culture_a }
+					}
+				}
+				ordered_in_list = {
+					list = iqta_po_counties
+					limit = { NOT = { culture = scope:iqta_po_culture_a } }
+					order_by = iqta_po_market_nearness_value
+					save_scope_as = iqta_po_batch_b_county
+				}
+			}
+			else = {
+				scope:iqta_po_batch_a_county = { save_scope_as = iqta_po_batch_b_county }
+			}
+			scope:iqta_po_batch_b_county.culture = { save_scope_as = iqta_po_culture_b }
+			hidden_effect = {
+				iqta_po_create_char_effect = { BATCH = a }
+				iqta_po_create_char_effect = { BATCH = a }
+				iqta_po_create_char_effect = { BATCH = a }
+				iqta_po_create_char_effect = { BATCH = b }
+				iqta_po_create_char_effect = { BATCH = b }
+				iqta_po_improve_batch_b_effect = yes
+				ordered_in_list = {
+					list = iqta_po_batch_a_list
+					order_by = iqta_po_main_skills_value
+					save_scope_as = iqta_po_a1
+				}
+				random_in_list = {
+					list = iqta_po_batch_a_list
+					limit = { this != scope:iqta_po_a1 }
+					save_scope_as = iqta_po_a2
+					set_relation_friend = scope:iqta_po_a1
+				}
+				random_in_list = {
+					list = iqta_po_batch_a_list
+					limit = {
+						NOR = {
+							this = scope:iqta_po_a1
+							this = scope:iqta_po_a2
+						}
+					}
+					save_scope_as = iqta_po_a3
+				}
+				ordered_in_list = {
+					list = iqta_po_batch_b_list
+					order_by = iqta_po_main_skills_value
+					save_scope_as = iqta_po_b1
+				}
+				random_in_list = {
+					list = iqta_po_batch_b_list
+					limit = { this != scope:iqta_po_b1 }
+					save_scope_as = iqta_po_b2
+					set_relation_friend = scope:iqta_po_b1
+				}
+			}
+			trigger_event = iqta_outsiders.0001
+		}
+		else = { # the market closed meanwhile: money back
+			add_gold = scope:iqta_po_gold_cost
+		}
+	}
+}
+
+# Choose a batch
+iqta_outsiders.0001 = {
+	type = character_event
+	title = iqta_favour_purchased_outsiders_decision
+	desc = {
+		desc = iqta_outsiders.0001.desc.intro
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:iqta_po_culture_a = scope:iqta_po_culture_b }
+				desc = iqta_outsiders.0001.desc.cultures.single
+			}
+			desc = iqta_outsiders.0001.desc.cultures.fallback
+		}
+	}
+	theme = realm
+	left_portrait = {
+		character = scope:iqta_po_a1
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:iqta_po_b1
+		animation = personality_bold
+	}
+	lower_left_portrait = scope:iqta_po_a2
+	lower_center_portrait = scope:iqta_po_a3
+	lower_right_portrait = scope:iqta_po_b2
+
+	# Batch A
+	option = {
+		name = iqta_outsiders.0001.a
+		hidden_effect = { debug_log = "IQTA Favor Purchased Outsiders: bought batch A ([iqta_po_a1.GetCulture.GetName])" debug_log_date = yes }
+		add_courtier = scope:iqta_po_a1
+		add_courtier = scope:iqta_po_a2
+		add_courtier = scope:iqta_po_a3
+		iqta_po_apply_batch_effect = { BATCH = a }
+		scope:iqta_po_a1 = { save_scope_as = outsider_select }
+		iqta_po_apply_opinions_effect = yes
+		hidden_effect = { iqta_po_dismiss_batch_effect = { BATCH = b } }
+		# Mamluks: offer the best of them the weakest Frontier or Military governorship instead of gold (iqta_outsiders.0003)
+		if = {
+			limit = {
+				scope:iqta_po_mamluk ?= yes
+				any_vassal = { iqta_po_replaceable_governor_trigger = yes }
+			}
+			trigger_event = iqta_outsiders.0003
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = 50
+				culture = {
+					cultural_acceptance = {
+						target = scope:iqta_po_a1.culture
+						value >= 50
+					}
+				}
+			}
+		}
+	}
+
+	# Batch B
+	option = {
+		name = iqta_outsiders.0001.b
+		hidden_effect = { debug_log = "IQTA Favor Purchased Outsiders: bought batch B ([iqta_po_b1.GetCulture.GetName])" debug_log_date = yes }
+		add_courtier = scope:iqta_po_b1
+		add_courtier = scope:iqta_po_b2
+		iqta_po_apply_batch_effect = { BATCH = b }
+		scope:iqta_po_b1 = { save_scope_as = outsider_select }
+		iqta_po_apply_opinions_effect = yes
+		hidden_effect = { iqta_po_dismiss_batch_effect = { BATCH = a } }
+		# Mamluks: offer the best of them the weakest Frontier or Military governorship instead of gold (iqta_outsiders.0003)
+		if = {
+			limit = {
+				scope:iqta_po_mamluk ?= yes
+				any_vassal = { iqta_po_replaceable_governor_trigger = yes }
+			}
+			trigger_event = iqta_outsiders.0003
+		}
+		ai_chance = {
+			base = 1
+			modifier = {
+				add = 50
+				culture = {
+					cultural_acceptance = {
+						target = scope:iqta_po_b1.culture
+						value >= 50
+					}
+				}
+			}
+		}
+	}
+
+	# None of them
+	option = {
+		name = iqta_outsiders.0001.c
+		custom_tooltip = iqta_outsiders.0001.c.tt
+		hidden_effect = {
+			add_gold = scope:iqta_po_gold_cost
+			iqta_po_dismiss_batch_effect = { BATCH = a }
+			iqta_po_dismiss_batch_effect = { BATCH = b }
+		}
+		ai_chance = { base = 0 }
+	}
+}
+
+# Paying for the Mamluks, the ruler sees he could pay in land instead, the gold returned: the realm's weakest
+# Frontier or Military governorship as the best Mamluk's iqta (its governor removed).
+iqta_outsiders.0003 = {
+	type = character_event
+	title = iqta_outsiders.0003.t
+	desc = iqta_outsiders.0003.desc
+	theme = realm
+	left_portrait = {
+		character = scope:outsider_select
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:iqta_po_weak_governor
+		animation = worry
+	}
+
+	trigger = {
+		scope:outsider_select ?= { is_alive = yes }
+		any_vassal = { iqta_po_replaceable_governor_trigger = yes }
+	}
+
+	immediate = {
+		ordered_vassal = {
+			limit = { iqta_po_replaceable_governor_trigger = yes }
+			order_by = {
+				value = 100
+				subtract = martial
+			}
+			save_scope_as = iqta_po_weak_governor
+		}
+		scope:iqta_po_weak_governor.primary_title = { save_scope_as = iqta_po_governorship }
+	}
+
+	# Grant the land
+	option = {
+		name = iqta_outsiders.0003.a
+		iqta_po_install_mamluk_governor_effect = yes
+		# Paid in land instead of coin: the price comes back
+		add_gold = scope:iqta_po_gold_cost
+		ai_chance = {
+			base = 100 # land saves the gold
+			modifier = { # not while a faction is close to an ultimatum: the removed governor's anger could tip it into revolt
+				factor = 0
+				any_targeting_faction = { faction_discontent >= 80 }
+			}
+			modifier = { # nor to replace a clearly better soldier
+				factor = 0
+				scope:iqta_po_weak_governor = {
+					martial >= iqta_po_mamluk_martial_plus_five_value
+				}
+			}
+		}
+	}
+
+	# Pay in gold
+	option = {
+		name = iqta_outsiders.0003.b
+		ai_chance = { base = 5 }
+	}
+}

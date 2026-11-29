@@ -1,0 +1,3842 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/situation/situations/iqta_caliphate_situation.txt
+# IQTA MOD: The Caliphate. One unique situation for each Islamic Head of Faith title, without map regions, like the
+# Christian Church. Its area is the whole map; who takes part is decided by the participant group triggers alone
+# (the faith's Head of Faith title).
+# Its phase is the Caliph's standing (common/scripted_triggers/iqta_caliphate_triggers.txt):
+#   Captive    - held by a ruler of another faith
+#   Protected  - held by a ruler of his faith
+#   Nominal    - independent, duchy rank or lower
+#   Ascending  - independent, kingdom rank
+#   Supreme    - independent, empire rank or higher
+# When the Caliph's standing may change (his titles, his liege, his or his liege's faith), iqta_caliphate_situation_update_effect
+# fires the catalyst of the state he is in, and that phase takes over.
+# The effects themselves are scripted where they apply; the phase parameters only describe them.
+# var:iqta_caliphate_title = the Caliph's title; var:iqta_caliphate_faith = his faith (for the window and the name).
+
+# Head of Faith title: d_sunni
+iqta_caliphate_sunni = {
+	window = situation
+	gui_window_name = "window_iqta_caliphate"
+	illustration = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	situation_group_type = major
+	gui_tooltip_group_focused = yes # IQTA MOD: phase effects shown per participant group, as the Christian Church
+	use_situation_phase_flat_icons = no # IQTA MOD: the state and group icons are painted, not flat
+	sort_order = 10
+
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_captive }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_protected }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_nominal }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_ascending }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_supreme }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	}
+
+	is_unique = yes
+	start_phase = iqta_caliphate_nominal
+
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			# The whole map: the game only looks for participants inside a situation's area, and the groups below
+			# decide who belongs (the followers of this Caliph), wherever they rule
+			geographical_regions = { world_europe world_africa world_asia_and_india world_steppe world_middle_east world_asia_minor world_persian_empire world_central_asia world_siberia world_tibet world_himalaya world_asia_shiwei_steppe world_asia_khitan_steppe }
+		}
+	}
+
+	participant_groups = {
+		# The Caliph himself, while he is a ruler
+		iqta_caliphate_caliph = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_caliph.dds"
+			map_color = { 0.35 0.55 0.38 } # the faith's colour, brighter
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				title:d_sunni.holder ?= this
+			}
+		}
+		# The rulers of his faith who hold his investiture
+		iqta_caliphate_recognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_recognised.dds"
+			map_color = { 0.2 0.36 0.23 } # the faith's colour
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_sunni
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_sunni.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = yes
+			}
+		}
+		# Independent kings and emperors in his diplomatic range without his investiture
+		iqta_caliphate_unrecognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+			map_color = { 0.41 0.48 0.42 } # the faith's colour, greyed
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_sunni
+				highest_held_title_tier >= tier_kingdom
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_sunni.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = title:d_sunni.holder
+			}
+		}
+		# Lesser Amirs: independent dukes and counts in his diplomatic range without his investiture
+		iqta_caliphate_minor = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+			map_color = { 0.51 0.60 0.53 } # the faith's colour, paler
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_sunni
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_sunni.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = title:d_sunni.holder
+			}
+		}
+		# Frontier Rulers: independent rulers of his faith beyond his diplomatic range, without his investiture
+		iqta_caliphate_rulers = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+			map_color = { 0.12 0.22 0.14 } # the faith's colour, darker
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_sunni
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_sunni.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				NOT = { in_diplomatic_range = title:d_sunni.holder }
+			}
+		}
+	}
+
+	phases = {
+		iqta_caliphate_captive = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = captive } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_protected = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = protected } }
+
+			modifier_sets = {
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_nominal = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = nominal } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_ascending = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = ascending } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_dukes = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_ascending_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_ascending = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_supreme = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = supreme } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_kings = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_supreme_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_supreme = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+			}
+		}
+
+	}
+}
+
+# Head of Faith title: d_shiite
+iqta_caliphate_shiite = {
+	window = situation
+	gui_window_name = "window_iqta_caliphate"
+	illustration = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	situation_group_type = major
+	gui_tooltip_group_focused = yes # IQTA MOD: phase effects shown per participant group, as the Christian Church
+	use_situation_phase_flat_icons = no # IQTA MOD: the state and group icons are painted, not flat
+	sort_order = 10
+
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_captive }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_protected }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_nominal }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_ascending }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_supreme }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	}
+
+	is_unique = yes
+	start_phase = iqta_caliphate_nominal
+
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			# The whole map: the game only looks for participants inside a situation's area, and the groups below
+			# decide who belongs (the followers of this Caliph), wherever they rule
+			geographical_regions = { world_europe world_africa world_asia_and_india world_steppe world_middle_east world_asia_minor world_persian_empire world_central_asia world_siberia world_tibet world_himalaya world_asia_shiwei_steppe world_asia_khitan_steppe }
+		}
+	}
+
+	participant_groups = {
+		# The Caliph himself, while he is a ruler
+		iqta_caliphate_caliph = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_caliph.dds"
+			map_color = { 0.45 0.88 0.25 } # the faith's colour, brighter
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				title:d_shiite.holder ?= this
+			}
+		}
+		# The rulers of his faith who hold his investiture
+		iqta_caliphate_recognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_recognised.dds"
+			map_color = { 0.3 0.73 0.09 } # the faith's colour
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_shiite
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_shiite.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = yes
+			}
+		}
+		# Independent kings and emperors in his diplomatic range without his investiture
+		iqta_caliphate_unrecognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+			map_color = { 0.46 0.65 0.36 } # the faith's colour, greyed
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_shiite
+				highest_held_title_tier >= tier_kingdom
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_shiite.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = title:d_shiite.holder
+			}
+		}
+		# Lesser Amirs: independent dukes and counts in his diplomatic range without his investiture
+		iqta_caliphate_minor = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+			map_color = { 0.57 0.80 0.45 } # the faith's colour, paler
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_shiite
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_shiite.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = title:d_shiite.holder
+			}
+		}
+		# Frontier Rulers: independent rulers of his faith beyond his diplomatic range, without his investiture
+		iqta_caliphate_rulers = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+			map_color = { 0.18 0.44 0.05 } # the faith's colour, darker
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_shiite
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_shiite.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				NOT = { in_diplomatic_range = title:d_shiite.holder }
+			}
+		}
+	}
+
+	phases = {
+		iqta_caliphate_captive = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = captive } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_protected = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = protected } }
+
+			modifier_sets = {
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_nominal = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = nominal } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_ascending = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = ascending } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_dukes = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_ascending_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_ascending = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_supreme = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = supreme } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_kings = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_supreme_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_supreme = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+			}
+		}
+
+	}
+}
+
+# Head of Faith title: d_masmudi
+iqta_caliphate_masmudi = {
+	window = situation
+	gui_window_name = "window_iqta_caliphate"
+	illustration = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	situation_group_type = major
+	gui_tooltip_group_focused = yes # IQTA MOD: phase effects shown per participant group, as the Christian Church
+	use_situation_phase_flat_icons = no # IQTA MOD: the state and group icons are painted, not flat
+	sort_order = 10
+
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_captive }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_protected }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_nominal }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_ascending }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_supreme }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	}
+
+	is_unique = yes
+	start_phase = iqta_caliphate_nominal
+
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			# The whole map: the game only looks for participants inside a situation's area, and the groups below
+			# decide who belongs (the followers of this Caliph), wherever they rule
+			geographical_regions = { world_europe world_africa world_asia_and_india world_steppe world_middle_east world_asia_minor world_persian_empire world_central_asia world_siberia world_tibet world_himalaya world_asia_shiwei_steppe world_asia_khitan_steppe }
+		}
+	}
+
+	participant_groups = {
+		# The Caliph himself, while he is a ruler
+		iqta_caliphate_caliph = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_caliph.dds"
+			map_color = { 0.2 0.78 0.38 } # the faith's colour, brighter
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				title:d_masmudi.holder ?= this
+			}
+		}
+		# The rulers of his faith who hold his investiture
+		iqta_caliphate_recognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_recognised.dds"
+			map_color = { 0.0 0.6 0.2 } # the faith's colour
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_masmudi
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_masmudi.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = yes
+			}
+		}
+		# Independent kings and emperors in his diplomatic range without his investiture
+		iqta_caliphate_unrecognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+			map_color = { 0.32 0.59 0.41 } # the faith's colour, greyed
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_masmudi
+				highest_held_title_tier >= tier_kingdom
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_masmudi.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = title:d_masmudi.holder
+			}
+		}
+		# Lesser Amirs: independent dukes and counts in his diplomatic range without his investiture
+		iqta_caliphate_minor = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+			map_color = { 0.40 0.73 0.51 } # the faith's colour, paler
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_masmudi
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_masmudi.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = title:d_masmudi.holder
+			}
+		}
+		# Frontier Rulers: independent rulers of his faith beyond his diplomatic range, without his investiture
+		iqta_caliphate_rulers = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+			map_color = { 0.00 0.36 0.12 } # the faith's colour, darker
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_masmudi
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_masmudi.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				NOT = { in_diplomatic_range = title:d_masmudi.holder }
+			}
+		}
+	}
+
+	phases = {
+		iqta_caliphate_captive = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = captive } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_protected = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = protected } }
+
+			modifier_sets = {
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_nominal = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = nominal } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_ascending = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = ascending } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_dukes = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_ascending_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_ascending = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_supreme = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = supreme } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_kings = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_supreme_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_supreme = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+			}
+		}
+
+	}
+}
+
+# Head of Faith title: d_muwalladi
+iqta_caliphate_muwalladi = {
+	window = situation
+	gui_window_name = "window_iqta_caliphate"
+	illustration = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	situation_group_type = major
+	gui_tooltip_group_focused = yes # IQTA MOD: phase effects shown per participant group, as the Christian Church
+	use_situation_phase_flat_icons = no # IQTA MOD: the state and group icons are painted, not flat
+	sort_order = 10
+
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_captive }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_protected }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_nominal }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_ascending }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_supreme }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	}
+
+	is_unique = yes
+	start_phase = iqta_caliphate_nominal
+
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			# The whole map: the game only looks for participants inside a situation's area, and the groups below
+			# decide who belongs (the followers of this Caliph), wherever they rule
+			geographical_regions = { world_europe world_africa world_asia_and_india world_steppe world_middle_east world_asia_minor world_persian_empire world_central_asia world_siberia world_tibet world_himalaya world_asia_shiwei_steppe world_asia_khitan_steppe }
+		}
+	}
+
+	participant_groups = {
+		# The Caliph himself, while he is a ruler
+		iqta_caliphate_caliph = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_caliph.dds"
+			map_color = { 0.25 0.68 0.56 } # the faith's colour, brighter
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				title:d_muwalladi.holder ?= this
+			}
+		}
+		# The rulers of his faith who hold his investiture
+		iqta_caliphate_recognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_recognised.dds"
+			map_color = { 0.1 0.5 0.4 } # the faith's colour
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_muwalladi
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_muwalladi.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = yes
+			}
+		}
+		# Independent kings and emperors in his diplomatic range without his investiture
+		iqta_caliphate_unrecognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+			map_color = { 0.36 0.55 0.50 } # the faith's colour, greyed
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_muwalladi
+				highest_held_title_tier >= tier_kingdom
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_muwalladi.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = title:d_muwalladi.holder
+			}
+		}
+		# Lesser Amirs: independent dukes and counts in his diplomatic range without his investiture
+		iqta_caliphate_minor = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+			map_color = { 0.46 0.68 0.62 } # the faith's colour, paler
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_muwalladi
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_muwalladi.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = title:d_muwalladi.holder
+			}
+		}
+		# Frontier Rulers: independent rulers of his faith beyond his diplomatic range, without his investiture
+		iqta_caliphate_rulers = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+			map_color = { 0.06 0.30 0.24 } # the faith's colour, darker
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				faith.religious_head_title ?= title:d_muwalladi
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { title:d_muwalladi.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				NOT = { in_diplomatic_range = title:d_muwalladi.holder }
+			}
+		}
+	}
+
+	phases = {
+		iqta_caliphate_captive = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = captive } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_protected = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = protected } }
+
+			modifier_sets = {
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_nominal = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = nominal } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_ascending = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = ascending } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_dukes = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_ascending_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_ascending = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_supreme = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = supreme } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_kings = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_supreme_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_supreme = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+			}
+		}
+
+	}
+}
+
+# IQTA MOD: spare Caliphates. A Muslim Head of Faith title other than the four above (a Rite's Caliph from Appoint a
+# Righteous Caliph, a generated title, a reformed faith's head) is linked to the first free spare
+# (iqta_caliphate_spare_link_effect); var:iqta_caliphate_title names it. Everything else follows that title.
+
+# Spare Caliphate 1: its title is var:iqta_caliphate_title
+iqta_caliphate_spare_1 = {
+	window = situation
+	gui_window_name = "window_iqta_caliphate"
+	illustration = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	situation_group_type = major
+	gui_tooltip_group_focused = yes # IQTA MOD: phase effects shown per participant group, as the Christian Church
+	use_situation_phase_flat_icons = no # IQTA MOD: the state and group icons are painted, not flat
+	sort_order = 20
+
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_captive }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_protected }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_nominal }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_ascending }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_supreme }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	}
+
+	is_unique = yes
+	start_phase = iqta_caliphate_nominal
+
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			# The whole map: the game only looks for participants inside a situation's area, and the groups below
+			# decide who belongs (the followers of this Caliph), wherever they rule
+			geographical_regions = { world_europe world_africa world_asia_and_india world_steppe world_middle_east world_asia_minor world_persian_empire world_central_asia world_siberia world_tibet world_himalaya world_asia_shiwei_steppe world_asia_khitan_steppe }
+		}
+	}
+
+	participant_groups = {
+		# The Caliph himself, while he is a ruler
+		iqta_caliphate_caliph = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_caliph.dds"
+			map_color = { 0.30 0.60 0.50 } # the faith's colour, brighter
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_1 ?= { has_variable = iqta_caliphate_title }
+				situation:iqta_caliphate_spare_1.var:iqta_caliphate_title.holder ?= this
+			}
+		}
+		# The rulers of his faith who hold his investiture
+		iqta_caliphate_recognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_recognised.dds"
+			map_color = { 0.15 0.45 0.35 } # the faith's colour
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_1 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_1.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_1.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = yes
+			}
+		}
+		# Independent kings and emperors in his diplomatic range without his investiture
+		iqta_caliphate_unrecognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+			map_color = { 0.39 0.52 0.48 } # the faith's colour, greyed
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_1 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_1.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_kingdom
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_1.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_1.var:iqta_caliphate_title.holder
+			}
+		}
+		# Lesser Amirs: independent dukes and counts in his diplomatic range without his investiture
+		iqta_caliphate_minor = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+			map_color = { 0.48 0.65 0.59 } # the faith's colour, paler
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_1 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_1.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_1.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_1.var:iqta_caliphate_title.holder
+			}
+		}
+		# Frontier Rulers: independent rulers of his faith beyond his diplomatic range, without his investiture
+		iqta_caliphate_rulers = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+			map_color = { 0.09 0.27 0.21 } # the faith's colour, darker
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_1 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_1.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_1.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				NOT = { in_diplomatic_range = situation:iqta_caliphate_spare_1.var:iqta_caliphate_title.holder }
+			}
+		}
+	}
+
+	phases = {
+		iqta_caliphate_captive = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = captive } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_protected = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = protected } }
+
+			modifier_sets = {
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_nominal = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = nominal } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_ascending = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = ascending } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_dukes = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_ascending_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_ascending = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_supreme = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = supreme } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_kings = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_supreme_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_supreme = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+			}
+		}
+
+	}
+}
+
+# Spare Caliphate 2: its title is var:iqta_caliphate_title
+iqta_caliphate_spare_2 = {
+	window = situation
+	gui_window_name = "window_iqta_caliphate"
+	illustration = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	situation_group_type = major
+	gui_tooltip_group_focused = yes # IQTA MOD: phase effects shown per participant group, as the Christian Church
+	use_situation_phase_flat_icons = no # IQTA MOD: the state and group icons are painted, not flat
+	sort_order = 21
+
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_captive }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_protected }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_nominal }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_ascending }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_supreme }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	}
+
+	is_unique = yes
+	start_phase = iqta_caliphate_nominal
+
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			# The whole map: the game only looks for participants inside a situation's area, and the groups below
+			# decide who belongs (the followers of this Caliph), wherever they rule
+			geographical_regions = { world_europe world_africa world_asia_and_india world_steppe world_middle_east world_asia_minor world_persian_empire world_central_asia world_siberia world_tibet world_himalaya world_asia_shiwei_steppe world_asia_khitan_steppe }
+		}
+	}
+
+	participant_groups = {
+		# The Caliph himself, while he is a ruler
+		iqta_caliphate_caliph = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_caliph.dds"
+			map_color = { 0.50 0.65 0.30 } # the faith's colour, brighter
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_2 ?= { has_variable = iqta_caliphate_title }
+				situation:iqta_caliphate_spare_2.var:iqta_caliphate_title.holder ?= this
+			}
+		}
+		# The rulers of his faith who hold his investiture
+		iqta_caliphate_recognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_recognised.dds"
+			map_color = { 0.35 0.50 0.15 } # the faith's colour
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_2 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_2.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_2.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = yes
+			}
+		}
+		# Independent kings and emperors in his diplomatic range without his investiture
+		iqta_caliphate_unrecognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+			map_color = { 0.48 0.55 0.39 } # the faith's colour, greyed
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_2 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_2.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_kingdom
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_2.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_2.var:iqta_caliphate_title.holder
+			}
+		}
+		# Lesser Amirs: independent dukes and counts in his diplomatic range without his investiture
+		iqta_caliphate_minor = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+			map_color = { 0.59 0.68 0.48 } # the faith's colour, paler
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_2 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_2.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_2.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_2.var:iqta_caliphate_title.holder
+			}
+		}
+		# Frontier Rulers: independent rulers of his faith beyond his diplomatic range, without his investiture
+		iqta_caliphate_rulers = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+			map_color = { 0.21 0.30 0.09 } # the faith's colour, darker
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_2 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_2.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_2.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				NOT = { in_diplomatic_range = situation:iqta_caliphate_spare_2.var:iqta_caliphate_title.holder }
+			}
+		}
+	}
+
+	phases = {
+		iqta_caliphate_captive = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = captive } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_protected = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = protected } }
+
+			modifier_sets = {
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_nominal = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = nominal } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_ascending = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = ascending } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_dukes = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_ascending_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_ascending = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_supreme = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = supreme } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_kings = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_supreme_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_supreme = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+			}
+		}
+
+	}
+}
+
+# Spare Caliphate 3: its title is var:iqta_caliphate_title
+iqta_caliphate_spare_3 = {
+	window = situation
+	gui_window_name = "window_iqta_caliphate"
+	illustration = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	situation_group_type = major
+	gui_tooltip_group_focused = yes # IQTA MOD: phase effects shown per participant group, as the Christian Church
+	use_situation_phase_flat_icons = no # IQTA MOD: the state and group icons are painted, not flat
+	sort_order = 22
+
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_captive }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_protected }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_nominal }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_ascending }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_supreme }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	}
+
+	is_unique = yes
+	start_phase = iqta_caliphate_nominal
+
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			# The whole map: the game only looks for participants inside a situation's area, and the groups below
+			# decide who belongs (the followers of this Caliph), wherever they rule
+			geographical_regions = { world_europe world_africa world_asia_and_india world_steppe world_middle_east world_asia_minor world_persian_empire world_central_asia world_siberia world_tibet world_himalaya world_asia_shiwei_steppe world_asia_khitan_steppe }
+		}
+	}
+
+	participant_groups = {
+		# The Caliph himself, while he is a ruler
+		iqta_caliphate_caliph = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_caliph.dds"
+			map_color = { 0.35 0.55 0.65 } # the faith's colour, brighter
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_3 ?= { has_variable = iqta_caliphate_title }
+				situation:iqta_caliphate_spare_3.var:iqta_caliphate_title.holder ?= this
+			}
+		}
+		# The rulers of his faith who hold his investiture
+		iqta_caliphate_recognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_recognised.dds"
+			map_color = { 0.20 0.40 0.50 } # the faith's colour
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_3 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_3.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_3.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = yes
+			}
+		}
+		# Independent kings and emperors in his diplomatic range without his investiture
+		iqta_caliphate_unrecognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+			map_color = { 0.41 0.50 0.55 } # the faith's colour, greyed
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_3 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_3.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_kingdom
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_3.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_3.var:iqta_caliphate_title.holder
+			}
+		}
+		# Lesser Amirs: independent dukes and counts in his diplomatic range without his investiture
+		iqta_caliphate_minor = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+			map_color = { 0.51 0.62 0.68 } # the faith's colour, paler
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_3 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_3.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_3.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_3.var:iqta_caliphate_title.holder
+			}
+		}
+		# Frontier Rulers: independent rulers of his faith beyond his diplomatic range, without his investiture
+		iqta_caliphate_rulers = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+			map_color = { 0.12 0.24 0.30 } # the faith's colour, darker
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_3 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_3.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_3.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				NOT = { in_diplomatic_range = situation:iqta_caliphate_spare_3.var:iqta_caliphate_title.holder }
+			}
+		}
+	}
+
+	phases = {
+		iqta_caliphate_captive = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = captive } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_protected = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = protected } }
+
+			modifier_sets = {
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_nominal = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = nominal } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_ascending = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = ascending } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_dukes = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_ascending_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_ascending = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_supreme = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = supreme } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_kings = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_supreme_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_supreme = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+			}
+		}
+
+	}
+}
+
+# Spare Caliphate 4: its title is var:iqta_caliphate_title
+iqta_caliphate_spare_4 = {
+	window = situation
+	gui_window_name = "window_iqta_caliphate"
+	illustration = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	situation_group_type = major
+	gui_tooltip_group_focused = yes # IQTA MOD: phase effects shown per participant group, as the Christian Church
+	use_situation_phase_flat_icons = no # IQTA MOD: the state and group icons are painted, not flat
+	sort_order = 23
+
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_captive }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_protected }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_nominal }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_ascending }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_supreme }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	}
+
+	is_unique = yes
+	start_phase = iqta_caliphate_nominal
+
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			# The whole map: the game only looks for participants inside a situation's area, and the groups below
+			# decide who belongs (the followers of this Caliph), wherever they rule
+			geographical_regions = { world_europe world_africa world_asia_and_india world_steppe world_middle_east world_asia_minor world_persian_empire world_central_asia world_siberia world_tibet world_himalaya world_asia_shiwei_steppe world_asia_khitan_steppe }
+		}
+	}
+
+	participant_groups = {
+		# The Caliph himself, while he is a ruler
+		iqta_caliphate_caliph = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_caliph.dds"
+			map_color = { 0.60 0.55 0.35 } # the faith's colour, brighter
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_4 ?= { has_variable = iqta_caliphate_title }
+				situation:iqta_caliphate_spare_4.var:iqta_caliphate_title.holder ?= this
+			}
+		}
+		# The rulers of his faith who hold his investiture
+		iqta_caliphate_recognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_recognised.dds"
+			map_color = { 0.45 0.40 0.20 } # the faith's colour
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_4 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_4.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_4.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = yes
+			}
+		}
+		# Independent kings and emperors in his diplomatic range without his investiture
+		iqta_caliphate_unrecognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+			map_color = { 0.52 0.50 0.41 } # the faith's colour, greyed
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_4 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_4.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_kingdom
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_4.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_4.var:iqta_caliphate_title.holder
+			}
+		}
+		# Lesser Amirs: independent dukes and counts in his diplomatic range without his investiture
+		iqta_caliphate_minor = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+			map_color = { 0.65 0.62 0.51 } # the faith's colour, paler
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_4 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_4.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_4.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_4.var:iqta_caliphate_title.holder
+			}
+		}
+		# Frontier Rulers: independent rulers of his faith beyond his diplomatic range, without his investiture
+		iqta_caliphate_rulers = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+			map_color = { 0.27 0.24 0.12 } # the faith's colour, darker
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_4 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_4.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_4.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				NOT = { in_diplomatic_range = situation:iqta_caliphate_spare_4.var:iqta_caliphate_title.holder }
+			}
+		}
+	}
+
+	phases = {
+		iqta_caliphate_captive = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = captive } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_protected = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = protected } }
+
+			modifier_sets = {
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_nominal = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = nominal } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_ascending = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = ascending } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_dukes = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_ascending_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_ascending = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_supreme = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = supreme } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_kings = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_supreme_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_supreme = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+			}
+		}
+
+	}
+}
+
+# Spare Caliphate 5: its title is var:iqta_caliphate_title
+iqta_caliphate_spare_5 = {
+	window = situation
+	gui_window_name = "window_iqta_caliphate"
+	illustration = "gfx/interface/illustrations/event_scenes/mosque.dds"
+	situation_group_type = major
+	gui_tooltip_group_focused = yes # IQTA MOD: phase effects shown per participant group, as the Christian Church
+	use_situation_phase_flat_icons = no # IQTA MOD: the state and group icons are painted, not flat
+	sort_order = 24
+
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_captive }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_protected }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_nominal }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_ascending }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+	}
+	icon = {
+		trigger = { situation_current_phase = iqta_caliphate_supreme }
+		reference = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+	}
+
+	is_unique = yes
+	start_phase = iqta_caliphate_nominal
+
+	sub_regions = {
+		core = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			# The whole map: the game only looks for participants inside a situation's area, and the groups below
+			# decide who belongs (the followers of this Caliph), wherever they rule
+			geographical_regions = { world_europe world_africa world_asia_and_india world_steppe world_middle_east world_asia_minor world_persian_empire world_central_asia world_siberia world_tibet world_himalaya world_asia_shiwei_steppe world_asia_khitan_steppe }
+		}
+	}
+
+	participant_groups = {
+		# The Caliph himself, while he is a ruler
+		iqta_caliphate_caliph = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_caliph.dds"
+			map_color = { 0.45 0.45 0.65 } # the faith's colour, brighter
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_5 ?= { has_variable = iqta_caliphate_title }
+				situation:iqta_caliphate_spare_5.var:iqta_caliphate_title.holder ?= this
+			}
+		}
+		# The rulers of his faith who hold his investiture
+		iqta_caliphate_recognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_recognised.dds"
+			map_color = { 0.30 0.30 0.50 } # the faith's colour
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_5 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_5.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_5.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = yes
+			}
+		}
+		# Independent kings and emperors in his diplomatic range without his investiture
+		iqta_caliphate_unrecognised = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_unrecognised.dds"
+			map_color = { 0.46 0.46 0.55 } # the faith's colour, greyed
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_5 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_5.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_kingdom
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_5.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_5.var:iqta_caliphate_title.holder
+			}
+		}
+		# Lesser Amirs: independent dukes and counts in his diplomatic range without his investiture
+		iqta_caliphate_minor = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_minor.dds"
+			map_color = { 0.57 0.57 0.68 } # the faith's colour, paler
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_5 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_5.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				highest_held_title_tier <= tier_duchy
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_5.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				in_diplomatic_range = situation:iqta_caliphate_spare_5.var:iqta_caliphate_title.holder
+			}
+		}
+		# Frontier Rulers: independent rulers of his faith beyond his diplomatic range, without his investiture
+		iqta_caliphate_rulers = {
+			icon = "gfx/interface/icons/iqta_caliphate/groups/iqta_group_distant.dds"
+			map_color = { 0.18 0.18 0.30 } # the faith's colour, darker
+			require_realm_in_sub_region = no
+			on_join = { iqta_caliphate_intro_for_player_effect = yes }
+			is_character_valid = {
+				exists = this # IQTA MOD: the game sometimes checks a character who no longer exists
+				situation:iqta_caliphate_spare_5 ?= { has_variable = iqta_caliphate_title }
+				faith.religious_head_title ?= situation:iqta_caliphate_spare_5.var:iqta_caliphate_title
+				highest_held_title_tier >= tier_county
+				is_independent_ruler = yes
+				iqta_can_hold_caliphal_investiture_trigger = yes
+				NOT = { situation:iqta_caliphate_spare_5.var:iqta_caliphate_title.holder ?= this }
+				iqta_caliphate_recognised_standing_trigger = no
+				NOT = { in_diplomatic_range = situation:iqta_caliphate_spare_5.var:iqta_caliphate_title.holder }
+			}
+		}
+	}
+
+	phases = {
+		iqta_caliphate_captive = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_captive.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = captive } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_captive_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_protected = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_protected.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = protected } }
+
+			modifier_sets = {
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_nominal = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_nominal.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = nominal } }
+
+			modifier_sets = {
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_minor = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+					iqta_caliphate_rulers = {
+						parameters = {
+							iqta_caliphate_param_defenders = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_ascending = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_ascending.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = ascending } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_dukes = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_ascending_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_ascending = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_supreme = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_supreme = 100 }
+				}
+			}
+		}
+
+		iqta_caliphate_supreme = {
+			icon = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+			illustration = "gfx/interface/icons/iqta_caliphate/iqta_caliphate_supreme.dds"
+
+			on_start = { iqta_caliphate_state_change_notice_effect = { STATE = supreme } }
+
+			modifier_sets = {
+				iqta_caliphate_subject_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_subject.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_submission_kings = yes
+						}
+					}
+				}
+				iqta_caliphate_war_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_military.dds"
+					iqta_caliphate_caliph = {
+						parameters = {
+							iqta_caliphate_param_supreme_cb = yes
+						}
+					}
+				}
+				iqta_caliphate_faith_effects = {
+					icon = "gfx/interface/icons/situations/situation_modifier_faith.dds"
+					iqta_caliphate_recognised = {
+						parameters = {
+							iqta_caliphate_param_investiture = yes
+						}
+					}
+					iqta_caliphate_unrecognised = {
+						parameters = {
+							iqta_caliphate_param_unrecognised_supreme = yes
+						}
+					}
+				}
+			}
+
+			future_phases = {
+				iqta_caliphate_captive = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_captive = 100 }
+				}
+				iqta_caliphate_protected = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_protected = 100 }
+				}
+				iqta_caliphate_nominal = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_nominal = 100 }
+				}
+				iqta_caliphate_ascending = {
+					takeover_type = points
+					takeover_points = 100
+					catalysts = { catalyst_iqta_caliphate_becomes_ascending = 100 }
+				}
+			}
+		}
+
+	}
+}
+

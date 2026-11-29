@@ -1,0 +1,277 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_caliphate_triggers.txt
+# IQTA MOD: The Caliphate (the Head of Faith of an Islamic faith and his standing among its rulers)
+# States, by the Caliph's own position:
+#   Captive    - vassal of a ruler of another faith
+#   Protected  - vassal of a ruler of his faith
+#   Nominal    - independent, duchy rank or lower
+#   Ascending  - independent, kingdom rank
+#   Supreme    - independent, empire rank or higher
+
+# Character scope: the Head of Faith of an Islamic faith
+iqta_is_caliph_trigger = {
+	is_alive = yes
+	faith = { religion_tag = islam_religion }
+	faith.religious_head ?= this
+}
+
+# Character scope (the Caliph): the ruler he answers to (his liege; for a landless Caliph, his host)
+iqta_caliphate_captive_trigger = {
+	OR = {
+		AND = {
+			is_ruler = yes
+			is_independent_ruler = no
+			liege ?= { NOT = { faith = prev.faith } }
+		}
+		AND = {
+			is_ruler = no
+			host ?= { NOT = { faith = prev.faith } }
+		}
+	}
+}
+
+iqta_caliphate_protected_trigger = {
+	OR = {
+		AND = {
+			is_ruler = yes
+			is_independent_ruler = no
+			liege ?= { faith = prev.faith }
+		}
+		AND = {
+			is_ruler = no
+			host ?= { this != prev faith = prev.faith }
+		}
+	}
+}
+
+iqta_caliphate_nominal_trigger = {
+	is_independent_ruler = yes
+	highest_held_title_tier <= tier_duchy
+}
+
+iqta_caliphate_ascending_trigger = {
+	is_independent_ruler = yes
+	highest_held_title_tier = tier_kingdom
+}
+
+iqta_caliphate_supreme_trigger = {
+	is_independent_ruler = yes
+	highest_held_title_tier >= tier_empire
+}
+
+# Character scope (the Caliph): the ruler who holds him, Captive or Protected
+iqta_caliph_overlord_trigger = {
+	OR = {
+		iqta_caliphate_captive_trigger = yes
+		iqta_caliphate_protected_trigger = yes
+	}
+}
+
+# Title scope: the title lies in the Caliphal Heartlands (Arabia, Persia and North Africa)
+iqta_caliphal_heartlands_title_trigger = {
+	OR = {
+		this = title:e_arabia
+		this = title:e_persia
+		this = title:k_maghreb
+		this = title:k_tahert
+		this = title:k_africa
+		target_is_de_jure_liege_or_above = title:e_arabia
+		target_is_de_jure_liege_or_above = title:e_persia
+		target_is_de_jure_liege_or_above = title:k_maghreb
+		target_is_de_jure_liege_or_above = title:k_tahert
+		target_is_de_jure_liege_or_above = title:k_africa
+	}
+}
+
+# Title scope: the title is (or lies de jure in) $EMPIRE$
+iqta_title_in_de_jure_empire_trigger = {
+	OR = {
+		this = $EMPIRE$
+		target_is_de_jure_liege_or_above = $EMPIRE$
+	}
+}
+
+# Character scope: a ruler of the Caliph's faith who may come to the defence of a Nominal Caliph: one he has recognised,
+# within his diplomatic range.
+# Needs scope:iqta_caliph and scope:iqta_caliph_attacker.
+iqta_caliph_defender_eligible_trigger = {
+	is_ruler = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	highest_held_title_tier >= tier_county
+	faith.religious_head ?= scope:iqta_caliph
+	NOR = {
+		this = scope:iqta_caliph
+		this = scope:iqta_caliph_attacker
+		is_at_war_with = scope:iqta_caliph
+		is_allied_to = scope:iqta_caliph_attacker
+		has_truce = scope:iqta_caliph_attacker # IQTA MOD: as vanilla, a truce is not broken by joining
+	}
+	in_diplomatic_range = scope:iqta_caliph # IQTA MOD: and only those within his reach
+	scope:iqta_caliph = {
+		any_character_war = {
+			primary_defender = scope:iqta_caliph
+			primary_attacker = scope:iqta_caliph_attacker
+			NOT = { is_participant = prev }
+		}
+	}
+}
+
+# Situation scope: one of the Caliphates (common/situation/situations/iqta_caliphate_situation.txt)
+iqta_caliphate_situation_trigger = {
+	OR = {
+		situation_type = iqta_caliphate_sunni
+		situation_type = iqta_caliphate_shiite
+		situation_type = iqta_caliphate_masmudi
+		situation_type = iqta_caliphate_muwalladi
+		situation_type = iqta_caliphate_spare_1
+		situation_type = iqta_caliphate_spare_2
+		situation_type = iqta_caliphate_spare_3
+		situation_type = iqta_caliphate_spare_4
+		situation_type = iqta_caliphate_spare_5
+	}
+}
+
+# Character scope: holds the Caliphal Investiture, from a Supreme, an Ascending or a lesser Caliph
+iqta_has_caliphal_investiture_trigger = {
+	OR = {
+		has_character_modifier = iqta_caliphal_investiture_modifier
+		has_character_modifier = iqta_caliphal_investiture_weak_modifier
+		has_character_modifier = iqta_caliphal_investiture_supreme_modifier
+	}
+}
+
+# Character scope: the Caliph of his faith has invested him at least once in his lifetime. The investiture itself lasts
+# 10 years and may be renewed; being unrecognised ends for good with the first one (lost only by war on the Caliph,
+# and a Caliph of another faith has not recognised him)
+iqta_once_recognised_by_caliph_trigger = {
+	exists = var:iqta_recognised_by_hof
+	var:iqta_recognised_by_hof ?= faith.religious_head_title
+}
+
+# Character scope: counts among the Caliph's Recognised Rulers (invested now, or once in his lifetime)
+iqta_caliphate_recognised_standing_trigger = {
+	OR = {
+		iqta_has_caliphal_investiture_trigger = yes
+		iqta_once_recognised_by_caliph_trigger = yes
+	}
+	iqta_defies_caliph_trigger = no # IQTA MOD: never while he defies the Caliph
+}
+
+# IQTA MOD: Character scope: defies the Caliph - speaks against him (Detractor), or is, sponsors or follows an anti-caliph
+# (vanilla's religious head challenger: Declare Anti-Caliph)
+iqta_defies_caliph_trigger = {
+	OR = {
+		has_trait = fp3_struggle_detractor
+		pam_is_antipope_trigger = yes
+		pam_is_antipope_sponsor_trigger = yes
+		is_following_religious_head_challenger = yes
+	}
+}
+
+# IQTA MOD: Character scope: follows an anti-caliph (is, sponsors or follows one)
+iqta_follows_anticaliph_trigger = {
+	OR = {
+		pam_is_antipope_trigger = yes
+		pam_is_antipope_sponsor_trigger = yes
+		is_following_religious_head_challenger = yes
+	}
+}
+
+# Character scope: can be granted the Caliphal Investiture at all - a landed ruler (not herders, landless adventurers,
+# mercenary companies or holy orders, whose titles are not lands)
+iqta_can_hold_caliphal_investiture_trigger = {
+	is_landed = yes
+	NOR = {
+		government_has_flag = government_is_herder
+		government_has_flag = government_is_landless_adventurer
+		government_has_flag = government_is_mercenary
+		government_has_flag = government_is_holy_order
+	}
+}
+
+# Title scope: a Head of Faith title that already has a Caliphate (one of the four, or linked to a spare)
+iqta_caliphate_title_has_situation_trigger = {
+	OR = {
+		this = title:d_sunni
+		this = title:d_shiite
+		this = title:d_masmudi
+		this = title:d_muwalladi
+		situation:iqta_caliphate_spare_1 ?= { var:iqta_caliphate_title ?= prev }
+		situation:iqta_caliphate_spare_2 ?= { var:iqta_caliphate_title ?= prev }
+		situation:iqta_caliphate_spare_3 ?= { var:iqta_caliphate_title ?= prev }
+		situation:iqta_caliphate_spare_4 ?= { var:iqta_caliphate_title ?= prev }
+		situation:iqta_caliphate_spare_5 ?= { var:iqta_caliphate_title ?= prev }
+	}
+}
+
+# IQTA MOD: Character scope: the ruler seeking investiture (scope:recipient = the Caliph). The AI offers to become the
+# Caliph's tributary only when it needs him: much weaker than he is, not proud, and at war, short of legitimacy, or a
+# zealot who loves him. A player always may.
+iqta_offers_caliph_tribute_trigger = {
+	OR = {
+		is_ai = no
+		AND = {
+			highest_held_title_tier <= tier_kingdom
+			max_military_strength < scope:recipient.iqta_half_military_strength
+			NOR = {
+				has_trait = ambitious
+				has_trait = arrogant
+				has_trait = stubborn
+			}
+			OR = {
+				is_at_war = yes
+				legitimacy_level <= 1
+				AND = {
+					has_trait = zealous
+					opinion = {
+						target = scope:recipient
+						value >= 50
+					}
+				}
+			}
+		}
+	}
+}
+
+# IQTA MOD: Character scope: a ruler who has just won a war over $VANQUISHED$ and may send the Caliph a proclamation of
+# victory (a victory proclamation): an independent ruler recognised by the Caliph of his faith, victorious over a king or
+# emperor not of Islam, at most once in five years
+iqta_bashair_al_fath_eligible_trigger = {
+	is_alive = yes
+	is_ruler = yes
+	is_landed = yes
+	is_independent_ruler = yes
+	highest_held_title_tier >= tier_duchy
+	faith = { religion_tag = islam_religion }
+	exists = faith.religious_head
+	NOT = { faith.religious_head = this }
+	iqta_caliphate_recognised_standing_trigger = yes
+	NOT = { is_at_war_with = faith.religious_head }
+	NOT = { has_variable = iqta_bashair_cooldown }
+	$VANQUISHED$ = {
+		is_alive = yes
+		highest_held_title_tier >= tier_kingdom
+		NOT = { faith = { religion_tag = islam_religion } }
+	}
+}
+
+# IQTA MOD: Character scope: follows a heretical rite of his faith, as vanilla judges heresy (pam_scripted_triggers.txt):
+# his rite's divergence from the faith's main rite passes the faith's heresy threshold; four fifths of it in the eyes of a
+# zealous $CALIPH$, as vanilla's zealous Head of Faith
+iqta_heretical_rite_trigger = {
+	exists = rite
+	trigger_if = {
+		limit = { $CALIPH$ = { has_trait = zealous } }
+		rite = { "divergence(faith.main_rite)" > faith_heresy_threshold_times_4_over_5 } # 1.21: a rite value
+	}
+	trigger_else = {
+		rite = { "divergence(faith.main_rite)" > faith.heresy_threshold }
+	}
+}
+
+# IQTA MOD: Character scope: follows another rite of the faith than $CALIPH$
+iqta_other_rite_than_trigger = {
+	exists = rite
+	exists = $CALIPH$.rite
+	NOT = { rite = $CALIPH$.rite }
+}

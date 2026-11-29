@@ -1,0 +1,72 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/important_actions/iqta_important_actions.txt
+# IQTA MOD: the Notables of the Diwan (common/scripted_effects/iqta_council_effects.txt) want a council seat, as the
+# Powerful Vassals do: the same alert as vanilla action_powerful_vassal_not_on_council (00_realm_actions.txt).
+action_iqta_notable_not_on_council = {
+	combine_into_one = yes
+	priority = 700
+
+	check_create_action = {
+		if = {
+			limit = { iqta_diwan_council_trigger = yes }
+			every_vassal = {
+				limit = {
+					iqta_diwan_notable_without_seat_trigger = { LIEGE = root }
+					highest_held_title_tier > tier_barony
+					can_be_councillor_basics_trigger = yes
+				}
+				try_create_important_action = {
+					important_action_type = action_iqta_notable_not_on_council
+					actor = root
+					recipient = this
+				}
+			}
+		}
+	}
+
+	effect = {
+		scope:actor = {
+			open_view_data = {
+				view = council_window
+			}
+		}
+		scope:recipient = {
+			open_view_data = {
+				view = character
+			}
+		}
+	}
+}
+
+# IQTA MOD: The Caliphate. An independent ruler Unrecognised by a strong Caliph is reminded to Seek Investiture; the
+# alert opens the interaction on the Caliph.
+action_iqta_seek_investiture = {
+	priority = 650
+	check_create_action = {
+		if = {
+			limit = {
+				OR = {
+					has_character_modifier = iqta_unrecognised_by_caliph_ascending_modifier
+					has_character_modifier = iqta_unrecognised_by_caliph_supreme_modifier
+				}
+				exists = faith.religious_head
+				is_character_interaction_valid = {
+					recipient = faith.religious_head
+					interaction = iqta_seek_investiture_interaction
+				}
+			}
+			try_create_important_action = {
+				important_action_type = action_iqta_seek_investiture
+				actor = root
+				recipient = faith.religious_head
+			}
+		}
+	}
+
+	effect = {
+		open_interaction_window = {
+			interaction = iqta_seek_investiture_interaction
+			actor = scope:actor
+			recipient = scope:recipient
+		}
+	}
+}

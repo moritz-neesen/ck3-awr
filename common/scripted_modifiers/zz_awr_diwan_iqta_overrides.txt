@@ -1,0 +1,3 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_modifiers/zzz_iqta_overrides.txt
+# IQTA MOD: no vanilla scripted modifier is overridden any more (the Mamluk scheme bonus was replaced by the
+# Disloyal faction flag on the Mamluk trait). Kept empty so older copies of this file are replaced.

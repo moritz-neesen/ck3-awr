@@ -1,0 +1,185 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/laws/iqta_diwan_hidden_laws.txt
+# IQTA MOD: hidden laws holding what each Diwan Authority level does (common/law_groups/00_iqta_law_groups.txt).
+# Kept in step with the realm's Diwan Authority by iqta_diwan_authority_modifiers_refresh_effect; never passed by hand.
+# Values match the display copies iqta_diwan_authority_rulers_N_modifier / iqta_diwan_authority_military_N_modifier
+# (common/modifiers/iqta_modifiers.txt), which only the tooltips use.
+
+iqta_diwan_rulers_0 = {
+	law_group_type = iqta_diwan_rulers_law
+	index = 0
+	shown_in_encyclopedia = no
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+	}
+	modifier = {
+		belligerent_opinion = -10
+		barons_and_minor_landholders_opinion = 20
+		glory_hound_opinion = 10
+		parochial_opinion = 10
+		courtly_opinion = 5
+		levy_size = 0.25
+		knight_limit = 5
+		men_at_arms_maintenance = -0.5
+		mercenary_hire_cost_mult = -2
+		build_gold_cost = -0.5
+		district_build_gold_cost = -0.5
+		holding_build_gold_cost = -0.5
+		title_creation_cost_mult = 0.5
+		men_at_arms_limit = 2
+		men_at_arms_cap = 2
+		feudal_government_tax_contribution_mult = 0.5
+		feudal_government_levy_contribution_mult = 0.5
+		clan_government_tax_contribution_mult = 0.5
+		clan_government_levy_contribution_mult = 0.5
+	}
+	ai_will_do = { value = 0 }
+}
+
+iqta_diwan_rulers_1 = {
+	law_group_type = iqta_diwan_rulers_law
+	index = 1
+	shown_in_encyclopedia = no
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+	}
+	modifier = {
+		belligerent_opinion = -5
+		barons_and_minor_landholders_opinion = -10
+		glory_hound_opinion = -5
+		parochial_opinion = -5
+		minority_opinion = -10
+		levy_size = 0.17
+		knight_limit = 3
+		men_at_arms_maintenance = -0.33
+		mercenary_hire_cost_mult = -1.33
+		build_gold_cost = -0.33
+		district_build_gold_cost = -0.33
+		holding_build_gold_cost = -0.33
+		title_creation_cost_mult = 0.33
+		men_at_arms_limit = 1
+		men_at_arms_cap = 1
+		feudal_government_tax_contribution_mult = 0.33
+		feudal_government_levy_contribution_mult = 0.33
+		clan_government_tax_contribution_mult = 0.33
+		clan_government_levy_contribution_mult = 0.33
+	}
+	ai_will_do = { value = 0 }
+}
+
+iqta_diwan_rulers_2 = {
+	law_group_type = iqta_diwan_rulers_law
+	index = 2
+	shown_in_encyclopedia = no
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+	}
+	modifier = {
+		belligerent_opinion = 5
+		barons_and_minor_landholders_opinion = -20
+		glory_hound_opinion = -15
+		parochial_opinion = -15
+		courtly_opinion = -5
+		zealot_opinion = -10
+		minority_opinion = -20
+		vassal_tax_contribution_mult = 0.1
+		vassal_levy_contribution_mult = 0.1
+		republic_government_tax_contribution_add = 0.05
+		levy_size = 0.08
+		knight_limit = 2
+		men_at_arms_maintenance = -0.17
+		mercenary_hire_cost_mult = -0.67
+		build_gold_cost = -0.17
+		district_build_gold_cost = -0.17
+		holding_build_gold_cost = -0.17
+		title_creation_cost_mult = 0.17
+		men_at_arms_limit = 1
+		men_at_arms_cap = 1
+		feudal_government_tax_contribution_mult = 0.17
+		feudal_government_levy_contribution_mult = 0.17
+		clan_government_tax_contribution_mult = 0.17
+		clan_government_levy_contribution_mult = 0.17
+	}
+	ai_will_do = { value = 0 }
+}
+
+iqta_diwan_rulers_3 = {
+	law_group_type = iqta_diwan_rulers_law
+	index = 3
+	shown_in_encyclopedia = no
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+	}
+	modifier = {
+		belligerent_opinion = 20
+		barons_and_minor_landholders_opinion = -40
+		glory_hound_opinion = -40
+		parochial_opinion = -40
+		courtly_opinion = -15
+		zealot_opinion = -30
+		minority_opinion = -50
+		vassal_tax_contribution_mult = 0.25
+		vassal_levy_contribution_mult = 0.25
+		republic_government_tax_contribution_add = 0.1
+	}
+	ai_will_do = { value = 0 }
+}
+
+iqta_diwan_military_0 = {
+	law_group_type = iqta_diwan_military_law
+	index = 0
+	shown_in_encyclopedia = no
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+		is_independent_ruler = yes
+	}
+	modifier = {
+		men_at_arms_maintenance = -1.5
+		men_at_arms_recruitment_cost = -1
+	}
+	ai_will_do = { value = 0 }
+}
+
+iqta_diwan_military_1 = {
+	law_group_type = iqta_diwan_military_law
+	index = 1
+	shown_in_encyclopedia = no
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+		is_independent_ruler = yes
+	}
+	modifier = {
+		men_at_arms_maintenance = -1
+		men_at_arms_recruitment_cost = -0.67
+	}
+	ai_will_do = { value = 0 }
+}
+
+iqta_diwan_military_2 = {
+	law_group_type = iqta_diwan_military_law
+	index = 2
+	shown_in_encyclopedia = no
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+		is_independent_ruler = yes
+	}
+	modifier = {
+		men_at_arms_maintenance = -0.5
+		men_at_arms_recruitment_cost = -0.33
+	}
+	ai_will_do = { value = 0 }
+}
+
+iqta_diwan_military_3 = {
+	law_group_type = iqta_diwan_military_law
+	index = 3
+	shown_in_encyclopedia = no
+	can_keep = {
+		government_has_flag = government_uses_diwan_authority
+		is_independent_ruler = yes
+	}
+	modifier = {
+		# Centralized Governance: vanilla Administrative, nothing eased
+	}
+	ai_will_do = { value = 0 }
+}
+

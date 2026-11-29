@@ -1,0 +1,376 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/character_interactions/zzz_iqta_caliphate_overrides.txt
+# IQTA MOD: single-object overrides (last loaded wins). Each object is the current vanilla object with edits marked "# IQTA MOD".
+### from common/character_interactions/00_fp3_interactions.txt
+fp3_demand_submission_interaction = {
+	icon = demand_submission
+	category = interaction_category_religion
+	popup_on_receive = yes
+	pause_on_receive = yes
+	can_send_despite_rejection = yes
+	ai_maybe = yes
+	desc = fp3_demand_submission_interaction_desc
+
+	greeting = positive
+	notification_text = DEMAND_SUBMISSION_NOTIFICATION
+
+	is_available = {
+		trigger_if = {
+			limit = { is_ai = yes }
+			is_physically_able = yes
+		}
+	}
+
+	is_shown = {
+		scope:actor != scope:recipient
+		OR = {
+			AND = {
+				struggle:persian_struggle ?= { has_struggle_phase_parameter = demand_submission_interaction_unlocked }
+				scope:actor = { has_title = title:d_sunni }
+				scope:recipient = {
+					faith.religious_head ?= scope:actor
+					has_trait = fp3_struggle_supporter
+					any_character_struggle = { this = struggle:persian_struggle }
+				}
+			}
+			# IQTA MOD: The Caliphate. An independent Caliph of kingdom rank may demand it of rulers of his faith of duke
+			# rank and lower; of empire rank, of rulers of king rank and lower.
+			AND = {
+				scope:actor = { iqta_is_caliph_trigger = yes }
+				scope:recipient = {
+					is_ruler = yes
+					faith.religious_head ?= scope:actor
+				}
+				OR = {
+					AND = {
+						scope:actor = { iqta_caliphate_ascending_trigger = yes }
+						scope:recipient.highest_held_title_tier <= tier_duchy
+					}
+					AND = {
+						scope:actor = { iqta_caliphate_supreme_trigger = yes }
+						scope:recipient.highest_held_title_tier <= tier_kingdom
+					}
+				}
+			}
+		}
+	}
+
+	cooldown_against_recipient = { years = 10 }
+
+	ai_min_reply_days = 2
+	ai_max_reply_days = 7
+
+	ai_accept = {
+		base = 0
+		# This is more flavorful than "base acceptance"
+		modifier = {
+			desc = DEMAND_SUBMISSION_I_AM_HEAD_OF_FAITH
+			add = 50
+		}
+		##	Piety
+		# How pious are you?
+		modifier = {
+			# (Stolen shamelessly from piety_level_affects_vassalage_acceptance)
+			add = {
+				value = {
+					value = -1
+					add = scope:actor.piety_level
+				}
+				multiply = 10
+			}
+			desc = I_AM_PIOUS
+			# Only matters if they aren't cynical
+			NOT = { scope:recipient = { has_trait = cynical } }
+		}
+		# Are they cynical/zealous?
+		modifier = {
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_CYNICAL
+			add = -30
+			scope:recipient = {
+				has_trait = cynical
+			}
+		}
+		modifier = {
+			desc = ASK_FOR_CONVERSION_RECIPIENT_IS_ZEALOUS
+			add = 20
+			scope:recipient = { has_trait = zealous }
+		}
+		# Are you giving them extra piety?
+		modifier = {
+			add = 30
+			desc = STRUGGLE_MARRIAGE_ACCEPTANCE_USING_PIETY_AS_CURRENCY
+			scope:piety_cost_reduction ?= yes
+		}
+		## Opinion
+		# Do they like you?
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.25
+			desc = AI_OPINION_REASON
+		}
+		## Personality
+		# Are they ambitious?
+		modifier = {
+			desc = DEMAND_SUBMISSION_RECIPIENT_IS_AMBITIOUS
+			add = -30
+			scope:recipient = { has_trait = ambitious }
+		}
+		# Are they content?
+		modifier = {
+			desc = DEMAND_SUBMISSION_RECIPIENT_IS_CONTENT
+			add = 10
+			scope:recipient = { has_trait = content }
+		}
+		# Are they stubborn?
+		modifier = {
+			desc = DEMAND_SUBMISSION_RECIPIENT_IS_STUBBORN
+			add = -10
+			scope:recipient = { has_trait = stubborn }
+		}
+		# Are they arrogant?
+		modifier = {
+			desc = DEMAND_SUBMISSION_RECIPIENT_IS_ARROGANT
+			add = -10
+			scope:recipient = { has_trait = arrogant }
+		}
+		# Are they humble?
+		modifier = {
+			desc = DEMAND_SUBMISSION_RECIPIENT_IS_HUMBLE
+			add = 10
+			scope:recipient = { has_trait = humble }
+		}
+		# Are they trusting?
+		modifier = {
+			desc = DEMAND_SUBMISSION_RECIPIENT_IS_TRUSTING
+			add = 10
+			scope:recipient = { has_trait = trusting }
+		}
+		# Are they paranoid?
+		modifier = {
+			desc = DEMAND_SUBMISSION_RECIPIENT_IS_PARANOID
+			add = -20
+			scope:recipient = { has_trait = paranoid }
+		}
+		# Are they loyal?
+		# Independent rulers should rarely have this trait, but if your predecessor installed a puppet and died, then this makes it easier to demand submission from the puppet
+		modifier = {
+			desc = DEMAND_SUBMISSION_RECIPIENT_IS_LOYAL
+			add = 20
+			scope:recipient = { has_trait = loyal }
+		}
+		## Realm
+		# Are you stronger/weaker than them?
+		modifier = {
+			add = {
+				value = 1
+				subtract = {
+					value = scope:recipient.max_military_strength # For foreign diplomacy, consider recipients max
+					divide = { value = scope:actor.current_military_strength min = 1 }
+				}
+				multiply = 10
+			}
+			desc = offer_vassalization_interaction_aibehavior_power_tt
+		}
+		# Reign duration
+		modifier = {
+			add = {
+				value = scope:actor.primary_title.title_held_years
+				subtract = 21
+				max = 20
+			}
+			desc = DEMAND_SUBMISSION_SHORT_REIGN
+		}
+		## Dread
+		modifier = {
+			add = intimidated_halved_reason_value
+			scope:recipient = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 1
+				}
+			}
+			desc = INTIMIDATED_REASON
+		}
+		modifier = {
+			add = cowed_halved_reason_value
+			scope:recipient = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 2
+				}
+			}
+			desc = COWED_REASON
+		}
+	}
+
+	on_accept = {
+		scope:actor = {
+			if = {
+				limit = { scope:piety_cost_reduction ?= yes }
+				add_piety = massive_piety_loss
+			}
+			add_hook = {
+				target = scope:recipient
+				type = caliphal_submission_hook
+			}
+			if = {
+				limit = { has_variable = last_explicit_defied_caliph }
+				remove_variable = last_explicit_defied_caliph
+			}
+			trigger_event = fp3_misc_decisions.0010 # Letter event informing player of success
+		}
+		scope:recipient = {
+			if = {
+				limit = { scope:piety_cost_reduction ?= yes }
+				add_piety = massive_piety_gain
+			}
+		}
+
+		# If we're a clan this interaction affects unity
+		add_house_unity_interaction_effect = {
+			CHARACTER = scope:actor
+			TARGET = scope:recipient
+			VALUE = medium_unity_gain
+			DESC = clan_unity_forment_revolt.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+
+	on_decline = {
+		scope:recipient = {
+			if = { # IQTA MOD: the Install Loyalist war exists only during the Iranian Intermezzo
+				limit = { exists = struggle:persian_struggle }
+				custom_tooltip = DEMAND_SUBMISSION_INSTALL_LOYALIST_WARNING
+			}
+			add_piety = medium_piety_loss
+			# This is for the install loyalist CB discount
+			set_variable = {
+				name = last_explicit_defied_caliph
+				value = scope:actor
+				years = 30
+			}
+			if = { # IQTA MOD: only a supporter of the Caliph in the struggle turns detractor
+				limit = { has_trait = fp3_struggle_supporter }
+				remove_trait = fp3_struggle_supporter
+				add_trait_force_tooltip = fp3_struggle_detractor
+			}
+		}
+		scope:actor = {
+			trigger_event = fp3_misc_decisions.0011 # Letter event informing player of failure
+		}
+
+		# If we're a clan this interaction affects unity
+		add_house_unity_interaction_effect = {
+			CHARACTER = scope:actor
+			TARGET = scope:recipient
+			VALUE = medium_unity_loss
+			DESC = clan_unity_forment_revolt.desc
+			REVERSE_NON_HOUSE_TARGET = no
+		}
+	}
+
+	# Use piety to increase acceptance
+	send_option = {
+		is_valid = { # IQTA MOD: he pays it on acceptance, so he must have it (as vanilla's piety_level interactions: piety >= massive_piety_value)
+			scope:actor = { piety >= massive_piety_value }
+		}
+		flag = piety_cost_reduction
+		localization = TRADE_PIETY_FOR_BETTER_AI_ACCEPTANCE
+	}
+	send_options_exclusive = no
+
+	ai_targets = {
+		ai_recipients = neighboring_rulers
+	}
+
+	ai_frequency_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 12
+		empire = 12
+		hegemony = 12
+	}
+
+	# Very similar to ai_accept, but ignores effects that are < 10 in value for brevity's sake
+	ai_will_do = {
+		# The caliph generally _wants_ to be chucking these out all over the place.
+		## Basically, the more rulers submit to their authority, the better.
+		### Subs over drubs, as it were.
+		base = 100
+		# Will demand rulers who were installed via the puppet CB
+		modifier = {
+			add = 200
+			scope:recipient = {
+				has_trait = loyal
+				scope:actor = { has_hook = prev }
+			}
+		}
+		modifier = {
+			add = {
+				value = {
+					value = -1
+					add = scope:actor.piety_level
+				}
+				multiply = 10
+			}
+			NOT = { scope:recipient = { has_trait = cynical } }
+		}
+		modifier = {
+			add = -30
+			scope:recipient = {
+				has_trait = cynical
+			}
+		}
+		modifier = {
+			add = 20
+			scope:recipient = { has_trait = zealous }
+		}
+		opinion_modifier = {
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 0.25
+		}
+		modifier = {
+			add = -30
+			scope:recipient = { has_trait = ambitious }
+		}
+		modifier = {
+			add = {
+				value = 1
+				subtract = {
+					value = scope:recipient.max_military_strength
+					divide = { value = scope:actor.current_military_strength min = 1 }
+				}
+				multiply = 10
+			}
+		}
+		# Reign duration
+		modifier = {
+			add = {
+				value = scope:actor.primary_title.title_held_years
+				subtract = 21
+				max = 20
+			}
+		}
+		## Dread
+		modifier = {
+			add = intimidated_halved_reason_value
+			scope:recipient = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 1
+				}
+			}
+		}
+		modifier = {
+			add = cowed_halved_reason_value
+			scope:recipient = {
+				has_dread_level_towards = {
+					target = scope:actor
+					level = 2
+				}
+			}
+		}
+	}
+}

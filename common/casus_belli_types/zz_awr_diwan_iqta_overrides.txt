@@ -1,0 +1,1706 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/casus_belli_types/zzz_iqta_overrides.txt
+@ai_land_expansion_cb_cooldown_years = 15 # IQTA MOD: as vanilla (07_ep3_admin_cbs.txt)
+# IQTA MOD: single-object overrides (last loaded wins). Each is the vanilla casus belli with the edit marked "# IQTA MOD":
+# an empire-level Diwan ruler's wars follow his Diwan Authority (the warlord's raids give way to administrative
+# expansion). Only the independent ruler is affected: Diwan kings keep the Clan wars and get no Expansion; Diwan
+# governors always wage the administrative wars and never the Clan ones; Clan vassals keep their own (vanilla).
+#   Autonomous Emirs: Clan Invasion, Duchy and County Conquest; no Expansion
+#   Delegated Authority: Expansion; no Clan Invasion
+#   Established Administration: Naval Expansion; no Duchy Conquest
+#   Centralized Governance: no County Conquest
+# Seize Peripheral Duchy (against administrative realms) may target a Diwan realm only when it is an empire.
+### from common/casus_belli_types/00_invasion_war.txt
+clan_invasion_war = {
+	icon = vassalization
+	group = invasion
+
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+
+	allow_hostages = no
+	allowed_for_character = {
+		government_has_flag = government_uses_house_unity
+		trigger_if = { # IQTA MOD: Clan Invasion: only at Autonomous Emirs (Diwan empires; Diwan kings: always)
+			limit = {
+				government_has_flag = government_is_iqta
+				is_independent_ruler = yes
+			}
+			iqta_da_below_1_trigger = yes
+		}
+		trigger_else_if = { # IQTA MOD: Diwan governors wage the administrative wars, never the Clan ones
+			limit = { government_has_flag = government_is_iqta }
+			always = no
+		}
+		trigger_else = { always = yes }
+		NAND = {
+			house ?= {
+				has_house_unity_parameter = unity_disable_invasions
+			}
+		}
+		trigger_if = {
+			limit = {
+				house ?= {
+					has_house_unity_parameter = unity_multiple_invasions
+				}
+			}
+			NOT = { has_character_flag = unity_invasion_cooldown }
+		}
+		trigger_else_if = {
+			limit = {
+				house ?= {
+					has_house_unity_parameter = unity_unlimited_invasions
+				}
+			}
+			always = yes
+		}
+		trigger_else = {
+			has_none_of_variables = {
+				name = used_lifetime_invasion
+				name = pending_lifetime_invasion
+			}
+		}
+	}
+
+	allowed_for_character_display_regardless = {
+		has_required_prestige_level_to_declare_war = { LEVEL = 4 }
+
+		custom_tooltip = {
+			text = struggle_involvement_cb_check_failure
+			struggle_blocks_invasion_conquest_cb_trigger = yes
+		}
+		tgp_japan_offensive_wars_ban_trigger = yes
+	}
+
+	allowed_against_character = {
+		scope:attacker.top_liege != scope:defender.top_liege
+	}
+	target_titles = all
+	target_title_tier = kingdom
+	target_de_jure_regions_above = yes
+	ignore_effect = change_title_holder
+	ai_only_against_neighbors = yes
+
+	ai_score_mult = {
+		value = 1
+
+		add = common_cb_ai_score_mult_additive
+		multiply = aggressive_cb_ai_score_mult
+		multiply = common_cb_ai_score_mult
+	}
+
+	valid_to_start = {
+		scope:target = {
+			is_landless_type_title = no
+		}
+		ai_aggressive_cb_constraints = yes
+	}
+
+	should_invalidate = {
+		war_should_invalidate_defender_lost_target_lands_trigger = yes
+	}
+
+	on_invalidated_desc = msg_invasion_war_invalidated_message
+
+	on_invalidated = {
+		scope:attacker = {
+			remove_character_flag = pending_lifetime_invasion # If the war is invalidated, you should be permitted to try again
+			remove_character_flag = unity_invasion_cooldown # Reset cooldown as well
+		}
+	}
+
+	cost = {
+		piety = {
+			value = 0
+			add = common_cb_impious_piety_cost
+		}
+		prestige = {
+			add = {
+				value = 200
+				desc = CB_BASE_COST
+			}
+			add = {
+				value = 20
+				multiply = scope:attacker.sub_realm_size
+				desc = CB_REALM_SIZE_COST
+				max = 5000
+			}
+
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+		scope:attacker = {
+			add_character_flag = pending_lifetime_invasion
+			add_character_flag = {
+				flag = unity_invasion_cooldown
+				years = unity_antagonistic_invasion_cooldown_value
+			}
+		}
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = clan_invasion_war_victory_desc_attacker
+			}
+			desc = clan_invasion_war_victory_desc
+		}
+		triggered_desc = {
+			trigger = {
+				scope:attacker = {
+					is_local_player = yes
+					#Let's not display this warning if you have unlimited invasions
+					NOT = {
+						house ?= { has_house_unity_parameter = unity_unlimited_invasions }
+					}
+				}
+			}
+			desc = invasion_war_warning_desc
+		}
+	}
+
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+
+		#EP2 accolade glory gain for winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_high_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+
+		hidden_effect = {
+			setup_invasion_cb = {
+				titles = target_titles
+				attacker = scope:attacker
+				defender = scope:defender
+				change = scope:change
+				take_occupied = yes
+			}
+		}
+
+		on_victory_invasion_cb_take_occupied_tooltip = { VASSALIZE = yes }
+
+		#If target is lower tier, vassalise them.
+		if = {
+			limit = {
+				scope:defender.primary_title.tier < scope:attacker.primary_title.tier
+			}
+			scope:defender = {
+				change_liege = {
+					liege = scope:attacker
+					change = scope:change
+				}
+			}
+		}
+
+		#If target has any personally-held titles of equal tier, excepting empires take them.
+		#If target is equal tier,
+		else_if = {
+			limit = {
+				#Conquering, or indirectly butchering, an entire empire in one war is a bit much.
+				scope:defender.primary_title.tier < tier_empire
+				scope:defender.primary_title.tier = scope:attacker.primary_title.tier
+			}
+			every_in_list = {
+				list = target_titles
+				limit = {
+					holder.top_liege = scope:defender
+				}
+				change_title_holder = {
+					holder = scope:attacker
+					change = scope:change
+				}
+			}
+		}
+
+		hidden_effect = { resolve_title_and_vassal_change = scope:change }
+
+		# Attacker gets Prestige Experience, Defender loses Prestige, all other participants gain Prestige based on their war contribution.
+		# Prestige level progress for the attacker
+		scope:attacker = {
+			add_prestige_experience = {
+				value = major_prestige_value
+			}
+			add_character_flag = used_lifetime_invasion
+			remove_character_flag = pending_lifetime_invasion
+		}
+
+		# Prestige loss for the defender
+		scope:defender = {
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = invasion_war_white_peace_desc_defender
+			}
+			desc = invasion_war_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		on_white_peace_effect = yes
+
+		#EP2 accolade glory gain for doing ok against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
+		scope:defender = { accolade_defender_war_end_glory_gain_med_effect = yes }
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker # Not important as the scales are identical
+			FAME_BASE = major_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+
+		scope:attacker = {
+			add_prestige = mongol_invasion_cb_prestige_white_peace
+			add_character_flag = used_lifetime_invasion
+			remove_character_flag = pending_lifetime_invasion
+		}
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = invasion_war_white_peace_desc_defender
+			}
+			desc = invasion_war_white_peace_desc
+		}
+	}
+
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+
+		scope:defender = {
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_high_effect = yes
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 5
+			}
+			add_prestige = {
+				value = massive_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		setup_invasion_cb = {
+			titles = target_titles
+			attacker = scope:attacker
+			defender = scope:defender
+			claimant = scope:claimant
+			victory = no
+		}
+
+		# Attacker loses Prestige, all other war participants gain Prestige (Defender gains full prestige, all allies on both sides gain based on war contribution).
+		modify_all_participants_fame_values = {
+			WINNER = scope:defender
+			LOSER = scope:attacker
+			FAME_BASE = scope:cb_prestige_factor # Set by 'setup_claim_cb'
+			IS_RELIGIOUS_WAR = no
+			WINNER_FAME_SCALE = scale_10_war_defender_win
+			LOSER_FAME_SCALE = -10
+			WINNER_ALLY_FAME_SCALE = 10
+			LOSER_ALLY_FAME_SCALE = 10
+		}
+
+		scope:attacker = {
+			save_temporary_scope_as = loser
+			add_character_flag = used_lifetime_invasion
+			remove_character_flag = pending_lifetime_invasion
+		}
+	}
+
+	transfer_behavior = transfer
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "INVASION_WAR_NAME"
+	war_name_base = "INVASION_WAR_NAME_BASE"
+	cb_name = "CLAN_INVASION_CB_NAME"
+
+	interface_priority = 100
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+
+	max_ai_diplo_distance_to_title = 500
+}
+
+### from common/casus_belli_types/00_conquest.txt
+duchy_conquest_cb = {
+	icon = duchy_conquest_cb
+	group = conquest
+
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+
+	allowed_for_character = {
+		trigger_if = { # IQTA MOD: Duchy Conquest: lost at Established Administration (Diwan empires; Diwan kings: always)
+			limit = {
+				government_has_flag = government_is_iqta
+				is_independent_ruler = yes
+			}
+			iqta_da_below_2_trigger = yes
+		}
+		trigger_else_if = { # IQTA MOD: Diwan governors wage the administrative wars, never the Clan ones
+			limit = { government_has_flag = government_is_iqta }
+			always = no
+		}
+		trigger_else = { always = yes }
+		can_use_conquest_cbs_trigger = yes
+		NOT = {
+			government_has_flag = government_is_landless_adventurer
+		}
+	}
+
+	allowed_for_character_display_regardless = {
+		trigger_if = {
+			limit = {
+				highest_held_title_tier >= tier_kingdom
+			}
+			prestige_level > -1
+		}
+		trigger_else = {
+			has_required_prestige_level_to_declare_war = { LEVEL = 3 }
+		}
+
+		# Struggle constraint
+		custom_tooltip = {
+			text = struggle_involvement_cb_check_failure
+			struggle_blocks_invasion_conquest_cb_trigger = yes
+		}
+		tgp_japan_offensive_wars_ban_trigger = yes
+	}
+
+	allowed_against_character = {
+		scope:attacker.top_liege != scope:defender.top_liege
+		NAND = {
+			scope:attacker = { government_has_flag = government_is_nomadic }
+			scope:defender = { government_has_flag = government_is_nomadic }
+		}
+	}
+	target_titles = all
+	target_title_tier = duchy
+	target_de_jure_regions_above = yes
+	ignore_effect = change_title_holder
+
+	ai_can_target_all_titles = {
+		can_use_viking_invasion_cbs_trigger = yes
+	}
+	ai_score_mult = {
+		value = viking_conquest_ai_score_value
+
+		add = common_cb_ai_score_mult_additive
+		multiply = aggressive_cb_ai_score_mult
+		multiply = common_cb_ai_score_mult
+	}
+
+	valid_to_start = {
+		scope:target = {
+			is_landless_type_title = no
+			any_in_de_jure_hierarchy = {
+				tier = tier_county
+				neighboring_county_or_viking_conquest_trigger = { CHARACTER = root }
+			}
+		}
+		ai_aggressive_cb_constraints = yes
+	}
+
+	should_invalidate = {
+		war_should_invalidate_defender_lost_target_lands_trigger = yes
+	}
+
+	on_invalidated_desc = msg_religious_war_invalidation_region_message
+
+	on_invalidated = { }
+
+	cost = {
+		piety = {
+			add = common_cb_impious_piety_cost
+			add = duchy_cb_piety_base_cost
+			multiply = common_cb_piety_cost_multiplier
+		}
+		prestige = {
+			add = duchy_cb_prestige_base_cost
+			multiply = common_cb_prestige_cost_multiplier
+			multiply = conquest_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = county_conquest_cb_victory_desc_attacker
+			}
+			desc = county_conquest_cb_victory_desc
+		}
+	}
+
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+
+		#EP2 accolade glory gain for winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+
+		# go through the dejure hierarchy under target titles, transfer eligible vassals and seize counties from ineligible ones
+		every_in_list = {
+			list = target_titles
+			custom_tooltip = CONQUEST_CB_TITLE
+
+			conquest_cb_title_transfer = {
+				RELIGIOUS_WAR = no
+			}
+		}
+
+		every_in_list = {
+			list = vassals_taken
+			change_liege = {
+				liege = scope:attacker
+				change = scope:change
+			}
+		}
+
+		every_in_list = {
+			list = titles_taken
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		# Prestige Progress for the Attacker
+		every_in_list = {
+			list = target_titles
+			scope:attacker = {
+				add_prestige_experience = medium_prestige_value
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_white_peace_desc_defender
+			}
+			desc = county_conquest_cb_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		on_white_peace_effect = yes
+
+		#EP2 accolade glory gain for doing pretty good against higher ranked enemy
+		scope:defender = { accolade_defender_war_end_glory_gain_low_effect = yes }
+
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker # not impactful as the scale are identical
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_defeat_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = county_conquest_cb_defeat_desc_attacker
+			}
+			desc = county_conquest_cb_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+
+		scope:defender = {
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_med_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = major_prestige_value
+			}
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 3
+			}
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	transfer_behavior = transfer
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "CONQUEST_WAR_NAME"
+	war_name_base = "CONQUEST_WAR_NAME_BASE"
+	cb_name = "CONQUEST_DUCHY_CB_NAME"
+
+	interface_priority = 79
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+}
+
+### from common/casus_belli_types/00_conquest.txt
+county_conquest_cb = {
+	icon = county_conquest_cb
+	group = conquest
+
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+
+	allowed_for_character = {
+		trigger_if = { # IQTA MOD: County Conquest: lost at Centralized Governance (Diwan empires; Diwan kings: always)
+			limit = {
+				government_has_flag = government_is_iqta
+				is_independent_ruler = yes
+			}
+			iqta_da_below_3_trigger = yes
+		}
+		trigger_else_if = { # IQTA MOD: Diwan governors wage the administrative wars, never the Clan ones
+			limit = { government_has_flag = government_is_iqta }
+			always = no
+		}
+		trigger_else = { always = yes }
+		can_use_conquest_cbs_trigger = yes
+		NOT = {
+			government_has_flag = government_is_landless_adventurer
+		}
+	}
+
+	allowed_for_character_display_regardless = {
+		# Struggle constraint - Note: This is the CB you get in FP2 opportunity, if you need to debug, test it here first.
+		custom_tooltip = {
+			text = struggle_involvement_cb_check_failure
+			struggle_blocks_invasion_conquest_cb_trigger = yes
+		}
+		tgp_japan_offensive_wars_ban_trigger = yes
+	}
+
+	allowed_against_character = {
+		scope:attacker.top_liege != scope:defender.top_liege
+		NAND = {
+			scope:attacker = { government_has_flag = government_is_nomadic }
+			scope:defender = { government_has_flag = government_is_nomadic }
+		}
+	}
+	target_titles = all
+	target_title_tier = county
+	ignore_effect = change_title_holder
+
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+
+	ai_can_target_all_titles = {
+		can_use_viking_invasion_cbs_trigger = yes
+	}
+	ai_score_mult = {
+		value = viking_conquest_ai_score_value
+
+		add = common_cb_ai_score_mult_additive
+		multiply = aggressive_cb_ai_score_mult
+		multiply = common_cb_ai_score_mult
+	}
+
+	valid_to_start = {
+		scope:target = {
+			is_landless_type_title = no
+			neighboring_county_or_viking_conquest_trigger = { CHARACTER = root }
+		}
+	}
+
+	should_invalidate = {
+		war_should_invalidate_defender_lost_target_lands_trigger = yes
+	}
+
+	on_invalidated_desc = msg_county_conquest_war_invalidated_message
+	on_invalidated = {}
+
+	cost = {
+		piety = {
+			add = county_cb_piety_base_cost
+			multiply = common_cb_piety_cost_multiplier
+		}
+		prestige = {
+			add = county_cb_prestige_base_cost
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = county_conquest_cb_victory_desc_attacker
+			}
+			desc = county_conquest_cb_victory_desc
+		}
+	}
+
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+
+		#EP2 accolade glory gain for winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+
+		#As this is just a county conquest, simply grab the designated county.
+		every_in_list = {
+			list = target_titles
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		# Prestige Progress for the Attacker
+		every_in_list = {
+			list = target_titles
+			scope:attacker = {
+				add_prestige_experience = minor_prestige_value
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_white_peace_desc_defender
+			}
+			desc = county_conquest_cb_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		on_white_peace_effect = yes
+		# Prestige loss for the attacker
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker # Not important as the scales are identical
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_defeat_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = county_conquest_cb_defeat_desc_attacker
+			}
+			desc = county_conquest_cb_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+
+		scope:defender = {
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_low_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 2
+			}
+			add_prestige = medium_prestige_loss
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	transfer_behavior = transfer
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "CONQUEST_WAR_NAME"
+	war_name_base = "CONQUEST_WAR_NAME_BASE"
+	cb_name = "CONQUEST_COUNTY_CB_NAME"
+
+	interface_priority = 79
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+}
+
+### from common/casus_belli_types/07_ep3_admin_cbs.txt
+expansion_cb = {
+	icon = county_expansion
+	group = conquest
+
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+
+	allowed_for_character_display_regardless = {
+		tgp_japan_offensive_wars_ban_trigger = yes
+	}
+
+	allowed_for_character = {
+		trigger_if = { # IQTA MOD: Expansion: from Delegated Authority (Diwan empires; Diwan kings: never; Diwan governors: always)
+			limit = {
+				government_has_flag = government_is_iqta
+				is_independent_ruler = yes
+			}
+			iqta_da_at_least_1_trigger = yes
+		}
+		OR = {
+			government_has_mechanic = administrative
+			house ?= { has_house_modifier = bp3_bosporan_kingdom_modifier }
+		}
+		NOR = {
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_celestial
+		}
+	}
+
+	allowed_against_character = {
+		scope:attacker.top_liege != scope:defender.top_liege
+	}
+	target_titles = neighbor_land
+	target_title_tier = county
+	ignore_effect = change_title_holder
+
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+
+	ai_only_against_neighbors = yes
+
+	ai_score_mult = {
+		value = viking_conquest_ai_score_value
+
+		add = common_cb_ai_score_mult_additive
+		multiply = aggressive_cb_ai_score_mult
+		multiply = common_cb_ai_score_mult
+	}
+
+	valid_to_start = {
+		scope:target = {
+			is_landless_type_title = no
+		}
+		trigger_if = {
+			limit = {
+				scope:attacker = {
+					NOT = { government_has_mechanic = administrative }
+					house ?= { has_house_modifier = bp3_bosporan_kingdom_modifier }
+				}
+			}
+			scope:target.title_province = {
+				geographical_region = black_sea_coast_region
+			}
+		}
+		ai_land_expansion_cb_constraints = yes
+	}
+
+	should_invalidate = {
+		war_should_invalidate_defender_lost_target_lands_trigger = yes
+	}
+
+	on_invalidated_desc = msg_county_conquest_war_invalidated_message
+	on_invalidated = {}
+
+	cost = {
+		influence = {
+			add = county_cb_influence_base_cost
+			multiply = common_cb_cost_multiplier
+		}
+		prestige = {
+			add = county_cb_prestige_base_cost_with_influence
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+		scope:attacker = {
+			if = {
+				limit = {
+					is_ai = yes
+					is_governor = yes
+				}
+				set_variable = {
+					name = ai_land_expansion_cb_cooldown
+					years = @ai_land_expansion_cb_cooldown_years
+				}
+			}
+		}
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = county_conquest_cb_victory_desc_attacker
+			}
+			desc = county_conquest_cb_victory_desc
+		}
+	}
+
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+
+		# EP2 accolade glory gain for winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+
+		# Grab the designated county.
+		every_in_list = {
+			list = target_titles
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		# Prestige Progress for the Attacker
+		every_in_list = {
+			list = target_titles
+			scope:attacker = {
+				add_prestige_experience = minor_prestige_value
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_white_peace_desc_defender
+			}
+			desc = county_conquest_cb_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		on_white_peace_effect = yes
+		# Prestige loss for the attacker
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker # Not important as the scales are identical
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_defeat_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = county_conquest_cb_defeat_desc_attacker
+			}
+			desc = county_conquest_cb_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+
+		scope:defender = {
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_high_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 2
+			}
+			add_prestige = medium_prestige_loss
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	transfer_behavior = transfer
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "EXPANSION_WAR_NAME"
+	war_name_base = "EXPANSION_WAR_NAME_BASE"
+	cb_name = "EXPANSION_COUNTY_CB_NAME"
+
+	interface_priority = 83
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+}
+
+### from common/casus_belli_types/07_ep3_admin_cbs.txt
+naval_expansion_cb = {
+	icon = naval_county_expansion
+	group = conquest
+
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+
+	allowed_for_character_display_regardless = {
+		tgp_japan_offensive_wars_ban_trigger = yes
+	}
+
+	allowed_for_character = {
+		trigger_if = { # IQTA MOD: Naval Expansion: from Established Administration (Diwan empires; Diwan kings: never; Diwan governors: always)
+			limit = {
+				government_has_flag = government_is_iqta
+				is_independent_ruler = yes
+			}
+			iqta_da_at_least_2_trigger = yes
+		}
+		OR = {
+			government_has_mechanic = administrative
+			house ?= { has_house_modifier = bp3_bosporan_kingdom_modifier }
+		}
+		any_sub_realm_county = {
+			is_coastal_county = yes
+		}
+		NOR = {
+			government_has_flag = government_is_landless_adventurer
+			government_has_flag = government_is_celestial
+		}
+	}
+
+	allowed_against_character = {
+		scope:attacker.top_liege != scope:defender.top_liege
+	}
+	target_titles = neighbor_land_or_water
+	target_title_tier = county
+	ignore_effect = change_title_holder
+
+	attacker_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 150
+	defender_score_from_battles_scale = 150
+
+	ai_only_against_neighbors = yes
+
+	ai_score_mult = {
+		value = viking_conquest_ai_score_value
+
+		add = common_cb_ai_score_mult_additive
+		multiply = aggressive_cb_ai_score_mult
+		multiply = common_cb_ai_score_mult
+	}
+
+	# Target county has to be coastal and not border you.
+	valid_to_start = {
+		ai_naval_expansion_cb_constraints = yes
+		scope:target = {
+			is_coastal_county = yes
+		}
+		NOT = {
+			any_sub_realm_county = {
+				any_neighboring_county = { this = scope:target }
+			}
+		}
+		trigger_if = {
+			limit = {
+				scope:attacker = {
+					NOT = { government_has_mechanic = administrative }
+					house ?= { has_house_modifier = bp3_bosporan_kingdom_modifier }
+				}
+			}
+			scope:target.title_province = {
+				geographical_region = black_sea_coast_region
+			}
+		}
+	}
+
+	should_invalidate = {
+		war_should_invalidate_defender_lost_target_lands_trigger = yes
+	}
+
+	on_invalidated_desc = msg_county_conquest_war_invalidated_message
+	on_invalidated = {}
+
+	cost = {
+		influence = {
+			add = county_cb_influence_base_cost
+			multiply = common_cb_cost_multiplier
+		}
+		prestige = {
+			add = county_cb_prestige_base_cost_with_influence
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = county_conquest_cb_victory_desc_attacker
+			}
+			desc = county_conquest_cb_victory_desc
+		}
+	}
+
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+
+		# EP2 accolade glory gain for winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_low_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+
+		# Grab the designated county.
+		every_in_list = {
+			list = target_titles
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		# Prestige Progress for the Attacker
+		every_in_list = {
+			list = target_titles
+			scope:attacker = {
+				add_prestige_experience = minor_prestige_value
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_white_peace_desc_defender
+			}
+			desc = county_conquest_cb_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		on_white_peace_effect = yes
+		# Prestige loss for the attacker
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker # Not important as the scales are identical
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_defeat_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = county_conquest_cb_defeat_desc_attacker
+			}
+			desc = county_conquest_cb_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+
+		scope:defender = {
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_high_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 2
+			}
+			add_prestige = medium_prestige_loss
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = minor_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	transfer_behavior = transfer
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "EXPANSION_WAR_NAME"
+	war_name_base = "EXPANSION_WAR_NAME_BASE"
+	cb_name = "NAVAL_EXPANSION_COUNTY_CB_NAME"
+
+	interface_priority = 81
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.8
+
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 150
+}
+
+### from common/casus_belli_types/07_ep3_wars.txt
+admin_barbarian_conquest_cb = {
+	icon = duchy_expansion
+	group = conquest
+
+	combine_into_one = yes
+	should_show_war_goal_subview = yes
+	mutually_exclusive_titles = { always = yes }
+
+	attacker_score_from_occupation_scale = 450
+	defender_score_from_occupation_scale = 150
+	attacker_score_from_battles_scale = 450
+	defender_score_from_battles_scale = 150
+
+	allowed_for_character = {
+		NOT = {
+			government_has_flag = government_is_landless_adventurer
+		}
+		is_landed = yes
+	}
+
+	allowed_for_character_display_regardless = {
+		tgp_japan_offensive_wars_ban_trigger = yes
+	}
+
+	allowed_against_character = {
+		scope:defender = {
+			government_has_mechanic = administrative
+		}
+		trigger_if = { # IQTA MOD: only a Diwan empire is a target (a Diwan king rules as a Clan)
+			limit = { scope:defender = { government_has_flag = government_is_iqta } }
+			scope:defender.top_liege = { highest_held_title_tier >= tier_empire }
+		}
+		scope:attacker = {
+			ALL_FALSE = {
+				top_liege = scope:defender.top_liege
+				liege = scope:defender
+			}
+		}
+	}
+	target_titles = neighbor_land_or_water
+	target_title_tier = duchy
+	target_de_jure_regions_above = yes
+	ignore_effect = change_title_holder
+
+	ai_only_against_neighbors = yes
+
+	ai_score_mult = {
+		value = 3.5
+
+		add = common_cb_ai_score_mult_additive
+		multiply = aggressive_cb_ai_score_mult
+		multiply = common_cb_ai_score_mult
+	}
+
+	valid_to_start = {
+		scope:target = {
+			# You need to border the targeted area, unless it's coastal
+			any_in_de_jure_hierarchy = {
+				tier = tier_county
+				OR = {
+					is_coastal_county = yes
+					any_neighboring_county = {
+						holder = {
+							target_is_same_character_or_above = root
+						}
+					}
+				}
+			}
+			# You may never take the capital duchy
+			this != scope:defender.top_liege.capital_county.duchy
+			# If the top liege is an emperor or hegemon, we cannot target their de jure empire
+			trigger_if = {
+				limit = {
+					scope:defender.top_liege.primary_title.tier >= tier_empire
+				}
+				empire != scope:defender.top_liege.capital_county.empire
+			}
+			# If the top liege is a king, we cannot target their de jure kingdom
+			trigger_if = {
+				limit = {
+					scope:defender.top_liege.primary_title.tier = tier_kingdom
+				}
+				kingdom != scope:defender.top_liege.primary_title
+			}
+		}
+		ai_aggressive_cb_constraints = yes
+	}
+
+	should_invalidate = {
+		war_should_invalidate_defender_lost_target_lands_trigger = yes
+	}
+
+	on_invalidated_desc = msg_religious_war_invalidation_region_message
+
+	on_invalidated = { }
+
+	cost = {
+		piety = {
+			value = 0
+			add = common_cb_impious_piety_cost
+		}
+		prestige = {
+			value = 0
+			# scale base value based on number of counties x 50
+			add = {
+				every_in_list = {
+					list = target_titles
+					every_in_de_jure_hierarchy = { # goes down, not up
+						limit = {
+							tier = tier_county
+							holder.top_liege = scope:defender
+						}
+						add = 50
+					}
+				}
+				desc = CB_CLAIM_COST_TARGET_TITLES
+			}
+
+			multiply = common_cb_prestige_cost_multiplier
+		}
+	}
+
+	on_declaration = {
+		on_declared_war = yes
+	}
+
+	on_victory_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:attacker = { is_local_player = yes } }
+				desc = county_conquest_cb_victory_desc_attacker
+			}
+			desc = county_conquest_cb_victory_desc
+		}
+	}
+
+	on_victory = {
+		on_victory_aggressive_war_effect = yes
+
+		#EP2 accolade glory gain for winning against higher ranked enemy
+		scope:attacker = { accolade_attacker_war_end_glory_gain_med_effect = yes }
+
+		create_title_and_vassal_change = {
+			type = conquest
+			save_scope_as = change
+			add_claim_on_loss = yes
+		}
+
+		# go through the dejure hierarchy under target titles, transfer eligible vassals and seize counties from ineligible ones
+		every_in_list = {
+			list = target_titles
+			custom_tooltip = CONQUEST_CB_TITLE
+
+			conquest_cb_title_transfer = {
+				RELIGIOUS_WAR = no
+			}
+		}
+
+		every_in_list = {
+			list = vassals_taken
+			change_liege = {
+				liege = scope:attacker
+				change = scope:change
+			}
+		}
+
+		every_in_list = {
+			list = titles_taken
+			change_title_holder = {
+				holder = scope:attacker
+				change = scope:change
+				take_baronies = yes
+			}
+		}
+
+		resolve_title_and_vassal_change = scope:change
+
+		# Prestige Progress for the Attacker
+		every_in_list = {
+			list = target_titles
+			scope:attacker = {
+				add_prestige_experience = medium_prestige_value
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_white_peace_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_white_peace_desc_defender
+			}
+			desc = county_conquest_cb_white_peace_desc
+		}
+	}
+
+	on_white_peace = {
+		on_white_peace_effect = yes
+
+		#EP2 accolade glory gain for doing pretty good against higher ranked enemy
+		scope:defender = { accolade_defender_war_end_glory_gain_low_effect = yes }
+
+		scope:attacker = {
+			add_prestige = {
+				value = minor_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:attacker # not impactful as the scale are identical
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	on_defeat_desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:defender = { is_local_player = yes } }
+				desc = county_conquest_cb_defeat_desc_defender
+			}
+			triggered_desc = {
+				trigger = {
+					scope:attacker = {
+						is_local_player = yes
+						has_targeting_faction = yes
+					}
+				}
+				desc = county_conquest_cb_defeat_desc_attacker
+			}
+			desc = county_conquest_cb_defeat_desc
+		}
+	}
+
+	on_defeat = {
+		on_defeat_aggressive_war_effect = yes
+
+		scope:defender = {
+			#EP2 accolade glory gain for winning against higher ranked enemy
+			accolade_defender_war_end_glory_gain_high_effect = yes
+			# Prestige for Defender
+			add_prestige_war_defender_effect = {
+				PRESTIGE_VALUE = medium_prestige_value
+			}
+		}
+
+		# Prestige loss for the attacker
+		scope:attacker = {
+			pay_short_term_gold_reparations_effect = {
+				GOLD_VALUE = 3
+			}
+			add_prestige = {
+				value = major_prestige_value
+				multiply = -1.0
+			}
+		}
+
+		# Allies on both sides get full prestige value for helping in the war, based on their war participation.
+		modify_allies_of_participants_fame_values = {
+			WINNER = scope:defender
+			FAME_BASE = medium_prestige_value
+			IS_RELIGIOUS_WAR = no
+			WINNER_ALLY_FAME_SCALE = 1
+			LOSER_ALLY_FAME_SCALE = 1
+		}
+	}
+
+	transfer_behavior = transfer
+
+	on_primary_attacker_death = inherit
+	on_primary_defender_death = inherit
+
+	attacker_allies_inherit = yes
+	defender_allies_inherit = yes
+
+	war_name = "CONQUEST_WAR_NAME"
+	war_name_base = "CONQUEST_WAR_NAME_BASE"
+	cb_name = "BARBARIAN_ADMIN_CONQUEST_DUCHY_CB_NAME"
+
+	interface_priority = 79
+
+	use_de_jure_wargoal_only = yes
+
+	attacker_wargoal_percentage = 0.5
+	attacker_ticking_warscore = 0.165
+
+	max_defender_score_from_occupation = 150
+	max_attacker_score_from_occupation = 450
+}

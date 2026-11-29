@@ -1,0 +1,1905 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/decisions/dlc_decisions/ep_3/zzz_iqta_overrides.txt
+# IQTA MOD: single-object overrides (last loaded wins). Kept in dlc_decisions/ep_3 so it loads after the vanilla
+# 06_ep3_admin_decisions.txt there: the game reads a folder's own files before its subfolders, so a top-level
+# common/decisions/zzz file loaded too early and the vanilla decisions in this subfolder won.
+# Each object below is the current vanilla object with the edits marked "# IQTA MOD"; everything else in the vanilla
+# files is untouched. See README "VANILLA OBJECTS OVERRIDDEN".
+### from common/decisions/30_activity_decisions.txt
+petition_liege_decision = {
+	ai_check_interval = 0
+	sort_order = 200
+
+	selection_tooltip = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					liege = { tgp_is_ceremonial_regent_trigger = yes }
+				}
+				desc = petition_liege_decision_tooltip_non_royal
+			}
+			desc = petition_liege_decision_tooltip
+		}
+	}
+	desc = petition_liege_decision_desc
+	picture = {
+		trigger = { #This is not the ceremonial liege
+			tgp_is_ceremonial_petition_shown_trigger = yes
+			top_liege = {
+				culture ?= {
+					has_graphical_japanese_culture_group_trigger = yes
+					has_cultural_tradition = tradition_tgp_bushido # Shogunate
+				}
+				has_government = japan_feudal_government
+				tgp_has_ceremonial_liege_title_trigger = no
+			}
+		}
+		reference = "gfx/interface/illustrations/event_story/tgp_japanese_shogunate.dds"
+	}
+	picture = {
+		trigger = { #This is not the ceremonial liege
+			tgp_is_ceremonial_petition_shown_trigger = yes
+			top_liege.culture ?= { has_graphical_japanese_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_house_fief.dds"
+	}
+	picture = { #This is not the ceremonial liege
+		trigger = {
+			tgp_is_ceremonial_petition_shown_trigger = yes
+			top_liege.culture = { has_graphical_east_asia_culture_group_trigger = yes }
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_retire.dds"
+	}
+	picture = { #This is the true top liege
+		trigger = {
+			tgp_is_ceremonial_petition_shown_trigger = no
+			top_liege ?= {
+				culture = { has_graphical_east_asia_culture_group_trigger = yes }
+			}
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_kowtow.dds"
+	}
+	picture = {
+		trigger = {
+			NOR = {
+				government_has_flag = government_is_tribal
+				government_has_flag = government_is_theocracy
+				top_liege ?= { government_has_flag = government_is_tribal }
+				top_liege ?= { government_has_flag = government_is_theocracy }
+			}
+			OR = {
+				culture = { has_cultural_pillar = heritage_byzantine }
+				top_liege ?= {
+					OR = {
+						culture = { has_cultural_pillar = heritage_byzantine }
+						capital_barony ?= title:b_constantinople
+						is_roman_emperor_primary_title_trigger = yes
+					}
+				}
+			}
+		}
+		reference = "gfx/interface/illustrations/decisions/ep3_cerimonial_decision.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_knight_kneeling.dds"
+	}
+
+	cost = {
+		prestige = {
+			value = 0
+			if = {
+				limit = { petition_liege_admin_valid_trigger = no }
+				add = standard_activity_base_cost
+			}
+		}
+		influence = {
+			value = 0
+			if = {
+				limit = { petition_liege_admin_valid_trigger = yes }
+				add = standard_activity_base_cost
+			}
+		}
+	}
+
+	cooldown = {
+		days = standard_petition_liege_cooldown_time
+	}
+
+	is_shown = {
+		liege ?= { has_royal_court = yes }
+		is_playable_character = yes
+		top_liege != this
+		tgp_is_ceremonial_liege_trigger = no
+		has_dlc_feature = royal_court
+	}
+
+	is_valid = {
+		exists = liege
+	}
+
+	is_valid_showing_failures_only = {
+		is_available_adult = yes
+		liege ?= { is_available_adult = yes }
+		is_at_war_with_liege = no
+		trigger_if = {
+			limit = {
+				is_ai = no
+				has_royal_court = yes
+			}
+			has_spawned_court_events = no # should only be used for human players
+		}
+		trigger_if = {
+			limit = {
+				government_allows = merit
+			}
+			merit_level >= 3
+		}
+		trigger_if = { # Gold
+			limit = { scope:petition_liege_gold = yes }
+		}
+		trigger_if = { # Council
+			limit = {
+				AND = {
+					scope:petition_liege_council_seat = yes
+					petition_liege_council_seat_trigger = { HOUSE = root.house LIEGE = root.liege }
+				}
+			}
+			custom_tooltip = {
+				text = petition_liege_council_seat_liege_tt
+				petition_liege_council_seat_liege_trigger = yes
+			}
+			custom_tooltip = {
+				text = petition_liege_council_seat_me_tt
+				petition_liege_council_seat_trigger = { HOUSE = root.house LIEGE = root.liege }
+			}
+		}
+		trigger_if = { # Family Council
+			limit = { scope:petition_liege_council_seat_family = yes }
+			custom_tooltip = {
+				text = petition_liege_council_seat_liege_tt
+				petition_liege_council_seat_liege_trigger = yes
+			}
+			custom_tooltip = {
+				text = petition_liege_council_seat_family_tt
+				petition_liege_council_seat_family_trigger = { HOUSE = root.house LIEGE = root.liege }
+			}
+		}
+		trigger_if = { # Court Position
+			limit = { scope:petition_liege_court_position = yes }
+			custom_tooltip = {
+				text = petition_liege_court_position_me_tt
+				petition_liege_court_position_trigger = { HOUSE = root.house }
+			}
+		}
+		trigger_if = { # Family Court Position
+			limit = { scope:petition_liege_court_position_family = yes }
+			custom_tooltip = {
+				text = petition_liege_court_position_family_tt
+				petition_liege_court_position_family_trigger = { HOUSE = root.house }
+			}
+		}
+		trigger_if = { # Family Governorship
+			limit = { scope:petition_liege_governorship_family = yes }
+			custom_tooltip = {
+				text = petition_liege_governorship_tt
+				petition_liege_governorship_trigger = yes
+			}
+			custom_tooltip = {
+				text = petition_liege_governorship_family_count_tt
+				petition_liege_governorship_family_count_trigger = yes
+			}
+			custom_tooltip = {
+				text = petition_liege_governorship_family_valid_tt
+				petition_liege_governorship_family_valid_trigger = yes
+			}
+		}
+		trigger_if = { # House Governorship Rights
+			limit = { scope:petition_liege_house_governorship_rights = yes }
+			petition_liege_house_governorship_rights_trigger = yes
+		}
+		trigger_if = { # Pay Debt
+			limit = { scope:petition_liege_pay_debt = yes }
+			custom_tooltip = {
+				text = petition_liege_pay_debt_me_tt
+				gold <= -100
+			}
+			custom_tooltip = {
+				text = petition_liege_pay_debt_liege_tt
+				liege.gold >= petitioner_debt_positivization_root_value
+			}
+		}
+		trigger_if = { # War Aid
+			limit = { scope:petition_liege_war_aid = yes }
+			custom_tooltip = { # Must not be in any war involving liege
+				text = petition_liege_war_aid_liege_tt
+				petition_liege_war_aid_share_trigger = yes
+			}
+			custom_tooltip = { # Losing an external war
+				text = petition_liege_war_aid_tt
+				petition_liege_war_aid_trigger = yes
+			}
+			custom_tooltip = { # Liege not at war themselves
+				text = petition_liege_internal_war_aid_tt
+				petition_war_aid_liege_ally_value >= petition_war_aid_rebels_value
+			}
+			custom_tooltip = { # Liege not at war themselves
+				text = petition_liege_external_war_aid_tt
+				petition_liege_war_liege_involvement_trigger = yes
+			}
+		}
+		trigger_if = { # Vassal War
+			limit = { scope:petition_liege_vassal_war = yes }
+			custom_tooltip = {
+				text = petition_liege_vassal_war_tt
+				petition_liege_vassal_war_trigger = yes
+			}
+		}
+		trigger_if = { # Faction War
+			limit = { scope:petition_liege_faction_war = yes }
+			custom_tooltip = {
+				text = petition_liege_faction_war_tt
+				any_targeting_faction = { target_of_powerful_faction_trigger = yes }
+			}
+		}
+		trigger_if = { # Bailiffs
+			limit = { scope:petition_liege_county_control = yes }
+			custom_tooltip = {
+				text = petition_liege_county_control_tt
+				any_held_title = { petition_liege_county_control_trigger = yes }
+			}
+		}
+		trigger_if = { # Convert
+			limit = { scope:petition_liege_county_convert = yes }
+			faith = liege.faith
+			custom_tooltip = {
+				text = petition_liege_county_convert_tt
+				any_held_title = { petition_liege_county_convert_trigger = yes }
+			}
+		}
+		trigger_if = { # Opinion
+			limit = { scope:petition_liege_popular_opinion = yes }
+			custom_tooltip = {
+				text = petition_liege_popular_opinion_tt
+				any_held_title = { petition_liege_popular_opinion_trigger = yes }
+			}
+		}
+		trigger_if = { # Fortify
+			limit = { scope:petition_liege_fortify_border = yes }
+			custom_tooltip = {
+				text = petition_liege_fortify_border_tt
+				any_held_title = { petition_liege_fortify_border_trigger = yes }
+			}
+			custom_tooltip = {
+				text = petition_liege_debt_tt
+				NOT = { liege.gold < 0 }
+			}
+		}
+		trigger_if = { # Liege Title
+			limit = { scope:petition_liege_title_liege = yes }
+			custom_tooltip = {
+				text = petition_liege_title_liege_tt
+				any_claim = { petition_liege_title_liege_trigger = yes }
+			}
+		}
+		trigger_if = { # Vassal Title
+			limit = { scope:petition_liege_title_vassal = yes }
+			custom_tooltip = {
+				text = petition_liege_title_vassal_liege_tt
+				# Only relevant if revocation is possible
+				liege = { has_realm_law_flag = title_revocation_allowed }
+			}
+			custom_tooltip = {
+				text = petition_liege_title_vassal_claim_tt
+				any_claim = { petition_liege_title_vassal_trigger = yes }
+			}
+		}
+		trigger_if = { # Construct City
+			limit = { scope:petition_liege_construct_city = yes }
+			custom_tooltip = {
+				text = petition_liege_construct_city_tt
+				any_held_title = { petition_liege_construct_city_trigger = yes }
+			}
+			custom_tooltip = {
+				text = petition_liege_construct_city_liege_tt
+				liege.gold > main_building_tier_1_cost
+			}
+		}
+		trigger_if = { # Construct Temple
+			limit = {
+				scope:petition_liege_construct_temple = yes
+				liege = { tgp_is_ceremonial_regent_trigger = no }
+			}
+			custom_tooltip = {
+				text = petition_liege_construct_temple_tt
+				any_held_title = { petition_liege_construct_temple_trigger = yes }
+			}
+			custom_tooltip = {
+				text = petition_liege_construct_city_liege_tt
+				liege.gold > main_building_tier_1_cost
+			}
+		}
+		trigger_if = { # Prosperity
+			limit = { scope:petition_liege_prosperity = yes }
+			custom_tooltip = {
+				text = petition_liege_prosperity_tt
+				exists = liege
+				liege.capital_province.county.prosperity_level >= petitioner_prosperity_difference_decision_value
+			}
+		}
+		trigger_if = { # House Fief
+			limit = { scope:petition_liege_house_fief = yes }
+			custom_tooltip = {
+				text = petition_liege_house_fief_tt
+				has_tgp_dlc_trigger = yes
+				has_government = japan_administrative_government
+			}
+		}
+		trigger_if = { # IQTA MOD: Hereditary Rule
+			limit = { scope:petition_liege_iqta_hereditary = yes }
+			custom_tooltip = {
+				text = petition_liege_iqta_hereditary_tt
+				has_government = iqta_government
+				liege ?= { government_has_flag = government_is_iqta }
+			}
+		}
+	}
+
+	widget = {
+		gui = "decision_view_widget_petition_liege"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "CHOOSE_PETITION_DECISION_NEXT_STEP_BUTTON"
+		show_from_start = yes
+
+		### IQTA MOD: Hereditary Rule (as the Japanese House Fief; the petition itself is the house_fief petition)
+		item = {
+			value = petition_liege_iqta_hereditary
+			is_shown = {
+				has_government = iqta_government
+				liege ?= { government_has_flag = government_is_iqta }
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_iqta_hereditary_tt
+					has_government = iqta_government
+					liege ?= { government_has_flag = government_is_iqta }
+				}
+			}
+			current_description = petition_liege_iqta_hereditary_desc
+			localization = petition_liege_decision_option_iqta_hereditary
+			icon = "gfx/interface/icons/government_types/clan_government.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+
+		### TGP
+		item = { # House Fief
+			value = petition_liege_house_fief
+			is_shown = {
+				has_tgp_dlc_trigger = yes
+				has_government = japan_administrative_government
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_house_fief_tt
+					has_tgp_dlc_trigger = yes
+					has_government = japan_administrative_government
+					top_liege = { has_government = japan_administrative_government }
+				}
+			}
+			current_description = petition_liege_house_fief_desc
+			localization = petition_liege_decision_option_house_fief
+			icon = "gfx/interface/icons/government_types/japan_feudal_government.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Gold
+			value = petition_liege_gold
+			is_shown = {
+				petition_liege_admin_valid_trigger = yes
+			}
+			is_valid = {}
+			current_description = petition_liege_gold_desc
+			localization = petition_liege_decision_option_gold
+			icon = "gfx/interface/icons/message_feed/money.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Family Governorship
+			value = petition_liege_governorship_family
+			is_shown = {
+				petition_liege_admin_valid_trigger = yes
+			}
+			is_valid = {
+				is_house_head = yes
+				custom_tooltip = {
+					text = petition_liege_governorship_tt
+					petition_liege_governorship_trigger = yes
+				}
+				custom_tooltip = {
+					text = petition_liege_governorship_family_count_tt
+					petition_liege_governorship_family_count_trigger = yes
+				}
+				custom_tooltip = {
+					text = petition_liege_governorship_family_valid_tt
+					petition_liege_governorship_family_valid_trigger = yes
+				}
+			}
+			current_description = petition_liege_governorship_family_desc
+			localization = petition_liege_decision_option_governorship_family
+			icon = "gfx/interface/icons/character_interactions/grant_governorship.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # House Governorship Rights
+			value = petition_liege_house_governorship_rights
+			is_shown = {
+				petition_liege_admin_valid_trigger = yes
+			}
+			is_valid = {
+				petition_liege_house_governorship_rights_trigger = yes
+			}
+			current_description = petition_liege_house_governorship_rights_desc
+			localization = petition_liege_decision_option_house_governorship_rights
+			icon = "gfx/interface/icons/character_interactions/request_appointment_support.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Council
+			value = petition_liege_council_seat
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				is_councillor = no
+				custom_tooltip = { # Liege can shuffle council
+					text = petition_liege_council_seat_liege_tt
+					petition_liege_council_seat_liege_trigger = yes
+				}
+			}
+			current_description = petition_liege_council_seat_desc
+			localization = petition_liege_decision_option_council_seat
+			icon = "gfx/interface/icons/message_feed/council.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Family Council Appointment
+			value = petition_liege_council_seat_family
+			is_shown = {
+				petition_liege_admin_valid_trigger = yes
+			}
+			is_valid = {
+				custom_tooltip = { # Liege can shuffle council
+					text = petition_liege_council_seat_liege_tt
+					petition_liege_council_seat_liege_trigger = yes
+				}
+				is_house_head = yes
+				custom_tooltip = {
+					text = petition_liege_council_seat_family_tt
+					petition_liege_council_seat_family_trigger = { HOUSE = root.house LIEGE = root.liege }
+				}
+			}
+			current_description = petition_liege_council_seat_family_desc
+			localization = petition_liege_decision_option_council_seat_family
+			icon = "gfx/interface/icons/message_feed/council.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+
+		item = { # Court Position
+			value = petition_liege_court_position
+			is_shown = {
+				petition_liege_admin_valid_trigger = yes
+			}
+			is_valid = {
+				petition_liege_court_position_trigger = { HOUSE = root.house }
+			}
+			current_description = petition_liege_court_position_desc
+			localization = petition_liege_decision_option_court_position
+			icon = "gfx/interface/icons/court_position_types/court_tutor_court_position.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Family Court Position
+			value = petition_liege_court_position_family
+			is_shown = {
+				petition_liege_admin_valid_trigger = yes
+			}
+			is_valid = {
+				is_house_head = yes
+				custom_tooltip = {
+					text = petition_liege_court_position_family_tt
+					petition_liege_court_position_family_trigger = { HOUSE = root.house }
+				}
+			}
+			current_description = petition_liege_court_position_family_desc
+			localization = petition_liege_decision_option_court_position_family
+			icon = "gfx/interface/icons/court_position_types/bodyguard_court_position.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Debt
+			value = petition_liege_pay_debt
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = { # In debt
+					text = petition_liege_pay_debt_me_tt
+					gold <= -100
+				}
+				custom_tooltip = { # Liege can afford your debt
+					text = petition_liege_pay_debt_liege_tt
+					liege.gold >= petitioner_debt_positivization_root_value
+				}
+			}
+			current_description = petition_liege_pay_debt_desc
+			localization = petition_liege_decision_option_pay_debt
+			icon = "gfx/interface/icons/message_feed/steward_job.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		### Titles
+		item = { # Title Liege
+			value = petition_liege_title_liege
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+				NOT = {
+					government_has_flag = government_is_japan_feudal
+				}
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_title_liege_tt
+					any_claim = { petition_liege_title_liege_trigger = yes }
+				}
+			}
+			current_description = petition_liege_title_liege_desc
+			localization = petition_liege_decision_option_title_liege
+			icon = "gfx/interface/icons/message_feed/titles.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Title Vassal
+			value = petition_liege_title_vassal
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+				NOT = {
+					government_has_flag = government_is_japan_feudal
+				}
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_title_vassal_liege_tt
+					# Only relevant if revocation is possible
+					liege = { has_realm_law_flag = title_revocation_allowed }
+				}
+				custom_tooltip = {
+					text = petition_liege_title_vassal_claim_tt
+					any_claim = { petition_liege_title_vassal_trigger = yes }
+				}
+			}
+			current_description = petition_liege_title_vassal_desc
+			localization = petition_liege_decision_option_title_vassal
+			icon = "gfx/interface/icons/message_feed/generic_neutral_effect.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		### Wars
+		item = { # Faction War
+			value = petition_liege_faction_war
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_faction_war_tt
+					any_targeting_faction = { target_of_powerful_faction_trigger = yes }
+				}
+			}
+			current_description = petition_liege_faction_war_desc
+			localization = petition_liege_decision_option_faction_war
+			icon = "gfx/interface/icons/message_feed/faction.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Vassal War
+			value = petition_liege_vassal_war
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_vassal_war_tt
+					petition_liege_vassal_war_trigger = yes
+				}
+			}
+			current_description = petition_liege_vassal_war_desc
+			localization = petition_liege_decision_option_vassal_war
+			icon = "gfx/interface/icons/message_feed/generic_good_effect.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # War Aid
+			value = petition_liege_war_aid
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = { # Must not be in any war involving liege
+					text = petition_liege_war_aid_liege_tt
+					petition_liege_war_aid_share_trigger = yes
+				}
+				custom_tooltip = { # Losing an external war
+					text = petition_liege_war_aid_tt
+					petition_liege_war_aid_trigger = yes
+				}
+				custom_tooltip = { # Liege not at war themselves
+					text = petition_liege_internal_war_aid_tt
+					petition_war_aid_liege_ally_value >= petition_war_aid_rebels_value
+				}
+				custom_tooltip = { # Liege not at war themselves
+					text = petition_liege_external_war_aid_tt
+					petition_liege_war_liege_involvement_trigger = yes
+				}
+			}
+			current_description = petition_liege_war_aid_desc
+			localization = petition_liege_decision_option_war_aid
+			icon = "gfx/interface/icons/message_feed/war.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		### Counties
+		item = { # Control
+			value = petition_liege_county_control
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_county_control_tt
+					any_held_title = { petition_liege_county_control_trigger = yes }
+				}
+			}
+			current_description = petition_liege_county_control_desc
+			localization = petition_liege_decision_option_county_control
+			icon = "gfx/interface/icons/message_feed/control.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Convert
+			value = petition_liege_county_convert
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_faith_tt
+					faith = liege.faith
+				}
+				custom_tooltip = {
+					text = petition_liege_county_convert_tt
+					any_held_title = { petition_liege_county_convert_trigger = yes }
+				}
+			}
+			current_description = petition_liege_county_convert_desc
+			localization = petition_liege_decision_option_county_convert
+			icon = "gfx/interface/icons/message_feed/bishop.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Opinion
+			value = petition_liege_popular_opinion
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_popular_opinion_tt
+					any_held_title = { petition_liege_popular_opinion_trigger = yes }
+				}
+			}
+			current_description = petition_liege_popular_opinion_desc
+			localization = petition_liege_decision_option_popular_opinion
+			icon = "gfx/interface/icons/message_feed/tier_up.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		### Construction/Prosperity
+		item = { # Fortify
+			value = petition_liege_fortify_border
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = { # Royal
+					text = petition_liege_fortify_border_tt
+					any_held_title = { petition_liege_fortify_border_trigger = yes }
+				}
+			}
+			current_description = petition_liege_fortify_border_desc
+			localization = petition_liege_decision_option_fortify_border
+			icon = "gfx/interface/icons/icon_garrison.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Construct City
+			value = petition_liege_construct_city
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_city_planning_innovation_tt
+					culture = { has_innovation = innovation_city_planning }
+					liege.culture ?= { has_innovation = innovation_city_planning }
+				}
+				custom_tooltip = {
+					text = petition_liege_construct_city_tt
+					any_held_title = { petition_liege_construct_city_trigger = yes }
+				}
+				custom_tooltip = {
+					text = petition_liege_holding_tt
+					liege.gold > main_building_tier_1_cost
+				}
+			}
+			current_description = petition_liege_construct_city_desc
+			localization = petition_liege_decision_option_construct_city
+			icon = "gfx/interface/icons/message_feed/building.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Construct Temple
+			value = petition_liege_construct_temple
+			is_shown = {
+				petition_liege_admin_valid_trigger = no
+			}
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_city_planning_innovation_tt
+					culture = { has_innovation = innovation_city_planning }
+					liege.culture ?= { has_innovation = innovation_city_planning }
+				}
+				custom_tooltip = {
+					text = petition_liege_faith_tt
+					faith = liege.faith
+				}
+				custom_tooltip = {
+					text = petition_liege_construct_temple_tt
+					any_held_title = { petition_liege_construct_temple_trigger = yes }
+				}
+				custom_tooltip = {
+					text = petition_liege_holding_tt
+					liege.gold > main_building_tier_1_cost
+				}
+			}
+			current_description = petition_liege_construct_temple_desc
+			localization = petition_liege_decision_option_construct_temple
+			icon = "gfx/interface/icons/message_feed/religious.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+		item = { # Prosperity
+			value = petition_liege_prosperity
+			is_valid = {
+				custom_tooltip = {
+					text = petition_liege_prosperity_tt
+					exists = liege
+					liege.capital_province.county.prosperity_level >= petitioner_prosperity_difference_decision_value
+				}
+				is_landed = yes
+			}
+			current_description = petition_liege_prosperity_desc
+			localization = petition_liege_decision_option_prosperity
+			icon = "gfx/interface/icons/message_feed/guest.dds"
+			ai_chance = { value = 0 } # Currently unused
+		}
+	}
+
+	effect = {
+		custom_tooltip = petition_liege_decision_effects
+		if = {
+			limit = {
+				liege = { is_ai = yes }
+			}
+			custom_description_no_bullet = { text = petition_liege_warning_effect }
+		}
+		show_as_tooltip = {
+			switch = {
+				trigger = has_trait
+				shy = { add_stress = medium_stress_impact_gain }
+				arrogant = { add_stress = medium_stress_impact_gain }
+			}
+		}
+		switch = {
+			trigger = yes
+			scope:petition_liege_gold = { # Gold
+				set_variable = { name = petition_type value = flag:gold }
+			}
+			scope:petition_liege_council_seat = { # Council
+				set_variable = { name = petition_type value = flag:council_seat }
+			}
+			scope:petition_liege_council_seat_family = { # Family Council
+				set_variable = { name = petition_type value = flag:council_seat_family }
+			}
+			scope:petition_liege_court_position = { # Court Position
+				set_variable = { name = petition_type value = flag:court_position }
+			}
+			scope:petition_liege_court_position_family = { # Family Court Position
+				set_variable = { name = petition_type value = flag:court_position_family }
+			}
+			scope:petition_liege_governorship_family = { # Family Governorship
+				set_variable = { name = petition_type value = flag:governorship_family }
+			}
+			scope:petition_liege_house_governorship_rights = { # House Governorship Rights
+				set_variable = { name = petition_type value = flag:house_governorship_rights }
+			}
+			scope:petition_liege_pay_debt = { # Debt
+				set_variable = { name = petition_type value = flag:pay_debt }
+			}
+			scope:petition_liege_war_aid = { # War Aid
+				set_variable = { name = petition_type value = flag:war_aid }
+			}
+			scope:petition_liege_vassal_war = { # Vassal Aid
+				set_variable = { name = petition_type value = flag:vassal_war }
+			}
+			scope:petition_liege_faction_war = { # Faction War
+				set_variable = { name = petition_type value = flag:faction_war }
+			}
+			scope:petition_liege_county_control = { # County Control
+				set_variable = { name = petition_type value = flag:county_control }
+			}
+			scope:petition_liege_county_convert = { # Convert County
+				set_variable = { name = petition_type value = flag:county_convert }
+			}
+			scope:petition_liege_popular_opinion = { # County Opinion
+				set_variable = { name = petition_type value = flag:popular_opinion }
+			}
+			scope:petition_liege_fortify_border = { # Fortify Border
+				set_variable = { name = petition_type value = flag:fortify_border }
+			}
+			scope:petition_liege_title_liege = { # Title Liege
+				set_variable = { name = petition_type value = flag:title_liege }
+			}
+			scope:petition_liege_title_vassal = { # Title Vassal
+				set_variable = { name = petition_type value = flag:title_vassal }
+			}
+			scope:petition_liege_construct_city = { # Construct City
+				set_variable = { name = petition_type value = flag:construct_city }
+			}
+			scope:petition_liege_construct_temple = { # Construct Temple
+				set_variable = { name = petition_type value = flag:construct_temple }
+			}
+			scope:petition_liege_prosperity = { # Prosperity
+				set_variable = { name = petition_type value = flag:prosperity }
+			}
+			scope:petition_liege_gold = { # Gold
+				set_variable = { name = petition_type value = flag:gold }
+			}
+			scope:petition_liege_house_fief = { # House Fief
+				set_variable = { name = petition_type value = flag:house_fief }
+			}
+			scope:petition_liege_iqta_hereditary = { # IQTA MOD: Hereditary Rule
+				set_variable = { name = petition_type value = flag:house_fief }
+			}
+		}
+		if = {
+			limit = {
+				location = liege.capital_province
+			}
+			trigger_event = {
+				on_action = petition_liege_start
+			}
+
+			trigger_event = petition_liege.9000
+		}
+		else = {
+			start_travel_plan = {
+				destination = liege.capital_province
+				on_start_on_action = petition_liege_start
+				on_travel_planner_cancel_on_action = petition_liege_travel_planner_exit
+				on_arrival_event = petition_liege.9000
+				on_arrival_destinations = all_but_last
+			}
+		}
+	}
+
+	ai_potential = {
+		always = no # Only players can do this. AI vassals go through the normal court events/hold court activity.
+	}
+}
+
+### from common/decisions/dlc_decisions/ep_3/06_ep3_admin_decisions.txt
+convert_to_administrative_decision = {
+	picture = {
+		trigger = {
+			culture_has_asian_heritage_pillar_trigger = yes
+		}
+		reference = "gfx/interface/illustrations/decisions/tgp_kowtow.dds"
+	}
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_cerimonial_decision.dds"
+	}
+	decision_group_type = realm
+	sort_order = 40
+	title = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_tgp_dlc_trigger = yes
+				}
+				desc = convert_to_administrative_decision_title_multiple
+			}
+			desc = convert_to_administrative_decision
+		}
+	}
+	desc = convert_to_administrative_decision_desc
+	selection_tooltip = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_tgp_dlc_trigger = yes
+				}
+				desc = convert_to_administrative_decision_tooltip_multiple
+			}
+			desc = convert_to_administrative_decision_tooltip
+		}
+	}
+	confirm_text = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					has_tgp_dlc_trigger = yes
+				}
+				desc = convert_to_administrative_decision_confirm_multiple
+			}
+			desc = convert_to_administrative_decision_confirm
+		}
+	}
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 36
+		duchy = 36
+		kingdom = 36
+		empire = 36
+		hegemony = 0
+	}
+
+	cooldown = { years = 20 }
+
+	is_shown = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = government_is_clan
+			government_has_flag = government_is_japan_feudal
+			AND = { # Republic doges may become admin
+				government_has_flag = government_is_republic
+				highest_liege_matching_rule:uses_assembly = this
+			}
+		}
+		NOT = { government_has_flag = government_is_iqta } # IQTA MOD: Iqta is already administrative
+		# IQTA MOD: Muslim / Arabic, Iranian, Turkic Clan realms of kingdom rank and up turn Iqta on their own (by the
+		# Diwan Adoption game rule; never one that has abandoned the Diwan)
+		NOT = {
+			AND = {
+				is_independent_ruler = yes
+				iqta_is_clan_house_trigger = yes
+				ep3_is_clan_inclined_trigger = yes
+				iqta_diwan_auto_adoption_trigger = yes
+			}
+		}
+		trigger_if = {
+			limit = { top_liege != this }
+			liege = { government_has_mechanic = administrative }
+		}
+		OR = {
+			has_tgp_dlc_trigger = yes
+			has_ep3_dlc_trigger = yes
+		}
+	}
+
+	is_valid = {
+		trigger_if = {
+			limit = { top_liege != this }
+			liege = { government_has_mechanic = administrative }
+		}
+		trigger_else = {
+			OR = {
+				custom_tooltip = {
+					text = HAS_SEAL_OF_INVESTITURE
+					any_character_artifact = {
+						OR = {
+							artifact_type = seal_of_investiture
+							artifact_type = seal_of_investiture_court
+						}
+					}
+				}
+				trigger_if = {
+					limit = {
+						culture = { has_cultural_parameter = can_adopt_administrative_government_as_kingdom_tier }
+					}
+					custom_tooltip = {
+						text = king_tier_tt
+						primary_title.tier >= tier_kingdom
+					}
+				}
+				trigger_else = {
+					AND = { # To force the correct tooltip in loc
+						custom_tooltip = {
+							text = empire_tier_tt
+							primary_title.tier >= tier_empire
+						}
+						root = { save_temporary_scope_as = root_scope }
+						custom_tooltip = {
+							text = small_realm_size_tt
+							realm_size >= small_empire_size_value
+						}
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				top_liege = this
+				is_ai = no
+			}
+			prestige_level >= 3
+		}
+		trigger_if = {
+			limit = {
+				top_liege = this
+				is_ai = no
+				NOT = { government_has_flag = government_is_republic }
+			}
+			custom_tooltip = {
+				text = all_powerful_vassals_required_tt
+				any_powerful_vassal = {
+					count = all
+					opinion = {
+						target = root
+						value >= 50
+					}
+				}
+			}
+		}
+		trigger_if = { # Republics have to be despots
+			limit = {
+				government_has_flag = government_is_republic
+			}
+			has_realm_law = republican_despot_succession_law
+		}
+		trigger_if = {
+			limit = { is_ai = yes }
+			calc_true_if = {
+				amount >= 2
+				culture = { has_cultural_pillar = ethos_bureaucratic }
+				culture = { has_cultural_pillar = ethos_courtly }
+				culture = { has_cultural_pillar = ethos_egalitarian }
+				culture = { has_cultural_tradition = tradition_legalistic }
+				has_realm_law = crown_authority_3
+				capital_county = { prosperity_level > medium_prosperity_level }
+				rite = { rite_has_tenet = tenet_legalism }
+				dynasty = { has_dynasty_perk = erudition_legacy_5 }
+				dynasty = { has_dynasty_perk = law_legacy_5 }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		OR = {
+			has_ep3_dlc_trigger = yes
+			tgp_should_become_meritocratic_trigger = yes
+		}
+		is_at_war = no
+	}
+
+	cost = {
+		prestige = {
+			value = 1000
+			if = {
+				limit = {
+					is_ai = no
+					primary_title.tier = tier_kingdom
+				}
+				multiply = 1.5
+			}
+			if = { # Much cheaper for vassals wanting to adopt their admin liege's government
+				limit = { top_liege != this }
+				multiply = 0.1
+			}
+		}
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = no
+				}
+				add = 800
+				if = {
+					limit = { is_ai = no }
+					#Realm size
+					if = {
+						limit = { root.realm_size >= 300 }
+						multiply = 3.5
+					}
+					else_if = {
+						limit = { root.realm_size >= 250 }
+						multiply = 3
+					}
+					else_if = {
+						limit = { root.realm_size >= 200 }
+						multiply = 2.5
+					}
+					else_if = {
+						limit = { root.realm_size >= 150 }
+						multiply = 2
+					}
+					else_if = {
+						limit = { root.realm_size >= 100 }
+						multiply = 1.5
+					}
+				}
+				#Era
+				culture = {
+					if = {
+						limit = { has_cultural_era_or_later = culture_era_late_medieval }
+						multiply = 1.75
+					}
+					else_if = {
+						limit = { has_cultural_era_or_later = culture_era_high_medieval }
+						multiply = 1.25
+					}
+					else_if = {
+						limit = { has_cultural_era_or_later = culture_era_early_medieval }
+						multiply = 1
+					}
+					else = {
+						multiply = 0.75
+					}
+				}
+				#Income
+				if = {
+					limit = { root.monthly_character_income >= 100 }
+					multiply = 3
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 80 }
+					multiply = 2.5
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 60 }
+					multiply = 2
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 40 }
+					multiply = 1.5
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 20 }
+					multiply = 1.1
+				}
+
+				max = 3000
+
+				if = { # Much cheaper for vassals wanting to adopt their admin liege's government
+					limit = {
+						is_independent_ruler = no
+					}
+					multiply = 0.1
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = yes
+				}
+				add = 800
+				if = {
+					limit = { is_ai = no }
+					#Realm size
+					if = {
+						limit = { root.realm_size >= 300 }
+						multiply = 3.5
+					}
+					else_if = {
+						limit = { root.realm_size >= 250 }
+						multiply = 3
+					}
+					else_if = {
+						limit = { root.realm_size >= 200 }
+						multiply = 2.5
+					}
+					else_if = {
+						limit = { root.realm_size >= 150 }
+						multiply = 2
+					}
+					else_if = {
+						limit = { root.realm_size >= 100 }
+						multiply = 1.5
+					}
+				}
+				#Era
+				culture = {
+					if = {
+						limit = { has_cultural_era_or_later = culture_era_late_medieval }
+						multiply = 1.75
+					}
+					else_if = {
+						limit = { has_cultural_era_or_later = culture_era_high_medieval }
+						multiply = 1.25
+					}
+					else_if = {
+						limit = { has_cultural_era_or_later = culture_era_early_medieval }
+						multiply = 1
+					}
+					else = {
+						multiply = 0.75
+					}
+				}
+				#Income
+				if = {
+					limit = { root.monthly_character_income >= 100 }
+					multiply = 3
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 80 }
+					multiply = 2.5
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 60 }
+					multiply = 2
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 40 }
+					multiply = 1.5
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 20 }
+					multiply = 1.1
+				}
+
+				max = 3000
+
+				if = { # Much cheaper for vassals wanting to adopt their admin liege's government
+					limit = {
+						top_liege != this
+					}
+					multiply = 0.1
+				}
+			}
+		}
+	}
+
+	widget = {
+		gui = "decision_view_widget_generic_multichoice_with_effects"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "SELECT_ACTION"
+		show_from_start = yes
+
+		item = { # IQTA MOD: Diwan, for a vassal of a Diwan liege or an independent Clan ruler
+			value = go_iqta_government
+			is_shown = {
+				OR = {
+					top_liege = { government_has_flag = government_is_iqta }
+					AND = { # IQTA MOD: an independent Clan ruler the Diwan Adoption game rule allows
+						is_independent_ruler = yes
+						government_has_flag = government_is_clan
+						iqta_diwan_tier_allowed_trigger = yes
+						ep3_is_clan_inclined_trigger = yes
+					}
+				}
+			}
+			is_valid = {
+				OR = {
+					top_liege = { government_has_flag = government_is_iqta }
+					AND = { # IQTA MOD: an independent Clan ruler the Diwan Adoption game rule allows
+						is_independent_ruler = yes
+						government_has_flag = government_is_clan
+						iqta_diwan_tier_allowed_trigger = yes
+						ep3_is_clan_inclined_trigger = yes
+					}
+				}
+			}
+			current_description = go_iqta_government_desc
+			localization = go_iqta_government_name
+			icon = "gfx/interface/icons/government_types/iqta_government.dds"
+			ai_chance = {
+				value = 100
+			}
+		}
+
+		item = { # Administrative
+			value = go_administrative_government
+			is_shown = {
+				has_ep3_dlc_trigger = yes
+			}
+			is_valid = {
+				top_liege = {
+					trigger_if = {
+						limit = { government_has_mechanic = administrative }
+						government_has_flag = government_is_administrative
+					}
+				}
+			}
+			current_description = go_administrative_government_desc
+			localization = go_administrative_government_name
+			icon = "gfx/interface/icons/government_types/administrative_government.dds"
+			ai_chance = {
+				value = 10
+			}
+		}
+		item = { # Celestial
+			value = go_celestial_government
+			is_shown = {
+				has_tgp_dlc_trigger = yes
+			}
+			is_valid = {
+				top_liege = {
+					trigger_if = {
+						limit = { government_has_mechanic = administrative }
+						government_has_flag = government_is_celestial
+					}
+				}
+				custom_tooltip = {
+					text = convert_to_administrative_celestial_desc
+					tgp_can_become_celestial_trigger = yes
+				}
+			}
+			current_description = go_celestial_government_desc
+			localization = go_celestial_government_name
+			icon = "gfx/interface/icons/government_types/celestial_government.dds"
+			ai_chance = {
+				value = 100
+			}
+		}
+		item = { # Meritocratic
+			value = go_meritocratic_government
+			is_shown = {
+				has_tgp_dlc_trigger = yes
+			}
+			is_valid = {
+				top_liege = {
+					trigger_if = {
+						limit = { government_has_mechanic = administrative }
+						government_has_flag = government_is_meritocratic
+					}
+				}
+				custom_tooltip = {
+					text = convert_to_administrative_meritocratic_desc
+					tgp_should_become_meritocratic_trigger = yes
+				}
+			}
+			current_description = go_meritocratic_government_desc
+			localization = go_meritocratic_government_name
+			icon = "gfx/interface/icons/government_types/meritocratic_government.dds"
+			ai_chance = {
+				value = 50
+			}
+		}
+		item = { # Ritsuryo / AKA Japan Administrative
+			value = go_japan_administrative_government
+			is_shown = {
+				has_tgp_dlc_trigger = yes
+			}
+			is_valid = {
+				top_liege = {
+					trigger_if = {
+						limit = { government_has_mechanic = administrative }
+						government_has_flag = government_is_japan_administrative
+					}
+				}
+				custom_tooltip = {
+					text = convert_to_administrative_japanese_desc
+					tgp_can_become_japan_administrative_trigger = yes
+				}
+			}
+			current_description = go_japan_administrative_government_desc
+			localization = go_japan_administrative_government_name
+			icon = "gfx/interface/icons/government_types/japan_administrative_government.dds"
+			ai_chance = {
+				value = 100
+			}
+		}
+	}
+
+	effect = {
+		# Change to your selected government
+		# IQTA MOD: what he chose stands; the Diwan only by its own choice (iqta_administrative_becomes_diwan)
+		add_character_flag = { flag = iqta_chose_government days = 1 }
+		if = { # IQTA MOD: the liege's Diwan (vanilla conversion, then iqta_administrative_realm_to_diwan_effect gives a vassal of a Diwan liege the Diwan)
+			limit = {
+				scope:go_iqta_government = yes
+			}
+			convert_to_administrative_from_feudalism_effect = { GOVERNMENT_TO_ADOPT = flag:administrative }
+			iqta_administrative_realm_to_diwan_effect = yes
+			if = { # IQTA MOD: an independent Clan ruler who adopts the Diwan: the Caliph's robes of honour
+				limit = { is_independent_ruler = yes }
+				iqta_new_diwan_khilah_effect = yes
+			}
+		}
+		else_if = {
+			limit = {
+				scope:go_administrative_government = yes
+			}
+			convert_to_administrative_from_feudalism_effect = { GOVERNMENT_TO_ADOPT = flag:administrative }
+		}
+		else_if = {
+			limit = { scope:go_celestial_government = yes }
+			convert_to_administrative_from_feudalism_effect = { GOVERNMENT_TO_ADOPT = flag:celestial }
+		}
+		else_if = {
+			limit = { scope:go_meritocratic_government = yes }
+			convert_to_administrative_from_feudalism_effect = { GOVERNMENT_TO_ADOPT = flag:meritocratic }
+		}
+		else_if = {
+			limit = { scope:go_japan_administrative_government = yes }
+			convert_to_administrative_from_feudalism_effect = { GOVERNMENT_TO_ADOPT = flag:japan_administrative }
+		}
+		save_scope_as = actor
+		if = {
+			limit = {
+				is_independent_ruler = yes
+			}
+			add_legitimacy_effect = { LEGITIMACY = admin_convert_legitimacy_value } #One Time Legitimacy Boost
+		}
+		trigger_event = ep3_decisions_event.4060 #Also sends information event to human vassals
+		#Letter event for the vassals
+		hidden_effect = {
+			if = {
+				limit = {
+					is_ai = no
+				}
+				add_achievement_global_variable_effect = {
+					VARIABLE = achieved_epic_paperwork_achievement
+					VALUE = yes
+				}
+			}
+			if = {
+				limit = {
+					is_ai = no
+					religion = religion:islam_religion
+					has_title = title:k_rum
+					OR = {
+						has_title = title:c_byzantion
+						any_sub_realm_title = {
+							this = title:c_byzantion
+						}
+					}
+				}
+				add_achievement_global_variable_effect = {
+					VARIABLE = finished_new_management_achievement
+					VALUE = yes
+				}
+			}
+		}
+	}
+
+	ai_potential = {
+		OR = {
+			government_has_flag = government_is_feudal
+			government_has_flag = government_is_clan
+		}
+		top_liege = this
+	}
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			OR = {
+				is_roman_emperor_primary_title_trigger = yes
+			}
+			add = 100
+		}
+		modifier = {
+			culture = {
+				OR = {
+					has_cultural_pillar = ethos_bureaucratic
+					has_cultural_pillar = ethos_courtly
+					has_cultural_pillar = ethos_egalitarian
+				}
+			}
+			add = 50
+		}
+		modifier = {
+			culture = {
+				has_cultural_tradition = tradition_legalistic
+			}
+			add = 50
+		}
+		modifier = {
+			culture = {
+				OR = {
+					has_cultural_tradition = tradition_fp3_enlightened_magnates
+					has_cultural_tradition = tradition_loyal_soldiers
+				}
+			}
+			add = 20
+		}
+		modifier = {
+			culture = {
+				OR = {
+					has_cultural_tradition = tradition_staunch_traditionalists
+					has_cultural_tradition = tradition_ep3_audacious_cadets
+				}
+			}
+			add = -20
+		}
+		modifier = {
+			culture = {
+				has_cultural_tradition = tradition_hereditary_hierarchy
+			}
+			add = -20
+		}
+		modifier = {
+			culture = {
+				OR = {
+					has_cultural_tradition = tradition_ep3_indomitable_azatani
+					has_cultural_tradition = tradition_quarrelsome
+					has_cultural_tradition = tradition_warrior_culture
+					has_cultural_tradition = tradition_fp3_fierce_independence
+				}
+			}
+			add = -50
+		}
+		modifier = {
+			culture = {
+				OR = {
+					has_cultural_pillar = ethos_stoic
+					has_cultural_pillar = ethos_bellicose
+					has_cultural_pillar = ethos_communal
+				}
+			}
+			add = -50
+		}
+		modifier = {
+			culture = {
+				culture_is_historically_admin_trigger = yes
+			}
+			add = 100
+		}
+	}
+}
+
+convert_to_feudalism_from_administrative_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_realm.dds"
+	}
+	decision_group_type = realm
+	sort_order = 40
+	desc = convert_to_feudalism_from_administrative_decision_desc
+
+	is_shown = {
+		government_has_mechanic = administrative
+		# Ritsuryo gov has its own decisions
+		NOT = { government_has_flag = government_is_japan_administrative }
+		# IQTA MOD: an independent Diwan ruler may abandon the Diwan, as a vanilla Administrative ruler: one who is not
+		# Clan-minded for Feudal rule; a Clan-minded one for Clan rule, under any Diwan Adoption game rule but the default. Governors do not (they have Establish Hereditary Rule). Not in the first
+		# years after the realm took it.
+		trigger_if = {
+			limit = {
+				OR = {
+					government_has_flag = government_is_iqta
+					primary_title ?= { has_variable = iqta_diwan_realm }
+					has_realm_law = iqta_diwan_rulers_0
+					has_realm_law = iqta_diwan_rulers_1
+					has_realm_law = iqta_diwan_rulers_2
+					has_realm_law = iqta_diwan_rulers_3
+				}
+			}
+			is_independent_ruler = yes
+			NOT = { has_variable = iqta_recent_diwan_conversion }
+			trigger_if = { # a Clan-minded Diwan (vanilla: Muslim, or Arabic, Iranian or Turkic) keeps it under the default game rule, where Clan kingdoms take it on their own
+				limit = { ep3_is_clan_inclined_trigger = yes }
+				NOT = { has_game_rule = iqta_diwan_adoption_kingdoms }
+			}
+		}
+		tgp_is_any_minister = no
+		trigger_if = {
+			limit = { has_title = title:h_china }
+			NOT = { government_has_flag = government_is_celestial }
+		}
+		tgp_is_ceremonial_regent_trigger = no
+		tgp_is_ceremonial_liege_trigger = no
+	}
+
+	is_valid = {
+		is_landed = yes
+		trigger_if = {
+			limit = { is_independent_ruler = no }
+			custom_tooltip = {
+				text = liege_has_realm_law_authority_0_tt
+				top_liege ?= { realm_law_authority_level_0 = yes }
+			}
+			custom_tooltip = {
+				text = governorship_is_on_the_border_tt
+				any_sub_realm_county = {
+					any_neighboring_county = {
+						holder.top_liege != root.top_liege
+					}
+				}
+			}
+			custom_tooltip = {
+				text = you_have_governorship_rights_tt
+				primary_title.var:petition_house_rights ?= house
+			}
+			prestige_level >= 3
+			influence_level >= 3
+		}
+		trigger_else = {
+			prestige_level >= { # Depends on tier
+				value = 2
+				if = {
+					limit = {
+						primary_title.tier >= tier_empire
+					}
+					add = 1
+				}
+			}
+		}
+	}
+
+	cost = {
+		prestige = 1000
+		gold = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = no
+				}
+				add = 1000 #Them pens be expensive
+				#Realm size
+				if = {
+					limit = { root.realm_size >= 300 }
+					multiply = 3.5
+				}
+				else_if = {
+					limit = { root.realm_size >= 250 }
+					multiply = 3
+				}
+				else_if = {
+					limit = { root.realm_size >= 200 }
+					multiply = 2.5
+				}
+				else_if = {
+					limit = { root.realm_size >= 150 }
+					multiply = 2
+				}
+				else_if = {
+					limit = { root.realm_size >= 100 }
+					multiply = 1.5
+				}
+				#Era
+				culture = {
+					if = {
+						limit = { has_cultural_era_or_later = culture_era_late_medieval }
+						multiply = 1.75
+					}
+					else_if = {
+						limit = { has_cultural_era_or_later = culture_era_high_medieval }
+						multiply = 1.25
+					}
+					else_if = {
+						limit = { has_cultural_era_or_later = culture_era_early_medieval }
+						multiply = 1
+					}
+					else = {
+						multiply = 0.75
+					}
+				}
+				#Income
+				if = {
+					limit = { root.monthly_character_income >= 100 }
+					multiply = 3
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 80 }
+					multiply = 2.5
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 60 }
+					multiply = 2
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 40 }
+					multiply = 1.5
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 20 }
+					multiply = 1.1
+				}
+
+				# Vassals has a slightly reduced cost
+				if = {
+					limit = {
+						is_independent_ruler = no
+					}
+					multiply = 0.7
+				}
+			}
+		}
+		treasury = {
+			value = 0
+			if = {
+				limit = {
+					has_treasury = yes
+				}
+				add = 1000 #Them pens be expensive
+				#Realm size
+				if = {
+					limit = { root.realm_size >= 300 }
+					multiply = 3.5
+				}
+				else_if = {
+					limit = { root.realm_size >= 250 }
+					multiply = 3
+				}
+				else_if = {
+					limit = { root.realm_size >= 200 }
+					multiply = 2.5
+				}
+				else_if = {
+					limit = { root.realm_size >= 150 }
+					multiply = 2
+				}
+				else_if = {
+					limit = { root.realm_size >= 100 }
+					multiply = 1.5
+				}
+				#Era
+				culture = {
+					if = {
+						limit = { has_cultural_era_or_later = culture_era_late_medieval }
+						multiply = 1.75
+					}
+					else_if = {
+						limit = { has_cultural_era_or_later = culture_era_high_medieval }
+						multiply = 1.25
+					}
+					else_if = {
+						limit = { has_cultural_era_or_later = culture_era_early_medieval }
+						multiply = 1
+					}
+					else = {
+						multiply = 0.75
+					}
+				}
+				#Income
+				if = {
+					limit = { root.monthly_character_income >= 100 }
+					multiply = 3
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 80 }
+					multiply = 2.5
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 60 }
+					multiply = 2
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 40 }
+					multiply = 1.5
+				}
+				else_if = {
+					limit = { root.monthly_character_income >= 20 }
+					multiply = 1.1
+				}
+
+				# Vassals has a slightly reduced cost
+				if = {
+					limit = {
+						is_independent_ruler = no
+					}
+					multiply = 0.7
+				}
+			}
+		}
+	}
+
+	effect = {
+		if = { # IQTA MOD: a Diwan abandoned is not taken again on its own (only by the Adopt Administrative decision)
+			limit = { government_has_flag = government_is_iqta }
+			primary_title ?= {
+				remove_variable = iqta_diwan_realm
+				set_variable = iqta_diwan_abandoned
+			}
+		}
+		convert_to_feudalism_from_administrative_effect = yes
+		save_scope_as = actor
+		trigger_event = ep3_decisions_event.4070
+		hidden_effect = {
+			every_vassal = {
+				trigger_event = {
+					id = ep3_decisions_event.4075
+					days = 3
+				}
+			}
+		}
+	}
+
+	ai_check_interval = 0
+
+	ai_potential = {
+		always = no
+	}
+}
+
+### from common/decisions/dlc_decisions/fp3_decisions.txt
+fp3_become_clan_government_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/fp3/friendly.dds"
+	}
+	desc = fp3_become_clan_government_decision_desc
+	selection_tooltip = fp3_become_clan_government_decision_tooltip
+	decision_group_type = realm
+	sort_order = 40
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 64
+		duchy = 64
+		kingdom = 64
+		empire = 64
+		hegemony = 64
+	}
+
+	cost = { prestige = major_prestige_value }
+
+	is_shown = {
+		# You are Feudal
+		government_has_flag = government_is_feudal
+		house.house_head != root
+		# Religion is Islam (Clan)
+		religion ?= religion:islam_religion
+		has_fp3_dlc_trigger = yes
+		# House head is Clan
+		house.house_head ?= { government_has_flag = government_is_clan }
+		# IQTA MOD: not when the house head rules a Diwan; his house follows him into the Diwan, not into Clan ways
+		house.house_head ?= { NOT = { government_has_flag = government_is_iqta } }
+		# Has a House and is not House Head
+		exists = house
+	}
+
+	is_valid = {
+		# You are Feudal
+		custom_tooltip = {
+			text = government_is_feudal_tt
+			government_has_flag = government_is_feudal
+		}
+		# Religion is Islam (Clan)
+		religion = religion:islam_religion
+		# House head is Clan
+		custom_tooltip = {
+			text = fp3_become_clan_government_decision_house_head_tt
+			house.house_head = { government_has_flag = government_is_clan }
+		}
+		house.house_head = { # IQTA MOD
+			NOT = { government_has_flag = government_is_iqta }
+		}
+	}
+
+	effect = {
+		legend_seed_struggle_ending_effect = {
+			ENDER = root
+			STRUGGLE = persian_struggle
+		}
+		if = {
+			limit = { has_ach_dlc_trigger = yes }
+			add_character_flag = ach_ended_struggle
+		}
+		show_as_tooltip = {
+			change_government = clan_government
+			# Increase unity, uses this effect since both chars are not clan when script is evaluated
+			house.house_head = {
+				apply_house_unity_interaction_effect = {
+					CHARACTER = root
+					TARGET = root.house.house_head
+					DESC = clan_unity_adopt_clan.desc
+					VALUE = medium_unity_gain
+					VALUE_REVERSED = no
+				}
+			}
+		}
+		trigger_event = fp3_misc_decisions.0051
+	}
+
+	ai_will_do = {
+		base = -25
+		# More likely if Clan preferred culture
+		modifier = {
+			add = 10
+			culture = {
+				OR = {
+					has_cultural_pillar = heritage_arabic
+					has_cultural_pillar = heritage_iranian
+					has_cultural_pillar = heritage_turkic
+				}
+			}
+		}
+		# More likely if a fan of House Head
+		opinion_modifier = {
+			opinion_target = house.house_head
+			multiplier = 0.5
+		}
+	}
+}

@@ -1,0 +1,30 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_guis/iqta_dawawin_guis.txt
+# IQTA MOD: the Diwan council in the council window (gui/00_iqta_types.gui, vbox_council_layout). Root = the council owner.
+iqta_diwan_council = { # the Diwan council layout
+	is_shown = { iqta_diwan_council_trigger = yes }
+}
+
+iqta_dc_t1 = { # Grand Vizier, Qadi al-Qudat: Delegated Authority and up
+	is_shown = { iqta_dc_tier1_trigger = yes }
+}
+
+iqta_dc_t2 = { # Diwan al-Ishraf, Sahib al-Shurta: Established Administration and up
+	is_shown = { iqta_dc_tier2_trigger = yes }
+}
+
+iqta_dc_t3 = { # Diwan al-Khassa: Centralized Governance
+	is_shown = { iqta_dc_tier3_trigger = yes }
+}
+
+# IQTA MOD: the Powerful Vassal fist on the portraits of the Notables of the Diwan (gui/00_iqta_portraits.gui).
+# Root = the portrait's character, scope:player = the player.
+iqta_notable_badge = { # a Notable of the player without a council seat: red fist
+	is_shown = { iqta_diwan_notable_without_seat_trigger = { LIEGE = scope:player } }
+}
+
+iqta_notable_badge_seated = { # a Notable of the player on his council: blue fist
+	is_shown = {
+		var:iqta_diwan_notable ?= scope:player
+		is_councillor_of = scope:player
+	}
+}

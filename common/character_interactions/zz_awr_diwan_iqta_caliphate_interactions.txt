@@ -1,0 +1,348 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/character_interactions/iqta_caliphate_interactions.txt
+# IQTA MOD: The Caliphate - Seek Investiture. A ruler of an Islamic faith asks his Caliph (the Head of Faith) to recognize
+# his rule: the diploma, robes of honour and an honorific name. Paid in piety, once in ten years, as the Church asks of
+# rulers who seek its recognition (Request Legitimacy, which a temporal Head of Faith cannot grant). Like Request
+# Legitimacy, the Caliph decides: his opinion of the ruler (won with gifts and sway) and the ruler's need for
+# legitimacy; a hook or influence helps. A Caliph held by another ruler does not invest that ruler's enemies or rivals.
+# The AI offers to become his tributary only when it needs him (iqta_offers_caliph_tribute_trigger).
+iqta_seek_investiture_interaction = {
+	category = interaction_category_religion
+	icon = iqta_seek_investiture
+	desc = iqta_seek_investiture_interaction_desc
+	greeting = positive
+	notification_text = IQTA_SEEK_INVESTITURE_NOTIFICATION
+	common_interaction = no
+	interface_priority = 60
+	cooldown = { years = 10 }
+	use_diplomatic_range = no # IQTA MOD: envoys reached Baghdad from afar (the Almoravids, the Ghaznavids)
+
+	is_shown = {
+		scope:actor = {
+			is_ruler = yes
+			is_landed = yes
+			is_independent_ruler = yes # IQTA MOD: investiture is for independent rulers only
+			iqta_can_hold_caliphal_investiture_trigger = yes # not herders or landless adventurers
+			has_legitimacy = yes
+			faith = { religion_tag = islam_religion }
+			faith.religious_head ?= scope:recipient
+		}
+		scope:recipient = { iqta_is_caliph_trigger = yes }
+		NOT = { scope:recipient = scope:actor }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			piety_level >= 2
+			NOT = { is_at_war_with = scope:recipient }
+			custom_tooltip = {
+				text = iqta_seek_investiture_already_invested_tt
+				iqta_has_caliphal_investiture_trigger = no
+			}
+			NOT = { has_trait = fp3_struggle_detractor } # IQTA MOD: he speaks against the Caliph
+			custom_tooltip = { # IQTA MOD: nor follows a rival Caliph
+				text = iqta_follows_anticaliph_tt
+				iqta_follows_anticaliph_trigger = no
+			}
+		}
+	}
+
+	cost = {
+		piety = { value = iqta_seek_investiture_cost_value }
+		gold = { value = iqta_seek_investiture_gift_value } # the gifts sent to the Caliph with the request
+		influence = {
+			value = 0
+			if = {
+				limit = { scope:influence_send_option = yes }
+				add = scope:actor.medium_influence_value
+				desc = INFLUENCE_INTERACTION_ACCEPTANCE_SEND_OPTION
+			}
+		}
+	}
+
+	ai_min_reply_days = 1
+	ai_max_reply_days = 5
+
+	# Use hook
+	send_option = {
+		is_valid = {
+			scope:actor = { has_usable_hook = scope:recipient }
+		}
+		flag = hook
+		localization = SCHEME_HOOK
+	}
+	should_use_extra_icon = {
+		scope:actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	send_option = { # Offer to pay him tribute, as the Tulunids did to al-Muwaffaq and al-Mu'tadid
+		is_shown = {
+			scope:actor = { is_independent_ruler = yes }
+			scope:recipient = {
+				is_independent_ruler = yes
+				OR = {
+					iqta_caliphate_ascending_trigger = yes
+					iqta_caliphate_supreme_trigger = yes
+				}
+			}
+		}
+		is_valid = {
+			scope:actor = {
+				any_neighboring_top_liege_realm_owner = { this = scope:recipient }
+				can_be_tributary_of = scope:recipient
+				iqta_offers_caliph_tribute_trigger = yes # IQTA MOD: the AI offers tribute only when it needs the Caliph
+			}
+		}
+		flag = iqta_offer_tribute
+		localization = IQTA_OFFER_TRIBUTE_OPTION
+	}
+
+	send_option = { # Influence
+		is_shown = {
+			scope:actor = { government_has_flag = government_has_influence }
+		}
+		is_valid = {
+			scope:actor = { influence >= medium_influence_value }
+		}
+		flag = influence_send_option
+		localization = TRADE_INFLUENCE_FOR_BETTER_AI_ACCEPTANCE
+	}
+	send_options_exclusive = no
+
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:actor
+			object = scope:recipient
+			scope:hook = yes
+			scope:actor = { has_strong_hook = scope:recipient }
+		}
+	}
+
+	ai_accept = {
+		base = -20
+
+		opinion_modifier = { # Opinion Factor
+			who = scope:recipient
+			opinion_target = scope:actor
+			multiplier = 1.0
+			desc = AI_OPINION_REASON
+		}
+		modifier = {
+			scope:actor = {
+				OR = {
+					AND = {
+						legitimacy_level = 0
+						highest_held_title_tier >= tier_county
+					}
+					AND = {
+						legitimacy_level = 1
+						highest_held_title_tier >= tier_duchy
+					}
+					AND = {
+						legitimacy_level = 2
+						highest_held_title_tier >= tier_kingdom
+					}
+					AND = {
+						legitimacy_level = 3
+						highest_held_title_tier >= tier_empire
+					}
+				}
+			}
+			add = 20
+			desc = LOW_LEGITIMACY_REASON
+		}
+		modifier = {
+			scope:actor = {
+				legitimacy_level = 0
+				highest_held_title_tier >= tier_kingdom
+			}
+			add = 20
+			desc = VERY_LOW_LEGITIMACY_REASON
+		}
+		modifier = {
+			scope:actor = { legitimacy_level >= 4 }
+			add = -15
+			desc = HIGH_LEGITIMACY_REASON
+		}
+		modifier = { # A Caliph held by another ruler does not invest that ruler's enemies or rivals
+			scope:recipient = {
+				iqta_caliph_overlord_trigger = yes
+				OR = {
+					liege ?= {
+						this != scope:actor
+						OR = {
+							is_at_war_with = scope:actor
+							has_relation_rival = scope:actor
+						}
+					}
+					host ?= {
+						this != scope:actor
+						OR = {
+							is_at_war_with = scope:actor
+							has_relation_rival = scope:actor
+						}
+					}
+				}
+			}
+			add = -1000
+			desc = IQTA_INVESTITURE_PROTECTOR_ENEMY_REASON
+		}
+		modifier = {
+			scope:hook = yes
+			add = 100
+			desc = SCHEME_WEAK_HOOK_USED
+		}
+		modifier = {
+			scope:influence_send_option = yes
+			add = 25
+			desc = INFLUENCE_INTERACTION_ACCEPTANCE_SEND_OPTION
+		}
+		modifier = {
+			scope:iqta_offer_tribute ?= yes
+			add = 100
+			desc = IQTA_OFFER_TRIBUTE_REASON
+		}
+		modifier = { # The Caliph has recognised him (robes of honour, or an investiture he held before)
+			scope:actor = { iqta_once_recognised_by_caliph_trigger = yes }
+			add = 25
+			desc = IQTA_WEARS_KHILAH_REASON
+		}
+		modifier = { # IQTA MOD: a heretic is not confirmed by the Commander of the Faithful
+			scope:actor = { iqta_heretical_rite_trigger = { CALIPH = scope:recipient } }
+			add = -50
+			desc = IQTA_HERETICAL_RITE_REASON
+		}
+		modifier = { # IQTA MOD: he would give up his claims on the lands of the ruler he recognises
+			scope:actor = { any_held_title = { scope:recipient = { has_claim_on = prev } } }
+			add = -50
+			desc = IQTA_CALIPH_CLAIMS_REASON
+		}
+		modifier = {
+			scope:actor = {
+				NOT = { iqta_heretical_rite_trigger = { CALIPH = scope:recipient } }
+				iqta_other_rite_than_trigger = { CALIPH = scope:recipient }
+			}
+			add = -10
+			desc = IQTA_OTHER_RITE_REASON
+		}
+		modifier = { # A Caliph courts the powerful
+			scope:actor.max_military_strength > scope:recipient.max_military_strength
+			add = 10
+			desc = IQTA_POWERFUL_RULER_REASON
+		}
+	}
+
+	on_decline = {
+		if = {
+			limit = { scope:recipient = { is_ai = no } }
+			scope:actor = {
+				add_opinion = {
+					modifier = refusal_opinion
+					target = scope:recipient
+					opinion = -25
+				}
+			}
+		}
+	}
+
+	on_accept = {
+		if = {
+			limit = { scope:hook = yes }
+			scope:actor = { use_hook = scope:recipient }
+		}
+		scope:recipient = {
+			save_scope_as = iqta_caliph
+			add_prestige = minor_prestige_gain
+			iqta_caliph_receive_gifts_effect = yes # the gifts sent with the request
+			if = { # IQTA MOD: a ruler who names him in the khutbah upholds his authority, a king or emperor the more
+				limit = { has_legitimacy = yes }
+				if = {
+					limit = { scope:actor.highest_held_title_tier >= tier_kingdom }
+					add_legitimacy = medium_legitimacy_gain
+				}
+				else = { add_legitimacy = minor_legitimacy_gain }
+			}
+		}
+		scope:actor = {
+			iqta_grant_caliphal_investiture_effect = { LEGITIMACY = yes }
+			if = { # The Caliph's reply: the diploma, the robes, the banners and the regalia
+				limit = { is_ai = no }
+				trigger_event = iqta_caliphate.0050
+			}
+		}
+		if = { # He becomes the Caliph's tributary; his investiture is renewed while he stays one
+			limit = { scope:iqta_offer_tribute ?= yes }
+			start_tributary_interaction_effect = {
+				TRIBUTARY = scope:actor
+				SUZERAIN = scope:recipient
+			}
+		}
+	}
+
+	ai_potential = {
+		is_ruler = yes
+		highest_held_title_tier >= tier_duchy
+		has_legitimacy = yes
+	}
+
+	ai_targets = {
+		ai_recipients = head_of_faith
+	}
+	ai_frequency = 24
+
+	ai_will_do = {
+		base = 0
+		modifier = {
+			add = 50
+			legitimacy_level <= 1
+		}
+		modifier = {
+			add = 25
+			highest_held_title_tier >= tier_kingdom
+		}
+		modifier = {
+			add = 25
+			has_trait = zealous
+		}
+		modifier = { # The Caliph has recognised him (robes of honour, or an investiture he held before)
+			add = 50
+			iqta_once_recognised_by_caliph_trigger = yes
+		}
+		modifier = { # IQTA MOD: an Unrecognised ruler loses legitimacy and regard until he has it
+			add = 75
+			OR = {
+				has_character_modifier = iqta_unrecognised_by_caliph_ascending_modifier
+				has_character_modifier = iqta_unrecognised_by_caliph_supreme_modifier
+			}
+		}
+		modifier = {
+			add = -25
+			has_trait = cynical
+		}
+		modifier = { # What he and the Caliph think of each other
+			add = 15
+			opinion = { target = scope:recipient value >= 50 }
+		}
+		modifier = {
+			add = -40
+			opinion = { target = scope:recipient value <= -25 }
+		}
+		modifier = {
+			add = -25
+			scope:recipient = { opinion = { target = scope:actor value <= -25 } }
+		}
+		modifier = { # A heretic expects no diploma from the Caliph
+			add = -40
+			iqta_heretical_rite_trigger = { CALIPH = scope:recipient }
+		}
+		modifier = { # The gift must not empty his treasury
+			add = -30
+			gold < iqta_seek_investiture_ai_reserve_value
+		}
+		modifier = {
+			factor = 0
+			has_relation_rival = scope:recipient
+		}
+	}
+}

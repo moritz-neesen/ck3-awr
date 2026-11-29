@@ -1,0 +1,371 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_mamluk_events.txt
+# IQTA MOD: the Mamluk Military Coup (common/factions/iqta_factions.txt), after the vanilla Liberty Faction's demand
+# (events/factions/faction_demands.txt, faction_demand.0101-0105).
+namespace = iqta_mamluk
+
+# The demand, to the liege: buy the Amirs off, or fight them
+iqta_mamluk.0001 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = {
+		desc = iqta_mamluk.0001.opening
+	}
+	desc = iqta_mamluk.0001.desc
+
+	trigger = {
+		exists = scope:faction # may be gone by now
+	}
+
+	immediate = {
+		save_scope_as = faction_target
+	}
+
+	# Buy them off
+	option = {
+		name = iqta_mamluk.0001.a
+		trigger_event = { on_action = on_faction_demand_accepted }
+
+		add_prestige = -200
+		add_character_flag = {
+			flag = iqta_recent_mamluk_coup
+			years = 10
+		}
+		scope:faction_leader = {
+			add_hook = {
+				type = strong_favor_hook
+				target = root
+			}
+		}
+		scope:faction = {
+			every_faction_member = {
+				limit = { this != scope:faction_leader }
+				add_hook = {
+					type = favor_hook
+					target = root
+				}
+			}
+			every_faction_member = {
+				add_truce_both_ways = {
+					character = root
+					years = 10
+					name = iqta_truce_mamluk_coup
+				}
+			}
+		}
+		scope:faction_leader = {
+			trigger_event = iqta_mamluk.0002
+		}
+		scope:faction = {
+			destroy_faction = yes
+		}
+
+		ai_chance = {
+			base = 10
+			modifier = {
+				add = 90
+				scope:faction = { faction_power >= 100 }
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power >= 125 }
+			}
+			modifier = {
+				add = 100
+				scope:faction = { faction_power >= 150 }
+			}
+			modifier = {
+				add = 50
+				any_character_war = {
+					is_war_leader = root
+					is_defender = root
+				}
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_yes_men_enabled = yes }
+			}
+		}
+	}
+
+	# Refuse
+	option = {
+		name = iqta_mamluk.0001.b
+		trigger_event = { on_action = on_faction_demand_rejected }
+		show_as_tooltip = {
+			scope:faction = {
+				custom_tooltip = faction_starts_war.tt.replacement
+			}
+		}
+		scope:faction_leader = {
+			trigger_event = {
+				id = iqta_mamluk.0003
+				days = 1
+			}
+		}
+
+		ai_chance = {
+			base = 100
+			ai_value_modifier = {
+				ai_boldness = 4.0
+			}
+			modifier = {
+				add = 50
+				scope:faction = { faction_power < 80 }
+			}
+			modifier = {
+				add = 100
+				scope:faction = { faction_power < 60 }
+			}
+			modifier = {
+				add = 10000
+				scope:faction_leader = { is_no_men_enabled = yes }
+			}
+		}
+	}
+}
+
+# The liege paid: to the leader
+iqta_mamluk.0002 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = {
+		desc = iqta_mamluk.0002.opening
+	}
+	desc = iqta_mamluk.0002.desc
+
+	option = {
+		name = iqta_mamluk.0002.a
+	}
+}
+
+# The liege refused: the leader takes up arms
+iqta_mamluk.0003 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = {
+		desc = iqta_mamluk.0003.opening
+	}
+	desc = iqta_mamluk.0003.desc
+
+	trigger = {
+		exists = scope:faction
+	}
+
+	option = {
+		name = iqta_mamluk.0003.a
+		scope:faction = {
+			faction_start_war = {}
+			every_faction_member = {
+				limit = { this != scope:faction.faction_leader }
+				trigger_event = iqta_mamluk.0004
+			}
+		}
+	}
+}
+
+# The liege refused: to the other members
+iqta_mamluk.0004 = {
+	type = letter_event
+	sender = scope:faction_target
+	opening = {
+		desc = iqta_mamluk.0003.opening
+	}
+	desc = iqta_mamluk.0004.desc
+
+	option = {
+		name = iqta_mamluk.0003.a
+	}
+}
+
+# The demand goes out: to the human members
+iqta_mamluk.0005 = {
+	type = letter_event
+	sender = scope:faction_leader
+	opening = {
+		desc = iqta_mamluk.0005.opening
+	}
+	desc = iqta_mamluk.0005.desc
+
+	option = {
+		name = iqta_mamluk.0005.a
+	}
+}
+
+# The coup has won: the new ruler decides the fallen liege's fate (scope:iqta_coup_fallen)
+iqta_mamluk.0010 = {
+	type = character_event
+	title = iqta_mamluk.0010.t
+	desc = iqta_mamluk.0010.desc
+	theme = war
+	left_portrait = {
+		character = root
+		animation = personality_callous
+	}
+	right_portrait = {
+		character = scope:iqta_coup_fallen
+		animation = fear
+	}
+
+	trigger = {
+		exists = scope:iqta_coup_fallen
+		scope:iqta_coup_fallen = { is_alive = yes }
+	}
+
+	# Execute him
+	option = {
+		name = iqta_mamluk.0010.a
+		scope:iqta_coup_fallen = {
+			death = {
+				death_reason = death_execution
+				killer = root
+			}
+		}
+		add_dread = medium_dread_gain
+		ai_chance = {
+			base = 80
+			ai_value_modifier = {
+				ai_compassion = -1
+			}
+		}
+	}
+
+	# Throw him in the dungeon
+	option = {
+		name = iqta_mamluk.0010.b
+		imprison = {
+			target = scope:iqta_coup_fallen
+			type = dungeon
+		}
+		ai_chance = {
+			base = 20
+			ai_value_modifier = {
+				ai_compassion = 1
+			}
+		}
+	}
+}
+
+# An unlanded Mamluk asks for land (iqta_mamluk_land_demand_check_effect). Root = his ruler, scope:iqta_mamluk_claimant.
+iqta_mamluk.0020 = {
+	type = character_event
+	title = iqta_mamluk.0020.t
+	desc = {
+		desc = iqta_mamluk.0020.desc
+		triggered_desc = {
+			trigger = { exists = scope:iqta_po_weak_governor }
+			desc = iqta_mamluk.0020.desc.province
+		}
+	}
+	theme = realm
+	left_portrait = {
+		character = scope:iqta_mamluk_claimant
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:iqta_po_weak_governor
+		animation = worry
+	}
+
+	trigger = {
+		scope:iqta_mamluk_claimant ?= {
+			is_alive = yes
+			is_landed = no
+			court_owner ?= root
+		}
+	}
+
+	immediate = {
+		scope:iqta_mamluk_claimant = { save_scope_as = outsider_select }
+		if = {
+			limit = {
+				any_vassal = { iqta_po_replaceable_governor_trigger = yes }
+			}
+			ordered_vassal = {
+				limit = { iqta_po_replaceable_governor_trigger = yes }
+				order_by = {
+					value = 100
+					subtract = martial
+				}
+				save_scope_as = iqta_po_weak_governor
+			}
+			scope:iqta_po_weak_governor.primary_title = { save_scope_as = iqta_po_governorship }
+		}
+		save_scope_value_as = {
+			name = iqta_mamluk_retain_gold
+			value = iqta_mamluk_retain_gold_value
+		}
+	}
+
+	# Give him a province: the weakest Frontier or Military governorship
+	option = {
+		name = iqta_mamluk.0020.a
+		trigger = { exists = scope:iqta_po_weak_governor }
+		iqta_po_install_mamluk_governor_effect = yes
+		ai_chance = {
+			base = 100
+			modifier = { # the removed governor's anger could tip a faction into revolt
+				factor = 0
+				any_targeting_faction = { faction_discontent >= 80 }
+			}
+			modifier = { # nor to replace a clearly better soldier
+				factor = 0
+				scope:iqta_po_weak_governor = {
+					martial >= iqta_po_mamluk_martial_plus_five_value
+				}
+			}
+		}
+	}
+
+	# Pay him to wait
+	option = {
+		name = iqta_mamluk.0020.b
+		show_as_unavailable = { always = yes }
+		trigger = { gold >= scope:iqta_mamluk_retain_gold }
+		remove_short_term_gold = scope:iqta_mamluk_retain_gold
+		scope:iqta_mamluk_claimant = {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 10
+			}
+			set_variable = {
+				name = iqta_mamluk_waiting
+				years = 5
+			}
+		}
+		ai_chance = {
+			base = 50
+			modifier = {
+				add = -40
+				has_trait = greedy
+			}
+		}
+	}
+
+	# Refuse
+	option = {
+		name = iqta_mamluk.0020.c
+		iqta_mamluk_refused_effect = yes
+		ai_chance = {
+			base = 15
+			modifier = {
+				add = 10
+				has_trait = greedy
+			}
+			modifier = {
+				add = 10
+				has_trait = arrogant
+			}
+		}
+	}
+}
+
+# Hidden: the new ruler's primary title under Mamluk Succession is renamed "Mamluk <name>" (root = the ruler, the
+# top scope that set_title_name_dynamic reads)
+iqta_mamluk.0011 = {
+	hidden = yes
+	immediate = {
+		iqta_mamluk_title_naming_effect = yes
+	}
+}
+

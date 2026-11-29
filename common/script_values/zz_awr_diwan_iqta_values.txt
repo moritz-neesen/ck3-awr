@@ -1,0 +1,617 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/script_values/iqta_values.txt
+# IQTA MOD script values
+
+# Character scope. Half his maximum military strength (Demand Administrative Government safety check).
+iqta_half_military_strength = {
+	value = max_military_strength
+	multiply = 0.5
+}
+
+# Enforce the Diwan: the strength the refusing house can field, with the Clan houses likely to stand with it.
+# Evaluated in the Demand Administrative Government interaction (scope:actor = the ruler, scope:recipient = the house).
+iqta_enforce_defender_strength = {
+	value = scope:recipient.max_military_strength
+	scope:actor = {
+		every_vassal = {
+			limit = {
+				iqta_enforce_would_rally_trigger = { LIEGE = scope:actor REBEL = scope:recipient }
+			}
+			add = max_military_strength
+		}
+	}
+}
+
+# Combined tax / levy factor (in percent points) of a Diwan subject's administration and tax jurisdiction decree,
+# shown in the Diwan contract and the character window. Mirrors iqta_themes.txt and clan_tax_collector.txt: keep in sync.
+iqta_combined_tax_factor_pct = {
+	value = 0
+	if = { limit = { vassal_contract_has_flag = admin_theme_civilian } add = 10 }
+	if = { limit = { vassal_contract_has_flag = admin_theme_frontier } add = -20 }
+	if = { limit = { vassal_contract_has_flag = admin_theme_imperial } add = 10 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } } add = 20 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } } add = 40 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } } add = 100 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = ghazi_special_rights_tax_collector } } add = 10 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } } add = 35 }
+}
+
+iqta_combined_levies_factor_pct = {
+	value = 0
+	if = { limit = { vassal_contract_has_flag = admin_theme_military } add = 70 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } } add = 20 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } } add = 20 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } } add = -75 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = iqta_special_rights_tax_collector } } add = 10 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } } add = 35 }
+}
+
+# The tax jurisdiction decree's own tax / levy factor (percent points), for the contract's Tax and Levies tooltips
+iqta_decree_tax_factor_pct = {
+	value = 0
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } } add = 20 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } } add = 40 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } } add = 100 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = ghazi_special_rights_tax_collector } } add = 10 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } } add = 35 }
+}
+
+iqta_decree_levies_factor_pct = {
+	value = 0
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = default_tax_collector } } add = 20 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = strict_taxation_tax_collector } } add = 20 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = jizya_special_rights_tax_collector } } add = -75 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = iqta_special_rights_tax_collector } } add = 10 }
+	if = { limit = { iqta_tax_decree_is_trigger = { DECREE = deqhan_special_rights_tax_collector } } add = 35 }
+}
+
+# The administration's own tax / levy factor (percent points), for the Diwan contract
+iqta_admin_tax_factor_pct = {
+	value = 0
+	if = { limit = { vassal_contract_has_flag = admin_theme_civilian } add = 10 }
+	if = { limit = { vassal_contract_has_flag = admin_theme_frontier } add = -20 }
+	if = { limit = { vassal_contract_has_flag = admin_theme_imperial } add = 10 }
+}
+
+iqta_admin_levies_factor_pct = {
+	value = 0
+	if = { limit = { vassal_contract_has_flag = admin_theme_military } add = 70 }
+}
+
+# Overall share a governor pays (percent): base Diwan obligation x (1 + administration and decree factors),
+# as the game combines them (e.g. levies 30% x (1 + 70% Military) = 51%). Base 60% tax / 30% levies (iqta_themes.txt).
+iqta_overall_tax_pct = {
+	value = iqta_combined_tax_factor_pct
+	add = 100
+	multiply = 0.6
+	min = 0
+}
+
+iqta_overall_levies_pct = {
+	value = iqta_combined_levies_factor_pct
+	add = 100
+	multiply = 0.3
+	min = 0
+}
+
+# Diwan Authority requirement: share of the realm's counties held by the ruler himself or under his Diwan governors
+# (direct vassals with the Diwan government, their own vassals included). Root = the ruler.
+iqta_realm_county_count = {
+	value = 0
+	every_realm_county = { add = 1 }
+}
+
+iqta_diwan_county_count = {
+	value = 0
+	every_held_title = {
+		limit = { tier = tier_county }
+		add = 1
+	}
+	every_vassal = {
+		limit = { has_government = iqta_government }
+		every_sub_realm_county = { add = 1 } # includes the governor's own counties
+	}
+}
+
+iqta_diwan_county_share_pct = {
+	value = iqta_diwan_county_count
+	multiply = 100
+	if = {
+		limit = { iqta_realm_county_count > 0 }
+		divide = iqta_realm_county_count
+	}
+	else = { value = 0 }
+	max = 100
+}
+
+# Highest Diwan Authority the share allows: 25% -> 1, 50% -> 2, 75% -> 3
+iqta_diwan_authority_allowed_level = {
+	value = 0
+	if = {
+		limit = { iqta_diwan_county_share_pct >= 75 }
+		value = 3
+	}
+	else_if = {
+		limit = { iqta_diwan_county_share_pct >= 50 }
+		value = 2
+	}
+	else_if = {
+		limit = { iqta_diwan_county_share_pct >= 25 }
+		value = 1
+	}
+}
+
+# Counties still needed under the Diwan for each Diwan Authority level (0 when met)
+iqta_diwan_counties_missing_25 = {
+	value = iqta_realm_county_count
+	multiply = 0.25
+	ceiling = yes
+	subtract = iqta_diwan_county_count
+	min = 0
+}
+
+iqta_diwan_counties_missing_50 = {
+	value = iqta_realm_county_count
+	multiply = 0.5
+	ceiling = yes
+	subtract = iqta_diwan_county_count
+	min = 0
+}
+
+iqta_diwan_counties_missing_75 = {
+	value = iqta_realm_county_count
+	multiply = 0.75
+	ceiling = yes
+	subtract = iqta_diwan_county_count
+	min = 0
+}
+
+# Current Diwan Authority level (0-3)
+iqta_diwan_authority_current_level = {
+	value = 0
+	if = { limit = { has_realm_law = diwan_authority_1 } value = 1 }
+	if = { limit = { has_realm_law = diwan_authority_2 } value = 2 }
+	if = { limit = { has_realm_law = diwan_authority_3 } value = 3 }
+}
+
+# Counties needed under the Diwan for each Diwan Authority level (shown in the laws screen)
+iqta_diwan_counties_target_25 = {
+	value = iqta_realm_county_count
+	multiply = 0.25
+	ceiling = yes
+}
+
+iqta_diwan_counties_target_50 = {
+	value = iqta_realm_county_count
+	multiply = 0.5
+	ceiling = yes
+}
+
+iqta_diwan_counties_target_75 = {
+	value = iqta_realm_county_count
+	multiply = 0.75
+	ceiling = yes
+}
+
+# IQTA MOD: Diwan Authority moves one level at a time towards the level the Diwan's size allows, up or down
+# (iqta_diwan_authority_set_effect, checked each quarter), faster the farther that level is: 10 years when it is one
+# level away, 5 years when two, 2.5 years when three. Root = the ruler.
+iqta_diwan_authority_rise_quarters = {
+	value = 40
+	if = {
+		limit = {
+			OR = {
+				iqta_diwan_authority_gap >= 3
+				iqta_diwan_authority_gap <= -3
+			}
+		}
+		value = 10
+	}
+	else_if = {
+		limit = {
+			OR = {
+				iqta_diwan_authority_gap >= 2
+				iqta_diwan_authority_gap <= -2
+			}
+		}
+		value = 20
+	}
+}
+
+# Years one move takes now (tooltips)
+iqta_diwan_authority_move_years = {
+	value = iqta_diwan_authority_rise_quarters
+	divide = 4
+}
+
+iqta_diwan_authority_gap = {
+	value = iqta_diwan_authority_allowed_level
+	subtract = iqta_diwan_authority_current_level
+}
+
+# Next level the Diwan's size qualifies for (current + 1), or -1 when none: the panel makes it glow
+iqta_diwan_authority_next_level = {
+	value = -1
+	if = {
+		limit = { iqta_diwan_authority_gap > 0 }
+		value = iqta_diwan_authority_current_level
+		add = 1
+	}
+}
+
+# Years left before the next level
+iqta_diwan_authority_years_left = {
+	value = iqta_diwan_authority_rise_quarters
+	if = {
+		limit = { has_variable = iqta_diwan_authority_progress }
+		subtract = var:iqta_diwan_authority_progress
+	}
+	divide = 4
+}
+
+# Level Diwan Authority is falling to (current - 1), or -1 when none: the panel makes it glow red
+iqta_diwan_authority_fall_level = {
+	value = -1
+	if = {
+		limit = { iqta_diwan_authority_gap < 0 }
+		value = iqta_diwan_authority_current_level
+		subtract = 1
+	}
+}
+
+# Where Diwan Authority is heading (laws panel): 1 rising, -1 falling, 0 steady
+iqta_diwan_authority_trend = {
+	value = 0
+	if = {
+		limit = { iqta_diwan_authority_gap > 0 }
+		value = 1
+	}
+	else_if = {
+		limit = { iqta_diwan_authority_gap < 0 }
+		value = -1
+	}
+}
+
+# Share of the time already served towards the next move (0-100), for the panel's countdown bar
+iqta_diwan_authority_progress_pct = {
+	value = 0
+	if = {
+		limit = { has_variable = iqta_diwan_authority_progress }
+		value = var:iqta_diwan_authority_progress
+		multiply = 100
+		divide = iqta_diwan_authority_rise_quarters
+	}
+}
+
+# Panel art (gui/window_my_realm.gui): 0 the level's own scene, 1 the Diwan at work towards the next level
+iqta_diwan_authority_art_state = {
+	value = 0
+	if = {
+		limit = { iqta_diwan_authority_gap > 0 }
+		value = 1
+	}
+}
+
+# Laws panel: counties held by Clan vassals (and their sub-realms), and by all other vassals
+iqta_clan_county_count = {
+	value = 0
+	every_vassal = {
+		limit = { has_government = clan_government }
+		every_sub_realm_county = { add = 1 }
+	}
+}
+
+iqta_clan_county_share_pct = {
+	value = iqta_clan_county_count
+	multiply = 100
+	if = {
+		limit = { iqta_realm_county_count > 0 }
+		divide = iqta_realm_county_count
+	}
+	else = { value = 0 }
+	round = yes
+}
+
+# Everything neither Diwan nor Clan (feudal, theocracy, tribal...), so the three add up to 100%
+iqta_other_county_share_pct = {
+	value = 100
+	subtract = { value = iqta_diwan_county_share_pct round = yes }
+	subtract = iqta_clan_county_share_pct
+	min = 0
+}
+
+# Favor Purchased Outsiders (common/decisions/iqta_outsiders_decisions.txt): the gold price, by tier as the vanilla
+# Favor Skilled Outsiders' prestige price (favour_skilled_outsiders_decision_prestige_cost_value)
+iqta_po_gold_cost_value = {
+	value = 50
+	if = {
+		limit = { highest_held_title_tier = tier_duchy }
+		value = 100
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_kingdom }
+		value = 150
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_empire }
+		value = 225
+	}
+	else_if = {
+		limit = { highest_held_title_tier = tier_hegemony }
+		value = 300
+	}
+}
+
+# The AI buys only with money to spare: twice the price in personal gold (a Diwan ruler's purse fills slowly)
+iqta_po_ai_rich_value = {
+	value = iqta_po_gold_cost_value
+	multiply = 2
+}
+
+# Character scope: the two skills of the outsider choice taken (the best of a batch leads it, as vanilla)
+iqta_po_main_skills_value = {
+	value = 0
+	if = {
+		limit = { scope:iqta_po_aghawat ?= yes }
+		add = intrigue
+		add = stewardship
+	}
+	else_if = {
+		limit = { scope:iqta_po_saqaliba ?= yes }
+		add = stewardship
+		add = prowess
+	}
+	else_if = {
+		limit = { scope:iqta_po_mamluk ?= yes }
+		add = martial
+		add = prowess
+	}
+	else = {
+		add = learning
+		add = diplomacy
+	}
+}
+
+# Favor Purchased Outsiders AI (common/decisions/iqta_outsiders_decisions.txt): how badly the ruler needs each kind of
+# servant. Weak or missing councillor +40, each court position gap +20, each realm gap +30, a divided house +15/+30.
+iqta_po_house_unity_need_value = {
+	value = 0
+	if = {
+		limit = {
+			house ?= {
+				OR = {
+					has_house_unity_stage = antagonistic
+				}
+			}
+		}
+		add = 30
+	}
+	else_if = {
+		limit = { house ?= { has_house_unity_stage = competitive } }
+		add = 15
+	}
+}
+
+iqta_po_need_aghawat_value = {
+	value = 0
+	if = {
+		limit = { iqta_po_weak_councillor_trigger = { SEAT = councillor_spymaster SKILL = intrigue } }
+		add = 40
+	}
+	if = {
+		limit = { iqta_po_court_gap_trigger = { POS = iqta_diwan_eunuch_court_position } }
+		add = 20
+	}
+	if = {
+		limit = { iqta_po_court_gap_trigger = { POS = chief_eunuch_court_position } }
+		add = 20
+	}
+	if = {
+		limit = { iqta_po_court_gap_trigger = { POS = cupbearer_court_position } }
+		add = 20
+	}
+}
+
+iqta_po_need_saqaliba_value = {
+	value = 0
+	if = {
+		limit = { iqta_po_weak_councillor_trigger = { SEAT = councillor_steward SKILL = stewardship } }
+		add = 40
+	}
+	if = {
+		limit = { iqta_po_court_gap_trigger = { POS = seneschal_court_position } }
+		add = 20
+	}
+	if = {
+		limit = { iqta_po_court_gap_trigger = { POS = bodyguard_court_position } }
+		add = 20
+	}
+	if = { # a weak civil governor (Balanced, Metropolitan)
+		limit = {
+			any_vassal = {
+				OR = {
+					vassal_contract_has_flag = admin_theme_balanced
+					vassal_contract_has_flag = admin_theme_civilian
+				}
+				stewardship < 10
+			}
+		}
+		add = 30
+	}
+	add = iqta_po_house_unity_need_value
+}
+
+iqta_po_need_mamluk_value = {
+	value = 0
+	if = {
+		limit = { iqta_po_weak_councillor_trigger = { SEAT = councillor_marshal SKILL = martial } }
+		add = 40
+	}
+	if = {
+		limit = { iqta_po_court_gap_trigger = { POS = master_of_horse_court_position } } # amir akhur
+		add = 20
+	}
+	if = {
+		limit = { iqta_po_court_gap_trigger = { POS = master_of_hunt_court_position } } # amir shikar
+		add = 20
+	}
+	if = {
+		limit = { iqta_po_court_gap_trigger = { POS = champion_court_position } }
+		add = 20
+	}
+	if = { # a weak Frontier or Military governor: a Mamluk there can raise Mamluk Elite
+		limit = {
+			any_vassal = {
+				OR = {
+					vassal_contract_has_flag = admin_theme_frontier
+					vassal_contract_has_flag = admin_theme_military
+				}
+				martial < 10
+			}
+		}
+		add = 30
+	}
+	if = { # few knights
+		limit = { number_of_knights < iqta_po_half_knights_value }
+		add = 30
+	}
+	if = { # a hostile neighbor
+		limit = {
+			any_neighboring_top_liege_realm_owner = {
+				faith = {
+					faith_hostility_level = {
+						target = root.faith
+						value >= faith_hostile_level
+					}
+				}
+			}
+		}
+		add = 30
+	}
+	if = { # the ghulam tradition: Turkic rulers, and rulers at war, always want more Mamluks
+		limit = {
+			OR = {
+				culture = { has_cultural_pillar = heritage_turkic }
+				is_at_war = yes
+			}
+		}
+		add = 20
+	}
+	add = iqta_po_house_unity_need_value
+}
+
+iqta_po_half_knights_value = {
+	value = max_number_of_knights
+	multiply = 0.5
+}
+
+# The greatest of the three needs: how much the ruler wants the decision at all
+iqta_po_need_best_value = {
+	value = iqta_po_need_mamluk_value
+	if = {
+		limit = {
+			iqta_po_need_aghawat_value >= iqta_po_need_saqaliba_value
+			iqta_po_need_aghawat_value >= iqta_po_need_mamluk_value
+		}
+		value = iqta_po_need_aghawat_value
+	}
+	else_if = {
+		limit = { iqta_po_need_saqaliba_value >= iqta_po_need_mamluk_value }
+		value = iqta_po_need_saqaliba_value
+	}
+}
+
+
+# The bought Mamluk's martial, plus 5 (the AI keeps a governor only if he is at least this good a soldier)
+iqta_po_mamluk_martial_plus_five_value = {
+	value = scope:outsider_select.martial
+	add = 5
+}
+
+# County scope (a market): the nearer to the buyer's capital, the higher
+iqta_po_market_nearness_value = {
+	value = 0
+	if = {
+		limit = { exists = root.capital_province }
+		subtract = "title_province.squared_distance(root.capital_province)"
+	}
+}
+
+
+# A Mamluk's due (iqta_mamluk.0020): half the price of a batch, by the ruler's rank (iqta_po_gold_cost_value)
+iqta_mamluk_retain_gold_value = {
+	value = iqta_po_gold_cost_value
+	multiply = 0.5
+}
+
+# IQTA MOD: Seek Investiture costs piety by the seeker's rank (as the Church asks of rulers seeking its recognition)
+iqta_seek_investiture_cost_value = {
+	value = medium_piety_value
+	add = {
+		value = medium_piety_value
+		multiply = scope:actor.highest_held_title_tier
+		multiply = 0.5
+	}
+}
+
+# IQTA MOD: the tribute (haml) a ruler sends the Caliph with his request for investiture: a year of his income,
+# at least 25 gold for a count, 50 for a duke, 100 for a king and 150 for an emperor, at most 300; the Caliph receives it
+iqta_seek_investiture_gift_value = {
+	value = scope:actor.monthly_character_income
+	multiply = 12
+	if = {
+		limit = { scope:actor = { highest_held_title_tier >= tier_empire } }
+		min = 150
+	}
+	else_if = {
+		limit = { scope:actor = { highest_held_title_tier = tier_kingdom } }
+		min = 100
+	}
+	else_if = {
+		limit = { scope:actor = { highest_held_title_tier = tier_duchy } }
+		min = 50
+	}
+	else = {
+		min = 25
+	}
+	max = 300
+	round = yes
+}
+
+# IQTA MOD: the share of the spoils sent to the Caliph with a proclamation of victory: a year of the
+# victor's income, 75 to 400 gold. Character scope: the victor.
+iqta_bashair_spoils_value = {
+	value = monthly_character_income
+	multiply = 12
+	min = 75
+	max = 400
+	round = yes
+}
+
+# IQTA MOD: the robes of honour the Caliph sends a rising ruler, and with them his recognition (iqta_caliphate.0065): 40
+# gold for a king, 80 for an emperor, never more than a quarter of his treasury, at least 10.
+# Caliph scope.
+iqta_khilah_cost_value = {
+	value = gold
+	multiply = 0.25 # never more than a quarter of the Caliph's treasury: the gift must not ruin him
+	if = {
+		limit = { scope:iqta_khilah_candidate ?= { highest_held_title_tier >= tier_empire } }
+		max = 80 # an emperor
+	}
+	else = {
+		max = 40 # a king
+	}
+	min = 10
+	round = yes
+}
+
+# IQTA MOD: the gold an AI ruler wants in hand before sending the gifts of Seek Investiture: twice the gifts
+iqta_seek_investiture_ai_reserve_value = {
+	value = iqta_seek_investiture_gift_value
+	multiply = 2
+}
+
+# IQTA MOD: the gold an AI victor wants in hand before sending a share of the spoils: three times the share
+iqta_bashair_ai_reserve_value = {
+	value = iqta_bashair_spoils_value
+	multiply = 3
+}

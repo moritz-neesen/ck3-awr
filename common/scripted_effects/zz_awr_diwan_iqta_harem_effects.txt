@@ -1,0 +1,2 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/iqta_harem_effects.txt
+# IQTA MOD: the harem was removed; kept empty.

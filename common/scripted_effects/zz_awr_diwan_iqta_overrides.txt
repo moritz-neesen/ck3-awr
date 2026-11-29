@@ -1,0 +1,1064 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/zzz_iqta_overrides.txt
+# IQTA MOD: single-object overrides (last loaded wins, so this file sorts after the vanilla files).
+# Each object below is the current vanilla object with the edits marked "# IQTA MOD"; everything else in the vanilla
+# files is untouched. See README "VANILLA OBJECTS OVERRIDDEN".
+### from common/scripted_effects/00_realm_effects.txt
+change_authority_effect = {
+	switch = {
+		trigger = has_realm_law_in_group
+		celestial_bureaucracy = {
+			change_realm_law_level = {
+				law_group = celestial_bureaucracy
+				change = $CHANGE$
+			}
+		}
+		imperial_bureaucracy = {
+			change_realm_law_level = {
+				law_group = imperial_bureaucracy
+				change = $CHANGE$
+			}
+		}
+		japanese_bureaucracy = {
+			change_realm_law_level = {
+				law_group = japanese_bureaucracy
+				change = $CHANGE$
+			}
+		}
+		# IQTA MOD: Diwan Authority follows the Diwan's size. Lowered one level by a lost Liberty demand or war, a lost
+		# civil war or the Vizier (Adjust Bureaucracy); then it climbs back with the Diwan's size (10 years a level).
+		# Raised one level only when the Diwan is already large enough for it (the Vizier skips the rest of the wait).
+		diwan_authority = {
+			save_temporary_scope_value_as = { name = iqta_authority_change value = $CHANGE$ }
+			if = {
+				limit = { scope:iqta_authority_change < 0 }
+				change_realm_law_level = { # its message comes from the law itself (on_after_pass, iqta_diwan_laws.txt)
+					law_group = diwan_authority
+					change = $CHANGE$
+				}
+			}
+			else_if = {
+				limit = {
+					scope:iqta_authority_change > 0
+					iqta_diwan_authority_allowed_level > iqta_diwan_authority_current_level
+				}
+				iqta_diwan_authority_rise_notify_effect = yes # with its message
+			}
+			remove_variable = iqta_diwan_authority_progress
+			remove_variable = iqta_diwan_authority_dir
+			iqta_diwan_court_positions_check_effect = yes
+		}
+		meritocratic_bureaucracy = {
+			change_realm_law_level = {
+				law_group = meritocratic_bureaucracy
+				change = $CHANGE$
+			}
+		}
+		crown_authority = {
+			change_realm_law_level = {
+				law_group = crown_authority
+				change = $CHANGE$
+			}
+		}
+		tribal_authority = {
+			change_realm_law_level = {
+				law_group = tribal_authority
+				change = $CHANGE$
+			}
+		}
+		nomadic_authority = {
+			change_realm_law_level = {
+				law_group = nomadic_authority
+				change = $CHANGE$
+			}
+		}
+		church_authority = {
+			change_realm_law_level = {
+				law_group = church_authority
+				change = $CHANGE$
+			}
+		}
+	}
+}
+
+### from common/scripted_effects/07_dlc_ep3_scripted_effects.txt
+give_noble_family_title_effect = {
+	$GOVERNMENT_GIVER$ = {
+		switch = {
+			trigger = has_government
+			japan_administrative_government = { # Japan has count level NFs
+				prev = {
+					give_noble_family_title = {
+						name = noble_family_name
+						tier = county
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						government = japan_administrative_government
+						liege = $LIEGE$
+						save_scope_as = new_title
+					}
+				}
+			}
+			japan_feudal_government = { # Japan has count level NFs
+				prev = {
+					give_noble_family_title = {
+						name = noble_family_name
+						tier = county
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						government = japan_feudal_government
+						liege = $LIEGE$
+						save_scope_as = new_title
+					}
+				}
+			}
+			celestial_government = { # China has different government
+				prev = {
+					give_noble_family_title = {
+						name = noble_family_name
+						tier = county
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						government = celestial_government
+						liege = $LIEGE$
+						save_scope_as = new_title
+					}
+					trigger_event = {
+						id = tgp_china_career.0001
+						days = { 2 5 }
+					}
+				}
+			}
+			meritocratic_government = { # Meritocratic has different government
+				prev = {
+					give_noble_family_title = {
+						name = noble_family_name
+						tier = county
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						government = meritocratic_government
+						liege = $LIEGE$
+						save_scope_as = new_title
+					}
+				}
+			}
+			steppe_admin_government = { # Steppe Admin has different government
+				prev = {
+					give_noble_family_title = {
+						name = noble_family_name
+						tier = county
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						government = steppe_admin_government
+						liege = $LIEGE$
+						save_scope_as = new_title
+					}
+				}
+			}
+			republic_government = { # Republic Government also uses county NFs
+				prev = {
+					save_scope_as = republican_founder
+					if = {
+						limit = { NOT = { has_government = republic_government } }
+						change_government = republic_government
+					}
+					if = {
+						limit = { is_lowborn = no }
+						house = { save_temporary_scope_as = patrician_title_house }
+						every_close_family_member = {
+							limit = {
+								is_alive = yes
+								NOT = { exists = house }
+							}
+							set_house = scope:patrician_title_house
+						}
+					}
+					create_dynamic_title = {
+						name = NEW_PATRICIAN_TITLE_NAME
+						tier = county
+						type = title_type_merchant_family
+						holder = scope:republican_founder
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						save_scope_as = new_title
+					}
+					scope:new_title ?= {
+						add_title_law = noble_family_succession_law
+					}
+				}
+			}
+			iqta_government = { # IQTA MOD: Iqta noble families stay Iqta; county tier, as vanilla's
+				prev = {
+					give_noble_family_title = {
+						name = noble_family_name
+						tier = county
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						government = iqta_government
+						save_scope_as = new_title
+					}
+				}
+			}
+			fallback = {
+				prev = {
+					give_noble_family_title = {
+						name = noble_family_name
+						tier = county
+						article = DEFAULT_TITLE_NAME_ARTICLE
+						government = administrative_government
+						liege = $LIEGE$
+						save_scope_as = new_title
+					}
+				}
+			}
+		}
+	}
+	scope:new_title ?= { set_coa = prev.house }
+}
+
+### from common/scripted_effects/00_war_effects.txt
+on_declared_war_play_music = {
+	###############################
+	##### Attacker music
+	###############################
+	# IQTA MOD: a Diwan player of a Turkic, Iranian, Arabic or Berber realm who declares the war hears his own war theme
+	if = {
+		limit = {
+			exists = scope:war
+			scope:attacker = { iqta_has_diwan_war_theme_trigger = yes }
+		}
+		scope:attacker = { iqta_diwan_war_music_play_effect = yes }
+	}
+	else_if = {
+		limit = {
+			exists = scope:war # silence error when building description before war exists
+			scope:war = { using_holy_war_cb_trigger = yes } # going CB->war->is this war's CB a certain type->yes
+		}
+		scope:attacker = { play_music_cue = mx_cue_crusade_starts }
+	}
+	else_if = {
+		limit = {
+			exists = scope:war
+			has_mpo_dlc_trigger = yes
+			OR = {
+				scope:attacker = {
+					government_has_flag = government_is_nomadic
+					any_character_situation = {
+						this = situation:the_great_steppe
+					}
+				}
+				scope:defender = {
+					government_has_flag = government_is_nomadic
+					any_character_situation = {
+						this = situation:the_great_steppe
+					}
+				}
+			}
+		}
+		scope:attacker = { play_music_cue = mx_cue_the_khans_glory }
+	}
+	else_if = {
+		limit = {
+			exists = scope:war
+			OR = {
+				scope:attacker = { fp3_character_any_involvement_persian_struggle_trigger = yes }
+				scope:defender = { fp3_character_any_involvement_persian_struggle_trigger = yes }
+			}
+		}
+		scope:attacker = { play_music_cue = strugglewar_cue }
+	}
+	else_if = {
+		limit = {
+			exists = scope:war
+			OR = {
+				scope:attacker = { fp2_character_any_involvement_iberian_struggle_trigger = yes }
+				scope:defender = { fp2_character_any_involvement_iberian_struggle_trigger = yes }
+			}
+		}
+		scope:attacker = { play_music_cue = mx_IberiaWar }
+	}
+	else_if = {
+		limit = {
+			exists = scope:war
+			scope:attacker = { fp1_is_norse_tribal = yes }
+		}
+		scope:attacker = { play_music_cue = mx_raid }
+	}
+	else = {
+		scope:attacker = { play_music_cue = mx_cue_war_declared }
+	}
+	###############################
+	##### Defender music
+	###############################
+	if = {
+		limit = {
+			exists = scope:war
+			OR = {
+				scope:attacker = { fp2_character_any_involvement_iberian_struggle_trigger = yes }
+				scope:defender = { fp2_character_any_involvement_iberian_struggle_trigger = yes }
+			}
+		}
+		scope:defender = { play_music_cue = mx_IberiaWar }
+	}
+	else_if = {
+		limit = {
+			exists = scope:war
+			has_mpo_dlc_trigger = yes
+			OR = {
+				scope:attacker = {
+					government_has_flag = government_is_nomadic
+					any_character_situation = {
+						this = situation:the_great_steppe
+					}
+				}
+				scope:defender = {
+					government_has_flag = government_is_nomadic
+					any_character_situation = {
+						this = situation:the_great_steppe
+					}
+				}
+			}
+		}
+		scope:defender = { play_music_cue = mx_cue_the_khans_glory }
+	}
+	else_if = {
+		limit = {
+			exists = scope:war
+			OR = {
+				scope:attacker = { fp3_character_any_involvement_persian_struggle_trigger = yes }
+				scope:defender = { fp3_character_any_involvement_persian_struggle_trigger = yes }
+			}
+		}
+		scope:defender = { play_music_cue = strugglewar_cue }
+	}
+	else_if = {
+		limit = {
+			exists = scope:war
+			scope:attacker = { fp1_is_norse_tribal = yes }
+		}
+		scope:defender = { play_music_cue = mx_raid }
+	}
+
+	else = {
+		scope:defender = {
+			play_music_cue = mx_cue_war_declared
+		}
+	}
+}
+
+@starting_subject_standing_value = 10 # vanilla file-level value (00_interaction_effects.txt)
+
+### from common/scripted_effects/00_interaction_effects.txt (IQTA MOD: Desert Nomads make tributaries as the Nomadic do)
+start_tributary_interaction_effect = {
+	# Setup truces depending on how the tributary relationship was created
+	$TRIBUTARY$ = { save_scope_as = tributary_loc }
+	$SUZERAIN$ = { save_scope_as = suzerain_loc }
+
+	#Merchant Tributaries
+	if = {
+		limit = {
+			$TRIBUTARY$ = { government_has_flag = government_is_merchant }
+		}
+		$TRIBUTARY$ = {
+			# Clear up old patron contracts
+			every_character_task_contract = {
+				limit = { has_task_contract_group = merchant_patron_contract_group }
+				scheme ?= { invalidate_scheme = yes }
+				invalidate_contract = yes
+			}
+			remove_character_flag = patron_contract_cooldown_hobnob
+			# Create tributary
+			start_tributary = {
+				contract_group = tributary_merchant
+				suzerain = $SUZERAIN$
+			}
+		}
+	}
+	#Mandala Tributaries
+	else_if = {
+		limit = {
+			should_be_mandala_tributary_trigger = {
+				SUZERAIN = $SUZERAIN$
+				TRIBUTARY = $TRIBUTARY$
+			}
+			trigger_if = {
+				limit = { exists = scope:tributary_war }
+				$SUZERAIN$ = {
+					AND = {
+						house = { has_house_head_parameter = can_make_mandala_tributaries_via_war }
+						is_house_head = yes
+					}
+				}
+			}
+		}
+		$TRIBUTARY$ = {
+			if = {
+				limit = { government_has_flag = government_is_tribal }
+				start_tributary = {
+					contract_group = tributary_mandala_tribal
+					suzerain = $SUZERAIN$
+				}
+				if = {
+					limit = {
+						OR = {
+							scope:high_obligations ?= yes
+							exists = scope:tributary_war
+						}
+					}
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_taxes
+								level = 3
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_prestige
+								level = 2
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_levies
+								level = 3
+							}
+						}
+					}
+					custom_tooltip = high_mandala_tribute_taxes
+					custom_tooltip = high_mandala_tribute_prestige
+					custom_tooltip = high_mandala_tribute_levies
+				}
+				else_if = {
+					limit = { scope:low_obligations ?= yes }
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_taxes
+								level = 0
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_prestige
+								level = 0
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_levies
+								level = 0
+							}
+						}
+					}
+					custom_tooltip = exempt_mandala_tribute_taxes
+					custom_tooltip = low_mandala_tribute_prestige
+					custom_tooltip = exempt_mandala_tribute_levies
+				}
+				else = {
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_taxes
+								level = 2
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_prestige
+								level = 2
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_levies
+								level = 1
+							}
+						}
+					}
+					custom_tooltip = normal_mandala_tribute_taxes
+					custom_tooltip = normal_mandala_tribute_prestige
+					custom_tooltip = low_mandala_tribute_levies
+				}
+
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					tributary_contract_set_obligation_level = {
+						type = mandala_suzerain_war_participation_guarantee
+						level = 1
+					}
+				}
+			}
+			else = {
+				start_tributary = {
+					contract_group = tributary_mandala
+					suzerain = $SUZERAIN$
+				}
+				if = {
+					limit = {
+						OR = {
+							scope:high_obligations ?= yes
+							exists = scope:tributary_war
+						}
+					}
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_taxes
+								level = 3
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_piety
+								level = 2
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_levies
+								level = 3
+							}
+						}
+					}
+					custom_tooltip = high_mandala_tribute_taxes
+					custom_tooltip = high_mandala_tribute_piety
+					custom_tooltip = high_mandala_tribute_levies
+				}
+				else_if = {
+					limit = { scope:low_obligations ?= yes }
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_taxes
+								level = 0
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_piety
+								level = 0
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_levies
+								level = 0
+							}
+						}
+					}
+					custom_tooltip = exempt_mandala_tribute_taxes
+					custom_tooltip = low_mandala_tribute_piety
+					custom_tooltip = exempt_mandala_tribute_levies
+				}
+				else = {
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_taxes
+								level = 2
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_piety
+								level = 2
+							}
+							tributary_contract_set_obligation_level = {
+								type = mandala_government_levies
+								level = 1
+							}
+						}
+					}
+					custom_tooltip = normal_mandala_tribute_taxes
+					custom_tooltip = normal_mandala_tribute_piety
+					custom_tooltip = low_mandala_tribute_levies
+				}
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					tributary_contract_set_obligation_level = {
+						type = mandala_suzerain_war_participation_guarantee
+						level = 1
+					}
+				}
+			}
+		}
+	}
+	# Wanua Tributaries
+	else_if = {
+		limit = {
+			should_be_wanua_tributary_trigger = {
+				SUZERAIN = $SUZERAIN$
+				TRIBUTARY = $TRIBUTARY$
+			}
+		}
+		$TRIBUTARY$ = {
+			start_tributary = {
+				contract_group = tributary_wanua
+				suzerain = $SUZERAIN$
+			}
+			if = {
+				limit = {
+					OR = {
+						scope:high_obligations ?= yes
+						exists = scope:tributary_war
+					}
+				}
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = {
+							type = barter_goods_obligations
+							level = barter_goods_high
+						}
+						tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 2 }
+						tributary_contract_set_obligation_level = { type = default_tributary_prestige level = prestige_transfer_normal }
+					}
+				}
+				custom_tooltip = high_wanua_tribute_barter_goods
+				custom_tooltip = high_subjugated_tribute_taxes
+				custom_tooltip = normal_subjugated_tribute_prestige
+			}
+			else_if = {
+				limit = { scope:low_obligations ?= yes }
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = {
+							type = barter_goods_obligations
+							level = barter_goods_low
+						}
+						tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+						tributary_contract_set_obligation_level = { type = default_tributary_prestige level = prestige_transfer_none }
+					}
+				}
+				custom_tooltip = low_wanua_tribute_barter_goods
+				custom_tooltip = low_subjugated_tribute_taxes
+				custom_tooltip = none_subjugated_tribute_prestige
+			}
+			else = {
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = {
+							type = barter_goods_obligations
+							level = barter_goods_medium
+						}
+						tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+						tributary_contract_set_obligation_level = { type = default_tributary_prestige level = prestige_transfer_normal }
+					}
+				}
+				custom_tooltip = medium_wanua_tribute_barter_goods
+				custom_tooltip = low_subjugated_tribute_taxes
+				custom_tooltip = normal_subjugated_tribute_prestige
+			}
+		}
+	}
+	# Nomadic Tributaries
+	else_if = {
+		limit = {
+			$SUZERAIN$ = { iqta_is_nomad_government_trigger = yes } # IQTA MOD: or Desert Nomads
+		}
+		$TRIBUTARY$ = {
+			if = {
+				limit = {
+					OR = {
+						iqta_is_nomad_government_trigger = yes # IQTA MOD: or Desert Nomads
+						has_government = herder_government
+					}
+				}
+				start_tributary = {
+					contract_group = tributary_nomadic
+					suzerain = $SUZERAIN$
+				}
+			}
+			else = {
+				start_tributary = {
+					contract_group = tributary_settled
+					suzerain = $SUZERAIN$
+				}
+			}
+
+			# Special terms depending on which options were set
+			if = { # settled tributary
+				limit = {
+					NOR = {
+						iqta_is_nomad_government_trigger = yes # IQTA MOD: or Desert Nomads
+						has_government = herder_government
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							scope:high_obligations ?= yes
+							exists = scope:tributary_war
+						}
+					}
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 2 }
+							tributary_contract_set_obligation_level = { type = default_tributary_levies level = 2 }
+							tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 2 }
+						}
+					}
+					custom_tooltip = high_feudal_tribute_taxes
+					custom_tooltip = high_feudal_tribute_levies
+					custom_tooltip = high_nomad_tribute_prestige
+				}
+				else_if = {
+					limit = { scope:low_obligations ?= yes }
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 0 }
+							tributary_contract_set_obligation_level = { type = default_tributary_levies level = 0 }
+							tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 0 }
+						}
+					}
+					custom_tooltip = low_feudal_tribute_taxes
+					custom_tooltip = low_feudal_tribute_levies
+					custom_tooltip = none_nomad_tribute_prestige
+				}
+				else = {
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+							tributary_contract_set_obligation_level = { type = default_tributary_levies level = 1 }
+							tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 1 }
+						}
+					}
+					custom_tooltip = normal_feudal_tribute_taxes
+					custom_tooltip = normal_feudal_tribute_levies
+					custom_tooltip = normal_nomad_tribute_prestige
+				}
+			}
+			else = { # nomadic tributary
+				if = {
+					limit = {
+						OR = {
+							scope:high_obligations ?= yes
+							exists = scope:tributary_war
+						}
+					}
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = nomad_government_herd level = 3 } #herd_tax_high
+							tributary_contract_set_obligation_level = { type = nomad_government_prestige level = 2 }
+						}
+					}
+					custom_tooltip = high_nomad_tribute_herd
+					custom_tooltip = high_nomad_tribute_prestige
+				}
+				else_if = {
+					limit = { scope:low_obligations ?= yes }
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = nomad_government_herd level = 1 } #herd_tax_low
+							tributary_contract_set_obligation_level = { type = nomad_government_prestige level = 0 }
+						}
+					}
+					custom_tooltip = low_nomad_tribute_herd
+					custom_tooltip = none_nomad_tribute_prestige
+				}
+				else = {
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = nomad_government_herd level = 2 } #herd_tax_normal
+							tributary_contract_set_obligation_level = { type = nomad_government_prestige level = 1 }
+						}
+					}
+					custom_tooltip = normal_nomad_tribute_herd
+					custom_tooltip = normal_nomad_tribute_prestige
+				}
+			}
+			if = {
+				limit = { is_tributary = yes } # suppress error logging
+				tributary_contract_set_obligation_level = { type = suzerain_war_participation_guarantee level = 0 }
+				tributary_contract_set_obligation_level = { type = tributary_war_participation_obligation level = 0 }
+				custom_tooltip = no_tributary_war_obligations
+				custom_tooltip = no_suzerain_guarantee
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			$SUZERAIN$ = { has_government = steppe_admin_government }
+		}
+		$TRIBUTARY$ = {
+			if = {
+				limit = {
+					OR = {
+						iqta_is_nomad_government_trigger = yes # IQTA MOD: or Desert Nomads
+						has_government = herder_government
+					}
+				}
+				start_tributary = {
+					contract_group = tributary_steppe
+					suzerain = $SUZERAIN$
+				}
+			}
+			else = {
+				start_tributary = {
+					contract_group = tributary_settled
+					suzerain = $SUZERAIN$
+				}
+			}
+
+			# Special terms depending on which options were set
+			if = { # settled tributary
+				limit = {
+					NOR = {
+						iqta_is_nomad_government_trigger = yes # IQTA MOD: or Desert Nomads
+						has_government = herder_government
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							scope:high_obligations ?= yes
+							exists = scope:tributary_war
+						}
+					}
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 2 }
+							tributary_contract_set_obligation_level = { type = default_tributary_levies level = 2 }
+							tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 2 }
+						}
+					}
+					custom_tooltip = high_feudal_tribute_taxes
+					custom_tooltip = high_feudal_tribute_levies
+					custom_tooltip = high_nomad_tribute_prestige
+				}
+				else_if = {
+					limit = { scope:low_obligations ?= yes }
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 0 }
+							tributary_contract_set_obligation_level = { type = default_tributary_levies level = 0 }
+							tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 0 }
+						}
+					}
+					custom_tooltip = low_feudal_tribute_taxes
+					custom_tooltip = low_feudal_tribute_levies
+					custom_tooltip = none_nomad_tribute_prestige
+				}
+				else = {
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+							tributary_contract_set_obligation_level = { type = default_tributary_levies level = 1 }
+							tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 1 }
+						}
+					}
+					custom_tooltip = normal_feudal_tribute_taxes
+					custom_tooltip = normal_feudal_tribute_levies
+					custom_tooltip = normal_nomad_tribute_prestige
+				}
+			}
+			else = { # steppe tributary
+				if = {
+					limit = {
+						OR = {
+							scope:high_obligations ?= yes
+							exists = scope:tributary_war
+						}
+					}
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 2 }
+							tributary_contract_set_obligation_level = { type = nomad_government_prestige level = 2 }
+						}
+					}
+					custom_tooltip = high_nomad_tribute_herd
+					custom_tooltip = high_nomad_tribute_prestige
+				}
+				else_if = {
+					limit = { scope:low_obligations ?= yes }
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+							tributary_contract_set_obligation_level = { type = nomad_government_prestige level = 0 }
+						}
+					}
+					custom_tooltip = low_nomad_tribute_herd
+					custom_tooltip = none_nomad_tribute_prestige
+				}
+				else = {
+					if = {
+						limit = { is_tributary = yes } # suppress error logging
+						hidden_effect = {
+							tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 2 }
+							tributary_contract_set_obligation_level = { type = nomad_government_prestige level = 1 }
+						}
+					}
+					custom_tooltip = normal_nomad_tribute_herd
+					custom_tooltip = normal_nomad_tribute_prestige
+				}
+			}
+			if = {
+				limit = {
+					is_tributary = yes # suppress error logging
+					government_has_flag = government_is_nomadic
+					NOT = { government_has_flag = government_is_herder }
+				}
+				tributary_contract_set_obligation_level = { type = suzerain_war_participation_guarantee level = 0 }
+				tributary_contract_set_obligation_level = { type = tributary_war_participation_obligation level = 1 }
+				custom_tooltip = tributary_war_obligations
+				custom_tooltip = no_suzerain_guarantee
+			}
+			else_if = {
+				limit = {
+					is_tributary = yes # suppress error logging
+				}
+				tributary_contract_set_obligation_level = { type = suzerain_war_participation_guarantee level = 0 }
+				tributary_contract_set_obligation_level = { type = tributary_war_participation_obligation level = 0 }
+				custom_tooltip = no_tributary_war_obligations
+				custom_tooltip = no_suzerain_guarantee
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			$SUZERAIN$ = {
+				has_government = celestial_government
+				highest_held_title_tier >= tier_hegemony
+			}
+		}
+		$TRIBUTARY$ = {
+			start_tributary = {
+				contract_group = tributary_celestial
+				suzerain = $SUZERAIN$
+			}
+
+			if = {
+				limit = {
+					OR = {
+						scope:high_obligations ?= yes
+						exists = scope:tributary_war
+					}
+				}
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = { type = celestial_tribute_gold level = 2 }
+						tributary_contract_set_obligation_level = { type = celestial_tribute_prestige level = 2 }
+					}
+				}
+				custom_tooltip = normal_celestial_tribute_taxes
+				custom_tooltip = normal_celestial_tribute_prestige
+			}
+			else_if = {
+				limit = { scope:low_obligations ?= yes }
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = { type = celestial_tribute_gold level = 0 }
+						tributary_contract_set_obligation_level = { type = celestial_tribute_prestige level = 0 }
+					}
+				}
+				custom_tooltip = no_celestial_tribute_taxes
+				custom_tooltip = no_celestial_tribute_prestige
+			}
+			else = {
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = { type = celestial_tribute_gold level = 1 }
+						tributary_contract_set_obligation_level = { type = celestial_tribute_prestige level = 1 }
+					}
+				}
+				custom_tooltip = low_celestial_tribute_taxes
+				custom_tooltip = low_celestial_tribute_prestige
+			}
+
+			add_subject_standing = @starting_subject_standing_value
+			custom_tooltip = expected_to_pay_tribute
+		}
+	}
+	else_if = {
+		limit = {
+			$SUZERAIN$ = { highest_held_title_tier = tier_hegemony }
+		}
+		$TRIBUTARY$ = {
+			start_tributary = {
+				contract_group = tributary_hegemonic
+				suzerain = $SUZERAIN$
+			}
+
+			if = {
+				limit = {
+					OR = {
+						scope:high_obligations ?= yes
+						exists = scope:tributary_war
+					}
+				}
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = { type = hegemonic_tribute_gold level = 2 }
+						tributary_contract_set_obligation_level = { type = hegemonic_tribute_prestige level = 2 }
+					}
+				}
+				custom_tooltip = normal_hegemonic_tribute_taxes
+				custom_tooltip = normal_hegemonic_tribute_prestige
+			}
+			else_if = {
+				limit = { scope:low_obligations ?= yes }
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = { type = hegemonic_tribute_gold level = 0 }
+						tributary_contract_set_obligation_level = { type = hegemonic_tribute_prestige level = 0 }
+					}
+				}
+				custom_tooltip = no_hegemonic_tribute_taxes
+				custom_tooltip = no_hegemonic_tribute_prestige
+			}
+			else = {
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = { type = hegemonic_tribute_gold level = 1 }
+						tributary_contract_set_obligation_level = { type = hegemonic_tribute_prestige level = 1 }
+					}
+				}
+				custom_tooltip = low_hegemonic_tribute_taxes
+				custom_tooltip = low_hegemonic_tribute_prestige
+			}
+
+			add_subject_standing = @starting_subject_standing_value
+			custom_tooltip = expected_to_pay_tribute
+		}
+	}
+	else = { # subjugated tributary
+		$TRIBUTARY$ = {
+			start_tributary = {
+				contract_group = tributary_subjugated
+				suzerain = $SUZERAIN$
+			}
+			if = {
+				limit = { scope:low_obligations ?= yes }
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 1 }
+						tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 0 }
+					}
+				}
+				custom_tooltip = low_subjugated_tribute_taxes
+				custom_tooltip = none_subjugated_tribute_prestige
+			}
+			else = {
+				if = {
+					limit = { is_tributary = yes } # suppress error logging
+					hidden_effect = {
+						tributary_contract_set_obligation_level = { type = default_tributary_taxes level = 2 }
+						tributary_contract_set_obligation_level = { type = default_tributary_prestige level = 1 }
+						tributary_contract_set_obligation_level = { type = suzerain_war_participation_guarantee level = 1 }
+						tributary_contract_set_obligation_level = { type = tributary_war_participation_obligation level = 0 }
+					}
+				}
+				custom_tooltip = high_subjugated_tribute_taxes
+				custom_tooltip = normal_subjugated_tribute_prestige
+			}
+			custom_tooltip = suzerain_guarantee
+			custom_tooltip = no_tributary_war_obligations
+		}
+	}
+	# Truces
+	if = {
+		limit = {
+			NOT = {
+				$TRIBUTARY$ = { government_has_flag = government_is_merchant }
+			}
+		}
+		setup_tributary_truces_effect = { SUZERAIN = $SUZERAIN$ TRIBUTARY = $TRIBUTARY$ }
+	}
+}

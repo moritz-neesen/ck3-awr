@@ -1,0 +1,100 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/tax_slots/types/zzz_iqta_overrides.txt
+# IQTA MOD: single-object overrides (last loaded wins, so this file sorts after the vanilla files).
+# Each object below is the current vanilla object with the edits marked "# IQTA MOD"; everything else in the vanilla
+# files is untouched. See README "VANILLA OBJECTS OVERRIDDEN".
+### from common/tax_slots/types/00_tax_slot_types.txt
+clan_tax_slot = {
+	default_obligation = default_tax_collector
+
+	obligations = {
+		strict_taxation_tax_collector
+		iqta_special_rights_tax_collector
+		ghazi_special_rights_tax_collector
+		muqata_special_rights_tax_collector
+		jizya_special_rights_tax_collector
+		deqhan_special_rights_tax_collector
+		maguh_special_rights_tax_collector
+	}
+
+	tax_slot_vassal_limit = {
+		add = {
+			value = 12
+			desc = tax_slot_vassal_level_base_desc
+		}
+	}
+
+	is_valid_tax_collector = {
+		liege ?= scope:liege
+		scope:liege != this
+		is_imprisoned = no
+		is_adult = yes
+		is_incapable = no
+		NOT = { has_character_modifier = fp3_incapable_tax_collector_modifier }
+
+		# Gender has to be allowed to be granted titles to be eligible
+		trigger_if = {
+			limit = {
+				scope:liege.rite = {
+					rite_has_doctrine = doctrine_gender_male_dominated
+				}
+			}
+			is_male = yes
+		}
+		trigger_if = {
+			limit = {
+				scope:liege.rite = {
+					rite_has_doctrine = doctrine_gender_female_dominated
+				}
+			}
+			is_female = yes
+		}
+	}
+
+	aptitude_level_breakpoints = { 20 45 75 110	}
+
+	tax_collector_aptitude = tax_collector_aptitude_score
+
+	on_tax_collector_hired = {
+		iqta_tax_display_collector_hired_effect = yes # IQTA MOD
+		scope:tax_collector = {
+			add_character_flag = is_tax_collector
+			if = {
+				limit = {
+					has_opinion_modifier = {
+						target = scope:liege
+						modifier = fired_from_tax_collector_position_opinion
+					}
+				}
+				remove_opinion = {
+					target = scope:liege
+					modifier = fired_from_tax_collector_position_opinion
+				}
+			}
+		}
+	}
+
+	on_tax_collector_fired = {
+		iqta_tax_display_collector_fired_effect = yes # IQTA MOD
+		scope:tax_collector = {
+			remove_character_flag = is_tax_collector
+			if = {
+				limit = {
+					this != scope:liege
+				}
+				add_opinion = {
+					target = scope:liege
+					modifier = fired_from_tax_collector_position_opinion
+				}
+			}
+		}
+	}
+
+	# IQTA MOD: track each taxpayer's tax jurisdiction for the character window
+	on_vassal_assigned = {
+		iqta_tax_display_vassal_assigned_effect = yes
+	}
+
+	on_vassal_removed = {
+		iqta_tax_display_vassal_removed_effect = yes
+	}
+}

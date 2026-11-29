@@ -1,0 +1,115 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/governments/iqta_desert_government_types.txt
+# IQTA MOD: Nomadic Clan, the nomads of the Badiya, the Sahel and the Horn of Africa. Used only with the vanilla game rules
+# "Extra Nomadic Region: Arabia" / "Sahel" / "Horn of Africa": whoever vanilla makes Nomadic there takes this instead
+# (iqta_desert_nomad_convert, common/on_action/iqta_on_actions.txt).
+# A copy of vanilla nomad_government with only these changes, marked "# IQTA MOD":
+# - flag government_is_iqta_desert: no steppe horse units (mpo_can_recruit_nomad_maa_trigger, Kheshig), no Yurtchi,
+#   Cherbi or Yeke Jarquchi, no Nerge hunt; Kurultai and Yurt texts read as Majlis and Tent
+# - settled vassals are Clan or Tribal, never Feudal
+# - not the default nomad government (is_mechanic_type_default = no)
+# - its own banner realm frame (a copy of the adventurer banner) and the veiled desert turban
+iqta_desert_government = {
+	government_rules = {
+		obedience = yes
+		create_cadet_branches = yes
+		rulers_should_have_dynasty = yes
+		dynasty_named_realms = no
+		landless_playable = yes
+		legitimacy = yes
+		use_as_base_on_rank_up = yes
+		use_as_base_on_landed = yes
+		conditional_maa_refill = yes
+		uses_county_fertility = yes
+		uses_culture_and_house_head_named_realms = yes
+		sticky_government = yes
+		subject_men_at_arms = yes
+		no_capital_movement_cooldown = yes
+		affected_by_prosperity = no
+		buildings = no # as vanilla Nomadic: they build nothing, and raise no new holdings in empty baronies
+		allow_accolades = yes
+	}
+
+	royal_court = any
+
+	domicile_type = yurt
+
+	primary_holding = nomad_holding
+	valid_holdings = { castle_holding tribal_holding temple_citadel_holding }
+	required_county_holdings = { nomad_holding }
+
+	generated_character_template = nomadic_chieftain_character
+
+	max_dread = 150
+
+	vassal_contract_group = nomad_vassal
+
+
+	can_get_government = {
+		has_mpo_dlc_trigger = yes
+	}
+
+	character_modifier = {
+		steppe_travel_danger = steppe_high_danger_reduction
+		plains_travel_danger = steppe_high_danger_reduction
+		drylands_travel_danger = drylands_medium_danger_reduction
+		mountains_travel_danger = mountains_medium_danger_reduction
+		steppe_cancel_negative_supply = yes
+		ignore_negative_opinion_of_culture = yes
+		county_fertility_decline_add = -15
+		movement_speed = 0.1
+		movement_speed_land_raiding = 0.1
+		the_great_steppe_supply_limit_add = 10000
+		game_rule_extra_nomads_arabs_supply_limit_add = 10000
+		game_rule_extra_nomads_horn_supply_limit_add = 10000
+		game_rule_extra_nomads_sahel_supply_limit_add = 10000
+		game_rule_extra_nomads_sami_supply_limit_add = 10000
+		game_rule_extra_nomads_tibet_supply_limit_add = 10000
+		domain_limit = -1
+		ai_war_cooldown = -0.5
+		ai_war_chance = 2
+		men_at_arms_maintenance = -0.5
+		supply_duration = 1
+		popular_opinion_add = 100
+		title_creation_cost_mult = -0.5
+	}
+
+	flags = {
+		government_is_nomadic
+		government_has_herd
+		government_is_in_steppe
+		government_has_obedience
+		government_has_yurt
+		government_can_raid_rule
+		government_can_use_tributary_men_at_arms
+		can_start_war_with_raised_troops
+		ignores_faith_marriage_penalties
+		no_hostile_attrition_in_steppe # Done in code, here for loc
+		movement_speed_from_government
+		land_raiding_movement_speed_from_government
+		can_raze_holdings
+		government_uses_domicile_but_not_adventurer
+		government_uses_nomadic_authority
+		government_uses_legitimacy # 1.21 vanilla Nomadic
+		government_uses_royal_court # 1.21 vanilla Nomadic
+		government_is_iqta_desert # IQTA MOD
+	}
+
+	ai = {
+		use_legends = yes
+	}
+
+	mechanic_type = nomad
+	is_mechanic_type_default = no # IQTA MOD: vanilla Nomadic stays the default
+
+	# IQTA MOD: settled holdings go to Clan or Tribal vassals, never Feudal
+	possible_grant_vassal_governments = { clan_government tribal_government }
+
+	color = { 214 170 98 } # IQTA MOD: sand
+	realm_mask_offset = { 0.0 0.0 } # IQTA MOD: the adventurer banner
+	realm_mask_scale = { 1 1 }
+
+	build_queue_reserve_categories = { # 1.21 vanilla Nomadic
+		gold
+		prestige
+	}
+}

@@ -1,0 +1,57 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/customizable_localization/iqta_hof_custom_loc.txt
+# IQTA MOD: the name of a Caliphate head of faith in GUI text: Imam for the Shia, Caliph for the rest.
+# Use in GUI as [Faith.Custom('IqtaHofName')] / [Faith.Custom('IqtaHofRealm')].
+IqtaHofName = {
+	type = faith
+	random_valid = no
+	text = {
+		trigger = { religious_head_title ?= title:d_shiite }
+		localization_key = iqta_hof_imam
+	}
+	text = {
+		fallback = yes
+		localization_key = iqta_hof_caliph
+	}
+}
+
+IqtaHofRealm = {
+	type = faith
+	random_valid = no
+	text = {
+		trigger = { religious_head_title ?= title:d_shiite }
+		localization_key = iqta_hof_imamate
+	}
+	text = {
+		fallback = yes
+		localization_key = iqta_hof_caliphate
+	}
+}
+
+# IQTA MOD: the player's standing in his Caliphate, for the situation window (matches its participant groups)
+IqtaCaliphateStanding = {
+	type = character
+	random_valid = no
+	text = {
+		trigger = { iqta_is_caliph_trigger = yes }
+		localization_key = iqta_standing_head
+	}
+	text = {
+		trigger = { iqta_caliphate_recognised_standing_trigger = yes }
+		localization_key = iqta_standing_recognised
+	}
+	text = {
+		trigger = {
+			in_diplomatic_range = faith.religious_head
+			highest_held_title_tier >= tier_kingdom
+		}
+		localization_key = iqta_standing_unrecognised
+	}
+	text = {
+		trigger = { in_diplomatic_range = faith.religious_head }
+		localization_key = iqta_standing_minor
+	}
+	text = {
+		fallback = yes
+		localization_key = iqta_standing_distant
+	}
+}

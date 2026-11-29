@@ -1,0 +1,538 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/flavorization/iqta_desert_titles_flavorization.txt
+# IQTA MOD: titles for Desert Nomads (iqta_desert_government). Each entry is a copy of a vanilla entry, for
+# iqta_desert_government only, with the same priority and rules; its name is the vanilla one (iqta_desert_l_english.yml):
+# - Arabic heritage: the Arabic titles (Sheikh, Emir, Malik...), but the tribal ones for baronies (Tribe, Headman),
+#   not the settled Wilayah
+# - Berber heritage: the Berber tribal and Berber titles
+# - everyone else: the vanilla tribal and nomadic titles Nomadic rulers use (Chieftain, High Chieftain...), without
+#   the Turkic and Mongol Khan titles
+
+iqta_desert_count_feudal_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_count_feudal_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_county_feudal_arabic_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_duke_feudal_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_duke_feudal_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_duchy_feudal_arabic_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_king_feudal_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_king_feudal_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_kingdom_feudal_arabic_group = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_king_feudal_muslim_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 48
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_king_feudal_muslim_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 48
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_kingdom_feudal_muslim_arabic_group = {
+	type = title
+	tier = kingdom
+	priority = 48
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	religions = { islam_religion }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_emperor_feudal_male_arabic_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_emperor_feudal_female_arabic_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+	flavourization_rules = {
+		top_liege = no
+	}
+}
+
+iqta_desert_empire_feudal_arabic_group = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_desert_government }
+	heritages = { heritage_arabic }
+}
+
+iqta_desert_baron_tribal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_baron_tribal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 7
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_count_tribal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 18
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_count_tribal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 18
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_county_tribal_berber_group = {
+	type = title
+	tier = county
+	priority = 18
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		only_independent = yes
+	}
+}
+
+iqta_desert_duke_feudal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_duke_feudal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 27
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_duchy_feudal_berber_group = {
+	type = title
+	tier = duchy
+	priority = 27
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_king_feudal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_king_feudal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 47
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_kingdom_feudal_berber_group = {
+	type = title
+	tier = kingdom
+	priority = 47
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+	flavourization_rules = { 
+		top_liege = no
+	}
+}
+
+iqta_desert_emperor_feudal_male_berber_group = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+}
+
+iqta_desert_emperor_feudal_female_berber_group = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 102
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+}
+
+iqta_desert_empire_feudal_berber_group = {
+	type = title
+	tier = empire
+	priority = 102
+	governments = { iqta_desert_government }
+	heritages = { heritage_berber }
+}
+
+iqta_desert_baron_tribal_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = barony
+	priority = 6
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_baron_tribal_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = barony
+	priority = 6
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_barony_tribal = {
+	type = title
+	tier = barony
+	flavourization_rules = { 
+		top_liege = no
+	}
+	priority = 6
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_barony_nomadic = {
+	type = title
+	tier = barony
+	flavourization_rules = { 
+		top_liege = no
+	}
+	priority = 6
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_count_tribal_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = county
+	priority = 16
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_count_tribal_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = county
+	priority = 16
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_county_tribal = {
+	type = title
+	tier = county
+	flavourization_rules = { 
+		top_liege = no
+	}
+	priority = 16
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_duke_tribal_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = duchy
+	priority = 26
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_duke_tribal_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = duchy
+	priority = 26
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_duchy_tribal = {
+	type = title
+	tier = duchy
+	flavourization_rules = { 
+		top_liege = no
+	}
+	priority = 26
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_king_tribal_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = kingdom
+	priority = 46
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_king_tribal_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = kingdom
+	priority = 46
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_kingdom_tribal = {
+	type = title
+	tier = kingdom
+	flavourization_rules = { 
+		top_liege = no
+	}
+	priority = 46
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_emperor_tribal_male = {
+	type = character
+	gender = male
+	special = holder
+	tier = empire
+	priority = 101
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_emperor_tribal_female = {
+	type = character
+	gender = female
+	special = holder
+	tier = empire
+	priority = 101
+	flavourization_rules = { 
+		top_liege = no
+	}
+	governments = { iqta_desert_government }
+}
+
+iqta_desert_empire_tribal = {
+	type = title
+	tier = empire
+	flavourization_rules = { 
+		top_liege = no
+	}
+	priority = 101
+	governments = { iqta_desert_government }
+}

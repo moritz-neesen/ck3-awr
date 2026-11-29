@@ -1,0 +1,102 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/character_interactions/iqta_interactions.txt
+# IQTA MOD: Grant Hereditary Rule - the Diwan top ruler (not a vassal king) lets one of his governors establish hereditary rule.
+# After the vanilla Grant Independence (auto-accepted, never used by the AI) and Establish Hereditary Rule
+# (iqta_claim_hereditary_rule_decision): the governor, and the Diwan governors below him, become Clan houses with this
+# ruler's permission (no crime).
+iqta_grant_hereditary_rule_interaction = {
+	category = interaction_category_vassal
+	icon = iqta_grant_hereditary_rule # the Clan government symbol
+	desc = iqta_grant_hereditary_rule_interaction_desc
+	greeting = positive
+	notification_text = IQTA_GRANT_HEREDITARY_RULE_NOTIFICATION
+	force_notification = yes
+	common_interaction = no
+	interface_priority = 60
+
+	is_shown = {
+		scope:puppet_or_actor = {
+			government_has_flag = government_is_iqta
+			is_independent_ruler = yes # only the top ruler grants it
+		}
+		scope:recipient = {
+			is_vassal_of = scope:puppet_or_actor
+			government_has_flag = government_is_iqta
+			is_landed = yes
+		}
+		NOT = { scope:recipient = scope:puppet_or_actor }
+	}
+
+	is_valid_showing_failures_only = {
+		scope:recipient = {
+			highest_held_title_tier >= tier_county
+			NOT = { is_at_war_with = scope:puppet_or_actor }
+		}
+	}
+
+	auto_accept = yes
+
+	on_accept = {
+		# As a puppet action (the puppeteer acting through his puppet), paced on the puppeteer as Grant Independence
+		if = {
+			limit = { scope:is_puppet_action ?= yes }
+			scope:actor = {
+				add_character_flag = { flag = iqta_puppet_grant_hereditary_cooldown years = 5 }
+			}
+		}
+		scope:recipient = {
+			# As Grant Independence: a 10-year truce both ways (which also keeps him out of factions against you)
+			add_truce_both_ways = {
+				character = scope:puppet_or_actor
+				days = 3650
+				name = IQTA_TRUCE_GRANT_HEREDITARY_RULE
+			}
+			# The liege's permission, as granted through Petition Liege (house_fief petition), ten years
+			set_variable = {
+				name = petition_liege_house_fief_allowed_flag
+				value = scope:puppet_or_actor
+				years = 10
+			}
+			iqta_become_clan_house_effect = { GRANTED = yes } # granted by his liege: never a crime
+			add_opinion = {
+				target = scope:puppet_or_actor
+				modifier = iqta_granted_hereditary_opinion
+			}
+		}
+		# He owes his liege for it: a favour hook
+		scope:puppet_or_actor = {
+			add_hook = {
+				type = favor_hook
+				target = scope:recipient
+			}
+		}
+		# House unity: rewarding kin with land by blood is a gain; raising another house to hereditary rule is a loss
+		if = {
+			limit = { scope:puppet_or_actor.house ?= scope:recipient.house }
+			add_clan_unity_interaction_effect = {
+				CHARACTER = scope:puppet_or_actor
+				TARGET = scope:recipient
+				VALUE = medium_unity_gain
+				DESC = iqta_clan_unity_hereditary.desc
+				REVERSE_NON_HOUSE_TARGET = no
+			}
+		}
+		else_if = {
+			limit = {
+				scope:puppet_or_actor = { government_has_flag = government_is_clan }
+				exists = scope:puppet_or_actor.house
+			}
+			apply_clan_unity_interaction_effect = {
+				CHARACTER = scope:puppet_or_actor
+				TARGET = scope:recipient
+				VALUE = medium_unity_loss
+				DESC = iqta_clan_unity_hereditary_outsider.desc
+				VALUE_REVERSED = no
+			}
+		}
+	}
+
+	ai_will_do = {
+		base = 0 # As Grant Independence: the AI does not do this
+	}
+}
+

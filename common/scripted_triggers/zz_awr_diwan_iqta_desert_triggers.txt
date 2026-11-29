@@ -1,0 +1,52 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_desert_triggers.txt
+# IQTA MOD: Desert Nomads (common/governments/iqta_desert_government_types.txt)
+
+# Character scope: his capital lies in the vanilla Arabian, Sahel or Horn of Africa nomad region, with that game rule on
+iqta_desert_region_capital_trigger = {
+	exists = capital_province
+	capital_province = { iqta_desert_region_province_trigger = yes }
+}
+
+# Character scope: his capital, or one of the counties he holds, lies in a desert nomad region that is on. The vanilla
+# game rule makes every holder with land in the region Nomadic, even when his capital lies just outside it.
+iqta_desert_region_realm_trigger = {
+	OR = {
+		iqta_desert_region_capital_trigger = yes
+		any_held_title = {
+			tier = tier_county
+			title_province ?= { iqta_desert_region_province_trigger = yes }
+		}
+	}
+}
+
+# Province scope: lies in a desert nomad region
+iqta_desert_region_province_trigger = { # IQTA MOD: whatever the region game rules: later start dates are nomadic by history
+	OR = {
+		geographical_region = arab_nomad_area
+		geographical_region = egypt_nomad_area
+		geographical_region = sahel_north_africa_nomad_area
+		geographical_region = sahel_desert_nomad_area
+		geographical_region = sahel_sub_saharan_africa_nomad_area
+		geographical_region = horn_of_africa_nomad_area
+		geographical_region = nubia_nomad_area
+	}
+}
+
+# Character scope: vanilla Nomadic or Desert Nomads (where vanilla checks the Nomadic government by name)
+iqta_is_nomad_government_trigger = {
+	OR = {
+		has_government = nomad_government
+		has_government = iqta_desert_government
+	}
+}
+
+# Character scope: his capital is a nomadic (or herder) holding, as every true nomad's is
+iqta_nomadic_capital_trigger = {
+	exists = capital_province
+	capital_province = {
+		OR = {
+			has_holding_type = nomad_holding
+			has_holding_type = herder_holding
+		}
+	}
+}

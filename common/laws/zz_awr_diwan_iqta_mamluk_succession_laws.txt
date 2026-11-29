@@ -1,0 +1,41 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/laws/iqta_mamluk_succession_laws.txt
+# IQTA MOD: Mamluk Succession, a title succession law beside the vanilla elective laws
+# (common/laws/01_title_succession_laws.txt). The title passes by election among Mamluks - characters with the Mamluk
+# trait, the first generation only (their sons are born free and are not Mamluks) - chosen by the ruler and his Mamluk
+# vassals (common/succession_election/iqta_mamluk_elective.txt). A designated heir (Designate Heir, at Centralized
+# Governance) is the only candidate. With no Mamluk to choose, the ruler's close family may be chosen.
+# Put on the primary title by a successful Mamluk Military Coup (iqta_mamluk_coup_war); a Mamluk ruler may also adopt it.
+iqta_mamluk_succession_law = {
+	law_group_type = title_succession_laws
+	index = 40
+
+	can_have = {
+		has_trait = iqta_mamluk
+		highest_held_title_tier >= tier_duchy
+	}
+	can_pass = {
+		can_change_title_law_trigger = yes
+	}
+	can_title_have = {
+		can_title_have_law_general_trigger = yes
+	}
+	succession = {
+		order_of_succession = election
+		election_type = iqta_mamluk_elective
+	}
+	flag = elective_succession_law
+	title_allegiance_opinion = 10
+	revoke_cost = {
+		prestige = change_title_succession_law_prestige_cost
+	}
+	pass_cost = {
+		prestige = change_title_succession_law_prestige_cost
+	}
+	# IQTA MOD: the "Mamluk <name>" title name follows the law (a day later, once the law is set)
+	on_pass = {
+		trigger_event = { on_action = iqta_mamluk_title_naming days = 1 }
+	}
+	on_revoke = {
+		trigger_event = { on_action = iqta_mamluk_title_naming days = 1 }
+	}
+}

@@ -1,0 +1,181 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/decisions/iqta_outsiders_decisions.txt
+# IQTA MOD: Favor Purchased Outsiders - the Diwan's own take on the vanilla Favor Skilled Outsiders
+# (common/decisions/dlc_decisions/fp3_decisions.txt, favour_skilled_outsiders_decision), which stays untouched.
+# Instead of minorities inside the realm, for prestige, a Diwan ruler buys skilled servants in the markets beyond his
+# borders, for gold: Eunuchs (East African, Bantu, Byzantine heritages), Saqaliba (Slavic heritages) or Mamluk Warriors
+# (Turkic heritage, Georgian, Alan, Armenian). Kingdom rank and up. A choice is open only while one of its cultures holds
+# lands under a foreign ruler within diplomatic range. Two batches to choose from, as vanilla (events/iqta_outsiders_events.txt).
+
+iqta_favour_purchased_outsiders_decision = {
+	desc = iqta_favour_purchased_outsiders_decision_desc
+	confirm_text = iqta_favour_purchased_outsiders_decision_confirm
+	selection_tooltip = iqta_favour_purchased_outsiders_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_recruitment.dds"
+	}
+	sort_order = 89 # next to the vanilla Favor Skilled Outsiders (90)
+	decision_group_type = courtier
+
+	is_shown = {
+		is_landed = yes
+		government_has_flag = government_is_iqta
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = iqta_po_any_market_tt
+			OR = {
+				iqta_po_market_trigger = { CULTURE = iqta_po_aghawat_culture_trigger }
+				iqta_po_market_trigger = { CULTURE = iqta_po_saqaliba_culture_trigger }
+				iqta_po_market_trigger = { CULTURE = iqta_po_mamluk_turkic_culture_trigger }
+				iqta_po_market_trigger = { CULTURE = iqta_po_mamluk_caucasian_culture_trigger }
+			}
+		}
+		realm_size >= medium_realm_size # as vanilla
+		highest_held_title_tier >= tier_kingdom # the slave markets serve kings and emperors
+		trigger_if = { # 12 years between purchases, 8 with Slave Corps (the Dawla legacy: the decision's own cooldown)
+			limit = {
+				NOT = { dynasty ?= { has_dynasty_perk = iqta_dawla_legacy_5 } }
+			}
+			custom_tooltip = {
+				text = iqta_po_recent_purchase_tt
+				NOT = { has_variable = iqta_po_recent_purchase }
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes # leading an army does not stop it
+		is_imprisoned = no
+	}
+
+	widget = {
+		gui = "decision_view_widget_option_list_generic"
+		controller = decision_option_list_controller
+		decision_to_second_step_button = "iqta_favour_purchased_outsiders_decision.second_step"
+		show_from_start = yes
+
+		# Eunuchs (key aghawat): East African, Bantu and Greek eunuchs
+		item = {
+			value = iqta_po_aghawat
+			current_description = iqta_po_aghawat
+			localization = iqta_po_aghawat
+			icon = "gfx/interface/icons/court_position_types/chief_eunuch_court_position.dds"
+			is_valid = {
+				custom_tooltip = {
+					text = iqta_po_market_aghawat_tt
+					iqta_po_market_trigger = { CULTURE = iqta_po_aghawat_culture_trigger }
+				}
+			}
+			ai_chance = { # the AI buys what it needs most (common/script_values/iqta_values.txt)
+				value = 1
+				add = iqta_po_need_aghawat_value
+			}
+		}
+		# Saqaliba: Slavic officials and guards
+		item = {
+			value = iqta_po_saqaliba
+			current_description = iqta_po_saqaliba
+			localization = iqta_po_saqaliba
+			icon = "gfx/interface/icons/regimenttypes/danish_huskarls.dds"
+			is_valid = {
+				custom_tooltip = {
+					text = iqta_po_market_saqaliba_tt
+					iqta_po_market_trigger = { CULTURE = iqta_po_saqaliba_culture_trigger }
+				}
+			}
+			ai_chance = { # the AI buys what it needs most (common/script_values/iqta_values.txt)
+				value = 1
+				add = iqta_po_need_saqaliba_value
+			}
+		}
+		# Mamluk Warriors: Turkic, Georgian, Alan and Armenian boys
+		item = {
+			value = iqta_po_mamluk
+			current_description = iqta_po_mamluk
+			localization = iqta_po_mamluk
+			icon = "gfx/interface/icons/regimenttypes/iqta_mamluks.dds"
+			is_valid = {
+				OR = {
+					custom_tooltip = {
+						text = iqta_po_market_turkic_tt
+						iqta_po_market_trigger = { CULTURE = iqta_po_mamluk_turkic_culture_trigger }
+					}
+					custom_tooltip = {
+						text = iqta_po_market_caucasian_tt
+						iqta_po_market_trigger = { CULTURE = iqta_po_mamluk_caucasian_culture_trigger }
+					}
+				}
+			}
+			ai_chance = { # the AI buys what it needs most (common/script_values/iqta_values.txt)
+				value = 1
+				add = iqta_po_need_mamluk_value
+			}
+		}
+	}
+
+	effect = {
+		# So here's what'll happen (as vanilla).
+		custom_tooltip = iqta_po_buy_from_beyond_borders_tt
+		custom_tooltip = favour_skilled_outsiders_decision.tt.two_batches_to_choose_from
+		show_as_tooltip = { iqta_po_apply_opinions_effect = yes }
+		# Saved in case we turn them all away.
+		save_scope_value_as = {
+			name = iqta_po_gold_cost
+			value = iqta_po_gold_cost_value
+		}
+		trigger_event = iqta_outsiders.0002
+		set_variable = { # 12 years before the next purchase, 8 with Slave Corps (the Dawla legacy)
+			name = iqta_po_recent_purchase
+			years = 12
+		}
+	}
+
+	cooldown = { years = 8 } # Slave Corps (the Dawla legacy); 12 without it (var:iqta_po_recent_purchase), half vanilla's 25
+	# kept apart from vanilla's
+
+	cost = { gold = iqta_po_gold_cost_value }
+
+	ai_check_interval_by_tier = {
+		barony = 0
+		county = 0
+		duchy = 0
+		kingdom = 24
+		empire = 24
+		hegemony = 24
+	}
+
+	# The AI buys when a role is badly filled and it can afford it (see the iqta_po_need_* values): weak or missing
+	# councillors, empty or poorly filled court positions, weak governors, few knights, a hostile neighbor, a divided house.
+	# It does not weigh the vassals' scandal, except while a faction is close to an ultimatum. War does not stop it.
+	ai_potential = {
+		is_adult = yes
+		government_has_flag = government_is_iqta
+		gold >= iqta_po_ai_rich_value
+		NOT = { any_targeting_faction = { faction_discontent >= 80 } }
+	}
+
+	ai_will_do = {
+		base = -20
+		modifier = { # the greatest of its needs (ai_will_do takes no bare 'add')
+			add = iqta_po_need_best_value
+			always = yes
+		}
+		modifier = { # trusts bought men more than nobles
+			add = 15
+			has_trait = paranoid
+		}
+		modifier = {
+			add = 15
+			has_trait = ambitious
+		}
+		modifier = {
+			add = -25
+			has_trait = greedy
+		}
+		modifier = {
+			add = -15
+			has_trait = content
+		}
+	}
+}

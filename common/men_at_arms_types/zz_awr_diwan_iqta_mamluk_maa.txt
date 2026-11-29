@@ -1,0 +1,58 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/men_at_arms_types/iqta_mamluk_maa.txt
+### IQTA MOD: Mamluk Elite - armoured horse archers, recruitable only by a landed ruler with the Mamluk trait
+# (common/traits/iqta_traits.txt). A variation of vanilla Heavy Horse Archers, at their cost; the mod's own art.
+iqta_mamluks = { # a variation of vanilla Heavy Horse Archers, at their cost: trained for the plains and deserts of
+	# the Mamluk lands rather than the steppe, steadier in the line (toughness, screen), and good against infantry too
+	type = archer_cavalry
+
+	damage = 92
+	toughness = 46
+	pursuit = 24
+	screen = 30
+
+	terrain_bonus = {
+		steppe = { damage = 40 }
+		plains = { damage = 40 }
+		drylands = { damage = 40 }
+		desert = { damage = 30 }
+		forest = { damage = -20 pursuit = -10 }
+		taiga = { damage = -20 pursuit = -10 }
+		jungle = { damage = -50 pursuit = -25 }
+		wetlands = { damage = -85 pursuit = -40 }
+		mountains = { damage = -85 pursuit = -40 }
+		desert_mountains = { damage = -85 pursuit = -40 }
+	}
+
+	can_recruit = { # through a link with ?=, as vanilla, since the game also checks this with no character (no error spam)
+		primary_title ?= {
+			holder ?= {
+				OR = {
+					has_trait = iqta_mamluk
+					dynasty ?= { has_dynasty_perk = iqta_dawla_legacy_5 } # Slave Corps (the Dawla legacy)
+				}
+			}
+		}
+	}
+
+	counters = {
+		light_cavalry = 1
+		heavy_infantry = 1
+	}
+
+	winter_bonus = {
+		normal_winter = { damage = -10 toughness = -5 }
+		harsh_winter = { damage = -20 toughness = -10 }
+	}
+
+	buy_cost = { gold = heavy_horse_archers_recruitment_cost }
+	low_maintenance_cost = { gold = heavy_horse_archers_low_maint_cost }
+	high_maintenance_cost = { gold = heavy_horse_archers_high_maint_cost }
+	provision_cost = 21
+
+	stack = 50
+	ai_quality = { # the Mamluk's own taste, whatever his culture: vanilla's +80 for a special unit (as Huscarls) plus +80,
+		# the strongest culture taste vanilla gives any unit (Turkic/Iranian heavy cavalry)
+		value = 160
+	}
+	icon = iqta_mamluks
+}

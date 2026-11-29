@@ -1,0 +1,39 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_dawla_events.txt
+# IQTA MOD: the Dawla legacy (common/dynasty_perks/iqta_dawla_perks.txt)
+namespace = iqta_dawla
+
+# Hereditary Diploma: the heir of a ruler who died holding the Caliph's investiture receives it anew, without its one-time
+# legitimacy (common/on_action/iqta_on_actions.txt, iqta_dawla_hereditary_diploma). Root = the heir.
+iqta_dawla.0001 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_alive = yes
+		dynasty ?= { has_dynasty_perk = iqta_dawla_legacy_3 }
+		iqta_can_hold_caliphal_investiture_trigger = yes
+		iqta_has_caliphal_investiture_trigger = no
+		is_independent_ruler = yes
+		faith = {
+			exists = religious_head
+			religious_head != root
+		}
+	}
+
+	immediate = {
+		faith.religious_head = { save_scope_as = iqta_caliph }
+		if = {
+			limit = { is_ai = no }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = iqta_dawla_diploma_inherited_toast
+				left_icon = scope:iqta_caliph
+				right_icon = root
+				iqta_grant_caliphal_investiture_effect = { LEGITIMACY = no }
+			}
+		}
+		else = {
+			iqta_grant_caliphal_investiture_effect = { LEGITIMACY = no }
+		}
+	}
+}

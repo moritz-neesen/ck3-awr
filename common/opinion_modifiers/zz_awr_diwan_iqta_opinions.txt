@@ -1,0 +1,66 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/opinion_modifiers/iqta_opinions.txt
+
+# Established hereditary rule without permission (iqta_claim_hereditary_rule_decision): a crime, as Establish House Fief
+iqta_hereditary_crime_opinion = {
+	opinion = -25
+	monthly_change = 0.05
+	decaying = yes
+	imprisonment_reason = yes
+	banish_reason = yes
+}
+
+# Won a war forcing a Clan house into the diwan (iqta_demand_iqta_cb)
+iqta_enforced_iqta_opinion = {
+	opinion = 15
+	decaying = yes
+	years = 10
+}
+
+# Granted hereditary rule by his liege (iqta_grant_hereditary_rule_interaction), as Granted Independence
+iqta_granted_hereditary_opinion = {
+	opinion = 30
+	decaying = yes
+	years = 10
+}
+
+# A Mamluk refused his due by his master (iqta_mamluk.0020): he leaves, and the court's other Mamluks with him
+iqta_mamluk_denied_opinion = {
+	opinion = -40
+	decaying = yes
+	monthly_change = 0.1
+}
+
+# The Caliphate: came to the defence of the Caliph when he was attacked (iqta_caliph_defender_join_effect)
+iqta_defended_the_caliph_opinion = {
+	opinion = 30
+	decaying = yes
+	years = 20
+}
+
+# Protected Dhimma (common/laws/iqta_dhimma_laws.txt): a non-Muslim vassal's opinion of his Muslim liege while the realm
+# keeps the law; set and lifted by iqta_dhimma_rights_refresh_effect
+iqta_dhimma_protected_opinion = {
+	opinion = 20
+}
+
+
+# The Caliphate: received robes of honour from the Caliph (iqta_receive_khilah_effect)
+iqta_khilah_received_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 10
+}
+
+# The Caliphate: the Caliph honoured his proclamation of victory with a title and banners (iqta_caliphate.0041)
+iqta_honoured_by_caliph_opinion = {
+	opinion = 25
+	decaying = yes
+	years = 15
+}
+
+# The Caliphate: the Caliph's opinion of a ruler who proclaimed a victory of the faith to him (iqta_caliphate.0041)
+iqta_proclaimed_victory_opinion = {
+	opinion = 20
+	decaying = yes
+	years = 10
+}

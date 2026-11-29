@@ -1,0 +1,69 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/decisions/iqta_mamluk_decisions.txt
+# IQTA MOD: Promote Distinguished Mamluk - a Seasoned Mamluk or Amir (iqta_mamluk track at 40) raises the best man of
+# his Mamluk Elite to be a Mamluk of his own (iqta_promote_mamluk_elite_effect, common/scripted_effects/iqta_mamluk_effects.txt):
+# a Ghulam joins his court, bound to him (+60 opinion, a loyalty hook, his master); the regiment has one man fewer.
+
+iqta_promote_mamluk_elite_decision = {
+	desc = iqta_promote_mamluk_elite_decision_desc
+	confirm_text = iqta_promote_mamluk_elite_decision_confirm
+	selection_tooltip = iqta_promote_mamluk_elite_decision_tooltip
+	picture = {
+		reference = "gfx/interface/illustrations/men_at_arms_big/iqta_mamluks.dds"
+	}
+	sort_order = 88
+	decision_group_type = courtier
+
+	is_shown = {
+		is_landed = yes
+		iqta_mamluk_veteran_trigger = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = iqta_promote_mamluk_elite_has_regiment_tt
+			any_maa_regiment = {
+				is_maa_type = iqta_mamluks
+				is_title_maa_regiment = no
+			}
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_adult = yes
+		is_imprisoned = no
+		is_available = yes
+	}
+
+	cooldown = { years = 25 }
+
+	effect = {
+		custom_tooltip = iqta_promote_mamluk_elite_decision_effect_tt
+		hidden_effect = { iqta_promote_mamluk_elite_effect = yes }
+	}
+
+	ai_check_interval = 60
+
+	ai_potential = {
+		iqta_mamluk_veteran_trigger = yes
+		any_maa_regiment = {
+			is_maa_type = iqta_mamluks
+			is_title_maa_regiment = no
+		}
+	}
+
+	ai_will_do = {
+		base = 25
+		modifier = {
+			add = 25
+			has_trait = ambitious
+		}
+		modifier = {
+			add = 25
+			has_trait = paranoid # men who owe him everything
+		}
+		modifier = {
+			add = -20
+			has_trait = content
+		}
+	}
+}

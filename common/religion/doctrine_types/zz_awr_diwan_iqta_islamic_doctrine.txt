@@ -1,0 +1,29 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/religion/doctrine_types/zzz_iqta_islamic_doctrine.txt
+# IQTA MOD: vanilla (40_doctrines_special.txt), with concubines
+special_doctrine_is_islamic_faith = {
+	doctrine_group_type = is_islamic_faith
+	icon = "special_doctrine_teachings_of_the_prophet"
+
+	parameters = {
+		islamic_syncretic_recipient
+		amber_prayer_beads
+	}
+
+	special_parameters = {
+		# IQTA MOD: concubines beside Polygamy's four wives; the cap by rank (Diwan rulers only) is in iqta_concubine_triggers.txt
+		number_of_consorts = 20
+
+		# Since doctrines cannot modify other faith's views of us, only our view of others, all Islamic faiths are given this special doctrine which makes them friendlier to Faiths with the Islamic Syncretism tenet.
+		hostility_level_override = {
+			tenet_islamic_syncretism = astray
+		}
+
+		parameter_opinion_override = {
+			islamic_syncretic_actor = 30
+		}
+	}
+
+	character_modifier = {
+		trade_good_spices_buy_price_mult = -0.0075
+	}
+}

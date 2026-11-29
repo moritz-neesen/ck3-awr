@@ -1,0 +1,1199 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/iqta_effects.txt
+# IQTA MOD scripted effects
+
+# Siphon Treasury payout (run in the Vizier's scope, scope:recipient = the liege).
+# Under Iqta the stolen sum comes out of the liege's Treasury and reaches the Vizier as gold,
+# using the same Treasury-to-gold payment vanilla uses for administrative rulers.
+iqta_syphon_payout_effect = {
+	if = {
+		limit = { scope:recipient = { government_has_flag = government_is_iqta has_treasury = yes } }
+		scope:recipient = {
+			pay_treasury_to_gold = {
+				target = scope:actor
+				value = $SUM$
+			}
+		}
+	}
+	else = {
+		add_gold = $SUM$
+	}
+}
+
+# Character scope. Caliphate naming:
+# - kingdom/empire/hegemony Caliph: his highest-tier titles are flavoured "Caliphate"
+#   (Kingdom/Sultanate/Empire of X -> Caliphate of X; dynasty-named realms -> the Abbasid Caliphate)
+# - duke Caliph: the Caliphate title itself becomes his primary title ("the Sunni Caliphate")
+iqta_caliph_naming_update_effect = {
+	if = {
+		limit = { has_character_flag = iqta_caliph_kingdom_flag }
+		remove_character_flag = iqta_caliph_kingdom_flag
+	}
+	if = {
+		limit = { has_character_flag = iqta_caliph_empire_flag }
+		remove_character_flag = iqta_caliph_empire_flag
+	}
+	if = {
+		limit = { has_character_flag = iqta_caliph_hegemony_flag }
+		remove_character_flag = iqta_caliph_hegemony_flag
+	}
+	if = {
+		limit = {
+			is_alive = yes
+			is_landed = yes
+			iqta_is_caliph_trigger = yes
+		}
+		if = {
+			limit = { highest_held_title_tier = tier_hegemony }
+			add_character_flag = iqta_caliph_hegemony_flag
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_empire }
+			add_character_flag = iqta_caliph_empire_flag
+		}
+		else_if = {
+			limit = { highest_held_title_tier = tier_kingdom }
+			add_character_flag = iqta_caliph_kingdom_flag
+		}
+		else_if = {
+			limit = {
+				highest_held_title_tier = tier_duchy
+				NOR = {
+					has_primary_title = title:d_sunni
+					has_primary_title = title:d_shiite
+					has_primary_title = title:d_masmudi
+					has_primary_title = title:d_muwalladi
+				}
+			}
+			if = {
+				limit = { has_title = title:d_sunni }
+				set_primary_title_to = title:d_sunni
+			}
+			else_if = {
+				limit = { has_title = title:d_shiite }
+				set_primary_title_to = title:d_shiite
+			}
+			else_if = {
+				limit = { has_title = title:d_masmudi }
+				set_primary_title_to = title:d_masmudi
+			}
+			else_if = {
+				limit = { has_title = title:d_muwalladi }
+				set_primary_title_to = title:d_muwalladi
+			}
+		}
+	}
+}
+
+#############################################################
+# HEREDITARY RULE (an Iqta governor turned Clan)
+#############################################################
+
+# Character scope. The clan succession law that matches his house's unity, as vanilla clans have.
+iqta_set_clan_succession_law_effect = {
+	if = { # only a ruler has realm laws
+		limit = { NOT = { is_ruler = yes } }
+	}
+	else_if = {
+		limit = { house ?= { has_house_unity_stage = antagonistic } }
+		if = { limit = { NOT = { has_realm_law = clan_antagonistic_partition_succession_law } } add_realm_law_skip_effects = clan_antagonistic_partition_succession_law }
+	}
+	else_if = {
+		limit = { house ?= { has_house_unity_stage = competitive } }
+		if = { limit = { NOT = { has_realm_law = clan_competitive_partition_succession_law } } add_realm_law_skip_effects = clan_competitive_partition_succession_law }
+	}
+	else_if = {
+		limit = { house ?= { has_house_unity_stage = friendly } }
+		if = { limit = { NOT = { has_realm_law = clan_friendly_partition_succession_law } } add_realm_law_skip_effects = clan_friendly_partition_succession_law }
+	}
+	else_if = {
+		limit = { house ?= { has_house_unity_stage = harmonious } }
+		if = { limit = { NOT = { has_realm_law = clan_harmonious_partition_succession_law } } add_realm_law_skip_effects = clan_harmonious_partition_succession_law }
+	}
+	else = {
+		if = { limit = { NOT = { has_realm_law = clan_impassive_partition_succession_law } } add_realm_law_skip_effects = clan_impassive_partition_succession_law }
+	}
+}
+
+# Character scope: an Iqta governor establishing hereditary rule (iqta_claim_hereditary_rule_decision), as the Japanese
+# Establish House Fief: his house becomes a Clan house holding its lands by inheritance (clan unity succession).
+# It is a crime against his liege and, as in Japan, against the top ruler (once, when they are the same), each time unless
+# that one gave his permission (Petition Liege, house_fief petition: vanilla var petition_liege_house_fief_allowed_flag,
+# ten years; it also shields his titles from that liege's revocation while it lasts).
+iqta_become_clan_house_effect = {
+	save_scope_as = iqta_grantee
+	liege = { save_scope_as = iqta_granter }
+	top_liege = { save_scope_as = iqta_top_ruler }
+	custom_tooltip = iqta_hereditary_effect_clan_tt
+	if = {
+		limit = { any_vassal_or_below = { government_has_flag = government_is_iqta } }
+		custom_tooltip = iqta_hereditary_effect_subgovernors_tt
+	}
+	# His liege (GRANTED = yes: his liege granted it, Grant Hereditary Rule; the top ruler is then his liege too)
+	if = {
+		limit = {
+			OR = {
+				always = $GRANTED$
+				var:petition_liege_house_fief_allowed_flag ?= scope:iqta_granter
+			}
+		}
+		custom_tooltip = iqta_hereditary_permitted_liege_tt
+	}
+	else = {
+		custom_tooltip = iqta_hereditary_crime_liege_tt
+		scope:iqta_granter = {
+			add_opinion = {
+				target = scope:iqta_grantee
+				modifier = iqta_hereditary_crime_opinion
+			}
+		}
+	}
+	# The top ruler, when he is not his liege
+	if = {
+		limit = {
+			NOT = { always = $GRANTED$ }
+			NOT = { scope:iqta_top_ruler = scope:iqta_granter }
+		}
+		if = {
+			limit = { var:petition_liege_house_fief_allowed_flag ?= scope:iqta_top_ruler }
+			custom_tooltip = iqta_hereditary_permitted_top_tt
+		}
+		else = {
+			custom_tooltip = iqta_hereditary_crime_top_tt
+			scope:iqta_top_ruler = {
+				add_opinion = {
+					target = scope:iqta_grantee
+					modifier = iqta_hereditary_crime_opinion
+				}
+			}
+		}
+	}
+	hidden_effect = {
+		# He becomes a vanilla Clan house. Clan has no noble families: remove the family title (and so the estate)
+		change_government = clan_government
+		create_character_memory = { type = iqta_established_hereditary_rule_memory participants = { liege = scope:iqta_granter } }
+		every_held_title = {
+			limit = { is_noble_family_title = yes }
+			save_temporary_scope_as = family_title
+			prev = { destroy_title = scope:family_title }
+		}
+		iqta_set_clan_succession_law_effect = yes
+		# His Diwan sub-governors become Clan with him: a hereditary house keeps no appointed governors below it
+		every_vassal_or_below = {
+			limit = { government_has_flag = government_is_iqta }
+			change_government = clan_government
+			every_held_title = {
+				limit = { is_noble_family_title = yes }
+				save_temporary_scope_as = family_title
+				prev = { destroy_title = scope:family_title }
+			}
+			iqta_set_clan_succession_law_effect = yes
+			if = { # a player under him is told
+				limit = { is_ai = no }
+				scope:iqta_grantee = { save_scope_as = iqta_new_clan_liege }
+				trigger_event = iqta_inheritance.0003
+			}
+		}
+		scope:iqta_granter = {
+			send_interface_toast = {
+				type = event_toast_effect_neutral
+				title = iqta_hereditary_established_toast
+				left_icon = scope:iqta_grantee
+			}
+		}
+	}
+}
+
+# Character scope: an heir of the late Diwan ruler who takes his share as his house's own (iqta_inheritance.0001, a
+# divided ruling house): he and his Diwan sub-governors become Clan, as with hereditary rule but with no crime and no toast;
+# the Diwan ruler gets a message.
+iqta_heir_turns_clan_effect = {
+	save_scope_as = iqta_heir
+	create_character_memory = { type = iqta_inherited_as_clan_memory participants = { liege = top_liege } }
+	change_government = clan_government
+	every_held_title = {
+		limit = { is_noble_family_title = yes }
+		save_temporary_scope_as = family_title
+		prev = { destroy_title = scope:family_title }
+	}
+	iqta_set_clan_succession_law_effect = yes
+	every_vassal_or_below = {
+		limit = { government_has_flag = government_is_iqta }
+		change_government = clan_government
+		every_held_title = {
+			limit = { is_noble_family_title = yes }
+			save_temporary_scope_as = family_title
+			prev = { destroy_title = scope:family_title }
+		}
+		iqta_set_clan_succession_law_effect = yes
+		if = { # a player under him is told
+			limit = { is_ai = no }
+			scope:iqta_heir = { save_scope_as = iqta_new_clan_liege }
+			trigger_event = iqta_inheritance.0003
+		}
+	}
+	top_liege = {
+		send_interface_message = {
+			type = iqta_msg_diwan_authority_bad
+			title = iqta_heir_turns_clan_msg
+			desc = iqta_heir_turns_clan_msg_desc
+			left_icon = scope:iqta_heir
+		}
+	}
+	if = {
+		limit = { is_ai = no }
+		send_interface_message = {
+			type = iqta_msg_diwan_authority_good
+			title = iqta_heir_own_house_msg
+			desc = iqta_heir_own_house_msg_desc
+			left_icon = root
+		}
+	}
+}
+
+# Ruler scope: Diwan court positions above the current Diwan Authority lose their holder at once
+# (Diwan Poet: Delegated Authority, Diwan Scholar: Established Administration, Diwan Eunuch: Centralized Governance)
+iqta_diwan_court_positions_check_effect = {
+	if = { # IQTA MOD: the primary title remembers the level (iqta_diwan_authority_remember)
+		limit = { exists = primary_title }
+		save_temporary_scope_value_as = { name = iqta_da_level value = iqta_diwan_authority_current_level }
+		primary_title = { set_variable = { name = iqta_da_level value = scope:iqta_da_level } }
+	}
+	iqta_dc_seats_check_effect = yes # IQTA MOD: the Diwan council seats that close with Diwan Authority (iqta_council_effects.txt)
+	if = {
+		limit = { has_realm_law = diwan_authority_0 }
+		if = {
+			limit = { exists = court_position:iqta_diwan_poet_court_position }
+			court_position:iqta_diwan_poet_court_position = { set_variable = { name = iqta_cp_invalidated days = 1 } }
+			court_position:iqta_diwan_poet_court_position = { save_scope_as = iqta_lost_cp_holder }
+			send_interface_message = {
+				type = iqta_msg_court_position_lost
+				title = iqta_cp_lost_poet_msg
+				desc = iqta_cp_lost_poet_msg_desc
+				left_icon = scope:iqta_lost_cp_holder
+			}
+			revoke_court_position = {
+				court_position = iqta_diwan_poet_court_position
+				recipient = court_position:iqta_diwan_poet_court_position
+			}
+		}
+	}
+	if = {
+		limit = { OR = { has_realm_law = diwan_authority_0 has_realm_law = diwan_authority_1 } }
+		if = {
+			limit = { exists = court_position:iqta_diwan_scholar_court_position }
+			court_position:iqta_diwan_scholar_court_position = { set_variable = { name = iqta_cp_invalidated days = 1 } }
+			court_position:iqta_diwan_scholar_court_position = { save_scope_as = iqta_lost_cp_holder }
+			send_interface_message = {
+				type = iqta_msg_court_position_lost
+				title = iqta_cp_lost_scholar_msg
+				desc = iqta_cp_lost_scholar_msg_desc
+				left_icon = scope:iqta_lost_cp_holder
+			}
+			revoke_court_position = {
+				court_position = iqta_diwan_scholar_court_position
+				recipient = court_position:iqta_diwan_scholar_court_position
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_realm_law = diwan_authority_3 } }
+		if = {
+			limit = { exists = court_position:iqta_diwan_eunuch_court_position }
+			court_position:iqta_diwan_eunuch_court_position = { set_variable = { name = iqta_cp_invalidated days = 1 } }
+			court_position:iqta_diwan_eunuch_court_position = { save_scope_as = iqta_lost_cp_holder }
+			send_interface_message = {
+				type = iqta_msg_court_position_lost
+				title = iqta_cp_lost_eunuch_msg
+				desc = iqta_cp_lost_eunuch_msg_desc
+				left_icon = scope:iqta_lost_cp_holder
+			}
+			revoke_court_position = {
+				court_position = iqta_diwan_eunuch_court_position
+				recipient = court_position:iqta_diwan_eunuch_court_position
+			}
+		}
+	}
+}
+
+#############################################################
+# GAME START
+#############################################################
+
+# Independent Clan ruler scope (Muslim / Arabic, Iranian, Turkic, kingdom rank and up): his realm turns Iqta, exactly as if
+# he had taken the vanilla "Adopt Administrative Government" decision (change_to_administrative_effect gives Iqta);
+# his vassals follow by the vanilla rules (de jure, same faith, willing), and human vassals are asked.
+iqta_clan_realm_becomes_iqta_effect = {
+	# Guard against re-entrancy (nomad migration + conquest of Persia was causing 30+ New Era events
+	# and estate building destroy/rebuild spam). The variable blocks further delayed checks for a while.
+	set_variable = {
+		name = iqta_recent_diwan_conversion
+		years = 5
+	}
+	primary_title ?= {
+		set_variable = iqta_diwan_realm
+	}
+
+	convert_to_administrative_from_feudalism_effect = { GOVERNMENT_TO_ADOPT = flag:dynamic }
+	iqta_administrative_realm_to_diwan_effect = yes
+	if = { # a usurper of a Diwan's throne who was Clan: the Diwan's level, less one (iqta_diwan_authority_usurped)
+		limit = {
+			has_variable = iqta_da_inherited_level
+			has_government = iqta_government
+		}
+		iqta_diwan_authority_carry_over_effect = yes
+	}
+	save_scope_as = actor
+	trigger_event = ep3_decisions_event.4060
+	iqta_new_diwan_khilah_effect = yes # IQTA MOD: the Caliph's robes of honour, with the Lawgiver modifier
+}
+
+# Fellow Clan houses may stand with a house that defies a Diwan ruler (after the vanilla rebels' call,
+# war_for_imprison_effect): the house that refused Enforce the Diwan (iqta_demand_iqta_cb, the house defends), or one
+# that refused arrest, revocation or retraction (vanilla refused_liege_demand_war, the house attacks; hooked at war
+# start: iqta_clan_rebel_rally). Scopes: scope:actor = the ruler, scope:recipient = the house that refused.
+# AI houses decide at once; players get iqta_enforce.0001 ("You will not stand alone!" / "You are the traitor!").
+iqta_enforce_rally_clans_effect = {
+	scope:actor = { save_scope_as = liege_temp }
+	scope:recipient = { save_scope_as = rebel_temp }
+	scope:liege_temp = {
+		every_vassal = {
+			limit = {
+				iqta_enforce_would_rally_trigger = { LIEGE = scope:liege_temp REBEL = scope:rebel_temp }
+			}
+			add_to_list = iqta_rallying_clans
+		}
+	}
+	every_in_list = {
+		list = iqta_rallying_clans
+		iqta_enforce_join_war_effect = yes
+	}
+	every_player = {
+		limit = {
+			iqta_enforce_clan_eligible_trigger = { LIEGE = scope:liege_temp REBEL = scope:rebel_temp }
+		}
+		trigger_event = iqta_enforce.0001
+	}
+}
+
+# Character scope: the Clan house joining. Needs scope:liege_temp and scope:rebel_temp.
+iqta_enforce_join_war_effect = {
+	save_temporary_scope_as = joining_clan
+	scope:rebel_temp = {
+		every_character_war = {
+			limit = {
+				using_cb = iqta_demand_iqta_cb
+				casus_belli = {
+					primary_attacker = scope:liege_temp
+					primary_defender = scope:rebel_temp
+				}
+				NOT = { is_participant = scope:joining_clan }
+			}
+			hidden_effect = { set_called_to = scope:joining_clan }
+			add_defender = scope:joining_clan
+		}
+		every_character_war = {
+			limit = {
+				using_cb = refused_liege_demand_war
+				casus_belli = {
+					primary_attacker = scope:rebel_temp
+					primary_defender = scope:liege_temp
+				}
+				NOT = { is_participant = scope:joining_clan }
+			}
+			hidden_effect = { set_called_to = scope:joining_clan }
+			add_attacker = scope:joining_clan
+		}
+		add_opinion = {
+			target = scope:joining_clan
+			modifier = helped_me_against_tyrant_opinion
+		}
+	}
+	# As for vassals who join a rebel: the ruler may revoke their titles
+	scope:liege_temp = {
+		add_opinion = {
+			target = scope:joining_clan
+			modifier = rebellious_vassal_opinion
+		}
+	}
+}
+
+#############################################################################
+# Tax jurisdiction display (character window)
+# Each taxpayer keeps var:iqta_tax_collector (the collector of his jurisdiction)
+# and var:iqta_tax_decree (flag of the jurisdiction's decree). A collector also
+# keeps var:iqta_tax_decree, so a new taxpayer can copy it.
+# Hooks: common/tax_slots/types (hire/fire/assign/remove), the obligations' on_added,
+# and a yearly / game-start refresh of the collectors.
+#############################################################################
+
+# scope:tax_slot, scope:tax_collector (from an obligation's on_added)
+iqta_tax_display_set_decree_effect = {
+	scope:tax_slot = {
+		every_tax_slot_vassal = {
+			set_variable = { name = iqta_tax_decree value = flag:$DECREE$ }
+		}
+	}
+	scope:tax_collector ?= {
+		set_variable = { name = iqta_tax_decree value = flag:$DECREE$ }
+	}
+}
+
+# scope:liege, scope:tax_slot, scope:tax_collector, scope:vassal
+iqta_tax_display_vassal_assigned_effect = {
+	scope:vassal = {
+		if = {
+			limit = { exists = scope:tax_collector }
+			set_variable = { name = iqta_tax_collector value = scope:tax_collector }
+		}
+		else = {
+			remove_variable = iqta_tax_collector
+		}
+		if = {
+			limit = {
+				exists = scope:tax_collector
+				scope:tax_collector = { has_variable = iqta_tax_decree }
+			}
+			set_variable = { name = iqta_tax_decree value = scope:tax_collector.var:iqta_tax_decree }
+		}
+		else_if = {
+			limit = {
+				scope:tax_slot = {
+					any_tax_slot_vassal = {
+						NOT = { this = scope:vassal }
+						has_variable = iqta_tax_decree
+					}
+				}
+			}
+			scope:tax_slot = {
+				random_tax_slot_vassal = {
+					limit = {
+						NOT = { this = scope:vassal }
+						has_variable = iqta_tax_decree
+					}
+					save_scope_as = iqta_tax_sibling
+				}
+			}
+			set_variable = { name = iqta_tax_decree value = scope:iqta_tax_sibling.var:iqta_tax_decree }
+		}
+		else = {
+			remove_variable = iqta_tax_decree
+		}
+	}
+}
+
+# scope:liege, scope:tax_slot, scope:tax_collector, scope:vassal
+# Clears only if he is not (already) in another of the liege's jurisdictions, whatever order the engine fires the hooks in
+iqta_tax_display_vassal_removed_effect = {
+	if = {
+		limit = {
+			NOT = {
+				scope:liege = {
+					any_tax_slot = {
+						NOT = { this = scope:tax_slot }
+						any_tax_slot_vassal = { this = scope:vassal }
+					}
+				}
+			}
+		}
+		scope:vassal = {
+			remove_variable = iqta_tax_collector
+			remove_variable = iqta_tax_decree
+		}
+	}
+}
+
+# scope:liege, scope:tax_slot, scope:tax_collector
+iqta_tax_display_collector_hired_effect = {
+	scope:tax_slot = {
+		every_tax_slot_vassal = {
+			set_variable = { name = iqta_tax_collector value = scope:tax_collector }
+		}
+	}
+	if = {
+		limit = {
+			scope:tax_collector = { NOT = { has_variable = iqta_tax_decree } }
+			scope:tax_slot = { any_tax_slot_vassal = { has_variable = iqta_tax_decree } }
+		}
+		scope:tax_slot = {
+			random_tax_slot_vassal = {
+				limit = { has_variable = iqta_tax_decree }
+				save_scope_as = iqta_tax_sibling
+			}
+		}
+		scope:tax_collector = {
+			set_variable = { name = iqta_tax_decree value = scope:iqta_tax_sibling.var:iqta_tax_decree }
+		}
+	}
+}
+
+# scope:liege, scope:tax_slot, scope:tax_collector
+iqta_tax_display_collector_fired_effect = {
+	scope:tax_slot = {
+		every_tax_slot_vassal = {
+			limit = { var:iqta_tax_collector ?= scope:tax_collector }
+			remove_variable = iqta_tax_collector
+		}
+	}
+	scope:tax_collector = { remove_variable = iqta_tax_decree }
+}
+
+# root = a ruler with tax jurisdictions; re-links every taxpayer to his collector
+# (covers saves and assignments made before the hooks existed)
+iqta_tax_display_refresh_effect = {
+	every_courtier = {
+		limit = { has_character_flag = is_tax_collector }
+		iqta_tax_display_refresh_collector_effect = yes
+	}
+	every_vassal = {
+		limit = { has_character_flag = is_tax_collector }
+		iqta_tax_display_refresh_collector_effect = yes
+	}
+}
+
+# root = a tax collector
+iqta_tax_display_refresh_collector_effect = {
+	save_scope_as = iqta_tax_refresh_collector
+	tax_slot ?= {
+		every_tax_slot_vassal = {
+			set_variable = { name = iqta_tax_collector value = scope:iqta_tax_refresh_collector }
+			if = {
+				limit = {
+					NOT = { has_variable = iqta_tax_decree }
+					scope:iqta_tax_refresh_collector = { has_variable = iqta_tax_decree }
+				}
+				set_variable = { name = iqta_tax_decree value = scope:iqta_tax_refresh_collector.var:iqta_tax_decree }
+			}
+		}
+	}
+}
+
+# Diwan Authority follows the Diwan's size: the share of the realm's counties held by the ruler or under his Diwan
+# governors (iqta_diwan_county_share_pct): 25% Delegated Authority, 50% Established Administration, 75% Centralized Governance.
+# Checked quarterly (iqta_diwan_authority_share_check, iqta_on_actions.txt); it rises and falls on its own, with a toast.
+
+# Root = an independent Diwan ruler. SILENT = yes: no toast (game start)
+# Root = the ruler. Diwan Authority moves one level every 10 years towards the level the Diwan's size allows, up or down
+# (var iqta_diwan_authority_progress counts the quarters, iqta_diwan_authority_dir holds the direction: 1 up, -1 down;
+# both reset when the Diwan's size matches the level again or the direction turns). Message feed only (common/messages/iqta_messages.txt). SILENT = yes sets it at once (game rule use).
+iqta_diwan_authority_set_effect = {
+	if = {
+		limit = { always = $SILENT$ }
+		remove_variable = iqta_diwan_authority_progress
+		remove_variable = iqta_diwan_authority_dir
+		iqta_diwan_authority_apply_allowed_effect = yes
+	}
+	else_if = {
+		limit = { iqta_diwan_authority_allowed_level < iqta_diwan_authority_current_level }
+		if = {
+			limit = {
+				NOR = {
+					AND = { has_variable = iqta_diwan_authority_progress has_variable = iqta_diwan_authority_dir var:iqta_diwan_authority_dir = -1 }
+				}
+			}
+			set_variable = { name = iqta_diwan_authority_progress value = 0 }
+			set_variable = { name = iqta_diwan_authority_dir value = -1 }
+			send_interface_message = {
+				type = iqta_msg_diwan_authority_bad
+				title = iqta_diwan_authority_falling_msg
+				desc = iqta_diwan_authority_falling_msg_desc
+				left_icon = root
+			}
+		}
+		change_variable = { name = iqta_diwan_authority_progress add = 1 }
+		if = {
+			limit = { var:iqta_diwan_authority_progress >= iqta_diwan_authority_rise_quarters }
+			remove_variable = iqta_diwan_authority_progress
+			remove_variable = iqta_diwan_authority_dir
+			iqta_diwan_authority_fall_notify_effect = yes
+		}
+	}
+	else_if = {
+		limit = { iqta_diwan_authority_allowed_level > iqta_diwan_authority_current_level }
+		if = {
+			limit = {
+				NOR = {
+					AND = { has_variable = iqta_diwan_authority_progress has_variable = iqta_diwan_authority_dir var:iqta_diwan_authority_dir = 1 }
+				}
+			}
+			set_variable = { name = iqta_diwan_authority_progress value = 0 }
+			set_variable = { name = iqta_diwan_authority_dir value = 1 }
+			send_interface_message = {
+				type = iqta_msg_diwan_authority_good
+				title = iqta_diwan_authority_rising_msg
+				desc = iqta_diwan_authority_rising_msg_desc
+				left_icon = root
+			}
+		}
+		change_variable = { name = iqta_diwan_authority_progress add = 1 }
+		if = {
+			limit = { var:iqta_diwan_authority_progress >= iqta_diwan_authority_rise_quarters }
+			remove_variable = iqta_diwan_authority_progress
+			remove_variable = iqta_diwan_authority_dir
+			iqta_diwan_authority_rise_notify_effect = yes
+		}
+	}
+	else = {
+		remove_variable = iqta_diwan_authority_progress
+		remove_variable = iqta_diwan_authority_dir
+	}
+}
+
+# Root = the ruler. Diwan Authority moves one level, announced in the message feed with its own sound (no event popup);
+# the message lists what has happened (iqta_da_rise_N_changes / iqta_da_fall_N_changes). Never at the forming of a
+# Diwan (iqta_diwan_authority_game_start_effect and the law group default set the level silently).
+iqta_diwan_authority_rise_notify_effect = {
+	if = {
+		limit = { has_realm_law = diwan_authority_0 }
+		send_interface_message = {
+			type = iqta_msg_diwan_authority_risen
+			title = iqta_da_rise_1_msg
+			desc = iqta_da_rise_1_msg_desc
+			left_icon = root
+			iqta_diwan_authority_rise_one_effect = yes
+			custom_tooltip = iqta_da_rise_1_changes
+		}
+	}
+	else_if = {
+		limit = { has_realm_law = diwan_authority_1 }
+		send_interface_message = {
+			type = iqta_msg_diwan_authority_risen
+			title = iqta_da_rise_2_msg
+			desc = iqta_da_rise_2_msg_desc
+			left_icon = root
+			iqta_diwan_authority_rise_one_effect = yes
+			custom_tooltip = iqta_da_rise_2_changes
+		}
+	}
+	else_if = {
+		limit = { has_realm_law = diwan_authority_2 }
+		send_interface_message = {
+			type = iqta_msg_diwan_authority_risen
+			title = iqta_da_rise_3_msg
+			desc = iqta_da_rise_3_msg_desc
+			left_icon = root
+			iqta_diwan_authority_rise_one_effect = yes
+			custom_tooltip = iqta_da_rise_3_changes
+		}
+	}
+}
+
+iqta_diwan_authority_fall_notify_effect = {
+	if = {
+		limit = { has_realm_law = diwan_authority_3 }
+		send_interface_message = {
+			type = iqta_msg_diwan_authority_fallen
+			title = iqta_da_fall_2_msg
+			desc = iqta_da_fall_2_msg_desc
+			left_icon = root
+			iqta_diwan_authority_fall_one_effect = yes
+			custom_tooltip = iqta_da_fall_2_changes
+		}
+	}
+	else_if = {
+		limit = { has_realm_law = diwan_authority_2 }
+		send_interface_message = {
+			type = iqta_msg_diwan_authority_fallen
+			title = iqta_da_fall_1_msg
+			desc = iqta_da_fall_1_msg_desc
+			left_icon = root
+			iqta_diwan_authority_fall_one_effect = yes
+			custom_tooltip = iqta_da_fall_1_changes
+		}
+	}
+	else_if = {
+		limit = { has_realm_law = diwan_authority_1 }
+		send_interface_message = {
+			type = iqta_msg_diwan_authority_fallen
+			title = iqta_da_fall_0_msg
+			desc = iqta_da_fall_0_msg_desc
+			left_icon = root
+			iqta_diwan_authority_fall_one_effect = yes
+			custom_tooltip = iqta_da_fall_0_changes
+		}
+	}
+	iqta_diwan_court_positions_check_effect = yes
+}
+
+# Root = the ruler, just after a Diwan Authority law was passed by a law change that runs its effects (change_realm_law_level
+# or add_realm_law: the Vizier, a lost Liberty demand or civil war, other mods). Sends the same risen/fallen message as
+# the Diwan's own moves (which use add_realm_law_skip_effects, so never come here) and checks the Diwan court positions.
+iqta_diwan_authority_law_passed_effect = {
+	if = {
+		limit = { has_variable = iqta_da_prev_level }
+		if = {
+			limit = { var:iqta_da_prev_level > iqta_diwan_authority_current_level }
+			remove_variable = iqta_diwan_authority_progress
+			remove_variable = iqta_diwan_authority_dir
+			if = {
+				limit = { has_realm_law = diwan_authority_2 }
+				send_interface_message = { type = iqta_msg_diwan_authority_fallen title = iqta_da_fall_2_msg desc = iqta_da_fall_2_msg_desc left_icon = root }
+			}
+			else_if = {
+				limit = { has_realm_law = diwan_authority_1 }
+				send_interface_message = { type = iqta_msg_diwan_authority_fallen title = iqta_da_fall_1_msg desc = iqta_da_fall_1_msg_desc left_icon = root }
+			}
+			else_if = {
+				limit = { has_realm_law = diwan_authority_0 }
+				send_interface_message = { type = iqta_msg_diwan_authority_fallen title = iqta_da_fall_0_msg desc = iqta_da_fall_0_msg_desc left_icon = root }
+			}
+		}
+		else_if = {
+			limit = { var:iqta_da_prev_level < iqta_diwan_authority_current_level }
+			remove_variable = iqta_diwan_authority_progress
+			remove_variable = iqta_diwan_authority_dir
+			if = {
+				limit = { has_realm_law = diwan_authority_3 }
+				send_interface_message = { type = iqta_msg_diwan_authority_risen title = iqta_da_rise_3_msg desc = iqta_da_rise_3_msg_desc left_icon = root }
+			}
+			else_if = {
+				limit = { has_realm_law = diwan_authority_2 }
+				send_interface_message = { type = iqta_msg_diwan_authority_risen title = iqta_da_rise_2_msg desc = iqta_da_rise_2_msg_desc left_icon = root }
+			}
+			else_if = {
+				limit = { has_realm_law = diwan_authority_1 }
+				send_interface_message = { type = iqta_msg_diwan_authority_risen title = iqta_da_rise_1_msg desc = iqta_da_rise_1_msg_desc left_icon = root }
+			}
+		}
+		remove_variable = iqta_da_prev_level
+	}
+	iqta_diwan_court_positions_check_effect = yes
+	hidden_effect = { iqta_diwan_authority_realm_refresh_effect = yes } # IQTA MOD: the modifiers of the new level
+}
+
+# Root = the ruler: Diwan Authority one level down (the caller then runs iqta_diwan_court_positions_check_effect)
+iqta_diwan_authority_fall_one_effect = {
+	if = {
+		limit = { has_realm_law = diwan_authority_1 }
+		add_realm_law_skip_effects = diwan_authority_0
+	}
+	else_if = {
+		limit = { has_realm_law = diwan_authority_2 }
+		add_realm_law_skip_effects = diwan_authority_1
+	}
+	else_if = {
+		limit = { has_realm_law = diwan_authority_3 }
+		add_realm_law_skip_effects = diwan_authority_2
+	}
+	hidden_effect = { iqta_diwan_authority_realm_refresh_effect = yes } # IQTA MOD: the modifiers of the new level
+}
+
+iqta_diwan_authority_rise_one_effect = {
+	if = {
+		limit = { has_realm_law = diwan_authority_2 }
+		add_realm_law_skip_effects = diwan_authority_3
+	}
+	else_if = {
+		limit = { has_realm_law = diwan_authority_1 }
+		add_realm_law_skip_effects = diwan_authority_2
+	}
+	else_if = {
+		limit = { has_realm_law = diwan_authority_0 }
+		add_realm_law_skip_effects = diwan_authority_1
+	}
+	hidden_effect = { iqta_diwan_authority_realm_refresh_effect = yes } # IQTA MOD: the modifiers of the new level
+}
+
+# Game start: Delegated Authority at most; the rest is earned over time
+iqta_diwan_authority_game_start_effect = {
+	remove_variable = iqta_diwan_authority_progress
+	if = {
+		limit = {
+			iqta_diwan_authority_allowed_level >= 1
+			NOT = { has_realm_law = diwan_authority_1 }
+		}
+		add_realm_law_skip_effects = diwan_authority_1
+	}
+	else_if = {
+		limit = {
+			iqta_diwan_authority_allowed_level < 1
+			NOT = { has_realm_law = diwan_authority_0 }
+		}
+		add_realm_law_skip_effects = diwan_authority_0
+	}
+	hidden_effect = { iqta_diwan_authority_realm_refresh_effect = yes } # IQTA MOD: the modifiers of the new level
+}
+
+# Root = the ruler: set Diwan Authority to the level the Diwan's size allows
+iqta_diwan_authority_apply_allowed_effect = {
+	if = {
+		limit = { iqta_diwan_authority_allowed_level >= 3 }
+		add_realm_law_skip_effects = diwan_authority_3
+	}
+	else_if = {
+		limit = { iqta_diwan_authority_allowed_level = 2 }
+		add_realm_law_skip_effects = diwan_authority_2
+	}
+	else_if = {
+		limit = { iqta_diwan_authority_allowed_level = 1 }
+		add_realm_law_skip_effects = diwan_authority_1
+	}
+	else = {
+		add_realm_law_skip_effects = diwan_authority_0
+	}
+	iqta_diwan_court_positions_check_effect = yes
+	hidden_effect = { iqta_diwan_authority_realm_refresh_effect = yes } # IQTA MOD: the modifiers of the new level
+}
+
+# Root: the new ruler of a Diwan taken from a living holder (iqta_diwan_authority_usurped), var:iqta_da_inherited_level
+# the throne's level under the old ruler. He takes that level, then it falls one (never below 1), announced by the
+# usual "Diwan Authority has fallen" message. Never lowers a level he already has.
+iqta_diwan_authority_carry_over_effect = {
+	if = {
+		limit = {
+			has_government = iqta_government
+			var:iqta_da_inherited_level > iqta_diwan_authority_current_level
+		}
+		remove_variable = iqta_diwan_authority_progress
+		remove_variable = iqta_diwan_authority_dir
+		if = {
+			limit = { var:iqta_da_inherited_level >= 3 }
+			add_realm_law_skip_effects = diwan_authority_3
+		}
+		else_if = {
+			limit = { var:iqta_da_inherited_level >= 2 }
+			add_realm_law_skip_effects = diwan_authority_2
+		}
+		else = {
+			add_realm_law_skip_effects = diwan_authority_1
+		}
+		if = {
+			limit = { var:iqta_da_inherited_level >= 2 }
+			iqta_diwan_authority_fall_notify_effect = yes
+		}
+	}
+	remove_variable = iqta_da_inherited_level
+}
+
+# Diwan war themes (music/in_game/iqta_music.txt): played in place of vanilla's war-declared cue by the override of
+# on_declared_war_play_music (common/scripted_effects/zzz_iqta_overrides.txt), for iqta_has_diwan_war_theme_trigger.
+# Root = the player: the Nomadic Clan's war cue, or his heritage's
+iqta_diwan_war_music_play_effect = {
+	add_character_flag = { # the theme is due: played next if the cue cannot interrupt the current track
+		flag = iqta_war_theme_due
+		months = 3
+	}
+	if = {
+		limit = { government_has_flag = government_is_iqta_desert }
+		play_music_cue = iqta_war_cue_nomadic_clan
+	}
+	else_if = {
+		limit = { culture = { has_cultural_pillar = heritage_turkic } }
+		play_music_cue = iqta_war_cue_turkic
+	}
+	else_if = {
+		limit = { culture = { has_cultural_pillar = heritage_iranian } }
+		play_music_cue = iqta_war_cue_iranian
+	}
+	else_if = {
+		limit = { culture = { has_cultural_pillar = heritage_arabic } }
+		play_music_cue = iqta_war_cue_arabic
+	}
+	else_if = {
+		limit = { culture = { has_cultural_pillar = heritage_berber } }
+		play_music_cue = iqta_war_cue_berber
+	}
+	else_if = {
+		limit = { culture = { has_cultural_pillar = heritage_indo_aryan } }
+		play_music_cue = iqta_war_cue_indo_aryan
+	}
+}
+
+# Root = a ruler just converted by vanilla convert_to_administrative_from_feudalism_effect: he and the vassals who
+# followed him into Administrative take the Diwan at once (the on_government_change hook iqta_administrative_becomes_diwan
+# catches later single conversions; here the whole realm is set before anything else reads its government).
+# Root = an independent ruler (iqta_diwan_realm_keep). A Diwan ruler marks his primary title as a Diwan realm. A vanilla
+# Administrative ruler whose primary title is so marked, or whose realm is still governed by Diwan vassals, takes the
+# Diwan, with his Administrative vassals. A realm that leaves administrative rule altogether loses the mark, and so
+# does a title taken into another realm (iqta_diwan_realm_mark_clear). Only the vanilla administrative governments
+# are touched (iqta_vanilla_admin_government_trigger), not Japanese or other mods' governments.
+iqta_diwan_realm_keep_effect = {
+	if = {
+		limit = { government_has_flag = government_is_iqta }
+		primary_title ?= { set_variable = iqta_diwan_realm }
+	}
+	else_if = {
+		limit = {
+			iqta_vanilla_admin_government_trigger = yes
+			OR = {
+				primary_title ?= { has_variable = iqta_diwan_realm }
+				AND = { # a realm already lost in a running game: still governed by Diwan vassals, none Administrative
+					any_vassal = { government_has_flag = government_is_iqta }
+					NOT = { any_vassal = { iqta_vanilla_admin_government_trigger = yes } }
+				}
+			}
+		}
+		iqta_administrative_realm_to_diwan_effect = yes
+		primary_title ?= { set_variable = iqta_diwan_realm }
+	}
+	else_if = {
+		limit = {
+			NOT = { government_has_mechanic = administrative }
+			NOT = { government_has_flag = government_is_nomadic } # IQTA MOD: made Nomadic by a camp title: kept, so he is restored
+		}
+		primary_title ?= { remove_variable = iqta_diwan_realm }
+	}
+}
+
+# Root = a character with a vanilla administrative government: he takes the Diwan, his domicile becoming an estate if it
+# was another kind (Meritocratic and Celestial keep an East Asian estate), as vanilla converts domiciles
+iqta_become_diwan_effect = {
+	# Clean up any leftover nomad camp titles so sticky/nomadic logic and estate memory cannot fight the conversion
+	# (this was a key part of the New Era + estate rebuild loop after nomadic migration into Persia)
+	every_held_title = {
+		limit = { is_nomad_title = yes }
+		root = { destroy_title = prev }
+	}
+
+	tgp_domicile_conversion_when_changing_government_type = {
+		NEW_DOMICILE_TYPE = estate
+		NEW_GOVERNMENT_TYPE = iqta_government
+	}
+	change_government = iqta_government
+	primary_title ?= { remove_variable = iqta_diwan_abandoned } # IQTA MOD: taken again by the decision
+	iqta_dhimma_default_law_effect = yes
+}
+
+# IQTA MOD: the Dhimma law (common/laws/iqta_dhimma_laws.txt). Character scope: a Muslim Diwan ruler whose faith takes the
+# jizya keeps Protected Dhimma from the start, in place of the group's default, Encouraged Conversion. Run at game start
+# and when a realm takes the Diwan.
+iqta_dhimma_default_law_effect = {
+	if = {
+		limit = {
+			government_has_flag = government_uses_diwan_authority
+			religion = religion:islam_religion
+			iqta_takes_jizya_trigger = yes
+			NOT = { has_realm_law = iqta_protected_dhimma }
+			NOT = { has_variable = iqta_dhimma_law_cooldown }
+		}
+		add_realm_law_skip_effects = iqta_protected_dhimma
+		iqta_dhimma_realm_refresh_effect = yes
+	}
+}
+
+iqta_administrative_realm_to_diwan_effect = {
+	if = {
+		limit = { iqta_vanilla_admin_government_trigger = yes }
+		iqta_become_diwan_effect = yes
+	}
+	every_vassal_or_below = {
+		limit = { iqta_vanilla_admin_government_trigger = yes }
+		iqta_become_diwan_effect = yes
+	}
+}
+
+# Character scope: what his realm's Diwan Authority level does, held as hidden laws (common/laws/iqta_diwan_hidden_laws.txt)
+# rather than character modifiers, as vanilla law effects are: iqta_diwan_rulers_N for every Diwan ruler,
+# iqta_diwan_military_N for the top liege alone. The level is read from the top liege (iqta_diwan_authority_level_is_trigger),
+# so governors follow him at once. Run after every change of level and from the quarterly pulse.
+iqta_diwan_authority_modifiers_refresh_effect = {
+	hidden_effect = {
+		if = {
+			limit = { government_has_flag = government_uses_diwan_authority }
+			if = {
+				limit = {
+					iqta_diwan_authority_level_is_trigger = { LEVEL = 0 }
+					NOT = { has_realm_law = iqta_diwan_rulers_0 }
+				}
+				add_realm_law_skip_effects = iqta_diwan_rulers_0
+			}
+			if = {
+				limit = {
+					iqta_diwan_authority_level_is_trigger = { LEVEL = 1 }
+					NOT = { has_realm_law = iqta_diwan_rulers_1 }
+				}
+				add_realm_law_skip_effects = iqta_diwan_rulers_1
+			}
+			if = {
+				limit = {
+					iqta_diwan_authority_level_is_trigger = { LEVEL = 2 }
+					NOT = { has_realm_law = iqta_diwan_rulers_2 }
+				}
+				add_realm_law_skip_effects = iqta_diwan_rulers_2
+			}
+			if = {
+				limit = {
+					iqta_diwan_authority_level_is_trigger = { LEVEL = 3 }
+					NOT = { has_realm_law = iqta_diwan_rulers_3 }
+				}
+				add_realm_law_skip_effects = iqta_diwan_rulers_3
+			}
+			if = {
+				limit = { is_independent_ruler = yes }
+				if = {
+					limit = {
+						iqta_diwan_authority_level_is_trigger = { LEVEL = 0 }
+						NOT = { has_realm_law = iqta_diwan_military_0 }
+					}
+					add_realm_law_skip_effects = iqta_diwan_military_0
+				}
+				if = {
+					limit = {
+						iqta_diwan_authority_level_is_trigger = { LEVEL = 1 }
+						NOT = { has_realm_law = iqta_diwan_military_1 }
+					}
+					add_realm_law_skip_effects = iqta_diwan_military_1
+				}
+				if = {
+					limit = {
+						iqta_diwan_authority_level_is_trigger = { LEVEL = 2 }
+						NOT = { has_realm_law = iqta_diwan_military_2 }
+					}
+					add_realm_law_skip_effects = iqta_diwan_military_2
+				}
+				if = {
+					limit = {
+						iqta_diwan_authority_level_is_trigger = { LEVEL = 3 }
+						NOT = { has_realm_law = iqta_diwan_military_3 }
+					}
+					add_realm_law_skip_effects = iqta_diwan_military_3
+				}
+			}
+		}
+		# the character modifiers of an earlier version of the mod
+		remove_character_modifier = iqta_diwan_authority_rulers_0_modifier
+		remove_character_modifier = iqta_diwan_authority_rulers_1_modifier
+		remove_character_modifier = iqta_diwan_authority_rulers_2_modifier
+		remove_character_modifier = iqta_diwan_authority_rulers_3_modifier
+		remove_character_modifier = iqta_diwan_authority_military_0_modifier
+		remove_character_modifier = iqta_diwan_authority_military_1_modifier
+		remove_character_modifier = iqta_diwan_authority_military_2_modifier
+		remove_character_modifier = iqta_diwan_authority_military_3_modifier
+		remove_character_modifier = iqta_diwan_authority_military_vassal_modifier
+	}
+}
+
+# Character scope: the Diwan Authority modifiers for him and every Diwan ruler below him
+iqta_diwan_authority_realm_refresh_effect = {
+	iqta_diwan_authority_modifiers_refresh_effect = yes
+	every_vassal_or_below = {
+		limit = { government_has_flag = government_is_iqta }
+		iqta_diwan_authority_modifiers_refresh_effect = yes
+	}
+}
+
+#############################################################################
+# Tax jurisdiction validity: drop taxpayers who no longer match their decree
+# (e.g. governor changed admin type). Character scope = Diwan liege.
+#############################################################################
+iqta_tax_cleanup_invalid_taxpayers_effect = {
+	if = {
+		limit = { government_has_flag = government_is_iqta }
+		every_tax_slot = {
+			every_tax_slot_vassal = {
+				limit = {
+					OR = {
+						AND = {
+							var:iqta_tax_decree ?= flag:default_tax_collector
+							NOT = { iqta_tax_valid_for_default_trigger = yes }
+						}
+						AND = {
+							var:iqta_tax_decree ?= flag:strict_taxation_tax_collector
+							NOT = { iqta_tax_valid_for_strict_trigger = yes }
+						}
+						AND = {
+							var:iqta_tax_decree ?= flag:jizya_special_rights_tax_collector
+							NOT = { iqta_tax_valid_for_jizya_trigger = yes }
+						}
+						AND = {
+							var:iqta_tax_decree ?= flag:iqta_special_rights_tax_collector
+							NOT = { iqta_tax_valid_for_iqta_trigger = yes }
+						}
+						AND = {
+							var:iqta_tax_decree ?= flag:ghazi_special_rights_tax_collector
+							NOT = { iqta_tax_valid_for_ghazi_trigger = yes }
+						}
+						AND = {
+							var:iqta_tax_decree ?= flag:deqhan_special_rights_tax_collector
+							NOT = { iqta_tax_valid_for_deqhan_trigger = yes }
+						}
+						AND = {
+							var:iqta_tax_decree ?= flag:maguh_special_rights_tax_collector
+							NOT = { iqta_tax_valid_for_maguh_trigger = yes }
+						}
+						AND = {
+							var:iqta_tax_decree ?= flag:muqata_special_rights_tax_collector
+							NOT = { iqta_tax_valid_for_muqata_trigger = yes }
+						}
+					}
+				}
+				# Clear the display vars. There is no effect to remove a vassal from a tax slot: the engine drops
+				# invalid assignees itself through the tax slot's is_vassal_valid.
+				remove_variable = iqta_tax_decree
+				remove_variable = iqta_tax_collector
+			}
+		}
+	}
+}
+
+# IQTA MOD: a settled vassal of a Nomadic Clan takes Clan, or Tribal on a tribal holding (iqta_desert_vassal_not_feudal)
+iqta_desert_vassal_settled_government_effect = {
+	if = {
+		limit = { capital_province ?= { has_holding_type = tribal_holding } }
+		change_government = tribal_government
+	}
+	else = { change_government = clan_government }
+}
+
+# Character scope (a vassal): gives or lifts the privileges and obligations of Protected Dhimma - Vassal Opinion +20 of his
+# liege and the iqta_dhimmi_rights contract obligations, for non-Muslim vassals neither governors nor Clans.
+# Run when the law changes, and when a vassal changes liege, faith, government or inherits (iqta_on_actions.txt).
+iqta_dhimma_rights_refresh_effect = {
+	if = {
+		limit = { iqta_dhimma_opinion_vassal_trigger = yes }
+		if = {
+			limit = {
+				NOT = { has_opinion_modifier = { target = liege modifier = iqta_dhimma_protected_opinion } }
+			}
+			add_opinion = { target = liege modifier = iqta_dhimma_protected_opinion }
+		}
+	}
+	else_if = {
+		limit = {
+			exists = liege
+			has_opinion_modifier = { target = liege modifier = iqta_dhimma_protected_opinion }
+		}
+		remove_opinion = { target = liege modifier = iqta_dhimma_protected_opinion }
+	}
+	if = {
+		limit = {
+			is_ruler = yes
+			exists = liege
+			iqta_dhimma_rights_government_trigger = yes
+		}
+		if = {
+			limit = {
+				iqta_dhimma_obligated_vassal_trigger = yes
+				is_tributary = no
+			}
+			vassal_contract_set_obligation_level = { type = iqta_dhimmi_rights level = 1 }
+			set_variable = iqta_dhimmi_rights_set # lifted only where it was set (other contracts have no such term)
+			# Vanilla Jizya Status gives way to the law
+			if = {
+				limit = {
+					OR = {
+						has_government = feudal_government
+						has_government = japan_feudal_government
+					}
+				}
+				vassal_contract_set_obligation_level = { type = jizya_special_rights level = 0 }
+			}
+		}
+		else_if = {
+			limit = { has_variable = iqta_dhimmi_rights_set }
+			vassal_contract_set_obligation_level = { type = iqta_dhimmi_rights level = 0 }
+			remove_variable = iqta_dhimmi_rights_set
+		}
+	}
+	# A new government (or independence) brings a new contract without the term
+	else_if = {
+		limit = { has_variable = iqta_dhimmi_rights_set }
+		remove_variable = iqta_dhimmi_rights_set
+	}
+}
+
+# Top liege scope: refreshes Protected Dhimma for every vassal of the realm
+iqta_dhimma_realm_refresh_effect = {
+	every_vassal_or_below = {
+		iqta_dhimma_rights_refresh_effect = yes
+	}
+}

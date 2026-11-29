@@ -1,0 +1,14 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: music/music_player_categories/iqta_music_categories.txt
+# IQTA MOD: the Diwan war themes in the music player (music/in_game/iqta_music.txt)
+category = {
+	id = "iqta_diwan_soundtrack"
+	name = "iqta_diwan_soundtrack_list"
+	tracks = {
+		"iqta_war_cue_turkic"
+		"iqta_war_cue_iranian"
+		"iqta_war_cue_arabic"
+		"iqta_war_cue_berber"
+		"iqta_war_cue_indo_aryan"
+		"iqta_war_cue_nomadic_clan"
+	}
+}

@@ -1,0 +1,793 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/laws/iqta_diwan_laws.txt
+# IQTA MOD: Diwan Authority - a copy of Administrative Authority (imperial_bureaucracy_0-3, 00_realm_laws.txt),
+# except for vassal wars, which follow Japan's Ritsuryo bureaucracy:
+#   level 1 does not yet ban wars between vassals; level 2 bans only wars between vassals; level 3 bans all vassal wars.
+@imperial_bureaucracy_cooldown_years_1 = 10
+@imperial_bureaucracy_cooldown_years_2 = 20
+@imperial_bureaucracy_cooldown_years_3 = 30
+
+diwan_authority_0 = {
+	law_group_type = diwan_authority
+	index = 0
+
+	# IQTA MOD: this level's modifiers are the hidden laws iqta_diwan_rulers_N / iqta_diwan_military_N
+	# (common/laws/iqta_diwan_hidden_laws.txt); tooltip copies: iqta_diwan_authority_rulers_0_modifier (every Diwan ruler at this level) and
+	# iqta_diwan_authority_military_0_modifier (the top liege alone), common/modifiers/iqta_modifiers.txt
+	flag = uses_imperial_bureaucracy
+	flag = uses_diwan_authority
+	flag = can_have_tributaries
+	flag = titles_cannot_leave_realm_on_succession # Hardcoded flag
+	flag = authority_level_0
+	flag = has_requirement_for_authority_level
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = diwan_authority_0 }
+		}
+	}
+
+	can_pass = {
+		# IQTA MOD: Diwan Authority follows the Diwan's size and cannot be changed by hand
+		custom_tooltip = {
+			text = iqta_diwan_authority_auto_tt
+			always = no
+		}
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = diwan_authority_0 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+	}
+
+	on_pass = {
+		# IQTA MOD: the level before the change, for the message on_after_pass sends
+		set_variable = { name = iqta_da_prev_level value = iqta_diwan_authority_current_level }
+		# Remove modifiers.
+		remove_law_related_modifiers_effect = yes
+	}
+
+	# IQTA MOD: any change by law (the Vizier, a lost Liberty war, another mod) gets the usual risen/fallen message
+	on_after_pass = {
+		iqta_diwan_authority_law_passed_effect = yes
+	}
+}
+
+diwan_authority_1 = {
+	law_group_type = diwan_authority
+	index = 1
+
+	# IQTA MOD: this level's modifiers are the hidden laws iqta_diwan_rulers_N / iqta_diwan_military_N
+	# (common/laws/iqta_diwan_hidden_laws.txt); tooltip copies: iqta_diwan_authority_rulers_1_modifier (every Diwan ruler at this level) and
+	# iqta_diwan_authority_military_1_modifier (the top liege alone), common/modifiers/iqta_modifiers.txt
+	flag = can_have_tributaries
+	flag = title_revocation_allowed
+	flag = vassal_retraction_allowed
+	flag = can_change_partition_succession_laws
+	flag = diarchs_want_to_subsidise_without_this_flag
+	# IQTA MOD: as Japan, vassals may still fight each other at this level
+	flag = authority_level_1
+	# IQTA MOD: Designate Heir from Authority 1 (level 2) up; top liege only (interaction override)
+	flag = can_designate_heirs
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = diwan_authority_1 }
+		}
+	}
+
+	can_pass = {
+		# IQTA MOD: Diwan Authority follows the Diwan's size and cannot be changed by hand
+		custom_tooltip = {
+			text = iqta_diwan_authority_auto_tt
+			always = no
+		}
+		trigger_if = {
+			limit = {
+				has_realm_law = diwan_authority_0
+				should_synchronize_liege_law = no
+			}
+			custom_description = {
+				subject = root
+				text = "has_imperial_bureaucracy_cooldown"
+				NAND = {
+					has_variable = imperial_bureaucracy_cooldown
+					NOT = {
+						culture = { has_innovation = innovation_all_things }
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = diwan_authority_1 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+		can_pass_law_ca1_trigger = yes
+	}
+
+	pass_cost = {
+		prestige = {
+			if = {
+				limit = {
+					has_realm_law = diwan_authority_0
+				}
+				add = increase_crown_authority_prestige_cost
+			}
+		}
+	}
+
+	on_pass = {
+		# IQTA MOD: the level before the change, for the message on_after_pass sends
+		set_variable = { name = iqta_da_prev_level value = iqta_diwan_authority_current_level }
+		# Increment cooldown breaker tally, if appropriate.
+		if = {
+			limit = {
+				has_realm_law = diwan_authority_0
+			}
+			calculate_authority_cooldown_break_effect = yes
+		}
+		# Set regular cooldown.
+		set_variable = {
+			name = imperial_bureaucracy_cooldown
+			years = @imperial_bureaucracy_cooldown_years_1
+		}
+		# Remove modifiers.
+		remove_law_related_modifiers_effect = yes
+	}
+
+	# IQTA MOD: any change by law (the Vizier, a lost Liberty war, another mod) gets the usual risen/fallen message
+	on_after_pass = {
+		iqta_diwan_authority_law_passed_effect = yes
+	}
+
+	ai_will_do = {
+		if = {
+			limit = { has_realm_law = diwan_authority_0 }
+			value = 1
+		}
+	}
+}
+
+diwan_authority_2 = {
+	law_group_type = diwan_authority
+	index = 2
+
+	# IQTA MOD: this level's modifiers are the hidden laws iqta_diwan_rulers_N / iqta_diwan_military_N
+	# (common/laws/iqta_diwan_hidden_laws.txt); tooltip copies: iqta_diwan_authority_rulers_2_modifier (every Diwan ruler at this level) and
+	# iqta_diwan_authority_military_2_modifier (the top liege alone), common/modifiers/iqta_modifiers.txt
+	flag = vassal_refusal_is_treason
+	flag = can_change_succession_laws
+	flag = vassal_internal_wars_banned # IQTA MOD: as Japan, only wars between vassals are banned at this level
+	flag = admin_title_troop_cost_reduction
+	flag = admin_change_vassal_gov_cheaper # as vanilla level 2 (Japan included): Demand Administrative costs half
+	flag = authority_level_2
+	# IQTA MOD: Designate Heir (from level 2 up); top liege only
+	flag = can_designate_heirs
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = diwan_authority_2 }
+		}
+	}
+
+	can_pass = {
+		# IQTA MOD: Diwan Authority follows the Diwan's size and cannot be changed by hand
+		custom_tooltip = {
+			text = iqta_diwan_authority_auto_tt
+			always = no
+		}
+		trigger_if = {
+			limit = {
+				NOT = { has_realm_law = diwan_authority_3 }
+				should_synchronize_liege_law = no
+			}
+			has_realm_law = diwan_authority_1
+			custom_description = {
+				subject = root
+				text = "has_imperial_bureaucracy_cooldown"
+				NAND = {
+					has_variable = imperial_bureaucracy_cooldown
+					NOT = {
+						culture = { has_innovation = innovation_all_things }
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = diwan_authority_2 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+		can_pass_law_ca2_trigger = yes
+	}
+
+	pass_cost = {
+		prestige = {
+			if = {
+				limit = {
+					has_realm_law = diwan_authority_1
+				}
+				add = increase_crown_authority_prestige_cost
+			}
+		}
+	}
+
+	on_pass = {
+		# IQTA MOD: the level before the change, for the message on_after_pass sends
+		set_variable = { name = iqta_da_prev_level value = iqta_diwan_authority_current_level }
+		# Increment cooldown breaker tally, if appropriate.
+		if = {
+			limit = {
+				has_realm_law = diwan_authority_1
+			}
+			calculate_authority_cooldown_break_effect = yes
+		}
+		# Set regular cooldown.
+		set_variable = {
+			name = imperial_bureaucracy_cooldown
+			years = @imperial_bureaucracy_cooldown_years_2
+		}
+		# Remove modifiers.
+		remove_law_related_modifiers_effect = yes
+	}
+
+	# IQTA MOD: any change by law (the Vizier, a lost Liberty war, another mod) gets the usual risen/fallen message
+	on_after_pass = {
+		iqta_diwan_authority_law_passed_effect = yes
+	}
+
+	ai_will_do = {
+		if = {
+			limit = { has_realm_law = diwan_authority_1 }
+			value = 1
+		}
+	}
+}
+
+diwan_authority_3 = {
+	law_group_type = diwan_authority
+	index = 3
+
+	# IQTA MOD: this level's modifiers are the hidden laws iqta_diwan_rulers_N / iqta_diwan_military_N
+	# (common/laws/iqta_diwan_hidden_laws.txt); tooltip copies: iqta_diwan_authority_rulers_3_modifier (every Diwan ruler at this level) and
+	# iqta_diwan_authority_military_3_modifier (the top liege alone), common/modifiers/iqta_modifiers.txt
+	flag = vassal_all_wars_banned_permanent
+	flag = can_designate_heirs # IQTA MOD: as vanilla Crown Authority 3 (the Caliph's walī al-ʿahd); the top liege only (designate_heir_interaction override)
+	flag = max_authority_level
+	flag = admin_title_troop_cost_reduction_high
+	flag = authority_level_3
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = diwan_authority_3 }
+		}
+	}
+
+	can_pass = {
+		# IQTA MOD: Diwan Authority follows the Diwan's size and cannot be changed by hand
+		custom_tooltip = {
+			text = iqta_diwan_authority_auto_tt
+			always = no
+		}
+		trigger_if = {
+			limit = { should_synchronize_liege_law = no }
+			has_realm_law = diwan_authority_2
+			custom_description = {
+				subject = root
+				text = "has_imperial_bureaucracy_cooldown"
+				NAND = {
+					has_variable = imperial_bureaucracy_cooldown
+					NOT = {
+						culture = { has_innovation = innovation_all_things }
+					}
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = diwan_authority_3 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+		can_pass_law_ca3_trigger = yes
+	}
+
+	pass_cost = {
+		prestige = {
+			if = {
+				limit = {
+					has_realm_law = diwan_authority_2
+				}
+				add = increase_crown_authority_prestige_cost
+			}
+		}
+	}
+
+	on_pass = {
+		# IQTA MOD: the level before the change, for the message on_after_pass sends
+		set_variable = { name = iqta_da_prev_level value = iqta_diwan_authority_current_level }
+		# Increment cooldown breaker tally, if appropriate.
+		calculate_authority_cooldown_break_effect = yes
+		# Set regular cooldown.
+		set_variable = {
+			name = imperial_bureaucracy_cooldown
+			years = @imperial_bureaucracy_cooldown_years_3
+		}
+		# Remove modifiers.
+		remove_law_related_modifiers_effect = yes
+	}
+
+	# IQTA MOD: any change by law (the Vizier, a lost Liberty war, another mod) gets the usual risen/fallen message
+	on_after_pass = {
+		iqta_diwan_authority_law_passed_effect = yes
+	}
+}
+
+
+# IQTA MOD: the Byzantine provincial laws (02_admininistrative_laws.txt), renamed for Diwan Authority.
+@admin_law_cooldown_value = 5
+
+iqta_province_war_law_0 = {
+	law_group_type = iqta_province_war_law
+	index = 0
+
+	modifier = {
+	}
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = iqta_province_war_law_0 }
+		}
+	}
+
+	can_pass = {
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = iqta_province_war_law_0 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = @admin_law_cooldown_value
+		}
+	}
+}
+
+iqta_province_war_law_1 = {
+	law_group_type = iqta_province_war_law
+	index = 1
+
+	modifier = {
+	}
+	flag = admin_vassal_wars_restricted
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = no
+			}
+			custom_tooltip = {
+				text = have_bureaucracy_1_or_higher
+				has_realm_law_flag = authority_level_1
+			}
+		}
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = iqta_province_war_law_1 }
+		}
+	}
+
+	can_pass = {
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = no
+			}
+			custom_tooltip = {
+				text = admin_law_cooldown_desc
+				NOT = { has_variable = admin_law_cooldown }
+			}
+		}
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = iqta_province_war_law_1 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			add = admin_law_prestige_cost
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = @admin_law_cooldown_value
+		}
+	}
+
+	ai_will_do = {
+		if = {
+			limit = {
+				ai_has_warlike_personality = yes
+			}
+			value = 1
+		}
+		if = {
+			limit = {
+				has_realm_law = iqta_province_war_law_0
+				ai_has_economical_boom_personality = yes
+			}
+			value = 1
+		}
+	}
+}
+
+iqta_province_war_law_2 = {
+	law_group_type = iqta_province_war_law
+	index = 2
+
+	modifier = {
+	}
+	flag = admin_vassal_wars_permission_only
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = no
+			}
+			custom_tooltip = {
+				text = have_bureaucracy_2_or_higher
+				has_realm_law_flag = authority_level_2
+			}
+		}
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = iqta_province_war_law_2 }
+		}
+	}
+
+	can_pass = {
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = no
+			}
+			custom_tooltip = {
+				text = admin_law_cooldown_desc
+				NOT = { has_variable = admin_law_cooldown }
+			}
+		}
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = iqta_province_war_law_2 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			add = admin_law_prestige_cost
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = @admin_law_cooldown_value
+		}
+	}
+
+	ai_will_do = {
+		if = {
+			limit = {
+				has_realm_law = iqta_province_war_law_1
+				ai_has_builder_or_pious_builder_personality = yes
+			}
+			value = 1
+		}
+	}
+}
+
+iqta_province_war_law_3 = {
+	law_group_type = iqta_province_war_law
+	index = 3
+
+	modifier = {
+	}
+	flag = admin_vassal_wars_banned
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = no
+			}
+			custom_tooltip = {
+				text = have_bureaucracy_3
+				has_realm_law_flag = authority_level_3
+			}
+		}
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = iqta_province_war_law_3 }
+		}
+	}
+
+	can_pass = {
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = no
+			}
+			custom_tooltip = {
+				text = admin_law_cooldown_desc
+				NOT = { has_variable = admin_law_cooldown }
+			}
+		}
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = iqta_province_war_law_3 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			add = admin_law_prestige_cost
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = @admin_law_cooldown_value
+		}
+	}
+
+	ai_will_do = {
+		if = {
+			limit = {
+				has_realm_law = iqta_province_war_law_2
+				ai_has_pious_builder_personality = yes
+			}
+			value = 1
+		}
+	}
+}
+
+
+iqta_province_border_law_0 = {
+	law_group_type = iqta_province_border_law
+	index = 0
+
+	modifier = {
+	}
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = iqta_province_border_law_0 }
+		}
+	}
+
+	can_pass = {
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = iqta_province_border_law_0 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = @admin_law_cooldown_value
+		}
+	}
+
+	ai_will_do = {
+		value = 1
+	}
+}
+
+iqta_province_border_law_1 = {
+	law_group_type = iqta_province_border_law
+	index = 1
+
+	modifier = {
+		administrative_government_vassal_opinion = -5
+	}
+	flag = admin_vassal_border_restricted
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = iqta_province_border_law_1 }
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = have_bureaucracy_2_or_higher
+				has_realm_law_flag = authority_level_2
+			}
+		}
+	}
+
+	can_pass = {
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = no
+			}
+			custom_tooltip = {
+				text = admin_law_cooldown_desc
+				NOT = { has_variable = admin_law_cooldown }
+			}
+		}
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = iqta_province_border_law_1 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			add = admin_law_prestige_cost
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = @admin_law_cooldown_value
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+		if = {
+			limit = {
+				OR = {
+					ai_has_cautious_personality = yes
+					ai_has_economical_boom_personality = yes
+				}
+			}
+			add = 2
+		}
+	}
+}
+
+iqta_province_border_law_2 = {
+	law_group_type = iqta_province_border_law
+	index = 2
+
+	modifier = {
+		administrative_government_vassal_opinion = -10
+	}
+	flag = admin_vassal_border_limit
+
+	can_keep = {
+		realm_law_use_diwan_authority = yes
+		trigger_if = {
+			limit = { should_synchronize_liege_law = yes }
+			liege = { has_realm_law = iqta_province_border_law_2 }
+		}
+		trigger_else = {
+			custom_tooltip = {
+				text = have_bureaucracy_3
+				has_realm_law_flag = authority_level_3
+			}
+		}
+	}
+
+	can_pass = {
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = no
+			}
+			custom_tooltip = {
+				text = admin_law_cooldown_desc
+				NOT = { has_variable = admin_law_cooldown }
+			}
+		}
+		trigger_if = {
+			limit = {
+				should_synchronize_liege_law = yes
+				liege = { has_realm_law = iqta_province_border_law_2 }
+			}
+			custom_tooltip = {
+				text = imperial_bureaucracy_pending_law_change
+				always = no
+			}
+		}
+	}
+
+	pass_cost = {
+		prestige = {
+			add = admin_law_prestige_cost
+		}
+	}
+
+	on_pass = {
+		## Set cooldown
+		set_variable = {
+			name = admin_law_cooldown
+			years = @admin_law_cooldown_value
+		}
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+}

@@ -1,0 +1,181 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_effects/iqta_concubine_effects.txt
+# IQTA MOD: a Muslim father's children by his concubines are his equal heirs (common/on_action/iqta_on_actions.txt)
+iqta_remove_concubine_child_trait_effect = {
+	if = {
+		limit = { has_trait = child_of_concubine_male }
+		remove_trait = child_of_concubine_male
+	}
+	if = {
+		limit = { has_trait = child_of_concubine_female }
+		remove_trait = child_of_concubine_female
+	}
+}
+
+# The offset for a Muslim who may keep no concubines (common/modifiers/iqta_harem_modifiers.txt), kept to the shortfall
+iqta_concubines_not_expected_refresh_effect = {
+	iqta_splendid_harem_refresh_effect = yes # IQTA MOD: and those beyond it
+	if = {
+		limit = { has_character_modifier = iqta_no_concubines_expected_1_modifier }
+		remove_character_modifier = iqta_no_concubines_expected_1_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_no_concubines_expected_2_modifier }
+		remove_character_modifier = iqta_no_concubines_expected_2_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_no_concubines_expected_3_modifier }
+		remove_character_modifier = iqta_no_concubines_expected_3_modifier
+	}
+	if = {
+		limit = { iqta_concubines_not_expected_value = 1 }
+		add_character_modifier = iqta_no_concubines_expected_1_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_not_expected_value = 2 }
+		add_character_modifier = iqta_no_concubines_expected_2_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_not_expected_value >= 3 }
+		add_character_modifier = iqta_no_concubines_expected_3_modifier
+	}
+}
+
+# The concubines beyond expectation (iqta_splendid_harem_N_modifier)
+iqta_splendid_harem_refresh_effect = {
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_1_modifier }
+		remove_character_modifier = iqta_splendid_harem_1_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_2_modifier }
+		remove_character_modifier = iqta_splendid_harem_2_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_3_modifier }
+		remove_character_modifier = iqta_splendid_harem_3_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_4_modifier }
+		remove_character_modifier = iqta_splendid_harem_4_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_5_modifier }
+		remove_character_modifier = iqta_splendid_harem_5_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_6_modifier }
+		remove_character_modifier = iqta_splendid_harem_6_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_7_modifier }
+		remove_character_modifier = iqta_splendid_harem_7_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_8_modifier }
+		remove_character_modifier = iqta_splendid_harem_8_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_9_modifier }
+		remove_character_modifier = iqta_splendid_harem_9_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_10_modifier }
+		remove_character_modifier = iqta_splendid_harem_10_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_11_modifier }
+		remove_character_modifier = iqta_splendid_harem_11_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_12_modifier }
+		remove_character_modifier = iqta_splendid_harem_12_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_13_modifier }
+		remove_character_modifier = iqta_splendid_harem_13_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_14_modifier }
+		remove_character_modifier = iqta_splendid_harem_14_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_15_modifier }
+		remove_character_modifier = iqta_splendid_harem_15_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_16_modifier }
+		remove_character_modifier = iqta_splendid_harem_16_modifier
+	}
+	if = {
+		limit = { has_character_modifier = iqta_splendid_harem_17_modifier }
+		remove_character_modifier = iqta_splendid_harem_17_modifier
+	}
+	if = {
+		limit = { iqta_concubines_beyond_expected_value = 1 }
+		add_character_modifier = iqta_splendid_harem_1_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 2 }
+		add_character_modifier = iqta_splendid_harem_2_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 3 }
+		add_character_modifier = iqta_splendid_harem_3_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 4 }
+		add_character_modifier = iqta_splendid_harem_4_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 5 }
+		add_character_modifier = iqta_splendid_harem_5_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 6 }
+		add_character_modifier = iqta_splendid_harem_6_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 7 }
+		add_character_modifier = iqta_splendid_harem_7_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 8 }
+		add_character_modifier = iqta_splendid_harem_8_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 9 }
+		add_character_modifier = iqta_splendid_harem_9_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 10 }
+		add_character_modifier = iqta_splendid_harem_10_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 11 }
+		add_character_modifier = iqta_splendid_harem_11_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 12 }
+		add_character_modifier = iqta_splendid_harem_12_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 13 }
+		add_character_modifier = iqta_splendid_harem_13_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 14 }
+		add_character_modifier = iqta_splendid_harem_14_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 15 }
+		add_character_modifier = iqta_splendid_harem_15_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value = 16 }
+		add_character_modifier = iqta_splendid_harem_16_modifier
+	}
+	else_if = {
+		limit = { iqta_concubines_beyond_expected_value >= 17 }
+		add_character_modifier = iqta_splendid_harem_17_modifier
+	}
+}

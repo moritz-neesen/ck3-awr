@@ -1,0 +1,118 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: events/iqta_inheritance_events.txt
+# IQTA MOD: a divided ruling house loosens the Diwan. When a Diwan ruler dies, his heirs who inherit part of his lands
+# as vassals of the new ruler, by the ruling house's unity:
+#   Antagonistic - they become Clan houses
+#   Competitive  - each chooses (iqta_inheritance.0002; the AI by the Establish Hereditary Rule personality weights);
+#                  choosing Clan is a crime against the new ruler, as seizing hereditary rule
+# Fired a day after on_title_gain_inheritance (common/on_action); scope:previous_holder = the late ruler.
+# Shown on the house unity stages as parameters unity_iqta_heirs_turn_clan / unity_iqta_heirs_may_turn_clan.
+namespace = iqta_inheritance
+
+iqta_inheritance.0001 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		is_landed = yes
+		has_government = iqta_government
+		is_independent_ruler = no
+		NOT = { has_variable = iqta_inheritance_rolled }
+		# the land came from the late ruler of this realm (not from a governor or a Clan vassal)
+		exists = scope:previous_holder
+		top_liege = { primary_title = { previous_holder ?= scope:previous_holder } }
+		top_liege = {
+			has_government = iqta_government
+			house ?= {
+				OR = {
+					has_house_unity_stage = competitive
+					has_house_unity_stage = antagonistic
+				}
+			}
+		}
+	}
+
+	immediate = {
+		# once per inheritance, however many titles it brings
+		set_variable = { name = iqta_inheritance_rolled days = 30 }
+		if = {
+			limit = { top_liege.house ?= { has_house_unity_stage = antagonistic } }
+			iqta_heir_turns_clan_effect = yes
+		}
+		else = {
+			trigger_event = iqta_inheritance.0002
+		}
+	}
+}
+
+# Competitive: the heir chooses
+iqta_inheritance.0002 = {
+	type = character_event
+	title = iqta_inheritance.0002.t
+	desc = iqta_inheritance.0002.desc
+	theme = realm
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = root.top_liege
+		animation = personality_rational
+	}
+
+	trigger = {
+		has_government = iqta_government
+		is_independent_ruler = no
+	}
+
+	option = { # my house's own
+		name = iqta_inheritance.0002.a
+		custom_tooltip = iqta_inheritance.0002.a.tt
+		# IQTA MOD: choosing it is a crime against the new ruler (Antagonistic, where it is forced, is not)
+		liege = { save_scope_as = iqta_granter }
+		custom_tooltip = iqta_hereditary_crime_liege_tt
+		liege = {
+			add_opinion = {
+				target = root
+				modifier = iqta_hereditary_crime_opinion
+			}
+		}
+		if = {
+			limit = { NOT = { top_liege = liege } }
+			top_liege = { save_scope_as = iqta_top_ruler }
+			custom_tooltip = iqta_hereditary_crime_top_tt
+			top_liege = {
+				add_opinion = {
+					target = root
+					modifier = iqta_hereditary_crime_opinion
+				}
+			}
+		}
+		hidden_effect = { iqta_heir_turns_clan_effect = yes }
+		ai_chance = {
+			base = 0
+			iqta_hereditary_ai_modifier = yes
+			min = 0
+		}
+	}
+
+	option = { # serve the Diwan
+		name = iqta_inheritance.0002.b
+		ai_chance = {
+			base = 50
+		}
+	}
+}
+
+# A player governor whose liege became a Clan house (hereditary rule, or an heir taking his share as his house's own):
+# he became Clan with him (iqta_become_clan_house_effect / iqta_heir_turns_clan_effect). scope:iqta_new_clan_liege
+iqta_inheritance.0003 = {
+	type = letter_event
+	sender = scope:iqta_new_clan_liege
+	opening = { desc = iqta_inheritance.0003.opening }
+	desc = iqta_inheritance.0003.desc
+
+	option = {
+		name = iqta_inheritance.0003.a
+		custom_tooltip = iqta_inheritance.0003.a.tt
+	}
+}

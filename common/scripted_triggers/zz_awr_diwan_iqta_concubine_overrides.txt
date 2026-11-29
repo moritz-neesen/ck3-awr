@@ -1,0 +1,57 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/zzz_iqta_concubine_overrides.txt
+# IQTA MOD: vanilla (00_marriage_triggers.txt), with the Diwan rank cap on concubines
+make_concubine_is_shown_trigger = {
+	scope:puppet_or_actor = {
+		iqta_allowed_concubines_trigger = yes # IQTA MOD: the Diwan rank cap
+		is_adult = yes
+	}
+	scope:recipient = {
+		OR = {
+			is_courtier_of = scope:puppet_or_actor
+			is_imprisoned_by = scope:puppet_or_actor
+		}
+		can_become_concubine_of_character_valid_trigger = { CHARACTER = scope:puppet_or_actor }
+	}
+}
+
+make_concubine_is_valid_trigger = {
+	custom_description = {
+		text = take_concubine_allowed_more
+		object = scope:recipient
+		scope:puppet_or_actor = {
+			iqta_allowed_more_concubines_trigger = yes # IQTA MOD: the Diwan rank cap
+		}
+	}
+	scope:recipient = {
+		custom_tooltip = { # IQTA MOD: a Muslim's concubine is bought or a non-Muslim captive (iqta_lawful_concubine_trigger)
+			text = iqta_concubine_free_woman_tt
+			iqta_lawful_concubine_trigger = { CHARACTER = scope:puppet_or_actor }
+		}
+		custom_tooltip = {
+			text = take_concubine_ex_spouse
+			NOT = {
+				has_opinion_modifier = {
+					modifier = divorced_me_opinion
+					target = scope:puppet_or_actor
+				}
+			}
+		}
+		OR = {
+			AND = {
+				is_imprisoned_by = scope:puppet_or_actor
+				is_married = yes
+			}
+			is_married = no
+		}
+		is_hostage = no
+	}
+}
+
+can_have_concubines_trigger = {
+	$CHAR$ ?= {
+		custom_tooltip = {
+			text = can_have_concubines_name_tt
+			iqta_allowed_more_concubines_trigger = yes # IQTA MOD: the Diwan rank cap
+		}
+	}
+}

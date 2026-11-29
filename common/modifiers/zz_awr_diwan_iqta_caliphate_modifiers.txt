@@ -1,0 +1,56 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/modifiers/iqta_caliphate_modifiers.txt
+# IQTA MOD: The Caliphate
+
+# The Caliph's investiture: his diploma, robes of honour and an honorific name (Seek Investiture; always held by the
+# ruler who holds a Protected Caliph). The same whatever the Caliph's standing.
+iqta_caliphal_investiture_modifier = {
+	icon = learning_positive
+	legitimacy_gain_mult = 0.15
+	monthly_legitimacy_add = 0.2
+	same_faith_opinion = 8
+}
+# IQTA MOD: no longer granted (one investiture since 1.21); kept for older saves
+iqta_caliphal_investiture_supreme_modifier = {
+	icon = learning_positive
+	legitimacy_gain_mult = 0.25
+	monthly_legitimacy_add = 0.3
+	same_faith_opinion = 12
+}
+# IQTA MOD: no longer granted (one investiture since 1.21); kept for older saves
+iqta_caliphal_investiture_weak_modifier = {
+	icon = learning_positive
+	legitimacy_gain_mult = 0.05
+	monthly_legitimacy_add = 0.1
+	same_faith_opinion = 4
+}
+
+
+# An independent ruler of the Caliph's faith without his investiture, while the Caliph is strong
+# (iqta_caliphate_unrecognised_refresh_effect)
+iqta_unrecognised_by_caliph_ascending_modifier = {
+	icon = learning_negative
+	monthly_legitimacy_add = -0.1
+	same_faith_opinion = -5
+}
+
+iqta_unrecognised_by_caliph_supreme_modifier = {
+	icon = learning_negative
+	monthly_legitimacy_add = -0.2
+	same_faith_opinion = -10
+}
+
+# IQTA MOD: no longer given (robes of honour now recognise a ruler for life instead); kept for older saves
+iqta_khilah_modifier = {
+	icon = prestige_positive
+	monthly_prestige = 0.5
+	same_faith_opinion = 5
+}
+
+# IQTA MOD: the Caliph's black banners (alwiyah): a sword of the Caliphate (the Caliph's defenders when the war is won, the
+# answer to a proclamation of victory)
+iqta_alwiyah_modifier = {
+	icon = martial_positive
+	monthly_prestige = 1
+	same_faith_opinion = 5
+	levy_reinforcement_rate = 0.1
+}

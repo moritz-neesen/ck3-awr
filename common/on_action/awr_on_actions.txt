@@ -2,6 +2,16 @@
 # Vanilla-On-Actions werden nur über "on_actions = { ... }" ergänzt (Listen werden zusammengeführt).
 # Einen eigenen "effect"-Block in einer Vanilla-On-Action würde den Vanilla-Effekt ersetzen.
 
+# Diwan (Plan B): Adelsfamilien, Statthalter-Merkmal, Startkasse und Diwan-Markierung für die Diwan-Reiche
+# aus history/titles/awr_diwan_titles.txt. Vor on_game_start_after_lobby, damit die Diwan-Startaktionen sie sehen.
+on_game_start = {
+	on_actions = { awr_diwan_game_start }
+}
+
+awr_diwan_game_start = {
+	effect = { awr_diwan_setup_effect = yes }
+}
+
 on_game_start_after_lobby = {
 	on_actions = {
 		awr_on_game_start_after_lobby

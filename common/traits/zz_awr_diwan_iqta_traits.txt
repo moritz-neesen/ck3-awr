@@ -1,0 +1,136 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/traits/iqta_traits.txt
+### IQTA MOD: Mamluk - the Mamluk Warriors of Favor Purchased Outsiders (common/decisions/iqta_outsiders_decisions.txt)
+# Taken from three vanilla traits for foreign soldiers in a master's service:
+#   Varangian           - martial and prowess, and a bond with fellow Mamluks (same_opinion)
+#   Adventurer          - a soldier's household (cheaper men-at-arms), and no dislike for, or from, other cultures
+#   Nomadic Philosophy  - cheaper and easier hybrid cultures, as the Mamluk sultanates mixed Turkic, Circassian and Arab
+# A landed Mamluk can recruit Mamluk Elite (common/men_at_arms_types/iqta_mamluk_maa.txt).
+iqta_mamluk = {
+	category = fame
+	martial = 2
+	prowess = 2
+
+	same_opinion = 10
+	monthly_influence = 0.25
+	men_at_arms_maintenance = -0.1 # a soldier's household; more by rank (track)
+	ignore_negative_culture_opinion = yes
+	ignore_negative_opinion_of_culture = yes
+
+	flag = iqta_mamluk_elite_maa # shown as a benefit (TRAIT_FLAG_DESC_*, as vanilla Way of the Nomad's men-at-arms line)
+	flag = join_factions_more # as vanilla Disloyal: more likely to join factions against his liege
+	flag = nomadic_philosophy_cheaper_to_hybridize
+	flag = nomadic_philosophy_easier_to_hybridize
+
+	shown_in_ruler_designer = no
+
+	# IQTA MOD: three ranks earned by service, as the vanilla lifestyle traits (Blademaster): one XP track, the name and
+	# the game's level stars follow it. XP comes yearly from office and war (iqta_mamluk_service_xp_effect).
+	# Each entry reached adds to the base modifiers above and to the entries below it.
+	track = {
+		40 = { # Seasoned Mamluk: men-at-arms upkeep -25% in all
+			men_at_arms_maintenance = -0.15
+			monthly_prestige_gain_mult = 0.1
+			martial = 1
+			prowess = 1
+		}
+		100 = { # Mamluk Amir: on top of the Seasoned Mamluk's; men-at-arms upkeep -50% in all
+			men_at_arms_maintenance = -0.25
+			martial = 1
+			prowess = 1
+			monthly_dynasty_prestige_mult = 0.05
+		}
+	}
+
+	name = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = iqta_mamluk
+						value >= 100
+					}
+				}
+				desc = trait_iqta_mamluk_3
+			}
+			triggered_desc = {
+				trigger = {
+					exists = this
+					has_trait_xp = {
+						trait = iqta_mamluk
+						value >= 40
+					}
+				}
+				desc = trait_iqta_mamluk_2
+			}
+			desc = trait_iqta_mamluk_1
+		}
+	}
+
+	# The rank stars are drawn by the game on top of the icon, from the track level (as vanilla Blademaster);
+	# iqta_mamluk_1-3.dds (icon + stars) follow the vanilla blademaster_1-3 naming for the level views.
+	icon = iqta_mamluk.dds
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_iqta_mamluk_desc
+			}
+			triggered_desc = {
+				trigger = {
+					has_trait_xp = {
+						trait = iqta_mamluk
+						value >= 100
+					}
+				}
+				desc = trait_iqta_mamluk_3_character_desc
+			}
+			triggered_desc = {
+				trigger = {
+					has_trait_xp = {
+						trait = iqta_mamluk
+						value >= 40
+					}
+				}
+				desc = trait_iqta_mamluk_2_character_desc
+			}
+			desc = trait_iqta_mamluk_character_desc
+		}
+	}
+
+	ai_energy = low_positive_ai_value
+	ai_boldness = low_positive_ai_value
+}
+
+### IQTA MOD: Way of the Desert - the Nomadic Clan's own version of vanilla Way of the Nomad (nomadic_philosophy), which
+# it replaces for them (iqta_desert_way_give_effect): the same tolerance and culture benefits, without the steppe
+# horse units, the Introduce Heir decision or the Great Steppe inheritance rule. Children of a parent with it inherit it.
+iqta_desert_way = {
+	category = lifestyle
+	flag = unlock_voluntary_laampdom_trait
+	flag = no_demand_conversion_actor_trait
+	flag = nomadic_philosophy_cheaper_culture_convert
+	flag = nomadic_philosophy_cheaper_to_hybridize
+	flag = nomadic_philosophy_easier_to_hybridize
+
+	shown_in_ruler_designer = no
+
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					NOT = { exists = this }
+				}
+				desc = trait_iqta_desert_way_desc
+			}
+			desc = trait_iqta_desert_way_character_desc
+		}
+	}
+
+	different_culture_opinion = 10
+	different_faith_opinion = 10
+	different_faith_popular_opinion_mult = -0.25
+
+	icon = iqta_desert_way.dds
+}

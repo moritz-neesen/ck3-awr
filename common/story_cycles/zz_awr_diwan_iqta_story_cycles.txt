@@ -1,0 +1,53 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/story_cycles/iqta_story_cycles.txt
+
+# IQTA MOD: Petition Liege granted a player governor permission for hereditary rule (10 years, vanilla variable
+# petition_liege_house_fief_allowed_flag). Ends when he becomes a Clan house or the permission lapses.
+iqta_hereditary_permission_story = {
+	visible = yes
+	icon = { reference = "gfx/interface/icons/story_cycles/story_icon_palace_politics.dds" }
+	background = { reference = "gfx/interface/illustrations/event_scenes/fp3_throneroom.dds" }
+
+	visualization = {
+		character = {
+			variable_name = "granter"
+			label = "IQTA_STORY_GRANTER"
+		}
+		basic_counter = {
+			variable_name = "years_left"
+			min = 0
+			max = 10
+			label = "IQTA_STORY_PERMISSION_YEARS_LEFT"
+			tooltip = "IQTA_STORY_PERMISSION_YEARS_LEFT_TT"
+		}
+		custom_string_key = "IQTA_STORY_HEREDITARY_PERMISSION_STRING"
+		decisions = { iqta_claim_hereditary_rule_decision }
+	}
+
+	on_setup = {
+		story_owner = { save_scope_as = iqta_story_owner }
+		set_variable = { name = granter value = scope:iqta_story_owner.var:petition_liege_house_fief_allowed_flag }
+		set_variable = { name = years_left value = 10 }
+	}
+
+	on_owner_death = {
+		end_story = yes
+	}
+
+	effect_group = { # yearly: the countdown, and the end when the permission or its granter is gone (leaving the Diwan
+		# ends it at once, iqta_hereditary_permission_story_end)
+		years = 1
+		triggered_effect = {
+			trigger = {
+				OR = {
+					NOT = { exists = var:granter }
+					story_owner = { NOT = { exists = var:petition_liege_house_fief_allowed_flag } }
+				}
+			}
+			effect = { end_story = yes }
+		}
+		triggered_effect = {
+			trigger = { var:years_left > 0 }
+			effect = { change_variable = { name = years_left add = -1 } }
+		}
+	}
+}

@@ -1,0 +1,12 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: common/scripted_triggers/iqta_harem_triggers.txt
+# IQTA MOD: as vanilla's keeper_of_the_harem_validity_trigger, for the Diwan's harem positions
+iqta_harem_validity_trigger = {
+	base_court_position_validity_trigger = { EMPLOYER = $EMPLOYER$ }
+	custom_tooltip = {
+		text = none_does_not_have_a_full_time_job
+		trigger_if = {
+			limit = { NOT = { has_court_position = $POS$ } }
+			court_position_does_not_already_have_a_job_trigger = yes
+		}
+	}
+}

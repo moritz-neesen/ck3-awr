@@ -1,0 +1,104 @@
+﻿# AWR: Datei aus "Diwan: Realms of Governors and Clans" (Workshop 3822970988, für CK3 1.21.0.3), Original: music/in_game/iqta_music.txt
+# IQTA MOD: Diwan war themes, by the ruler's heritage, and the Nomadic Clan's war theme (music files in music/, .ogg).
+# - iqta_war_cue_<heritage>: played when a Diwan player of that heritage declares a war, in place of the vanilla
+#   war-declared cue (on_declared_war_play_music, common/scripted_effects/zzz_iqta_overrides.txt), and as the next
+#   track if it could not interrupt the one playing. Mastered at -23 LUFS, as the vanilla soundtrack.
+
+iqta_war_cue_turkic = {
+	music = "file:/music/iqta_sultans_of_the_steppe.ogg"
+	name = "iqta_war_music_turkic"
+	pause_factor = 35
+	# If another track cannot be interrupted when the war is declared, the cue is refused; it then plays as the next
+	# track instead (a prioritized mood, valid for three months after the declaration). The cooldown keeps it from
+	# playing twice.
+	mood = yes
+	is_prioritized_mood = yes
+	months = 3
+	is_valid = {
+		has_character_flag = iqta_war_theme_due
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD: the Nomadic Clan has its own
+		culture = { has_cultural_pillar = heritage_turkic }
+	}
+}
+
+iqta_war_cue_iranian = {
+	music = "file:/music/iqta_legacy_of_persia.ogg"
+	name = "iqta_war_music_iranian"
+	pause_factor = 35
+	# If another track cannot be interrupted when the war is declared, the cue is refused; it then plays as the next
+	# track instead (a prioritized mood, valid for three months after the declaration). The cooldown keeps it from
+	# playing twice.
+	mood = yes
+	is_prioritized_mood = yes
+	months = 3
+	is_valid = {
+		has_character_flag = iqta_war_theme_due
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD: the Nomadic Clan has its own
+		culture = { has_cultural_pillar = heritage_iranian }
+	}
+}
+
+iqta_war_cue_arabic = {
+	music = "file:/music/iqta_by_allah_alone.ogg"
+	name = "iqta_war_music_arabic"
+	pause_factor = 35
+	# If another track cannot be interrupted when the war is declared, the cue is refused; it then plays as the next
+	# track instead (a prioritized mood, valid for three months after the declaration). The cooldown keeps it from
+	# playing twice.
+	mood = yes
+	is_prioritized_mood = yes
+	months = 3
+	is_valid = {
+		has_character_flag = iqta_war_theme_due
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD: the Nomadic Clan has its own
+		culture = { has_cultural_pillar = heritage_arabic }
+	}
+}
+
+iqta_war_cue_indo_aryan = {
+	music = "file:/music/iqta_sultan_al_hind.ogg"
+	name = "iqta_war_music_indo_aryan"
+	pause_factor = 35
+	# If another track cannot be interrupted when the war is declared, the cue is refused; it then plays as the next
+	# track instead (a prioritized mood, valid for three months after the declaration). The cooldown keeps it from
+	# playing twice.
+	mood = yes
+	is_prioritized_mood = yes
+	months = 3
+	is_valid = {
+		has_character_flag = iqta_war_theme_due
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD: the Nomadic Clan has its own
+		culture = { has_cultural_pillar = heritage_indo_aryan }
+	}
+}
+
+iqta_war_cue_berber = {
+	music = "file:/music/iqta_raiders_of_the_west.ogg"
+	name = "iqta_war_music_berber"
+	pause_factor = 35
+	# If another track cannot be interrupted when the war is declared, the cue is refused; it then plays as the next
+	# track instead (a prioritized mood, valid for three months after the declaration). The cooldown keeps it from
+	# playing twice.
+	mood = yes
+	is_prioritized_mood = yes
+	months = 3
+	is_valid = {
+		has_character_flag = iqta_war_theme_due
+		NOT = { government_has_flag = government_is_iqta_desert } # IQTA MOD: the Nomadic Clan has its own
+		culture = { has_cultural_pillar = heritage_berber }
+	}
+}
+
+iqta_war_cue_nomadic_clan = {
+	music = "file:/music/iqta_before_the_sand_settles.ogg"
+	name = "iqta_war_music_nomadic_clan"
+	pause_factor = 35
+	# As the Diwan themes: the cue, or the next track if it cannot interrupt the one playing.
+	mood = yes
+	is_prioritized_mood = yes
+	months = 3
+	is_valid = {
+		has_character_flag = iqta_war_theme_due
+		government_has_flag = government_is_iqta_desert
+	}
+}
