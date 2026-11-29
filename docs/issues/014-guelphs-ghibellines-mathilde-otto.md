@@ -1,6 +1,6 @@
 ﻿# 014 - Use the Guelph and Ghibelline situation for Mathilde and Otto
 
-- Status: in work (summary done, decisions open)
+- Status: open (decided, not built)
 - Type: design
 - Priority: 4 (1 = first)
 - Depends on: -
@@ -59,3 +59,8 @@ Files: `common/situation/situations/gdp_guelph_ghibelline_situation.txt`, `histo
 3. Otto chapter IV: add "Ghibelline Advantage" phase as an alternative goal; or give him a way into the situation
    (he is outside the region).
 4. Or keep the situation only as background, with no link to the chapters.
+
+## Decision (2026-11-29)
+Proposals 1-3 accepted: Mathilde is a Guelph member from game start; her chapter II also completes with the phase
+"Guelph Advantage" (second way, beside the Pope as puppet); Otto's chapter IV also completes with "Ghibelline Advantage",
+or he gets a way into the situation (to be designed; he is outside the region). Not built yet.

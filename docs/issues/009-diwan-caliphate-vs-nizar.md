@@ -64,3 +64,32 @@ Files: `zz_awr_diwan_iqta_caliphate_situation.txt`, `..._caliphate_effects.txt`,
 2. For the later Nizar chapters (III "Dar al-Islam", IV "one Imam" + Rome): use the situation as a goal or a reward,
    for example "Supreme" phase (Caliph of empire rank), a number of Recognised rulers, or a victory proclamation.
 3. Other Diwan mechanics (list above) as optional flavour: Mamluks for Nizar's army, robes of honour as chapter reward.
+
+## Follow-up (2026-11-29): questions of the user
+### Mamluks on the opponents' side
+Mamluks (README "FAVOR PURCHASED OUTSIDERS"): trait `iqta_mamluk` with ranks Ghulam / Seasoned / Amir (XP by office and
+battles), men-at-arms "Mamluk Elite" (heavy horse archers, only for Mamluk rulers; -10/-25/-50 % upkeep), the faction
+"Mamluk Military Coup" (led by an Amir, only titled Mamluks join; demand: buy them off, or war; victory: the Amir takes
+all landed titles of the liege), and "Mamluk Succession" (primary title renamed "Mamluk ...").
+Fit for Nasir's side: the historical Turkish troops of 1066-1072 match. Options: Nasir and his officers get the Mamluk
+trait (Amir), the Turkish Guard becomes Mamluk Elite, the revolt becomes a Mamluk coup. Risk: a won coup gives the
+Amir ALL landed titles of the Caliph (would end Nizar's story early); guard needed.
+### Would "Captive" fit the regency?
+Diwan's rule (`iqta_caliphate_captive_trigger`): the Caliph is Captive when his LIEGE (or host) has another faith. A
+regent is not a liege, so Nasir's regency never makes him Captive. Thematically it fits (as the Buyids held the
+Abbasids). Technically possible by one AWR line in that trigger (also Captive while `character:awr_nasir_al_dawla` is
+his entrenched regent). But the Captive effect helps only INDEPENDENT rulers of his faith (cheaper wars "for him"), not
+Nizar (a governor), and the captor is no ruler. So it would be flavour (phase name, icon, notices) unless we add our own
+effect for Nizar during Captive (for example cheaper revolt war or more willing vassals).
+### Other mechanics worth a look
+- Dawla dynasty legacy: level 1 "Heirs of the Caliphate" lets dynasty members take "Create Dar al-Islam" without the
+  county-control share (Nizar chapter III goal `h_dar_al_islam`!); level 4 "Lawgiver" unlocks the Diwan council for
+  independent kings (Grand Vizier seat for a Vizierate diarch); level 2 "Shura" (election from the dynasty by council and
+  vassals); level 3 "Hereditary Diploma"; level 5 "Slave Corps" (Mamluk Elite without the trait).
+- Shura succession law: fits the Nizar / al-Musta'li succession question.
+- Diwan Authority (follows the share of counties held by the ruler; lowered by a lost civil war, raised by size): could
+  mirror the Caliph's weakness under Nasir.
+- Heir petition (`iqta_heir_petition_yearly`, 15 % a year): a consort asks an independent adult Diwan ruler to name
+  her adult son heir, and `set_designated_heir` follows if he agrees. CONFLICT RISK: it can fire for al-Mustansir and
+  change the designated heir that `awr_fatimid.4` sets (al-Majid) or that Nizar's chapter needs. Decide: block it for
+  the Caliph during the AWR story, or use it as story content (for example Rasad's party).
