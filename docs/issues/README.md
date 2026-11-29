@@ -34,3 +34,18 @@ Rules:
 
 Suggested order: 001-004 (breaks) -> 005, 006 (merges) -> 007, 008 (Diwan) -> 017 (game start) -> 011 (Rome) ->
 012, 013 (gold, Aurora) -> 009, 014, 015, 016 -> 010, 018, 019.
+
+## Stories and other open work (collected 2026-11-29 from the documents and session notes)
+
+| No. | Title | Type | Prio | Depends on | Status |
+|---|---|---|---|---|---|
+| [020](020-nizar-texts-not-caliph.md) | Nizar: adapt texts for the case that he is not caliph | work | 4 | 009 | open |
+| [021](021-nizar-chapter2-test.md) | Nizar chapter II: test in game | test | 3 | 019 | open |
+| [022](022-fatimid-crisis-test.md) | Fatimid crisis: test in game and close the open points | test | 3 | 003, 004, 019 | open |
+| [023](023-aurora-chase-after-india.md) | Aurora: continue the chase after India | design | 4 | - | open |
+| [024](024-aurora-playtest-chase-india.md) | Aurora: test the chase, India, kidnap and convent in game | test | 3 | 019 | open |
+| [025](025-norbert-story.md) | Norbert: story is to be defined | design | 4 | - | open |
+| [026](026-aurora-plan-doc-sync.md) | Aurora: bring the plan documents up to date | work | 4 | - | open |
+| [027](027-chapter-system-open-tests.md) | Chapter system: two open test points | test | 4 | 019 | open |
+| [028](028-research-docs-recheck-1-21.md) | Recheck the research documents against 1.21 | work | 4 | 014 | open |
+| [029](029-repo-housekeeping.md) | Repository housekeeping: stale git files and the to-delete folder | work | 4 | - | open |
