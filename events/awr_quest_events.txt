@@ -246,10 +246,330 @@ awr_quest.8 = {
 		add_piety = major_piety_gain
 		add_stress = medium_stress_loss
 	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 9 COUNTY = c_multan SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 9 COUNTY = c_multan SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 9 COUNTY = c_multan }
+	}
+}
+
+# ===== Indien: Rundreise (Multan → Varanasi → Bodh Gaya → Nalanda → Thanjavur → Adam's Peak → Kollam → Ellora → Somnath) =====
+
+# .9 – Multan: der gestürzte Sonnentempel (Omen)
+awr_quest.9 = {
+	type = character_event
+	title = awr_quest.9.t
+	desc = awr_quest.9.desc
+	theme = travel
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+		add_prestige = medium_prestige_gain
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 10 COUNTY = c_varanasi SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 10 COUNTY = c_varanasi SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 10 COUNTY = c_varanasi }
+	}
+}
+
+# .10 – Varanasi: tausend Lampen auf dem Ganges (Omen)
+awr_quest.10 = {
+	type = character_event
+	title = awr_quest.10.t
+	desc = awr_quest.10.desc
+	theme = faith
+	override_background = { reference = bp1_courtyard_indian }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_caravan }
+		add_prestige = medium_prestige_gain
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 11 COUNTY = c_gaya SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 11 COUNTY = c_gaya SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 11 COUNTY = c_gaya }
+	}
+}
+
+# .11 – Bodh Gaya: Licht unter dem Baum (Vision)
+awr_quest.11 = {
+	type = character_event
+	title = awr_quest.11.t
+	desc = awr_quest.11.desc
+	theme = faith
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		add_piety = medium_piety_gain
+		add_stress = medium_stress_loss
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 12 COUNTY = c_magadha SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 12 COUNTY = c_magadha SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 12 COUNTY = c_magadha }
+	}
+}
+
+# .12 – Nalanda: die Gelehrten deuten (Hinweis)
+awr_quest.12 = {
+	type = character_event
+	title = awr_quest.12.t
+	desc = awr_quest.12.desc
+	theme = learning
+	override_background = { reference = bp1_indian_corridor_day }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_scholar }
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+		add_piety = minor_piety_gain
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 13 COUNTY = c_cholamandalam SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 13 COUNTY = c_cholamandalam SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 13 COUNTY = c_cholamandalam }
+	}
+}
+
+# .13 – Thanjavur: der Turm der Chola (Omen)
+awr_quest.13 = {
+	type = character_event
+	title = awr_quest.13.t
+	desc = awr_quest.13.desc
+	theme = travel
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+		add_prestige = medium_prestige_gain
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 14 COUNTY = c_sripatha SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 14 COUNTY = c_sripatha SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 14 COUNTY = c_sripatha }
+	}
+}
+
+# .14 – Adams Pik: Vision bei Sonnenaufgang
+awr_quest.14 = {
+	type = character_event
+	title = awr_quest.14.t
+	desc = awr_quest.14.desc
+	theme = faith
+	override_background = { reference = wilderness_mountains }
+	left_portrait = {
+		character = root
+		animation = prayer
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		add_piety = major_piety_gain
+		add_stress = major_stress_loss
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 15 COUNTY = c_venadu SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 15 COUNTY = c_venadu SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 15 COUNTY = c_venadu }
+	}
+}
+
+# .15 – Kollam: die Thomaschristen (Hinweis)
+awr_quest.15 = {
+	type = character_event
+	title = awr_quest.15.t
+	desc = awr_quest.15.desc
+	theme = faith
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_chaplain }
+		add_piety = medium_piety_gain
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 16 COUNTY = c_devagiri SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 16 COUNTY = c_devagiri SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 16 COUNTY = c_devagiri }
+	}
+}
+
+# .16 – Ellora: ein Tempel aus einem Berg (Omen)
+awr_quest.16 = {
+	type = character_event
+	title = awr_quest.16.t
+	desc = awr_quest.16.desc
+	theme = learning
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_scholar }
+		add_prestige = medium_prestige_gain
+	}
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 17 COUNTY = c_somnath SCENIC = no }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 17 COUNTY = c_somnath SCENIC = yes }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 17 COUNTY = c_somnath }
+	}
+}
+
+# .17 – Somnath: zerstört und wieder errichtet (Omen, Parallele zu Neapel). Ende der Indienreise
+awr_quest.17 = {
+	type = character_event
+	title = awr_quest.17.t
+	desc = awr_quest.17.desc
+	theme = travel
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_soldier }
+		add_prestige = major_prestige_gain
+	}
 	option = {
-		name = awr_quest.8.a
-		custom_tooltip = awr_quest.8.a.tt
+		name = awr_quest.17.a
+		custom_tooltip = awr_quest.17.a.tt
 		remove_variable = awr_quest_step
-		add_character_flag = awr_quest_done
+		add_character_flag = awr_quest_india_done
 	}
 }

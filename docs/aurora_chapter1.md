@@ -128,7 +128,10 @@ delays every new travel by 3 days and shows a toast. No override. Used after Sha
 - Start: first time her camp enters c_jerusalem after Chapter I (`awr_quest_step_effect` in `awr_aurora_step_effect`): `awr_quest.1` murky vision
   (bush that burns, light over water, kings of stone, road of torches, round city, fire that never dies) → 3–5 days → `.2` Reading the Light.
 - Stops, each its own trip, decoded one image at a time: `.3` Sinai (c_sinai, vision) → `.4` Alexandria (Pharos, vision) → `.5` Giza (Pyramids, omen)
-  → `.6` Hijaz (c_mecca, boundary stones, pilgrims) → `.7` Baghdad (round city, scholars) → `.8` Yazd (fire temple, last vision: the steppe). Ends with flag `awr_quest_done`.
+  → `.6` Hijaz (c_mecca, boundary stones, pilgrims) → `.7` Baghdad (round city, scholars) → `.8` Yazd (fire temple, vision of India)
+  → India round trip: `.9` Multan (fallen sun temple) → `.10` Varanasi (lamps on the Ganges) → `.11` Bodh Gaya (c_gaya, vision) → `.12` Nalanda (c_magadha)
+  → `.13` Thanjavur (c_cholamandalam) → `.14` Adam's Peak (c_sripatha, vision at dawn) → `.15` Kollam (c_venadu, Saint Thomas Christians) → `.16` Ellora (c_devagiri)
+  → `.17` Somnath (raised again, parallel to Naples). Ends with flag `awr_quest_india_done`; the route on (Silk Road, China, steppe) is still open.
 - Each departure: "Make haste" (straight), "Take the scenic route" (flag `awr_quest_scenic`; `on_travel_plan_start` → `awr_quest_add_waypoints_effect`:
   every not yet seen POI (`awr_province_is_poi_trigger`, not in `awr_poi_list`) with d(start,P)² + d(P,goal)² ≤ d(start,goal)² (Thales circle, ≤ ~40 % detour), nearest-next order,
   `add_travel_waypoint`, no limit; technique from the mods Sightseer / Grand Journeys), or "Not yet" (target stays; the stop fires when she gets there herself).
