@@ -30,3 +30,14 @@ First start used the wrong playset (no mods). Second start: AWR mounted, the Wor
   game concepts `kurultai` / `yurt_buildings` (use `GetPlayer` in the main menu); custom loc scope errors.
 - Warnings only: about 12 AWR variables "set but never used" (read in loc or not yet by script).
 - Still to check in game: the rest of the list above (Naples holder, flight, famine, first journey).
+
+## Run 2 (2026-11-29)
+- Convent decision and Sergios/`d_napoli` errors gone from `error.log`.
+- Famine works: in Cairo the tooltips show "Disaster: The Great Hardship" for popular opinion (-10) and total tax (-20 %);
+  prosperity growth shows a county line of -13.0 % (the -25 % of the famine together with other county modifiers).
+  Nizar's group is "Concerned" (no modifiers, by design).
+- Missing loc on the situation button: phase names need the key `<situation>_<phase>_situation_phase`; added
+  (commit dde8e27). Older gap, not from 1.21.
+- Remaining missing loc in `error.log`: "Jahwarid Company", "Urbini Company" (merchant company names, origin not
+  checked).
+- Still to check: Caliph's character modifiers, Naples holder after the restart, flight and first journey.
