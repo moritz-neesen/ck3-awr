@@ -2953,7 +2953,7 @@ demand_admin_interaction = {
 			# IQTA MOD: a Diwan ruler cannot draw a Head of Faith (the Caliph) into the Diwan; he keeps his court and his house's succession
 			trigger_if = {
 				limit = { scope:actor = { government_has_flag = government_is_iqta } }
-				NOT = { is_head_of_faith = yes }
+				NOT = { faith.religious_head ?= this } # AWR: Original "is_head_of_faith = yes" gilt in 1.21 nur für Titel (Fehler im error.log)
 			}
 		}
 	}

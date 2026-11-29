@@ -35,6 +35,7 @@ lines are English (issue 010).
 | `common/game_rules/zz_awr_diwan_iqta_game_rules.txt` | default of `iqta_diwan_adoption` = `iqta_diwan_adoption_decision` (original: `..._kingdoms`). Effect: no Clan realm turns Diwan on its own, at game start or later; a Clan king or emperor can still take the Diwan with "Adopt Administrative Government". The players can change the rule in the lobby. |
 | `history/titles/awr_diwan_titles.txt` (AWR) | Diwan at game start: Seljuks, Fatimids, Ghaznavids and selected governors (75 titles). Holder dates checked against 1.21: not changed. |
 | `common/on_action/awr_on_actions.txt` (AWR) | `on_game_start` -> `awr_diwan_game_start` -> `awr_diwan_setup_effect` |
+| `common/character_interactions/zz_awr_diwan_iqta_overrides.txt` (`demand_admin_interaction`) | bug fix: `is_head_of_faith = yes` is a title trigger in 1.21; replaced with `faith.religious_head ?= this` (48 errors per game start) |
 | `common/scripted_effects/awr_diwan_effects.txt` (AWR) | noble families, governor trait, start treasury, and (new) the mark `iqta_diwan_realm` on the primary title, which Diwan's own conversion sets, so that the realm stays Diwan when its ruler changes (`iqta_diwan_realm_keep`) |
 
 The old AWR changes to the Diwan decision and to `change_to_administrative_effect` are not necessary any more: the new

@@ -1,6 +1,6 @@
 ﻿# 019 - Game start check on 1.21 after the fixes
 
-- Status: in work
+- Status: done
 - Type: test
 - Priority: 2 (1 = first)
 - Depends on: 001, 002, 003, 004, 005, 006, 007, 008
@@ -44,4 +44,8 @@ First start used the wrong playset (no mods). Second start: AWR mounted, the Wor
   Aurora primary heir. He is now called "Doux Sergios VI": the duchy counts the vanilla dukes Sergios I-V before him,
   and Greek culture names a duke "Doux".
 - Caliph (run 3): Fatimid treasury shows "Disaster: The Great Hardship -25 %" on monthly income. Treasury 300 at start.
-- Still to check: flight and first journey.
+- Aurora (run 3, user): start, Takeover, flight, Chapter I, Leon joins: works ("seems to be working fine");
+  `debug.log` shows story created, Takeover, flight, Hunted active, first POI counted, soldier joined.
+- New error from a later session: Diwan `demand_admin_interaction` uses `is_head_of_faith` on a character (48 lines);
+  fixed in our copy, noted in `docs/diwan_merge.md`.
+- Open, not part of the game start: missing loc "Jahwarid Company" / "Urbini Company"; Diwan's own errors (see run 1).
