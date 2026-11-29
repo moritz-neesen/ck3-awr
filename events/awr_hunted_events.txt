@@ -30,8 +30,8 @@ awr_hunted.1 = {
 	}
 	option = { # den Priester bezahlen
 		name = awr_hunted.1.c
-		trigger = { gold >= 25 }
-		remove_short_term_gold = 25
+		trigger = { gold >= 15 }
+		remove_short_term_gold = 15 # 1.20: 25 (Issue 012)
 	}
 }
 
@@ -76,7 +76,7 @@ awr_hunted.2 = {
 			}
 			50 = {
 				desc = awr_hunted.2.a.fail
-				remove_short_term_gold = 30
+				remove_short_term_gold = 15 # 1.20: 30 (Issue 012)
 				add_prestige = minor_prestige_loss
 			}
 		}
@@ -132,14 +132,14 @@ awr_hunted.3 = {
 			}
 			30 = {
 				desc = awr_hunted.3.b.fail
-				remove_short_term_gold = 40
+				remove_short_term_gold = 20 # 1.20: 40 (Issue 012)
 			}
 		}
 	}
 	option = { # bezahlen
 		name = awr_hunted.3.c
-		trigger = { gold >= 60 }
-		remove_short_term_gold = 60
+		trigger = { gold >= 30 }
+		remove_short_term_gold = 30 # 1.20: 60 (Issue 012)
 	}
 	option = { # fliehen
 		name = awr_hunted.3.d
@@ -238,7 +238,7 @@ awr_hunted.5 = {
 	}
 	option = { # das Geld nehmen
 		name = awr_hunted.5.b
-		add_gold = 40
+		add_gold = 20 # 1.20: 40 (Issue 012)
 	}
 }
 

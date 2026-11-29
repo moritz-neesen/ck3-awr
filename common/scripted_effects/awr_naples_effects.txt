@@ -223,7 +223,7 @@ awr_naples_camp_cleanup_effect = {
 awr_naples_flight_effect = {
 	awr_naples_camp_cleanup_effect = yes
 	trigger_event = { id = awr_naples.12 days = 3 } # zweite Räumung, falls das Spiel später noch Leute erzeugt
-	add_gold = 75
+	add_gold = 40 # AWR 1.21: Adventurer-Gold etwa halbiert (1.20: 75; Issue 012)
 	character:awr_irene ?= {
 		if = {
 			limit = {

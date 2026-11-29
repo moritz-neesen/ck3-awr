@@ -139,7 +139,10 @@ awr_enlist_support_odds_value = {
 }
 
 # Dobroslavs Preis (awr_follower.6)
-awr_smuggler_bribe_value = 50
+awr_smuggler_bribe_value = 25 # 1.20: 50 (Issue 012)
+
+# Aurora: Gabe des Schmugglers an Wahrzeichen (See How It's Done). Vanilla 1.21: 2 (1.20: 20); für Aurora sanfter (Issue 012/013)
+awr_smuggler_poi_gold_value = 10
 
 # Aurora: Flucht aus dem Kloster (awr_flee_convent_decision). Scope: Aurora. 20 % + 8 je Gefolgsmann im Lager, höchstens 90 %
 awr_convent_escape_chance_value = {

@@ -1,6 +1,6 @@
 ﻿# 012 - Bring our fixed gold amounts in line with vanilla 1.21
 
-- Status: in work
+- Status: done (not tested in game)
 - Type: work
 - Priority: 3 (1 = first)
 - Depends on: -
@@ -69,3 +69,9 @@ start treasury (300) and the payment (50) against the 1.21 economy together with
 | `awr_diwan_effects.txt` | min 100 | start treasury of Diwan rulers with an empty treasury | keep |
 | `awr_maa_types.txt` (`awr_valerian_guard`) | buy 50 | Leon's 10-man guard (spawned by script) | keep |
 | Nizar events with `medium_gold_value` | dynamic | follow vanilla | no change |
+
+## Done (2026-11-29)
+Decision of the user: Aurora's amounts use the "Softer (/ 2)" column of table A; landed amounts (table B) stay.
+Changed: start gold 40, priest 15, host 15, Irene 20, riders 30, host pays 20, Dobroslav 25, merchant gift loot / 6
+(texts: "a sixth" / "ein Sechstel"), smuggler gift own value `awr_smuggler_poi_gold_value` = 10.
+Each changed line has a comment with the 1.20 value.

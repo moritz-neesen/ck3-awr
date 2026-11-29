@@ -80,7 +80,7 @@ awr_aurora_province_effect = {
 		}
 		add_gold = {
 			value = location.available_loot
-			divide = 4
+			divide = 6 # 1.21: Vanilla teilt jetzt durch 10 (1.20: 4); für Aurora sanfter (Issue 012)
 		}
 		add_to_variable_list = { name = awr_haggle_provinces target = location }
 	}
@@ -200,7 +200,7 @@ awr_aurora_poi_visit_effect = {
 				has_character_flag = awr_follower_smuggler_friend # erst nach awr_follower.22
 				awr_follower_perks_active_trigger = { FLAG = awr_follower_smuggler POSITION = head_porter_camp_officer }
 			}
-			add_gold = see_how_its_done_gold_reward_value
+			add_gold = awr_smuggler_poi_gold_value # 1.21: Vanilla-Wert fiel von 20 auf 2 (Issue 012)
 		}
 		# Kaplan – Visiting Churches: Frömmigkeit an religiösen Wahrzeichen
 		if = {
