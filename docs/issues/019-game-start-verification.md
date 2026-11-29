@@ -40,4 +40,7 @@ First start used the wrong playset (no mods). Second start: AWR mounted, the Wor
   (commit dde8e27). Older gap, not from 1.21.
 - Remaining missing loc in `error.log`: "Jahwarid Company", "Urbini Company" (merchant company names, origin not
   checked).
-- Still to check: Caliph's character modifiers, Naples holder after the restart, flight and first journey.
+- Naples (run 3): Sergios Valerian holds `d_napoli` and `c_napoli` ("Duchy of Napoli", 2 titles, feudal), regent active,
+  Aurora primary heir. He is now called "Doux Sergios VI": the duchy counts the vanilla dukes Sergios I-V before him,
+  and Greek culture names a duke "Doux".
+- Still to check: Caliph's character modifiers, flight and first journey.
