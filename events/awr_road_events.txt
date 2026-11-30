@@ -336,7 +336,7 @@ awr_road.11 = {
 	}
 }
 
-# .12 – versteckt, alle 15 Tage während der Arbeit: genug Gold und Vorräte, oder 180 Tage um → awr_road.11.
+# .12 – versteckt, alle 15 Tage während der Arbeit: genug Gold und Vorräte, oder 180 Tage um → awr_road.11 (erst, wenn kein Auftrag läuft).
 # Sonst neue Aufträge, wenn sie bei Konstantinopel ist und dort weniger als 3 frei sind.
 awr_road.12 = {
 	type = character_event
@@ -354,6 +354,7 @@ awr_road.12 = {
 					awr_byz_purse_ready_trigger = yes
 					var:awr_byz_work_days >= awr_byz_work_days_max_value
 				}
+				NOT = { any_character_active_contract = { always = yes } } # nie mitten in einem Auftrag
 			}
 			trigger_event = awr_road.11
 		}

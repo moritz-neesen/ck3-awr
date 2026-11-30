@@ -10,3 +10,18 @@ awr_byz_purse_ready_trigger = {
 awr_byz_near_trigger = {
 	squared_distance = { target = title:c_byzantion.title_province value < awr_byz_radius_sq_value }
 }
+
+# Scope: Auftrag. Schnell und ohne Komplott (awr_byz_spawn_one_contract_effect)
+awr_byz_quick_contract_trigger = {
+	OR = {
+		has_task_contract_type = laamp_transport_gold
+		has_task_contract_type = laamp_transport_vip
+		has_task_contract_type = laamp_transport_artifact
+		has_task_contract_type = laamp_transport_ward
+		has_task_contract_type = laamp_transport_explorer
+		has_task_contract_type = laamp_transport_animal
+		has_task_contract_type = laamp_construction_contract
+		has_task_contract_type = laamp_help_train_commanders_contract
+		has_task_contract_type = laamp_help_increase_control_contract
+	}
+}
