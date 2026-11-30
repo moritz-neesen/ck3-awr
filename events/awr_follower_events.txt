@@ -402,6 +402,7 @@ awr_follower.6 = {
 		trigger = { gold >= awr_smuggler_bribe_value }
 		show_as_unavailable = { always = yes }
 		remove_short_term_gold = awr_smuggler_bribe_value
+		domicile ?= { change_provisions = awr_smuggler_provisions_value } # Pökelfisch und Zwieback: knapp bis Konstantinopel
 		if = {
 			limit = { OR = {
 					domicile ?= { has_domicile_parameter = camp_unlocks_head_porter_officer }

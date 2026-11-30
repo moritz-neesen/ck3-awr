@@ -390,6 +390,11 @@ awr_hunted.20 = {
 
 	immediate = {
 		add_character_flag = { flag = awr_apprehend_asked years = 5 } # erst hier, sonst scheitert die Prüfung oben
+		if = { # erster Versuch: die KI greift fast sicher zu
+			limit = { scope:awr_aurora = { has_character_flag = awr_apprehend_first } }
+			add_character_flag = { flag = awr_apprehend_first_asked days = 30 }
+			scope:awr_aurora = { remove_character_flag = awr_apprehend_first }
+		}
 	}
 
 	option = { # Festnehmen
@@ -413,6 +418,7 @@ awr_hunted.20 = {
 			modifier = { add = 30 has_trait = greedy }
 			modifier = { add = 20 has_trait = zealous }
 			modifier = { add = 20 has_trait = ambitious }
+			modifier = { add = 200 has_character_flag = awr_apprehend_first_asked }
 		}
 	}
 	option = { # Heimlich entführen lassen (Komplott). KI: nur mit Ränkeschmied-Charakter, ohne anderes Komplott gegen sie

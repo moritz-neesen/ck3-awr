@@ -264,6 +264,7 @@ awr_hunted_apprehend_roll_effect = {
 					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier = tier_kingdom } multiply = 0.5 }
 					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier >= tier_empire } multiply = 0.25 }
 					if = { limit = { scope:awr_apprehender = { is_ai = no } } value = 100 } # Spieler: immer
+					if = { limit = { has_character_flag = awr_apprehend_first } value = 100 } # erster Versuch: sicher
 				}
 				add_character_flag = { flag = awr_apprehend_cooldown days = 90 }
 				awr_log_effect = { MSG = "Festnahme: Herrscher gefragt (awr_hunted.20)" }
@@ -412,4 +413,14 @@ awr_convent_effect = {
 	current_travel_plan ?= { abort_travel_plan = yes }
 	domicile ?= { move_domicile = title:c_roma.title_province }
 	trigger_event = awr_hunted.32
+}
+
+# Scope: Aurora. Leon ist da (awr_road.9): die Startpause endet, nach 7 Tagen Vorsprung kommt der erste sichere Versuch.
+# Grund: der Landweg in Italien ist kurz, und auf See gibt es keinen Wurf (keine Grafschaft).
+awr_hunted_chase_begins_effect = {
+	if = {
+		limit = { has_character_flag = awr_apprehend_cooldown }
+		remove_character_flag = awr_apprehend_cooldown
+	}
+	add_character_flag = { flag = awr_apprehend_cooldown days = 7 }
 }

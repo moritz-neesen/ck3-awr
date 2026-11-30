@@ -20,7 +20,7 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
 - Monthly (story effect group, chapter I): tier by `squared_distance` from Rome: < 160000 strong, < 810000 medium, < 1690000 weak, else none.
 - Modifiers `awr_hunted_strong/medium/weak_modifier`: display only (no contract penalties since 2026-10-26; `zz_awr_laamp_triggers.txt` removed).
 - **Papal bull** (`awr_hunted_bull_effect`, at The Flight): letter `awr_hunted.10` to every Catholic player ruler.
-- **Apprehension** (`awr_hunted_apprehend_roll_effect`, each province her camp passes through (`on_domicile_moved`), after a 45-day start pause):
+- **Apprehension** (`awr_hunted_apprehend_roll_effect`, each province her camp passes through (`on_domicile_moved`), after a start pause: 20 days from The Flight, or 7 days from **Which Way?** (`awr_road.9`, `awr_hunted_chase_begins_effect`). No roll at sea (no county). The **first** attempt is certain (flag `awr_apprehend_first` → 100 %; the AI ruler gets +200 on "Seize her!"), since 2026-11-30):
   county holder of her location, Catholic, landed, adult, not at war with her (may be at war elsewhere), no truce/family/friend/lover, AI needs opinion of the Pope ≥ 0,
   each ruler once per 5 years. Chance per province: strong 12 %, medium 6 %, weak 2 %; if the top liege of the county is a player, he is asked, always (100 %); ×0.75 duke, ×0.5 king, ×0.25 emperor.
   90-day cooldown on Aurora. Ruler gets `awr_hunted.20` (players too); "Seize her!" → Aurora starts vanilla
@@ -56,7 +56,7 @@ Active while the follower holds his position and Aurora is under 16 (`awr_follow
 - Been There, Done That: flag `awr_perk_been_there` + overridden vanilla values (`zz_awr_poi_values.txt`).
 
 ## 5. Visions and signs (`events/awr_vision_events.txt`)
-- `awr_vision.1`: first visit of any Christian holy site except Rome, chapter I. Texts for Jerusalem, Constantinople, Santiago, three general ones.
+- `awr_vision.1`: first visit of any Christian holy site except Rome, chapter II. Texts for Jerusalem, Constantinople, Santiago, three general ones.
 - `awr_vision.2`: 2 % per new province in chapter I, 180-day cooldown, points to a missing follower.
 
 ## 6. Chapter I goal
@@ -83,17 +83,24 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
    - North: "We do what they least expect" → Ravenna (c_ravenna).
 3. (removed: castle stop and The Next Harbour)
 4. On arrival: Caravan Master Shabbetai (`awr_follower.2`), camp rests 3 days; 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`, max. 3 asks).
-5. Ship to a coastal city in Ragusa/Croatia. On arrival: Dobroslav (`awr_follower.6`, certain; 50 gold bribe). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
+5. Ship to a coastal city in Ragusa/Croatia. On arrival: Dobroslav (`awr_follower.6`, certain; 25 gold bribe; he brings 500 provisions, `awr_smuggler_provisions_value`, just enough for Constantinople). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
 6. 3–5 days later: **Beyond the Pope's Reach** (`awr_road.6`; Dobroslav, or Irene if he did not come) → travel to Constantinople.
 7. On arrival: **The Great Church** (`awr_road.7`): prayer in the Hagia Sophia, first vision, Chapter I ends, Hunted ends.
    Fallback: the travel pulse fires `awr_road.7` whenever she is in Constantinople during Chapter I.
+8. 5–8 days later: **An Empty Purse** (`awr_road.10`, speaker Dobroslav, else Leon, else Irene; since 2026-11-30). The light points to Jerusalem, but gold and provisions are gone:
+   - "Then we work first": flag `awr_byz_work`; if fewer than 3 contracts are free near Constantinople (`awr_byz_near_trigger`, 200 px), up to 3 new honest
+     `laamp_base_*` / transport / construction contracts from rulers with a capital near the city (`awr_byz_spawn_contracts_effect`).
+     Hidden check every 15 days (`awr_road.12`): 100 gold and 1500 provisions (`awr_byz_purse_ready_trigger`) or 180 days → **The Road South** (`awr_road.11`);
+     else new contracts if needed. `.11`: make haste / scenic route to Jerusalem, or "A little longer" (again in 30 days).
+   - "We go now": straight or scenic route to Jerusalem at once.
+   Arrival in c_jerusalem starts the chase for the light (`awr_quest.1`), also without these events.
 
 Flag `awr_road_guided` on Aurora while the chain runs. If the player cancels a travel or declines, the chain ends; Leon and Shabbetai still wait anywhere in Italy.
 
 
 ## Chapters (since 2026-10-26)
 
-1 On the Run (goal: flag `awr_aurora_escaped`, set in `awr_road.7`) · 2 Wandering the World (50 POI points + 9 followers) ·
+1 On the Run (goal: flag `awr_aurora_escaped`, set in `awr_road.7`) · 2 Following the Light (50 POI points + 9 followers) ·
 3 An Army to My Name · 4 The Throne of Grass · 5 Now they bow to me · 6 Finale Pax Mundi.
 Hunted runs only in Chapter I. Visions (except Constantinople) and signs on the road only in Chapter II.
 

@@ -89,6 +89,7 @@ awr_road.9 = {
 	option = {
 		name = awr_road.9.a
 		awr_road_harbour_south_effect = yes
+		awr_hunted_chase_begins_effect = yes # Startpause endet: 7 Tage Vorsprung, dann der erste sichere Festnahmeversuch
 		custom_tooltip = awr_road.9.a.tt
 		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.4 }
 	}
@@ -96,6 +97,7 @@ awr_road.9 = {
 	option = {
 		name = awr_road.9.b
 		awr_road_harbour_north_effect = yes
+		awr_hunted_chase_begins_effect = yes # Startpause endet: 7 Tage Vorsprung, dann der erste sichere Festnahmeversuch
 		custom_tooltip = awr_road.9.b.tt
 		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.4 }
 	}
@@ -220,5 +222,147 @@ awr_road.7 = {
 		add_stress = medium_stress_loss
 		custom_tooltip = awr_road.7.a.tt
 		awr_aurora_chapter_1_complete_effect = yes
+		trigger_event = { id = awr_road.10 days = { 5 8 } } # Leerer Beutel: erst arbeiten, dann nach Jerusalem
+	}
+}
+
+# .10 – Leerer Beutel: 5–8 Tage nach der Hagia Sophia. Das Licht weist nach Jerusalem, aber Gold und Vorräte fehlen.
+# Arbeiten (Aufträge um Konstantinopel, Prüfung alle 15 Tage: awr_road.12) oder gleich aufbrechen (eilen / malerisch).
+# Die Jagd nach dem Licht beginnt, wenn das Lager Jerusalem erreicht (awr_quest_step_effect → awr_quest.1).
+awr_road.10 = {
+	type = character_event
+	title = awr_road.10.t
+	desc = awr_road.10.desc
+	theme = travel
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = personality_rational
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_aurora_escaped
+		NOT = { has_character_flag = awr_quest_started }
+	}
+
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_smuggler }
+		awr_log_effect = { MSG = "Event awr_road.10 (Leerer Beutel)" }
+	}
+
+	# Erst arbeiten
+	option = {
+		name = awr_road.10.a
+		custom_tooltip = awr_road.10.a.tt
+		add_character_flag = awr_byz_work
+		set_variable = { name = awr_byz_work_days value = 0 }
+		awr_byz_spawn_contracts_effect = yes
+		trigger_event = { id = awr_road.12 days = 15 }
+		ai_chance = { base = 100 }
+	}
+	# Gleich los, gerade Strecke
+	option = {
+		name = awr_road.10.b
+		custom_tooltip = awr_road.10.b.tt
+		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem SCENIC = no }
+		ai_chance = { base = 0 }
+	}
+	# Gleich los, malerischer Weg
+	option = {
+		name = awr_road.10.c
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem SCENIC = yes }
+		ai_chance = { base = 0 }
+	}
+}
+
+# .11 – Der Weg nach Süden: der Beutel ist voll genug (oder ein halbes Jahr ist um). Aufbruch nach Jerusalem.
+awr_road.11 = {
+	type = character_event
+	title = awr_road.11.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_byz_purse_ready_trigger = yes }
+				desc = awr_road.11.desc_ready
+			}
+			desc = awr_road.11.desc_time
+		}
+		desc = awr_road.11.desc_end
+	}
+	theme = travel
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = happiness
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_quest_started }
+	}
+
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_smuggler }
+		remove_character_flag = awr_byz_work
+	}
+
+	option = { # Eilen
+		name = awr_quest_depart_haste
+		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem SCENIC = no }
+		ai_chance = { base = 100 }
+	}
+	option = { # Malerischer Weg
+		name = awr_quest_depart_scenic
+		custom_tooltip = awr_quest_depart_scenic_tt
+		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem SCENIC = yes }
+		ai_chance = { base = 50 }
+	}
+	option = { # Noch etwas arbeiten
+		name = awr_road.11.c
+		custom_tooltip = awr_road.11.c.tt
+		add_character_flag = awr_byz_work
+		trigger_event = { id = awr_road.12 days = 30 }
+		ai_chance = { base = 0 }
+	}
+}
+
+# .12 – versteckt, alle 15 Tage während der Arbeit: genug Gold und Vorräte, oder 180 Tage um → awr_road.11.
+# Sonst neue Aufträge, wenn sie bei Konstantinopel ist und dort weniger als 3 frei sind.
+awr_road.12 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_byz_work
+		NOT = { has_character_flag = awr_quest_started }
+	}
+	immediate = {
+		change_variable = { name = awr_byz_work_days add = 15 }
+		if = {
+			limit = {
+				OR = {
+					awr_byz_purse_ready_trigger = yes
+					var:awr_byz_work_days >= awr_byz_work_days_max_value
+				}
+			}
+			trigger_event = awr_road.11
+		}
+		else = {
+			if = {
+				limit = { location ?= { awr_byz_near_trigger = yes } }
+				awr_byz_spawn_contracts_effect = yes
+			}
+			trigger_event = { id = awr_road.12 days = 15 }
+		}
 	}
 }

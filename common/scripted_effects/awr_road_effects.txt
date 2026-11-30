@@ -41,3 +41,92 @@ awr_road_harbour_north_effect = {
 awr_rest_start_effect = {
 	add_character_flag = { flag = awr_resting days = $DAYS$ }
 }
+
+# Scope: Aurora. Arbeit in Konstantinopel (awr_road.10/.12): sind in der Nähe weniger als 3 Aufträge frei,
+# entstehen bis zu 3 neue, von Herrschern mit Hauptstadt nahe Konstantinopel. Vanilla-Muster wie ep3_laamp_decision_events.
+awr_byz_spawn_contracts_effect = {
+	if = {
+		limit = {
+			NOT = {
+				any_available_task_contract = {
+					count >= 3
+					task_contract_location ?= { awr_byz_near_trigger = yes }
+				}
+			}
+		}
+		title:c_byzantion.holder ?= { add_to_list = awr_byz_employers }
+		every_ruler = {
+			limit = {
+				is_landed = yes
+				NOT = { this = root }
+				NOT = { is_in_list = awr_byz_employers }
+				capital_province ?= { awr_byz_near_trigger = yes }
+			}
+			add_to_list = awr_byz_employers
+		}
+		set_local_variable = { name = awr_byz_new value = 0 }
+		set_local_variable = { name = awr_byz_tries value = 0 }
+		while = {
+			limit = {
+				local_var:awr_byz_new < 3
+				local_var:awr_byz_tries < 12
+				any_in_list = { list = awr_byz_employers }
+			}
+			change_local_variable = { name = awr_byz_tries add = 1 }
+			random_in_list = {
+				list = awr_byz_employers
+				save_scope_as = awr_byz_employer
+			}
+			awr_byz_spawn_one_contract_effect = yes
+		}
+		if = {
+			limit = { local_var:awr_byz_new > 0 }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = awr_byz_contracts_toast
+				left_icon = root
+				custom_tooltip = awr_byz_contracts_toast_tt
+			}
+		}
+	}
+}
+
+# Scope: Aurora, scope:awr_byz_employer. Ein ehrlicher Auftrag (keine Verbrecher-Aufträge), Zufall unter den möglichen.
+awr_byz_spawn_one_contract_effect = {
+	random_list = {
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_0001 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_0001 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_0011 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_0011 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_0021 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_0021 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_1011 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_1011 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_2001 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_2001 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_2011 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_2011 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_2021 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_2021 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_2031 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_2031 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_3001 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_3001 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_base_4001 employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_base_4001 } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_transport_gold employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_transport_gold } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_construction_contract employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_construction_contract } }
+	}
+}
+
+awr_byz_create_contract_effect = {
+	create_task_contract = {
+		task_contract_type = $TYPE$
+		task_contract_tier = scope:awr_byz_employer.task_contract_tier_value
+		location = scope:awr_byz_employer.capital_province
+		task_contract_employer = scope:awr_byz_employer
+	}
+	change_local_variable = { name = awr_byz_new add = 1 }
+}
