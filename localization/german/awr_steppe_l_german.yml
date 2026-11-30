@@ -27,7 +27,7 @@
  awr_steppe.6.b:0 "»Noch nicht. Frag mich wieder, wenn das Gras grün ist.«"
 
  awr_steppe.7.t:0 "Der Bogen in der Wiege"
- awr_steppe.7.desc:0 "Unser Kind schläft, noch rot und runzlig. [awr_rider.GetFirstName] kniet neben der Wiege und legt einen kleinen Bogen hinein: den Bogen seines Vaters, sagt er, und dessen Vaters.\n\nIch denke an den Hafen von Neapel, an das Mädchen ohne Land. Es hat nicht gewusst, dass es dort draußen, hinter allen Bergen, jemanden gibt, der auf es wartet."
+ awr_steppe.7.desc:0 "Unser Kind schläft, noch rot und runzlig. [awr_rider.GetFirstName] kniet neben der Wiege und legt einen kleinen Bogen hinein: den Bogen seines Vaters, sagt er, und dessen Vaters.\n\nIch denke an das Fischertor von Neapel und an das Mädchen ohne Land, das im Dunkeln hindurchschlüpfte. Es wusste nicht, wohin das Licht es führen würde: hier heraus, hinter alle Berge, zu jemandem, der auf es wartet."
  awr_steppe.7.a:0 "»Mein Herz reitet mit dir.«"
 
  awr_lover_steppe_battle:0 "[CHARACTER.GetShortUIName|U] und [TARGET_CHARACTER.GetShortUIName] wurden in der Nacht nach einer gewonnenen [battle|E] am Lagerfeuer ein Liebespaar."

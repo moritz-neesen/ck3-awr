@@ -27,7 +27,7 @@
  awr_steppe.6.b:0 "“Not yet. Ask me again when the grass is green.”"
 
  awr_steppe.7.t:0 "The Bow in the Cradle"
- awr_steppe.7.desc:0 "Our child sleeps, still red and wrinkled. [awr_rider.GetFirstName] kneels beside the cradle and lays a small bow in it: his father's bow, he says, and his father's father's.\n\nI think of the harbour of Naples, of the girl without land. She did not know that out there, beyond all the mountains, someone was waiting for her."
+ awr_steppe.7.desc:0 "Our child sleeps, still red and wrinkled. [awr_rider.GetFirstName] kneels beside the cradle and lays a small bow in it: his father's bow, he says, and his father's father's.\n\nI think of the fishermen's gate of Naples, and of the girl without land who slipped through it in the dark. She did not know where the light would lead her: out here, beyond all the mountains, to someone who was waiting for her."
  awr_steppe.7.a:0 "“My heart rides with you.”"
 
  awr_lover_steppe_battle:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] became lovers at the campfire in the night after a won [battle|E]."

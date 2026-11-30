@@ -15,14 +15,14 @@
  awr_victory.2.a_mathilde:0 "Canossa has won."
 
  # Aurora – victor
- awr_victory.1.desc_aurora:0 "The bells of Rome ring because I ordered it. Riders from the steppe stand in the streets of Naples, and at the harbour, where a twelve-year-old girl once swore an oath, my banner flies.\n\nFor ten years I have held both cities. The Pope who took the city from my father is dust. I remained.\n\nLux lucit in tenebris."
+ awr_victory.1.desc_aurora:0 "The bells of Rome ring because I ordered it. Riders from the steppe stand in the streets of Naples, and over the fishermen's gate, through which a twelve-year-old girl once fled in the dark, my banner flies.\n\nFor ten years I have held both cities. The Pope who took the city from my father is dust. I followed the light to the end of the world, and it led me home.\n\nLux lucit in tenebris."
  awr_victory.1.a_aurora:0 "I have come home."
- awr_victory.1.desc_aurora_heir:0 "The bells of Rome ring, and over Naples flies the banner of the rising sun.\n\n[awr_founder.GetFirstName] once stood at the harbour as a girl, without land, with a handful of faithful followers, and swore to return. She rode to the end of the world. I have kept her oath.\n\nFor ten years we have held Rome and Naples. The House of Valerian has come home."
+ awr_victory.1.desc_aurora_heir:0 "The bells of Rome ring, and over Naples flies the banner of the rising sun.\n\n[awr_founder.GetFirstName] once fled Naples in the dark, a girl without land, with only Irene at her side, and swore to return. She followed the light to the end of the world. I have kept her oath.\n\nFor ten years we have held Rome and Naples. The House of Valerian has come home."
  awr_victory.1.a_aurora_heir:0 "For [awr_founder.GetFirstName]. Lux lucit in tenebris."
 
  # Aurora – everyone else
- awr_victory.2.desc_aurora:0 "Messengers bring me the news, and their horses are ridden to death.\n\nFor ten years [awr_victor.GetTitledFirstName] has held Rome and Naples, with the whole steppe behind her. The girl they left behind at the harbour of Naples has returned, and the world has bowed to her."
- awr_victory.2.desc_aurora_heir:0 "Messengers bring me the news, and their horses are ridden to death.\n\nWhat [awr_founder.GetFirstName] swore at the harbour of Naples, [awr_victor.GetTitledFirstName] has completed. For ten years the heirs of the steppe have held Rome and Naples.\n\nThe House of Valerian has come home, and the world has bowed."
+ awr_victory.2.desc_aurora:0 "Messengers bring me the news, and their horses are ridden to death.\n\nFor ten years [awr_victor.GetTitledFirstName] has held Rome and Naples, with the whole steppe behind her. The girl who fled Naples in the dark has returned, and the world has bowed to her."
+ awr_victory.2.desc_aurora_heir:0 "Messengers bring me the news, and their horses are ridden to death.\n\nWhat [awr_founder.GetFirstName] swore when she fled Naples, [awr_victor.GetTitledFirstName] has completed. For ten years the heirs of the steppe have held Rome and Naples.\n\nThe House of Valerian has come home, and the world has bowed."
  awr_victory.2.a_aurora:0 "The steppe has won."
 
  awr_victory.1.desc_nikephoros:0 "For the first time in centuries, an Emperor of the Romans rides up to the Capitol. The Romans call my name in Latin, and my guard answers in Greek.\n\nOnce I was a strategos at the border, one name among many. For ten years now I have held the throne of the Caesars, against Franks, Normans and infidels. The empire that Theodosius divided is one again."

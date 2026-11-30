@@ -2,16 +2,16 @@
  decision_group_type_awr_chapters:0 "Kapitel"
 
  awr_story_aurora:0 "Die Valerianische Erbin"
- awr_story_aurora_desc:0 "Mein Vater ist tot. Ein Legat des Papstes sitzt in seiner Halle in Neapel, und Roms Männer jagen mich auf allen Straßen. Ich habe Irene, einen Namen und einen Schwur."
+ awr_story_aurora_desc:0 "Mein Vater ist tot. Ein Legat des Papstes sitzt in seiner Halle in Neapel, und Roms Männer jagen mich auf allen Straßen. Ich habe Irene, einen Namen und die letzten Worte meines Vaters: Folge dem Licht."
  AWR_STORY_AURORA_INFO:0 "[Story.GetOwner.Custom('AwrAuroraChapterGoal')]"
  AWR_STORY_POI_POINTS:0 "Gesehene Wunder der Welt"
  AWR_STORY_POI_POINTS_TT:0 "Jedes [awr_wonder|E], das Ihr seht, zählt einmal. [awr_great_wonders|E] zählen doppelt."
 
  awr_chapter_info_unknown:0 "Die Geschichte geht weiter …"
 
- awr_aurora_chapter_2_decision:0 "Kapitel II: Wanderjahre"
- awr_aurora_chapter_2_decision_desc:0 "Die Straßen der Welt sind lang. Wer ein Reich will, muss es zuerst gesehen haben: die Kuppeln von Konstantinopel, die Märkte von Bagdad, das Gras jenseits des Schwarzen Meeres. Rom muss warten.\n\nJedes [awr_wonder|E], das ich sehe, und jeder Gefolgsmann, den ich unterwegs finde, bringt mich Neapel näher."
- awr_aurora_chapter_2_decision_confirm:0 "Ich habe genug gesehen"
+ awr_aurora_chapter_2_decision:0 "Kapitel II: Dem Licht folgen"
+ awr_aurora_chapter_2_decision_desc:0 "Unter der Kuppel der Hagia Sophia kam das Licht zu mir, wie Vater es gesagt hat. Es zeigte mir Wege: nach Osten ins Gras, nach Süden in die Wüsten, und am Ende aller Wege Neapel. Noch weiß ich nicht, wohin es führt, noch warum. Aber ich weiß, dass ich ihm folgen muss, und dass Rom warten muss.\n\nJedes [awr_wonder|E], das ich sehe, jeder Gefolgsmann, den ich unterwegs finde, und jedes Zeichen des Lichts bringt mich Neapel näher."
+ awr_aurora_chapter_2_decision_confirm:0 "Das Licht hat mir genug gezeigt"
 
  awr_chapter.1.t:0 "Die Welt gesehen"
  awr_chapter.1.desc:0 "Ich habe die Kuppeln gesehen, die Märkte, die Ruinen alter Kaiser. Ich habe in Herbergen geschlafen und unter freiem Himmel, und überall habe ich zugehört.\n\nDie Welt ist größer als Neapel. Aber sie ist nicht zu groß für mich.\n\nWas mir fehlt, ist ein Heer."
@@ -55,7 +55,7 @@
  awr_mathilde_chapter_4_decision_confirm:0 "Alle Wege führen nach Rom"
 
  awr_chapter_toast_who:0 "[awr_chapter_owner.PlayerName] ([awr_chapter_owner.GetShortUIName])"
- awr_chapter_toast_aurora_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: Wanderjahre"
+ awr_chapter_toast_aurora_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: Dem Licht folgen"
  awr_chapter_toast_mathilde_1:0 "$awr_chapter_toast_who$ hat Kapitel I abgeschlossen: Die Erbin"
  awr_chapter_toast_mathilde_2:0 "$awr_chapter_toast_who$ hat Kapitel II abgeschlossen: Canossa"
  awr_chapter_toast_mathilde_3:0 "$awr_chapter_toast_who$ hat Kapitel III abgeschlossen: Italia"
@@ -76,7 +76,7 @@
  awr_aurora_chapter_4_decision_confirm:0 "Das Gras gehört mir"
 
  awr_aurora_chapter_5_decision:0 "Kapitel V: Nun knien sie vor mir"
- awr_aurora_chapter_5_decision_desc:0 "Khane, Fürsten und Prinzen knien vor meinem Zelt. Das Mädchen vom Hafen von Neapel ist die Herrin der Steppe."
+ awr_aurora_chapter_5_decision_desc:0 "Khane, Fürsten und Prinzen knien vor meinem Zelt. Das Mädchen, das im Dunkeln aus Neapel floh, ist die Herrin der Steppe."
  awr_aurora_chapter_5_decision_confirm:0 "Sie knien"
 
  awr_aurora_chapter_6_decision:0 "Finale: Pax Mundi"
@@ -289,8 +289,8 @@
 
  # ===== Kapiteltexte, einheitlicher Aufbau (siehe common/customizable_localization/awr_chapter_custom_loc.txt) =====
  awr_aurora_chapter_2_decision_tooltip:0 "Schließt das erste Kapitel Eurer Geschichte ab. Sind alle Ziele 60 Tage lang erfüllt, schließt es auch von selbst ab."
- awr_aurora_chapter_2_goal:0 "Ich ziehe durch die Welt, sehe ihre [Concept('awr_wonder','Wunder')|E] und sammle die Gefolgsleute, die mich nach Neapel zurückbringen."
- awr_aurora_chapter_2_head:0 "#T Kapitel II · Wanderjahre#!"
+ awr_aurora_chapter_2_goal:0 "Ich folge dem Licht durch die Welt, sehe ihre [Concept('awr_wonder','Wunder')|E] und sammle die Gefolgsleute, die mich nach Neapel zurückbringen."
+ awr_aurora_chapter_2_head:0 "#T Kapitel II · Dem Licht folgen#!"
  awr_aurora_chapter_2_info:0 "$awr_aurora_chapter_2_head$\n$awr_aurora_chapter_2_goal$\n[Story.GetOwner.Custom('AwrAuroraPoiLine')]\n[Story.GetOwner.Custom('AwrAuroraFollowersLine')]"
  awr_aurora_chapter_3_decision_tooltip:0 "Schließt das zweite Kapitel Eurer Geschichte ab. Sind alle Ziele 60 Tage lang erfüllt, schließt es auch von selbst ab."
  awr_aurora_chapter_3_goal:0 "Ich stelle ein Heer auf."
