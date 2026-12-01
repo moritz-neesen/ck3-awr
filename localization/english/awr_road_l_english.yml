@@ -7,6 +7,7 @@
  awr_road.6.desc_irene:0 "Irene has been quiet all day. At night she sits down beside me and takes my hand, as she did when I was small.\n\n“This coast is still too close to Rome, child. The bishops here read the Pope's letters.” She looks east across the water. “I was born in Constantinople. There the Pope is only an old man in the West who argues with the Patriarch. His men cannot reach you there.”"
  awr_road.6.desc_end:0 "\n\nThe light rises in the east. Maybe that is what Father meant."
  awr_road.6.a:0 "“To Constantinople.”"
+ awr_road.6.a.tt:0 "The last coins go to salted fish and ship’s biscuit for the last leg: your camp has at least #V 1000#! provisions."
  awr_road.6.b:0 "“Not yet.”"
  awr_road.6.b.tt:0 "You go your own way. Chapter I ends when you reach #V Constantinople#!."
  awr_road.7.t:0 "The Great Church"

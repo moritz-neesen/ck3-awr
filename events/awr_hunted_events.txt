@@ -400,6 +400,7 @@ awr_hunted.20 = {
 	option = { # Festnehmen
 		name = awr_hunted.20.a
 		custom_tooltip = awr_hunted.20.a.tt
+		awr_log_effect = { MSG = "Festnahme: Krieg (awr_hunted.20.a)" }
 		scope:awr_aurora = {
 			start_war = {
 				cb = ep3_laamp_apprehend_adventurer_cb
@@ -424,6 +425,10 @@ awr_hunted.20 = {
 	option = { # Heimlich entführen lassen (Komplott). KI: nur mit Ränkeschmied-Charakter, ohne anderes Komplott gegen sie
 		name = awr_hunted.20.c
 		trigger = {
+			trigger_if = { # erster Versuch: die KI nimmt sicher "Festnehmen"
+				limit = { is_ai = yes }
+				NOT = { has_character_flag = awr_apprehend_first_asked }
+			}
 			OR = {
 				is_ai = no
 				AND = {
@@ -449,6 +454,7 @@ awr_hunted.20 = {
 			}
 		}
 		custom_tooltip = awr_hunted.20.c.tt
+		awr_log_effect = { MSG = "Festnahme: Entführungskomplott (awr_hunted.20.c)" }
 		start_scheme = {
 			type = abduct
 			target_character = scope:awr_aurora
@@ -464,6 +470,13 @@ awr_hunted.20 = {
 	}
 	option = { # Sie geht mich nichts an
 		name = awr_hunted.20.b
+		trigger = {
+			trigger_if = { # erster Versuch: die KI nimmt sicher "Festnehmen"
+				limit = { is_ai = yes }
+				NOT = { has_character_flag = awr_apprehend_first_asked }
+			}
+		}
+		awr_log_effect = { MSG = "Festnahme: abgelehnt (awr_hunted.20.b)" }
 		ai_chance = {
 			base = 50
 			modifier = { add = 40 has_trait = compassionate }

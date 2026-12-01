@@ -55,16 +55,21 @@ awr_byz_spawn_contracts_effect = {
 				}
 			}
 		}
-		title:c_byzantion.holder ?= { add_to_list = awr_byz_employers }
+		# Vanilla (valid_laamp_basic_trigger): Arbeitgeber über Grafenrang nur, wenn er ein Kontakt des Abenteurers ist
+		# (oder ihr Prestigerang reicht). Um Konstantinopel sind fast alle Herzöge (Statthalter): darum fügen wir jeden
+		# Kandidaten vor dem Versuch ihren Kontakten hinzu (Irene kennt die Stadt). Der Kaiser bleibt draußen (Vanilla schließt ihn aus).
 		every_ruler = {
 			limit = {
+				is_ai = yes
 				is_landed = yes
 				NOT = { this = root }
-				NOT = { is_in_list = awr_byz_employers }
+				NOT = { government_has_flag = government_is_landless_adventurer }
+				highest_held_title_tier <= tier_kingdom
 				capital_province ?= { awr_byz_near_trigger = yes }
 			}
 			add_to_list = awr_byz_employers
 		}
+		awr_log_effect = { MSG = "Konstantinopel: Auftragssuche (awr_byz_spawn_contracts_effect)" }
 		set_local_variable = { name = awr_byz_new value = 0 }
 		set_local_variable = { name = awr_byz_tries value = 0 }
 		while = {
@@ -77,6 +82,10 @@ awr_byz_spawn_contracts_effect = {
 			random_in_list = {
 				list = awr_byz_employers
 				save_scope_as = awr_byz_employer
+			}
+			if = {
+				limit = { scope:awr_byz_employer = { NOT = { is_contact_of = root } } }
+				add_contact = scope:awr_byz_employer
 			}
 			awr_byz_spawn_one_contract_effect = yes
 		}
@@ -129,4 +138,5 @@ awr_byz_create_contract_effect = {
 		task_contract_employer = scope:awr_byz_employer
 	}
 	change_local_variable = { name = awr_byz_new add = 1 }
+	awr_log_effect = { MSG = "Konstantinopel: Auftrag erstellt: $TYPE$" }
 }

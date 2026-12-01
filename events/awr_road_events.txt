@@ -183,6 +183,17 @@ awr_road.6 = {
 
 	option = {
 		name = awr_road.6.a
+		# Vorräte für die letzte Etappe: mindestens awr_road_byz_provisions_floor_value (Wegereignisse und Winter fressen viel)
+		if = {
+			limit = { domicile ?= { provisions < awr_road_byz_provisions_floor_value } }
+			custom_tooltip = awr_road.6.a.tt
+			domicile = {
+				change_provisions = {
+					value = awr_road_byz_provisions_floor_value
+					subtract = root.domicile.provisions
+				}
+			}
+		}
 		awr_road_travel_effect = { DEST = title:c_byzantion.title_province EVENT = awr_road.7 }
 	}
 	option = {
@@ -261,7 +272,7 @@ awr_road.10 = {
 		custom_tooltip = awr_road.10.a.tt
 		add_character_flag = awr_byz_work
 		set_variable = { name = awr_byz_work_days value = 0 }
-		awr_byz_spawn_contracts_effect = yes
+		hidden_effect = { awr_byz_spawn_contracts_effect = yes } # versteckt: sonst Tooltip-Fehler mit lokalen Variablen
 		trigger_event = { id = awr_road.12 days = 15 }
 		ai_chance = { base = 100 }
 	}

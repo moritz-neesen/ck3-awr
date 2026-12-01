@@ -141,6 +141,7 @@ awr_enlist_support_odds_value = {
 # Dobroslavs Preis (awr_follower.6)
 awr_smuggler_bribe_value = 25 # 1.20: 50 (Issue 012)
 awr_smuggler_provisions_value = 500 # Dobroslavs Vorräte: knapp bis Konstantinopel
+awr_road_byz_provisions_floor_value = 1000 # Aufbruch nach Konstantinopel (awr_road.6): mindestens so viele Vorräte
 
 # Aurora: Gabe des Schmugglers an Wahrzeichen (See How It's Done). Vanilla 1.21: 2 (1.20: 20); für Aurora sanfter (Issue 012/013)
 awr_smuggler_poi_gold_value = 10
@@ -194,4 +195,4 @@ awr_quest_order_value = {
 awr_byz_gold_goal_value = 100
 awr_byz_provisions_goal_value = 1500
 awr_byz_work_days_max_value = 180
-awr_byz_radius_sq_value = 40000 # 200 Kartenpixel um Konstantinopel: Thrakien und Bithynien
+awr_byz_radius_sq_value = 90000 # 300 Kartenpixel um Konstantinopel: Thrakien, Bithynien, Teile Makedoniens und Anatoliens

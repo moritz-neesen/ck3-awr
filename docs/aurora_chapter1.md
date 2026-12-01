@@ -84,11 +84,11 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
 3. (removed: castle stop and The Next Harbour)
 4. On arrival: Caravan Master Shabbetai (`awr_follower.2`), camp rests 3 days; 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`, max. 3 asks).
 5. Ship to a coastal city in Ragusa/Croatia. On arrival: Dobroslav (`awr_follower.6`, certain; 25 gold bribe; he brings 500 provisions, `awr_smuggler_provisions_value`, just enough for Constantinople). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
-6. 3–5 days later: **Beyond the Pope's Reach** (`awr_road.6`; Dobroslav, or Irene if he did not come) → travel to Constantinople.
+6. 3–5 days later: **Beyond the Pope's Reach** (`awr_road.6`; Dobroslav, or Irene if he did not come) → travel to Constantinople. On departure the camp gets provisions up to at least 1000 (`awr_road_byz_provisions_floor_value`; playtest 2026-12-01: 0 provisions at Thessaloniki).
 7. On arrival: **The Great Church** (`awr_road.7`): prayer in the Hagia Sophia, first vision, Chapter I ends, Hunted ends.
    Fallback: the travel pulse fires `awr_road.7` whenever she is in Constantinople during Chapter I.
 8. 5–8 days later: **An Empty Purse** (`awr_road.10`, speaker Dobroslav, else Leon, else Irene; since 2026-11-30). The light points to Jerusalem, but gold and provisions are gone:
-   - "Then we work first": flag `awr_byz_work`; if fewer than 3 contracts are free near Constantinople (`awr_byz_near_trigger`, 200 px), up to 3 new quick contracts
+   - "Then we work first": flag `awr_byz_work`; if fewer than 3 contracts are free near Constantinople (`awr_byz_near_trigger`, 300 px; AI rulers up to king tier, each added to her contacts first: vanilla `valid_laamp_basic_trigger` allows employers above count tier only as contacts), up to 3 new quick contracts
      without a scheme (transports, construction, train commanders, increase control, find secret; all `laamp_base_*` are scheme contracts and take too long) from rulers with a capital near the city (`awr_byz_spawn_contracts_effect`).
      Hidden check every 15 days (`awr_road.12`): 100 gold and 1500 provisions (`awr_byz_purse_ready_trigger`) or 180 days, and no contract active → **The Road South** (`awr_road.11`);
      else new contracts if needed. `.11`: make haste / scenic route to Jerusalem, or "A little longer" (again in 30 days).

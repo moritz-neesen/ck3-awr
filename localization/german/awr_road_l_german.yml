@@ -7,6 +7,7 @@
  awr_road.6.desc_irene:0 "Irene war den ganzen Tag still. In der Nacht setzt sie sich neben mich und nimmt meine Hand, wie damals, als ich klein war.\n\n»Diese Küste ist Rom noch zu nah, Kind. Die Bischöfe hier lesen die Briefe des Papstes.« Sie blickt nach Osten über das Wasser. »Ich bin in Konstantinopel geboren. Dort ist der Papst nur ein alter Mann im Westen, der mit dem Patriarchen streitet. Seine Männer erreichen dich dort nicht.«"
  awr_road.6.desc_end:0 "\n\nDas Licht steigt im Osten auf. Vielleicht hat Vater das gemeint."
  awr_road.6.a:0 "»Nach Konstantinopel.«"
+ awr_road.6.a.tt:0 "Die letzten Münzen gehen für Pökelfisch und Schiffszwieback drauf: Für die letzte Etappe hat Euer Lager mindestens #V 1000#! Vorräte."
  awr_road.6.b:0 "»Noch nicht.«"
  awr_road.6.b.tt:0 "Ihr geht Euren eigenen Weg. Kapitel I endet, wenn Ihr #V Konstantinopel#! erreicht."
  awr_road.7.t:0 "Die Große Kirche"
