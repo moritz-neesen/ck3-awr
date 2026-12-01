@@ -94,6 +94,7 @@ awr_byz_spawn_contracts_effect = {
 
 # Scope: Aurora, scope:awr_byz_employer. Ein schneller Auftrag ohne Komplott: alle laamp_base_* sind Komplott-Aufträge
 # und dauern länger als die Prüfung (awr_road.12). Erlaubt: Transporte, Bau, Kommandanten ausbilden, Kontrolle erhöhen
+# und Geheimnis finden (hinreisen und spionieren; nicht laamp_help_find_secrets_contract, das startet ein Komplott)
 # (Ereignis-Aufträge, Liste: awr_byz_quick_contract_trigger). Zufall unter den möglichen.
 awr_byz_spawn_one_contract_effect = {
 	random_list = {
@@ -115,6 +116,8 @@ awr_byz_spawn_one_contract_effect = {
 			awr_byz_create_contract_effect = { TYPE = laamp_help_train_commanders_contract } }
 		10 = { trigger = { can_create_task_contract = { type_name = laamp_help_increase_control_contract employer = scope:awr_byz_employer } }
 			awr_byz_create_contract_effect = { TYPE = laamp_help_increase_control_contract } }
+		10 = { trigger = { can_create_task_contract = { type_name = laamp_find_secret_contract employer = scope:awr_byz_employer } }
+			awr_byz_create_contract_effect = { TYPE = laamp_find_secret_contract } }
 	}
 }
 

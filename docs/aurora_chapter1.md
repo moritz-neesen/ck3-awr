@@ -89,7 +89,7 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
    Fallback: the travel pulse fires `awr_road.7` whenever she is in Constantinople during Chapter I.
 8. 5–8 days later: **An Empty Purse** (`awr_road.10`, speaker Dobroslav, else Leon, else Irene; since 2026-11-30). The light points to Jerusalem, but gold and provisions are gone:
    - "Then we work first": flag `awr_byz_work`; if fewer than 3 contracts are free near Constantinople (`awr_byz_near_trigger`, 200 px), up to 3 new quick contracts
-     without a scheme (transports, construction, train commanders, increase control; all `laamp_base_*` are scheme contracts and take too long) from rulers with a capital near the city (`awr_byz_spawn_contracts_effect`).
+     without a scheme (transports, construction, train commanders, increase control, find secret; all `laamp_base_*` are scheme contracts and take too long) from rulers with a capital near the city (`awr_byz_spawn_contracts_effect`).
      Hidden check every 15 days (`awr_road.12`): 100 gold and 1500 provisions (`awr_byz_purse_ready_trigger`) or 180 days, and no contract active → **The Road South** (`awr_road.11`);
      else new contracts if needed. `.11`: make haste / scenic route to Jerusalem, or "A little longer" (again in 30 days).
    - "We go now": straight or scenic route to Jerusalem at once.

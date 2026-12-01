@@ -23,5 +23,6 @@ awr_byz_quick_contract_trigger = {
 		has_task_contract_type = laamp_construction_contract
 		has_task_contract_type = laamp_help_train_commanders_contract
 		has_task_contract_type = laamp_help_increase_control_contract
+		has_task_contract_type = laamp_find_secret_contract
 	}
 }

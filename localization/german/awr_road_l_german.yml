@@ -27,7 +27,7 @@
  awr_road.10.t:0 "Ein leerer Beutel"
  awr_road.10.desc:0 "Noch Tage nach der Hagia Sophia brennt das Licht hinter meinen Augen. Es weist nach Südosten, an den Ländern der Türken vorbei, nach Jerusalem. Ich bin mir sicher.\n\nAber heute Abend leert [awr_speaker.GetFirstName] unseren Beutel auf eine Decke am Feuer, und die Münzen bedecken nicht einmal die Decke. »Das Licht macht uns nicht satt, Herrin. Nach Jerusalem ist es ein langer Weg durch Anatolien und Syrien, und den letzten Fisch haben wir am Goldenen Horn gegessen. Wenn wir so aufbrechen, verhungern wir vor Antiochia.«\n\nIrene blickt auf die Mauern der Stadt, golden in der Abendsonne. »Konstantinopel ist die reichste Stadt der Welt, Kind. Hier finden sogar Fremde Arbeit, wenn sie nicht zu stolz sind, sie anzunehmen.«"
  awr_road.10.a:0 "»Dann arbeiten wir zuerst.«"
- awr_road.10.a.tt:0 "Das Lager bleibt bei #V Konstantinopel#! und nimmt #V Aufträge#! an. Gibt es weniger als drei schnelle (Transport, Bau, Ausbildung, keine Komplotte), kommen neue hinzu.\nHabt Ihr #V 100 Gold#! und #V 1500 Vorräte#!, oder nach einem halben Jahr, ruft der Weg nach Süden wieder."
+ awr_road.10.a.tt:0 "Das Lager bleibt bei #V Konstantinopel#! und nimmt #V Aufträge#! an. Gibt es weniger als drei schnelle (Transport, Bau, Ausbildung, Spionage, keine Komplotte), kommen neue hinzu.\nHabt Ihr #V 100 Gold#! und #V 1500 Vorräte#!, oder nach einem halben Jahr, ruft der Weg nach Süden wieder."
  awr_road.10.b:0 "»Das Licht wird uns versorgen. Wir gehen jetzt, auf dem geraden Weg.«"
  awr_road.10.b.tt:0 "Das Lager reist jetzt nach #V Jerusalem#!. Die Jagd nach dem Licht beginnt, wenn Ihr ankommt."
  awr_road.10.c:0 "»Wir gehen jetzt, aber auf dem malerischen Weg.«"
