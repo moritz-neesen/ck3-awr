@@ -383,7 +383,7 @@ awr_follower.6 = {
 			random_traits = no
 			health = 7
 			diplomacy = 9
-			martial = 12 # Kopfträger (head_porter_validity_trigger): Kampf >= 12 oder demütig/zufrieden/fleißig/athletisch
+			martial = 14 # Kopfträger: gültig ab Kampf 12; Eignung = 2,5 × Kampf + Verwaltung (+15 Logistiker) = 60, „Hervorragend“
 			stewardship = 10
 			intrigue = 16
 			learning = 6
@@ -392,6 +392,7 @@ awr_follower.6 = {
 			trait = deceitful
 			trait = brave
 			trait = fickle
+			trait = logistician # Schmuggler, der Fracht bewegt: +15 Eignung als Kopfträger
 			save_scope_as = awr_follower
 		}
 		scope:awr_follower = { add_character_flag = awr_follower_smuggler }
