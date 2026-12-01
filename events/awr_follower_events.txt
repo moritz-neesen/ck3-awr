@@ -382,7 +382,7 @@ awr_follower.6 = {
 			random_traits = no
 			health = 7
 			diplomacy = 9
-			martial = 8
+			martial = 12 # Kopfträger (head_porter_validity_trigger): Kampf >= 12 oder demütig/zufrieden/fleißig/athletisch
 			stewardship = 10
 			intrigue = 16
 			learning = 6
