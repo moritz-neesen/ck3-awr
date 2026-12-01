@@ -133,6 +133,7 @@ awr_follower.2 = {
 			trait = gregarious
 			trait = greedy
 			trait = honest
+			trait = lifestyle_traveler # Karawanenmeister: +20 Eignung (travel_leader_court_position), von „Gut“ zu „Hervorragend“
 			save_scope_as = awr_follower
 		}
 		scope:awr_follower = { add_character_flag = awr_follower_caravan }
