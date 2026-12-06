@@ -26,6 +26,13 @@ Debug output: `awr_log_effect` (`AWR:` lines in `debug.log`).
 - **Debug decisions** (`is_shown = { debug_only = yes }`): a click in the decision window, with tooltips. Need mod code and loc.
 Proposal: keep run scripts for one-off jumps; add debug decisions only for the steps that a tester uses often.
 
+**Decision 2026-12-06 (user):** build the run scripts first, the debug decisions on top of them.
+Structure that follows from it:
+- All test logic is in scripted effects in the mod: `common/scripted_effects/awr_test_effects.txt`, one effect per step
+  (`awr_test_<name>_effect`). They use only mod and vanilla effects, so the repository has all the logic.
+- A run script is one line: `awr_test_<name>_effect = yes`. The run scripts stay thin and need no update when the logic changes.
+- Later, a debug decision (`is_shown = { debug_only = yes }`) calls the same effect. No second copy of the logic.
+
 ## Work
 1. Move the scripts into the repository (`tools/run/`), with a sync note (copy to the CK3 `run/` folder) or a small sync script.
 2. Shared scripts for all six characters: `awr_goto_N`, `awr_next`, `awr_hold`, `awr_win` (add Nizar and Norbert; Aurora finale = 6).
