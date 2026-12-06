@@ -51,6 +51,20 @@ Rules:
 | [031](031-diwan-mechanics-for-nizar.md) | Evaluate the new Diwan mechanics for the Nizar story | design | 4 | 009, 020 | dropped (in 009) |
 | [032](032-aurora-xp-revisit.md) | Aurora: revisit the sight-XP rule after playtesting | design | 3 | 024 | open |
 
+## Test scripts (2026-12-06)
+
+Console scripts (`run <file>`) to jump to steps and phases. Some exist in the CK3 `run/` folder, outside the repository (see 033).
+
+| No. | Title | Type | Prio | Depends on | Status |
+|---|---|---|---|---|---|
+| [033](033-test-scripts-base.md) | Test scripts: common base for all characters (repository, shared scripts, state dump) | work | 3 | - | open |
+| [034](034-test-scripts-aurora.md) | Test scripts: Aurora (Naples, chapter I, Constantinople, chase, later chapters) | work | 3 | 033 | open |
+| [035](035-test-scripts-mathilde.md) | Test scripts: Mathilde | work | 4 | 033, 014 | open |
+| [036](036-test-scripts-otto.md) | Test scripts: Otto | work | 4 | 033, 014 | open |
+| [037](037-test-scripts-nizar-fatimid.md) | Test scripts: Nizar and the Fatimid crisis | work | 3 | 033, 009 | open |
+| [038](038-test-scripts-nikephoros.md) | Test scripts: Nikephoros | work | 4 | 033 | open |
+| [039](039-test-scripts-norbert.md) | Test scripts: Norbert | work | 4 | 033, 025 | open |
+
 ## Order (2026-11-29)
 
 | Step | Issues | Reason |
@@ -61,6 +75,7 @@ Rules:
 | 4. Game start | 019 | after steps 1 to 3 |
 | 5. Map and rules | 011, 016, 018, 015 | Rome, adventurer and merchant rules, Mainz, Naples |
 | 6. Balance | 012, 013, 017 | gold, Aurora, follower gifts, in this sequence |
+| 6b. Test scripts | 033, 034, 037 | base first, then the two stories in test; 035, 036, 038 with their tests, 039 with 025 |
 | 7. Tests | 022, 024, 032, 021, 027 | Fatimid crisis, Aurora (then her XP rule), Nizar, chapter system |
 | 8. Design | 009, 020, 014, 028 | Caliphate and Nizar's texts, then Guelphs and Ghibellines and the research documents |
 | 9. New content | 025, 023 | Norbert, then the chase after India |
