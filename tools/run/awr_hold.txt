@@ -1,0 +1,2 @@
+﻿# AWR-Test: Finale-Zähler auf 120 Monate
+awr_test_hold_effect = yes

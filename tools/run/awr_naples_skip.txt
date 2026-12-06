@@ -1,0 +1,2 @@
+﻿# AWR-Test: Neapel, Sprung zum Sterbebett (Spieler = Sergios)
+awr_test_naples_skip_effect = yes

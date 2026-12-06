@@ -1,6 +1,6 @@
 ﻿# 033 - Test scripts: common base for all characters
 
-- Status: open
+- Status: in work (built 2026-12-06, not tested in game)
 - Type: work
 - Priority: 3 (1 = first)
 - Depends on: -
@@ -44,3 +44,10 @@ Structure that follows from it:
    not only the chapter number. Each character issue (034–039) lists the states.
 
 Character issues: 034 Aurora, 035 Mathilde, 036 Otto, 037 Nizar and the Fatimid crisis, 038 Nikephoros, 039 Norbert.
+
+## Built 2026-12-06
+- `common/scripted_effects/awr_test_effects.txt`, `events/awr_test_events.txt`, `tools/run/` (one-line scripts), `tools/sync_run.sh`,
+  `docs/testing.md` (list of all scripts).
+- Shared: `goto` 1–6, `next`, `hold`, `win`, `unwin`, `state`, `refill` – now with Nizar; Aurora finale = 6.
+- The old scripts of the Fatimid crisis, Nizar and Otto are copied into `tools/run/` unchanged (036, 037 move them into effects).
+- Open: test in game; then mark done.

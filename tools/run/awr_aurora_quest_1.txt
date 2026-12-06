@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Jagd nach dem Licht, Start in Jerusalem
+awr_test_aurora_quest_effect = { STEP = 1 COUNTY = c_jerusalem }

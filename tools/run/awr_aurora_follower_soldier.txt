@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Gefolgsmann soldier bietet sich an (awr_follower.1)
+awr_test_aurora_follower_effect = { N = 1 KEY = soldier }

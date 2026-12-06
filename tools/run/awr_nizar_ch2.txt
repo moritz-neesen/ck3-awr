@@ -1,0 +1,55 @@
+﻿# Nizar direkt in Kapitel II (Machtkampf), möglichst genau im Zustand nach Kapitel I.
+# In einem neuen Spiel nach dem ersten Tag ausführen (Nasirs Garde entsteht erst am zweiten Tag).
+
+# 1) Der Aufstand hat stattgefunden (die Not löst keinen zweiten aus)
+set_global_variable = { name = awr_fatimid_revolt_triggered value = yes }
+
+# 2) Die große Not endet
+global_var:awr_famine_situation ?= {
+	end_situation = yes
+}
+
+character:3096 = {
+	# 3) Aufstand: Der Kalif war pleite (der Aufstand kommt bei leerer Schatzkammer) und wurde geplündert – wie awr_fatimid.3
+	if = {
+		limit = {
+			has_treasury = yes
+			treasury > 0
+		}
+		remove_treasury = treasury
+	}
+	if = {
+		limit = { has_treasury = yes }
+		remove_treasury = 200
+	}
+	remove_short_term_gold = 200
+	add_prestige = medium_prestige_loss
+	character:awr_nasir_al_dawla ?= { add_gold = 200 }
+
+	# 4) Nasir wird gefestigter Regent (Macht 90), Rasad geht ins Exil – awr_fatimid.5
+	trigger_event = awr_fatimid.5
+
+	# 5) al-Majid designierter Erbe – wie awr_fatimid.4 (ohne dessen Fenster)
+	character:3098 ?= { save_scope_as = awr_majid }
+	if = {
+		limit = { exists = scope:awr_majid }
+		set_designated_heir = scope:awr_majid
+	}
+}
+
+character:41706 = {
+	# 6) Nizars Frust aus den Nachrichten aus Kairo – awr_fatimid.11 und .12
+	add_stress = minor_stress_gain
+	add_stress = medium_stress_gain
+	character:3098 ?= { save_scope_as = awr_majid }
+	if = {
+		limit = { exists = scope:awr_majid }
+		add_opinion = {
+			target = scope:awr_majid
+			modifier = hate_opinion
+			opinion = -30
+		}
+	}
+	# 7) Kapitel I abschließen: Anhänger Nasirs verteilen, Ereignis awr_chapter.41, Kapitel II
+	awr_nizar_chapter_1_complete_effect = yes
+}

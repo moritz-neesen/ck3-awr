@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Gefolgsmann chaplain bietet sich an (awr_follower.5)
+awr_test_aurora_follower_effect = { N = 5 KEY = chaplain }

@@ -57,8 +57,8 @@ Console scripts (`run <file>`) to jump to steps and phases. Some exist in the CK
 
 | No. | Title | Type | Prio | Depends on | Status |
 |---|---|---|---|---|---|
-| [033](033-test-scripts-base.md) | Test scripts: common base for all characters (repository, shared scripts, state dump) | work | 3 | - | open |
-| [034](034-test-scripts-aurora.md) | Test scripts: Aurora (Naples, chapter I, Constantinople, chase, later chapters) | work | 3 | 033 | open |
+| [033](033-test-scripts-base.md) | Test scripts: common base for all characters (repository, shared scripts, state dump) | work | 3 | - | in work |
+| [034](034-test-scripts-aurora.md) | Test scripts: Aurora (Naples, chapter I, Constantinople, chase, later chapters) | work | 3 | 033 | in work |
 | [035](035-test-scripts-mathilde.md) | Test scripts: Mathilde | work | 4 | 033, 014 | open |
 | [036](036-test-scripts-otto.md) | Test scripts: Otto | work | 4 | 033, 014 | open |
 | [037](037-test-scripts-nizar-fatimid.md) | Test scripts: Nizar and the Fatimid crisis | work | 3 | 033, 009 | open |

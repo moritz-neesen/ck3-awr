@@ -1,0 +1,2 @@
+﻿# AWR-Test: Sprung in Kapitel 5 der eigenen Geschichte (ohne Event und Meldung)
+awr_test_goto_effect = { N = 5 }

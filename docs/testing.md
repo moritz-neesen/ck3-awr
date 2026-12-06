@@ -1,0 +1,48 @@
+﻿# Test scripts
+
+Issue 033 (base), 034 (Aurora). Built 2026-12-06, **not tested in game yet**.
+
+## How it works
+- All test logic is in `common/scripted_effects/awr_test_effects.txt` (one effect per step, `awr_test_<name>_effect`).
+  Helper events: `events/awr_test_events.txt` (namespace `awr_test`).
+- Each script in `tools/run/` is one line that calls one effect.
+- Copy the scripts into the CK3 folder `run/`: `sh tools/sync_run.sh` (overwrites files with the same name, deletes nothing).
+- In the game (debug mode), open the console and enter `run <file>`, for example `run awr_goto_2.txt`.
+  The scripts run for the player character.
+- Check the result: `run awr_state.txt`, then search `AWR: Test: state` in `debug.log`. The values are under
+  "Saved event targets" (`awr_dbg_*`).
+- Later: debug decisions (`is_shown = { debug_only = yes }`) call the same effects.
+
+## Shared scripts (all stories: Aurora, Mathilde, Nikephoros, Otto, Nizar)
+| Script | Effect |
+|---|---|
+| `awr_goto_1` … `awr_goto_6` | Jump to chapter N of the own story (no event, no toast, counters 0). Aurora from chapter 2: state after chapter I (escaped, Hunted ended) |
+| `awr_next` | Complete the current chapter (event, toast, reward). On the finale: victory |
+| `awr_hold` | Finale counter to 120 months |
+| `awr_win` / `awr_unwin` | Win at once (sets `global_var:awr_victor`) / remove the stored winner |
+| `awr_state` | Write the story state (and Aurora's flags and values) to the log |
+| `awr_refill` | +500 gold, +500 prestige, +300 piety, provisions to full |
+| `awr_naples_skip` | Naples: jump to the deathbed (player = Sergios) |
+
+Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: no story yet (025, 039).
+
+## Aurora
+| Script | Effect | When |
+|---|---|---|
+| `awr_aurora_harbour` | Leon comes (if missing), the hunt runs (7 days head start), camp to Ravenna; after 3 days `awr_road.4` (Shabbetai, then the normal chain) | Chapter I, after the flight |
+| `awr_aurora_byz` | Leon, Shabbetai, Dobroslav come (if missing; +25 gold), camp to Constantinople; after 3 days the Hagia Sophia | Chapter I |
+| `awr_aurora_work` | Chapter II (completes chapter I if needed), camp to Constantinople, "An Empty Purse" | any time |
+| `awr_aurora_quest_1` | Camp to Jerusalem: the chase starts (`awr_quest.1`) | any time |
+| `awr_aurora_quest_3` … `_17` | The stop is the next target, camp jumps there, the stop fires | any time |
+| `awr_aurora_capture` | Capture attempt now: no pause, certain roll (the county holder must be a valid hunter) | Chapter I |
+| `awr_aurora_hunted_event` | One Hunted event now | Chapter I |
+| `awr_aurora_contracts` | Spawn contracts near Constantinople now | any time |
+| `awr_aurora_kidnap` | The holder of her county starts an abduction scheme against her | any time |
+| `awr_aurora_convent` | Handover to the Pope: convent in Rome | any time |
+| `awr_aurora_follower_<key>` | The follower offers to join (his event): soldier, caravan, merchant, scholar, chaplain, smuggler, bard, huntsman | any time |
+
+The flight itself: start as Sergios, `awr_naples_skip`, then play the takeover.
+
+## Old scripts (not yet in the new structure; 036, 037)
+`awr_famine_*`, `awr_fatimid_*`, `awr_nizar_ch2`, `awr_saxony`, `awr_test_guard`, `awr_test_maa`, `awr_test_war_nizar`,
+`awr_test_war_regent`. See `docs/fatimid_crisis.md` "Test (console)".

@@ -1,6 +1,6 @@
 ﻿# 034 - Test scripts: Aurora (Naples, chapter I, Constantinople, chase, later chapters)
 
-- Status: open
+- Status: in work (first part built 2026-12-06, not tested in game)
 - Type: work
 - Priority: 3 (1 = first)
 - Depends on: 033
@@ -29,3 +29,13 @@
 - Many states depend on travel (`start_travel_plan`); a script can use `teleport` style effects only where they exist (check
   `set_location` / domicile move effects in 1.21).
 - Test list: issue 024.
+
+## Built 2026-12-06 (see `docs/testing.md`)
+`awr_aurora_harbour`, `_byz`, `_work`, `_quest_1` and `_3` … `_17`, `_capture`, `_hunted_event`, `_contracts`, `_kidnap`, `_convent`,
+`_follower_<key>`; `awr_goto_N` sets the state after chapter I for N ≥ 2.
+Camp jumps use `move_domicile` (vanilla effect); a stop is also checked one day later (`awr_test.3`).
+
+Not built yet:
+- `awr_aurora_flight` (use `awr_naples_skip` and play the takeover).
+- Chapters 3–6 with the goals of the earlier chapters done (followers, POI points, army, titles).
+- Vision and sign now; the steppe rider (Head Groom) as follower.

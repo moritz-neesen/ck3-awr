@@ -1,0 +1,1 @@
+﻿character:3096 = { trigger_event = awr_famine.1 }

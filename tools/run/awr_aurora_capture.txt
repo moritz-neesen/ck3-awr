@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Festnahmeversuch jetzt (Kapitel I)
+awr_test_aurora_capture_effect = yes

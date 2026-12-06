@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Übergabe an den Papst, Kloster in Rom
+awr_test_aurora_convent_effect = yes

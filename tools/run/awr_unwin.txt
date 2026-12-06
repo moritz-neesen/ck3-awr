@@ -1,0 +1,2 @@
+﻿# AWR-Test: gespeicherten Sieger entfernen
+awr_test_unwin_effect = yes

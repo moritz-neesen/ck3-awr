@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Gefolgsmann merchant bietet sich an (awr_follower.3)
+awr_test_aurora_follower_effect = { N = 3 KEY = merchant }

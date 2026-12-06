@@ -1,0 +1,8 @@
+﻿# Test 2: Krieg Nasir gegen Nizar im selben Reich (Nizar ist noch Statthalter). Kriegsfenster und error.log prüfen.
+character:awr_nasir_al_dawla = {
+	start_war = {
+		cb = awr_turkish_revolt_war
+		target = character:41706
+		target_title = title:d_palestine
+	}
+}

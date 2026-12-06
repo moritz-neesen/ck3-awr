@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Gefolgsmann scholar bietet sich an (awr_follower.4)
+awr_test_aurora_follower_effect = { N = 4 KEY = scholar }

@@ -1,0 +1,2 @@
+﻿# AWR-Test: Gold, Prestige, Frömmigkeit, Vorräte
+awr_test_refill_effect = yes

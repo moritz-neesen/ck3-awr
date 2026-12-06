@@ -1,0 +1,1 @@
+﻿awr_famine_start_effect = yes

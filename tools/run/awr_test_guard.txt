@@ -1,0 +1,2 @@
+﻿# Garde-Test: Regimenter Nasirs neu aufstellen (nur in einem Spiel, in dem er noch keine hat)
+character:awr_nasir_al_dawla = { trigger_event = awr_fatimid.7 }

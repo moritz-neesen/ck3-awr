@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 13 (c_cholamandalam)
+awr_test_aurora_quest_effect = { STEP = 13 COUNTY = c_cholamandalam }

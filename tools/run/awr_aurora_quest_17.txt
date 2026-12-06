@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 17 (c_somnath)
+awr_test_aurora_quest_effect = { STEP = 17 COUNTY = c_somnath }

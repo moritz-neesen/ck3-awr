@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Sprung an den Adria-Hafen (Kapitel I, nach der Flucht)
+awr_test_aurora_harbour_effect = yes

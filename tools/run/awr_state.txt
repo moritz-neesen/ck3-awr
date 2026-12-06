@@ -1,0 +1,2 @@
+﻿# AWR-Test: Zustand ins debug.log (Zeile "AWR: Test: state")
+awr_test_state_effect = yes

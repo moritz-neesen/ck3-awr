@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 12 (c_magadha)
+awr_test_aurora_quest_effect = { STEP = 12 COUNTY = c_magadha }

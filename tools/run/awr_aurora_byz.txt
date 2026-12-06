@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Sprung nach Konstantinopel, Hagia Sophia (Kapitel I)
+awr_test_aurora_byz_effect = yes

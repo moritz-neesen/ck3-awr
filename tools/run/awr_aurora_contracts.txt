@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Aufträge um Konstantinopel erzeugen
+awr_test_aurora_contracts_effect = yes

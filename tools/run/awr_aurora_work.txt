@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Arbeit in Konstantinopel ("Ein leerer Beutel")
+awr_test_aurora_work_effect = yes

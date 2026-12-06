@@ -1,0 +1,9 @@
+﻿# Test 3: Erst Regentschaft herstellen (run awr_fatimid_vizier.txt, einen Tag warten), dann dies:
+# Nasir erklärt seinem Lehnsherrn (Kalif) den Krieg. Endet die Regentschaft? Wird ein neuer Regent gesucht (wer)?
+character:awr_nasir_al_dawla = {
+	start_war = {
+		cb = awr_turkish_revolt_war
+		target = character:3096
+		target_title = title:d_cairo
+	}
+}

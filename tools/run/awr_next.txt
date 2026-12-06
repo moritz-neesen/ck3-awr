@@ -1,0 +1,2 @@
+﻿# AWR-Test: aktuelles Kapitel abschließen (Event, Meldung, Belohnung; Finale = Sieg)
+awr_test_next_effect = yes

@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Gefolgsmann bard bietet sich an (awr_follower.7)
+awr_test_aurora_follower_effect = { N = 7 KEY = bard }

@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Gefolgsmann huntsman bietet sich an (awr_follower.8)
+awr_test_aurora_follower_effect = { N = 8 KEY = huntsman }

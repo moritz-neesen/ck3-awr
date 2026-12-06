@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Gefolgsmann smuggler bietet sich an (awr_follower.6)
+awr_test_aurora_follower_effect = { N = 6 KEY = smuggler }

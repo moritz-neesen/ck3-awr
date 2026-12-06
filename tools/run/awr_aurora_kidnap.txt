@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Entführungskomplott des Grafschaftsherrn
+awr_test_aurora_kidnap_effect = yes

@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: ein Gejagt-Event jetzt
+awr_test_aurora_hunted_event_effect = yes

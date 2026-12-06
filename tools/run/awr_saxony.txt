@@ -1,0 +1,3 @@
+﻿# AWR-Test: Sachsen ersetzt Angria in der Kurfuerstenliste (wie nach der Entscheidung "Erschafft das Kurfuerstentum Sachsen").
+# Danach im HRR-Fenster die Kurfuersten pruefen.
+awr_saxony_elector_effect = yes

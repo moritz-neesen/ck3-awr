@@ -1,0 +1,545 @@
+﻿# Alle Wege führen nach Rom – Test-Effekte (Issue 033, Entscheidung 2026-12-06)
+# Die ganze Test-Logik steht hier. Aufruf:
+#   - Konsole: run <datei>  (Skripte in tools/run/, eine Zeile je Skript; Kopie in den CK3-Ordner run/ mit tools/sync_run.sh)
+#   - später: Debug-Entscheidungen (is_shown = { debug_only = yes }) rufen dieselben Effekte auf
+# Scope: der Spielercharakter (root der Konsole). Nur für Testspielstände.
+# Liste aller Skripte: docs/testing.md
+
+# ===== Gemeinsam: Kapitel-System =====
+
+# Scope: Geschichte. Kapitel setzen ohne Event und Meldung, Zähler auf 0. $N$ = Kapitel
+awr_test_story_set_chapter_effect = {
+	set_variable = { name = awr_chapter value = $N$ }
+	set_variable = { name = awr_goal_days value = 0 }
+	set_variable = { name = awr_hold_months value = 0 }
+}
+
+# Scope: Spieler. Sprung in Kapitel $N$ der eigenen Geschichte (ohne Event und Meldung; Finale-Zähler 0).
+# Aurora ab Kapitel II: auch der Zustand nach Kapitel I (entkommen, Gejagt vorbei, geführte Reise beendet).
+awr_test_goto_effect = {
+	set_local_variable = { name = awr_test_n value = $N$ }
+	if = {
+		limit = { owns_story_of_type = awr_story_aurora }
+		random_owned_story = {
+			limit = { story_type = awr_story_aurora }
+			awr_test_story_set_chapter_effect = { N = $N$ }
+
+		}
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_mathilde }
+		random_owned_story = {
+			limit = { story_type = awr_story_mathilde }
+			awr_test_story_set_chapter_effect = { N = $N$ }
+			awr_story_mathilde_update_display_effect = yes
+		}
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_nikephoros }
+		random_owned_story = {
+			limit = { story_type = awr_story_nikephoros }
+			awr_test_story_set_chapter_effect = { N = $N$ }
+			awr_story_nikephoros_update_display_effect = yes
+		}
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_otto }
+		random_owned_story = {
+			limit = { story_type = awr_story_otto }
+			awr_test_story_set_chapter_effect = { N = $N$ }
+			awr_story_otto_update_display_effect = yes
+		}
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_nizar }
+		random_owned_story = {
+			limit = { story_type = awr_story_nizar }
+			awr_test_story_set_chapter_effect = { N = $N$ }
+			awr_story_nizar_update_display_effect = yes
+		}
+	}
+	if = {
+		limit = {
+			owns_story_of_type = awr_story_aurora
+			local_var:awr_test_n >= 2
+		}
+		awr_test_aurora_after_chapter_1_state_effect = yes
+	}
+	awr_log_effect = { MSG = "Test: goto Kapitel $N$" }
+}
+
+# Scope: Spieler. Schließt das aktuelle Kapitel der eigenen Geschichte ab (Kapitel-Event, Meldung, Belohnung; Finale = Sieg)
+awr_test_next_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_aurora }
+		if = {
+			limit = { any_owned_story = { story_type = awr_story_aurora var:awr_chapter = 1 } }
+			awr_aurora_chapter_1_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_aurora var:awr_chapter = 2 } }
+			awr_aurora_chapter_2_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_aurora var:awr_chapter = 3 } }
+			awr_aurora_chapter_3_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_aurora var:awr_chapter = 4 } }
+			awr_aurora_chapter_4_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_aurora var:awr_chapter = 5 } }
+			awr_aurora_chapter_5_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_aurora var:awr_chapter = 6 } }
+			awr_aurora_chapter_6_complete_effect = yes
+		}
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_mathilde }
+		if = {
+			limit = { any_owned_story = { story_type = awr_story_mathilde var:awr_chapter = 1 } }
+			awr_mathilde_chapter_1_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_mathilde var:awr_chapter = 2 } }
+			awr_mathilde_chapter_2_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_mathilde var:awr_chapter = 3 } }
+			awr_mathilde_chapter_3_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_mathilde var:awr_chapter = 4 } }
+			awr_mathilde_chapter_4_complete_effect = yes
+		}
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_nikephoros }
+		if = {
+			limit = { any_owned_story = { story_type = awr_story_nikephoros var:awr_chapter = 1 } }
+			awr_nikephoros_chapter_1_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_nikephoros var:awr_chapter = 2 } }
+			awr_nikephoros_chapter_2_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_nikephoros var:awr_chapter = 3 } }
+			awr_nikephoros_chapter_3_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_nikephoros var:awr_chapter = 4 } }
+			awr_nikephoros_chapter_4_complete_effect = yes
+		}
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_otto }
+		if = {
+			limit = { any_owned_story = { story_type = awr_story_otto var:awr_chapter = 1 } }
+			awr_otto_chapter_1_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_otto var:awr_chapter = 2 } }
+			awr_otto_chapter_2_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_otto var:awr_chapter = 3 } }
+			awr_otto_chapter_3_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_otto var:awr_chapter = 4 } }
+			awr_otto_chapter_4_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_otto var:awr_chapter = 5 } }
+			awr_otto_chapter_5_complete_effect = yes
+		}
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_nizar }
+		if = {
+			limit = { any_owned_story = { story_type = awr_story_nizar var:awr_chapter = 1 } }
+			awr_nizar_chapter_1_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_nizar var:awr_chapter = 2 } }
+			awr_nizar_chapter_2_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_nizar var:awr_chapter = 3 } }
+			awr_nizar_chapter_3_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_nizar var:awr_chapter = 4 } }
+			awr_nizar_chapter_4_complete_effect = yes
+		}
+	}
+	awr_log_effect = { MSG = "Test: next (Kapitel abgeschlossen)" }
+}
+
+# Scope: Spieler. Finale-Zähler auf 120 Monate (ist das Finale-Ziel erfüllt, wird die Finale-Entscheidung gültig)
+awr_test_hold_effect = {
+	every_owned_story = {
+		limit = {
+			OR = {
+				story_type = awr_story_aurora
+				story_type = awr_story_mathilde
+				story_type = awr_story_nikephoros
+				story_type = awr_story_otto
+				story_type = awr_story_nizar
+			}
+		}
+		set_variable = { name = awr_hold_months value = 120 }
+	}
+	awr_log_effect = { MSG = "Test: hold (Finale-Zähler 120)" }
+}
+
+# Scope: Spieler. Sprung ins Finale und sofortiger Sieg (Sieg-Events für alle).
+# ACHTUNG: setzt global_var:awr_victor – danach kein weiterer Sieg in diesem Spielstand (awr_test_unwin_effect).
+awr_test_win_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_aurora }
+		random_owned_story = {
+			limit = { story_type = awr_story_aurora }
+			set_variable = { name = awr_chapter value = 6 }
+		}
+		awr_aurora_chapter_6_complete_effect = yes
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_mathilde }
+		random_owned_story = {
+			limit = { story_type = awr_story_mathilde }
+			set_variable = { name = awr_chapter value = 4 }
+		}
+		awr_mathilde_chapter_4_complete_effect = yes
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_nikephoros }
+		random_owned_story = {
+			limit = { story_type = awr_story_nikephoros }
+			set_variable = { name = awr_chapter value = 4 }
+		}
+		awr_nikephoros_chapter_4_complete_effect = yes
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_otto }
+		random_owned_story = {
+			limit = { story_type = awr_story_otto }
+			set_variable = { name = awr_chapter value = 5 }
+		}
+		awr_otto_chapter_5_complete_effect = yes
+	}
+	if = {
+		limit = { owns_story_of_type = awr_story_nizar }
+		random_owned_story = {
+			limit = { story_type = awr_story_nizar }
+			set_variable = { name = awr_chapter value = 4 }
+		}
+		awr_nizar_chapter_4_complete_effect = yes
+	}
+	awr_log_effect = { MSG = "Test: win" }
+}
+
+# Scope: beliebig. Entfernt den gespeicherten Sieger
+awr_test_unwin_effect = {
+	if = {
+		limit = { exists = global_var:awr_victor }
+		remove_global_variable = awr_victor
+	}
+	awr_log_effect = { MSG = "Test: unwin" }
+}
+
+# Scope: Spieler. Gold, Prestige, Frömmigkeit, Vorräte
+awr_test_refill_effect = {
+	add_gold = 500
+	add_prestige = 500
+	add_piety = 300
+	domicile ?= { change_provisions = max_provisions }
+	awr_log_effect = { MSG = "Test: refill" }
+}
+
+# Scope: Spieler. Zustand ins Log (debug.log, Zeile "AWR: Test: state"; Werte stehen unter "Saved event targets")
+awr_test_state_effect = {
+	every_owned_story = {
+		save_scope_as = awr_dbg_story
+		if = {
+			limit = { has_variable = awr_chapter }
+			save_scope_value_as = { name = awr_dbg_chapter value = var:awr_chapter }
+		}
+		if = {
+			limit = { has_variable = awr_goal_days }
+			save_scope_value_as = { name = awr_dbg_goal_days value = var:awr_goal_days }
+		}
+		if = {
+			limit = { has_variable = awr_hold_months }
+			save_scope_value_as = { name = awr_dbg_hold_months value = var:awr_hold_months }
+		}
+		if = {
+			limit = { has_variable = awr_poi_points }
+			save_scope_value_as = { name = awr_dbg_poi_points value = var:awr_poi_points }
+		}
+		if = {
+			limit = { has_variable = awr_followers }
+			save_scope_value_as = { name = awr_dbg_followers value = var:awr_followers }
+		}
+	}
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_test_aurora_state_values_effect = yes
+	}
+	if = {
+		limit = { exists = global_var:awr_victor }
+		save_scope_value_as = { name = awr_dbg_victor_set value = flag:yes }
+	}
+	awr_log_effect = { MSG = "Test: state" }
+}
+
+# ===== Naples (Spielstart) =====
+
+# Scope: Spieler (Sergios). Sprung zum Sterbebett: Legat als Regent, dann awr_naples.4 (früher run/awr_naples_skip.txt)
+awr_test_naples_skip_effect = {
+	set_global_variable = awr_naples_started
+	awr_naples_create_legate_effect = yes
+	trigger_event = awr_naples.4
+	awr_log_effect = { MSG = "Test: Neapel, Sterbebett" }
+}
+
+# ===== Aurora (Issue 034) =====
+
+# Scope: Aurora. Geführte Reise und laufende Reise beenden
+awr_test_aurora_stop_road_effect = {
+	if = {
+		limit = { has_character_flag = awr_road_guided }
+		remove_character_flag = awr_road_guided
+	}
+	if = {
+		limit = { has_character_flag = awr_hagia_pending }
+		remove_character_flag = awr_hagia_pending
+	}
+	current_travel_plan ?= { abort_travel_plan = yes }
+}
+
+# Scope: Aurora. Lager sofort nach $PROVINCE$ (der Charakter ist im Lager). Löst on_domicile_moved aus.
+awr_test_aurora_move_effect = {
+	current_travel_plan ?= { abort_travel_plan = yes }
+	domicile ?= { move_domicile = $PROVINCE$ }
+}
+
+# Scope: Aurora. Zustand nach Kapitel I (wie awr_road.7): entkommen, Gejagt vorbei, geführte Reise beendet
+awr_test_aurora_after_chapter_1_state_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = awr_aurora_escaped } }
+		add_character_flag = awr_aurora_escaped
+	}
+	awr_test_aurora_stop_road_effect = yes
+	awr_hunted_end_effect = yes
+}
+
+# Scope: Aurora. Sicher in Kapitel II: ist sie noch in Kapitel I, schließt es normal ab (Meldung, Prestige)
+awr_test_aurora_ensure_chapter_2_effect = {
+	if = {
+		limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 } }
+		awr_aurora_chapter_1_complete_effect = yes
+	}
+	awr_test_aurora_after_chapter_1_state_effect = yes
+}
+
+# Scope: Aurora. Ein Gefolgsmann bietet sich jetzt an (Event awr_follower.$N$, Schlüssel $KEY$), wenn er noch nicht da ist
+#   1 soldier (Leon), 2 caravan (Shabbetai), 3 merchant (Farrukhzad), 4 scholar (Rodelinda), 5 chaplain (Nikolaos),
+#   6 smuggler (Dobroslav), 7 bard (Peire), 8 huntsman (Vardan)
+awr_test_aurora_follower_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = awr_follower_$KEY$_joined } }
+		if = {
+			limit = { has_character_flag = awr_follower_$KEY$_offered }
+			remove_character_flag = awr_follower_$KEY$_offered
+		}
+		trigger_event = awr_follower.$N$
+	}
+	awr_log_effect = { MSG = "Test: Gefolgsmann $KEY$ (awr_follower.$N$)" }
+}
+
+# Scope: Aurora (Kapitel I, gejagt). Sprung an den Adria-Hafen: Leon kommt (falls nicht da), die Jagd läuft (7 Tage Vorsprung),
+# Lager nach Ravenna, nach 3 Tagen awr_road.4 (Shabbetai, dann Kontakte in Dalmatien – weiter wie im normalen Spiel)
+awr_test_aurora_harbour_effect = {
+	if = {
+		limit = {
+			character:awr_aurora ?= this
+			has_character_flag = awr_hunted
+		}
+		awr_test_aurora_stop_road_effect = yes
+		awr_hunted_chase_begins_effect = yes
+		awr_test_aurora_follower_effect = { N = 1 KEY = soldier }
+		awr_test_aurora_move_effect = { PROVINCE = title:c_ravenna.title_province }
+		trigger_event = { id = awr_test.1 days = 3 }
+		awr_log_effect = { MSG = "Test: Aurora am Hafen (Ravenna)" }
+	}
+	else = { awr_log_effect = { MSG = "Test: harbour nur für Aurora in Kapitel I (nach der Flucht)" } }
+}
+
+# Scope: Aurora (Kapitel I). Sprung nach Konstantinopel: Leon, Shabbetai, Dobroslav kommen (falls nicht da; 25 Gold für Dobroslav),
+# Lager nach Konstantinopel, nach 3 Tagen die Hagia Sophia (awr_road.7)
+awr_test_aurora_byz_effect = {
+	if = {
+		limit = {
+			character:awr_aurora ?= this
+			NOT = { has_character_flag = awr_aurora_escaped }
+		}
+		awr_test_aurora_stop_road_effect = yes
+		add_gold = awr_smuggler_bribe_value
+		awr_test_aurora_follower_effect = { N = 1 KEY = soldier }
+		awr_test_aurora_follower_effect = { N = 2 KEY = caravan }
+		awr_test_aurora_follower_effect = { N = 6 KEY = smuggler }
+		awr_test_aurora_move_effect = { PROVINCE = title:c_byzantion.title_province }
+		trigger_event = { id = awr_test.2 days = 3 }
+		awr_log_effect = { MSG = "Test: Aurora nach Konstantinopel" }
+	}
+	else = { awr_log_effect = { MSG = "Test: byz nur für Aurora in Kapitel I" } }
+}
+
+# Scope: Aurora. Sprung in die Arbeit in Konstantinopel: Kapitel II, Lager in Konstantinopel, "Ein leerer Beutel" (awr_road.10)
+awr_test_aurora_work_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_test_aurora_ensure_chapter_2_effect = yes
+		if = {
+			limit = { has_character_flag = awr_byz_work }
+			remove_character_flag = awr_byz_work
+		}
+		if = {
+			limit = { has_character_flag = awr_quest_started }
+			remove_character_flag = awr_quest_started
+		}
+		awr_test_aurora_move_effect = { PROVINCE = title:c_byzantion.title_province }
+		trigger_event = { id = awr_road.10 days = 1 }
+		awr_log_effect = { MSG = "Test: Aurora, Arbeit in Konstantinopel" }
+	}
+}
+
+# Scope: Aurora. Sprung zu einer Station der Jagd nach dem Licht. $STEP$ = Event-Nummer, $COUNTY$ = Grafschaft
+#   STEP 1 = Jerusalem (Start, awr_quest.1); 3–17 = Stationen. Das Lager springt dorthin, die Station feuert.
+awr_test_aurora_quest_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_test_aurora_ensure_chapter_2_effect = yes
+		if = {
+			limit = { has_character_flag = awr_byz_work }
+			remove_character_flag = awr_byz_work
+		}
+		set_local_variable = { name = awr_test_step value = $STEP$ }
+		if = {
+			limit = { local_var:awr_test_step >= 3 }
+			if = {
+				limit = { NOT = { has_character_flag = awr_quest_started } }
+				add_character_flag = awr_quest_started
+			}
+			awr_quest_set_target_effect = { STEP = $STEP$ COUNTY = $COUNTY$ }
+		}
+		else = {
+			if = {
+				limit = { has_character_flag = awr_quest_started }
+				remove_character_flag = awr_quest_started
+			}
+			if = {
+				limit = { has_variable = awr_quest_target }
+				remove_variable = awr_quest_target
+			}
+		}
+		awr_test_aurora_move_effect = { PROVINCE = title:$COUNTY$.title_province }
+		trigger_event = { id = awr_test.3 days = 1 } # falls on_domicile_moved die Station nicht schon ausgelöst hat
+		awr_log_effect = { MSG = "Test: Aurora, Station $STEP$ ($COUNTY$)" }
+	}
+}
+
+# Scope: Aurora (gejagt). Festnahmeversuch jetzt: ohne Pause, sicherer Wurf, Stufe mindestens 1
+awr_test_aurora_capture_effect = {
+	if = {
+		limit = { has_character_flag = awr_hunted }
+		if = {
+			limit = { has_character_flag = awr_apprehend_cooldown }
+			remove_character_flag = awr_apprehend_cooldown
+		}
+		if = {
+			limit = { NOT = { has_character_flag = awr_apprehend_first } }
+			add_character_flag = awr_apprehend_first
+		}
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_variable = awr_hunted_tier }
+					var:awr_hunted_tier <= 0
+				}
+			}
+			set_variable = { name = awr_hunted_tier value = 1 }
+		}
+		awr_log_effect = { MSG = "Test: Festnahmeversuch (folgt keine Zeile 'Festnahme: Herrscher gefragt', ist der Grafschaftsherr ungeeignet)" }
+		awr_hunted_apprehend_roll_effect = yes
+	}
+	else = { awr_log_effect = { MSG = "Test: capture nur, solange sie gejagt wird (Kapitel I)" } }
+}
+
+# Scope: Aurora (gejagt). Ein Gejagt-Event jetzt (ohne Abklingzeit)
+awr_test_aurora_hunted_event_effect = {
+	if = {
+		limit = { has_character_flag = awr_hunted }
+		if = {
+			limit = { has_character_flag = awr_hunted_event_cooldown }
+			remove_character_flag = awr_hunted_event_cooldown
+		}
+		awr_hunted_pick_event_effect = yes
+		awr_log_effect = { MSG = "Test: Gejagt-Event" }
+	}
+}
+
+# Scope: Aurora. Aufträge um Konstantinopel jetzt erzeugen (wie awr_road.10/.12)
+awr_test_aurora_contracts_effect = {
+	awr_byz_spawn_contracts_effect = yes
+}
+
+# Scope: Aurora. Der Herr ihrer Grafschaft beginnt ein Entführungskomplott gegen sie (wie awr_hunted.20.c)
+awr_test_aurora_kidnap_effect = {
+	location.county.holder ?= {
+		if = {
+			limit = { NOT = { this = root } }
+			save_scope_as = awr_test_kidnapper
+		}
+	}
+	if = {
+		limit = { exists = scope:awr_test_kidnapper }
+		scope:awr_test_kidnapper = {
+			start_scheme = {
+				type = abduct
+				target_character = root
+			}
+			add_character_flag = awr_valerian_kidnapper
+		}
+		add_character_flag = awr_kidnap_target
+		awr_log_effect = { MSG = "Test: Entführungskomplott" }
+	}
+}
+
+# Scope: Aurora. Übergabe an den Papst: Kloster in Rom (awr_convent_effect)
+awr_test_aurora_convent_effect = {
+	awr_convent_effect = yes
+	awr_log_effect = { MSG = "Test: Kloster" }
+}
+
+# Scope: Aurora. Werte für awr_test_state_effect
+awr_test_aurora_state_values_effect = {
+	if = { limit = { has_character_flag = awr_aurora_escaped } save_scope_value_as = { name = awr_dbg_escaped value = flag:yes } }
+	if = { limit = { has_character_flag = awr_hunted } save_scope_value_as = { name = awr_dbg_hunted value = flag:yes } }
+	if = { limit = { has_character_flag = awr_road_guided } save_scope_value_as = { name = awr_dbg_road_guided value = flag:yes } }
+	if = { limit = { has_character_flag = awr_apprehend_cooldown } save_scope_value_as = { name = awr_dbg_apprehend_cooldown value = flag:yes } }
+	if = { limit = { has_character_flag = awr_apprehend_first } save_scope_value_as = { name = awr_dbg_apprehend_first value = flag:yes } }
+	if = { limit = { has_character_flag = awr_byz_work } save_scope_value_as = { name = awr_dbg_byz_work value = flag:yes } }
+	if = { limit = { has_character_flag = awr_quest_started } save_scope_value_as = { name = awr_dbg_quest_started value = flag:yes } }
+	if = { limit = { has_variable = awr_hunted_tier } save_scope_value_as = { name = awr_dbg_hunted_tier value = var:awr_hunted_tier } }
+	if = { limit = { has_variable = awr_quest_step } save_scope_value_as = { name = awr_dbg_quest_step value = var:awr_quest_step } }
+	if = { limit = { has_variable = awr_quest_target } var:awr_quest_target = { save_scope_as = awr_dbg_quest_target } }
+	if = { limit = { has_variable = awr_byz_work_days } save_scope_value_as = { name = awr_dbg_byz_work_days value = var:awr_byz_work_days } }
+	save_scope_value_as = { name = awr_dbg_gold value = gold }
+	if = { limit = { exists = domicile } save_scope_value_as = { name = awr_dbg_provisions value = domicile.provisions } }
+}

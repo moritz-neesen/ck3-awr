@@ -1,0 +1,2 @@
+﻿# AWR-Test: sofort gewinnen. ACHTUNG: danach kein weiterer Sieg (awr_unwin)
+awr_test_win_effect = yes
