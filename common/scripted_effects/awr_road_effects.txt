@@ -47,6 +47,9 @@ awr_rest_start_effect = {
 awr_byz_spawn_contracts_effect = {
 	if = {
 		limit = {
+			# Höchstens alle 60 Tage neue (Playtest 2026-12-06: die Zählung unten sah die eigenen neuen Aufträge nicht,
+			# alle 15 Tage kamen bis zu 3 dazu)
+			NOT = { has_character_flag = awr_byz_contracts_cooldown }
 			NOT = {
 				any_available_task_contract = {
 					count >= 3
@@ -91,6 +94,7 @@ awr_byz_spawn_contracts_effect = {
 		}
 		if = {
 			limit = { local_var:awr_byz_new > 0 }
+			add_character_flag = { flag = awr_byz_contracts_cooldown days = 60 }
 			send_interface_toast = {
 				type = event_toast_effect_good
 				title = awr_byz_contracts_toast
@@ -104,20 +108,20 @@ awr_byz_spawn_contracts_effect = {
 # Scope: Aurora, scope:awr_byz_employer. Ein schneller Auftrag ohne Komplott: alle laamp_base_* sind Komplott-Aufträge
 # und dauern länger als die Prüfung (awr_road.12). Erlaubt: Transporte, Bau, Kommandanten ausbilden, Kontrolle erhöhen
 # und Geheimnis finden (hinreisen und spionieren; nicht laamp_help_find_secrets_contract, das startet ein Komplott)
-# (Ereignis-Aufträge, Liste: awr_byz_quick_contract_trigger). Zufall unter den möglichen.
+# (Ereignis-Aufträge, Liste: awr_byz_quick_contract_trigger). Gewicht: Transporte je 5 (zusammen 30), die anderen je 10 (zusammen 40). Zufall unter den möglichen.
 awr_byz_spawn_one_contract_effect = {
 	random_list = {
-		10 = { trigger = { can_create_task_contract = { type_name = laamp_transport_gold employer = scope:awr_byz_employer } }
+		5 = { trigger = { can_create_task_contract = { type_name = laamp_transport_gold employer = scope:awr_byz_employer } }
 			awr_byz_create_contract_effect = { TYPE = laamp_transport_gold } }
-		10 = { trigger = { can_create_task_contract = { type_name = laamp_transport_vip employer = scope:awr_byz_employer } }
+		5 = { trigger = { can_create_task_contract = { type_name = laamp_transport_vip employer = scope:awr_byz_employer } }
 			awr_byz_create_contract_effect = { TYPE = laamp_transport_vip } }
-		10 = { trigger = { can_create_task_contract = { type_name = laamp_transport_artifact employer = scope:awr_byz_employer } }
+		5 = { trigger = { can_create_task_contract = { type_name = laamp_transport_artifact employer = scope:awr_byz_employer } }
 			awr_byz_create_contract_effect = { TYPE = laamp_transport_artifact } }
-		10 = { trigger = { can_create_task_contract = { type_name = laamp_transport_ward employer = scope:awr_byz_employer } }
+		5 = { trigger = { can_create_task_contract = { type_name = laamp_transport_ward employer = scope:awr_byz_employer } }
 			awr_byz_create_contract_effect = { TYPE = laamp_transport_ward } }
-		10 = { trigger = { can_create_task_contract = { type_name = laamp_transport_explorer employer = scope:awr_byz_employer } }
+		5 = { trigger = { can_create_task_contract = { type_name = laamp_transport_explorer employer = scope:awr_byz_employer } }
 			awr_byz_create_contract_effect = { TYPE = laamp_transport_explorer } }
-		10 = { trigger = { can_create_task_contract = { type_name = laamp_transport_animal employer = scope:awr_byz_employer } }
+		5 = { trigger = { can_create_task_contract = { type_name = laamp_transport_animal employer = scope:awr_byz_employer } }
 			awr_byz_create_contract_effect = { TYPE = laamp_transport_animal } }
 		10 = { trigger = { can_create_task_contract = { type_name = laamp_construction_contract employer = scope:awr_byz_employer } }
 			awr_byz_create_contract_effect = { TYPE = laamp_construction_contract } }

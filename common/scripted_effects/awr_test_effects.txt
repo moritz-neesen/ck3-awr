@@ -496,6 +496,10 @@ awr_test_aurora_hunted_event_effect = {
 
 # Scope: Aurora. Aufträge um Konstantinopel jetzt erzeugen (wie awr_road.10/.12)
 awr_test_aurora_contracts_effect = {
+	if = {
+		limit = { has_character_flag = awr_byz_contracts_cooldown }
+		remove_character_flag = awr_byz_contracts_cooldown
+	}
 	awr_byz_spawn_contracts_effect = yes
 }
 

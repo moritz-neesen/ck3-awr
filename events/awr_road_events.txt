@@ -342,12 +342,20 @@ awr_road.11 = {
 		name = awr_road.11.c
 		custom_tooltip = awr_road.11.c.tt
 		add_character_flag = awr_byz_work
-		trigger_event = { id = awr_road.12 days = 30 }
+		# ein halbes Jahr mehr: der Zähler steht danach awr_byz_work_extend_days_value Tage unter der Grenze
+		set_variable = {
+			name = awr_byz_work_days
+			value = {
+				value = awr_byz_work_days_max_value
+				subtract = awr_byz_work_extend_days_value
+			}
+		}
+		trigger_event = { id = awr_road.12 days = 15 }
 		ai_chance = { base = 0 }
 	}
 }
 
-# .12 – versteckt, alle 15 Tage während der Arbeit: genug Gold und Vorräte, oder 180 Tage um → awr_road.11 (erst, wenn kein Auftrag läuft).
+# .12 – versteckt, alle 15 Tage während der Arbeit: genug Gold und Vorräte, oder ein Jahr um → awr_road.11 (erst, wenn kein Auftrag läuft).
 # Sonst neue Aufträge, wenn sie bei Konstantinopel ist und dort weniger als 3 frei sind.
 awr_road.12 = {
 	type = character_event
