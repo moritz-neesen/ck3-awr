@@ -1,2 +1,2 @@
 ﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 15 (c_venadu)
-awr_test_aurora_quest_effect = { STEP = 15 COUNTY = c_venadu }
+awr_test_aurora_quest_effect = { STEP = 15 COUNTY = c_venadu STATION = yes }

@@ -1,2 +1,2 @@
 ﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 9 (c_multan)
-awr_test_aurora_quest_effect = { STEP = 9 COUNTY = c_multan }
+awr_test_aurora_quest_effect = { STEP = 9 COUNTY = c_multan STATION = yes }

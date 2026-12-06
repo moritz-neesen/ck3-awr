@@ -73,27 +73,28 @@ awr_byz_spawn_contracts_effect = {
 			add_to_list = awr_byz_employers
 		}
 		awr_log_effect = { MSG = "Konstantinopel: Auftragssuche (awr_byz_spawn_contracts_effect)" }
-		set_local_variable = { name = awr_byz_new value = 0 }
-		set_local_variable = { name = awr_byz_tries value = 0 }
+		# Bis zu 12 Versuche, höchstens 3 neue Aufträge. Gezählt über die Liste awr_byz_created, nicht über lokale Variablen:
+		# die erzeugten beim Tooltip-Aufbau Fehler im error.log, bei offenem Event in jedem Bild (Issue 040)
 		while = {
-			limit = {
-				local_var:awr_byz_new < 3
-				local_var:awr_byz_tries < 12
-				any_in_list = { list = awr_byz_employers }
-			}
-			change_local_variable = { name = awr_byz_tries add = 1 }
-			random_in_list = {
-				list = awr_byz_employers
-				save_scope_as = awr_byz_employer
-			}
+			count = 12
 			if = {
-				limit = { scope:awr_byz_employer = { NOT = { is_contact_of = root } } }
-				add_contact = scope:awr_byz_employer
+				limit = {
+					NOT = { any_in_list = { list = awr_byz_created count >= 3 } }
+					any_in_list = { list = awr_byz_employers }
+				}
+				random_in_list = {
+					list = awr_byz_employers
+					save_scope_as = awr_byz_employer
+				}
+				if = {
+					limit = { scope:awr_byz_employer = { NOT = { is_contact_of = root } } }
+					add_contact = scope:awr_byz_employer
+				}
+				awr_byz_spawn_one_contract_effect = yes
 			}
-			awr_byz_spawn_one_contract_effect = yes
 		}
 		if = {
-			limit = { local_var:awr_byz_new > 0 }
+			limit = { any_in_list = { list = awr_byz_created } }
 			add_character_flag = { flag = awr_byz_contracts_cooldown days = 60 }
 			send_interface_toast = {
 				type = event_toast_effect_good
@@ -140,7 +141,8 @@ awr_byz_create_contract_effect = {
 		task_contract_tier = scope:awr_byz_employer.task_contract_tier_value
 		location = scope:awr_byz_employer.capital_province
 		task_contract_employer = scope:awr_byz_employer
+		save_scope_as = awr_byz_new_contract
 	}
-	change_local_variable = { name = awr_byz_new add = 1 }
+	scope:awr_byz_new_contract ?= { add_to_list = awr_byz_created }
 	awr_log_effect = { MSG = "Konstantinopel: Auftrag erstellt: $TYPE$" }
 }

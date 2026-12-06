@@ -1,2 +1,2 @@
 ﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 4 (c_alexandria)
-awr_test_aurora_quest_effect = { STEP = 4 COUNTY = c_alexandria }
+awr_test_aurora_quest_effect = { STEP = 4 COUNTY = c_alexandria STATION = yes }

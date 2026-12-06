@@ -1,2 +1,2 @@
 ﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 7 (c_baghdad)
-awr_test_aurora_quest_effect = { STEP = 7 COUNTY = c_baghdad }
+awr_test_aurora_quest_effect = { STEP = 7 COUNTY = c_baghdad STATION = yes }

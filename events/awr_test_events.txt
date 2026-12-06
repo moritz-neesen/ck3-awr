@@ -243,35 +243,35 @@ awr_test.14 = {
 	trigger = { debug_only = yes }
 	option = {
 		name = awr_test.opt.quest_1
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 1 COUNTY = c_jerusalem } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 1 COUNTY = c_jerusalem STATION = no } }
 	}
 	option = {
 		name = awr_test.opt.quest_3
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 3 COUNTY = c_sinai } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 3 COUNTY = c_sinai STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_4
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 4 COUNTY = c_alexandria } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 4 COUNTY = c_alexandria STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_5
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 5 COUNTY = c_giza } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 5 COUNTY = c_giza STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_6
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 6 COUNTY = c_mecca } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 6 COUNTY = c_mecca STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_7
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 7 COUNTY = c_baghdad } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 7 COUNTY = c_baghdad STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_8
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 8 COUNTY = c_yazd } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 8 COUNTY = c_yazd STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_9
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 9 COUNTY = c_multan } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 9 COUNTY = c_multan STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.more
@@ -295,35 +295,35 @@ awr_test.15 = {
 	trigger = { debug_only = yes }
 	option = {
 		name = awr_test.opt.quest_10
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 10 COUNTY = c_varanasi } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 10 COUNTY = c_varanasi STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_11
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 11 COUNTY = c_gaya } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 11 COUNTY = c_gaya STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_12
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 12 COUNTY = c_magadha } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 12 COUNTY = c_magadha STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_13
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 13 COUNTY = c_cholamandalam } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 13 COUNTY = c_cholamandalam STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_14
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 14 COUNTY = c_sripatha } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 14 COUNTY = c_sripatha STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_15
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 15 COUNTY = c_venadu } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 15 COUNTY = c_venadu STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_16
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 16 COUNTY = c_devagiri } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 16 COUNTY = c_devagiri STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.quest_17
-		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 17 COUNTY = c_somnath } }
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 17 COUNTY = c_somnath STATION = yes } }
 	}
 	option = {
 		name = awr_test.opt.back

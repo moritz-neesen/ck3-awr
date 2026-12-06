@@ -1,2 +1,2 @@
 ﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 10 (c_varanasi)
-awr_test_aurora_quest_effect = { STEP = 10 COUNTY = c_varanasi }
+awr_test_aurora_quest_effect = { STEP = 10 COUNTY = c_varanasi STATION = yes }

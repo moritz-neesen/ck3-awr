@@ -65,6 +65,12 @@ Console scripts (`run <file>`) to jump to steps and phases. Some exist in the CK
 | [038](038-test-scripts-nikephoros.md) | Test scripts: Nikephoros | work | 4 | 033 | open |
 | [039](039-test-scripts-norbert.md) | Test scripts: Norbert | work | 4 | 033, 025 | open |
 
+## Performance (2026-12-06)
+
+| No. | Title | Type | Prio | Depends on | Status |
+|---|---|---|---|---|---|
+| [040](040-performance-check.md) | Performance: check the code for anything that slows the game | work | 2 | - | open |
+
 ## Order (2026-11-29)
 
 | Step | Issues | Reason |

@@ -1,2 +1,2 @@
 ﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 6 (c_mecca)
-awr_test_aurora_quest_effect = { STEP = 6 COUNTY = c_mecca }
+awr_test_aurora_quest_effect = { STEP = 6 COUNTY = c_mecca STATION = yes }

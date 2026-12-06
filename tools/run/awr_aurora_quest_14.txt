@@ -1,2 +1,2 @@
 ﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 14 (c_sripatha)
-awr_test_aurora_quest_effect = { STEP = 14 COUNTY = c_sripatha }
+awr_test_aurora_quest_effect = { STEP = 14 COUNTY = c_sripatha STATION = yes }

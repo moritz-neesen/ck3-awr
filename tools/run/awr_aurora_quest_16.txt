@@ -1,2 +1,2 @@
 ﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 16 (c_devagiri)
-awr_test_aurora_quest_effect = { STEP = 16 COUNTY = c_devagiri }
+awr_test_aurora_quest_effect = { STEP = 16 COUNTY = c_devagiri STATION = yes }

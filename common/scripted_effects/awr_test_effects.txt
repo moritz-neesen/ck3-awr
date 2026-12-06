@@ -17,7 +17,6 @@ awr_test_story_set_chapter_effect = {
 # Scope: Spieler. Sprung in Kapitel $N$ der eigenen Geschichte (ohne Event und Meldung; Finale-Zähler 0).
 # Aurora ab Kapitel II: auch der Zustand nach Kapitel I (entkommen, Gejagt vorbei, geführte Reise beendet).
 awr_test_goto_effect = {
-	set_local_variable = { name = awr_test_n value = $N$ }
 	if = {
 		limit = { owns_story_of_type = awr_story_aurora }
 		random_owned_story = {
@@ -60,8 +59,10 @@ awr_test_goto_effect = {
 	}
 	if = {
 		limit = {
-			owns_story_of_type = awr_story_aurora
-			local_var:awr_test_n >= 2
+			any_owned_story = {
+				story_type = awr_story_aurora
+				var:awr_chapter >= 2
+			}
 		}
 		awr_test_aurora_after_chapter_1_state_effect = yes
 	}
@@ -420,7 +421,7 @@ awr_test_aurora_work_effect = {
 }
 
 # Scope: Aurora. Sprung zu einer Station der Jagd nach dem Licht. $STEP$ = Event-Nummer, $COUNTY$ = Grafschaft
-#   STEP 1 = Jerusalem (Start, awr_quest.1); 3–17 = Stationen. Das Lager springt dorthin, die Station feuert.
+#   STEP 1 = Jerusalem (Start, awr_quest.1, STATION = no); 3–17 = Stationen (STATION = yes). Das Lager springt dorthin, die Station feuert.
 awr_test_aurora_quest_effect = {
 	if = {
 		limit = { character:awr_aurora ?= this }
@@ -429,9 +430,8 @@ awr_test_aurora_quest_effect = {
 			limit = { has_character_flag = awr_byz_work }
 			remove_character_flag = awr_byz_work
 		}
-		set_local_variable = { name = awr_test_step value = $STEP$ }
 		if = {
-			limit = { local_var:awr_test_step >= 3 }
+			limit = { always = $STATION$ } # STATION = no nur für den Start in Jerusalem
 			if = {
 				limit = { NOT = { has_character_flag = awr_quest_started } }
 				add_character_flag = awr_quest_started
