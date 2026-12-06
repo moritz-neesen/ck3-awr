@@ -39,3 +39,5 @@ Not built yet:
 - `awr_aurora_flight` (use `awr_naples_skip` and play the takeover).
 - Chapters 3–6 with the goals of the earlier chapters done (followers, POI points, army, titles).
 - Vision and sign now; the steppe rider (Head Groom) as follower.
+
+Decision 2026-12-06 (user): the parts that are not built yet wait. They depend on open design decisions.
