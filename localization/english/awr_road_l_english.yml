@@ -28,7 +28,7 @@
  awr_road.10.t:0 "An Empty Purse"
  awr_road.10.desc:0 "For days after the Hagia Sophia the light still burns behind my eyes. It points south-east, past the lands of the Turks, to Jerusalem. I am sure of it.\n\nBut tonight [awr_speaker.GetFirstName] empties our purse onto a blanket by the fire, and the coins do not even cover the blanket. “The light does not feed us, my lady. Jerusalem is a long road through Anatolia and Syria, and we ate the last of the fish at the Golden Horn. If we leave like this, we starve before Antioch.”\n\nIrene looks at the walls of the city, gold in the evening sun. “Constantinople is the richest city in the world, child. Here even strangers find work, if they are not too proud to take it.”"
  awr_road.10.a:0 "“Then we work first.”"
- awr_road.10.a.tt:0 "The camp stays near #V Constantinople#! and takes on #V contracts#!. If there are fewer than three quick ones (transport, construction, training, spying, no schemes), new ones appear.\nWhen you have #V 100 gold#! and #V 1500 provisions#!, or after a year, the road south calls again."
+ awr_road.10.a.tt:0 "The camp stays near #V Constantinople#! and takes on #V contracts#!. If there are fewer than three quick ones (transport, construction, training, spying, no schemes), new ones appear.\nWhen you have #V 100 gold#! and #V 2500 provisions#!, or after a year, the road south calls again."
  awr_road.10.b:0 "“The light will provide. We go now, the straight way.”"
  awr_road.10.b.tt:0 "The camp travels to #V Jerusalem#! now. The chase for the light begins when you arrive."
  awr_road.10.c:0 "“We go now, but we take the scenic route.”"
