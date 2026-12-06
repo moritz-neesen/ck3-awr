@@ -267,10 +267,14 @@ awr_aurora_poi_visit_effect = {
 			}
 			custom_tooltip = awr_worldly_knowledge_tt
 		}
-		# Vision an christlichen heiligen Stätten (außer Rom und Konstantinopel), in Kapitel II
+		# Vision an christlichen heiligen Stätten (außer Rom und Konstantinopel), in Kapitel II.
+		# Einmal je Provinz und höchstens alle 30 Tage: eine Provinz mit mehreren Wahrzeichen (Antiochia) ruft diesen Effekt
+		# je Wahrzeichen auf (Playtest 2026-12-06: Vision zweimal in Antiochia)
 		if = {
 			limit = {
 				awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 2 }
+				NOT = { has_character_flag = awr_vision_1_cooldown }
+				NOT = { is_target_in_variable_list = { name = awr_vision_provinces target = $PROVINCE$ } }
 				$PROVINCE$ = {
 					awr_christian_holy_site_province_trigger = yes
 					NOT = { county = title:c_byzantion } # dort war die erste Vision (awr_road.7)
@@ -282,6 +286,8 @@ awr_aurora_poi_visit_effect = {
 				}
 			}
 			$PROVINCE$ = { save_scope_as = awr_vision_province }
+			add_to_variable_list = { name = awr_vision_provinces target = $PROVINCE$ }
+			add_character_flag = { flag = awr_vision_1_cooldown days = 30 }
 			trigger_event = { id = awr_vision.1 days = 1 }
 		}
 	}
