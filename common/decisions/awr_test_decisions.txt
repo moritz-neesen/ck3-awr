@@ -1,0 +1,19 @@
+﻿# Alle Wege führen nach Rom – Debug-Entscheidung: Test-Menü (Issue 033, Entscheidung 2026-12-06)
+# Nur sichtbar, wenn das Spiel mit -debug_mode läuft. Öffnet awr_test.10 (events/awr_test_events.txt);
+# die Optionen rufen dieselben Effekte wie die Konsolen-Skripte (common/scripted_effects/awr_test_effects.txt).
+awr_test_menu_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_misc.dds"
+	}
+	sort_order = 1
+
+	is_shown = { debug_only = yes }
+
+	effect = {
+		trigger_event = awr_test.10
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

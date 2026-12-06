@@ -11,7 +11,8 @@ Issue 033 (base), 034 (Aurora). Built 2026-12-06, **not tested in game yet**.
   The scripts run for the player character.
 - Check the result: `run awr_state.txt`, then search `AWR: Test: state` in `debug.log`. The values are under
   "Saved event targets" (`awr_dbg_*`).
-- Later: debug decisions (`is_shown = { debug_only = yes }`) call the same effects.
+- In the game, also: decision **AWR Test Menu** (`awr_test_menu_decision`, only with `-debug_mode`). It opens a menu
+  (`awr_test.10` – `.15`) with the same effects: chapters, Aurora jumps and actions, followers, chase stops, Naples, state, refill.
 
 ## Shared scripts (all stories: Aurora, Mathilde, Nikephoros, Otto, Nizar)
 | Script | Effect |

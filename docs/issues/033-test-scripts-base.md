@@ -51,3 +51,6 @@ Character issues: 034 Aurora, 035 Mathilde, 036 Otto, 037 Nizar and the Fatimid 
 - Shared: `goto` 1–6, `next`, `hold`, `win`, `unwin`, `state`, `refill` – now with Nizar; Aurora finale = 6.
 - The old scripts of the Fatimid crisis, Nizar and Otto are copied into `tools/run/` unchanged (036, 037 move them into effects).
 - Open: test in game; then mark done.
+- 2026-12-06 (user: "turn the existing ones into debug decisions"): one debug decision **AWR Test Menu**
+  (`common/decisions/awr_test_decisions.txt`) opens event menus `awr_test.10` – `.15` with all existing scripts
+  (one decision per script would fill the decision list with more than 40 entries). Loc: `awr_test_l_*.yml`.

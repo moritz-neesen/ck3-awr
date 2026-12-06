@@ -30,3 +30,303 @@ awr_test.3 = {
 	trigger = { character:awr_aurora ?= this }
 	immediate = { awr_quest_step_effect = yes }
 }
+
+# ===== Debug-Menü (Entscheidung awr_test_menu_decision, nur im Debug-Modus) =====
+
+awr_test.10 = {
+	type = character_event
+	title = awr_test.10.t
+	desc = awr_test.10.desc
+	theme = default
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = { debug_only = yes }
+	option = {
+		name = awr_test.opt.chapters
+		trigger_event = awr_test.11
+	}
+	option = {
+		name = awr_test.opt.aurora
+		trigger = { character:awr_aurora ?= root }
+		trigger_event = awr_test.12
+	}
+	option = {
+		name = awr_test.opt.followers
+		trigger = { character:awr_aurora ?= root }
+		trigger_event = awr_test.13
+	}
+	option = {
+		name = awr_test.opt.quest
+		trigger = { character:awr_aurora ?= root }
+		trigger_event = awr_test.14
+	}
+	option = {
+		name = awr_test.opt.naples_skip
+		hidden_effect = { awr_test_naples_skip_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.state
+		hidden_effect = { awr_test_state_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.refill
+		hidden_effect = { awr_test_refill_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.close
+	}
+}
+
+awr_test.11 = {
+	type = character_event
+	title = awr_test.11.t
+	desc = awr_test.11.desc
+	theme = default
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = { debug_only = yes }
+	option = {
+		name = awr_test.opt.goto_1
+		hidden_effect = { awr_test_goto_effect = { N = 1 } }
+	}
+	option = {
+		name = awr_test.opt.goto_2
+		hidden_effect = { awr_test_goto_effect = { N = 2 } }
+	}
+	option = {
+		name = awr_test.opt.goto_3
+		hidden_effect = { awr_test_goto_effect = { N = 3 } }
+	}
+	option = {
+		name = awr_test.opt.goto_4
+		hidden_effect = { awr_test_goto_effect = { N = 4 } }
+	}
+	option = {
+		name = awr_test.opt.goto_5
+		hidden_effect = { awr_test_goto_effect = { N = 5 } }
+	}
+	option = {
+		name = awr_test.opt.goto_6
+		hidden_effect = { awr_test_goto_effect = { N = 6 } }
+	}
+	option = {
+		name = awr_test.opt.next
+		hidden_effect = { awr_test_next_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.hold
+		hidden_effect = { awr_test_hold_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.win
+		hidden_effect = { awr_test_win_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.unwin
+		hidden_effect = { awr_test_unwin_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.back
+		trigger_event = awr_test.10
+	}
+}
+
+awr_test.12 = {
+	type = character_event
+	title = awr_test.12.t
+	desc = awr_test.12.desc
+	theme = default
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = { debug_only = yes }
+	option = {
+		name = awr_test.opt.harbour
+		hidden_effect = { awr_test_aurora_harbour_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.byz
+		hidden_effect = { awr_test_aurora_byz_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.work
+		hidden_effect = { awr_test_aurora_work_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.capture
+		hidden_effect = { awr_test_aurora_capture_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.hunted_event
+		hidden_effect = { awr_test_aurora_hunted_event_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.contracts
+		hidden_effect = { awr_test_aurora_contracts_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.kidnap
+		hidden_effect = { awr_test_aurora_kidnap_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.convent
+		hidden_effect = { awr_test_aurora_convent_effect = yes }
+	}
+	option = {
+		name = awr_test.opt.back
+		trigger_event = awr_test.10
+	}
+}
+
+awr_test.13 = {
+	type = character_event
+	title = awr_test.13.t
+	desc = awr_test.13.desc
+	theme = default
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = { debug_only = yes }
+	option = {
+		name = awr_test.opt.follower_soldier
+		hidden_effect = { awr_test_aurora_follower_effect = { N = 1 KEY = soldier } }
+	}
+	option = {
+		name = awr_test.opt.follower_caravan
+		hidden_effect = { awr_test_aurora_follower_effect = { N = 2 KEY = caravan } }
+	}
+	option = {
+		name = awr_test.opt.follower_merchant
+		hidden_effect = { awr_test_aurora_follower_effect = { N = 3 KEY = merchant } }
+	}
+	option = {
+		name = awr_test.opt.follower_scholar
+		hidden_effect = { awr_test_aurora_follower_effect = { N = 4 KEY = scholar } }
+	}
+	option = {
+		name = awr_test.opt.follower_chaplain
+		hidden_effect = { awr_test_aurora_follower_effect = { N = 5 KEY = chaplain } }
+	}
+	option = {
+		name = awr_test.opt.follower_smuggler
+		hidden_effect = { awr_test_aurora_follower_effect = { N = 6 KEY = smuggler } }
+	}
+	option = {
+		name = awr_test.opt.follower_bard
+		hidden_effect = { awr_test_aurora_follower_effect = { N = 7 KEY = bard } }
+	}
+	option = {
+		name = awr_test.opt.follower_huntsman
+		hidden_effect = { awr_test_aurora_follower_effect = { N = 8 KEY = huntsman } }
+	}
+	option = {
+		name = awr_test.opt.back
+		trigger_event = awr_test.10
+	}
+}
+
+awr_test.14 = {
+	type = character_event
+	title = awr_test.14.t
+	desc = awr_test.14.desc
+	theme = default
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = { debug_only = yes }
+	option = {
+		name = awr_test.opt.quest_1
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 1 COUNTY = c_jerusalem } }
+	}
+	option = {
+		name = awr_test.opt.quest_3
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 3 COUNTY = c_sinai } }
+	}
+	option = {
+		name = awr_test.opt.quest_4
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 4 COUNTY = c_alexandria } }
+	}
+	option = {
+		name = awr_test.opt.quest_5
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 5 COUNTY = c_giza } }
+	}
+	option = {
+		name = awr_test.opt.quest_6
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 6 COUNTY = c_mecca } }
+	}
+	option = {
+		name = awr_test.opt.quest_7
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 7 COUNTY = c_baghdad } }
+	}
+	option = {
+		name = awr_test.opt.quest_8
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 8 COUNTY = c_yazd } }
+	}
+	option = {
+		name = awr_test.opt.quest_9
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 9 COUNTY = c_multan } }
+	}
+	option = {
+		name = awr_test.opt.more
+		trigger_event = awr_test.15
+	}
+	option = {
+		name = awr_test.opt.back
+		trigger_event = awr_test.10
+	}
+}
+
+awr_test.15 = {
+	type = character_event
+	title = awr_test.15.t
+	desc = awr_test.15.desc
+	theme = default
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = { debug_only = yes }
+	option = {
+		name = awr_test.opt.quest_10
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 10 COUNTY = c_varanasi } }
+	}
+	option = {
+		name = awr_test.opt.quest_11
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 11 COUNTY = c_gaya } }
+	}
+	option = {
+		name = awr_test.opt.quest_12
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 12 COUNTY = c_magadha } }
+	}
+	option = {
+		name = awr_test.opt.quest_13
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 13 COUNTY = c_cholamandalam } }
+	}
+	option = {
+		name = awr_test.opt.quest_14
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 14 COUNTY = c_sripatha } }
+	}
+	option = {
+		name = awr_test.opt.quest_15
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 15 COUNTY = c_venadu } }
+	}
+	option = {
+		name = awr_test.opt.quest_16
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 16 COUNTY = c_devagiri } }
+	}
+	option = {
+		name = awr_test.opt.quest_17
+		hidden_effect = { awr_test_aurora_quest_effect = { STEP = 17 COUNTY = c_somnath } }
+	}
+	option = {
+		name = awr_test.opt.back
+		trigger_event = awr_test.10
+	}
+}
