@@ -141,7 +141,7 @@ delays every new travel by 3 days and shows a toast. No override. Used after Sha
   → `.17` Somnath (raised again, parallel to Naples). Ends with flag `awr_quest_india_done`; the route on (Silk Road, China, steppe) is still open.
 - Each departure: "Make haste" (straight), "Take the scenic route" (flag `awr_quest_scenic`; `on_travel_plan_start` → `awr_quest_add_waypoints_effect`:
   every not yet seen POI (`awr_province_is_poi_trigger`, not in `awr_poi_list`) in a corridor along the route
-  (since 2026-12-07: progress t between 0 and 1, lateral distance ≤ 10 % of the route, at least 100 px; order by t, so the route only goes forward;
+  (since 2026-12-07: progress t between 0 and 1, lateral distance ≤ 25 % of the route, at least 150 px (10 % gave almost no stops); order by t, so the route only goes forward;
   before: Thales circle and nearest-next, which gave zigzags and loops), `add_travel_waypoint` from the goal backwards, no limit; technique from the mods Sightseer / Grand Journeys), or "Not yet" (target stays; the stop fires when she gets there herself).
 - Vars on Aurora: `awr_quest_step` (event number of the next stop), `awr_quest_target` (county). Speakers: Nikolaos / Rodelinda / Shabbetai / Farrukhzad if in camp, else Leon, else Irene.
 - Generic visions skip Jerusalem, Sinai and Alexandria.
