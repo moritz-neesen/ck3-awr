@@ -177,18 +177,30 @@ awr_convent_escape_fail_value = {
 awr_quest_route_length_value = {
 	value = "scope:awr_wp_origin.squared_distance(scope:awr_wp_dest)"
 }
-# Scope: Provinz. Summe der quadrierten Abstände zu Start und Ziel
-awr_quest_detour_value = {
+# Scope: Provinz (in awr_quest_add_waypoints_effect; root = Aurora mit var:awr_wp_len = D²).
+# Fortschritt entlang der Strecke: 0 am Start, 1 am Ziel
+awr_quest_progress_value = {
 	value = "squared_distance(scope:awr_wp_origin)"
-	add = "squared_distance(scope:awr_wp_dest)"
+	subtract = "squared_distance(scope:awr_wp_dest)"
+	add = root.var:awr_wp_len
+	divide = {
+		value = root.var:awr_wp_len
+		multiply = 2
+	}
 }
-# Scope: Provinz. Näher am letzten Wegpunkt = größer
-awr_quest_near_cursor_value = {
-	value = "squared_distance(scope:awr_wp_cursor)"
+# Seitlicher Abstand zur Strecke, quadriert: d(Start,P)² − t²·D²
+awr_quest_lateral_sq_value = {
+	value = awr_quest_progress_value
+	multiply = awr_quest_progress_value
+	multiply = root.var:awr_wp_len
 	multiply = -1
+	add = "squared_distance(scope:awr_wp_origin)"
 }
-awr_quest_order_value = {
-	value = var:awr_wp_order
+# Breite des Korridors, quadriert: 10 % der Strecke (also 1 % von D²), mindestens 100 Pixel
+awr_quest_corridor_sq_value = {
+	value = root.var:awr_wp_len
+	multiply = 0.01
+	min = 10000
 }
 
 # Arbeit in Konstantinopel (awr_road.10–.12). Zahlen auch im Text (awr_road_l_*.yml: awr_road.10.a.tt)

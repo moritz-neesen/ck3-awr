@@ -81,8 +81,12 @@ awr_quest_speaker_effect = {
 }
 
 # Scope: Aurora, kurz nach Reisebeginn (on_travel_plan_start). Malerischer Weg: alle noch nicht gesehenen Wahrzeichen
-# ungefähr am Weg als Wegpunkte. "Am Weg" = Thaleskreis über der Strecke: d(Start,P)² + d(P,Ziel)² <= d(Start,Ziel)²,
-# also höchstens etwa 40 % Umweg (CK3-Skript hat keine Wurzel). Reihenfolge: immer das nächste (wie die Mod Sightseer).
+# in einem Korridor entlang der Strecke als Wegpunkte (seit 2026-12-07; vorher Thaleskreis und "immer das nächste",
+# das gab Zickzack und Schleifen):
+#   - Fortschritt t = (d(Start,P)² − d(P,Ziel)² + D²) / (2·D²): 0 am Start, 1 am Ziel (D = Länge der Strecke). Nur 0 < t < 1.
+#   - Seitlicher Abstand² = d(Start,P)² − t²·D², höchstens awr_quest_corridor_sq_value (10 % der Strecke, mindestens 100 Pixel).
+#   - Reihenfolge nach t: die Route geht nur vorwärts. Ohne Wurzel, nur quadrierte Abstände (CK3-Skript hat keine Wurzel).
+#   - Eingehängt wird vom Ziel her (größtes t zuerst): ein neuer Wegpunkt kommt vor die anderen (wie Sightseer).
 awr_quest_add_waypoints_effect = {
 	remove_character_flag = awr_quest_scenic
 	if = {
@@ -95,56 +99,48 @@ awr_quest_add_waypoints_effect = {
 		location = { save_scope_as = awr_wp_origin }
 		var:awr_quest_target.title_province = { save_scope_as = awr_wp_dest }
 		set_variable = { name = awr_wp_len value = awr_quest_route_length_value }
-		random_owned_story = {
-			limit = { story_type = awr_story_aurora }
-			save_scope_as = awr_wp_story
-		}
-		every_province = {
-			limit = {
-				NOT = { this = scope:awr_wp_origin }
-				NOT = { this = scope:awr_wp_dest }
-				awr_province_is_poi_trigger = yes
-				awr_quest_detour_value <= root.var:awr_wp_len
-				save_temporary_scope_as = awr_wp_cand
-				NOT = {
-					scope:awr_wp_story ?= {
-						is_target_in_variable_list = { name = awr_poi_list target = scope:awr_wp_cand }
+		if = {
+			limit = { var:awr_wp_len > 0 }
+			random_owned_story = {
+				limit = { story_type = awr_story_aurora }
+				save_scope_as = awr_wp_story
+			}
+			every_province = {
+				limit = {
+					NOT = { this = scope:awr_wp_origin }
+					NOT = { this = scope:awr_wp_dest }
+					awr_province_is_poi_trigger = yes
+					awr_quest_progress_value > 0
+					awr_quest_progress_value < 1
+					awr_quest_lateral_sq_value <= awr_quest_corridor_sq_value
+					save_temporary_scope_as = awr_wp_cand
+					NOT = {
+						scope:awr_wp_story ?= {
+							is_target_in_variable_list = { name = awr_poi_list target = scope:awr_wp_cand }
+						}
 					}
 				}
-			}
-			add_to_list = awr_wp_left
-		}
-		scope:awr_wp_origin = { save_scope_as = awr_wp_cursor }
-		set_variable = { name = awr_wp_stops value = 0 }
-		while = {
-			limit = { any_in_list = { list = awr_wp_left } }
-			change_variable = { name = awr_wp_stops add = 1 }
-			ordered_in_list = {
-				list = awr_wp_left
-				order_by = awr_quest_near_cursor_value
-				max = 1
-				save_scope_as = awr_wp_next
-				remove_from_list = awr_wp_left
 				add_to_list = awr_wp_route
-				set_variable = { name = awr_wp_order value = root.var:awr_wp_stops }
 			}
-			scope:awr_wp_next = { save_scope_as = awr_wp_cursor }
-		}
-		# Wegpunkte rückwärts einhängen (wie Sightseer): höchste Nummer zuerst
-		ordered_in_list = {
-			list = awr_wp_route
-			order_by = awr_quest_order_value
-			max = 999
-			save_scope_as = awr_wp_next
-			remove_variable = awr_wp_order
-			root = {
-				current_travel_plan = { add_travel_waypoint = scope:awr_wp_next }
+			# größtes t zuerst einhängen → Reihenfolge auf der Reise: kleinstes t zuerst
+			ordered_in_list = {
+				list = awr_wp_route
+				order_by = awr_quest_progress_value
+				max = 999
+				check_range_bounds = no
+				save_scope_as = awr_wp_next
+				root = {
+					current_travel_plan = { add_travel_waypoint = scope:awr_wp_next }
+				}
 			}
-		}
-		send_interface_toast = {
-			title = awr_quest_scenic_toast
-			left_icon = root
-			custom_tooltip = awr_quest_scenic_toast_tt
+			if = {
+				limit = { any_in_list = { list = awr_wp_route } }
+				send_interface_toast = {
+					title = awr_quest_scenic_toast
+					left_icon = root
+					custom_tooltip = awr_quest_scenic_toast_tt
+				}
+			}
 		}
 		remove_variable = awr_wp_len
 	}
