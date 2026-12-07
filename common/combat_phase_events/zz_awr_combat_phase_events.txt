@@ -1,0 +1,622 @@
+﻿# Alle Wege führen nach Rom – Überschreibungen von Kampf-Ereignissen (LIOS, ganze Objekte aus Vanilla 1.21)
+# Auroras Gefolgsleute (awr_follower_protected_trigger) sterben nicht im Kampf, bis sie "Größter aller Khane" ist.
+# Geändert ist nur is_valid; alles andere ist die Vanilla-Kopie (00_knight_phase_events.txt, 00_commander_phase_events.txt).
+# Bei Vanilla-Updates neu mischen (docs/override_rules.md). Verwundung und Verstümmelung bleiben möglich.
+
+knight_killed = { # AWR: Kopie aus 1.21, nur is_valid ergänzt
+	type = knight
+
+	is_valid = { # AWR
+		NOT = { awr_follower_protected_trigger = yes } # AWR: Auroras Gefolgsleute fallen nicht, bis sie Große Khanin ist
+	} # AWR
+
+	chance = {
+		base = 30
+		modifier = {
+			factor = { # Prowess directly reduces chance of injury/death
+				value = 30 # Value at which 'immortality' happens
+				subtract = prowess
+				if = {
+					limit = {
+						has_court_position = garuda_court_position
+					}
+					add = garuda_prowess_svalue
+				}
+				divide = 30
+				min = 0.1 # Everyone dies.
+			}
+		}
+		modifier = { # Reduce chance when outnumbering the enemy
+			factor = {
+				value = scope:combat_side.enemy_side.side_strength
+				divide = scope:combat_side.side_strength
+				multiply = 1.4 # Outnumbering 2-1 reduces chance by 30%
+				max = 1
+			}
+			scope:combat_side.side_strength > scope:combat_side.enemy_side.side_strength
+		}
+		modifier = { # No deaths when vastly outnumbering the enemy
+			factor = 0
+			scope:combat_side.side_strength > scope:combat_side.enemy_side.vastly_outnumbered_combat_side_threshold
+		}
+		modifier = {
+			factor = 1.05
+			culture = {
+				has_cultural_parameter = knights_slightly_more_prone_to_injury
+			}
+		}
+		modifier = {
+			factor = 1.1
+			rite = {
+				rite_has_parameter = death_is_glory
+			}
+		}
+		modifier = {
+			factor = 3
+			has_court_position = garuda_court_position
+		}
+		modifier = {
+			factor = 2
+			has_trait = brave
+		}
+		modifier = {
+			factor = 0.5
+			has_trait = craven
+		}
+		modifier = {
+			factor = 4
+			has_trait_rank = {
+				trait = wounded
+				rank = 3
+			}
+		}
+		# Accolades.
+		## Low increase chance.
+		modifier = {
+			factor = accolade_hostile_knight_death_in_battle_actual_low_value
+			scope:combat_side.enemy_side = {
+				OR = {
+					any_side_knight = {
+						accolade ?= {
+							has_accolade_parameter = accolade_increase_hostile_knight_death_low
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							has_accolade_parameter = accolade_increase_hostile_knight_death_low
+						}
+					}
+				}
+				# Not cumulative with subsequent ranks.
+				NOR = {
+					any_side_knight = {
+						accolade ?= {
+							OR = {
+								has_accolade_parameter = accolade_increase_hostile_knight_death_medium
+								has_accolade_parameter = accolade_increase_hostile_knight_death_high
+							}
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							OR = {
+								has_accolade_parameter = accolade_increase_hostile_knight_death_medium
+								has_accolade_parameter = accolade_increase_hostile_knight_death_high
+							}
+						}
+					}
+				}
+			}
+		}
+		## Medium increase chance.
+		modifier = {
+			factor = accolade_hostile_knight_death_in_battle_actual_medium_value
+			scope:combat_side.enemy_side = {
+				OR = {
+					any_side_knight = {
+						accolade ?= {
+							has_accolade_parameter = accolade_increase_hostile_knight_death_medium
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							has_accolade_parameter = accolade_increase_hostile_knight_death_medium
+						}
+					}
+				}
+				# Not cumulative with the subsequent rank.
+				NOR = {
+					any_side_knight = {
+						accolade ?= {
+							has_accolade_parameter = accolade_increase_hostile_knight_death_high
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							has_accolade_parameter = accolade_increase_hostile_knight_death_high
+						}
+					}
+				}
+			}
+		}
+		## High increase chance.
+		modifier = {
+			factor = accolade_hostile_knight_death_in_battle_actual_high_value
+			scope:combat_side.enemy_side = {
+				OR = {
+					any_side_knight = {
+						accolade ?= {
+							has_accolade_parameter = accolade_increase_hostile_knight_death_high
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							has_accolade_parameter = accolade_increase_hostile_knight_death_high
+						}
+					}
+				}
+			}
+		}
+		#House Knight defends family
+		## Low decrease chance.
+		modifier = {
+			factor = accolade_defends_family_actual_low_value
+			exists = house
+			exists = liege.house
+			house = liege.house
+			scope:combat_side = {
+				OR = {
+					any_side_knight = {
+						accolade ?= {
+							has_accolade_parameter = accolade_defends_family_low
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							has_accolade_parameter = accolade_defends_family_low
+						}
+					}
+				}
+				# Not cumulative with subsequent ranks.
+				NOR = {
+					any_side_knight = {
+						accolade ?= {
+							OR = {
+								has_accolade_parameter = accolade_defends_family_medium
+								has_accolade_parameter = accolade_defends_family_high
+							}
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							OR = {
+								has_accolade_parameter = accolade_defends_family_medium
+								has_accolade_parameter = accolade_defends_family_high
+							}
+						}
+					}
+				}
+			}
+		}
+		## Medium decrease chance.
+		modifier = {
+			factor = accolade_defends_family_actual_medium_value
+			exists = house
+			exists = liege.house
+			house = liege.house
+			scope:combat_side = {
+				OR = {
+					any_side_knight = {
+						accolade ?= {
+							has_accolade_parameter = accolade_defends_family_medium
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							has_accolade_parameter = accolade_defends_family_medium
+						}
+					}
+				}
+				# Not cumulative with the subsequent rank.
+				NOR = {
+					any_side_knight = {
+						accolade ?= {
+							has_accolade_parameter = accolade_defends_family_high
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							has_accolade_parameter = accolade_defends_family_high
+						}
+					}
+				}
+			}
+		}
+		## High decrease chance.
+		modifier = {
+			factor = accolade_defends_family_actual_high_value
+			exists = house
+			exists = liege.house
+			house = liege.house
+			scope:combat_side = {
+				OR = {
+					any_side_knight = {
+						accolade ?= {
+							has_accolade_parameter = accolade_defends_family_high
+						}
+					}
+					any_side_commander = {
+						accolade ?= {
+							has_accolade_parameter = accolade_defends_family_high
+						}
+					}
+				}
+			}
+		}
+	}
+
+	effect = {
+		save_scope_as = knight
+		if = {
+			limit = {
+				has_variable = hold_court_8050_knight
+				employer = {
+					has_variable = hold_court_8050_promise
+					var:hold_court_8050_promise = PREV
+				}
+			}
+			save_scope_as = knight
+			location = { save_scope_as = battle_location }
+			var:hold_court_8050_knight = { save_scope_as = vassal }
+			remove_variable = hold_court_8050_knight
+			employer = {
+				remove_variable = hold_court_8050_promise
+				trigger_event = {
+					id = hold_court.8053
+					days = 1
+				}
+			}
+		}
+		save_died_in_battle_variables_effect = {
+			ENEMY = scope:combat_side.enemy_side.side_primary_participant
+			LEADER = scope:combat_side.side_primary_participant
+			LOCATION = scope:combat_side.combat.location
+		}
+		if = {
+			limit = {
+				scope:combat_side.enemy_side = {
+					any_side_knight = {
+						this.prowess >= scope:knight.prowess_for_combat_event_opponent
+					}
+				}
+			}
+			scope:combat_side.enemy_side = {
+				random_side_knight = {
+					limit = {
+						this.prowess >= scope:knight.prowess_for_combat_event_opponent
+					}
+					save_temporary_scope_as = enemy_knight
+					add_prestige = knight_prestige_gain_on_kill_inverse
+					knight_increase_prowess_chance_effect = yes
+					# Scope:enemy_knight gets some glory.
+					scope:enemy_knight = {
+						if = {
+							limit = {
+								is_acclaimed = yes
+							}
+							accolade = { add_glory = minor_glory_gain }
+						}
+					}
+				}
+			}
+
+			if = {
+				limit = {
+					scope:knight = { is_alive = yes }
+					scope:enemy_knight = { is_alive = yes }
+				}
+				scope:combat_side = {
+					battle_event = {
+						key = "knight_killed_by_enemy"
+						left_portrait = scope:knight
+						right_portrait = scope:enemy_knight
+						type = death
+					}
+					# For after-battle messaging
+					add_to_variable_list = {
+						name = slain_side_knights
+						target = scope:knight
+					}
+				}
+				if = {
+					limit ={
+						exists = house
+						exists = scope:enemy_knight.house
+					}
+					house = {
+						change_house_relation_effect = {
+							HOUSE = scope:enemy_knight.house
+							VALUE = house_relation_damage_medium_value
+							REASON = killed
+							CHAR = scope:enemy_knight
+							TARGET_CHAR = scope:knight
+							TITLE = scope:dummy_gender
+						}
+					}
+				}
+				if = {
+					limit = {
+						scope:enemy_knight = {
+							tgp_cranial_trophies_collection_trigger = yes
+						}
+					}
+					tgp_cranial_trophies_beheading_effect = {
+						KILLER = scope:enemy_knight
+						DEAD = scope:knight
+					}
+				}
+				death = {
+					death_reason = death_battle
+					killer = scope:enemy_knight
+				}
+			}
+		}
+		else = {
+			scope:combat_side = {
+				battle_event = {
+					key = "knight_killed_no_enemy"
+					left_portrait = scope:knight
+					type = death
+				}
+				# For after-battle messaging
+				add_to_variable_list = {
+					name = slain_side_knights
+					target = scope:knight
+				}
+			}
+			death = {
+				death_reason = death_battle
+			}
+		}
+		if = {
+			limit = {
+				is_acclaimed = yes
+			}
+			accolade = {
+				add_glory = minor_glory_gain
+			}
+		}
+		#Mongol severed head content
+		if = {
+			limit = {
+				exists = liege
+				is_knight_of = liege
+				OR = {
+					is_acclaimed = yes
+					is_close_family_of = liege
+					is_consort_of = liege
+					is_powerful_vassal_of = liege
+					has_relation_blood_brother = liege
+				}
+				liege = {
+					has_none_of_variables = {
+						name = beheaded_warrior
+						name = beheaded_warrior_cooldown
+					}
+					OR = {
+						faith.religion = faith:tengri_pagan.religion
+						AND = {
+							culture = {
+								OR = {
+									has_cultural_pillar = heritage_mongolic
+									has_cultural_pillar = heritage_turkic
+								}
+							}
+							has_trait = nomadic_philosophy
+						}
+					}
+				}
+				scope:combat_side = {
+					any_side_participant = {
+						this = root.liege
+					}
+				}
+			}
+			liege = {
+				set_variable = {
+					name = beheaded_warrior
+					value = root
+				}
+				set_variable = {
+					name = beheaded_warrior_foe
+					value = scope:combat_side.enemy_side.side_primary_participant
+				}
+				set_variable = {
+					name = beheaded_warrior_location
+					value = scope:combat_side.combat.location
+				}
+				if = {
+					limit = {
+						root = { is_powerful_vassal_of = liege }
+					}
+					set_variable = {
+						name = beheaded_warrior_powerful_vassal
+						value = root
+					}
+				}
+				else_if = {
+					limit = {
+						root = { is_councillor_of = liege }
+					}
+					set_variable = {
+						name = beheaded_warrior_councillor
+						value = root
+					}
+				}
+				if = {
+					limit = {
+						root = {
+							is_acclaimed = yes
+						}
+					}
+					set_variable = {
+						name = beheaded_warrior_accolade
+						value = root.accolade
+					}
+				}
+			}
+		}
+	}
+}
+
+commander_killed = { # AWR: Kopie aus 1.21, nur is_valid ergänzt
+	type = commander
+
+	is_valid = {
+		exists = root
+		NOT = { awr_follower_protected_trigger = yes } # AWR: Auroras Gefolgsleute fallen nicht, bis sie Große Khanin ist
+		#Commanders cannot be killed outright unless...
+		OR = {
+			#...they are already wounded...
+			has_trait_rank = {
+				trait = wounded
+				rank >= 1
+			}
+			#...or they are absolutely terrible at battle to begin with!
+			AND = {
+				martial <= low_skill_rating
+				prowess <= low_skill_rating
+			}
+		}
+		NOR = {
+			AND = {
+				is_ai = no
+				has_game_rule = very_easy_difficulty
+			}
+			ai_should_get_extreme_conqueror_bonuses = yes
+		}
+	}
+
+	chance = {
+		base = 5
+		modifier = {
+			factor = { # Prowess directly reduces chance of injury/death
+				value = 30 # Value at which 'immortality' happens
+				subtract = prowess
+				divide = 30
+				min = 0.1 # Everyone dies.
+			}
+		}
+		modifier = { # Reduce chance when outnumbering the enemy
+			factor = {
+				value = scope:combat_side.enemy_side.side_strength
+				divide = scope:combat_side.side_strength
+				multiply = 1.4 # Outnumbering 2-1 reduces chance by 30%
+				max = 1
+			}
+			scope:combat_side.side_strength > scope:combat_side.enemy_side.side_strength
+		}
+		modifier = { # No deaths when vastly outnumbering the enemy
+			factor = 0
+			scope:combat_side.side_strength > scope:combat_side.enemy_side.vastly_outnumbered_combat_side_threshold
+		}
+		modifier = {
+			factor = 1.1
+			rite = {
+				rite_has_parameter = death_is_glory
+			}
+		}
+		modifier = {
+			factor = 2
+			has_trait = brave
+		}
+		modifier = {
+			factor = 0.5
+			has_trait = craven
+		}
+		modifier = {
+			factor = 4
+			has_trait_rank = {
+				trait = wounded
+				rank = 3
+			}
+		}
+	}
+
+	effect = {
+		save_scope_as = commander
+		save_died_in_battle_variables_effect = {
+			ENEMY = scope:combat_side.enemy_side.side_primary_participant
+			LEADER = scope:combat_side.side_primary_participant
+			LOCATION = scope:combat_side.combat.location
+		}
+		if = {
+			limit = {
+				scope:combat_side.enemy_side = {
+					any_side_knight = {
+						this.prowess >= scope:commander.prowess_for_combat_event_opponent
+					}
+				}
+			}
+			scope:combat_side.enemy_side = {
+				random_side_knight = {
+					limit = {
+						this.prowess >= scope:commander.prowess_for_combat_event_opponent
+					}
+					save_scope_as = enemy_knight
+					add_prestige = knight_prestige_gain_on_kill_inverse
+					knight_increase_prowess_chance_effect = yes
+				}
+			}
+			scope:combat_side = {
+				battle_event = {
+					key = "commander_killed_by_enemy"
+					left_portrait = scope:commander
+					right_portrait = scope:enemy_knight
+					type = death
+				}
+			}
+			house ?= {
+				change_house_relation_effect = {
+					HOUSE = scope:enemy_knight.house
+					VALUE = house_relation_damage_medium_value
+					REASON = killed
+					CHAR = scope:enemy_knight
+					TARGET_CHAR = scope:commander
+					TITLE = scope:dummy_gender
+				}
+			}
+			send_interface_toast = {
+				type = event_slain_combatants_bad
+				title = commander_killed_by_enemy_interface_friendly
+				left_icon = scope:commander
+				right_icon = scope:enemy_knight
+
+				# Kill the commander.
+				death = {
+					death_reason = death_battle
+					killer = scope:enemy_knight
+				}
+			}
+			
+		}
+		else = {
+			scope:combat_side = {
+				battle_event = {
+					key = "commander_killed_no_enemy"
+					left_portrait = scope:commander
+					type = death
+				}
+			}
+			send_interface_toast = {
+				type = event_slain_combatants_bad
+				title = commander_killed_no_enemy_interface_friendly
+				left_icon = scope:commander
+				# Kill the commander.
+				death = {
+					death_reason = death_battle
+				}
+			}
+		}
+	}
+}

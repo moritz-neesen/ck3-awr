@@ -1,0 +1,27 @@
+﻿# Alle Wege führen nach Rom – Überschreibung von increase_wounds_effect (LIOS, ganzes Objekt aus Vanilla 1.21)
+# Bei der dritten Verwundung stirbt ein Charakter. Auroras geschützte Gefolgsleute (awr_follower_protected_trigger)
+# bleiben schwer verwundet und sterben nicht (Kampf, Jagd, Duell – alle Aufrufe dieses Effekts).
+
+increase_wounds_effect = { # AWR: Kopie aus 1.21 (20_health_effects.txt), Tod nicht für geschützte Gefolgsleute
+	if = {
+		limit = {
+			has_trait_rank = {
+				trait = wounded
+				rank < 3
+			}
+		}
+		increase_wounds_no_death_effect = { REASON = $REASON$ }
+	}
+	else_if = { #Using an if because this needs to never go wrong
+		limit = {
+			NOT = { awr_follower_protected_trigger = yes } # AWR
+			has_trait_rank = {
+				trait = wounded
+				rank = 3
+			}
+		}
+		death = {
+			death_reason = death_$REASON$
+		}
+	}
+}

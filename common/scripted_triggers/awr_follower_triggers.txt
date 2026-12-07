@@ -146,3 +146,26 @@ awr_follower_all_joined_trigger = {
 awr_follower_any_missing_trigger = {
 	NOT = { awr_follower_all_joined_trigger = yes }
 }
+
+# Scope: Charakter. Ein Gefolgsmann Auroras, geschützt vor dem Tod im Kampf und durch Wunden (zz_awr_combat_phase_events.txt,
+# zz_awr_health_effects.txt), solange er in ihrem Lager ist und ihre Geschichte vor Kapitel VI steht
+# (Kapitel V endet mit "Größter aller Khane"). Entscheidung des Spielleiters 2026-12-07.
+awr_follower_protected_trigger = {
+	OR = {
+		has_character_flag = awr_follower_soldier
+		has_character_flag = awr_follower_caravan
+		has_character_flag = awr_follower_smuggler
+		has_character_flag = awr_follower_huntsman
+		has_character_flag = awr_follower_scholar
+		has_character_flag = awr_follower_chaplain
+		has_character_flag = awr_follower_merchant
+		has_character_flag = awr_follower_bard
+		has_character_flag = awr_steppe_rider
+	}
+	liege ?= {
+		any_owned_story = {
+			story_type = awr_story_aurora
+			var:awr_chapter <= 5
+		}
+	}
+}

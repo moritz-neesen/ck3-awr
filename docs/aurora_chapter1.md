@@ -144,3 +144,14 @@ delays every new travel by 3 days and shows a toast. No override. Used after Sha
   `add_travel_waypoint`, no limit; technique from the mods Sightseer / Grand Journeys), or "Not yet" (target stays; the stop fires when she gets there herself).
 - Vars on Aurora: `awr_quest_step` (event number of the next stop), `awr_quest_target` (county). Speakers: Nikolaos / Rodelinda / Shabbetai / Farrukhzad if in camp, else Leon, else Irene.
 - Generic visions skip Jerusalem, Sinai and Alexandria.
+
+## Followers do not die in battle (since 2026-12-07)
+Decision of the user (playtest: Leon died in the first hunt war). `awr_follower_protected_trigger` (`awr_follower_triggers.txt`):
+a follower (flags `awr_follower_*`, `awr_steppe_rider`) in the court of the owner of Aurora's story, while the story is in chapter 1–5
+(chapter V ends with "Become the Greatest of All Khans").
+- `common/combat_phase_events/zz_awr_combat_phase_events.txt`: copies of vanilla `knight_killed` and `commander_killed`, `is_valid` blocks them.
+- `common/scripted_effects/zz_awr_health_effects.txt`: copy of vanilla `increase_wounds_effect`; the third wound does not kill them
+  (battle, hunt, duel – every caller of this effect).
+- Still possible: wounds, maimed, incapable, capture; a berserker's kill (`knight_berserker_attack`, `knight_become_berserker`), single combat,
+  murder, old age and illness.
+- Overrides of vanilla objects: merge again after vanilla updates.
