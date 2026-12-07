@@ -18,6 +18,11 @@ awr_aurora_pulse_effect = {
 		limit = { has_character_flag = awr_perk_been_there }
 		remove_character_flag = awr_perk_been_there
 	}
+	# Wartende Reise-Events, falls eine Reise ohne Ankunft endete (abgebrochen)
+	if = {
+		limit = { is_travelling = no }
+		awr_travel_events_pending_effect = yes
+	}
 }
 
 # Scope: Aurora. Bei jeder Provinz, die ihr Lager durchquert (on_domicile_moved → awr_domicile_moved_on_action)
@@ -185,6 +190,7 @@ awr_aurora_arrival_effect = {
 		}
 	}
 	set_variable = { name = awr_journey_provinces value = 0 }
+	awr_travel_events_pending_effect = yes # Reise-Events, die während der Reise warten mussten
 }
 
 # Scope: der besuchende Charakter, erster Besuch eines Wahrzeichens. $PROVINCE$ = Provinz

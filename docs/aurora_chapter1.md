@@ -155,3 +155,10 @@ a follower (flags `awr_follower_*`, `awr_steppe_rider`) in the court of the owne
 - Still possible: wounds, maimed, incapable, capture; a berserker's kill (`knight_berserker_attack`, `knight_become_berserker`), single combat,
   murder, old age and illness.
 - Overrides of vanilla objects: merge again after vanilla updates.
+
+## Travel events wait for the end of a journey; travel planner (since 2026-12-07)
+- "An Empty Purse" (`awr_road.10`, via hidden `.13`), "The Road South" (`.11`) and "Reading the Light" (`awr_quest.2`, via hidden `.14`)
+  do not fire while the camp travels: `awr_travel_event_effect` sets a flag (`awr_pending_road_10`, `_road_11`, `awr_pending_quest_2`);
+  the event fires one day after the arrival (`awr_aurora_arrival_effect`) or, after a cancelled journey, at the next 2-day pulse.
+- Departures of the chase (`awr_quest_travel_effect`) open the travel planner for players, as the guided first journey does:
+  route, caravan master, travel options. The scenic waypoints are added when the player confirms the journey.

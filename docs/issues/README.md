@@ -71,6 +71,12 @@ Console scripts (`run <file>`) to jump to steps and phases. Some exist in the CK
 |---|---|---|---|---|---|
 | [040](040-performance-check.md) | Performance: check the code for anything that slows the game | work | 2 | - | open |
 
+## Playtest follow-ups (2026-12-07)
+
+| No. | Title | Type | Prio | Depends on | Status |
+|---|---|---|---|---|---|
+| [041](041-revisit-contract-spawning.md) | Aurora: revisit contract spawning in Constantinople | design | 4 | 024 | open |
+
 ## Order (2026-11-29)
 
 | Step | Issues | Reason |

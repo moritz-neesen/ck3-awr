@@ -16,7 +16,7 @@ awr_quest.1 = {
 	option = {
 		name = awr_quest.1.a
 		add_piety = medium_piety_gain
-		trigger_event = { id = awr_quest.2 days = { 3 5 } }
+		trigger_event = { id = awr_road.14 days = { 3 5 } } # awr_quest.2, nicht mitten in einer Reise
 	}
 }
 

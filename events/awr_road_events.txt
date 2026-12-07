@@ -233,7 +233,7 @@ awr_road.7 = {
 		add_stress = medium_stress_loss
 		custom_tooltip = awr_road.7.a.tt
 		awr_aurora_chapter_1_complete_effect = yes
-		trigger_event = { id = awr_road.10 days = { 5 8 } } # Leerer Beutel: erst arbeiten, dann nach Jerusalem
+		trigger_event = { id = awr_road.13 days = { 5 8 } } # Leerer Beutel (awr_road.10), nicht mitten in einer Reise
 	}
 }
 
@@ -375,7 +375,7 @@ awr_road.12 = {
 				}
 				NOT = { any_character_active_contract = { always = yes } } # nie mitten in einem Auftrag
 			}
-			trigger_event = awr_road.11
+			awr_travel_event_effect = { EVENT = awr_road.11 FLAG = awr_pending_road_11 } # nicht mitten in einer Reise
 		}
 		else = {
 			if = {
@@ -385,4 +385,20 @@ awr_road.12 = {
 			trigger_event = { id = awr_road.12 days = 15 }
 		}
 	}
+}
+
+# .13 – versteckt: "Ein leerer Beutel" (.10), aber nicht mitten in einer Reise (sonst bei der Ankunft)
+awr_road.13 = {
+	type = character_event
+	hidden = yes
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_travel_event_effect = { EVENT = awr_road.10 FLAG = awr_pending_road_10 } }
+}
+
+# .14 – versteckt: "Das Licht deuten" (awr_quest.2), aber nicht mitten in einer Reise (sonst bei der Ankunft)
+awr_road.14 = {
+	type = character_event
+	hidden = yes
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_travel_event_effect = { EVENT = awr_quest.2 FLAG = awr_pending_quest_2 } }
 }

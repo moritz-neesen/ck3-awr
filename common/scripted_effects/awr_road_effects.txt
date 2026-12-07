@@ -146,3 +146,35 @@ awr_byz_create_contract_effect = {
 	scope:awr_byz_new_contract ?= { add_to_list = awr_byz_created }
 	awr_log_effect = { MSG = "Konstantinopel: Auftrag erstellt: $TYPE$" }
 }
+
+# Scope: Aurora. Ein Event mit Reise-Optionen nicht mitten in einer anderen Reise: ist sie unterwegs, wartet es
+# (Flag $FLAG$) bis zur Ankunft (awr_aurora_arrival_effect → awr_travel_events_pending_effect). Playtest 2026-12-07.
+awr_travel_event_effect = {
+	if = {
+		limit = { is_travelling = yes }
+		add_character_flag = $FLAG$
+		awr_log_effect = { MSG = "Reise-Event wartet bis zur Ankunft: $EVENT$" }
+	}
+	else = {
+		trigger_event = $EVENT$
+	}
+}
+
+# Scope: Aurora, bei Ankunft. Wartende Reise-Events auslösen
+awr_travel_events_pending_effect = {
+	if = {
+		limit = { has_character_flag = awr_pending_road_10 }
+		remove_character_flag = awr_pending_road_10
+		trigger_event = { id = awr_road.10 days = 1 }
+	}
+	if = {
+		limit = { has_character_flag = awr_pending_road_11 }
+		remove_character_flag = awr_pending_road_11
+		trigger_event = { id = awr_road.11 days = 1 }
+	}
+	if = {
+		limit = { has_character_flag = awr_pending_quest_2 }
+		remove_character_flag = awr_pending_quest_2
+		trigger_event = { id = awr_quest.2 days = 1 }
+	}
+}

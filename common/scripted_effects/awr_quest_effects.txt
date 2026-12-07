@@ -13,19 +13,20 @@ awr_quest_set_target_effect = {
 	set_variable = { name = awr_quest_target value = title:$COUNTY$ }
 }
 
-# Scope: Aurora. Reise zur nächsten Station. $SCENIC$ = yes: Wegpunkte über Wahrzeichen (awr_quest_waypoints_on_action)
+# Scope: Aurora. Reise zur nächsten Station. $SCENIC$ = yes: Wegpunkte über Wahrzeichen (awr_quest_waypoints_on_action,
+# beim Reisebeginn, also nachdem der Spieler die Reise im Planer bestätigt hat)
 awr_quest_travel_effect = {
 	awr_quest_set_target_effect = { STEP = $STEP$ COUNTY = $COUNTY$ }
 	if = {
 		limit = { always = $SCENIC$ }
-		add_character_flag = { flag = awr_quest_scenic days = 5 }
+		add_character_flag = { flag = awr_quest_scenic days = 60 } # bis der Spieler die Reise im Planer bestätigt
 	}
 	current_travel_plan ?= { abort_travel_plan = yes }
 	start_travel_plan = {
 		destination = title:$COUNTY$.title_province
 		return_trip = no
 		travel_with_domicile = yes
-		players_use_planner = no
+		# Spieler: der Reiseplaner öffnet sich (Route, Karawanenmeister, Optionen), wie bei der geführten Reise (awr_road_travel_effect)
 	}
 }
 
