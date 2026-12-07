@@ -162,3 +162,5 @@ a follower (flags `awr_follower_*`, `awr_steppe_rider`) in the court of the owne
   the event fires one day after the arrival (`awr_aurora_arrival_effect`) or, after a cancelled journey, at the next 2-day pulse.
 - Departures of the chase (`awr_quest_travel_effect`) open the travel planner for players, as the guided first journey does:
   route, caravan master, travel options. The scenic waypoints are added when the player confirms the journey.
+- Test 2026-12-07: a loop (`every_in_list`) inside `start_travel_plan` does not work. error.log: "Failed to read 'every_in_list'
+  for 'start_travel_plan'"; the rest of the block is then read as unknown effects. More than one `destination` line works (vanilla).

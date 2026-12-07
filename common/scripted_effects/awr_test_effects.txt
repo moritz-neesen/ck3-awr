@@ -547,34 +547,3 @@ awr_test_aurora_state_values_effect = {
 	save_scope_value_as = { name = awr_dbg_gold value = gold }
 	if = { limit = { exists = domicile } save_scope_value_as = { name = awr_dbg_provisions value = domicile.provisions } }
 }
-
-# ===== Versuch 2026-12-07: Ziele einer Reise aus einer Liste (Schleife im Block von start_travel_plan) =====
-# Frage: nimmt start_travel_plan eine Schleife über eine Liste an? Ergebnis in error.log (Zeile dieses Blocks)
-# und im Reiseplaner (zeigt er die Wahrzeichen als Stationen?). Danach wieder entfernen.
-# Scope: Aurora. Bis zu 3 Wahrzeichen nahe Jerusalem als Stationen, Ziel Jerusalem.
-awr_test_travel_loop_effect = {
-	title:c_jerusalem.title_province = { save_scope_as = awr_wp_dest }
-	ordered_province = {
-		limit = {
-			awr_province_is_poi_trigger = yes
-			NOT = { this = scope:awr_wp_dest }
-		}
-		order_by = {
-			value = "squared_distance(scope:awr_wp_dest)"
-			multiply = -1
-		}
-		max = 3
-		add_to_list = awr_test_wps
-	}
-	awr_log_effect = { MSG = "Test: Reise mit Schleife über Liste (awr_test_wps)" }
-	current_travel_plan ?= { abort_travel_plan = yes }
-	start_travel_plan = {
-		every_in_list = {
-			list = awr_test_wps
-			destination = this
-		}
-		destination = scope:awr_wp_dest
-		return_trip = no
-		travel_with_domicile = yes
-	}
-}

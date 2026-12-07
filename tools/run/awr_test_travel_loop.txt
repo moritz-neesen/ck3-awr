@@ -1,2 +1,0 @@
-﻿# Versuch: Reise mit Stationen aus einer Liste (Schleife in start_travel_plan). Danach error.log prüfen
-awr_test_travel_loop_effect = yes
