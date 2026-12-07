@@ -200,7 +200,7 @@ awr_quest_lateral_sq_value = {
 # (Playtest 2026-12-07: mit 10 % fast keine Stationen Konstantinopel → Jerusalem; die Reise folgt Land und See, nicht der Linie)
 awr_quest_corridor_sq_value = {
 	value = root.var:awr_wp_len
-	multiply = 0.0625
+	multiply = 0.25 # TEST 2026-12-07: 50 % der Strecke (Westküste Anatoliens, Ostgriechenland); Standard 0.0625 = 25 %
 	min = 22500
 }
 
