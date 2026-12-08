@@ -22,7 +22,7 @@ Betrothed: Gottfried der Bucklige (20248), house Wigeriche, **health 2** (dies s
 | d "accept my lot" | Patrilineal marriage | Children belong to his house. Chapter I blocked until he dies or a divorce. |
 
 **Consequence:** the vanilla event is already the natural start of chapter I. We do not need to change it.
-If we want to, 1.20 allows an override of only this event with `id_override_priority` (see `docs/override_rules.md`).
+If we want to, 1.20 allows an override of only this event with `id_override_priority` (see the skill `ck3-overrides`).
 
 ## 2. Chapter goals – technical check
 

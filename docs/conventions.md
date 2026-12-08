@@ -10,7 +10,7 @@ English style: the skills `ck3-event-writing` (events) and `ck3-ui-text` (decisi
 - Status lines: `@check_icon! #P …#!` (good), `@warning_icon! #X …#!` (problem).
 
 ## Files
-- UTF-8 with BOM. Own files start with `awr_`, overrides of vanilla objects with `zz_awr_` (see `override_rules.md`).
+- UTF-8 with BOM. Own files start with `awr_`, overrides of vanilla objects with `zz_awr_` (rules: skill `ck3-overrides`; list of our overrides: `override_rules.md`).
 
 ## Text style (perspective and address)
 Follows vanilla (checked in 1.20.1.1, for example `grand_ambitions.0001`, `story_cycle_martial_lifestyle_warhorse_desc`, `CID_LIEGE`, `HOSTAGE_STORY_PRACTICAL_INFORMATION_STRING`).
