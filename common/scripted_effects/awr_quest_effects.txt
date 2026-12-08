@@ -84,7 +84,7 @@ awr_quest_speaker_effect = {
 # in einem Korridor entlang der Strecke als Wegpunkte (seit 2026-12-07; vorher Thaleskreis und "immer das nächste",
 # das gab Zickzack und Schleifen):
 #   - Fortschritt t = (d(Start,P)² − d(P,Ziel)² + D²) / (2·D²): 0 am Start, 1 am Ziel (D = Länge der Strecke). Nur 0 < t < 1.
-#   - Seitlicher Abstand² = d(Start,P)² − t²·D², höchstens awr_quest_corridor_sq_value (25 % der Strecke, mindestens 150 Pixel).
+#   - Seitlicher Abstand² = d(Start,P)² − t²·D², höchstens awr_quest_corridor_sq_value (30 % der Strecke, mindestens 150 Pixel).
 #   - Reihenfolge nach t: die Route geht nur vorwärts. Ohne Wurzel, nur quadrierte Abstände (CK3-Skript hat keine Wurzel).
 #   - Eingehängt wird vom Ziel her (größtes t zuerst): ein neuer Wegpunkt kommt vor die anderen (wie Sightseer).
 awr_quest_add_waypoints_effect = {

@@ -196,11 +196,11 @@ awr_quest_lateral_sq_value = {
 	multiply = -1
 	add = "squared_distance(scope:awr_wp_origin)"
 }
-# Breite des Korridors, quadriert: 25 % der Strecke (also 6,25 % von D²), mindestens 150 Pixel
+# Breite des Korridors, quadriert: 30 % der Strecke (also 9 % von D²), mindestens 150 Pixel (Entscheidung 2026-12-08)
 # (Playtest 2026-12-07: mit 10 % fast keine Stationen Konstantinopel → Jerusalem; die Reise folgt Land und See, nicht der Linie)
 awr_quest_corridor_sq_value = {
 	value = root.var:awr_wp_len
-	multiply = 0.25 # TEST 2026-12-07: 50 % der Strecke (Westküste Anatoliens, Ostgriechenland); Standard 0.0625 = 25 %
+	multiply = 0.09 # 30 % (getestet: 10 % zu schmal, 50 % zu breit)
 	min = 22500
 }
 
