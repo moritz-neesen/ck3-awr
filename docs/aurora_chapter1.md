@@ -45,20 +45,21 @@ Characters: `awr_irene` (history, in Sergios' court).
 | caravan | `.2` Shabbetai | first stop, Bari or Ancona (guided); otherwise any holding in Italy | Caravan Master |
 | soldier | `awr_follower.1` Leon | Benevento (guided); otherwise castle anywhere in Italy | Second; Valerian Guard in apprehension wars; 5–10 days later `awr_camp.20` Learn to Fight: Leon or Irene as guardian (Leon's lessons come in either case, see "Camp events") |
 | caravan | `.2` Shabbetai | harbour (guided); otherwise any holding in Italy | Caravan Master |
-| merchant | `.3` Farrukhzad | Silk Road POI or city in k_persia / k_khorasan | Quartermaster |
-| scholar | `.4` Rodelinda | c_byzantion (POI or settlement) | Personal Physician |
-| chaplain | `.5` Nikolaos (same character if alive) | holy site or temple in k_jerusalem | Camp Priest |
+| merchant | `.3` Farrukhzad | road (#53): 15 % per new province in Persia (`world_middle_east_persia`) and India (`world_india`); certain in Kollam (`c_venadu`) | Quartermaster |
+| scholar | `.4` Rodelinda | place (#53): Baghdad (`c_baghdad`, House of Wisdom) | Personal Physician |
+| chaplain | `.5` Nikolaos (same character if alive) | place (#53): Jerusalem (`c_jerusalem`) | Camp Priest |
 | smuggler | `.6` Dobroslav | coastal city in k_croatia, 50 % | Head Porter |
-| bard | `.7` Peire | capital-POI castle in k_france / k_aquitaine / k_burgundy | Master Bard |
-| huntsman | `.8` Vardan (Armenian, akritas) | on the road in Anatolia (14 Anatolian duchies), mountains/hills/forest, 10 % per province on the route (`on_domicile_moved`) | Huntsman |
+| bard | `.7` Peire | road (#53): 15 % per new province from Jerusalem to Egypt (`ghw_region_jerusalem`, `ghw_region_egypt`); certain in Alexandria | Master Bard |
+| huntsman | `.8` Vardan (Armenian, akritas) | road (#53): 15 % per new province in Anatolia (`ghw_region_anatolia`) and Syria (7 duchies); certain in Antioch (`c_antiocheia`) | Huntsman |
 | rider | `awr_steppe.1` | first nomad county | Head Groom |
 
 Flags on Aurora: `awr_follower_<key>_joined`; story counter `awr_followers` (0–9).
 Hooks: settlement visit (`zz_awr_laamp_decisions.txt`), first POI visit (`zz_awr_visiting_poi_effect.txt`).
+Follower windows (#53, plan 3.4): `awr_follower_window_effect`, called from `awr_aurora_step_effect` for each province the camp enters (`on_domicile_moved`, also as a child; vanilla `on_travel_plan_movement` is adult-only). One follower per step: first the fixed stops (place followers, certain stop of a road follower), then, in a new province on the journey, a 15 % roll for a road follower of that region. It fires without delay, so the follower is in the camp before the chase stop event (1 day later) picks its speaker. Settlement visits and first POI visits also check the fixed stops.
 
 ## 4. Gifts until 16 (`common/scripted_effects/awr_aurora_travel_effects.txt`)
 Active while the follower holds his position and Aurora is under 16 (`awr_follower_perks_active_trigger`).
-- Each province the camp passes through: `on_domicile_moved` → `awr_domicile_moved_on_action` → `awr_aurora_step_effect` (also for a child; vanilla `on_travel_plan_movement` is gated to adult rulers). It runs: Vardan check, first nomad county (Steppe Rider), new province → `awr_aurora_province_effect` (Far and Wide, High-stakes Bartering, Steppe Rider XP, Huntsman chance, Just One More Hill, signs), escape check, capture roll, end of Off the Main Roads.
+- Each province the camp passes through: `on_domicile_moved` → `awr_domicile_moved_on_action` → `awr_aurora_step_effect` (also for a child; vanilla `on_travel_plan_movement` is gated to adult rulers). It runs: follower windows (#53), first nomad county (Steppe Rider), new province → `awr_aurora_province_effect` (Far and Wide, High-stakes Bartering, Steppe Rider XP, Huntsman chance, Just One More Hill, signs), escape check, capture roll, end of Off the Main Roads.
 - Travel pulse `awr_aurora.1` every 2 days keeps what does not need movement: Been There flag, escape check, Off the Main Roads, Hagia Sophia fallback.
 - Arrival (`on_travel_plan_arrival`): Finally There; Storyteller = prestige equal to provinces of the journey (max 40).
 - First POI visit: See How It's Done, Visiting Churches, Destination (+50 prestige), Journey, Worldly Knowledge (capitals and grand cities: each follower +1 random skill), vision.
