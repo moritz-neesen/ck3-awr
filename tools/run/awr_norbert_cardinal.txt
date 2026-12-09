@@ -1,2 +1,2 @@
-﻿# AWR-Test: Norbert, "Dem Kardinal predigen" (Kapitel IV, Frömmigkeit, Abklingzeit weg, ein Kardinal mit starkem Druckmittel)
+﻿# AWR-Test: Norbert, "Euren Ritus predigen" an einem Kardinal (Kapitel IV, Frömmigkeit, Abklingzeit weg, ein Kardinal mit starkem Druckmittel)
 awr_test_norbert_cardinal_effect = yes

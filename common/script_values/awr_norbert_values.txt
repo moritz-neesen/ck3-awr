@@ -1,6 +1,6 @@
 ﻿# Alle Wege führen nach Rom – Norbert (Issue #25). Startwerte, im Playtest einstellen.
 
-awr_norbert_sermons_goal_value = 2 # Kapitel I: so viele erfüllte Predigt-Aufträge (dazu Frömmigkeitsstufe 3)
+awr_norbert_sermons_goal_value = 2 # Kapitel I: so viele erfüllte Aufträge der Armen Christi (dazu Frömmigkeitsstufe 3)
 awr_norbert_stuck_months_value = 60 # nach so vielen Monaten ohne Fortschritt in einem Kapitel: klarere Vision
 awr_norbert_preach_keep_radius_sq_value = 90000 # Kapitel III: Fürst aus der Vision bis 300 Kartenpixel um sein Lager
 awr_norbert_challenge_value = 10 # Fertigkeitsprobe: Fertigkeit gegen diesen Wert (scope:duel_value = Fertigkeit − 10)
@@ -18,3 +18,9 @@ awr_norbert_preach_needed_critical_value = {
 	value = var:awr_preach_total
 	multiply = 2
 }
+
+# Aufträge nach Art (awr_norbert_contracts.txt). 1.21: Abenteurer-Gold etwa ein Viertel von 1.20;
+# "Heiliges Land kaufen" kostet 100 Gold.
+awr_norbert_poor_cost_value = 20 # "Den Armen geben": so viel Gold verteilt er bei der Ankunft
+awr_norbert_alms_gold_value = 25 # "Um Almosen bitten": Lohn bei Erfolg
+awr_norbert_alms_gold_critical_value = 40 # "Um Almosen bitten": Lohn, wenn jede Lage auf dem guten Weg lief

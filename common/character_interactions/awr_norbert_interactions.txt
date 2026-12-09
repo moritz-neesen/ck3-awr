@@ -1,14 +1,14 @@
 ﻿# Alle Wege führen nach Rom – Interaktion für Norbert (Nachtrag zu #25, docs/plan_norbert.md 7.4)
 #
-# "Dem Kardinal predigen": Norbert gewinnt Kardinäle für seinen Ritus, bevor er Erzbischof ist. Die Vanilla-
-# Interaktion sway_ruler_to_my_rite_interaction (pam_interactions.txt) erreicht ferne Kardinäle nicht
-# (pam_rite_sway_clergy_reach_trigger). Diese Kopie hat keine Reichweitengrenze und gilt nur für Kardinäle der
-# katholischen Kirche (faith:catholic, clerical_elector_title, Titel d_cd_*) eines anderen Ritus.
+# "Euren Ritus predigen": Norbert gewinnt katholische Herrscher eines anderen Ritus für seinen Ritus, wie fern sie auch
+# leben (auch Kardinäle, bevor er Erzbischof ist). Die Vanilla-Interaktion sway_ruler_to_my_rite_interaction
+# (pam_interactions.txt) erreicht nur Nachbarn, seine Herde und seine Lehnsherren (pam_rite_sway_clergy_reach_trigger).
+# Diese Kopie hat keine Reichweitengrenze. Nie Ziel: der Papst oder ein anderes Glaubensoberhaupt.
 # Sonst wie Vanilla 1.21.1.1: Kosten, Abklingzeit 5 Jahre je Ziel, Optionen, Annahme der KI, Wirkung
 # (pam_sway_to_rite_on_accept_effect). Bei Ablehnung zusätzlich die laute Tat (awr_norbert_loud_action_effect).
 # Die Vanilla-Interaktion bleibt unverändert.
 
-awr_norbert_preach_cardinal_interaction = {
+awr_norbert_preach_rite_interaction = {
 	category = interaction_category_religion
 	icon = icon_rite
 	interface_priority = 44
@@ -19,9 +19,9 @@ awr_norbert_preach_cardinal_interaction = {
 	ai_min_reply_days = 1
 	ai_max_reply_days = 5
 	popup_on_receive = yes
-	notification_text = awr_norbert_preach_cardinal_interaction_notification
+	notification_text = awr_norbert_preach_rite_interaction_notification
 
-	desc = awr_norbert_preach_cardinal_interaction_desc
+	desc = awr_norbert_preach_rite_interaction_desc
 
 	is_shown = {
 		# Nur der Spieler mit Norberts Geschichte, ab Kapitel III (dann ist er ein Kirchenfürst mit Land)
@@ -38,12 +38,16 @@ awr_norbert_preach_cardinal_interaction = {
 			NOT = { faith.religious_head ?= this }
 		}
 		scope:actor != scope:recipient
-		# Ziel: Inhaber eines katholischen Kardinalstitels
+		# Ziel: ein katholischer Herrscher mit Land oder ein Kardinal; nie ein Glaubensoberhaupt (Papst, Gegenpapst,
+		# Oberhaupt eines anderen Glaubens)
 		scope:recipient = {
-			exists = clerical_elector_title
-		}
-		faith:catholic = {
-			any_clerical_elector_title = { holder ?= scope:recipient }
+			OR = {
+				is_landed = yes
+				exists = clerical_elector_title
+			}
+			NOT = { faith.religious_head ?= this }
+			NOT = { scope:actor.religious_head_or_challenger ?= this }
+			NOT = { primary_title ?= { is_head_of_faith = yes } }
 		}
 	}
 
@@ -52,7 +56,7 @@ awr_norbert_preach_cardinal_interaction = {
 	is_valid_showing_failures_only = {
 		scope:actor = {
 			custom_tooltip = {
-				text = awr_norbert_preach_cardinal_clergy_tt
+				text = awr_norbert_preach_rite_clergy_tt
 				pam_is_clergy_ruler_trigger = yes
 			}
 			NOR = {
@@ -201,19 +205,19 @@ awr_norbert_preach_cardinal_interaction = {
 	}
 
 	on_accept = {
-		# Wie Vanilla: der Kardinal nimmt den Ritus an (set_character_rite), Toast, Katalysator der Kirche
+		# Wie Vanilla: der Herrscher nimmt den Ritus an (set_character_rite), Toast, Katalysator der Kirche
 		pam_sway_to_rite_on_accept_effect = yes
-		scope:actor = { awr_norbert_cardinal_won_effect = yes }
+		scope:actor = { awr_norbert_rite_won_effect = yes }
 	}
 
 	on_decline = {
-		# Wie Vanilla (-10 Meinung des Kardinals), dazu die laute Tat: der Papst hört davon, die Kirche spürt einen
+		# Wie Vanilla (-10 Meinung des Herrschers), dazu die laute Tat: der Papst hört davon, die Kirche spürt einen
 		# gefährlichen Ritus (wie ein bloßgestellter Bischof oder ein bekehrter Fürst)
 		pam_sway_to_rite_on_decline_effect = yes
 		scope:actor = { awr_norbert_loud_action_effect = yes }
 	}
 
-	on_decline_summary = awr_norbert_preach_cardinal_decline_summary
+	on_decline_summary = awr_norbert_preach_rite_decline_summary
 
 	# Annahme der KI: Kopie von sway_ruler_to_my_rite_interaction (Vanilla 1.21.1.1)
 	ai_accept = {

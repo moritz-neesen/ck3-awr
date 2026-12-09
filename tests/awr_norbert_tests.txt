@@ -27,3 +27,11 @@ awr_norbert_siegfried_can_sell = {
 	effect = { save_scope_as = awr_norbert_buyer }
 	expect = { scope:siegfried = { awr_norbert_sacred_seller_trigger = yes } }
 }
+
+# His camp has the purpose "Preachers" from the start (awr_norbert_camp_purpose_effect, also as AI)
+awr_norbert_camp_purpose = {
+	character_target = awr_norbert
+	assert = { is_landless_adventurer = yes }
+	expect = { has_realm_law = camp_purpose_awr_preachers }
+	expect = { has_realm_law_flag = awr_preachers_camp_purpose }
+}

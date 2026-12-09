@@ -218,22 +218,87 @@ awr_norbert_preaching_trigger = {
 	faith = faith:catholic
 }
 
-# Scope: task_contract
+# Scope: task_contract. Einer seiner sechs Auftragsarten (awr_norbert_contracts.txt)
 awr_norbert_contract_type_trigger = {
-	has_task_contract_type = awr_norbert_preach_contract
+	OR = {
+		has_task_contract_type = awr_norbert_preach_contract
+		has_task_contract_type = awr_norbert_expose_contract
+		has_task_contract_type = awr_norbert_penance_contract
+		has_task_contract_type = awr_norbert_poor_contract
+		has_task_contract_type = awr_norbert_canons_contract
+		has_task_contract_type = awr_norbert_alms_contract
+	}
 }
 
-# Scope: Norbert. Läuft gerade ein Predigt-Besuch?
+# Scope: Norbert. Läuft gerade ein Besuch (gleich welcher Art)?
 awr_norbert_preach_in_progress_trigger = {
 	exists = var:awr_preach_host
 	any_character_active_contract = { awr_norbert_contract_type_trigger = yes }
 }
 
-# Scope: Norbert. Steht schon ein Predigt-Auftrag offen?
+# Scope: Norbert. Steht schon ein Angebot (gleich welcher Art) offen?
 awr_norbert_preach_has_open_trigger = {
 	any_in_list = {
 		variable = awr_preach_hosts
 		has_character_flag = awr_preach_open
+	}
+}
+
+# Scope: Norbert. Steht ein Angebot der Art $KIND$ offen?
+awr_norbert_kind_open_trigger = {
+	any_in_list = {
+		variable = awr_preach_hosts
+		has_character_flag = awr_preach_open
+		var:awr_preach_offer ?= flag:$KIND$
+	}
+}
+
+# Scope: Norbert. So viele Angebote offen, wie er haben kann (2; mit dem Lagerzweck Prediger 3)?
+awr_norbert_offers_full_trigger = {
+	trigger_if = {
+		limit = { has_realm_law_flag = awr_preachers_camp_purpose }
+		any_in_list = {
+			variable = awr_preach_hosts
+			has_character_flag = awr_preach_open
+			count >= 3
+		}
+	}
+	trigger_else = {
+		any_in_list = {
+			variable = awr_preach_hosts
+			has_character_flag = awr_preach_open
+			count >= 2
+		}
+	}
+}
+
+# Scope: Charakter, scope:awr_norbert_buyer = Norbert. Ein Prälat, den er bloßstellen kann: katholischer Herrscher unter
+# einer Theokratie (Bischof, Abt mit Land), nicht er selbst, nicht der Papst
+awr_norbert_prelate_trigger = {
+	is_ai = yes
+	is_ruler = yes
+	government_has_flag = government_is_theocracy
+	faith = faith:catholic
+	NOT = { this = scope:awr_norbert_buyer }
+	NOT = { faith.religious_head ?= this }
+}
+
+# Scope: Grafschaft. Passt der Ort zur Auftragsart? Nur "Prälat bloßstellen" verlangt etwas: der Herr der Grafschaft ist
+# ein Prälat (awr_norbert_prelate_trigger)
+awr_norbert_place_preach_trigger = { always = yes }
+awr_norbert_place_penance_trigger = { always = yes }
+awr_norbert_place_poor_trigger = { always = yes }
+awr_norbert_place_canons_trigger = { always = yes }
+awr_norbert_place_alms_trigger = { always = yes }
+awr_norbert_place_expose_trigger = {
+	holder ?= { awr_norbert_prelate_trigger = yes }
+}
+
+# Scope: Charakter. Der Besitzer der Geschichte Norberts (oder Norbert selbst, auch als KI): nur er hat den Lagerzweck Prediger
+awr_norbert_purpose_owner_trigger = {
+	OR = {
+		character:awr_norbert ?= this
+		owns_story_of_type = awr_story_norbert
 	}
 }
 

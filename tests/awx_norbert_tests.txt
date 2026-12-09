@@ -9,3 +9,11 @@ awx_norbert_preach_spawn = {
 	effect = { awr_test_norbert_preach_effect = yes }
 	expect = { awr_norbert_preach_has_open_trigger = yes }
 }
+
+# A contract "Beg for Alms" appears: a host with an open offer of that kind
+awx_norbert_alms_spawn = {
+	character_target = awr_norbert
+	assert = { awr_norbert_preaching_trigger = yes }
+	effect = { awr_test_norbert_contract_effect = { KIND = alms } }
+	expect = { awr_norbert_kind_open_trigger = { KIND = alms } }
+}

@@ -222,7 +222,7 @@ tooltips.
 7. Finale hold as in 5.4 A; no extra start gold; prestige 200–700; 7 chapter visions plus a clearer vision after 5 years
    without progress; the Jerusalem clash with Nizar stays and the finale vision names the holder; chapter III = landed
    theocratic ruler, independence not needed.
-8. Preaching contracts (pattern of the tribe contracts, #64), results by success level: exceptional (every situation the
+8. Preaching contracts (split into six kinds on 2026-12-09, section 7.7; pattern of the tribe contracts, #64), results by success level: exceptional (every situation the
    good way) = the lord converts; success = random: the county or 2–4 of the lord's courtiers; failure = nobody.
 9. Contracts by chapter: I villages in Swabia, Bavaria, Franconia (main piety source); II Diocese of Mainz (each success
    wins a canon; an exposed simoniac canon makes the bishop need him); III the land of the vision prince (a converted or
@@ -241,8 +241,10 @@ tooltips.
 | Effects (chapters, visions targets, heresy, preaching contracts, followers, gift of land, obedience, simony reform) | `common/scripted_effects/awr_norbert_effects.txt` |
 | 7 chapter decisions + gift of land, obedience ("Kiss the Fisherman's Ring"), simony reform | `common/decisions/awr_norbert_decisions.txt` |
 | Story window lines | `common/customizable_localization/awr_norbert_custom_loc.txt` |
-| Preaching contract | `common/task_contracts/awr_norbert_contracts.txt`, values `common/script_values/awr_norbert_values.txt` |
-| Events: visions .1–.7, clearer vision .10, heresy .20/.21, preaching .30–.39, pulse .100 | `events/awr_norbert_events.txt` |
+| Contracts of the Poor of Christ (six kinds, 7.7) | `common/task_contracts/awr_norbert_contracts.txt`, values `common/script_values/awr_norbert_values.txt`, modifier `common/modifiers/awr_norbert_modifiers.txt` |
+| Camp purpose "Preachers" (7.7) | `common/laws/awr_norbert_laws.txt`, `common/customizable_localization/zz_awr_ep3_custom_loc.txt` |
+| Interaction "Preach Your Rite" (7.4) | `common/character_interactions/awr_norbert_interactions.txt` |
+| Events: visions .1–.7, clearer vision .10, heresy .20/.21, contracts .30–.46 and .50–.54, pulse .100 | `events/awr_norbert_events.txt` |
 | Texts EN/DE | `localization/*/awr_norbert_l_*.yml` |
 | Shared: start hooks, victory texts, test effects | `common/on_action/awr_on_actions.txt`, `events/awr_victory_events.txt`, `common/scripted_effects/awr_test_effects.txt` |
 | Tests | `tools/run/awr_norbert_*.txt`, `awr_goto_7.txt`, `awr_finale_norbert.txt`, `tests/awr_norbert_tests.txt`, `tests/awx_norbert_tests.txt`, `docs/testing.md` |
@@ -283,17 +285,20 @@ If it is above the limit, the proposal (tenets unchanged): replace `special_doct
   (piety level ≥ 4), neighbours. As Pope (Head of Faith) the whole faith.
 - Cardinals are ordinary rulers; many hold a clerical region and are reachable through the prelate lane once he holds
   an archbishopric. Before that only neighbours and his liege chain.
-- **AWR interaction "Preach to the Cardinal"** (`awr_norbert_preach_cardinal_interaction`,
-  `common/character_interactions/awr_norbert_interactions.txt`): only for the player owner of `awr_story_norbert`
-  from chapter III; targets holders of a Catholic clerical elector title (`d_cd_*`) of another rite; no diplomatic
-  range; hidden while he is Pope (the vanilla sway reaches the whole faith then); needs `pam_is_clergy_ruler_trigger`.
+- **AWR interaction "Preach Your Rite"** (`awr_norbert_preach_rite_interaction`, DE "Euren Ritus predigen",
+  `common/character_interactions/awr_norbert_interactions.txt`; first built as "Preach to the Cardinal", made generic on
+  the user's decision of 2026-12-09): only for the player owner of `awr_story_norbert` from chapter III; targets any
+  Catholic ruler of another rite who is landed or holds a cardinal's seat; **never** the Pope, an antipope
+  (`religious_head_or_challenger`) or any head of faith (`primary_title.is_head_of_faith`); no diplomatic range; hidden
+  while he is Pope (the vanilla sway reaches the whole faith then); needs `pam_is_clergy_ruler_trigger`.
   A copy of `sway_ruler_to_my_rite_interaction`: cost `pam_sway_ruler_to_my_rite_cost_value`, cooldown 5 years per
-  target, the four send options, hook auto-accept, the full vanilla `ai_accept` (so a distant prelate-cardinal still
-  gets -75 prelate and -60 distant prelate), AI reply 1–5 days, own notification letter. Accept:
-  `pam_sway_to_rite_on_accept_effect` (as vanilla) and the window refreshes. Decline: vanilla
-  (-10 opinion of the cardinal) plus `awr_norbert_loud_action_effect` (Pope -10 opinion, heresy catalyst). The vanilla
-  interaction is unchanged; a cardinal in vanilla reach shows both (separate cooldowns). Hints: chapter III and IV
-  texts, the IV vision hint and the cardinal line point to it. Test: `run awr_norbert_cardinal.txt`.
+  target, the four send options, hook auto-accept, the full vanilla `ai_accept` (a distant prelate still gets -75 prelate
+  and -60 distant prelate, an independent secular ruler of higher rank -60), AI reply 1–5 days, own notification letter.
+  Accept: `pam_sway_to_rite_on_accept_effect` (as vanilla) and the window refreshes (`awr_norbert_rite_won_effect`).
+  Decline: vanilla (-10 opinion of the target) plus `awr_norbert_loud_action_effect` (Pope -10 opinion, heresy
+  catalyst). The vanilla interaction is unchanged; a target in vanilla reach shows both (separate cooldowns). The
+  cardinal counter in the window and the chapter IV hint stay; the hints of chapters III–V and the IV vision name it.
+  Test: `run awr_norbert_cardinal.txt`.
 
 ### 7.5 Open points after the build
 - `is_clergy` after Purchase Sacred Land (Request Cardinalate needs it): test in game.
@@ -314,3 +319,37 @@ If it is above the limit, the proposal (tenets unchanged): replace `special_doct
   and counties; nobody plays the story. The pulse stops (`character:awr_norbert` is dead).
 - The Pope declares the rite a heresy while Norbert is AI: he stays in the new faith; when a player takes over, the
   monthly check fires `awr_norbert.20` (recant or defy).
+
+### 7.7 Contract kinds and camp purpose (user decisions, 2026-12-09)
+**Six contract kinds** instead of one preaching contract with mixed situations (`common/task_contracts/awr_norbert_contracts.txt`).
+Same frame for all: chapters I–III, only the player owner, chapter areas as before (southern Germany, Diocese of Mainz,
+the vision prince's land), host = a parish priest, arrival event, situations with the good way (skill roll, a follower or
+brother helps), the easy way (gold, piety or prestige) and the bad way (offence, end), result by score
+(critical = every situation the good way). Every success counts for the chapter I counter (`awr_sermons`) and, in
+chapter II, wins a canon (`awr_canons`).
+
+| Kind (key) | Arrival · situations | Reward (critical / success / failure) |
+|---|---|---|
+| Preach in the Town (`preach`) | `.30` · 2–3 of `.31` market, `.36` disputation, `.40` the lord's table | the lord converts / county or 2–4 courtiers; piety (chapter I double), follower chance, host joins / nobody, lord angry |
+| Expose a Prelate (`expose`) | `.50` · `.32` the bought priest, `.41` the account books | secret **and** manipulation hook / a secret of the prelate he does not know, else a hook; Pope -10 and heresy catalyst (`awr_norbert_loud_action_effect`); chapter II/III the prelate enters the contact list (chapter II also the vision bishop, as before) / prelate -30 opinion. The prelate is the Catholic theocratic holder of the county (`awr_norbert_prelate_trigger`); no prelate in the area → no offer |
+| Penance Procession (`penance`) | `.51` · `.33` the procession, `.42` the scourges | -40 stress, major piety, prestige / -40 stress, medium piety / small stress loss, 50 % wound (`increase_wounds_no_death_effect`, whipping); easy way of `.42`: 25 % wound |
+| Give to the Poor (`poor`) | `.52` (pays 20 gold) · `.34` bread, `.43` the leper house | major piety, medium renown / medium piety, minor renown / minor piety. Offered only with 20 gold; accepting needs it |
+| House of Canons (`canons`) | `.53` · `.35` a house for brothers, `.44` the rule | county modifier `awr_norbert_canons_county_modifier` (permanent: +5 popular opinion, prosperity growth) and the canon follower (else the host joins) + piety/prestige / the same with less piety / the brothers scatter |
+| Beg for Alms (`alms`) | `.54` · `.45` the church door, `.46` the merchant's purse | 40 gold / 25 gold, small piety / medium prestige loss. Weight doubled below 100 gold (Purchase Sacred Land) |
+
+Pulse (`awr_norbert.100`): every 30 days one new offer of a kind that is not open, while fewer than 2 offers are open.
+Weights: preach 30, expose 15 (×2 in chapter II), penance 15 (×2 flagellant), poor 15, canons 10 (×2 from chapter II),
+alms 20 (×2 below 100 gold). The visions of chapters I and II and the clearer vision offer a preaching contract.
+
+**Camp purpose "Preachers"** (`camp_purpose_awr_preachers`, DE "Prediger", `common/laws/awr_norbert_laws.txt`): a new
+law key in the vanilla group `camp_purpose` (no copy of the group or of `00_realm_laws.txt` needed, see
+`docs/override_rules.md`). Only for Norbert or the owner of his story (`awr_norbert_purpose_owner_trigger`); set without
+cost at game start, also while he is AI (`awr_norbert_camp_purpose_effect` in `awr_norbert_game_start_effect`).
+Flags: more learning and diplomacy contracts (`laamp_contracts_weight_up_learning`, `_diplomacy`), unlocks Scribes,
+Ascetics and Nightly Debates, `awr_preachers_camp_purpose` (pulse every 20 days, up to 3 offers open). Leader title as
+the Scholars (flavourisation variable). One single-key override: `GetAdventurerType` (custom loc), so the government
+text names the purpose. Open: no law icon in the mod (copy vanilla `camp_purpose_scholars.dds` to
+`gfx/interface/icons/laws/camp_purpose_awr_preachers.dds`); the vanilla building tooltips say "must be Scholars".
+
+Tests: `run awr_norbert_contract_<kind>.txt`, `awr_norbert_purpose.txt`; `tests/awr_norbert_tests.txt`
+(`awr_norbert_camp_purpose`), `tests/awx_norbert_tests.txt` (`awx_norbert_alms_spawn`).

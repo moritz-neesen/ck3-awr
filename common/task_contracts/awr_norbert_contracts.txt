@@ -1,20 +1,20 @@
-﻿# Alle Wege führen nach Rom – Predigt-Aufträge für Norbert (Issue #25). Nur für ihn, nur per Skript erstellt
-# (awr_norbert_preach_create_contract_effect); Gewicht 0 und eigene Gruppe: Vanilla verteilt sie nie.
-# Muster: awr_tribe_contracts.txt (#64). Auftraggeber: ein Pfarrer des Ortes (neue Figur). Das Lager zieht hin und nimmt
-# dort an (travel = yes); dann laufen die Situationen als Events (events/awr_norbert_events.txt .30–.39).
-# Lohn: success_critical (alles auf dem guten Weg: der Herr tritt über), success_standard (zufällig die Grafschaft
-# oder 2–4 Höflinge des Herrn), failure_standard (keiner tritt über).
+﻿# Alle Wege führen nach Rom – Aufträge der Armen Christi für Norbert (Issue #25, Nachtrag). Nur für den Spieler mit seiner
+# Geschichte, Kapitel I–III, nur per Skript erstellt (awr_norbert_contract_spawn_effect); Gewicht 0 und eigene Gruppe:
+# Vanilla verteilt sie nie. Muster: awr_tribe_contracts.txt (#64). Auftraggeber: ein Pfarrer des Ortes (neue Figur).
+# Das Lager zieht hin und nimmt dort an (travel = yes); dann laufen Ankunft und Situationen als Events
+# (events/awr_norbert_events.txt). Lohn je Art: awr_norbert_<Art>_reward_<Stufe>_effect (awr_norbert_effects.txt):
+#   success_critical = jede Lage auf dem guten Weg, success_standard = genug Zustimmung, failure_standard = sonst.
 
+# Predigt in der Stadt: der Ort, der Herr oder seine Höflinge treten über
 awr_norbert_preach_contract = {
 	group = awr_norbert_contracts_group
-	icon = "gfx/interface/icons/scheme_types/learning.dds"
+	icon = "gfx/interface/icons/scheme_types/diplomacy.dds"
 	travel = yes
 	use_diplomatic_range = no
 
 	weight = { value = 0 }
 
 	valid_to_create = {
-		character:awr_norbert ?= root
 		awr_norbert_preaching_trigger = yes
 		scope:employer ?= { has_character_flag = awr_preach_host }
 	}
@@ -27,7 +27,7 @@ awr_norbert_preach_contract = {
 		}
 	}
 	# Nicht angenommen: verschwindet, wenn der Gastgeber stirbt oder er nicht mehr predigen kann. Kein Umkreis:
-	# der Ort liegt im Gebiet des Kapitels (Süddeutschland, Bistum Mainz, Land des Fürsten), das Lager zieht hin.
+	# der Ort liegt im Gebiet des Kapitels, das Lager zieht hin.
 	valid_to_keep = {
 		exists = task_contract_employer
 		task_contract_employer = { is_alive = yes }
@@ -42,8 +42,14 @@ awr_norbert_preach_contract = {
 
 	on_accepted = {
 		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
-		task_contract_employer = { save_scope_as = awr_preach_host }
-		task_contract_taker = { awr_norbert_preach_begin_effect = yes }
+		task_contract_employer = {
+			save_scope_as = awr_preach_host
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker = { awr_norbert_preach_begin_effect = { KIND = preach EVENT = 30 } }
 	}
 	on_completed = {
 		task_contract_employer ?= {
@@ -67,7 +73,7 @@ awr_norbert_preach_contract = {
 				awr_norbert_preach_cleanup_effect = yes
 			}
 		}
-		awr_log_effect = { MSG = "Norbert: Predigt-Auftrag verfallen" }
+		awr_log_effect = { MSG = "Norbert: Auftrag verfallen (preach)" }
 	}
 
 	task_contract_reward = {
@@ -76,7 +82,7 @@ awr_norbert_preach_contract = {
 			effect = {
 				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
 				task_contract_employer = { save_scope_as = awr_preach_host }
-				task_contract_taker = { awr_norbert_preach_reward_critical_effect = yes }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = preach LEVEL = critical } }
 			}
 		}
 		success_standard = {
@@ -84,7 +90,7 @@ awr_norbert_preach_contract = {
 			effect = {
 				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
 				task_contract_employer = { save_scope_as = awr_preach_host }
-				task_contract_taker = { awr_norbert_preach_reward_standard_effect = yes }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = preach LEVEL = standard } }
 			}
 		}
 		failure_standard = {
@@ -93,7 +99,513 @@ awr_norbert_preach_contract = {
 			effect = {
 				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_failure_on_contract" }
 				task_contract_employer = { save_scope_as = awr_preach_host }
-				task_contract_taker = { awr_norbert_preach_failure_effect = yes }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = preach LEVEL = failure } }
+			}
+		}
+	}
+}
+
+# Prälat bloßstellen: sein Geheimnis oder ein Druckmittel; Druck der Häresie
+awr_norbert_expose_contract = {
+	group = awr_norbert_contracts_group
+	icon = "gfx/interface/icons/scheme_types/intrigue.dds"
+	travel = yes
+	use_diplomatic_range = no
+
+	weight = { value = 0 }
+
+	valid_to_create = {
+		awr_norbert_preaching_trigger = yes
+		scope:employer ?= { has_character_flag = awr_preach_host }
+		scope:employer ?= { exists = var:awr_preach_prelate }
+	}
+	valid_to_accept = {
+		awr_norbert_preaching_trigger = yes
+		is_imprisoned = no
+		custom_description = {
+			text = awr_preach_not_busy_trigger_tt
+			NOT = { awr_norbert_preach_in_progress_trigger = yes }
+		}
+	}
+	# Nicht angenommen: verschwindet, wenn der Gastgeber stirbt oder er nicht mehr predigen kann. Kein Umkreis:
+	# der Ort liegt im Gebiet des Kapitels, das Lager zieht hin.
+	valid_to_keep = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		character:awr_norbert ?= { awr_norbert_preaching_trigger = yes }
+		task_contract_employer.var:awr_preach_prelate ?= { is_alive = yes }
+	}
+	# Angenommen: bis die Situationen durch sind
+	valid_to_continue = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		task_contract_taker ?= { is_alive = yes }
+	}
+
+	on_accepted = {
+		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
+		task_contract_employer = {
+			save_scope_as = awr_preach_host
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker = { awr_norbert_preach_begin_effect = { KIND = expose EVENT = 50 } }
+	}
+	on_completed = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= { awr_norbert_preach_cleanup_effect = yes }
+	}
+	on_invalidated = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= {
+			if = {
+				limit = { exists = var:awr_preach_host }
+				awr_norbert_preach_cleanup_effect = yes
+			}
+		}
+		awr_log_effect = { MSG = "Norbert: Auftrag verfallen (expose)" }
+	}
+
+	task_contract_reward = {
+		success_critical = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = expose LEVEL = critical } }
+			}
+		}
+		success_standard = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = expose LEVEL = standard } }
+			}
+		}
+		failure_standard = {
+			positive = no
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_failure_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = expose LEVEL = failure } }
+			}
+		}
+	}
+}
+
+# Bußprozession: weniger Stress, Frömmigkeit; Gefahr einer Wunde
+awr_norbert_penance_contract = {
+	group = awr_norbert_contracts_group
+	icon = "gfx/interface/icons/scheme_types/learning.dds"
+	travel = yes
+	use_diplomatic_range = no
+
+	weight = { value = 0 }
+
+	valid_to_create = {
+		awr_norbert_preaching_trigger = yes
+		scope:employer ?= { has_character_flag = awr_preach_host }
+	}
+	valid_to_accept = {
+		awr_norbert_preaching_trigger = yes
+		is_imprisoned = no
+		custom_description = {
+			text = awr_preach_not_busy_trigger_tt
+			NOT = { awr_norbert_preach_in_progress_trigger = yes }
+		}
+	}
+	# Nicht angenommen: verschwindet, wenn der Gastgeber stirbt oder er nicht mehr predigen kann. Kein Umkreis:
+	# der Ort liegt im Gebiet des Kapitels, das Lager zieht hin.
+	valid_to_keep = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		character:awr_norbert ?= { awr_norbert_preaching_trigger = yes }
+	}
+	# Angenommen: bis die Situationen durch sind
+	valid_to_continue = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		task_contract_taker ?= { is_alive = yes }
+	}
+
+	on_accepted = {
+		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
+		task_contract_employer = {
+			save_scope_as = awr_preach_host
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker = { awr_norbert_preach_begin_effect = { KIND = penance EVENT = 51 } }
+	}
+	on_completed = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= { awr_norbert_preach_cleanup_effect = yes }
+	}
+	on_invalidated = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= {
+			if = {
+				limit = { exists = var:awr_preach_host }
+				awr_norbert_preach_cleanup_effect = yes
+			}
+		}
+		awr_log_effect = { MSG = "Norbert: Auftrag verfallen (penance)" }
+	}
+
+	task_contract_reward = {
+		success_critical = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = penance LEVEL = critical } }
+			}
+		}
+		success_standard = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = penance LEVEL = standard } }
+			}
+		}
+		failure_standard = {
+			positive = no
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_failure_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = penance LEVEL = failure } }
+			}
+		}
+	}
+}
+
+# Den Armen geben: kostet Gold, bringt Frömmigkeit und Ruhm
+awr_norbert_poor_contract = {
+	group = awr_norbert_contracts_group
+	icon = "gfx/interface/icons/scheme_types/stewardship.dds"
+	travel = yes
+	use_diplomatic_range = no
+
+	weight = { value = 0 }
+
+	valid_to_create = {
+		awr_norbert_preaching_trigger = yes
+		scope:employer ?= { has_character_flag = awr_preach_host }
+	}
+	valid_to_accept = {
+		awr_norbert_preaching_trigger = yes
+		is_imprisoned = no
+		custom_description = {
+			text = awr_preach_not_busy_trigger_tt
+			NOT = { awr_norbert_preach_in_progress_trigger = yes }
+		}
+		custom_description = {
+			text = awr_norbert_poor_gold_trigger_tt
+			gold >= awr_norbert_poor_cost_value
+		}
+	}
+	# Nicht angenommen: verschwindet, wenn der Gastgeber stirbt oder er nicht mehr predigen kann. Kein Umkreis:
+	# der Ort liegt im Gebiet des Kapitels, das Lager zieht hin.
+	valid_to_keep = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		character:awr_norbert ?= { awr_norbert_preaching_trigger = yes }
+	}
+	# Angenommen: bis die Situationen durch sind
+	valid_to_continue = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		task_contract_taker ?= { is_alive = yes }
+	}
+
+	on_accepted = {
+		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
+		task_contract_employer = {
+			save_scope_as = awr_preach_host
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker = { awr_norbert_preach_begin_effect = { KIND = poor EVENT = 52 } }
+	}
+	on_completed = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= { awr_norbert_preach_cleanup_effect = yes }
+	}
+	on_invalidated = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= {
+			if = {
+				limit = { exists = var:awr_preach_host }
+				awr_norbert_preach_cleanup_effect = yes
+			}
+		}
+		awr_log_effect = { MSG = "Norbert: Auftrag verfallen (poor)" }
+	}
+
+	task_contract_reward = {
+		success_critical = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = poor LEVEL = critical } }
+			}
+		}
+		success_standard = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = poor LEVEL = standard } }
+			}
+		}
+		failure_standard = {
+			positive = no
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_failure_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = poor LEVEL = failure } }
+			}
+		}
+	}
+}
+
+# Stift gründen: Modifikator der Grafschaft, ein Domherr als Gefolgsmann
+awr_norbert_canons_contract = {
+	group = awr_norbert_contracts_group
+	icon = "gfx/interface/icons/scheme_types/learning.dds"
+	travel = yes
+	use_diplomatic_range = no
+
+	weight = { value = 0 }
+
+	valid_to_create = {
+		awr_norbert_preaching_trigger = yes
+		scope:employer ?= { has_character_flag = awr_preach_host }
+	}
+	valid_to_accept = {
+		awr_norbert_preaching_trigger = yes
+		is_imprisoned = no
+		custom_description = {
+			text = awr_preach_not_busy_trigger_tt
+			NOT = { awr_norbert_preach_in_progress_trigger = yes }
+		}
+	}
+	# Nicht angenommen: verschwindet, wenn der Gastgeber stirbt oder er nicht mehr predigen kann. Kein Umkreis:
+	# der Ort liegt im Gebiet des Kapitels, das Lager zieht hin.
+	valid_to_keep = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		character:awr_norbert ?= { awr_norbert_preaching_trigger = yes }
+	}
+	# Angenommen: bis die Situationen durch sind
+	valid_to_continue = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		task_contract_taker ?= { is_alive = yes }
+	}
+
+	on_accepted = {
+		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
+		task_contract_employer = {
+			save_scope_as = awr_preach_host
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker = { awr_norbert_preach_begin_effect = { KIND = canons EVENT = 53 } }
+	}
+	on_completed = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= { awr_norbert_preach_cleanup_effect = yes }
+	}
+	on_invalidated = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= {
+			if = {
+				limit = { exists = var:awr_preach_host }
+				awr_norbert_preach_cleanup_effect = yes
+			}
+		}
+		awr_log_effect = { MSG = "Norbert: Auftrag verfallen (canons)" }
+	}
+
+	task_contract_reward = {
+		success_critical = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = canons LEVEL = critical } }
+			}
+		}
+		success_standard = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = canons LEVEL = standard } }
+			}
+		}
+		failure_standard = {
+			positive = no
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_failure_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = canons LEVEL = failure } }
+			}
+		}
+	}
+}
+
+# Um Almosen bitten: Gold, etwas Frömmigkeit; Gefahr der Demütigung
+awr_norbert_alms_contract = {
+	group = awr_norbert_contracts_group
+	icon = "gfx/interface/icons/scheme_types/merchant.dds"
+	travel = yes
+	use_diplomatic_range = no
+
+	weight = { value = 0 }
+
+	valid_to_create = {
+		awr_norbert_preaching_trigger = yes
+		scope:employer ?= { has_character_flag = awr_preach_host }
+	}
+	valid_to_accept = {
+		awr_norbert_preaching_trigger = yes
+		is_imprisoned = no
+		custom_description = {
+			text = awr_preach_not_busy_trigger_tt
+			NOT = { awr_norbert_preach_in_progress_trigger = yes }
+		}
+	}
+	# Nicht angenommen: verschwindet, wenn der Gastgeber stirbt oder er nicht mehr predigen kann. Kein Umkreis:
+	# der Ort liegt im Gebiet des Kapitels, das Lager zieht hin.
+	valid_to_keep = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		character:awr_norbert ?= { awr_norbert_preaching_trigger = yes }
+	}
+	# Angenommen: bis die Situationen durch sind
+	valid_to_continue = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		task_contract_taker ?= { is_alive = yes }
+	}
+
+	on_accepted = {
+		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
+		task_contract_employer = {
+			save_scope_as = awr_preach_host
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker = { awr_norbert_preach_begin_effect = { KIND = alms EVENT = 54 } }
+	}
+	on_completed = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= { awr_norbert_preach_cleanup_effect = yes }
+	}
+	on_invalidated = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= {
+			if = {
+				limit = { exists = var:awr_preach_host }
+				awr_norbert_preach_cleanup_effect = yes
+			}
+		}
+		awr_log_effect = { MSG = "Norbert: Auftrag verfallen (alms)" }
+	}
+
+	task_contract_reward = {
+		success_critical = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = alms LEVEL = critical } }
+			}
+		}
+		success_standard = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = alms LEVEL = standard } }
+			}
+		}
+		failure_standard = {
+			positive = no
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_failure_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_contract_reward_effect = { KIND = alms LEVEL = failure } }
 			}
 		}
 	}

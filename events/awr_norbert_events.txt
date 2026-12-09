@@ -4,7 +4,9 @@
 #          Der Hinweis steht im Tooltip der Option und der Kapitel-Entscheidung.
 #   .10    Klarere Vision nach 5 Jahren ohne Fortschritt (einmal je Kapitel; awr_story_norbert_monthly_effect)
 #   .20    Sein Ritus ist zur Häresie erklärt: widerrufen oder trotzen · .21 trotzend Rom genommen: der Ritus kehrt zurück
-#   .30    Predigt-Auftrag: Ankunft · .31–.36 Situationen · .38 Erfolg · .39 Misserfolg · .100 versteckt: Puls
+#   .30, .50–.54  Aufträge der Armen Christi: Ankunft (.30 Predigt, .50 Prälat, .51 Buße, .52 Arme, .53 Stift, .54 Almosen)
+#   .31–.36, .40–.46  Situationen (Zuordnung: awr_norbert_situation_fire_effect) · .38 Erfolg · .39 Misserfolg
+#   .100 versteckt: Puls
 namespace = awr_norbert
 
 # ===== Visionen =====
@@ -594,9 +596,9 @@ awr_norbert.21 = {
 	}
 }
 
-# ===== Predigt-Aufträge =====
+# ===== Aufträge der Armen Christi (sechs Arten; awr_norbert_contracts.txt) =====
 
-# .30 – Ankunft beim Gastgeber
+# .30 – Ankunft: Predigt in der Stadt
 awr_norbert.30 = {
 	type = character_event
 	title = awr_norbert.30.t
@@ -615,20 +617,175 @@ awr_norbert.30 = {
 	trigger = { awr_norbert_preach_in_progress_trigger = yes }
 
 	immediate = {
-		var:awr_preach_host = { save_scope_as = awr_preach_host }
-		var:awr_preach_place = { save_scope_as = awr_preach_place }
-		awr_log_effect = { MSG = "Event awr_norbert.30 (Ankunft, Predigt)" }
+		awr_norbert_visit_scopes_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.30 (Ankunft, preach)" }
 	}
 
 	option = {
 		name = awr_norbert.30.a
-		custom_tooltip = awr_preach_how_tt
-		custom_tooltip = awr_preach_outcomes_tt
+		custom_tooltip = awr_norbert_how_preach_tt
+		custom_tooltip = awr_norbert_outcomes_preach_tt
 		hidden_effect = { awr_norbert_preach_next_effect = yes }
 	}
 }
 
-# .31 – Predigt auf dem Markt (Fertigkeit diplomacy)
+# .50 – Ankunft: Prälat bloßstellen
+awr_norbert.50 = {
+	type = character_event
+	title = awr_norbert.50.t
+	desc = awr_norbert.50.desc
+	theme = faith
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:awr_preach_host
+		animation = worry
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_visit_scopes_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.50 (Ankunft, expose)" }
+	}
+
+	option = {
+		name = awr_norbert.50.a
+		custom_tooltip = awr_norbert_how_expose_tt
+		custom_tooltip = awr_norbert_outcomes_expose_tt
+		hidden_effect = { awr_norbert_preach_next_effect = yes }
+	}
+}
+
+# .51 – Ankunft: Bußprozession
+awr_norbert.51 = {
+	type = character_event
+	title = awr_norbert.51.t
+	desc = awr_norbert.51.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:awr_preach_host
+		animation = worry
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_visit_scopes_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.51 (Ankunft, penance)" }
+	}
+
+	option = {
+		name = awr_norbert.51.a
+		custom_tooltip = awr_norbert_how_penance_tt
+		custom_tooltip = awr_norbert_outcomes_penance_tt
+		hidden_effect = { awr_norbert_preach_next_effect = yes }
+	}
+}
+
+# .52 – Ankunft: Den Armen geben
+awr_norbert.52 = {
+	type = character_event
+	title = awr_norbert.52.t
+	desc = awr_norbert.52.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:awr_preach_host
+		animation = happiness
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_visit_scopes_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.52 (Ankunft, poor)" }
+	}
+
+	option = {
+		name = awr_norbert.52.a
+		custom_tooltip = awr_norbert_how_poor_tt
+		custom_tooltip = awr_norbert_outcomes_poor_tt
+		remove_short_term_gold = awr_norbert_poor_cost_value
+		hidden_effect = { awr_norbert_preach_next_effect = yes }
+	}
+}
+
+# .53 – Ankunft: Stift gründen
+awr_norbert.53 = {
+	type = character_event
+	title = awr_norbert.53.t
+	desc = awr_norbert.53.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:awr_preach_host
+		animation = happiness
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_visit_scopes_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.53 (Ankunft, canons)" }
+	}
+
+	option = {
+		name = awr_norbert.53.a
+		custom_tooltip = awr_norbert_how_canons_tt
+		custom_tooltip = awr_norbert_outcomes_canons_tt
+		hidden_effect = { awr_norbert_preach_next_effect = yes }
+	}
+}
+
+# .54 – Ankunft: Um Almosen bitten
+awr_norbert.54 = {
+	type = character_event
+	title = awr_norbert.54.t
+	desc = awr_norbert.54.desc
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:awr_preach_host
+		animation = personality_rational
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_visit_scopes_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.54 (Ankunft, alms)" }
+	}
+
+	option = {
+		name = awr_norbert.54.a
+		custom_tooltip = awr_norbert_how_alms_tt
+		custom_tooltip = awr_norbert_outcomes_alms_tt
+		hidden_effect = { awr_norbert_preach_next_effect = yes }
+	}
+}
+
+# .31 – Predigt auf dem Markt (Predigt; Fertigkeit diplomacy)
 awr_norbert.31 = {
 	type = character_event
 	title = awr_norbert.31.t
@@ -683,7 +840,7 @@ awr_norbert.31 = {
 	}
 }
 
-# .32 – Der Abt, der Ämter verkauft (Fertigkeit intrigue)
+# .32 – Der gekaufte Priester: der Prälat hat ein Amt verkauft (Prälat bloßstellen; Fertigkeit intrigue)
 awr_norbert.32 = {
 	type = character_event
 	title = awr_norbert.32.t
@@ -701,8 +858,8 @@ awr_norbert.32 = {
 		animation = thinking
 	}
 	right_portrait = {
-		trigger = { exists = scope:awr_preach_lord }
-		character = scope:awr_preach_lord
+		trigger = { exists = scope:awr_preach_prelate }
+		character = scope:awr_preach_prelate
 		animation = personality_cynical
 	}
 	lower_right_portrait = {
@@ -717,10 +874,8 @@ awr_norbert.32 = {
 		awr_norbert_helper_effect = { SKILL = intrigue FOLLOWER = canon }
 	}
 
-	option = { # gut: Probe; Erfolg entlarvt den Käufer (awr_norbert_simony_exposed_effect)
+	option = { # gut: Probe (der Lohn des Auftrags stellt den Prälaten bloß, awr_norbert_expose_effect)
 		name = awr_norbert.32.a
-		save_scope_value_as = { name = awr_preach_simony value = yes }
-		custom_tooltip = awr_preach_simony_tt
 		if = {
 			limit = { has_trait = lifestyle_mystic }
 			save_scope_value_as = { name = awr_preach_bonus value = yes }
@@ -742,7 +897,7 @@ awr_norbert.32 = {
 	}
 }
 
-# .33 – Die Bußprozession (Fertigkeit learning)
+# .33 – Die Bußprozession (Bußprozession; Fertigkeit learning)
 awr_norbert.33 = {
 	type = character_event
 	title = awr_norbert.33.t
@@ -799,7 +954,7 @@ awr_norbert.33 = {
 	}
 }
 
-# .34 – Brot für die Armen (Fertigkeit stewardship)
+# .34 – Brot für die Armen (Den Armen geben; Fertigkeit stewardship)
 awr_norbert.34 = {
 	type = character_event
 	title = awr_norbert.34.t
@@ -851,7 +1006,7 @@ awr_norbert.34 = {
 	}
 }
 
-# .35 – Ein Haus für Brüder (Fertigkeit stewardship)
+# .35 – Ein Haus für Brüder (Stift gründen; Fertigkeit stewardship)
 awr_norbert.35 = {
 	type = character_event
 	title = awr_norbert.35.t
@@ -903,7 +1058,7 @@ awr_norbert.35 = {
 	}
 }
 
-# .36 – Das Streitgespräch (Fertigkeit learning)
+# .36 – Das Streitgespräch (Predigt; Fertigkeit learning)
 awr_norbert.36 = {
 	type = character_event
 	title = awr_norbert.36.t
@@ -958,15 +1113,418 @@ awr_norbert.36 = {
 	}
 }
 
-# .38 – Erfolg: der Ort hört ihm zu (außergewöhnlich: alles auf dem guten Weg)
+# .40 – Die Tafel des Herrn (Predigt) (Fertigkeit diplomacy)
+awr_norbert.40 = {
+	type = character_event
+	title = awr_norbert.40.t
+	desc = {
+		desc = awr_norbert.40.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.40.help
+		}
+	}
+	theme = faith
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_lord }
+		character = scope:awr_preach_lord
+		animation = personality_callous
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 40 }
+		awr_norbert_helper_effect = { SKILL = diplomacy FOLLOWER = knight }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.40.a
+		awr_norbert_good_way_effect = { SKILL = diplomacy FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.40.b
+		add_prestige = minor_prestige_loss
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.40.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .41 – Die Rechnungsbücher (Prälat bloßstellen) (Fertigkeit stewardship)
+awr_norbert.41 = {
+	type = character_event
+	title = awr_norbert.41.t
+	desc = {
+		desc = awr_norbert.41.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.41.help
+		}
+	}
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_prelate }
+		character = scope:awr_preach_prelate
+		animation = personality_greedy
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 41 }
+		awr_norbert_helper_effect = { SKILL = stewardship FOLLOWER = merchant }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.41.a
+		awr_norbert_good_way_effect = { SKILL = stewardship FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.41.b
+		trigger = { gold >= awr_norbert_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_norbert_gold_value
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.41.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .42 – Die Geißler (Bußprozession) (Fertigkeit learning)
+awr_norbert.42 = {
+	type = character_event
+	title = awr_norbert.42.t
+	desc = {
+		desc = awr_norbert.42.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.42.help
+		}
+	}
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_host }
+		character = scope:awr_preach_host
+		animation = worry
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 42 }
+		awr_norbert_helper_effect = { SKILL = learning FOLLOWER = knight }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.42.a
+		if = {
+			limit = { has_trait = flagellant }
+			save_scope_value_as = { name = awr_preach_bonus value = yes }
+			custom_tooltip = awr_preach_bonus_flagellant_tt
+		}
+		awr_norbert_good_way_effect = { SKILL = learning FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.42.b
+		add_stress = minor_stress_loss
+		random = {
+			chance = 25
+			increase_wounds_no_death_effect = { REASON = whipping }
+		}
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.42.c
+		add_piety = minor_piety_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .43 – Das Siechenhaus (Den Armen geben) (Fertigkeit learning)
+awr_norbert.43 = {
+	type = character_event
+	title = awr_norbert.43.t
+	desc = {
+		desc = awr_norbert.43.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.43.help
+		}
+	}
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_host }
+		character = scope:awr_preach_host
+		animation = sadness
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 43 }
+		awr_norbert_helper_effect = { SKILL = learning FOLLOWER = canon }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.43.a
+		if = {
+			limit = { has_trait = compassionate }
+			save_scope_value_as = { name = awr_preach_bonus value = yes }
+			custom_tooltip = awr_norbert_bonus_compassionate_tt
+		}
+		awr_norbert_good_way_effect = { SKILL = learning FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.43.b
+		trigger = { gold >= awr_norbert_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_norbert_gold_value
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.43.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .44 – Die Regel (Stift gründen) (Fertigkeit learning)
+awr_norbert.44 = {
+	type = character_event
+	title = awr_norbert.44.t
+	desc = {
+		desc = awr_norbert.44.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.44.help
+		}
+	}
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_host }
+		character = scope:awr_preach_host
+		animation = personality_rational
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 44 }
+		awr_norbert_helper_effect = { SKILL = learning FOLLOWER = canon }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.44.a
+		if = {
+			limit = { has_trait = lifestyle_scholar }
+			save_scope_value_as = { name = awr_preach_bonus value = yes }
+			custom_tooltip = awr_preach_bonus_scholar_tt
+		}
+		awr_norbert_good_way_effect = { SKILL = learning FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.44.b
+		add_prestige = minor_prestige_loss
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.44.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .45 – An der Kirchentür (Um Almosen bitten) (Fertigkeit diplomacy)
+awr_norbert.45 = {
+	type = character_event
+	title = awr_norbert.45.t
+	desc = {
+		desc = awr_norbert.45.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.45.help
+		}
+	}
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_host }
+		character = scope:awr_preach_host
+		animation = personality_rational
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 45 }
+		awr_norbert_helper_effect = { SKILL = diplomacy FOLLOWER = knight }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.45.a
+		if = {
+			limit = { has_trait = zealous }
+			save_scope_value_as = { name = awr_preach_bonus value = yes }
+			custom_tooltip = awr_preach_bonus_zealous_tt
+		}
+		awr_norbert_good_way_effect = { SKILL = diplomacy FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.45.b
+		add_prestige = medium_prestige_loss
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.45.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .46 – Der Beutel des Kaufmanns (Um Almosen bitten) (Fertigkeit stewardship)
+awr_norbert.46 = {
+	type = character_event
+	title = awr_norbert.46.t
+	desc = {
+		desc = awr_norbert.46.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.46.help
+		}
+	}
+	theme = stewardship
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_host }
+		character = scope:awr_preach_host
+		animation = personality_greedy
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 46 }
+		awr_norbert_helper_effect = { SKILL = stewardship FOLLOWER = merchant }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.46.a
+		awr_norbert_good_way_effect = { SKILL = stewardship FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.46.b
+		trigger = { piety >= medium_piety_value }
+		show_as_unavailable = { always = yes }
+		add_piety = medium_piety_loss
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.46.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .38 – Erfolg (außergewöhnlich: jede Lage auf dem guten Weg). Text je Art.
 awr_norbert.38 = {
 	type = character_event
 	title = awr_norbert.38.t
 	desc = {
 		first_valid = {
 			triggered_desc = {
-				trigger = { var:awr_preach_score >= awr_norbert_preach_needed_critical_value }
+				trigger = {
+					var:awr_preach_kind ?= flag:preach
+					var:awr_preach_score >= awr_norbert_preach_needed_critical_value
+				}
 				desc = awr_norbert.38.desc_critical
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:expose }
+				desc = awr_norbert.38.desc_expose
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:penance }
+				desc = awr_norbert.38.desc_penance
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:poor }
+				desc = awr_norbert.38.desc_poor
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:canons }
+				desc = awr_norbert.38.desc_canons
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:alms }
+				desc = awr_norbert.38.desc_alms
 			}
 			desc = awr_norbert.38.desc
 		}
@@ -985,8 +1543,8 @@ awr_norbert.38 = {
 	trigger = { awr_norbert_preach_in_progress_trigger = yes }
 
 	immediate = {
-		var:awr_preach_host = { save_scope_as = awr_preach_host }
-		awr_log_effect = { MSG = "Event awr_norbert.38 (Predigt erfolgreich)" }
+		awr_norbert_visit_scopes_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.38 (Auftrag erfolgreich)" }
 	}
 
 	option = {
@@ -1001,7 +1559,7 @@ awr_norbert.38 = {
 	}
 }
 
-# .39 – Misserfolg: niemand tritt über
+# .39 – Misserfolg. Text je Art; Anstoß: eigener Text
 awr_norbert.39 = {
 	type = character_event
 	title = awr_norbert.39.t
@@ -1010,6 +1568,26 @@ awr_norbert.39 = {
 			triggered_desc = {
 				trigger = { has_character_flag = awr_preach_offence }
 				desc = awr_norbert.39.desc_offence
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:expose }
+				desc = awr_norbert.39.desc_expose
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:penance }
+				desc = awr_norbert.39.desc_penance
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:poor }
+				desc = awr_norbert.39.desc_poor
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:canons }
+				desc = awr_norbert.39.desc_canons
+			}
+			triggered_desc = {
+				trigger = { var:awr_preach_kind ?= flag:alms }
+				desc = awr_norbert.39.desc_alms
 			}
 			desc = awr_norbert.39.desc
 		}
@@ -1028,8 +1606,8 @@ awr_norbert.39 = {
 	trigger = { awr_norbert_preach_in_progress_trigger = yes }
 
 	immediate = {
-		var:awr_preach_host = { save_scope_as = awr_preach_host }
-		awr_log_effect = { MSG = "Event awr_norbert.39 (Predigt gescheitert)" }
+		awr_norbert_visit_scopes_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.39 (Auftrag gescheitert)" }
 	}
 
 	option = {

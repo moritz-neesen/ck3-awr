@@ -10,19 +10,24 @@
 #   awr_heresy           = 1 erklärt (awr_norbert.20 offen), 2 trotzt (Rom nehmen), 3 widerrufen, 4 Rom genommen
 # Global: global_var:awr_pauperes_rite = sein Ritus (Pauperes Christi), beim Spielstart erzeugt.
 #
-# Predigt-Aufträge (Muster: Stammes-Aufträge #64, awr_tribe_effects.txt):
-#   1. Puls awr_norbert.100 alle 30 Tage: solange er predigen kann (awr_norbert_preaching_trigger) und kein Auftrag
-#      offen ist, ein Gastgeber (Pfarrer, neue Figur) in einer katholischen Grafschaft in der Nähe (awr_norbert_preach_spawn_effect)
-#   2. Auftrag awr_norbert_preach_contract (travel = yes): das Lager zieht hin, nimmt an → awr_norbert_preach_begin_effect
-#   3. Ankunft awr_norbert.30, dann 2–3 Situationen (awr_norbert.31–.36): guter Weg (+2, Fertigkeitsprobe, ein Bruder
-#      hilft), leichter Weg (+1, Gold, Frömmigkeit oder Ansehen), schlechter Weg (Ende)
+# Aufträge der Armen Christi (Muster: Stammes-Aufträge #64, awr_tribe_effects.txt), Kapitel I–III, nur der Spieler:
+#   Sechs Arten (awr_norbert_contracts.txt), je eigener Lohn: preach (Predigt, der Ort tritt über), expose (Prälat
+#   bloßstellen: Geheimnis oder Druckmittel, Druck der Häresie), penance (Bußprozession: Stress, Frömmigkeit, Wunde),
+#   poor (den Armen geben: Gold → Frömmigkeit, Ruhm), canons (Stift gründen: Modifikator der Grafschaft, Domherr),
+#   alms (um Almosen bitten: Gold; Gefahr der Demütigung).
+#   1. Puls awr_norbert.100 alle 30 Tage (Lagerzweck Prediger: 20): bis zu 2 (Prediger: 3) Angebote verschiedener Art
+#      offen; Gastgeber (Pfarrer, neue Figur) in einer katholischen Grafschaft im Gebiet des Kapitels
+#   2. Angenommen (travel = yes): awr_norbert_preach_begin_effect → Ankunft (.30 Predigt, .50–.54 die anderen Arten)
+#   3. 2 Situationen (Predigt 2–3) der Art: guter Weg (+2, Fertigkeitsprobe, ein Bruder hilft), leichter Weg (+1, Gold,
+#      Frömmigkeit oder Ansehen), schlechter Weg (Ende)
 #   4. Ende: Zustimmung ≥ Zahl der Situationen → awr_norbert.38 (Erfolg; alles auf dem guten Weg: außergewöhnlich),
-#      sonst awr_norbert.39. Lohn: außergewöhnlich = der Herr der Grafschaft tritt über; Erfolg = zufällig die Grafschaft
-#      oder 2–4 Höflinge des Herrn; Misserfolg = keiner. Der Gastgeber zieht bei Erfolg mit (Gefolge im Ritus).
-#   Zustand auf Norbert: var:awr_preach_host, awr_preach_place (Grafschaft), awr_preach_score, awr_preach_done,
-#   awr_preach_total, Flags awr_preach_offence, awr_preach_sit_<N>; Liste awr_preach_hosts.
-#   Gastgeber: Flags awr_preach_host, awr_preach_open; var:awr_preach_county. Grafschaft: var:awr_preached_here.
-
+#      sonst awr_norbert.39. Lohn: awr_norbert_<Art>_reward_<critical|standard|failure>_effect.
+#   Zustand auf Norbert: var:awr_preach_kind (flag:<Art>), awr_preach_host, awr_preach_place (Grafschaft),
+#   awr_preach_prelate (nur expose), awr_preach_score, awr_preach_done, awr_preach_total, awr_preach_chapter, Flags
+#   awr_preach_offence, awr_preach_sit_<N>; Liste awr_preach_hosts.
+#   Gastgeber: Flags awr_preach_host, awr_preach_open; var:awr_preach_county, awr_preach_offer (flag:<Art>),
+#   awr_preach_prelate. Grafschaft: var:awr_preached_here.
+#
 # ===== Spielstart =====
 
 # Scope: beliebig. Ritus Pauperes Christi erzeugen (on_game_start, vor der Lobby, damit die Auswahl ihn zeigt).
@@ -64,7 +69,25 @@ awr_norbert_game_start_effect = {
 			}
 			trigger_event = { id = awr_norbert.1 days = 3 }
 		}
+		awr_norbert_camp_purpose_effect = yes
 		trigger_event = { id = awr_norbert.100 days = 10 }
+	}
+}
+
+# Scope: Norbert (oder der Besitzer seiner Geschichte), Spieler oder KI. Lagerzweck Prediger (common/laws/awr_norbert_laws.txt)
+# ohne Kosten setzen. Titel des Lagerführers wie bei den Gelehrten (Vanilla-Flavourisation).
+awr_norbert_camp_purpose_effect = {
+	if = {
+		limit = {
+			realm_law_use_camp_purpose = yes
+			NOT = { has_realm_law = camp_purpose_awr_preachers }
+		}
+		add_realm_law_skip_effects = camp_purpose_awr_preachers
+		hidden_effect = {
+			remove_camp_purpose_flavourisation_variables_effect = yes
+			set_variable = flavourise_camp_purpose_scholars
+		}
+		awr_log_effect = { MSG = "Norbert: Lagerzweck Prediger" }
 	}
 }
 
@@ -471,26 +494,31 @@ awr_norbert_vindicated_effect = {
 	awr_log_effect = { MSG = "Norbert: Ritus wieder katholisch" }
 }
 
-# ===== Predigt-Aufträge =====
+# ===== Aufträge der Armen Christi (sechs Arten) =====
 
-# Scope: Norbert. Puls (awr_norbert.100), alle awr_norbert_preach_pulse_days_value Tage; läuft solange er lebt.
+# Scope: Norbert. Puls (awr_norbert.100): alle 30 Tage, mit dem Lagerzweck Prediger alle 20; läuft solange er lebt.
 awr_norbert_preach_pulse_effect = {
 	if = {
 		limit = { is_alive = yes }
-		awr_norbert_preach_spawn_effect = yes
-		trigger_event = { id = awr_norbert.100 days = 30 } # awr_norbert_preach_pulse_days_value
+		awr_norbert_contract_pulse_spawn_effect = yes
+		if = {
+			limit = { has_realm_law_flag = awr_preachers_camp_purpose }
+			trigger_event = { id = awr_norbert.100 days = 20 }
+		}
+		else = {
+			trigger_event = { id = awr_norbert.100 days = 30 }
+		}
 	}
 }
 
-# Scope: Norbert. Ein neuer Predigt-Auftrag, wenn er predigen kann und keiner offen ist. Gebiet je Kapitel
-# (awr_norbert_preach_area_trigger): I Süddeutschland, II Bistum Mainz, III Land des Fürsten aus der Vision. Städte zuerst.
-awr_norbert_preach_spawn_effect = {
+# Scope: Norbert. Puls: ein neues Angebot einer Art, die nicht schon offen ist, solange weniger als 2 (Prediger: 3)
+# Angebote offen sind. Gewichte je Kapitel: Kapitel II mehr Prälaten und Stifte, wenig Gold mehr Almosen.
+awr_norbert_contract_pulse_spawn_effect = {
 	if = {
 		limit = {
 			awr_norbert_preaching_trigger = yes
 			exists = location
-			NOT = { awr_norbert_preach_has_open_trigger = yes }
-			NOT = { awr_norbert_preach_in_progress_trigger = yes }
+			NOT = { awr_norbert_offers_full_trigger = yes }
 			any_owned_story = {
 				story_type = awr_story_norbert
 				var:awr_chapter <= 3
@@ -505,32 +533,119 @@ awr_norbert_preach_spawn_effect = {
 			limit = { scope:awr_norbert_chapter = 3 }
 			awr_norbert_target_seller_effect = yes
 		}
-		random_county = {
-			limit = {
-				awr_norbert_preach_county_trigger = yes
-				awr_norbert_preach_area_trigger = yes
+		random_list = {
+			30 = { # Predigt in der Stadt
+				trigger = { NOT = { awr_norbert_kind_open_trigger = { KIND = preach } } }
+				awr_norbert_contract_spawn_effect = { KIND = preach }
 			}
-			weight = {
-				base = 1
-				modifier = {
-					add = 2
-					any_county_province = { has_holding_type = city_holding }
+			15 = { # Prälat bloßstellen
+				trigger = {
+					NOT = { awr_norbert_kind_open_trigger = { KIND = expose } }
+					any_county = {
+						awr_norbert_preach_county_trigger = yes
+						awr_norbert_preach_area_trigger = yes
+						awr_norbert_place_expose_trigger = yes
+					}
 				}
+				modifier = {
+					factor = 2
+					scope:awr_norbert_chapter = 2
+				}
+				awr_norbert_contract_spawn_effect = { KIND = expose }
 			}
-			save_scope_as = awr_preach_place
-		}
-		if = {
-			limit = { exists = scope:awr_preach_place }
-			awr_norbert_preach_create_host_effect = yes
-			awr_norbert_preach_create_contract_effect = yes
-		}
-		else = {
-			awr_log_effect = { MSG = "Norbert: keine Grafschaft zum Predigen im Gebiet des Kapitels" }
+			15 = { # Bußprozession
+				trigger = { NOT = { awr_norbert_kind_open_trigger = { KIND = penance } } }
+				modifier = {
+					factor = 2
+					has_trait = flagellant
+				}
+				awr_norbert_contract_spawn_effect = { KIND = penance }
+			}
+			15 = { # Den Armen geben
+				trigger = {
+					NOT = { awr_norbert_kind_open_trigger = { KIND = poor } }
+					gold >= awr_norbert_poor_cost_value
+				}
+				awr_norbert_contract_spawn_effect = { KIND = poor }
+			}
+			10 = { # Stift gründen
+				trigger = { NOT = { awr_norbert_kind_open_trigger = { KIND = canons } } }
+				modifier = {
+					factor = 2
+					scope:awr_norbert_chapter >= 2
+				}
+				awr_norbert_contract_spawn_effect = { KIND = canons }
+			}
+			20 = { # Um Almosen bitten
+				trigger = { NOT = { awr_norbert_kind_open_trigger = { KIND = alms } } }
+				modifier = { # Gold für "Heiliges Land kaufen"
+					factor = 2
+					gold < 100
+				}
+				awr_norbert_contract_spawn_effect = { KIND = alms }
+			}
 		}
 	}
 }
 
-# Scope: Norbert, scope:awr_preach_place. Der Gastgeber: ein Pfarrer des Ortes, der ihn einlädt
+# Scope: Norbert. Ein Predigt-Auftrag (Vision von Kapitel I und II, klarere Vision, Test)
+awr_norbert_preach_spawn_effect = {
+	if = {
+		limit = {
+			awr_norbert_preaching_trigger = yes
+			exists = location
+			NOT = { awr_norbert_kind_open_trigger = { KIND = preach } }
+			any_owned_story = {
+				story_type = awr_story_norbert
+				var:awr_chapter <= 3
+			}
+		}
+		awr_norbert_contract_spawn_effect = { KIND = preach }
+	}
+}
+
+# Scope: Norbert. Ein Angebot der Art $KIND$ (preach, expose, penance, poor, canons, alms) im Gebiet des Kapitels
+# (awr_norbert_preach_area_trigger): I Süddeutschland, II Bistum Mainz, III Land des Fürsten aus der Vision. Städte zuerst.
+awr_norbert_contract_spawn_effect = {
+	save_scope_as = awr_norbert_buyer
+	random_owned_story = {
+		limit = { story_type = awr_story_norbert }
+		save_scope_value_as = { name = awr_norbert_chapter value = var:awr_chapter }
+	}
+	if = {
+		limit = {
+			scope:awr_norbert_chapter = 3
+			NOT = { exists = scope:awr_vision_target }
+		}
+		awr_norbert_target_seller_effect = yes
+	}
+	random_county = {
+		limit = {
+			awr_norbert_preach_county_trigger = yes
+			awr_norbert_preach_area_trigger = yes
+			awr_norbert_place_$KIND$_trigger = yes
+		}
+		weight = {
+			base = 1
+			modifier = {
+				add = 2
+				any_county_province = { has_holding_type = city_holding }
+			}
+		}
+		save_scope_as = awr_preach_place
+	}
+	if = {
+		limit = { exists = scope:awr_preach_place }
+		awr_norbert_preach_create_host_effect = { KIND = $KIND$ }
+		awr_norbert_preach_create_contract_effect = { KIND = $KIND$ }
+	}
+	else = {
+		awr_log_effect = { MSG = "Norbert: kein Ort für einen Auftrag ($KIND$) im Gebiet des Kapitels" }
+	}
+}
+
+# Scope: Norbert, scope:awr_preach_place. Der Gastgeber: ein Pfarrer des Ortes, der ihn einlädt. Merkt sich Ort und Art;
+# beim Prälaten auch den Prälaten (Herr der Grafschaft).
 awr_norbert_preach_create_host_effect = {
 	create_character = {
 		location = scope:awr_preach_place.title_province
@@ -546,13 +661,18 @@ awr_norbert_preach_create_host_effect = {
 	scope:awr_preach_new_host = {
 		add_character_flag = awr_preach_host
 		set_variable = { name = awr_preach_county value = scope:awr_preach_place }
+		set_variable = { name = awr_preach_offer value = flag:$KIND$ }
+		if = {
+			limit = { scope:awr_preach_place.holder ?= { awr_norbert_prelate_trigger = yes } }
+			set_variable = { name = awr_preach_prelate value = scope:awr_preach_place.holder }
+		}
 	}
 }
 
-# Scope: Norbert, scope:awr_preach_new_host. Der Auftrag am Ort des Gastgebers
+# Scope: Norbert, scope:awr_preach_new_host. Der Auftrag der Art $KIND$ am Ort des Gastgebers
 awr_norbert_preach_create_contract_effect = {
 	create_task_contract = {
-		task_contract_type = awr_norbert_preach_contract
+		task_contract_type = awr_norbert_$KIND$_contract
 		task_contract_tier = 1
 		location = scope:awr_preach_new_host.location
 		task_contract_employer = scope:awr_preach_new_host
@@ -564,21 +684,27 @@ awr_norbert_preach_create_contract_effect = {
 		add_to_variable_list = { name = awr_preach_hosts target = scope:awr_preach_new_host }
 		send_interface_toast = {
 			type = event_toast_effect_neutral
-			title = awr_preach_new_toast
+			title = awr_norbert_new_toast_$KIND$
 			left_icon = scope:awr_preach_new_host
 			custom_tooltip = awr_preach_new_toast_tt
 		}
-		awr_log_effect = { MSG = "Norbert: Predigt-Auftrag erstellt" }
+		awr_log_effect = { MSG = "Norbert: Auftrag erstellt ($KIND$)" }
 	}
 	else = {
-		awr_log_effect = { MSG = "Norbert: Predigt-Auftrag nicht erstellt" }
+		awr_log_effect = { MSG = "Norbert: Auftrag nicht erstellt ($KIND$)" }
 	}
 }
 
-# Scope: Norbert, scope:awr_preach_host. Auftrag angenommen: Besuch beginnt mit awr_norbert.30; 2–3 Situationen
+# Scope: Norbert, scope:awr_preach_host. Auftrag der Art $KIND$ angenommen: Ankunft awr_norbert.$EVENT$, dann die
+# Situationen (Predigt 2–3, sonst 2)
 awr_norbert_preach_begin_effect = {
+	set_variable = { name = awr_preach_kind value = flag:$KIND$ }
 	set_variable = { name = awr_preach_host value = scope:awr_preach_host }
 	set_variable = { name = awr_preach_place value = scope:awr_preach_host.var:awr_preach_county }
+	if = {
+		limit = { exists = scope:awr_preach_host.var:awr_preach_prelate }
+		set_variable = { name = awr_preach_prelate value = scope:awr_preach_host.var:awr_preach_prelate }
+	}
 	set_variable = { name = awr_preach_score value = 0 }
 	set_variable = { name = awr_preach_done value = 0 }
 	random_owned_story = { # Kapitel beim Besuch (Lohn je Kapitel)
@@ -589,27 +715,39 @@ awr_norbert_preach_begin_effect = {
 		limit = { exists = scope:awr_norbert_chapter }
 		set_variable = { name = awr_preach_chapter value = scope:awr_norbert_chapter }
 	}
-	random_list = {
-		50 = { set_variable = { name = awr_preach_total value = 2 } }
-		50 = { set_variable = { name = awr_preach_total value = 3 } }
+	if = {
+		limit = { var:awr_preach_kind = flag:preach }
+		random_list = {
+			50 = { set_variable = { name = awr_preach_total value = 2 } }
+			50 = { set_variable = { name = awr_preach_total value = 3 } }
+		}
+	}
+	else = {
+		set_variable = { name = awr_preach_total value = 2 }
 	}
 	if = {
 		limit = { has_character_flag = awr_preach_offence }
 		remove_character_flag = awr_preach_offence
 	}
-	trigger_event = { id = awr_norbert.30 days = 1 }
-	awr_log_effect = { MSG = "Norbert: Predigt-Auftrag angenommen" }
+	trigger_event = { id = awr_norbert.$EVENT$ days = 1 }
+	awr_log_effect = { MSG = "Norbert: Auftrag angenommen ($KIND$)" }
 }
 
-# Scope: Norbert. Im immediate jeder Situation: Gastgeber und Ort als Scopes, Situation $N$ als gesehen markieren
-awr_norbert_situation_start_effect = {
+# Scope: Norbert. Im immediate jedes Besuchs-Events: Gastgeber, Ort, Herr und Prälat als Scopes
+awr_norbert_visit_scopes_effect = {
 	var:awr_preach_host = { save_scope_as = awr_preach_host }
 	var:awr_preach_place = {
 		save_scope_as = awr_preach_place
 		holder ?= { save_scope_as = awr_preach_lord }
 	}
+	var:awr_preach_prelate ?= { save_scope_as = awr_preach_prelate }
+}
+
+# Scope: Norbert. Im immediate jeder Situation: Scopes, Situation $N$ als gesehen markieren
+awr_norbert_situation_start_effect = {
+	awr_norbert_visit_scopes_effect = yes
 	add_character_flag = awr_preach_sit_$N$
-	awr_log_effect = { MSG = "Norbert: Predigt, Situation $N$" }
+	awr_log_effect = { MSG = "Norbert: Besuch, Situation $N$" }
 }
 
 # Scope: Norbert. Setzt scope:awr_preach_helper: zuerst der passende Gefolgsmann ($FOLLOWER$: knight, canon, merchant),
@@ -703,63 +841,6 @@ awr_norbert_result_effect = {
 awr_norbert_result_moved_effect = {
 	custom_tooltip = awr_preach_moved_tt
 	hidden_effect = { change_variable = { name = awr_preach_score add = 2 } }
-	if = { # .32: der käufliche Domherr ist entlarvt
-		limit = { exists = scope:awr_preach_simony }
-		awr_norbert_simony_exposed_effect = yes
-	}
-}
-
-# Scope: Norbert. Einen Käufer von Kirchenämtern entlarvt (awr_norbert.32, guter Weg mit Erfolg):
-#   Kapitel II: der Bischof (Ziel der Vision) braucht ihn: er kommt in die Gönnerliste
-#   Kapitel III: der Herr des Ortes ist bloßgestellt: er kommt in die Gönnerliste und verkauft eher
-#   sonst: Frömmigkeit
-awr_norbert_simony_exposed_effect = {
-	save_scope_as = awr_preach_preacher
-	awr_norbert_loud_action_effect = yes
-	if = {
-		limit = { var:awr_preach_chapter ?= 2 }
-		awr_norbert_target_seller_effect = yes
-		if = {
-			limit = {
-				exists = scope:awr_vision_target
-				NOT = { scope:awr_vision_target = { is_contact_of = scope:awr_preach_preacher } }
-			}
-			custom_tooltip = awr_preach_simony_bishop_tt
-			hidden_effect = {
-				add_contact = scope:awr_vision_target
-				scope:awr_vision_target = {
-					add_opinion = {
-						target = scope:awr_preach_preacher
-						modifier = respect_opinion
-						opinion = 20
-					}
-				}
-			}
-		}
-	}
-	else_if = {
-		limit = {
-			var:awr_preach_chapter ?= 3
-			exists = scope:awr_preach_lord
-		}
-		custom_tooltip = awr_preach_simony_lord_tt
-		hidden_effect = {
-			if = {
-				limit = { NOT = { scope:awr_preach_lord = { is_contact_of = scope:awr_preach_preacher } } }
-				add_contact = scope:awr_preach_lord
-			}
-			scope:awr_preach_lord = {
-				add_opinion = {
-					target = scope:awr_preach_preacher
-					modifier = respect_opinion
-					opinion = 20
-				}
-			}
-		}
-	}
-	else = {
-		add_piety = minor_piety_gain
-	}
 }
 
 awr_norbert_result_heard_effect = {
@@ -797,38 +878,58 @@ awr_norbert_preach_next_effect = {
 	}
 }
 
-# Scope: Norbert. Eine Situation, die bei diesem Besuch noch nicht vorkam
+# Scope: Norbert. Eine Situation der laufenden Art, die bei diesem Besuch noch nicht vorkam
+#   preach  .31 Markt, .36 Streitgespräch, .40 Tafel des Herrn
+#   expose  .32 der gekaufte Priester, .41 die Rechnungsbücher
+#   penance .33 Bußprozession, .42 die Geißler
+#   poor    .34 Brot für die Armen, .43 das Siechenhaus
+#   canons  .35 ein Haus für Brüder, .44 die Regel
+#   alms    .45 an der Kirchentür, .46 der Beutel des Kaufmanns
 awr_norbert_situation_fire_effect = {
+	if = {
+		limit = { var:awr_preach_kind = flag:preach }
+		awr_norbert_situation_pick_effect = { A = 31 B = 36 C = 40 }
+	}
+	else_if = {
+		limit = { var:awr_preach_kind = flag:expose }
+		awr_norbert_situation_pick_effect = { A = 32 B = 41 C = 41 }
+	}
+	else_if = {
+		limit = { var:awr_preach_kind = flag:penance }
+		awr_norbert_situation_pick_effect = { A = 33 B = 42 C = 42 }
+	}
+	else_if = {
+		limit = { var:awr_preach_kind = flag:poor }
+		awr_norbert_situation_pick_effect = { A = 34 B = 43 C = 43 }
+	}
+	else_if = {
+		limit = { var:awr_preach_kind = flag:canons }
+		awr_norbert_situation_pick_effect = { A = 35 B = 44 C = 44 }
+	}
+	else = {
+		awr_norbert_situation_pick_effect = { A = 45 B = 46 C = 46 }
+	}
+}
+
+# Scope: Norbert. Eine der Situationen $A$, $B$, $C$, die noch nicht vorkam (C = B bei zwei Situationen)
+awr_norbert_situation_pick_effect = {
 	random_list = {
-		10 = { # Predigt auf dem Markt
-			trigger = { awr_norbert_situation_open_trigger = { N = 31 } }
-			trigger_event = { id = awr_norbert.31 days = { 2 5 } }
+		10 = {
+			trigger = { awr_norbert_situation_open_trigger = { N = $A$ } }
+			trigger_event = { id = awr_norbert.$A$ days = { 2 5 } }
 		}
-		10 = { # Der Abt, der Ämter verkauft
-			trigger = { awr_norbert_situation_open_trigger = { N = 32 } }
-			trigger_event = { id = awr_norbert.32 days = { 2 5 } }
+		10 = {
+			trigger = { awr_norbert_situation_open_trigger = { N = $B$ } }
+			trigger_event = { id = awr_norbert.$B$ days = { 2 5 } }
 		}
-		10 = { # Die Bußprozession
-			trigger = { awr_norbert_situation_open_trigger = { N = 33 } }
-			modifier = { factor = 2 has_trait = flagellant }
-			trigger_event = { id = awr_norbert.33 days = { 2 5 } }
-		}
-		10 = { # Brot für die Armen
-			trigger = { awr_norbert_situation_open_trigger = { N = 34 } }
-			trigger_event = { id = awr_norbert.34 days = { 2 5 } }
-		}
-		10 = { # Ein Haus für Brüder
-			trigger = { awr_norbert_situation_open_trigger = { N = 35 } }
-			trigger_event = { id = awr_norbert.35 days = { 2 5 } }
-		}
-		10 = { # Das Streitgespräch
-			trigger = { awr_norbert_situation_open_trigger = { N = 36 } }
-			trigger_event = { id = awr_norbert.36 days = { 2 5 } }
+		10 = {
+			trigger = { awr_norbert_situation_open_trigger = { N = $C$ } }
+			trigger_event = { id = awr_norbert.$C$ days = { 2 5 } }
 		}
 	}
 }
 
-# Scope: Norbert. Den laufenden Predigt-Auftrag abschließen ($REWARD$: success_standard, success_critical, failure_standard)
+# Scope: Norbert. Den laufenden Auftrag abschließen ($REWARD$: success_standard, success_critical, failure_standard)
 awr_norbert_preach_complete_effect = {
 	random_character_active_contract = {
 		limit = { awr_norbert_contract_type_trigger = yes }
@@ -847,6 +948,8 @@ awr_norbert_preach_cleanup_effect = {
 	remove_variable = awr_preach_score
 	remove_variable = awr_preach_done
 	remove_variable = awr_preach_total
+	if = { limit = { has_variable = awr_preach_kind } remove_variable = awr_preach_kind }
+	if = { limit = { has_variable = awr_preach_prelate } remove_variable = awr_preach_prelate }
 	if = { limit = { has_variable = awr_preach_chapter } remove_variable = awr_preach_chapter }
 	if = { limit = { has_character_flag = awr_preach_offence } remove_character_flag = awr_preach_offence }
 	if = { limit = { has_character_flag = awr_preach_sit_31 } remove_character_flag = awr_preach_sit_31 }
@@ -855,21 +958,32 @@ awr_norbert_preach_cleanup_effect = {
 	if = { limit = { has_character_flag = awr_preach_sit_34 } remove_character_flag = awr_preach_sit_34 }
 	if = { limit = { has_character_flag = awr_preach_sit_35 } remove_character_flag = awr_preach_sit_35 }
 	if = { limit = { has_character_flag = awr_preach_sit_36 } remove_character_flag = awr_preach_sit_36 }
+	if = { limit = { has_character_flag = awr_preach_sit_40 } remove_character_flag = awr_preach_sit_40 }
+	if = { limit = { has_character_flag = awr_preach_sit_41 } remove_character_flag = awr_preach_sit_41 }
+	if = { limit = { has_character_flag = awr_preach_sit_42 } remove_character_flag = awr_preach_sit_42 }
+	if = { limit = { has_character_flag = awr_preach_sit_43 } remove_character_flag = awr_preach_sit_43 }
+	if = { limit = { has_character_flag = awr_preach_sit_44 } remove_character_flag = awr_preach_sit_44 }
+	if = { limit = { has_character_flag = awr_preach_sit_45 } remove_character_flag = awr_preach_sit_45 }
+	if = { limit = { has_character_flag = awr_preach_sit_46 } remove_character_flag = awr_preach_sit_46 }
 }
 
 # --- Lohn (aus dem Auftrag; Scope: Norbert, scope:awr_preach_host) ---
 
-# Scope: Norbert. Erfolg zählt für Kapitel I (Zähler awr_sermons auf der Geschichte); der Gastgeber zieht mit
-awr_norbert_preach_success_common_effect = {
+# Scope: Norbert. Lohn der Art $KIND$ auf der Stufe $LEVEL$ (critical, standard, failure): Scopes setzen, dann
+# awr_norbert_$KIND$_reward_$LEVEL$_effect
+awr_norbert_contract_reward_effect = {
 	save_scope_as = awr_preach_preacher
-	add_piety = medium_piety_gain
-	# Kapitel I: die Dorfpredigten sind seine Hauptquelle für Frömmigkeit
-	if = {
-		limit = { var:awr_preach_chapter ?= 1 }
-		add_piety = medium_piety_gain
-		add_piety_experience = major_piety_value
+	var:awr_preach_place ?= {
+		save_scope_as = awr_preach_place
+		holder ?= { save_scope_as = awr_preach_lord }
 	}
-	# Kapitel II: jeder Erfolg im Bistum Mainz gewinnt einen Domherrn
+	var:awr_preach_prelate ?= { save_scope_as = awr_preach_prelate }
+	awr_norbert_$KIND$_reward_$LEVEL$_effect = yes
+	awr_log_effect = { MSG = "Norbert: Lohn $KIND$ $LEVEL$" }
+}
+
+# Scope: Norbert. Jeder Erfolg: zählt für Kapitel I (awr_sermons) und im Kapitel II als Domherr (awr_canons)
+awr_norbert_contract_success_common_effect = {
 	if = {
 		limit = { var:awr_preach_chapter ?= 2 }
 		custom_tooltip = awr_preach_canon_tt
@@ -884,6 +998,33 @@ awr_norbert_preach_success_common_effect = {
 			}
 			awr_story_norbert_update_display_effect = yes
 		}
+	}
+}
+
+# Scope: Norbert. Der Gastgeber nimmt den Ritus an und zieht mit
+awr_norbert_host_joins_effect = {
+	scope:awr_preach_host = {
+		if = {
+			limit = { is_alive = yes }
+			custom_tooltip = awr_preach_host_joins_tt
+			hidden_effect = {
+				set_character_rite = global_var:awr_pauperes_rite
+				scope:awr_preach_preacher = { add_courtier = scope:awr_preach_host }
+			}
+		}
+	}
+}
+
+# --- Predigt in der Stadt (preach): der Ort tritt über ---
+
+# Scope: Norbert. Erfolg der Predigt: Frömmigkeit (Kapitel I: seine Hauptquelle), ein Gefolgsmann vielleicht, der Gastgeber zieht mit
+awr_norbert_preach_success_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	add_piety = medium_piety_gain
+	if = {
+		limit = { var:awr_preach_chapter ?= 1 }
+		add_piety = medium_piety_gain
+		add_piety_experience = major_piety_value
 	}
 	# Ein Gefolgsmann aus den Bekehrten (Erfolg: halbe Chance, außergewöhnlich: sicher), solange einer fehlt
 	if = {
@@ -900,27 +1041,13 @@ awr_norbert_preach_success_common_effect = {
 			}
 		}
 	}
-	scope:awr_preach_host = {
-		if = {
-			limit = { is_alive = yes }
-			custom_tooltip = awr_preach_host_joins_tt
-			hidden_effect = {
-				set_character_rite = global_var:awr_pauperes_rite
-				scope:awr_preach_preacher = { add_courtier = scope:awr_preach_host }
-			}
-		}
-	}
+	awr_norbert_host_joins_effect = yes
 }
 
-# Scope: Norbert, var:awr_preach_place. Außergewöhnlicher Erfolg: der Herr der Grafschaft tritt über
-# (ein Spieler nicht: dann die Grafschaft)
+# Scope: Norbert. Außergewöhnlicher Erfolg: der Herr der Grafschaft tritt über (ein Spieler nicht: dann die Grafschaft)
 awr_norbert_preach_reward_critical_effect = {
 	save_scope_value_as = { name = awr_preach_critical value = yes }
-	awr_norbert_preach_success_common_effect = yes
-	var:awr_preach_place ?= {
-		save_scope_as = awr_preach_place
-		holder ?= { save_scope_as = awr_preach_lord }
-	}
+	awr_norbert_preach_success_effect = yes
 	if = {
 		limit = {
 			scope:awr_preach_lord ?= {
@@ -948,16 +1075,11 @@ awr_norbert_preach_reward_critical_effect = {
 		awr_norbert_preach_convert_county_effect = yes
 	}
 	add_prestige = minor_prestige_gain
-	awr_log_effect = { MSG = "Norbert: Predigt außergewöhnlich, der Herr tritt über" }
 }
 
 # Scope: Norbert. Erfolg: zufällig die Grafschaft oder 2–4 Höflinge des Herrn (gibt es keine, die Grafschaft)
 awr_norbert_preach_reward_standard_effect = {
-	awr_norbert_preach_success_common_effect = yes
-	var:awr_preach_place ?= {
-		save_scope_as = awr_preach_place
-		holder ?= { save_scope_as = awr_preach_lord }
-	}
+	awr_norbert_preach_success_effect = yes
 	custom_tooltip = awr_preach_standard_outcome_tt
 	hidden_effect = {
 		random_list = {
@@ -977,7 +1099,19 @@ awr_norbert_preach_reward_standard_effect = {
 			}
 		}
 	}
-	awr_log_effect = { MSG = "Norbert: Predigt erfolgreich" }
+}
+
+# Scope: Norbert. Misserfolg: keiner tritt über; Stress, der Herr des Ortes ist verärgert
+awr_norbert_preach_reward_failure_effect = {
+	custom_tooltip = awr_preach_no_conversion_tt
+	add_stress = medium_stress_gain
+	scope:awr_preach_lord ?= {
+		add_opinion = {
+			target = scope:awr_preach_preacher
+			modifier = angry_opinion
+			opinion = -20
+		}
+	}
 }
 
 # Scope: Norbert, scope:awr_preach_place. Die Grafschaft nimmt seinen Ritus an
@@ -1027,21 +1161,199 @@ awr_norbert_preach_convert_courtiers_effect = {
 	}
 }
 
-# Scope: Norbert. Misserfolg: keiner tritt über; Stress, der Herr des Ortes ist verärgert
-awr_norbert_preach_failure_effect = {
-	save_scope_as = awr_preach_preacher
-	custom_tooltip = awr_preach_no_conversion_tt
-	add_stress = medium_stress_gain
-	var:awr_preach_place ?= {
-		holder ?= {
-			add_opinion = {
-				target = scope:awr_preach_preacher
-				modifier = angry_opinion
-				opinion = -20
+# --- Prälat bloßstellen (expose): sein Geheimnis oder ein Druckmittel, Druck der Häresie ---
+
+# Scope: Norbert, scope:awr_preach_prelate. Erfolg: ein unbekanntes Geheimnis des Prälaten wird ihm enthüllt; hat er
+# keines, ein Druckmittel (Manipulation). Außergewöhnlich (scope:awr_preach_critical): dazu immer das Druckmittel.
+awr_norbert_expose_effect = {
+	scope:awr_preach_prelate ?= {
+		random_secret = {
+			limit = { NOT = { is_known_by = scope:awr_preach_preacher } }
+			save_scope_as = awr_preach_secret
+		}
+	}
+	if = {
+		limit = { exists = scope:awr_preach_secret }
+		custom_tooltip = awr_norbert_expose_secret_tt
+		hidden_effect = { scope:awr_preach_secret = { reveal_to = scope:awr_preach_preacher } }
+	}
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = scope:awr_preach_secret }
+				exists = scope:awr_preach_critical
+			}
+			can_add_hook = {
+				target = scope:awr_preach_prelate
+				type = manipulation_hook
+			}
+		}
+		add_hook = {
+			type = manipulation_hook
+			target = scope:awr_preach_prelate
+		}
+	}
+	# Kapitel II und III: der Prälat braucht ihn jetzt (Gönnerliste); Kapitel II: auch der Bischof der Vision
+	if = {
+		limit = {
+			OR = {
+				var:awr_preach_chapter ?= 2
+				var:awr_preach_chapter ?= 3
+			}
+			exists = scope:awr_preach_prelate
+			NOT = { scope:awr_preach_prelate = { is_contact_of = scope:awr_preach_preacher } }
+		}
+		custom_tooltip = awr_norbert_expose_contact_tt
+		hidden_effect = { add_contact = scope:awr_preach_prelate }
+	}
+	if = {
+		limit = { var:awr_preach_chapter ?= 2 }
+		awr_norbert_target_seller_effect = yes
+		if = {
+			limit = {
+				exists = scope:awr_vision_target
+				NOT = { scope:awr_vision_target = scope:awr_preach_prelate }
+				NOT = { scope:awr_vision_target = { is_contact_of = scope:awr_preach_preacher } }
+			}
+			custom_tooltip = awr_preach_simony_bishop_tt
+			hidden_effect = {
+				add_contact = scope:awr_vision_target
+				scope:awr_vision_target = {
+					add_opinion = {
+						target = scope:awr_preach_preacher
+						modifier = respect_opinion
+						opinion = 20
+					}
+				}
 			}
 		}
 	}
-	awr_log_effect = { MSG = "Norbert: Predigt gescheitert" }
+	awr_norbert_loud_action_effect = yes
+}
+
+awr_norbert_expose_reward_critical_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	add_piety = medium_piety_gain
+	save_scope_value_as = { name = awr_preach_critical value = yes }
+	awr_norbert_expose_effect = yes
+}
+
+awr_norbert_expose_reward_standard_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	add_piety = minor_piety_gain
+	awr_norbert_expose_effect = yes
+}
+
+# Misserfolg: der Prälat ist gewarnt und zornig
+awr_norbert_expose_reward_failure_effect = {
+	add_stress = minor_stress_gain
+	add_prestige = minor_prestige_loss
+	scope:awr_preach_prelate ?= {
+		add_opinion = {
+			target = scope:awr_preach_preacher
+			modifier = angry_opinion
+			opinion = -30
+		}
+	}
+}
+
+# --- Bußprozession (penance): Stress und Frömmigkeit; Gefahr einer Wunde ---
+
+awr_norbert_penance_reward_critical_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	add_stress = major_stress_loss
+	add_piety = major_piety_gain
+	add_prestige = minor_prestige_gain
+}
+
+awr_norbert_penance_reward_standard_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	add_stress = major_stress_loss
+	add_piety = medium_piety_gain
+}
+
+awr_norbert_penance_reward_failure_effect = {
+	add_stress = minor_stress_loss
+	random = {
+		chance = 50
+		increase_wounds_no_death_effect = { REASON = whipping }
+	}
+}
+
+# --- Den Armen geben (poor): das Gold ging bei der Ankunft weg (awr_norbert.52); Frömmigkeit und Ruhm ---
+
+awr_norbert_poor_reward_critical_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	add_piety = major_piety_gain
+	dynasty ?= { add_dynasty_prestige = medium_dynasty_prestige_value }
+}
+
+awr_norbert_poor_reward_standard_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	add_piety = medium_piety_gain
+	dynasty ?= { add_dynasty_prestige = minor_dynasty_prestige_value }
+}
+
+awr_norbert_poor_reward_failure_effect = {
+	add_piety = minor_piety_gain
+}
+
+# --- Stift gründen (canons): ein dauernder Modifikator der Grafschaft und ein Domherr als Gefolgsmann ---
+
+# Scope: Norbert. Der Domherr kommt mit, wenn er noch fehlt; sonst zieht der Gastgeber als Bruder mit
+awr_norbert_canons_found_effect = {
+	scope:awr_preach_place ?= {
+		if = {
+			limit = { NOT = { has_county_modifier = awr_norbert_canons_county_modifier } }
+			add_county_modifier = awr_norbert_canons_county_modifier
+		}
+	}
+	if = {
+		limit = { NOT = { has_character_flag = awr_nfollower_canon_joined } }
+		custom_tooltip = awr_norbert_canon_follower_tt
+		hidden_effect = { awr_norbert_follower_add_effect = { KEY = canon } }
+	}
+	else = {
+		awr_norbert_host_joins_effect = yes
+	}
+}
+
+awr_norbert_canons_reward_critical_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	awr_norbert_canons_found_effect = yes
+	add_piety = medium_piety_gain
+	add_prestige = minor_prestige_gain
+}
+
+awr_norbert_canons_reward_standard_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	awr_norbert_canons_found_effect = yes
+	add_piety = minor_piety_gain
+}
+
+awr_norbert_canons_reward_failure_effect = {
+	custom_tooltip = awr_norbert_canons_failure_tt
+	add_stress = minor_stress_gain
+}
+
+# --- Um Almosen bitten (alms): Gold (neben den gewöhnlichen Aufträgen seine Quelle für "Heiliges Land kaufen") ---
+
+awr_norbert_alms_reward_critical_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	add_gold = awr_norbert_alms_gold_critical_value
+	add_piety = minor_piety_gain
+}
+
+awr_norbert_alms_reward_standard_effect = {
+	awr_norbert_contract_success_common_effect = yes
+	add_gold = awr_norbert_alms_gold_value
+	add_piety = minor_piety_gain
+}
+
+# Misserfolg: verlacht, die Schüssel bleibt leer
+awr_norbert_alms_reward_failure_effect = {
+	custom_tooltip = awr_norbert_alms_failure_tt
+	add_prestige = medium_prestige_loss
 }
 
 # ===== Druck der Häresie =====
@@ -1070,6 +1382,23 @@ awr_norbert_loud_action_effect = {
 
 # Scope: Norbert. Der nächste fehlende Gefolgsmann zieht mit (Reihenfolge: Ritter, Domherr, Kaufmann). Kultur des Ortes.
 awr_norbert_follower_join_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = awr_nfollower_knight_joined } }
+		awr_norbert_follower_add_effect = { KEY = knight }
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = awr_nfollower_canon_joined } }
+		awr_norbert_follower_add_effect = { KEY = canon }
+	}
+	else_if = {
+		limit = { NOT = { has_character_flag = awr_nfollower_merchant_joined } }
+		awr_norbert_follower_add_effect = { KEY = merchant }
+	}
+}
+
+# Scope: Norbert. Der Gefolgsmann $KEY$ (knight, canon, merchant) zieht mit, wenn er noch fehlt ("Stift gründen" ruft
+# ihn direkt mit canon)
+awr_norbert_follower_add_effect = {
 	save_scope_as = awr_norbert_preacher_scope
 	var:awr_preach_place ?= { save_scope_as = awr_norbert_follower_place }
 	if = {
@@ -1077,59 +1406,13 @@ awr_norbert_follower_join_effect = {
 		location.county ?= { save_scope_as = awr_norbert_follower_place }
 	}
 	if = {
-		limit = { exists = scope:awr_norbert_follower_place }
-		if = {
-			limit = { NOT = { has_character_flag = awr_nfollower_knight_joined } }
-			create_character = {
-				location = scope:awr_norbert_preacher_scope.location
-				culture = scope:awr_norbert_follower_place.culture
-				faith = faith:catholic
-				gender = male
-				age = { 30 45 }
-				martial = { 8 12 }
-				prowess = { 14 20 }
-				trait = education_martial_2
-				random_traits = yes
-				save_scope_as = awr_norbert_new_follower
-			}
-			scope:awr_norbert_new_follower = { add_character_flag = awr_nfollower_knight }
-			add_character_flag = awr_nfollower_knight_joined
+		limit = {
+			exists = scope:awr_norbert_follower_place
+			NOT = { has_character_flag = awr_nfollower_$KEY$_joined }
 		}
-		else_if = {
-			limit = { NOT = { has_character_flag = awr_nfollower_canon_joined } }
-			create_character = {
-				location = scope:awr_norbert_preacher_scope.location
-				culture = scope:awr_norbert_follower_place.culture
-				faith = faith:catholic
-				gender = male
-				age = { 35 55 }
-				learning = { 14 18 }
-				trait = education_learning_3
-				random_traits = yes
-				save_scope_as = awr_norbert_new_follower
-			}
-			scope:awr_norbert_new_follower = { add_character_flag = awr_nfollower_canon }
-			add_character_flag = awr_nfollower_canon_joined
-		}
-		else_if = {
-			limit = { NOT = { has_character_flag = awr_nfollower_merchant_joined } }
-			create_character = {
-				location = scope:awr_norbert_preacher_scope.location
-				culture = scope:awr_norbert_follower_place.culture
-				faith = faith:catholic
-				gender = male
-				age = { 40 60 }
-				stewardship = { 13 18 }
-				trait = education_stewardship_3
-				trait = generous
-				save_scope_as = awr_norbert_new_follower
-			}
-			scope:awr_norbert_new_follower = { add_character_flag = awr_nfollower_merchant }
-			add_character_flag = awr_nfollower_merchant_joined
-		}
-	}
-	if = {
-		limit = { exists = scope:awr_norbert_new_follower }
+		awr_norbert_follower_create_$KEY$_effect = yes
+		scope:awr_norbert_new_follower = { add_character_flag = awr_nfollower_$KEY$ }
+		add_character_flag = awr_nfollower_$KEY$_joined
 		scope:awr_norbert_new_follower = { set_character_rite = global_var:awr_pauperes_rite }
 		add_courtier = scope:awr_norbert_new_follower
 		send_interface_toast = {
@@ -1138,7 +1421,51 @@ awr_norbert_follower_join_effect = {
 			left_icon = scope:awr_norbert_new_follower
 			custom_tooltip = awr_norbert_follower_toast_tt
 		}
-		awr_log_effect = { MSG = "Norbert: ein Gefolgsmann zieht mit (scope awr_norbert_new_follower)" }
+		awr_log_effect = { MSG = "Norbert: ein Gefolgsmann zieht mit ($KEY$, scope awr_norbert_new_follower)" }
+	}
+}
+
+# Scope: Norbert, scope:awr_norbert_follower_place. Die drei Gefolgsleute (setzen scope:awr_norbert_new_follower)
+awr_norbert_follower_create_knight_effect = {
+	create_character = {
+		location = scope:awr_norbert_preacher_scope.location
+		culture = scope:awr_norbert_follower_place.culture
+		faith = faith:catholic
+		gender = male
+		age = { 30 45 }
+		martial = { 8 12 }
+		prowess = { 14 20 }
+		trait = education_martial_2
+		random_traits = yes
+		save_scope_as = awr_norbert_new_follower
+	}
+}
+
+awr_norbert_follower_create_canon_effect = {
+	create_character = {
+		location = scope:awr_norbert_preacher_scope.location
+		culture = scope:awr_norbert_follower_place.culture
+		faith = faith:catholic
+		gender = male
+		age = { 35 55 }
+		learning = { 14 18 }
+		trait = education_learning_3
+		random_traits = yes
+		save_scope_as = awr_norbert_new_follower
+	}
+}
+
+awr_norbert_follower_create_merchant_effect = {
+	create_character = {
+		location = scope:awr_norbert_preacher_scope.location
+		culture = scope:awr_norbert_follower_place.culture
+		faith = faith:catholic
+		gender = male
+		age = { 40 60 }
+		stewardship = { 13 18 }
+		trait = education_stewardship_3
+		trait = generous
+		save_scope_as = awr_norbert_new_follower
 	}
 }
 
@@ -1235,15 +1562,16 @@ awr_norbert_simony_reform_effect = {
 	awr_log_effect = { MSG = "Norbert: Reform gegen die Simonie" }
 }
 
-# ===== Dem Kardinal predigen (awr_norbert_interactions.txt) =====
+# ===== Euren Ritus predigen (awr_norbert_interactions.txt) =====
 
-# Scope: Norbert. Ein Kardinal hat seinen Ritus angenommen: Fenster sofort neu (Zähler "Kardinäle Eures Ritus"), Log
-awr_norbert_cardinal_won_effect = {
+# Scope: Norbert. Ein Herrscher (vielleicht ein Kardinal) hat seinen Ritus angenommen: Fenster sofort neu (Zähler
+# "Kardinäle Eures Ritus"), Log
+awr_norbert_rite_won_effect = {
 	hidden_effect = {
 		random_owned_story = {
 			limit = { story_type = awr_story_norbert }
 			awr_story_norbert_update_display_effect = yes
 		}
 	}
-	awr_log_effect = { MSG = "Norbert: ein Kardinal nimmt seinen Ritus an" }
+	awr_log_effect = { MSG = "Norbert: ein Herrscher nimmt seinen Ritus an (Euren Ritus predigen)" }
 }

@@ -1276,6 +1276,30 @@ awr_test_norbert_preach_effect = {
 	awr_log_effect = { MSG = "Test: Norbert – Predigt-Auftrag" }
 }
 
+# Scope: Spieler (Norbert). Ein Auftrag der Art $KIND$ (preach, expose, penance, poor, canons, alms) jetzt im Gebiet
+# des Kapitels; poor: Gold für das Brot dazu
+awr_test_norbert_contract_effect = {
+	if = {
+		limit = { awr_norbert_preaching_trigger = yes }
+		if = {
+			limit = { gold < awr_norbert_poor_cost_value }
+			add_gold = awr_norbert_poor_cost_value
+		}
+		awr_norbert_contract_spawn_effect = { KIND = $KIND$ }
+		awr_log_effect = { MSG = "Test: Norbert – Auftrag $KIND$" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Test: Norbert – kann keine Aufträge annehmen (Spieler, landloser Abenteurer, sein Ritus, katholisch?)" }
+	}
+}
+
+# Scope: Spieler (Norbert). Lagerzweck Prediger setzen (wie beim Spielstart), Puls sofort
+awr_test_norbert_purpose_effect = {
+	awr_norbert_camp_purpose_effect = yes
+	awr_norbert_contract_pulse_spawn_effect = yes
+	awr_log_effect = { MSG = "Test: Norbert – Lagerzweck Prediger und Puls" }
+}
+
 # Scope: Spieler (Norbert). Den laufenden Predigt-Besuch sofort erfolgreich abschließen ($REWARD$ success_standard/critical)
 awr_test_norbert_preach_win_effect = {
 	if = {
@@ -1309,7 +1333,7 @@ awr_test_norbert_divergence_effect = {
 	awr_log_effect = { MSG = "Test: Norbert Abweichung" }
 }
 
-# Scope: Spieler (Norbert). "Dem Kardinal predigen" testen (awr_norbert_interactions.txt): Kapitel IV, Frömmigkeit,
+# Scope: Spieler (Norbert). "Euren Ritus predigen" an einem Kardinal testen (awr_norbert_interactions.txt): Kapitel IV, Frömmigkeit,
 # Abklingzeit gegen alle Kardinäle weg, ein starkes Druckmittel auf einen fernen Kardinal eines anderen Ritus
 # (Annahme sicher; die anderen zeigen die normale Annahme). Braucht Land unter einer Theokratie (nach Kapitel III).
 awr_test_norbert_cardinal_effect = {
@@ -1330,7 +1354,7 @@ awr_test_norbert_cardinal_effect = {
 				holder = { save_scope_as = awr_test_cardinal }
 				scope:awr_test_norbert = {
 					remove_interaction_cooldown_against = {
-						interaction = awr_norbert_preach_cardinal_interaction
+						interaction = awr_norbert_preach_rite_interaction
 						target = scope:awr_test_cardinal
 					}
 				}

@@ -1,0 +1,2 @@
+﻿# AWR-Test: Norbert, Lagerzweck Prediger setzen und sofort ein Angebot (Puls)
+awr_test_norbert_purpose_effect = yes

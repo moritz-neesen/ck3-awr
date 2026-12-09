@@ -29,6 +29,7 @@ Add a line here for each new override. After each game patch, compare each copy 
 | `history/titles/awr_titles.txt` | `c_napoli` holder | Date merge, 1053.1.2 (vanilla 1053.1.1) | yes, in game |
 | `history/provinces/awr_provinces.txt` | Province 2690 (Wied) holding | Date merge | yes, in game |
 | `history/characters/awr_vanilla_character_patches.txt` | Characters 7060, 7757, 41706, 1740, 3096 (health 7) | `history_override_priority = 1`, base attributes and birth entry copied | **no, test needed** |
+| `common/customizable_localization/zz_awr_ep3_custom_loc.txt` | `GetAdventurerType` (`07_ep3_custom_loc.txt`) | LIOS, full copy, one `# AWR` entry for the camp purpose `camp_purpose_awr_preachers` (else the text `ADVENTURER` shows a gap for Norbert) | no, test needed |
 | `common/on_action/awr_on_actions.txt` | `on_game_start_after_lobby`, `on_16th_birthday`, `on_travel_plan_movement`, `on_travel_plan_arrival`, `on_death`, `on_imprison`, `on_title_gain`, `quarterly_playable_pulse` | Append with `on_actions = { … }` | yes |
 | `gfx/portraits/portrait_modifiers/awr_characters.txt` | – | Own group, priority 20 | yes, in game |
 
@@ -38,3 +39,12 @@ Test for the character patches:
 3. In the character debug tooltip, health must be 7 + modifiers.
 
 ---
+
+Not an override: the camp purpose "Preachers" (`camp_purpose_awr_preachers`, `common/laws/awr_norbert_laws.txt`) is a new
+law key with `law_group_type = camp_purpose`. Laws are a database by key; the law group (`00_realm_law_groups.txt`) only
+names its default, so neither the group nor `00_realm_laws.txt` is copied. Vanilla reads the purpose almost only through
+law flags (`laamp_contracts_weight_up_*`, `unlocks_*`), which the new law sets. Vanilla code that tests the six purposes
+by name simply does not match it: `GetLaampDescribeType*` fall back to "wanderer", the game-start flavourisation finds no
+branch (AWR sets `flavourise_camp_purpose_scholars` itself), clothing and illustration triggers use their defaults, and
+the building tooltips "must be Scholars" do not name Preachers (the flag check itself passes). Law icon: none in the mod
+(`gfx/interface/icons/laws/camp_purpose_awr_preachers.dds` missing; copy the vanilla `camp_purpose_scholars.dds` there).

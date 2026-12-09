@@ -1,0 +1,69 @@
+﻿# Alle Wege führen nach Rom – Lagerzweck "Prediger" für Norbert (Issue #25, Nachtrag)
+#
+# Ein neues Gesetz der Vanilla-Gruppe camp_purpose (common/law_groups/00_realm_law_groups.txt). Gesetze sind eine
+# eigene Datenbank je Schlüssel; die Gruppe nennt nur ihr Standardgesetz. Darum ein neuer Schlüssel in einer eigenen
+# Datei, keine Kopie der Gruppe oder von 00_realm_laws.txt. Vanilla liest den Lagerzweck fast nur über Flags
+# (laamp_contracts_weight_up_* in 00_contract_script_values.txt, unlocks_* in 00_camp_buildings.txt).
+# Nur Norbert (oder der Besitzer seiner Geschichte) kann ihn haben; gesetzt beim Spielstart (awr_norbert_camp_purpose_effect).
+# Vanilla-Werte @camp_purpose_* gelten nur in 00_realm_laws.txt; hier als Zahl (Kosten 1000 Ansehen wie Vanilla).
+
+camp_purpose_awr_preachers = {
+	law_group_type = camp_purpose
+	index = 6
+
+	pass_phrase = camp_purpose_pass_phrase
+	confirmation_title = camp_purpose_pass_phrase
+	confirmation_button_text = camp_purpose_confirmation_button_text
+
+	flag = uses_camp_purpose
+	flag = can_change_succession_laws
+	flag = laamp_contracts_weight_up_learning
+	flag = laamp_contracts_weight_up_diplomacy
+	flag = awr_preachers_camp_purpose # AWR: häufigere Aufträge der Armen Christi (awr_norbert_preach_pulse_effect)
+
+	# Camp unlocks.
+	flag = unlocks_baggage_train_scribes
+	flag = unlocks_baggage_train_ascetics
+	flag = unlocks_camp_fire_nightly_debates
+
+	potential = {
+		awr_norbert_purpose_owner_trigger = yes
+	}
+
+	can_have = {
+		awr_norbert_purpose_owner_trigger = yes
+	}
+
+	can_keep = {
+		realm_law_use_camp_purpose = yes
+		awr_norbert_purpose_owner_trigger = yes
+	}
+
+	pass_cost = {
+		prestige = {
+			if = {
+				limit = {
+					NOT = { has_realm_law_flag = can_change_purpose_for_free }
+				}
+				value = 1000
+			}
+		}
+	}
+
+	on_pass = {
+		# Wie die Vanilla-Lagerzwecke
+		remove_law_related_modifiers_effect = yes
+		laamp_clear_inappropriate_buildings_effect = yes
+		remove_camp_purpose_flavourisation_variables_effect = yes
+		set_variable = flavourise_camp_purpose_scholars # Titel des Lagerführers wie bei den Gelehrten
+		local_arbitration_boon_set_purpose_effect = {
+			MODIFIER = landless_local_arbitration_scholars_modifier
+		}
+	}
+
+	requires_approve = {
+		always = no
+	}
+
+	ai_will_do = { value = 0 }
+}
