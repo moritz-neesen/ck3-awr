@@ -700,7 +700,6 @@ l_german:
  iqta_dc_law_2_topgap_tt:0 "\n\n#S [top_liege|E]:#!$iqta_dc_law_2_tt$"
  iqta_dc_law_3_top_tt:0 "#S [top_liege|E]:#!$iqta_dc_law_3_tt$\n"
  iqta_dc_law_3_topgap_tt:0 "\n\n#S [top_liege|E]:#!$iqta_dc_law_3_tt$"
- feudal_government_levy_contribution_mult:0 "[feudal|E] [vassal|E] [levy|E] [modifier_contribution|E]"
  # IQTA MOD: the harem (court_positions/types/zzz_iqta_harem_court_positions.txt)
  iqta_no_concubines_expected_1_modifier:0 "No Harem Expected"
  iqta_no_concubines_expected_1_modifier_desc:0 "Only a [iqta_government|E] [king|E] or greater whose [faith|E] keeps [GetDoctrineType('doctrine_polygamy').GetBaseName] keeps a harem: this ruler is not expected to keep [concubines|E]."

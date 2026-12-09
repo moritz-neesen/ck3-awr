@@ -41,3 +41,5 @@ l_english:
  kingdom_feudal_turkish:0 "Malikate"
  emperor_feudal_male_turkish:0 "Malik al-Muazzam"
  emperor_feudal_female_turkish:0 "Malika al-Muazzama"
+ # AWR: moved here from zz_awr_diwan_iqta_l_english.yml (issue #71): duplicate localization key; a key in replace/ wins without an error
+ feudal_government_levy_contribution_mult:0 "[feudal|E] [vassal|E] [levy|E] [modifier_contribution|E]"

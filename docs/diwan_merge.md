@@ -36,6 +36,7 @@ lines are English (issue 010).
 | `history/titles/awr_diwan_titles.txt` (AWR) | Diwan at game start: Seljuks, Fatimids, Ghaznavids and selected governors (75 titles). Holder dates checked against 1.21: not changed. |
 | `common/on_action/awr_on_actions.txt` (AWR) | `on_game_start` -> `awr_diwan_game_start` -> `awr_diwan_setup_effect` |
 | `common/character_interactions/zz_awr_diwan_iqta_overrides.txt` (`demand_admin_interaction`) | bug fix: `is_head_of_faith = yes` is a title trigger in 1.21; replaced with `faith.religious_head ?= this` (48 errors per game start) |
+| `localization/replace/<language>/zz_awr_diwan_iqta_replace_l_<language>.yml` | `feudal_government_levy_contribution_mult` moved here from `zz_awr_diwan_iqta_l_<language>.yml`: the game reported a duplicate localization key; keys in `replace/` win without an error (issue #71) |
 | `common/scripted_effects/awr_diwan_effects.txt` (AWR) | noble families, governor trait, start treasury, and (new) the mark `iqta_diwan_realm` on the primary title, which Diwan's own conversion sets, so that the realm stays Diwan when its ruler changes (`iqta_diwan_realm_keep`) |
 
 The old AWR changes to the Diwan decision and to `change_to_administrative_effect` are not necessary any more: the new
