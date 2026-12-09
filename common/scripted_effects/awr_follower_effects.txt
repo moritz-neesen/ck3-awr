@@ -36,6 +36,10 @@ awr_follower_settlement_visit_effect = {
 			limit = { awr_follower_bard_here_trigger = yes }
 			awr_follower_fire_effect = { EVENT = awr_follower.7 }
 		}
+		else_if = {
+			limit = { awr_follower_huntsman_here_trigger = yes }
+			awr_follower_fire_effect = { EVENT = awr_follower.8 }
+		}
 	}
 }
 
@@ -56,6 +60,71 @@ awr_follower_poi_visit_effect = {
 	else_if = {
 		limit = { awr_follower_bard_here_trigger = yes }
 		trigger_event = awr_follower.7
+	}
+	else_if = {
+		limit = { awr_follower_huntsman_here_trigger = yes }
+		trigger_event = awr_follower.8
+	}
+}
+
+# Scope: Aurora, je Provinz, die ihr Lager durchquert (awr_aurora_step_effect). Issue #53 (B5), Plan 3.4.
+# Ein Gefolgsmann je Schritt. Zuerst die festen Halte (Orts-Gefolgsleute, sicherer Halt der Straßen-Gefolgsleute), dann
+# $NEW$ = yes (neue Provinz auf der Reise): 15 % je Provinz in der Region eines Straßen-Gefolgsmanns.
+# Ohne Verzögerung, damit der Gefolgsmann vor dem Stations-Event der Jagd (awr_quest_step_effect, 1 Tag) im Lager ist
+# und dort sprechen kann (Nikolaos in Jerusalem, Rodelinda in Bagdad).
+awr_follower_window_effect = {
+	if = {
+		limit = { awr_follower_chaplain_here_trigger = yes }
+		awr_log_effect = { MSG = "Gefolgsmann am Halt: chaplain (Jerusalem)" }
+		trigger_event = awr_follower.5
+	}
+	else_if = {
+		limit = { awr_follower_scholar_here_trigger = yes }
+		awr_log_effect = { MSG = "Gefolgsmann am Halt: scholar (Bagdad)" }
+		trigger_event = awr_follower.4
+	}
+	else_if = {
+		limit = { awr_follower_huntsman_here_trigger = yes }
+		awr_log_effect = { MSG = "Gefolgsmann am Halt: huntsman (Antiochia)" }
+		trigger_event = awr_follower.8
+	}
+	else_if = {
+		limit = { awr_follower_bard_here_trigger = yes }
+		awr_log_effect = { MSG = "Gefolgsmann am Halt: bard (Alexandria)" }
+		trigger_event = awr_follower.7
+	}
+	else_if = {
+		limit = { awr_follower_merchant_here_trigger = yes }
+		awr_log_effect = { MSG = "Gefolgsmann am Halt: merchant (Kollam)" }
+		trigger_event = awr_follower.3
+	}
+	else_if = {
+		limit = {
+			always = $NEW$
+			OR = {
+				awr_follower_huntsman_road_trigger = yes
+				awr_follower_bard_road_trigger = yes
+				awr_follower_merchant_road_trigger = yes
+			}
+		}
+		random = {
+			chance = 15
+			if = {
+				limit = { awr_follower_huntsman_road_trigger = yes }
+				awr_log_effect = { MSG = "Gefolgsmann unterwegs: huntsman" }
+				trigger_event = awr_follower.8
+			}
+			else_if = {
+				limit = { awr_follower_bard_road_trigger = yes }
+				awr_log_effect = { MSG = "Gefolgsmann unterwegs: bard" }
+				trigger_event = awr_follower.7
+			}
+			else_if = {
+				limit = { awr_follower_merchant_road_trigger = yes }
+				awr_log_effect = { MSG = "Gefolgsmann unterwegs: merchant" }
+				trigger_event = awr_follower.3
+			}
+		}
 	}
 }
 

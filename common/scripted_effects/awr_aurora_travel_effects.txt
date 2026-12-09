@@ -36,14 +36,6 @@ awr_aurora_pulse_effect = {
 
 # Scope: Aurora. Bei jeder Provinz, die ihr Lager durchquert (on_domicile_moved → awr_domicile_moved_on_action)
 awr_aurora_step_effect = {
-	# Jäger Vardan: unterwegs in den Bergen und Wäldern Anatoliens (10 % je Provinz)
-	if = {
-		limit = { awr_follower_huntsman_here_trigger = yes }
-		random = {
-			chance = 10
-			trigger_event = awr_follower.8
-		}
-	}
 	# Erste Nomaden-Grafschaft: Steppen-Romanze (auch als Kind)
 	if = {
 		limit = {
@@ -66,7 +58,11 @@ awr_aurora_step_effect = {
 			set_variable = { name = awr_journey_provinces value = 0 }
 		}
 		change_variable = { name = awr_journey_provinces add = 1 }
+		awr_follower_window_effect = { NEW = yes } # Gefolgsleute unterwegs und an festen Halten (Issue #53)
 		awr_aurora_province_effect = yes
+	}
+	else = {
+		awr_follower_window_effect = { NEW = no } # nur feste Halte (Issue #53)
 	}
 	# Gejagt: Festnahme-Wurf, Ende von "Abseits der großen Straßen" (Flucht zählt der Puls in Tagen)
 	awr_hunted_apprehend_roll_effect = yes

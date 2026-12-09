@@ -1,5 +1,6 @@
 ﻿# Alle Wege führen nach Rom – Auroras Gefolgsleute (Kapitel I)
-# Auslöser: Siedlungsbesuch (zz_awr_laamp_decisions.txt) oder erster Besuch eines Wahrzeichens (zz_awr_visiting_poi_effect.txt)
+# Auslöser: Siedlungsbesuch (zz_awr_laamp_decisions.txt), erster Besuch eines Wahrzeichens (zz_awr_visiting_poi_effect.txt)
+# oder die Reise selbst (awr_follower_window_effect, je Provinz: Straßen- und Orts-Gefolgsleute, Issue #53)
 # Bedingungen: common/scripted_triggers/awr_follower_triggers.txt; Gaben bis 16: awr_aurora_travel_effects.txt
 # Der Steppenreiter (Head Groom) kommt über awr_steppe.1.
 namespace = awr_follower
@@ -73,7 +74,6 @@ awr_follower.1 = {
 			limit = { is_adult = no }
 			trigger_event = { id = awr_camp.20 days = { 5 10 } }
 		}
-		else = { add_character_flag = awr_leon_teaches }
 		if = {
 			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_second_officer } }
 			awr_follower_appoint_effect = { POSITION = second_camp_officer }
@@ -156,8 +156,20 @@ awr_follower.2 = {
 awr_follower.3 = {
 	type = character_event
 	title = awr_follower.3.t
-	desc = awr_follower.3.desc
+	desc = {
+		first_valid = {
+			triggered_desc = { # unterwegs in Indien oder in Kollam (Issue #53)
+				trigger = { location ?= { geographical_region = world_india } }
+				desc = awr_follower.3.desc_india
+			}
+			desc = awr_follower.3.desc
+		}
+	}
 	theme = stewardship
+	override_background = {
+		trigger = { location ?= { geographical_region = world_india } }
+		reference = market_india
+	}
 	override_background = { reference = market_east }
 	left_portrait = {
 		character = root
@@ -436,9 +448,21 @@ awr_follower.6 = {
 awr_follower.7 = {
 	type = character_event
 	title = awr_follower.7.t
-	desc = awr_follower.7.desc
+	desc = {
+		first_valid = {
+			triggered_desc = { # sicherer Halt (Issue #53)
+				trigger = { location.county ?= title:c_alexandria }
+				desc = awr_follower.7.desc_alexandria
+			}
+			desc = awr_follower.7.desc # unterwegs zwischen Jerusalem und Ägypten
+		}
+	}
 	theme = diplomacy
-	override_background = { reference = throne_room_west }
+	override_background = {
+		trigger = { location.county ?= title:c_alexandria }
+		reference = docks
+	}
+	override_background = { reference = bp1_crossroads_inn }
 	left_portrait = {
 		character = root
 		animation = admiration

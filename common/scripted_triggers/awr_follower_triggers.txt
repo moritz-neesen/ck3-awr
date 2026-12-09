@@ -1,14 +1,17 @@
 ﻿# Alle Wege führen nach Rom – Auroras Gefolgsleute (Kapitel I). Plan: Doc "Aurora – Revised Chapter I", Abschnitt 3
-# Neun Gefolgsleute, jeder wartet in seiner Region. Kein fester Ablauf, keine Pause.
+# Neun Gefolgsleute. Geschichte: Leon, Shabbetai, Dobroslav (geführte Reise), Steppenreiter. Issue #53 (B5), Plan 3.4:
+# Straßen-Gefolgsleute (Vardan, Peire, Farrukhzad) kommen unterwegs in ihrer Region (15 % je neue Provinz) und sicher an ihrem Halt;
+# Orts-Gefolgsleute (Nikolaos, Rodelinda) an einem festen Halt. Prüfung: awr_follower_window_effect (je Provinz auf der Reise),
+# Siedlungsbesuch und Wahrzeichen (awr_follower_effects.txt).
 # Marker auf Aurora: awr_follower_<key>_joined. Marker am Gefolgsmann: awr_follower_<key> (Reiter: awr_steppe_rider)
 #   soldier  Leon, Second                 – Italien (Region), Burg (Siedlungsbesuch)
 #   caravan  Shabbetai, Caravan Master    – Italien (Region), jede Siedlung
 #   smuggler Dobroslav, Head Porter       – Königreich Kroatien, Küstenstadt (50 %)
-#   huntsman Vardan, Huntsman             – Anatolien, Berge/Hügel/Wald, unterwegs (Reise-Puls, 15 %)
-#   scholar  Rodelinda, Personal Physician – Konstantinopel (POI oder Siedlung)
-#   chaplain Nikolaos, Camp Priest        – Königreich Jerusalem, heilige Stätte oder Tempel
-#   merchant Farrukhzad, Quartermaster    – Persien oder Chorasan, Seidenstraße oder Stadt
-#   bard     Peire, Master Bard           – Frankreich, Aquitanien oder Burgund, Hauptstadt-Burg
+#   huntsman Vardan, Huntsman             – Straße: Anatolien und Syrien (15 % je neue Provinz), sicher in Antiochia
+#   scholar  Rodelinda, Personal Physician – Ort: Bagdad (Haus der Weisheit)
+#   chaplain Nikolaos, Camp Priest        – Ort: Jerusalem
+#   merchant Farrukhzad, Quartermaster    – Straße: Persien und Indien (15 % je neue Provinz), sicher in Kollam
+#   bard     Peire, Master Bard           – Straße: von Jerusalem nach Ägypten (15 % je neue Provinz), sicher in Alexandria
 #   rider    Steppenreiter, Head Groom    – erste Nomaden-Grafschaft (awr_steppe.1)
 
 # Scope: Aurora (Ort = location)
@@ -34,74 +37,74 @@ awr_follower_smuggler_here_trigger = {
 		county = { target_is_de_jure_liege_or_above = title:k_croatia }
 	}
 }
+# Scope: Aurora. Halt eines Straßen-Gefolgsmanns (sicher) oder eines Orts-Gefolgsmanns (Issue #53)
 awr_follower_huntsman_here_trigger = {
 	NOT = { has_character_flag = awr_follower_huntsman_joined }
+	NOT = { has_character_flag = awr_follower_huntsman_offered } # Event läuft schon
+	location.county ?= title:c_antiocheia
+}
+awr_follower_scholar_here_trigger = {
+	NOT = { has_character_flag = awr_follower_scholar_joined }
+	NOT = { has_character_flag = awr_follower_scholar_offered } # Event läuft schon
+	location.county ?= title:c_baghdad # Haus der Weisheit
+}
+awr_follower_chaplain_here_trigger = {
+	NOT = { has_character_flag = awr_follower_chaplain_joined }
+	NOT = { has_character_flag = awr_follower_chaplain_offered } # Event läuft schon
+	location.county ?= title:c_jerusalem
+}
+awr_follower_merchant_here_trigger = {
+	NOT = { has_character_flag = awr_follower_merchant_joined }
+	NOT = { has_character_flag = awr_follower_merchant_offered } # Event läuft schon
+	location.county ?= title:c_venadu # Kollam
+}
+awr_follower_bard_here_trigger = {
+	NOT = { has_character_flag = awr_follower_bard_joined }
+	NOT = { has_character_flag = awr_follower_bard_offered } # Event läuft schon
+	location.county ?= title:c_alexandria
+}
+
+# Scope: Aurora. Unterwegs in der Region eines Straßen-Gefolgsmanns (15 % je neue Provinz, awr_follower_window_effect)
+awr_follower_huntsman_road_trigger = {
+	NOT = { has_character_flag = awr_follower_huntsman_joined }
+	NOT = { has_character_flag = awr_follower_huntsman_offered } # Event läuft schon
 	is_travelling = yes
 	location = {
 		OR = {
-			terrain = mountains
-			terrain = hills
-			terrain = forest
-		}
-		county = {
-			OR = {
-				target_is_de_jure_liege_or_above = title:d_ephese
-				target_is_de_jure_liege_or_above = title:d_opsikion
-				target_is_de_jure_liege_or_above = title:d_cilicia
-				target_is_de_jure_liege_or_above = title:d_cibyrrhaeot
-				target_is_de_jure_liege_or_above = title:d_anatolia
-				target_is_de_jure_liege_or_above = title:d_thracesia
-				target_is_de_jure_liege_or_above = title:d_optimatoi
-				target_is_de_jure_liege_or_above = title:d_bucellaria
-				target_is_de_jure_liege_or_above = title:d_paphlagonia
-				target_is_de_jure_liege_or_above = title:d_armeniac
-				target_is_de_jure_liege_or_above = title:d_sebasteia
-				target_is_de_jure_liege_or_above = title:d_charsianon
-				target_is_de_jure_liege_or_above = title:d_cappadocia
-				target_is_de_jure_liege_or_above = title:d_chaldia
+			geographical_region = ghw_region_anatolia
+			county = { # Syrien
+				OR = {
+					target_is_de_jure_liege_or_above = title:d_antioch
+					target_is_de_jure_liege_or_above = title:d_aleppo
+					target_is_de_jure_liege_or_above = title:d_edessa
+					target_is_de_jure_liege_or_above = title:d_homs
+					target_is_de_jure_liege_or_above = title:d_damascus
+					target_is_de_jure_liege_or_above = title:d_lebanon
+					target_is_de_jure_liege_or_above = title:d_palmyra
+				}
 			}
 		}
 	}
 }
-awr_follower_scholar_here_trigger = {
-	NOT = { has_character_flag = awr_follower_scholar_joined }
-	location.county = title:c_byzantion
-}
-awr_follower_chaplain_here_trigger = {
-	NOT = { has_character_flag = awr_follower_chaplain_joined }
-	location = {
-		county = { target_is_de_jure_liege_or_above = title:k_jerusalem }
-		OR = {
-			awr_christian_holy_site_province_trigger = yes
-			has_holding_type = church_holding
-		}
-	}
-}
-awr_follower_merchant_here_trigger = {
-	NOT = { has_character_flag = awr_follower_merchant_joined }
-	location = {
-		OR = {
-			county = { target_is_de_jure_liege_or_above = title:k_persia }
-			county = { target_is_de_jure_liege_or_above = title:k_khorasan }
-		}
-		OR = {
-			has_travel_point_of_interest = poi_silk_road_node
-			has_holding_type = city_holding
-		}
-	}
-}
-awr_follower_bard_here_trigger = {
+awr_follower_bard_road_trigger = {
 	NOT = { has_character_flag = awr_follower_bard_joined }
+	NOT = { has_character_flag = awr_follower_bard_offered } # Event läuft schon
+	is_travelling = yes
 	location = {
-		has_holding_type = castle_holding
 		OR = {
-			county = { target_is_de_jure_liege_or_above = title:k_france }
-			county = { target_is_de_jure_liege_or_above = title:k_aquitaine }
-			county = { target_is_de_jure_liege_or_above = title:k_burgundy }
+			geographical_region = ghw_region_jerusalem # Palästina, Jordanland
+			geographical_region = ghw_region_egypt # mit dem Sinai
 		}
+	}
+}
+awr_follower_merchant_road_trigger = {
+	NOT = { has_character_flag = awr_follower_merchant_joined }
+	NOT = { has_character_flag = awr_follower_merchant_offered } # Event läuft schon
+	is_travelling = yes
+	location = {
 		OR = {
-			has_travel_point_of_interest = poi_capitals
-			has_travel_point_of_interest = poi_legend_capitals
+			geographical_region = world_middle_east_persia # Persien, Chorasan, Transoxanien
+			geographical_region = world_india
 		}
 	}
 }
