@@ -6,7 +6,8 @@
 #   ./tools/workshop_upload.sh --dry-run  # only build the release copy and show the settings
 #
 # First time: the script installs SteamCMD in ~/.local/share/steamcmd and asks you to log in once
-# (password and Steam Guard code: you type them, the script never stores them; SteamCMD keeps the login).
+# (password and Steam Guard code: you type them, the script never stores them; SteamCMD keeps a login token
+# in ~/.local/share/steamcmd/home, separate from the Steam client).
 # Settings (environment or tools/workshop.local, not in git):
 #   STEAM_USER   your Steam account name (required)
 #   VISIBILITY   only for the first upload: 0 public, 1 friends only, 2 private, 3 unlisted (default 1, friends only)
@@ -86,7 +87,9 @@ if [ ! -x "$STEAMCMD_DIR/steamcmd.sh" ]; then
 fi
 LOG="$(mktemp)"
 # First run: SteamCMD asks for password and Steam Guard code itself. Later runs use the cached login.
-"$STEAMCMD_DIR/steamcmd.sh" +login "$STEAM_USER" +workshop_build_item "$VDF" +quit | tee "$LOG"
+# Own HOME for SteamCMD: otherwise it shares ~/.steam with the Steam client, and the client overwrites its login token.
+mkdir -p "$STEAMCMD_DIR/home"
+HOME="$STEAMCMD_DIR/home" "$STEAMCMD_DIR/steamcmd.sh" +login "$STEAM_USER" +workshop_build_item "$VDF" +quit | tee "$LOG"
 
 if ! grep -qi "success" "$LOG"; then
 	echo "Upload failed (see the SteamCMD output above)."
