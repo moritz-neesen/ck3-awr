@@ -1,0 +1,5 @@
+﻿# Alle Wege führen nach Rom – Der Mörder-Khan (Issue #61). Nutzung: [awr_murder_khan|E]
+# Für Nachrichten (Issue #58), Kapitel III und IV (Issues #62–#65)
+awr_murder_khan = {
+	parent = nomadic
+}

@@ -1,0 +1,16 @@
+﻿# Alle Wege führen nach Rom – Der Mörder-Khan (Issue #61, Plan 2.5)
+# .1 versteckt: Wächter einen Tag nach einem Regierungswechsel (awr_khan_government_change_on_action)
+# Effekte: common/scripted_effects/awr_khan_effects.txt
+namespace = awr_khan
+
+# .1 – Der Khan bleibt Nomade
+awr_khan.1 = {
+	type = character_event
+	hidden = yes
+
+	trigger = { has_character_flag = awr_murder_khan }
+
+	immediate = {
+		awr_khan_government_guard_effect = yes
+	}
+}

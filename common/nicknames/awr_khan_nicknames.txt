@@ -1,0 +1,2 @@
+﻿# Alle Wege führen nach Rom – Der Mörder-Khan (Issue #61): Beiname, vergeben in awr_khan_spawn_effect
+nick_awr_murder_khan = {}

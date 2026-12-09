@@ -40,6 +40,8 @@ Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: n
 | `awr_aurora_contracts` | Spawn contracts near Constantinople now | any time |
 | `awr_aurora_kidnap` | The holder of her county starts an abduction scheme against her | any time |
 | `awr_aurora_convent` | Handover to the Pope: convent in Rome | any time |
+| `awr_murder_khan` | The Murder-Khan appears now (normally when Aurora reaches India) and declares war on the Liao with 5,000 men (#61) | any time |
+| `awr_murder_khan_liao_falls` | The Liao fall at once: their empire is destroyed and the Khan gets Mongolia (#61) | after `awr_murder_khan` |
 | `awr_aurora_follower_<key>` | The follower offers to join (his event): soldier, caravan, merchant, scholar, chaplain, smuggler, bard, huntsman | any time |
 
 The flight itself: start as Sergios, `awr_naples_skip`, then play the takeover.

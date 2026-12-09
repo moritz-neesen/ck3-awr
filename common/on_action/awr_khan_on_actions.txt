@@ -1,0 +1,74 @@
+﻿# Alle Wege führen nach Rom – Der Mörder-Khan (Issue #61, Plan 2.5). Effekte: awr_khan_effects.txt
+# Vanilla-On-Actions werden nur über "on_actions = { ... }" ergänzt (Listen werden zusammengeführt).
+
+# Aurora erreicht Indien: der Khan erscheint (einmal pro Spiel). Jede Provinz ihres Lagers (auch als Kind).
+# root = Domizil, scope:owner = Besitzer
+on_domicile_moved = {
+	on_actions = { awr_khan_india_on_action }
+}
+
+awr_khan_india_on_action = {
+	trigger = {
+		NOT = { has_global_variable = awr_murder_khan }
+		exists = scope:owner
+		scope:owner = {
+			character:awr_aurora ?= this
+			location ?= { geographical_region = world_india }
+		}
+	}
+	effect = {
+		scope:owner = { awr_log_effect = { MSG = "Aurora erreicht Indien: der Mörder-Khan erscheint" } }
+		awr_khan_spawn_effect = yes
+	}
+}
+
+# Wächter: Titelgewinn (root = neuer Inhaber) und Jahrespuls (root = Figur) setzen nomad_government zurück
+on_title_gain = {
+	on_actions = { awr_khan_title_gain_on_action }
+}
+
+awr_khan_title_gain_on_action = {
+	trigger = { has_character_flag = awr_murder_khan }
+	effect = { awr_khan_government_guard_effect = yes }
+}
+
+# Regierungswechsel (root = Figur): einen Tag später zurück, nicht mitten im Effekt der Vanilla-Entscheidung
+on_government_change = {
+	on_actions = { awr_khan_government_change_on_action }
+}
+
+awr_khan_government_change_on_action = {
+	trigger = {
+		has_character_flag = awr_murder_khan
+		NOT = { has_government = nomad_government }
+	}
+	effect = { trigger_event = { id = awr_khan.1 days = 1 } }
+}
+
+yearly_playable_pulse = {
+	on_actions = { awr_khan_yearly_on_action }
+}
+
+awr_khan_yearly_on_action = {
+	trigger = { has_character_flag = awr_murder_khan }
+	effect = {
+		awr_khan_government_guard_effect = yes
+		# Krieg verloren oder weißer Frieden: neuer Versuch (höchstens drei Kriege); Liao weg: Kaiserreich
+		awr_khan_attack_liao_effect = yes
+	}
+}
+
+# ===== Nachrichten für Aurora (Issue #58, C3 hängt hier Events an) =====
+# Scope: Aurora; scope:awr_murder_khan ist gesetzt (auch global_var:awr_murder_khan).
+# Der Khan erscheint
+awr_khan_rises_news = {
+	effect = { awr_log_effect = { MSG = "On-Action awr_khan_rises_news" } }
+}
+# Der Krieg gegen die Liao beginnt (nur beim ersten Krieg)
+awr_khan_war_news = {
+	effect = { awr_log_effect = { MSG = "On-Action awr_khan_war_news" } }
+}
+# Die Liao sind gefallen, der Khan ist Kaiser
+awr_khan_liao_fallen_news = {
+	effect = { awr_log_effect = { MSG = "On-Action awr_khan_liao_fallen_news" } }
+}

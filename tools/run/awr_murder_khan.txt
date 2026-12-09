@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: der Mörder-Khan erscheint jetzt und greift die Liao an (Issue #61)
+awr_test_murder_khan_effect = yes

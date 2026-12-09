@@ -1,0 +1,15 @@
+﻿l_german:
+ # Der Mörder-Khan (Issue #61; common/scripted_effects/awr_khan_effects.txt)
+ nick_awr_murder_khan:0 "der Mörder-Khan"
+ nick_awr_murder_khan_desc:0 "Diesen Namen trägt dieser Charakter seit den verbrannten Lagern der Steppe."
+ game_concept_awr_murder_khan:0 "Mörder-Khan"
+ game_concept_awr_murder_khan_desc:0 "Der $game_concept_awr_murder_khan$ ist ein Kriegsherr der [Concept('nomad','Nomaden')|E] aus dem Osten der [the_great_steppe|E], der mit einer Horde von Reitern gegen die Liao zog.\n\nDie Lager, die er nicht braucht, brennt er nieder, und wer sich ihm nicht beugt, den tötet er."
+ awr_khan_event_troops:0 "Horde des Mörder-Khans"
+ awr_khan_empire_name:0 "Östliches Khanat"
+ awr_khan_empire_adj:0 "khanisch"
+ # Kriegsgrund (common/casus_belli_types/awr_khan_wars.txt)
+ awr_murder_khan_war_name:0 "Krieg des Mörder-Khans"
+ awr_murder_khan_war:0 "$awr_murder_khan_war_name$"
+ awr_murder_khan_war_victory_desc:0 "[attacker.GetShortUIName|U] nimmt die Steppe der Liao und wird Kaiser. Das [empire|E] der Liao wird zerstört."
+ awr_murder_khan_war_white_peace_desc:0 "Niemand gewinnt. [attacker.GetShortUIName|U] wird wieder angreifen."
+ awr_murder_khan_war_defeat_desc:0 "[attacker.GetShortUIName|U] wird in die Steppe zurückgeschlagen und verliert [prestige|E]."
