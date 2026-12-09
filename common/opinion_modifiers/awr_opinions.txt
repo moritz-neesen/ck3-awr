@@ -18,3 +18,12 @@ awr_follower_loyalty_opinion = {
 awr_follower_joined_opinion = {
 	opinion = 35
 }
+
+# Der Schwur (Issue #63, awr_oath.2): Gefolgsleute, die Aurora am Fluss geschworen haben (dauerhaft)
+awr_oath_sworn_opinion = {
+	opinion = 25
+}
+# … und die bleiben durften, aber geblieben sind
+awr_oath_freely_opinion = {
+	opinion = 40
+}

@@ -117,6 +117,8 @@ Flag `awr_road_guided` on Aurora while the chain runs. If the player cancels a t
 Names since #48 (EN / DE): 1 The Hunt / Die Jagd (goal: flag `awr_aurora_jerusalem`, set in `awr_road.15` in Jerusalem; story line names Jerusalem after the Hagia Sophia) · 2 The Light / Das Licht (50 POI points + 9 followers, until #54) ·
 3 The Oath / Der Schwur · 4 The Horde / Die Horde · 5 The Empire / Das Imperium · 6 Finale: The Dawn – Pax Mundi / Die Morgenröte – Pax Mundi. Goals of III–V are still the old ones.
 Old names: On the Run, Following the Light, An Army to My Name, The Throne of Grass, Now they bow to me, Finale: Pax Mundi.
+1 On the Run (goal: flag `awr_aurora_escaped`, set in `awr_road.7`) · 2 Following the Light (50 POI points + 9 followers) ·
+3 The Oath (goal: flag `awr_oath_sworn`, set in `awr_oath_complete_effect` after "Muddy Water", `awr_oath.2`; entry point `awr_oath_start_effect`, #63) · 4 The Throne of Grass · 5 Now they bow to me · 6 Finale Pax Mundi.
 Hunted runs from The Flight until Jerusalem (chapters I and II). Visions (except Constantinople) and signs on the road only in Chapter II.
 
 ## Rest

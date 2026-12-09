@@ -1,0 +1,7 @@
+﻿# Alle Wege führen nach Rom – Der Schwur (Issue #63). Effekte: awr_oath_effects.txt
+# Eigene On-Action, kein Vanilla-Haken: hier hängen die nächsten Pakete an (#64 D4 Stammes-Aufträge, #65 D5).
+
+# Aurora hat den Schwur geleistet (awr_oath_complete_effect), kurz bevor Kapitel III endet. Scope: Aurora
+awr_oath_sworn = {
+	effect = { awr_log_effect = { MSG = "On-Action awr_oath_sworn" } }
+}

@@ -1,0 +1,19 @@
+﻿l_german:
+ # Der Schwur, Ende von Kapitel III (Issue #63; events/awr_oath_events.txt)
+ awr_oath.1.t:0 "Anda"
+ awr_oath.1.desc:0 "Wir haben sie auf dem Hügel über dem Fluss begraben, unter Steinen, wie es sein Volk tut. [awr_rider.GetFirstName] hat seitdem kein Wort gesagt.\n\nIn der Dämmerung kommt er mit einem Messer und einer Schale Kumys an mein Feuer. Er schneidet sich in die Hand, lässt das Blut in die Schale tropfen und reicht mir das Messer, den Griff voran.\n\n»Mein Vater hatte einen [Glossary('Anda', 'ANDA_GLOSS')]. Auch er liegt unter diesen Steinen. Ich habe keinen Bruder mehr«, sagt er. »Willst du einer sein?«"
+ awr_oath.1.a:0 "Wir trinken, und dann jagen wir ihn!"
+ awr_oath.1.b:0 "Wir trinken. Dann warten wir auf unsere Stunde."
+
+ awr_oath.2.t:0 "Schlammiges Wasser"
+ awr_oath.2.desc:0 "Der Fluss führt wenig Wasser, braun von den Herden. Am Ufer steht, was von meinem Lager übrig ist: [awr_oath_first.GetFirstName], die anderen, ein paar Reiter, die dem Feuer entkommen sind.\n\nIch fülle einen Becher mit dem schlammigen Wasser und hebe ihn hoch. »Ich habe kein Gold für euch und kein Land. Nur dieses Wasser und mein Wort: Was kommt, bitter oder süß, das teilen wir.«\n\nAls Erstes greift [awr_oath_first.GetFirstNameNoTooltip] nach dem Becher."
+ awr_oath.2.a:0 "Wer heimwill, geht jetzt. Ohne Schande."
+ awr_oath.2.b:0 "Keiner kehrt um. Nicht jetzt!"
+
+ awr_blood_brother_anda:0 "[CHARACTER.GetShortUIName|U] und [TARGET_CHARACTER.GetShortUIName] mischten ihr Blut in einer Schale Kumys an den Gräbern der Sippe von [TARGET_CHARACTER.GetShortUIName]."
+ awr_blood_brother_anda_corresponding:0 "[TARGET_CHARACTER.GetShortUIName|U] und [CHARACTER.GetShortUIName] mischten ihr Blut in einer Schale Kumys an den Gräbern der Sippe von [CHARACTER.GetShortUIName]."
+
+ awr_oath_vengeance_modifier:0 "Der Rache verschworen"
+ awr_oath_vengeance_modifier_desc:0 "Dieser Charakter hat an einem Steinhügel in der Steppe geschworen, den Mörder-Khan zu Fall zu bringen."
+ awr_oath_sworn_opinion:0 "Schwur am Fluss"
+ awr_oath_freely_opinion:0 "Aus freiem Willen geblieben"

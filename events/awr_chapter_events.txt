@@ -21,23 +21,13 @@ awr_chapter.1 = {
 	}
 }
 
-# awr_chapter.2 – Aurora, Kapitel II abgeschlossen (An Army to My Name)
+# awr_chapter.2 – Aurora, Kapitel III abgeschlossen (The Oath), still: die Szene ist der Schwur (awr_oath.2, Issue #63)
 awr_chapter.2 = {
 	type = character_event
-	title = awr_chapter.2.t
-	desc = awr_chapter.2.desc
-	theme = martial
-	left_portrait = {
-		character = root
-		animation = war_over_win
-	}
+	hidden = yes
 
 	immediate = {
-		awr_log_effect = { MSG = "Event awr_chapter.2 (Aurora Kapitel II)" }
-	}
-
-	option = {
-		name = awr_chapter.2.a
+		awr_log_effect = { MSG = "Event awr_chapter.2 (Aurora Kapitel III, still)" }
 	}
 }
 

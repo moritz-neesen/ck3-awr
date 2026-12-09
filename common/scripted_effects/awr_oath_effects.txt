@@ -1,0 +1,118 @@
+﻿# Alle Wege führen nach Rom – Der Schwur (Issue #63, Plan 2.4 Schritt 3): Ende von Kapitel III
+# Ablauf (events/awr_oath_events.txt):
+#   Einstieg awr_oath_start_effect (ruft das Massaker, #62 D2, an seinem Ende auf; Test: awr_test_aurora_oath_effect)
+#   awr_oath.1 "Anda": Aurora und der Reiter werden Blutsbrüder und schwören Rache (nur wenn der Reiter lebt)
+#   awr_oath.2 "Muddy Water": die übrigen Gefolgsleute schwören ihr (Vorbild: Baljuna) → awr_oath_complete_effect
+#   awr_oath_complete_effect: Lagerzweck Söldner, Flag awr_oath_sworn, On-Action awr_oath_sworn, Kapitel III endet
+# Für #64 (D4, Stammes-Aufträge) und #65 (D5): awr_oath_sworn_trigger, On-Action awr_oath_sworn (common/on_action/awr_oath_on_actions.txt),
+#   Modifier awr_oath_vengeance_modifier (D5 nimmt ihn nach dem Zweikampf: awr_oath_vengeance_end_effect).
+
+# Scope: Aurora. Einstieg: der Schwur beginnt (einmal). Ohne Reiter gleich der Schwur der Gefolgsleute,
+# ohne Gefolgsleute gleich der Abschluss.
+awr_oath_start_effect = {
+	if = {
+		limit = {
+			character:awr_aurora ?= this
+			NOT = { has_character_flag = awr_oath_sworn }
+		}
+		if = {
+			limit = {
+				awr_steppe_rider_present_trigger = yes
+				NOT = { has_character_flag = awr_oath_anda }
+			}
+			trigger_event = awr_oath.1
+			awr_log_effect = { MSG = "Schwur beginnt: awr_oath.1 (Anda)" }
+		}
+		else = {
+			awr_oath_followers_step_effect = yes
+		}
+	}
+}
+
+# Scope: Aurora. Nach der Blutsbrüderschaft: Schwur der Gefolgsleute, sonst gleich der Abschluss.
+awr_oath_followers_step_effect = {
+	if = {
+		limit = { awr_oath_has_followers_trigger = yes }
+		trigger_event = { id = awr_oath.2 days = 1 }
+		awr_log_effect = { MSG = "Schwur: awr_oath.2 (Gefolgsleute) morgen" }
+	}
+	else = {
+		awr_oath_complete_effect = yes
+	}
+}
+
+# Scope: Aurora, scope:awr_rider gesetzt. Blutsbrüderschaft (Anda) und Racheschwur.
+awr_oath_anda_effect = {
+	add_character_flag = awr_oath_anda
+	if = {
+		limit = { NOT = { has_relation_blood_brother = scope:awr_rider } }
+		set_relation_blood_brother = {
+			target = scope:awr_rider
+			reason = awr_blood_brother_anda
+		}
+	}
+	awr_oath_vengeance_start_effect = yes
+	awr_log_effect = { MSG = "Schwur: Blutsbrüder mit dem Reiter" }
+}
+
+# Scope: Aurora. Racheschwur gegen den Mörder-Khan (bis zum Zweikampf, #65)
+awr_oath_vengeance_start_effect = {
+	if = {
+		limit = { NOT = { has_character_modifier = awr_oath_vengeance_modifier } }
+		add_character_modifier = awr_oath_vengeance_modifier
+	}
+}
+
+# Scope: Aurora. Rache erfüllt: nimmt den Racheschwur (für #65, nach dem Zweikampf)
+awr_oath_vengeance_end_effect = {
+	if = {
+		limit = { has_character_modifier = awr_oath_vengeance_modifier }
+		remove_character_modifier = awr_oath_vengeance_modifier
+	}
+}
+
+# Scope: Aurora. Jeder übrige Gefolgsmann schwört ihr: Flag awr_oath_follower und Meinung $OPINION$
+awr_oath_followers_swear_effect = {
+	every_courtier = {
+		limit = { awr_oath_follower_trigger = yes }
+		add_character_flag = awr_oath_follower
+		add_opinion = {
+			target = root
+			modifier = $OPINION$
+		}
+	}
+	awr_log_effect = { MSG = "Schwur: die Gefolgsleute schwören ($OPINION$)" }
+}
+
+# Scope: Aurora. Lagerzweck wird Söldner (ohne Kosten; Plan 3.6). Nur mit Lager (Abenteurer-Regierung).
+# add_realm_law_skip_effects überspringt on_pass des Gesetzes; die Namensvariable setzen wir wie Vanilla selbst.
+# Gebäude bleiben (laamp_clear_inappropriate_buildings_effect läuft absichtlich nicht).
+awr_oath_camp_purpose_effect = {
+	if = {
+		limit = {
+			realm_law_use_camp_purpose = yes
+			NOT = { has_realm_law = camp_purpose_mercenaries }
+		}
+		add_realm_law_skip_effects = camp_purpose_mercenaries
+		hidden_effect = {
+			remove_camp_purpose_flavourisation_variables_effect = yes
+			set_variable = flavourise_camp_purpose_mercenaries
+		}
+		awr_log_effect = { MSG = "Schwur: Lagerzweck Söldner" }
+	}
+}
+
+# Scope: Aurora. Abschluss des Schwurs: Lagerzweck, Flag, On-Action für die nächsten Pakete, Kapitel III endet.
+# Ist sie (noch) nicht in Kapitel III, bleibt das Flag gesetzt; Kapitel III schließt dann über die Entscheidung
+# oder den Auto-Abschluss ab (Ziel = awr_oath_sworn_trigger).
+awr_oath_complete_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = awr_oath_sworn } }
+		add_character_flag = awr_oath_sworn
+		awr_oath_camp_purpose_effect = yes
+		awr_oath_vengeance_start_effect = yes
+		trigger_event = { on_action = awr_oath_sworn }
+		awr_aurora_chapter_3_complete_effect = yes
+		awr_log_effect = { MSG = "Schwur geleistet, Kapitel III abgeschlossen" }
+	}
+}

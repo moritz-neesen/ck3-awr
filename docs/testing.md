@@ -51,6 +51,7 @@ Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: n
 | `awr_aurora_camp_size` | Recount the camp now, set the provisions modifier (#51); log `AWR: Test: Lagergröße` (`awr_dbg_camp_size`, `awr_dbg_provisions`) | any time |
 | `awr_aurora_stranger`, `awr_aurora_stranger_west` | The veiled stranger appears where Aurora is and says one line (`awr_stranger.1`; Hagia Sophia or chapter V line). Other lines: `awr_test_aurora_stranger_effect = { LINE = <key> }` in the console (keys in `awr_stranger_effects.txt`) | any time |
 | `awr_aurora_camp` | Clear the camp event cooldowns and pick one of Leon's lessons or Vardan's hunts now (needs Leon or Vardan in the camp; not at war, not hunted strongly) | any time |
+| `awr_aurora_oath` | The oath now, without the massacre (#63): chapter III (if earlier), a Steppe Rider (if none), then "Anda" (`awr_oath.1`, blood brothers) and "Muddy Water" (`awr_oath.2`, the followers swear; camp purpose Swords-for-Hire; chapter III ends). Entry point for #62: `awr_oath_start_effect` | any time |
 
 The flight itself: start as Sergios, `awr_naples_skip`, then play the takeover.
 

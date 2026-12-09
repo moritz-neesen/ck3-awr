@@ -158,7 +158,7 @@ awr_mathilde_chapter_4_decision = {
 	ai_will_do = { base = 0 }
 }
 
-# Aurora, Kapitel II
+# Aurora, Kapitel III – The Oath (schließt im Schwur ab, awr_oath.2)
 awr_aurora_chapter_3_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_negative.dds"
