@@ -7,8 +7,10 @@
 set -u
 MAX=${1:-300}
 # Game options; override with ARGS="..." tools/run_scripted_tests.sh
-# Result of run 1 (2026-12-09): -handsoff starts an observer game from the bookmark, but -scripted_tests runs no tests.
-ARGS=${ARGS:--debug_mode -nographics -handsoff -automated_test}
+# Results 2026-12-09: -handsoff starts an observer game from the bookmark; -scripted_tests runs nothing;
+# -automated_test runs a timed performance test (logs/timed_performance_test.log), no scripted tests.
+# Now: -run_console_action ("runs the console command once the game has been initialized, then exits").
+ARGS=${ARGS:--debug_mode -nographics -run_console_action=scripted_tests}
 DATA="$HOME/.local/share/Steam/steamapps/compatdata/1158310/pfx/drive_c/users/steamuser/Documents/Paradox Interactive/Crusader Kings III"
 LOG="$DATA/logs/debug.log"
 RES="$DATA/tests.txt"
@@ -40,6 +42,7 @@ while :; do
 done
 pkill -f 'ck3.exe' && echo "Stopped CK3."
 echo "(Proton output: /tmp/awr_ck3_run.log)"
+echo "== *_testoutput.xml (JUnit, written by the game)"; find "$DATA" -maxdepth 2 -name "*_testoutput.xml" -newermt "@$START" -exec ls -la {} \; -exec grep -oE "<testsuite [^>]*>|<testcase [^>]*name=\"awr[^\"]*\"[^>]*>|<failure[^>]*>" {} \; 2>/dev/null | head -40
 echo "== tests.txt"; [ -f "$RES" ] && grep -E '^\[' "$RES" | grep -iE 'awr|FAIL' || echo "(no tests.txt)"
 echo "== debug.log"; [ -f "$LOG" ] && grep -iE 'Ran [0-9]+ out of|ScriptedTests|failed at|awr_(aurora|sergios|player)' "$LOG" | tail -20
 echo "== error.log (scripted_tests)"; grep -iE 'scripted_tests|ScriptedTests|failed at' "$DATA/logs/error.log" 2>/dev/null | tail -10
