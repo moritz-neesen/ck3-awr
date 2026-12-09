@@ -72,6 +72,26 @@ AwrQuestDestName = {
 		trigger = { this = title:c_guangzhou_1 }
 		localization_key = awr_quest_dest_c_guangzhou_1
 	}
+	text = { # Issue #57: China-Reise (C2)
+		trigger = { this = title:c_jiazhou }
+		localization_key = awr_quest_dest_c_jiazhou
+	}
+	text = {
+		trigger = { this = title:c_shazhou }
+		localization_key = awr_quest_dest_c_shazhou
+	}
+	text = {
+		trigger = { this = title:c_jingzhao }
+		localization_key = awr_quest_dest_c_jingzhao
+	}
+	text = {
+		trigger = { this = title:c_henan }
+		localization_key = awr_quest_dest_c_henan
+	}
+	text = {
+		trigger = { this = title:c_bianzhou }
+		localization_key = awr_quest_dest_c_bianzhou
+	}
 	text = {
 		fallback = yes
 		localization_key = awr_quest_dest_fallback

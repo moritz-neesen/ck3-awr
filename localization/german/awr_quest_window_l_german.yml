@@ -22,3 +22,10 @@
  awr_aurora_light_15:0 "@warning_icon! #X Folgt dem Licht. Euer Ziel: $awr_quest_dest_c_venadu$.#!\n\n$awr_aurora_light_heard$\nDie Christen auf dem heiligen Berg sagen, der heilige Thomas sei in diese Länder gekommen. Seine Kirche steht an der Malabarküste."
  awr_aurora_light_16:0 "@warning_icon! #X Folgt dem Licht. Euer Ziel: $awr_quest_dest_c_devagiri$.#!\n\n$awr_aurora_light_heard$\nIm Dekkan haben Könige einen ganzen Tempel aus einem einzigen Berg gehauen."
  awr_aurora_light_17:0 "@warning_icon! #X Folgt dem Licht. Euer Ziel: $awr_quest_dest_c_somnath$.#!\n\n$awr_aurora_light_showed$\nEin Tempel, verbrannt und wieder errichtet."
+ # Issue #57: China
+ awr_aurora_light_21:0 "@warning_icon! #X Folgt dem Licht. Euer Ziel: $awr_quest_dest_c_guangzhou_1$.#!\n\n$awr_aurora_light_showed$\nEin Schiff mit Segeln wie Fledermausflügel, auf einem Meer, das Ihr nicht kennt."
+ awr_aurora_light_22:0 "@warning_icon! #X Folgt dem Licht. Euer Ziel: $awr_quest_dest_c_jiazhou$.#!\n\n$awr_aurora_light_showed$\nEin Mann aus Stein, so hoch wie ein Berg, die Füße in drei Flüssen."
+ awr_aurora_light_23:0 "@warning_icon! #X Folgt dem Licht. Euer Ziel: $awr_quest_dest_c_shazhou$.#!\n\n$awr_aurora_light_showed$\nTausend bemalte Gesichter im Dunkeln, die Euch alle ansehen."
+ awr_aurora_light_24:0 "@warning_icon! #X Folgt dem Licht. Euer Ziel: $awr_quest_dest_c_jingzhao$.#!\n\n$awr_aurora_light_showed$\nEin Stein, der vom Licht spricht, in Zeichen, die Ihr nicht lesen könnt."
+ awr_aurora_light_25:0 "@warning_icon! #X Folgt dem Licht. Euer Ziel: $awr_quest_dest_c_henan$.#!\n\n$awr_aurora_light_showed$\nEin weißes Pferd mit Büchern auf dem Rücken."
+ awr_aurora_light_26:0 "@warning_icon! #X Folgt dem Licht. Euer Ziel: $awr_quest_dest_c_bianzhou$.#!\n\n$awr_aurora_light_showed$\nEine Stadt mit mehr Lampen, als es Sterne gibt."

@@ -852,3 +852,263 @@ awr_quest.20 = {
 		awr_quest_set_target_effect = { STEP = 21 COUNTY = c_guangzhou_1 }
 	}
 }
+
+#############################################
+# China-Reise (Issue #57, Plan 2.3 und Anhang A, C2). Jede Station deutet ein Bild der zweiten trüben Vision (.18)
+# und zeigt auf die nächste: Guangzhou (.21, STEP 21, c_guangzhou_1) → Leshan (.22, c_jiazhou) → Dunhuang (.23, c_shazhou;
+# die Gestalt, Satz dunhuang) → Chang'an (.24, c_jingzhao) → Luoyang (.25, c_henan) → Kaifeng (.26, c_bianzhou).
+# Sprecher (Anhang A): Farrukhzad, Rodelinda, Farrukhzad oder Vardan, Nikolaos, Rodelinda oder Nikolaos, Peire;
+# sonst Leon, sonst Irene (ein fortgeschickter Nikolaos spricht nicht mehr, #56).
+# Kaifeng: awr_quest_kaifeng_effect (awr_quest_effects.txt) ist die Übergabe an C4 (#59, Steppenreiter, Ende Kapitel II).
+#############################################
+
+# .21 – Guangzhou: Segel wie Fledermausflügel (Kaufmann). Hinweis auf den Buddha so groß wie ein Berg → Leshan
+awr_quest.21 = {
+	type = character_event
+	title = awr_quest.21.t
+	desc = awr_quest.21.desc
+	theme = travel
+	override_background = { reference = tgp_docks_asia }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = personality_bold
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_jiazhou }
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+		add_prestige = medium_prestige_gain
+		add_stress = medium_stress_loss
+		awr_log_effect = { MSG = "China: Guangzhou (awr_quest.21)" }
+	}
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 22 COUNTY = c_jiazhou }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 22 COUNTY = c_jiazhou }
+	}
+}
+
+# .22 – Leshan: der Große Buddha, wo drei Flüsse sich treffen (Gelehrte). Omen: das Licht öffnet seine Augen, Blick nach Nordwesten → Dunhuang
+awr_quest.22 = {
+	type = character_event
+	title = awr_quest.22.t
+	desc = awr_quest.22.desc
+	theme = faith
+	override_background = { reference = tgp_overflowing_river }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_shazhou }
+		awr_quest_speaker_effect = { FLAG = awr_follower_scholar }
+		add_piety = medium_piety_gain
+		add_stress = medium_stress_loss
+		awr_log_effect = { MSG = "China: Leshan (awr_quest.22)" }
+	}
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 23 COUNTY = c_shazhou }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 23 COUNTY = c_shazhou }
+	}
+}
+
+# .23 – Dunhuang: die Höhlen der tausend Buddhas, die vermauerte Bücherhöhle, tangutische Reiter. Omen: die gemalte Frau aus Licht
+# vor ihren Reitern, daneben die Gestalt (Satz dunhuang, im eigenen Event, API Weg 2). Kaufmann oder Jäger → Chang'an
+awr_quest.23 = {
+	type = character_event
+	title = awr_quest.23.t
+	desc = awr_quest.23.desc
+	theme = faith
+	override_background = { reference = tgp_temple_asia }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:awr_stranger
+		animation = scheme
+		outfit_tags = { western_stealth_hood }
+		hide_info = yes
+	}
+	lower_right_portrait = {
+		character = scope:awr_speaker
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_jingzhao }
+		awr_quest_speaker_either_effect = { FLAG = awr_follower_merchant OTHER = awr_follower_huntsman }
+		awr_stranger_ensure_effect = yes # scope:awr_stranger
+		if = {
+			limit = { NOT = { has_character_flag = awr_stranger_seen_dunhuang } }
+			add_character_flag = awr_stranger_seen_dunhuang
+			change_variable = { name = awr_stranger_count add = 1 }
+		}
+		add_piety = medium_piety_gain
+		add_prestige = minor_prestige_gain
+		awr_log_effect = { MSG = "China: Dunhuang, die gemalte Frau und die Gestalt (awr_quest.23)" }
+	}
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 24 COUNTY = c_jingzhao }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 24 COUNTY = c_jingzhao }
+	}
+}
+
+# .24 – Chang'an: der Stein der Leuchtenden Religion (781), persische Christen in China (Priester) → Luoyang
+awr_quest.24 = {
+	type = character_event
+	title = awr_quest.24.t
+	desc = awr_quest.24.desc
+	theme = faith
+	override_background = { reference = tgp_courtyard_asia }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = prayer
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_henan }
+		awr_quest_speaker_effect = { FLAG = awr_follower_chaplain }
+		add_piety = major_piety_gain
+		awr_log_effect = { MSG = "China: Chang'an (awr_quest.24)" }
+	}
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 25 COUNTY = c_henan }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 25 COUNTY = c_henan }
+	}
+}
+
+# .25 – Luoyang: der Tempel des Weißen Pferdes und die Buddhas von Longmen, die Brücke nach Bodh Gaya (Gelehrte oder Priester) → Kaifeng
+awr_quest.25 = {
+	type = character_event
+	title = awr_quest.25.t
+	desc = awr_quest.25.desc
+	theme = learning
+	override_background = { reference = tgp_holysite_asia }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = happiness
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_bianzhou }
+		awr_quest_speaker_either_effect = { FLAG = awr_follower_scholar OTHER = awr_follower_chaplain }
+		add_learning_lifestyle_xp = medium_lifestyle_xp
+		add_stress = minor_stress_loss
+		awr_log_effect = { MSG = "China: Luoyang (awr_quest.25)" }
+	}
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 26 COUNTY = c_bianzhou }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 26 COUNTY = c_bianzhou }
+	}
+}
+
+# .26 – Kaifeng: die Stadt mit mehr Lampen als Sternen, "ein Reich am Mittag" (Barde). Letzte Station der China-Reise.
+# Übergabe an C4 (#59): awr_quest_kaifeng_effect (dort das Treffen mit dem Steppenreiter und awr_quest_end_effect)
+awr_quest.26 = {
+	type = character_event
+	title = awr_quest.26.t
+	desc = awr_quest.26.desc
+	theme = travel
+	override_background = { reference = tgp_chinese_city }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = happiness
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_bard }
+		add_prestige = major_prestige_gain
+		awr_log_effect = { MSG = "China: Kaifeng (awr_quest.26)" }
+	}
+	option = {
+		name = awr_quest.26.a
+		custom_tooltip = awr_quest.26.a.tt
+		add_character_flag = awr_quest_china_done
+		awr_quest_kaifeng_effect = yes # C4 (#59): Steppenreiter; bis dahin Ende der Jagd
+	}
+}

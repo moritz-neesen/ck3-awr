@@ -475,7 +475,7 @@ awr_test_aurora_work_effect = {
 }
 
 # Scope: Aurora. Sprung zu einer Station der Jagd nach dem Licht. $STEP$ = Event-Nummer, $COUNTY$ = Grafschaft
-#   STEP 1 = Jerusalem (Start, awr_quest.1, STATION = no); 3–17 = Stationen (STATION = yes). Das Lager springt dorthin, die Station feuert.
+#   STEP 1 = Jerusalem (Start, awr_quest.1, STATION = no); 3–17 und 21–26 (China, #57) = Stationen (STATION = yes). Das Lager springt dorthin, die Station feuert.
 awr_test_aurora_quest_effect = {
 	if = {
 		limit = { character:awr_aurora ?= this }

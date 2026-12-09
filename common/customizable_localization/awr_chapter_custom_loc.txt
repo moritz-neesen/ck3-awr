@@ -306,6 +306,30 @@ AwrAuroraLightLine = {
 		trigger = { has_variable = awr_quest_step var:awr_quest_step = 17 }
 		localization_key = awr_aurora_light_17
 	}
+	text = { # China (Issue #57)
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 21 }
+		localization_key = awr_aurora_light_21
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 22 }
+		localization_key = awr_aurora_light_22
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 23 }
+		localization_key = awr_aurora_light_23
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 24 }
+		localization_key = awr_aurora_light_24
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 25 }
+		localization_key = awr_aurora_light_25
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 26 }
+		localization_key = awr_aurora_light_26
+	}
 	text = { # Ziel ohne eigenen Text (neue Station)
 		trigger = { has_variable = awr_quest_target }
 		localization_key = awr_aurora_light_follow

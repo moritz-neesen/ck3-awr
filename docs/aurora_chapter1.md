@@ -177,7 +177,16 @@ The decisions "Practice with Leon" and "Hunt with Vardan" are gone. The events c
   `awr_nikolaos_sold_sergios`; a replacement Nikolaos has no secret): the veiled stranger (line `somnath`), next day `.19` The Price:
   forgive (`awr_nikolaos_forgiven`), use him (Aurora learns his secret and gets a strong hook; `awr_nikolaos_turned`) or send him away
   (leaves the camp, loses `awr_follower_chaplain`; `awr_nikolaos_sent_away`); flag `awr_nikolaos_confessed` on Aurora.
-  Then `.20` The Road by Sea: departure to Guangzhou (`c_guangzhou_1`, `awr_quest_step` 21). The China stops (`.21`–`.26`) come with C2 (#57).
+  Then `.20` The Road by Sea: departure to Guangzhou (`c_guangzhou_1`, `awr_quest_step` 21).
+- China tour (#57, C2; step = event number): `.21` Guangzhou (c_guangzhou_1, junks with bat-wing sails; Farrukhzad) → `.22` Leshan (c_jiazhou,
+  the Giant Buddha; omen: the stone eyes open and look north-west; Rodelinda) → `.23` Dunhuang (c_shazhou, painted caves, the sealed library,
+  Tangut riders; omen: the painted woman of light at the head of horsemen, the veiled stranger shown in the event itself with line `dunhuang`,
+  flag `awr_stranger_seen_dunhuang`; Farrukhzad, else Vardan) → `.24` Chang'an (c_jingzhao, the stele of the Luminous Religion; Nikolaos)
+  → `.25` Luoyang (c_henan, White Horse Temple, Longmen, the leaf from Bodh Gaya; Rodelinda, else Nikolaos) → `.26` Kaifeng (c_bianzhou,
+  the city of lamps, "an empire at noon"; Peire; flag `awr_quest_china_done`). Each stop except Kaifeng has the departure options (#50).
+  Hand-off to C4 (#59): the option of `.26` calls `awr_quest_kaifeng_effect` (`awr_quest_effects.txt`). Until #59 it calls `awr_quest_end_effect`
+  at once; #59 replaces its body with the meeting with the Steppe Rider, whose last event calls `awr_quest_end_effect`.
+  Story window: `awr_aurora_light_21`–`_26`.
 - Each departure (since 2026-12-09, #50; plan 3.2): one option, "[planner], plan our road to [stop]", and "Not yet" (target stays; the stop fires when she gets there herself).
   The planner option opens the travel planner with the straight route; the player adds sights by hand. The automatic scenic route
   (flag `awr_quest_scenic`, `awr_quest_add_waypoints_effect`, corridor values) is removed.
@@ -185,7 +194,7 @@ The decisions "Practice with Leon" and "Hunt with Vardan" are gone. The events c
   Shabbetai if he is Caravan Master; else by the stop (`awr_plan_dest`): Nikolaos at a holy site of any faith, Farrukhzad in Persia
   (`world_middle_east_persia`), India (`world_india`) or on the sea road (start and stop both coastal), Peire at a court (capital of a duke or higher);
   else Leon; else Irene. Without anyone: "I will plan the road to … myself." Stop names: custom loc `AwrQuestDestName` (`awr_quest_custom_loc.txt`).
-- Vars on Aurora: `awr_quest_step` (event number of the next stop), `awr_quest_target` (county). Speakers: Nikolaos / Rodelinda / Shabbetai / Farrukhzad if in camp, else Leon, else Irene.
+- Vars on Aurora: `awr_quest_step` (event number of the next stop), `awr_quest_target` (county). Speakers: Nikolaos / Rodelinda / Shabbetai / Farrukhzad / Vardan / Peire if in camp, else Leon, else Irene (`awr_quest_speaker_either_effect` tries two followers first).
 - Generic visions skip Jerusalem, Sinai and Alexandria.
 
 ## Followers do not die in battle (since 2026-12-07)

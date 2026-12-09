@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 25 (c_henan)
+awr_test_aurora_quest_effect = { STEP = 25 COUNTY = c_henan STATION = yes }

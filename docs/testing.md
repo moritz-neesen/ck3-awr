@@ -37,6 +37,7 @@ Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: n
 | `awr_aurora_jerusalem` | State after the Hagia Sophia (flag `awr_aurora_escaped`, no event), camp to Jerusalem: The City on the Hill (`awr_road.15`, chapter I ends), the veiled stranger, next day `awr_quest.1` (#48) | Chapter I |
 | `awr_aurora_quest_1` | Camp to Jerusalem: the chase starts (`awr_quest.1`) | any time |
 | `awr_aurora_quest_3` … `_17` | The stop is the next target, camp jumps there, the stop fires | any time |
+| `awr_aurora_quest_21` … `_26` | China tour (#57): Guangzhou, Leshan, Dunhuang (stranger in the event), Chang'an, Luoyang, Kaifeng; as above. `_26` ends the chase through `awr_quest_kaifeng_effect` until #59 adds the Rider | any time |
 | `awr_aurora_light_end` | End of the chase now (#54): chapter II (completes chapter I if needed), then `awr_quest_end_effect` (flag `awr_quest_done`, chapter II ends quietly, toast, +300 prestige). The Kaifeng scene comes with #59 | any time |
 | `awr_aurora_somnath` | Nikolaos (global_var) becomes the guilty follower in camp (blackmailed, `awr_nikolaos_sold_sergios`), confession and stranger reset; camp to Somnath: `.17` → `.18` second vision → stranger → `.19` confession → `.20` the road by sea (#56) | any time |
 | `awr_aurora_capture` | Capture attempt now: no pause, certain roll (the county holder must be a valid hunter) | Chapter I |

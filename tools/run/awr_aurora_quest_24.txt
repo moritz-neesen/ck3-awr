@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Jagd nach dem Licht, Station 24 (c_jingzhao)
+awr_test_aurora_quest_effect = { STEP = 24 COUNTY = c_jingzhao STATION = yes }

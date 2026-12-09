@@ -2,6 +2,7 @@
 # Jerusalem: trübe Vision (awr_quest.1) → Das Licht deuten (.2) → Sinai (.3) → Alexandria (.4) → Gizeh (.5)
 # → Hedschas (.6) → Bagdad (.7) → Yazd (.8) → Indien-Rundreise: Multan (.9) → Varanasi (.10) → Bodh Gaya (.11)
 # → Nalanda (.12) → Thanjavur (.13) → Adams Pik (.14) → Kollam (.15) → Ellora (.16) → Somnath (.17) → zweite trübe Vision (.18), Nikolaos' Beichte (.19), Seeweg (.20) → Guangzhou (STEP 21, C2 #57).
+# China (C2, #57): Guangzhou (.21) → Leshan (.22) → Dunhuang (.23, Gestalt) → Chang'an (.24) → Luoyang (.25) → Kaifeng (.26) → awr_quest_kaifeng_effect (C4, #59).
 # Jede Station ist eine eigene Reise; bei jeder Abreise (Plan 3.2, Issue #50):
 # Aurora lässt den passenden Gefolgsmann die Route planen (awr_quest_planner_effect); der Reiseplaner öffnet mit der
 # geraden Strecke, Sehenswürdigkeiten fügt der Spieler selbst hinzu. Oder "Noch nicht".
@@ -66,6 +67,13 @@ awr_quest_step_effect = {
 		else_if = { limit = { var:awr_quest_step = 15 } trigger_event = { id = awr_quest.15 days = 1 } }
 		else_if = { limit = { var:awr_quest_step = 16 } trigger_event = { id = awr_quest.16 days = 1 } }
 		else_if = { limit = { var:awr_quest_step = 17 } trigger_event = { id = awr_quest.17 days = 1 } }
+		# China (Issue #57, C2): Guangzhou 21, Leshan 22, Dunhuang 23, Chang'an 24, Luoyang 25, Kaifeng 26
+		else_if = { limit = { var:awr_quest_step = 21 } trigger_event = { id = awr_quest.21 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 22 } trigger_event = { id = awr_quest.22 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 23 } trigger_event = { id = awr_quest.23 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 24 } trigger_event = { id = awr_quest.24 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 25 } trigger_event = { id = awr_quest.25 days = 1 } }
+		else_if = { limit = { var:awr_quest_step = 26 } trigger_event = { id = awr_quest.26 days = 1 } }
 	}
 }
 
@@ -81,6 +89,18 @@ awr_quest_speaker_effect = {
 	}
 	else = {
 		character:awr_irene ?= { save_scope_as = awr_speaker }
+	}
+}
+
+# Scope: Aurora. Sprecher mit zwei Wunschkandidaten (Issue #57): der Gefolgsmann mit $FLAG$, sonst der mit $OTHER$,
+# sonst wie awr_quest_speaker_effect (Leon, Irene) → scope:awr_speaker
+awr_quest_speaker_either_effect = {
+	if = {
+		limit = { any_courtier = { has_character_flag = $FLAG$ } }
+		awr_quest_speaker_effect = { FLAG = $FLAG$ }
+	}
+	else = {
+		awr_quest_speaker_effect = { FLAG = $OTHER$ }
 	}
 }
 
@@ -189,4 +209,14 @@ awr_quest_end_effect = {
 		awr_aurora_chapter_2_complete_effect = yes
 		awr_log_effect = { MSG = "Jagd nach dem Licht beendet, Kapitel II abgeschlossen" }
 	}
+}
+
+# Scope: Aurora. Kaifeng (awr_quest.26, letzte Station der China-Reise, Issue #57): Übergabe an C4 (#59).
+# C4 ersetzt NUR den Inhalt dieses Effekts: das Treffen mit dem Steppenreiter auslösen (eigenes Event, z. B. awr_quest.27);
+# das letzte Event dieses Treffens ruft awr_quest_end_effect auf. Zustand beim Aufruf: awr_quest_step = 26,
+# awr_quest_target ist schon weg, Aurora steht in c_bianzhou.
+# Bis C4 da ist, endet die Jagd hier direkt (Kapitel II wird abgeschlossen), damit die Kette nicht hängen bleibt.
+awr_quest_kaifeng_effect = {
+	awr_log_effect = { MSG = "Kaifeng: Übergabe an das Treffen mit dem Steppenreiter (C4, #59; bis dahin Ende der Jagd)" }
+	awr_quest_end_effect = yes
 }

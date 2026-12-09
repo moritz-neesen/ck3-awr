@@ -22,3 +22,10 @@
  awr_aurora_light_15:0 "@warning_icon! #X Follow the light to $awr_quest_dest_c_venadu$.#!\n\n$awr_aurora_light_heard$\nThe Christians on the holy mountain say Saint Thomas came to these lands. His church stands on the Malabar coast."
  awr_aurora_light_16:0 "@warning_icon! #X Follow the light to $awr_quest_dest_c_devagiri$.#!\n\n$awr_aurora_light_heard$\nIn the Deccan, kings have carved a whole temple out of one single mountain."
  awr_aurora_light_17:0 "@warning_icon! #X Follow the light to $awr_quest_dest_c_somnath$.#!\n\n$awr_aurora_light_showed$\nA temple burned and raised again."
+ # Issue #57: China
+ awr_aurora_light_21:0 "@warning_icon! #X Follow the light to $awr_quest_dest_c_guangzhou_1$.#!\n\n$awr_aurora_light_showed$\nA ship with sails like the wings of a bat, on a sea you do not know."
+ awr_aurora_light_22:0 "@warning_icon! #X Follow the light to $awr_quest_dest_c_jiazhou$.#!\n\n$awr_aurora_light_showed$\nA man of stone as tall as a mountain, his feet in three rivers."
+ awr_aurora_light_23:0 "@warning_icon! #X Follow the light to $awr_quest_dest_c_shazhou$.#!\n\n$awr_aurora_light_showed$\nA thousand painted faces in the dark, all watching you."
+ awr_aurora_light_24:0 "@warning_icon! #X Follow the light to $awr_quest_dest_c_jingzhao$.#!\n\n$awr_aurora_light_showed$\nA stone that speaks of the light, in letters you cannot read."
+ awr_aurora_light_25:0 "@warning_icon! #X Follow the light to $awr_quest_dest_c_henan$.#!\n\n$awr_aurora_light_showed$\nA white horse with books on its back."
+ awr_aurora_light_26:0 "@warning_icon! #X Follow the light to $awr_quest_dest_c_bianzhou$.#!\n\n$awr_aurora_light_showed$\nA city with more lamps than there are stars."
