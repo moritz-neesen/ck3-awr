@@ -762,3 +762,49 @@ awr_test_aurora_light_end_effect = {
 		awr_log_effect = { MSG = "Test: Ende der Jagd nach dem Licht (awr_quest_end_effect)" }
 	}
 }
+
+# Issue #56. Scope: Aurora. Somnath mit Beichte: der Nikolaos aus global_var:awr_nikolaos wird der schuldige Gefolgsmann
+# (Erpressung, Flag awr_nikolaos_sold_sergios, im Lager), Beichte und Gestalt zurückgesetzt; dann Station 17 (Somnath)
+# → .17 → .18 (zweite Vision) → Gestalt → .19 (Beichte) → .20 (Seeweg nach Guangzhou).
+awr_test_aurora_somnath_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		set_global_variable = awr_nikolaos_blackmailed
+		global_var:awr_nikolaos ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = awr_test_nikolaos
+			}
+		}
+		if = {
+			limit = { exists = scope:awr_test_nikolaos }
+			if = {
+				limit = { NOT = { scope:awr_test_nikolaos = { is_courtier_of = root } } }
+				add_courtier = scope:awr_test_nikolaos
+			}
+			scope:awr_test_nikolaos = {
+				add_character_flag = awr_nikolaos_sold_sergios
+				add_character_flag = awr_follower_chaplain
+			}
+			if = {
+				limit = { NOT = { has_character_flag = awr_follower_chaplain_joined } }
+				add_character_flag = awr_follower_chaplain_joined
+			}
+		}
+		else = { awr_log_effect = { MSG = "Test: Somnath ohne lebenden Nikolaos (keine Beichte)" } }
+		if = {
+			limit = { has_character_flag = awr_nikolaos_confessed }
+			remove_character_flag = awr_nikolaos_confessed
+		}
+		if = {
+			limit = { has_character_flag = awr_quest_second_vision }
+			remove_character_flag = awr_quest_second_vision
+		}
+		if = {
+			limit = { has_character_flag = awr_stranger_seen_somnath }
+			remove_character_flag = awr_stranger_seen_somnath
+		}
+		awr_test_aurora_quest_effect = { STEP = 17 COUNTY = c_somnath STATION = yes }
+		awr_log_effect = { MSG = "Test: Aurora, Somnath mit Beichte" }
+	}
+}

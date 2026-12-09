@@ -68,6 +68,10 @@ AwrQuestDestName = {
 		trigger = { this = title:c_somnath }
 		localization_key = awr_quest_dest_c_somnath
 	}
+	text = { # Issue #56: Abreise von Somnath über das Meer (China, C2)
+		trigger = { this = title:c_guangzhou_1 }
+		localization_key = awr_quest_dest_c_guangzhou_1
+	}
 	text = {
 		fallback = yes
 		localization_key = awr_quest_dest_fallback
