@@ -1,4 +1,4 @@
-﻿# Alle Wege führen nach Rom – Aurora: Ausgänge der Jagd mit Vardan und der Übung mit Leon (events/awr_camp_events.txt)
+﻿# Alle Wege führen nach Rom – Aurora: Jagden mit Vardan und Lektionen bei Leon (events/awr_camp_events.txt): Ausgänge und Auswahl
 # Aufbau wie Vanilla (z. B. feast_default_events): je Ausgang desc (Tooltip mit Chance) und send_interface_toast
 # mit type event_toast_effect_good/neutral, Begleiter als right_icon.
 # Gewichte je Option: $BUFF$ kurzer Bonus, $PROW$ +1 Kampfgeschick, $TRAIT$ Jäger/Klingenmeister (erst ab 16), $NONE$ nichts Besonderes
@@ -117,4 +117,213 @@ awr_camp_save_leon_effect = {
 		limit = { has_character_flag = awr_follower_soldier }
 		save_scope_as = awr_leon
 	}
+}
+
+# --- Lager-Events von selbst (Issue #55, Plan 3.5) ---
+# Statt der Entscheidungen kommen Leons Lektionen und Vardans Jagden von selbst: bei der Ankunft an einem Ziel
+# (50 %) und im Puls awr_aurora.1 (2 % alle 2 Tage). Je Gefolgsmann höchstens alle 120–180 Tage, zusammen höchstens alle 30 Tage.
+# Leon: Kette von 12 Lektionen, Variable awr_leon_lessons = Zahl der erledigten (für das Duell in Kapitel IV, #65).
+# Vardan: 13 Jagden nach Region, Marker awr_hunt_done_<key>; ist hier keine mehr offen, beginnt der Vorrat von vorn.
+
+# Scope: Aurora. Aufruf aus awr_aurora_arrival_effect und awr_aurora_pulse_effect
+awr_camp_events_check_effect = {
+	if = {
+		limit = {
+			awr_camp_events_possible_trigger = yes
+			OR = {
+				awr_camp_leon_ready_trigger = yes
+				awr_camp_vardan_ready_trigger = yes
+			}
+		}
+		add_character_flag = { flag = awr_camp_event_cooldown days = 30 }
+		random_list = {
+			1 = {
+				trigger = { awr_camp_leon_ready_trigger = yes }
+				add_character_flag = { flag = awr_leon_lesson_cooldown days = { 120 180 } }
+				awr_camp_leon_lesson_fire_effect = yes
+			}
+			1 = {
+				trigger = { awr_camp_vardan_ready_trigger = yes }
+				add_character_flag = { flag = awr_vardan_hunt_cooldown days = { 120 180 } }
+				awr_camp_vardan_hunt_fire_effect = yes
+			}
+		}
+	}
+}
+
+# Scope: Aurora. Die nächste Lektion der Kette (1 Gleichgewicht .11, 2 Blaue Flecken .13, 3 Karte im Staub .12, 4–12 = .21–.29)
+awr_camp_leon_lesson_fire_effect = {
+	if = {
+		limit = { NOT = { has_variable = awr_leon_lessons } }
+		trigger_event = { id = awr_camp.11 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 1 }
+		trigger_event = { id = awr_camp.13 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 2 }
+		trigger_event = { id = awr_camp.12 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 3 }
+		trigger_event = { id = awr_camp.21 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 4 }
+		trigger_event = { id = awr_camp.22 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 5 }
+		trigger_event = { id = awr_camp.23 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 6 }
+		trigger_event = { id = awr_camp.24 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 7 }
+		trigger_event = { id = awr_camp.25 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 8 }
+		trigger_event = { id = awr_camp.26 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 9 }
+		trigger_event = { id = awr_camp.27 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 10 }
+		trigger_event = { id = awr_camp.28 days = { 1 3 } }
+	}
+	else_if = {
+		limit = { var:awr_leon_lessons = 11 }
+		trigger_event = { id = awr_camp.29 days = { 1 3 } }
+	}
+}
+
+# Scope: Aurora. Im immediate jeder Lektion: Leon speichern, Lektion $N$ als erledigt zählen
+awr_camp_leon_lesson_effect = {
+	awr_camp_save_leon_effect = yes
+	set_variable = { name = awr_leon_lessons value = $N$ }
+	awr_log_effect = { MSG = "Lager: Leons Lektion $N$" }
+}
+
+# Scope: Aurora. In jeder Option einer Lektion: Hinweis auf die Zahl der Lektionen, dann der Ausgang
+awr_camp_leon_lesson_option_effect = {
+	custom_tooltip = awr_camp_leon_lessons_tt
+	awr_practice_outcome_effect = { XP = $XP$ PROW = $PROW$ TRAIT = $TRAIT$ NONE = $NONE$ }
+}
+
+# Scope: Aurora. Eine Jagd, die hier noch offen ist; sind alle verbraucht, beginnt der Vorrat von vorn
+awr_camp_vardan_hunt_fire_effect = {
+	if = {
+		limit = { NOT = { awr_camp_hunt_any_open_trigger = yes } }
+		awr_camp_hunt_reset_effect = yes
+	}
+	random_list = {
+		2 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = ibex } }
+			trigger_event = { id = awr_camp.1 days = { 1 3 } }
+		}
+		1 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = tracks } }
+			trigger_event = { id = awr_camp.2 days = { 1 3 } }
+		}
+		2 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = boar } }
+			trigger_event = { id = awr_camp.3 days = { 1 3 } }
+		}
+		3 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = bear } }
+			trigger_event = { id = awr_camp.31 days = { 1 3 } }
+		}
+		3 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = gazelles } }
+			trigger_event = { id = awr_camp.32 days = { 1 3 } }
+		}
+		3 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = lion } }
+			trigger_event = { id = awr_camp.33 days = { 1 3 } }
+		}
+		3 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = asses } }
+			trigger_event = { id = awr_camp.34 days = { 1 3 } }
+		}
+		3 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = tiger } }
+			trigger_event = { id = awr_camp.35 days = { 1 3 } }
+		}
+		3 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = birds } }
+			trigger_event = { id = awr_camp.36 days = { 1 3 } }
+		}
+		4 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = snow } }
+			trigger_event = { id = awr_camp.37 days = { 1 3 } }
+		}
+		3 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = wolves } }
+			trigger_event = { id = awr_camp.38 days = { 1 3 } }
+		}
+		3 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = horses } }
+			trigger_event = { id = awr_camp.39 days = { 1 3 } }
+		}
+		1 = {
+			trigger = { awr_camp_hunt_open_trigger = { KEY = empty } }
+			trigger_event = { id = awr_camp.40 days = { 1 3 } }
+		}
+	}
+}
+
+# Scope: Aurora. Im immediate jeder Jagd: Vardan speichern, Jagd $KEY$ als gelaufen markieren
+awr_camp_hunt_effect = {
+	awr_camp_save_vardan_effect = yes
+	add_character_flag = awr_hunt_done_$KEY$
+	awr_log_effect = { MSG = "Lager: Jagd $KEY$" }
+}
+
+# Scope: Aurora. Alle Jagden wieder offen
+awr_camp_hunt_reset_effect = {
+	remove_character_flag = awr_hunt_done_ibex
+	remove_character_flag = awr_hunt_done_tracks
+	remove_character_flag = awr_hunt_done_boar
+	remove_character_flag = awr_hunt_done_bear
+	remove_character_flag = awr_hunt_done_gazelles
+	remove_character_flag = awr_hunt_done_lion
+	remove_character_flag = awr_hunt_done_asses
+	remove_character_flag = awr_hunt_done_tiger
+	remove_character_flag = awr_hunt_done_birds
+	remove_character_flag = awr_hunt_done_snow
+	remove_character_flag = awr_hunt_done_wolves
+	remove_character_flag = awr_hunt_done_horses
+	remove_character_flag = awr_hunt_done_empty
+	awr_log_effect = { MSG = "Lager: Jagden von vorn" }
+}
+
+# Scope: Aurora, scope:awr_vardan. Der Bär (awr_camp.31): Vardan wird verwundet, nicht getötet
+awr_camp_vardan_wounded_effect = {
+	scope:awr_vardan ?= {
+		if = {
+			limit = {
+				NOR = {
+					has_trait = wounded_1
+					has_trait = wounded_2
+					has_trait = wounded_3
+				}
+			}
+			add_trait = wounded_1
+		}
+	}
+}
+
+# Test (Konsole: run awr_aurora_camp.txt). Scope: Aurora. Wartezeiten weg, dann sofort ein Lager-Event
+awr_test_aurora_camp_effect = {
+	remove_character_flag = awr_camp_event_cooldown
+	remove_character_flag = awr_leon_lesson_cooldown
+	remove_character_flag = awr_vardan_hunt_cooldown
+	awr_camp_events_check_effect = yes
+	awr_log_effect = { MSG = "Test: Lager-Event" }
 }

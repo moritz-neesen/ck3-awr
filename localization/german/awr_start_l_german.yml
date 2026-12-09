@@ -2,6 +2,7 @@
  awr_aurora_camp_name:0 "Valerianische Getreue"
 
  awr_start.10.t:0 "Sechzehn Winter"
- awr_start.10.desc:0 "Vier Jahre sind vergangen, seit Irene und ich im Morgengrauen aus Neapel flohen. Heute legt Leon mir das Schwert meines Vaters in die Hände, nicht mehr die stumpfe Übungsklinge.\n\n»Ihr habt gelernt, ein Lager zu führen, eine Linie zu halten und einen Rückzug zu befehlen, ohne dass er wie Flucht aussieht«, sagt er. »Mehr kann ich Euch nicht beibringen. Den Rest lehrt Euch der Krieg.«\n\nIch habe keine Geduld für die Ratschläge alter Männer. Aber diesen nehme ich an."
- awr_start.10.a:0 "»Dann soll der Krieg mein Lehrer sein.«"
+ awr_start.10.desc:0 "Seit wir aus Neapel geflohen sind, hat Leon mich viel über Krieg und Führung gelehrt: wie man ein Schwert hält und wie man müde Männer noch eine Meile weiter marschieren lässt.\n\nHeute Morgen legt er mir ein langes Bündel über die Knie und schlägt das Ölzeug zurück. Das Schwert meines Vaters. Ich dachte, es sei verloren, als Neapel fiel.\n\n»Ich habe es in jener Nacht aus der Rüstkammer geholt«, sagt Leon. »Ich wollte es aufbewahren, bis Ihr bereit seid. Ihr seid es.«"
+ awr_start.10.desc_alone:0 "Seit wir aus Neapel geflohen sind, habe ich viel über Krieg und Führung gelernt, das meiste auf die harte Tour.\n\nHeute Morgen nehme ich das Schwert meines Vaters aus dem Ölzeug und gürte es zum ersten Mal um. Der Gürtel braucht ein neues Loch. Nicht mehr lange."
+ awr_start.10.a:0 "»Es gibt noch so viel zu lernen.«"
 

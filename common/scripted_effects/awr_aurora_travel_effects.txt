@@ -27,6 +27,11 @@ awr_aurora_pulse_effect = {
 		limit = { is_travelling = no }
 		awr_travel_events_pending_effect = yes
 	}
+	# Lager-Events: Leons Lektionen, Vardans Jagden (#55)
+	random = {
+		chance = 2
+		awr_camp_events_check_effect = yes
+	}
 }
 
 # Scope: Aurora. Bei jeder Provinz, die ihr Lager durchquert (on_domicile_moved → awr_domicile_moved_on_action)
@@ -204,6 +209,11 @@ awr_aurora_arrival_effect = {
 	}
 	set_variable = { name = awr_journey_provinces value = 0 }
 	awr_travel_events_pending_effect = yes # Reise-Events, die während der Reise warten mussten
+	# Lager-Events: Leons Lektionen, Vardans Jagden (#55)
+	random = {
+		chance = 50
+		awr_camp_events_check_effect = yes
+	}
 }
 
 # Scope: der besuchende Charakter, erster Besuch eines Wahrzeichens. $PROVINCE$ = Provinz

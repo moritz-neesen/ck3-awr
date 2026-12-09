@@ -6,7 +6,15 @@ namespace = awr_start
 awr_start.10 = {
 	type = character_event
 	title = awr_start.10.t
-	desc = awr_start.10.desc
+	desc = {
+		first_valid = {
+			triggered_desc = { # Leon gibt ihr das Schwert ihres Vaters (#55)
+				trigger = { exists = scope:awr_leon }
+				desc = awr_start.10.desc
+			}
+			desc = awr_start.10.desc_alone
+		}
+	}
 	theme = martial
 	left_portrait = {
 		character = root
@@ -14,7 +22,8 @@ awr_start.10 = {
 	}
 	right_portrait = {
 		character = scope:awr_leon
-		animation = happiness
+		trigger = { exists = scope:awr_leon }
+		animation = happy_teacher
 	}
 
 	trigger = {
