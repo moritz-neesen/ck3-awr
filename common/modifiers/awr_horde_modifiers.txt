@@ -1,0 +1,7 @@
+﻿# Alle Wege führen nach Rom – Zweikampf mit dem Mörder-Khan (Issue #65): das Omen
+awr_horde_chosen_modifier = {
+	icon = prestige_positive
+	nomad_government_opinion = 15
+	nomad_government_vassal_opinion = 10
+	monthly_prestige = 1
+}

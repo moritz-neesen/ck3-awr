@@ -1,0 +1,566 @@
+﻿# Alle Wege führen nach Rom – Krieg, Herausforderung und Zweikampf (Issue #65, Plan 2.4 Schritte 5–9): Ende von Kapitel IV
+# Ablauf und Zustand: common/scripted_effects/awr_horde_effects.txt
+#   .1   The Horde Rides – Ruf zum Krieg (Lektion 8), eigener Kriegsgrund awr_khan_vengeance_war
+#   .10  He Will Not Fight – die Herausforderung (Lektionen 3 und 11, Steppen-Nachricht awr_steppe_news_khan_tactics)
+#   .11  The Hour and the Place (Lektion 4) · .12 The First Rush (Lektion 6) · .13 The Feint (Lektionen 2, 5, 7, 9)
+#   .14  The Sun Breaks (Lektion 10): sie siegt; Preis nach var:awr_duel_score; Krieg gewonnen, Reich übernommen, der Khan stirbt
+#   .15  The Light of Alan Qo'a – das Omen, die Gestalt zeigt sich (#60)
+#   .16  The Road Home – die Männer des Khans schwören ihr (Lektion 12); Modifier awr_horde_chosen_modifier
+#   .17  One Banner – Lohn, Kapitel IV endet
+#   .20  Nobody Left to Fight – Rückfall ohne Gegner (Lohn ohne Reich)
+#   .90  versteckt: Puls im Krieg (Kriegspunkte) · .91 versteckt: Einstieg (awr_horde_begin_effect)
+namespace = awr_horde
+
+# ===== Der Krieg =====
+
+# .1 – Die Horde reitet
+awr_horde.1 = {
+	type = character_event
+	title = awr_horde.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = awr_horde_war_once }
+				desc = awr_horde.1.desc_again
+			}
+			desc = awr_horde.1.desc
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 8 } }
+				desc = awr_horde.1.desc_command
+			}
+			desc = awr_horde.1.desc_plain
+		}
+	}
+	theme = martial
+	override_background = { reference = mpo_steppe_evening }
+	left_portrait = {
+		character = root
+		animation = war_attacker
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_rider }
+		character = scope:awr_rider
+		animation = horse_archer_idle
+	}
+
+	trigger = { awr_horde_can_start_trigger = yes }
+
+	immediate = {
+		awr_horde_find_khan_effect = yes
+		if = {
+			limit = { awr_steppe_rider_present_trigger = yes }
+			var:awr_steppe_rider = { save_scope_as = awr_rider }
+		}
+		awr_log_effect = { MSG = "Event awr_horde.1 (Ruf zum Krieg)" }
+	}
+
+	option = { # Rache: Furcht
+		name = awr_horde.1.a
+		add_dread = 15
+		awr_horde_war_option_effect = yes
+	}
+
+	option = { # Ruhm: Prestige
+		name = awr_horde.1.b
+		add_prestige = 150
+		awr_horde_war_option_effect = yes
+	}
+}
+
+# ===== Die Herausforderung =====
+
+# .10 – Er will nicht kämpfen
+awr_horde.10 = {
+	type = character_event
+	title = awr_horde.10.t
+	desc = {
+		desc = awr_horde.10.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 3 } }
+				desc = awr_horde.10.desc_map
+			}
+			desc = awr_horde.10.desc_see
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 11 } }
+				desc = awr_horde.10.desc_know
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = awr_steppe_news_khan_tactics }
+				desc = awr_horde.10.desc_news
+			}
+			desc = awr_horde.10.desc_proud
+		}
+	}
+	theme = martial
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_khan
+		animation = schadenfreude
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_horde_challenged }
+		awr_horde_war_trigger = yes
+	}
+
+	immediate = {
+		awr_horde_save_khan_effect = yes
+		awr_horde_duel_start_effect = yes
+		awr_log_effect = { MSG = "Event awr_horde.10 (Herausforderung)" }
+	}
+
+	option = { # selbst, vor seinen Reitern: Prestige
+		name = awr_horde.10.a
+		custom_tooltip = awr_horde_challenge_tt
+		custom_tooltip = awr_camp_leon_lessons_tt
+		add_prestige = 200
+		if = {
+			limit = {
+				OR = {
+					awr_horde_lesson_trigger = { N = 11 }
+					has_character_flag = awr_steppe_news_khan_tactics
+				}
+			}
+			awr_horde_duel_edge_effect = yes
+		}
+		trigger_event = { id = awr_horde.11 days = 2 }
+	}
+
+	option = { # Herold mit Spindel: er kommt zornig
+		name = awr_horde.10.b
+		custom_tooltip = awr_horde_challenge_tt
+		custom_tooltip = awr_camp_leon_lessons_tt
+		awr_horde_duel_edge_effect = yes
+		trigger_event = { id = awr_horde.11 days = 2 }
+	}
+}
+
+# ===== Der Zweikampf =====
+
+# .11 – Stunde und Ort
+awr_horde.11 = {
+	type = character_event
+	title = awr_horde.11.t
+	desc = {
+		desc = awr_horde.11.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 4 } }
+				desc = awr_horde.11.desc_ground
+			}
+			desc = awr_horde.11.desc_meadow
+		}
+	}
+	theme = martial
+	override_background = { reference = wilderness_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		character = scope:awr_khan
+		animation = personality_bold
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_horde_duel_done }
+	}
+
+	immediate = {
+		awr_horde_save_khan_effect = yes
+		awr_log_effect = { MSG = "Event awr_horde.11 (Stunde und Ort)" }
+	}
+
+	option = { # die Steine (Lektion 4)
+		name = awr_horde.11.a
+		if = {
+			limit = { awr_horde_lesson_trigger = { N = 4 } }
+			awr_horde_duel_edge_effect = yes
+		}
+		trigger_event = { id = awr_horde.12 days = 1 }
+	}
+
+	option = { # ebener Grund: Prestige
+		name = awr_horde.11.b
+		add_prestige = 100
+		trigger_event = { id = awr_horde.12 days = 1 }
+	}
+}
+
+# .12 – Der erste Ansturm
+awr_horde.12 = {
+	type = character_event
+	title = awr_horde.12.t
+	desc = {
+		desc = awr_horde.12.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 6 } }
+				desc = awr_horde.12.desc_aside
+			}
+			desc = awr_horde.12.desc_block
+		}
+	}
+	theme = martial
+	override_background = { reference = pivotal_duel_neutral }
+	left_portrait = {
+		character = root
+		animation = aggressive_sword
+	}
+	right_portrait = {
+		character = scope:awr_khan
+		animation = aggressive_sword
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_horde_duel_done }
+	}
+
+	immediate = {
+		awr_horde_save_khan_effect = yes
+		awr_log_effect = { MSG = "Event awr_horde.12 (der erste Ansturm)" }
+	}
+
+	option = { # Abstand halten (Lektion 6)
+		name = awr_horde.12.a
+		if = {
+			limit = { awr_horde_lesson_trigger = { N = 6 } }
+			awr_horde_duel_edge_effect = yes
+		}
+		trigger_event = { id = awr_horde.13 days = 1 }
+	}
+
+	option = { # hinein, bevor er sich dreht (Kraft)
+		name = awr_horde.12.b
+		if = {
+			limit = { prowess >= scope:awr_khan.prowess }
+			awr_horde_duel_edge_effect = yes
+		}
+		trigger_event = { id = awr_horde.13 days = 1 }
+	}
+}
+
+# .13 – Die Finte
+awr_horde.13 = {
+	type = character_event
+	title = awr_horde.13.t
+	desc = {
+		desc = awr_horde.13.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 7 } }
+				desc = awr_horde.13.desc_steady
+			}
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 5 } }
+				desc = awr_horde.13.desc_freeze
+			}
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 2 } }
+				desc = awr_horde.13.desc_shoulder
+			}
+			desc = awr_horde.13.desc_fooled
+		}
+	}
+	theme = martial
+	override_background = { reference = pivotal_duel_neutral }
+	left_portrait = {
+		character = root
+		animation = pain
+	}
+	right_portrait = {
+		character = scope:awr_khan
+		animation = aggressive_sword
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_horde_duel_done }
+	}
+
+	immediate = {
+		awr_horde_save_khan_effect = yes
+		awr_log_effect = { MSG = "Event awr_horde.13 (die Finte)" }
+	}
+
+	option = { # zurückweichen ohne zu fliehen (Lektion 9)
+		name = awr_horde.13.a
+		if = {
+			limit = { awr_horde_lesson_trigger = { N = 9 } }
+			awr_horde_duel_edge_effect = yes
+		}
+		trigger_event = { id = awr_horde.14 days = 1 }
+	}
+
+	option = { # nachsetzen (Kraft)
+		name = awr_horde.13.b
+		if = {
+			limit = { prowess >= scope:awr_khan.prowess }
+			awr_horde_duel_edge_effect = yes
+		}
+		trigger_event = { id = awr_horde.14 days = 1 }
+	}
+}
+
+# .14 – Die Sonne bricht durch: sie siegt
+awr_horde.14 = {
+	type = character_event
+	title = awr_horde.14.title
+	desc = {
+		desc = awr_horde.14.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 10 } }
+				desc = awr_horde.14.desc_patience
+			}
+			desc = awr_horde.14.desc_luck
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_horde_duel_clean_trigger = yes }
+				desc = awr_horde.14.desc_clean
+			}
+			triggered_desc = {
+				trigger = { awr_horde_duel_close_trigger = yes }
+				desc = awr_horde.14.desc_close
+			}
+			desc = awr_horde.14.desc_bloody
+		}
+	}
+	theme = martial
+	override_background = { reference = pivotal_duel_win }
+	left_portrait = {
+		character = root
+		animation = celebrate_sword
+	}
+	right_portrait = {
+		character = scope:awr_khan
+		animation = severelywounded
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_horde_duel_done }
+	}
+
+	immediate = {
+		awr_horde_save_khan_effect = yes
+		awr_log_effect = { MSG = "Event awr_horde.14 (die Sonne, Sieg)" }
+	}
+
+	option = { # über ihm stehen: Prestige
+		name = awr_horde.14.a
+		awr_horde_duel_price_effect = yes
+		add_prestige = 200
+		awr_horde_khan_falls_effect = yes
+		trigger_event = { id = awr_horde.15 days = 1 }
+	}
+
+	option = { # ihm die Augen schließen: Frömmigkeit
+		name = awr_horde.14.b
+		awr_horde_duel_price_effect = yes
+		add_piety = 100
+		awr_horde_khan_falls_effect = yes
+		trigger_event = { id = awr_horde.15 days = 1 }
+	}
+}
+
+# ===== Das Omen, der Treueschwur, der Lohn =====
+
+# .15 – Das Licht der Alan Qo'a: die Gestalt ruft es aus und zeigt ihr Gesicht
+awr_horde.15 = {
+	type = character_event
+	title = awr_horde.15.t
+	desc = {
+		desc = awr_horde.15.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = awr_stranger_seen_shaman }
+				desc = awr_horde.15.desc_shaman
+			}
+			desc = awr_horde.15.desc_stranger
+		}
+	}
+	theme = faith
+	override_background = { reference = wilderness_steppe }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:awr_stranger
+		animation = holding_staff
+	}
+
+	trigger = { character:awr_aurora ?= this }
+
+	immediate = {
+		awr_stranger_ensure_effect = yes
+		awr_stranger_unveil_effect = yes
+		add_character_flag = awr_stranger_seen_combat
+		change_variable = { name = awr_stranger_count add = 1 }
+		awr_log_effect = { MSG = "Event awr_horde.15 (Omen, die Gestalt zeigt sich)" }
+	}
+
+	option = {
+		name = awr_horde.15.a
+		trigger_event = { id = awr_horde.16 days = 1 }
+	}
+
+	option = {
+		name = awr_horde.15.b
+		add_prestige = 100
+		trigger_event = { id = awr_horde.16 days = 1 }
+	}
+}
+
+# .16 – Der Weg nach Hause: die Männer des Khans schwören ihr
+awr_horde.16 = {
+	type = character_event
+	title = awr_horde.16.t
+	desc = {
+		desc = awr_horde.16.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_horde_lesson_trigger = { N = 12 } }
+				desc = awr_horde.16.desc_road
+			}
+			desc = awr_horde.16.desc_blood
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_rider }
+		character = scope:awr_rider
+		animation = horse_archer_idle
+	}
+
+	trigger = { character:awr_aurora ?= this }
+
+	immediate = {
+		if = {
+			limit = { awr_steppe_rider_present_trigger = yes }
+			var:awr_steppe_rider = { save_scope_as = awr_rider }
+		}
+		awr_log_effect = { MSG = "Event awr_horde.16 (Treueschwur)" }
+	}
+
+	option = { # ein Platz am Feuer (Lektion 12)
+		name = awr_horde.16.a
+		add_character_modifier = awr_horde_chosen_modifier
+		add_prestige = 150
+		trigger_event = { id = awr_horde.17 days = 3 }
+	}
+
+	option = { # knien oder sterben: Furcht
+		name = awr_horde.16.b
+		add_character_modifier = awr_horde_chosen_modifier
+		add_dread = 25
+		trigger_event = { id = awr_horde.17 days = 3 }
+	}
+}
+
+# .17 – Ein Banner: Lohn, Kapitel IV endet. Die Gestalt kann bleiben.
+awr_horde.17 = {
+	type = character_event
+	title = awr_horde.17.t
+	desc = awr_horde.17.desc
+	theme = martial
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:awr_stranger
+		animation = storyteller
+	}
+
+	trigger = { character:awr_aurora ?= this }
+
+	immediate = {
+		awr_stranger_ensure_effect = yes
+		awr_log_effect = { MSG = "Event awr_horde.17 (Lohn)" }
+	}
+
+	option = { # der Schamane bleibt an ihrem Hof
+		name = awr_horde.17.a
+		add_courtier = scope:awr_stranger
+		awr_horde_rewards_effect = yes
+	}
+
+	option = { # er geht, wohin er will
+		name = awr_horde.17.b
+		awr_horde_rewards_effect = yes
+	}
+}
+
+# .20 – Rückfall: kein Gegner mehr (Khan tot, Reich zerfallen). Lohn ohne Reich.
+awr_horde.20 = {
+	type = character_event
+	title = awr_horde.20.t
+	desc = awr_horde.20.desc
+	theme = martial
+	override_background = { reference = mpo_steppe_evening }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+
+	trigger = { awr_horde_can_start_trigger = yes }
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_horde.20 (kein Gegner mehr)" }
+	}
+
+	option = {
+		name = awr_horde.20.a
+		add_prestige = 300
+		awr_horde_rewards_effect = yes
+	}
+
+	option = {
+		name = awr_horde.20.b
+		add_dread = 15
+		awr_horde_rewards_effect = yes
+	}
+}
+
+# ===== Versteckt =====
+
+# .90 – Puls im Krieg: Kriegspunkte prüfen
+awr_horde.90 = {
+	type = character_event
+	hidden = yes
+
+	trigger = { character:awr_aurora ?= this }
+
+	immediate = { awr_horde_war_check_effect = yes }
+}
+
+# .91 – Einstieg: Gegner suchen, dann Ruf zum Krieg (.1) oder Rückfall (.20)
+awr_horde.91 = {
+	type = character_event
+	hidden = yes
+
+	trigger = { awr_horde_can_start_trigger = yes }
+
+	immediate = { awr_horde_begin_effect = yes }
+}

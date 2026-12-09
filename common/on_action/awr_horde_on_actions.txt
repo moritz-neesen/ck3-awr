@@ -1,0 +1,29 @@
+﻿# Alle Wege führen nach Rom – Krieg, Herausforderung und Zweikampf (Issue #65). Effekte: awr_horde_effects.txt
+# On-Actions werden nur über "on_actions = { ... }" ergänzt (Listen werden zusammengeführt).
+
+# Die Stämme sind gesammelt (#64, awr_tribe_check_gathered_effect). Scope: Aurora. Drei Tage später ruft sie zum Krieg.
+awr_tribes_gathered = {
+	on_actions = { awr_horde_on_tribes_gathered }
+}
+
+awr_horde_on_tribes_gathered = {
+	trigger = { awr_horde_can_start_trigger = yes }
+	effect = { trigger_event = { id = awr_horde.91 days = 3 } }
+}
+
+# Der Mörder-Khan stirbt (vor dem Zweikampf, mit Land): sein Haupttitel merken, damit sein Erbe ihr Gegner wird.
+# root = der Sterbende (hält seine Titel noch)
+on_death = {
+	on_actions = { awr_horde_khan_death_on_action }
+}
+
+awr_horde_khan_death_on_action = {
+	trigger = {
+		has_character_flag = awr_murder_khan
+		is_landed = yes
+	}
+	effect = {
+		set_global_variable = { name = awr_khan_realm value = primary_title }
+		awr_log_effect = { MSG = "Horde: der Mörder-Khan stirbt, sein Reich geht an den Erben" }
+	}
+}

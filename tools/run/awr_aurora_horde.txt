@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: die Stämme sind gesammelt (4000 Berittene Bogenschützen), in 3 Tagen der Ruf zum Krieg gegen den Mörder-Khan (#65)
+awr_test_aurora_horde_effect = yes

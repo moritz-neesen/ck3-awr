@@ -1,0 +1,101 @@
+﻿l_english:
+ # War, challenge and single combat, end of chapter IV (issue #65; events/awr_horde_events.txt)
+ awr_horde.1.t:0 "The Horde Rides"
+ awr_horde.1.desc:0 "Riders from a dozen tribes wait on the slope below me, in no order at all. Boys on ponies sit beside old men who still carry the marks of the Khan's raids. Every one of them has buried someone.\n\n"
+ awr_horde.1.desc_again:0 "A year ago [awr_khan.GetFirstNameNoTooltip] threw us back into the grass. The riders who stayed have not forgotten it, and neither have I. Today they wait on the slope below me again.\n\n"
+ awr_horde.1.desc_command:0 "I fill my lungs the way Leon taught me, from the belly and not the throat. My voice carries to the last row, and the slope goes quiet."
+ awr_horde.1.desc_plain:0 "I ride along the front so that every one of them can see me. When I rein in, the slope goes quiet."
+ awr_horde.1.a:0 "For our dead! We ride him down!"
+ awr_horde.1.b:0 "For glory, and every horse in his herds!"
+
+ awr_horde.10.t:0 "He Will Not Fight"
+ awr_horde.10.desc:0 "For three weeks [awr_khan.GetFirstNameNoTooltip]'s riders have stayed one hill ahead of us. They burn the grass before we reach it and foul the wells behind them. Our horses are getting thin, and the men grumble at the fires."
+ awr_horde.10.desc_map:0 "\n\nI know this game. Leon played it with pebbles in the dust: let the enemy march until his bread is gone. The Khan has learned the same lesson."
+ awr_horde.10.desc_see:0 "\n\nThen I see it. He does not need to beat us. He only needs to wait until we are too hungry to fight."
+ awr_horde.10.desc_know:0 "\n\nBut Leon taught me to know my enemy, too. A man who burns what he cannot keep is proud, and a proud man cannot let a woman call him a coward in front of his own riders."
+ awr_horde.10.desc_news:0 "\n\nThe refugees told me how he fights, and what he cannot stand: being laughed at in front of his own riders."
+ awr_horde.10.desc_proud:0 "\n\nHis own riders call him the proudest man on the grass. Perhaps that is enough."
+ awr_horde.10.a:0 "I ride to his camp and challenge him myself!"
+ awr_horde.10.b:0 "Send him a herald. And a spindle."
+
+ awr_horde.11.t:0 "The Hour and the Place"
+ awr_horde.11.desc:0 "[awr_khan.GetFirstNameNoTooltip] accepts. His herald brings the terms: curved swords, no armour, his riders and mine as witnesses. The hour and the place are mine to choose.\n\nI choose dawn, below the eastern hills, with the sun at my back."
+ awr_horde.11.desc_ground:0 "\n\nThen I walk the ground myself, as Leon taught me in the dry riverbed. At the foot of the hill there is a slope of loose stones, and a flat rock in the middle of it."
+ awr_horde.11.desc_meadow:0 "\n\nAt the foot of the hill there is a meadow, flat and wet with dew. It will have to do."
+ awr_horde.11.a:0 "I wait on the high ground. He comes to me."
+ awr_horde.11.b:0 "Flat ground. Nobody will say I hid."
+
+ awr_horde.12.t:0 "The First Rush"
+ awr_horde.12.desc:0 "The drums stop. [awr_khan.GetFirstNameNoTooltip] does not circle and does not wait. He comes straight at me, a head taller than I am, his sword high over his shoulder."
+ awr_horde.12.desc_aside:0 "\n\n“Do not stand where he is going.” I step aside and let his weight carry him past, the way the big Calabrian went past me into the mud. His riders howl. He turns, slower than before."
+ awr_horde.12.desc_block:0 "\n\nI raise my sword to block. The blow nearly breaks my arm, and I stagger back across the grass. Only luck keeps me on my feet."
+ awr_horde.12.a:0 "Stay out of his reach. Let him tire."
+ awr_horde.12.b:0 "In close, before he can turn!"
+
+ awr_horde.13.t:0 "The Feint"
+ awr_horde.13.desc:0 "He is breathing hard now. He lifts his sword high, as if for a blow at my head, and holds it there a moment too long."
+ awr_horde.13.desc_steady:0 "\n\nWhen a man shows you his blow, ask yourself why. I watch his shoulder instead of the blade. It drops, the real cut comes low, and I am almost clear. The tip opens my forearm, the way Leon's steel did once. My hands remember, and they do not shake."
+ awr_horde.13.desc_freeze:0 "\n\nI watch his shoulder instead of the blade. It drops, the real cut comes low, and I am almost clear. The tip opens my forearm. For a heartbeat I freeze at the sight of my own blood, and he nearly has me."
+ awr_horde.13.desc_shoulder:0 "\n\nWatch the shoulder. It drops, but I read it too late. The low cut opens my thigh."
+ awr_horde.13.desc_fooled:0 "\n\nI lift my guard to meet a blow that never comes. The real cut comes low and opens my thigh."
+ awr_horde.13.a:0 "Give ground, slowly. Keep my face to him."
+ awr_horde.13.b:0 "Press him now, while he is open!"
+
+ awr_horde.14.title:0 "The Sun Breaks"
+ awr_horde.14.desc:0 "We circle. My arm is heavy, and his breath whistles through his teeth. Behind me, the sky over the hills turns from grey to gold."
+ awr_horde.14.desc_patience:0 "\n\nIt comes once. The first ray clears the hilltop and strikes him full in the eyes. He squints and lifts his free hand, and I am already inside his guard."
+ awr_horde.14.desc_luck:0 "\n\nThe first ray clears the hilltop and strikes him full in the eyes. He lifts his free hand against it, and I strike without thinking."
+ awr_horde.14.desc_clean:0 "\n\nHe goes down without a sound. Apart from the cut on my arm, I am whole."
+ awr_horde.14.desc_close:0 "\n\nHe goes down. Only then do I feel how much I am bleeding."
+ awr_horde.14.desc_bloody:0 "\n\nHe goes down, and I go down on one knee beside him. It was very close."
+ awr_horde.14.a:0 "Stand over him, so they all see."
+ awr_horde.14.b:0 "Close his eyes. He was a khan."
+
+ awr_horde.15.t:0 "The Light of Alan Qo'a"
+ awr_horde.15.desc:0 "Nobody moves. Then an old voice cries out from among the Khan's riders, and a hooded man steps out of their ranks with his staff raised high.\n\n#EMP $awr_stranger_line_combat$#!\n\nHe pushes back his hood."
+ awr_horde.15.desc_shaman:0 " It is the old shaman from the ger, who told me of the widow and the light through the smoke hole. And I know his stillness: the figure under the dome, on the temple steps, beside the painted wall."
+ awr_horde.15.desc_stranger:0 " An old face, brown and deeply lined, that I have never seen. But I know his stillness: the figure under the dome, on the temple steps, beside the painted wall."
+ awr_horde.15.a:0 "Who are you, old man?"
+ awr_horde.15.b:0 "Say it again. Louder!"
+
+ awr_horde.16.t:0 "The Road Home"
+ awr_horde.16.desc:0 "One by one, the Khan's riders get down from their horses. They do not kneel. They stand by their mounts with their bows in reach and look from me to the dead man in the grass."
+ awr_horde.16.desc_road:0 "\n\nNever close every road behind a beaten enemy, Leon said. Men with no way out fight to the death. I sheathe my sword and ride out to them alone."
+ awr_horde.16.desc_blood:0 "\n\nBehind me my own riders shift in their saddles. They want blood for the burned camps, and they are waiting for my word."
+ awr_horde.16.a:0 "There is a place at my fire for every one of you."
+ awr_horde.16.b:0 "Kneel, or lie down beside your Khan."
+
+ awr_horde.17.t:0 "One Banner"
+ awr_horde.17.desc:0 "That night the chiefs of every tribe sit at my fire, the Khan's men among them. They argue about pastures and horses and who rides on the right wing. Nobody argues about who sits at the head.\n\nI think of Sergios in his study, talking about Rome until the candles burned down. I thought it was a story. It was a plan, and he never had the army for it.\n\nIt is grazing outside my tent now."
+ awr_horde.17.a:0 "Stay with me, old man. I will need you."
+ awr_horde.17.b:0 "Go where you will. We will meet again."
+
+ awr_horde.20.t:0 "Nobody Left to Fight"
+ awr_horde.20.desc:0 "My scouts come back with strange news. The Khan's camps stand empty, his herds are scattered over the grass, and his riders have gone home to their own tribes.\n\nThousands of riders wait for my word, and there is nobody left to fight. The chiefs look at each other, then at me."
+ awr_horde.20.a:0 "Let the grass have him. We have work to do."
+ awr_horde.20.b:0 "Tell every tribe: they answer to me now."
+
+ # Tooltips
+ awr_horde_challenge_tt:0 "[awr_khan.GetShortUIName|U] must meet you in single combat"
+ awr_horde_duel_edge_tt:0 "You gain an edge in the single combat"
+ awr_horde_realm_tt:0 "You take the [titles|E] and [vassals|E] of [awr_khan.GetShortUIName] and rule as a [nomad|E]; your [camp|E] is dissolved"
+
+ # Modifier
+ awr_horde_chosen_modifier:0 "Chosen of the Light"
+ awr_horde_chosen_modifier_desc:0 "The nomads saw the light strike the Murder-Khan. To them, heaven chose this character."
+
+ # Empire (if she holds none after the single combat)
+ awr_horde_empire_name:0 "Khanate of the Light"
+ awr_horde_empire_adj:0 "Khanate"
+
+ # Casus belli (common/casus_belli_types/awr_horde_wars.txt)
+ awr_khan_vengeance_war_name:0 "Vengeance on the Murder-Khan"
+ awr_khan_vengeance_war:0 "$awr_khan_vengeance_war_name$"
+ awr_khan_vengeance_war_victory_desc:0 "[attacker.GetShortUIName|U] takes the realm and the [vassals|E] of [defender.GetShortUIName]."
+ awr_khan_vengeance_war_white_peace_desc:0 "Nobody wins. [attacker.GetShortUIName|U] will try again in a year."
+ awr_khan_vengeance_war_defeat_desc:0 "[attacker.GetShortUIName|U] is driven off and loses [prestige|E]. [attacker.GetSheHe|U] will try again in a year."
+
+ # Story window, chapter IV
+ awr_aurora_line_khan_defeated_no:0 "@warning_icon! #X Bring down the [awr_murder_khan|E]. The war begins when the tribes have gathered.#!"
+ awr_aurora_line_khan_defeated_war:0 "@warning_icon! #X You are at war with the [awr_murder_khan|E]. Press him until he must face you.#!"
+ awr_aurora_line_khan_defeated_ok:0 "@check_icon! #P The [awr_murder_khan|E] is dead.#!"

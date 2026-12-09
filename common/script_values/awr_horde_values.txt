@@ -1,0 +1,4 @@
+﻿# Alle Wege führen nach Rom – Krieg, Herausforderung und Zweikampf (Issue #65). Werte zum Testen im Spiel.
+awr_horde_challenge_score_value = 30 # Kriegspunkte des Angreifers, ab denen die Herausforderung kommt (Plan: etwa +30 %)
+awr_horde_duel_clean_value = 13 # Zweikampf-Punkte ab hier: kaum ein Kratzer (12 Lektionen + bis zu 4 aus Entscheidungen)
+awr_horde_duel_close_value = 8 # ab hier: eine Wunde und eine Narbe; darunter zwei Wunden und eine tiefe Narbe

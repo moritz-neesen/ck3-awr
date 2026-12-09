@@ -359,42 +359,12 @@ AwrAuroraOathLine = {
 AwrAuroraConquerorLine = {
 	type = character
 	text = {
-		trigger = {
-			any_owned_story = {
-				story_type = awr_story_aurora
-				any_in_list = {
-					variable = awr_owners
-					has_character_flag = had_laamp_conq_decision
-				}
-			}
-		}
+		trigger = { has_trait = conqueror }
 		localization_key = awr_aurora_line_conqueror_ok
 	}
 	text = {
 		fallback = yes
 		localization_key = awr_aurora_line_conqueror_no
-	}
-}
-
-AwrAuroraSteppeLine = {
-	type = character
-	text = {
-		trigger = {
-			any_held_title = {
-				OR = {
-					tier = tier_kingdom
-					tier = tier_empire
-					tier = tier_hegemony
-				}
-				is_landless_type_title = no
-				title_capital_county.title_province ?= { geographical_region = world_steppe }
-			}
-		}
-		localization_key = awr_aurora_line_steppe_ok
-	}
-	text = {
-		fallback = yes
-		localization_key = awr_aurora_line_steppe_no
 	}
 }
 

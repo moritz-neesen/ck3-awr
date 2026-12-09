@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: gleich die Herausforderung und der Zweikampf mit dem Mörder-Khan (#65); startet den Krieg, falls keiner läuft
+awr_test_aurora_challenge_effect = yes

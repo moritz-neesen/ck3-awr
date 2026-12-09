@@ -1,0 +1,352 @@
+﻿# Alle Wege führen nach Rom – Krieg, Herausforderung und Zweikampf (Issue #65, Plan 2.4 Schritte 5–9): Ende von Kapitel IV
+#
+# Ablauf (events/awr_horde_events.txt):
+#   1. Die Stämme sind gesammelt (#64, On-Action awr_tribes_gathered) → awr_horde.91 (versteckt) → awr_horde_begin_effect
+#   2. awr_horde.1 "The Horde Rides": sie ruft die Horde zum Krieg; eigener Kriegsgrund awr_khan_vengeance_war
+#      (common/casus_belli_types/awr_horde_wars.txt). Puls awr_horde.90 alle 5 Tage prüft die Kriegspunkte.
+#   3. Ab awr_horde_challenge_score_value (30) Kriegspunkten: awr_horde.10 "He Will Not Fight" – der Khan weicht aus
+#      (Leons Lektion 3), sie kennt seinen Stolz (Lektion 11, Steppen-Nachricht awr_steppe_news_khan_tactics) und fordert ihn.
+#   4. Zweikampf: .11 Stunde und Ort (Lektion 4), .12 der erste Ansturm (Lektion 6), .13 die Finte (Lektionen 2, 5, 7, 9),
+#      .14 die Sonne (Lektion 10): sie siegt immer; var:awr_duel_score entscheidet den Preis (Wunden, Narbe).
+#      In .14: awr_horde_khan_falls_effect – Krieg gewonnen, sie nimmt sein Reich (wird landbesitzende Nomadin), er stirbt.
+#   5. .15 das Omen: die verschleierte Gestalt (#60) ruft das Licht der Alan Qo'a aus und zeigt sich (awr_stranger_unveil_effect)
+#   6. .16 "The Road Home": seine Männer schwören ihr (Lektion 12); Modifier awr_horde_chosen_modifier
+#   7. .17 "One Banner": Lohn (awr_horde_rewards_effect) – Kaiserreich, Erhabener Kriegsherr, Eroberer; Kapitel IV endet
+#   Rückfall .20: es gibt keinen Gegner mehr (Khan tot, Reich zerfallen) → Lohn ohne Reich
+#   Niederlage oder weißer Frieden: nach 365 Tagen ein neuer Versuch (.91)
+#
+# Zustand auf Aurora:
+#   var:awr_horde_khan (der Gegner; nach dem Tod des Khans im Krieg sein Erbe), var:awr_duel_score (Zweikampf-Punkte),
+#   Flags awr_horde_challenged (Herausforderung kam), awr_horde_duel_done (Zweikampf gewonnen),
+#   awr_horde_realm_taken (Reich übernommen), awr_khan_defeated (Ziel von Kapitel IV)
+# Global: global_var:awr_khan_realm – Haupttitel des Mörder-Khans bei seinem Tod (für seinen Erben als Gegner)
+
+# Scope: Aurora. Sucht den Gegner und setzt scope:awr_khan: der Mörder-Khan, wenn er lebt und Land hat,
+# sonst der Erbe seines Reichs. Gibt es den Khan noch nicht (sie war nie in Indien), erscheint er jetzt.
+awr_horde_find_khan_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = awr_murder_khan } }
+		awr_khan_spawn_effect = yes
+		awr_log_effect = { MSG = "Horde: der Khan erscheint erst jetzt" }
+	}
+	if = {
+		limit = {
+			exists = global_var:awr_murder_khan
+			global_var:awr_murder_khan = { awr_horde_khan_target_trigger = yes }
+		}
+		global_var:awr_murder_khan = { save_scope_as = awr_khan }
+	}
+	else_if = {
+		limit = {
+			exists = global_var:awr_khan_realm.holder
+			global_var:awr_khan_realm.holder = { awr_horde_khan_target_trigger = yes }
+		}
+		global_var:awr_khan_realm.holder = { save_scope_as = awr_khan }
+		awr_log_effect = { MSG = "Horde: Gegner ist der Erbe des Khans" }
+	}
+}
+
+# Scope: Aurora. Setzt scope:awr_khan für die Kette: im Krieg der Hauptverteidiger (auch ein Erbe), sonst var:awr_horde_khan.
+awr_horde_save_khan_effect = {
+	if = {
+		limit = { awr_horde_war_trigger = yes }
+		random_character_war = {
+			limit = { using_cb = awr_khan_vengeance_war }
+			primary_defender = { save_scope_as = awr_khan }
+		}
+		set_variable = { name = awr_horde_khan value = scope:awr_khan }
+	}
+	else = {
+		var:awr_horde_khan ?= { save_scope_as = awr_khan }
+	}
+}
+
+# Scope: Aurora. Einstieg (versteckt, awr_horde.91): mit Gegner der Ruf zum Krieg, ohne Gegner der Rückfall.
+awr_horde_begin_effect = {
+	if = {
+		limit = { awr_horde_can_start_trigger = yes }
+		awr_horde_find_khan_effect = yes
+		if = {
+			limit = { exists = scope:awr_khan }
+			set_variable = { name = awr_horde_khan value = scope:awr_khan }
+			trigger_event = awr_horde.1
+			awr_log_effect = { MSG = "Horde: Ruf zum Krieg (awr_horde.1)" }
+		}
+		else = {
+			trigger_event = awr_horde.20
+			awr_log_effect = { MSG = "Horde: kein Gegner mehr (awr_horde.20)" }
+		}
+	}
+}
+
+# Scope: Aurora, scope:awr_khan gesetzt. Der Rachekrieg beginnt; der Puls prüft die Kriegspunkte.
+awr_horde_war_start_effect = {
+	scope:awr_khan.primary_title = { save_scope_as = awr_khan_title }
+	start_war = {
+		cb = awr_khan_vengeance_war
+		target = scope:awr_khan
+		target_title = scope:awr_khan_title
+	}
+	set_variable = { name = awr_horde_khan value = scope:awr_khan }
+	trigger_event = { id = awr_horde.90 days = 5 }
+	awr_log_effect = { MSG = "Horde: Rachekrieg gegen scope awr_khan" }
+}
+
+# Scope: Aurora. Option des Rufs zum Krieg (awr_horde.1): Krieg gegen scope:awr_khan, sonst der Rückfall (.20)
+awr_horde_war_option_effect = {
+	if = {
+		limit = {
+			exists = scope:awr_khan
+			scope:awr_khan = { awr_horde_khan_target_trigger = yes }
+		}
+		awr_horde_war_start_effect = yes
+		hidden_effect = { add_character_flag = awr_horde_war_once }
+	}
+	else = {
+		trigger_event = awr_horde.20
+	}
+}
+
+# Scope: Aurora. Puls (awr_horde.90): ab awr_horde_challenge_score_value Kriegspunkten die Herausforderung, sonst in 5 Tagen wieder.
+awr_horde_war_check_effect = {
+	if = {
+		limit = {
+			awr_horde_war_trigger = yes
+			NOT = { has_character_flag = awr_horde_challenged }
+		}
+		random_character_war = {
+			limit = { using_cb = awr_khan_vengeance_war }
+			save_scope_as = awr_horde_war
+		}
+		if = {
+			limit = { scope:awr_horde_war = { attacker_war_score >= awr_horde_challenge_score_value } }
+			trigger_event = awr_horde.10
+			awr_log_effect = { MSG = "Horde: Kriegspunkte erreicht, Herausforderung (awr_horde.10)" }
+		}
+		else = {
+			trigger_event = { id = awr_horde.90 days = 5 }
+		}
+	}
+}
+
+# Scope: Aurora. Der Zweikampf ist vereinbart: Punkte = Zahl von Leons Lektionen (0–12), Flag awr_horde_challenged.
+awr_horde_duel_start_effect = {
+	add_character_flag = awr_horde_challenged
+	if = {
+		limit = { exists = var:awr_leon_lessons }
+		set_variable = { name = awr_duel_score value = var:awr_leon_lessons }
+	}
+	else = {
+		set_variable = { name = awr_duel_score value = 0 }
+	}
+	awr_log_effect = { MSG = "Horde: Zweikampf vereinbart" }
+}
+
+# Scope: Aurora. Ein Vorteil im Zweikampf (+1 Punkt), mit Hinweis
+awr_horde_duel_edge_effect = {
+	custom_tooltip = awr_horde_duel_edge_tt
+	hidden_effect = { change_variable = { name = awr_duel_score add = 1 } }
+}
+
+# Scope: Aurora. Der Preis des Siegs nach var:awr_duel_score: kaum ein Kratzer, eine Wunde und eine Narbe,
+# oder zwei Wunden und eine tiefe Narbe. Sie stirbt nie (increase_wounds_no_death_effect).
+awr_horde_duel_price_effect = {
+	if = {
+		limit = { awr_horde_duel_clean_trigger = yes }
+		add_prestige = medium_prestige_gain
+	}
+	else_if = {
+		limit = { awr_horde_duel_close_trigger = yes }
+		increase_wounds_no_death_effect = { REASON = fight }
+		add_trait = scarred
+		add_trait_xp = {
+			trait = scarred
+			value = 25
+		}
+	}
+	else = {
+		increase_wounds_no_death_effect = { REASON = fight }
+		increase_wounds_no_death_effect = { REASON = fight }
+		add_trait = scarred
+		add_trait_xp = {
+			trait = scarred
+			value = 60
+		}
+	}
+}
+
+# Scope: Aurora, scope:awr_khan gesetzt. Sie nimmt das Reich des Khans: alle seine Titel und Vasallen, seine Hauptstadt.
+# Sie wird landbesitzende Nomadin (Regierung des Khans), ihr Lager wird wie in Vanilla aufgelöst (destroy_laamp_effect).
+# Einmal (Flag awr_horde_realm_taken); auch aus dem Kriegsgrund (Sieg ohne Zweikampf).
+awr_horde_take_realm_effect = {
+	if = {
+		limit = {
+			NOT = { has_character_flag = awr_horde_realm_taken }
+			exists = scope:awr_khan
+			scope:awr_khan = { is_landed = yes }
+		}
+		add_character_flag = awr_horde_realm_taken
+		save_scope_as = awr_horde_aurora
+		custom_tooltip = awr_horde_realm_tt
+		hidden_effect = {
+			scope:awr_khan.capital_county ?= { save_scope_as = awr_horde_capital }
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = awr_horde_change
+				add_claim_on_loss = no
+			}
+			scope:awr_khan = {
+				every_held_title = { add_to_list = awr_horde_titles }
+				every_vassal = { add_to_list = awr_horde_vassals }
+			}
+			every_in_list = {
+				list = awr_horde_titles
+				change_title_holder = {
+					holder = scope:awr_horde_aurora
+					change = scope:awr_horde_change
+					take_baronies = yes
+					government_base = scope:awr_khan
+				}
+			}
+			every_in_list = {
+				list = awr_horde_vassals
+				change_liege = {
+					liege = scope:awr_horde_aurora
+					change = scope:awr_horde_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:awr_horde_change
+			if = {
+				limit = { exists = scope:awr_horde_capital }
+				set_realm_capital = scope:awr_horde_capital
+			}
+			if = {
+				limit = { NOT = { has_government = nomad_government } }
+				change_government = nomad_government
+			}
+			if = {
+				limit = { exists = domicile }
+				domicile = { change_herd = 2000 }
+			}
+			# Das Lager: wie Vanilla, wenn ein Abenteurer Land nimmt (Titel des Lagers zerstört, Höflinge bleiben)
+			if = {
+				limit = { any_held_title = { has_variable = adventurer_creation_reason } }
+				capital_county ?= { save_scope_as = capital_county } # für Vanillas Regierungs-Helfer im Effekt
+				destroy_laamp_effect = { ADVENTURER = scope:awr_horde_aurora }
+			}
+		}
+		awr_log_effect = { MSG = "Horde: Reich des Khans übernommen" }
+	}
+}
+
+# Scope: Aurora, scope:awr_khan gesetzt. Der Khan fällt im Zweikampf: Krieg gewonnen, sein Reich an sie, er stirbt.
+awr_horde_khan_falls_effect = {
+	save_scope_as = awr_horde_aurora
+	add_character_flag = awr_horde_duel_done
+	add_character_flag = awr_khan_defeated
+	if = {
+		limit = { awr_horde_war_trigger = yes }
+		random_character_war = {
+			limit = { using_cb = awr_khan_vengeance_war }
+			end_war = attacker
+		}
+	}
+	awr_horde_take_realm_effect = yes
+	scope:awr_khan = {
+		if = {
+			limit = { is_alive = yes }
+			death = {
+				death_reason = death_duel
+				killer = scope:awr_horde_aurora
+			}
+		}
+	}
+	awr_log_effect = { MSG = "Horde: der Khan fällt im Zweikampf" }
+}
+
+# Scope: Aurora. Sieg im Kriegsgrund (scope:awr_khan = Verteidiger). Kam der Zweikampf noch nicht, folgt er jetzt.
+awr_horde_war_victory_effect = {
+	save_scope_as = awr_horde_aurora
+	awr_horde_take_realm_effect = yes
+	if = {
+		limit = { NOT = { has_character_flag = awr_horde_challenged } }
+		set_variable = { name = awr_horde_khan value = scope:awr_khan }
+		awr_horde_duel_start_effect = yes
+		trigger_event = { id = awr_horde.11 days = 3 }
+		awr_log_effect = { MSG = "Horde: Sieg ohne Zweikampf, der Zweikampf folgt (awr_horde.11)" }
+	}
+}
+
+# Scope: Aurora. Niederlage, weißer Frieden oder ungültiger Krieg: neuer Versuch nach $DAYS$ Tagen (awr_horde.91)
+awr_horde_retry_effect = {
+	if = {
+		limit = {
+			is_alive = yes
+			NOT = { has_character_flag = awr_khan_defeated }
+		}
+		if = {
+			limit = { has_character_flag = awr_horde_challenged }
+			remove_character_flag = awr_horde_challenged
+		}
+		trigger_event = { id = awr_horde.91 days = $DAYS$ }
+		awr_log_effect = { MSG = "Horde: neuer Versuch in $DAYS$ Tagen" }
+	}
+}
+
+# Scope: Aurora. Lohn am Ende von Kapitel IV (awr_horde.17 und Rückfall .20):
+# eigenes Kaiserreich (wenn sie Land hat und noch keines hält), Erhabener Kriegsherr, Eroberer-Geschichte,
+# der Racheschwur endet, die Gestalt verliert "Verschleiert", Kapitel IV endet.
+awr_horde_rewards_effect = {
+	save_scope_as = awr_horde_aurora
+	if = {
+		limit = {
+			is_landed = yes
+			highest_held_title_tier < tier_empire
+		}
+		if = {
+			limit = { NOT = { exists = title:e_mongolia.holder } }
+			create_title_and_vassal_change = {
+				type = created
+				save_scope_as = awr_horde_empire_change
+				add_claim_on_loss = no
+			}
+			title:e_mongolia = {
+				change_title_holder = {
+					holder = scope:awr_horde_aurora
+					change = scope:awr_horde_empire_change
+				}
+			}
+			resolve_title_and_vassal_change = scope:awr_horde_empire_change
+		}
+		else = {
+			create_dynamic_title = {
+				tier = empire
+				holder = scope:awr_horde_aurora # bekommt den Titel gleich
+				name = awr_horde_empire_name
+				adj = awr_horde_empire_adj
+			}
+			random_held_title = {
+				limit = { tier = tier_empire }
+				set_capital_county = scope:awr_horde_aurora.capital_county
+			}
+		}
+	}
+	if = {
+		limit = { NOT = { has_trait = education_martial_5 } }
+		remove_any_education_traits_effect = yes
+		add_trait = education_martial_5
+	}
+	awr_conqueror_story_effect = yes
+	awr_oath_vengeance_end_effect = yes
+	add_character_flag = awr_khan_defeated
+	hidden_effect = {
+		global_var:awr_stranger ?= {
+			if = {
+				limit = { has_trait = awr_veiled }
+				remove_trait = awr_veiled
+			}
+		}
+	}
+	awr_aurora_chapter_4_complete_effect = yes
+	awr_log_effect = { MSG = "Horde: Lohn, Kapitel IV endet" }
+}
