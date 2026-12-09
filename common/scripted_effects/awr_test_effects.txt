@@ -884,3 +884,69 @@ awr_test_aurora_tribe_join_effect = {
 		awr_log_effect = { MSG = "Test: ein Stamm reitet mit ihr" }
 	}
 }
+
+# --- Krieg, Herausforderung und Zweikampf (#65) ---
+
+# Scope: Aurora. Zustand vor dem Krieg: Schwur, Kapitel IV, Flags des Kriegs gelöscht, genug Berittene Bogenschützen.
+# Am Ende awr_tribe_check_gathered_effect: Flag awr_tribes_gathered und On-Action awr_tribes_gathered (→ awr_horde.91 in 3 Tagen).
+awr_test_aurora_horde_prepare_effect = {
+	awr_test_aurora_tribes_prepare_effect = yes
+	if = {
+		limit = { has_character_flag = awr_khan_defeated }
+		remove_character_flag = awr_khan_defeated
+	}
+	if = {
+		limit = { has_character_flag = awr_horde_challenged }
+		remove_character_flag = awr_horde_challenged
+	}
+	if = {
+		limit = { has_character_flag = awr_horde_duel_done }
+		remove_character_flag = awr_horde_duel_done
+	}
+	if = {
+		limit = { has_character_flag = awr_horde_realm_taken }
+		remove_character_flag = awr_horde_realm_taken
+	}
+	while = {
+		limit = { awr_tribe_horde_ready_trigger = no }
+		count = 20
+		create_maa_regiment = {
+			type = horse_archers
+			check_can_recruit = no
+			size = 3
+		}
+	}
+}
+
+# Scope: Aurora. Die Stämme sind gesammelt: in 3 Tagen der Ruf zum Krieg (awr_horde.1), wie im Spiel über die On-Action
+awr_test_aurora_horde_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_test_aurora_horde_prepare_effect = yes
+		awr_tribe_check_gathered_effect = yes
+		awr_log_effect = { MSG = "Test: Horde gesammelt, Krieg folgt (awr_horde.91)" }
+	}
+}
+
+# Scope: Aurora. Gleich die Herausforderung (awr_horde.10): Krieg gegen den Khan ohne den Ruf, falls noch keiner läuft
+awr_test_aurora_challenge_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		if = {
+			limit = { NOT = { awr_horde_war_trigger = yes } }
+			awr_test_aurora_horde_prepare_effect = yes
+			add_character_flag = awr_tribes_gathered
+			awr_horde_find_khan_effect = yes
+			if = {
+				limit = { exists = scope:awr_khan }
+				awr_horde_war_start_effect = yes
+			}
+		}
+		if = {
+			limit = { has_character_flag = awr_horde_challenged }
+			remove_character_flag = awr_horde_challenged
+		}
+		trigger_event = { id = awr_horde.10 days = 1 }
+		awr_log_effect = { MSG = "Test: Herausforderung (awr_horde.10)" }
+	}
+}

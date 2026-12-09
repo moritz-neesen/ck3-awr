@@ -1,0 +1,101 @@
+﻿l_german:
+ # Krieg, Herausforderung und Zweikampf, Ende von Kapitel IV (Issue #65; events/awr_horde_events.txt)
+ awr_horde.1.t:0 "Die Horde reitet"
+ awr_horde.1.desc:0 "Reiter aus einem Dutzend Stämmen warten am Hang unter mir, ohne jede Ordnung. Jungen auf Ponys sitzen neben alten Männern, die noch die Spuren der Raubzüge des Khans tragen. Jeder von ihnen hat jemanden begraben.\n\n"
+ awr_horde.1.desc_again:0 "Vor einem Jahr hat uns [awr_khan.GetFirstNameNoTooltip] ins Gras zurückgeworfen. Die Reiter, die geblieben sind, haben es nicht vergessen, und ich auch nicht. Heute warten sie wieder am Hang unter mir.\n\n"
+ awr_horde.1.desc_command:0 "Ich hole Luft, wie Leon es mich gelehrt hat, aus dem Bauch und nicht aus der Kehle. Meine Stimme trägt bis in die letzte Reihe, und am Hang wird es still."
+ awr_horde.1.desc_plain:0 "Ich reite die Reihe entlang, damit mich jeder von ihnen sieht. Als ich das Pferd anhalte, wird es am Hang still."
+ awr_horde.1.a:0 "Für unsere Toten! Wir reiten ihn nieder!"
+ awr_horde.1.b:0 "Für den Ruhm, und für jedes Pferd seiner Herden!"
+
+ awr_horde.10.t:0 "Er will nicht kämpfen"
+ awr_horde.10.desc:0 "Seit drei Wochen bleiben die Reiter von [awr_khan.GetFirstNameNoTooltip] immer einen Hügel vor uns. Sie brennen das Gras nieder, bevor wir es erreichen, und verderben die Brunnen hinter sich. Unsere Pferde werden mager, und an den Feuern murren die Männer."
+ awr_horde.10.desc_map:0 "\n\nIch kenne dieses Spiel. Leon hat es mit Kieseln im Staub gespielt: Lass den Feind marschieren, bis sein Brot aufgebraucht ist. Der Khan hat dieselbe Lektion gelernt."
+ awr_horde.10.desc_see:0 "\n\nDann sehe ich es. Er muss uns nicht schlagen. Er muss nur warten, bis wir zu hungrig sind, um zu kämpfen."
+ awr_horde.10.desc_know:0 "\n\nAber Leon hat mich auch gelehrt, meinen Feind zu kennen. Ein Mann, der verbrennt, was er nicht behalten kann, ist stolz, und ein stolzer Mann kann sich vor seinen eigenen Reitern nicht von einer Frau einen Feigling nennen lassen."
+ awr_horde.10.desc_news:0 "\n\nDie Flüchtlinge haben mir erzählt, wie er kämpft, und was er nicht erträgt: vor seinen eigenen Reitern ausgelacht zu werden."
+ awr_horde.10.desc_proud:0 "\n\nSeine eigenen Reiter nennen ihn den stolzesten Mann im Gras. Vielleicht genügt das."
+ awr_horde.10.a:0 "Ich reite zu seinem Lager und fordere ihn selbst!"
+ awr_horde.10.b:0 "Schickt ihm einen Herold. Und eine Spindel."
+
+ awr_horde.11.t:0 "Stunde und Ort"
+ awr_horde.11.desc:0 "[awr_khan.GetFirstNameNoTooltip] nimmt an. Sein Herold bringt die Bedingungen: Krummschwerter, keine Rüstung, seine Reiter und meine als Zeugen. Stunde und Ort darf ich wählen.\n\nIch wähle die Morgendämmerung, unter den östlichen Hügeln, mit der Sonne im Rücken."
+ awr_horde.11.desc_ground:0 "\n\nDann gehe ich den Boden selbst ab, wie Leon es mich im trockenen Flussbett gelehrt hat. Am Fuß des Hügels liegt ein Hang aus losen Steinen, und in seiner Mitte ein flacher Fels."
+ awr_horde.11.desc_meadow:0 "\n\nAm Fuß des Hügels liegt eine Wiese, flach und nass vom Tau. Sie muss genügen."
+ awr_horde.11.a:0 "Ich warte oben. Er kommt zu mir."
+ awr_horde.11.b:0 "Ebener Boden. Niemand soll sagen, ich hätte mich versteckt."
+
+ awr_horde.12.t:0 "Der erste Ansturm"
+ awr_horde.12.desc:0 "Die Trommeln verstummen. [awr_khan.GetFirstNameNoTooltip] umkreist mich nicht und wartet nicht. Er kommt geradewegs auf mich zu, einen Kopf größer als ich, das Schwert hoch über der Schulter."
+ awr_horde.12.desc_aside:0 "\n\n»Steh nicht dort, wo er hinwill.« Ich trete zur Seite und lasse ihn von seinem eigenen Gewicht vorbeitragen, so wie der große Kalabrese an mir vorbei in den Schlamm ging. Seine Reiter heulen auf. Er dreht sich um, langsamer als zuvor."
+ awr_horde.12.desc_block:0 "\n\nIch hebe das Schwert, um zu parieren. Der Hieb bricht mir fast den Arm, und ich taumle rückwärts durchs Gras. Nur Glück hält mich auf den Beinen."
+ awr_horde.12.a:0 "Außer Reichweite bleiben. Soll er müde werden."
+ awr_horde.12.b:0 "Hinein, bevor er sich drehen kann!"
+
+ awr_horde.13.t:0 "Die Finte"
+ awr_horde.13.desc:0 "Er atmet jetzt schwer. Er hebt das Schwert hoch, wie zu einem Hieb nach meinem Kopf, und hält es einen Augenblick zu lange dort."
+ awr_horde.13.desc_steady:0 "\n\nWenn dir ein Mann seinen Hieb zeigt, frag dich, warum. Ich sehe auf seine Schulter statt auf die Klinge. Sie sinkt, der echte Hieb kommt tief, und ich bin fast heraus. Die Spitze öffnet meinen Unterarm, so wie Leons Stahl einmal. Meine Hände erinnern sich, und sie zittern nicht."
+ awr_horde.13.desc_freeze:0 "\n\nIch sehe auf seine Schulter statt auf die Klinge. Sie sinkt, der echte Hieb kommt tief, und ich bin fast heraus. Die Spitze öffnet meinen Unterarm. Einen Herzschlag lang erstarre ich beim Anblick meines eigenen Bluts, und fast hat er mich."
+ awr_horde.13.desc_shoulder:0 "\n\nAuf die Schulter sehen. Sie sinkt, aber ich lese es zu spät. Der tiefe Hieb öffnet meinen Oberschenkel."
+ awr_horde.13.desc_fooled:0 "\n\nIch hebe die Deckung gegen einen Hieb, der nie kommt. Der echte Hieb kommt tief und öffnet meinen Oberschenkel."
+ awr_horde.13.a:0 "Langsam zurückweichen. Das Gesicht zu ihm."
+ awr_horde.13.b:0 "Jetzt nachsetzen, solange er offen ist!"
+
+ awr_horde.14.title:0 "Die Sonne bricht durch"
+ awr_horde.14.desc:0 "Wir umkreisen uns. Mein Arm ist schwer, und sein Atem pfeift durch die Zähne. Hinter mir wird der Himmel über den Hügeln von grau zu gold."
+ awr_horde.14.desc_patience:0 "\n\nSie kommt nur einmal. Der erste Strahl steigt über den Hügel und trifft ihn mitten in die Augen. Er kneift sie zusammen und hebt die freie Hand, und ich bin schon in seiner Deckung."
+ awr_horde.14.desc_luck:0 "\n\nDer erste Strahl steigt über den Hügel und trifft ihn mitten in die Augen. Er hebt die freie Hand dagegen, und ich schlage zu, ohne zu denken."
+ awr_horde.14.desc_clean:0 "\n\nEr fällt ohne einen Laut. Bis auf den Schnitt am Arm bin ich unversehrt."
+ awr_horde.14.desc_close:0 "\n\nEr fällt. Erst jetzt spüre ich, wie sehr ich blute."
+ awr_horde.14.desc_bloody:0 "\n\nEr fällt, und ich sinke neben ihm auf ein Knie. Es war sehr knapp."
+ awr_horde.14.a:0 "Über ihm stehen, damit alle es sehen."
+ awr_horde.14.b:0 "Ihm die Augen schließen. Er war ein Khan."
+
+ awr_horde.15.t:0 "Das Licht der Alan Qo'a"
+ awr_horde.15.desc:0 "Niemand rührt sich. Dann ruft eine alte Stimme aus den Reihen der Reiter des Khans, und ein Mann mit Kapuze tritt hervor, den Stab hoch erhoben.\n\n#EMP $awr_stranger_line_combat$#!\n\nEr schiebt die Kapuze zurück."
+ awr_horde.15.desc_shaman:0 " Es ist der alte Schamane aus der Jurte, der mir von der Witwe und dem Licht durch das Rauchloch erzählt hat. Und ich kenne seine Stille: die Gestalt unter der Kuppel, auf den Stufen des Tempels, neben der bemalten Wand."
+ awr_horde.15.desc_stranger:0 " Ein altes Gesicht, braun und tief zerfurcht, das ich nie gesehen habe. Aber ich kenne seine Stille: die Gestalt unter der Kuppel, auf den Stufen des Tempels, neben der bemalten Wand."
+ awr_horde.15.a:0 "Wer bist du, alter Mann?"
+ awr_horde.15.b:0 "Sag es noch einmal. Lauter!"
+
+ awr_horde.16.t:0 "Der Weg nach Hause"
+ awr_horde.16.desc:0 "Einer nach dem anderen steigen die Reiter des Khans von ihren Pferden. Sie knien nicht. Sie stehen neben ihren Tieren, die Bogen in Reichweite, und sehen von mir zu dem Toten im Gras."
+ awr_horde.16.desc_road:0 "\n\nVersperre einem geschlagenen Feind nie jeden Weg, hat Leon gesagt. Männer ohne Ausweg kämpfen bis zum Tod. Ich stecke das Schwert ein und reite allein zu ihnen hinüber."
+ awr_horde.16.desc_blood:0 "\n\nHinter mir rutschen meine eigenen Reiter in den Sätteln hin und her. Sie wollen Blut für die verbrannten Lager, und sie warten auf mein Wort."
+ awr_horde.16.a:0 "An meinem Feuer ist Platz für jeden von euch."
+ awr_horde.16.b:0 "Kniet, oder legt euch neben euren Khan."
+
+ awr_horde.17.t:0 "Ein Banner"
+ awr_horde.17.desc:0 "In dieser Nacht sitzen die Häuptlinge aller Stämme an meinem Feuer, die Männer des Khans unter ihnen. Sie streiten über Weiden und Pferde und darüber, wer auf dem rechten Flügel reitet. Darüber, wer am Kopfende sitzt, streitet niemand.\n\nIch denke an Sergios in seiner Studierstube, wie er von Rom sprach, bis die Kerzen heruntergebrannt waren. Ich hielt es für eine Geschichte. Es war ein Plan, und ihm fehlte das Heer dafür.\n\nJetzt grast es vor meinem Zelt."
+ awr_horde.17.a:0 "Bleib bei mir, alter Mann. Ich werde dich brauchen."
+ awr_horde.17.b:0 "Geh, wohin du willst. Wir sehen uns wieder."
+
+ awr_horde.20.t:0 "Niemand mehr zu bekämpfen"
+ awr_horde.20.desc:0 "Meine Späher kommen mit seltsamen Nachrichten zurück. Die Lager des Khans stehen leer, seine Herden sind über das Gras verstreut, und seine Reiter sind zu ihren eigenen Stämmen heimgekehrt.\n\nTausende Reiter warten auf mein Wort, und es gibt niemanden mehr zu bekämpfen. Die Häuptlinge sehen einander an, dann mich."
+ awr_horde.20.a:0 "Soll das Gras ihn haben. Wir haben zu tun."
+ awr_horde.20.b:0 "Sagt jedem Stamm: Sie gehorchen jetzt mir."
+
+ # Hinweise
+ awr_horde_challenge_tt:0 "[awr_khan.GetShortUIName|U] muss Euch im Zweikampf gegenübertreten"
+ awr_horde_duel_edge_tt:0 "Ihr gewinnt einen Vorteil im Zweikampf"
+ awr_horde_realm_tt:0 "Ihr nehmt die [titles|E] und [vassals|E] von [awr_khan.GetShortUIName] und herrscht als [nomad|E]; Euer [camp|E] wird aufgelöst"
+
+ # Modifikator
+ awr_horde_chosen_modifier:0 "Erwählte des Lichts"
+ awr_horde_chosen_modifier_desc:0 "Die Nomaden sahen, wie das Licht den Mörder-Khan traf. Für sie hat der Himmel diesen Charakter erwählt."
+
+ # Kaiserreich (wenn sie nach dem Zweikampf keines hält)
+ awr_horde_empire_name:0 "Khanat des Lichts"
+ awr_horde_empire_adj:0 "khanisch"
+
+ # Kriegsgrund (common/casus_belli_types/awr_horde_wars.txt)
+ awr_khan_vengeance_war_name:0 "Rache am Mörder-Khan"
+ awr_khan_vengeance_war:0 "$awr_khan_vengeance_war_name$"
+ awr_khan_vengeance_war_victory_desc:0 "[attacker.GetShortUIName|U] nimmt das Reich und die [vassals|E] von [defender.GetShortUIName]."
+ awr_khan_vengeance_war_white_peace_desc:0 "Niemand gewinnt. [attacker.GetShortUIName|U] versucht es in einem Jahr erneut."
+ awr_khan_vengeance_war_defeat_desc:0 "[attacker.GetShortUIName|U] wird vertrieben und verliert [prestige|E]. [attacker.GetSheHe|U] versucht es in einem Jahr erneut."
+
+ # Geschichtsfenster, Kapitel IV
+ awr_aurora_line_khan_defeated_no:0 "@warning_icon! #X Bringt den [awr_murder_khan|E] zu Fall. Der Krieg beginnt, sobald die Stämme versammelt sind.#!"
+ awr_aurora_line_khan_defeated_war:0 "@warning_icon! #X Ihr seid im Krieg mit dem [awr_murder_khan|E]. Setzt ihm zu, bis er sich Euch stellen muss.#!"
+ awr_aurora_line_khan_defeated_ok:0 "@check_icon! #P Der [awr_murder_khan|E] ist tot.#!"

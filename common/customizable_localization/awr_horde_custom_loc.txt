@@ -1,0 +1,18 @@
+﻿# Alle Wege führen nach Rom – Kapitel IV, Zeile "Mörder-Khan besiegt" (Issue #65)
+# Scope: Besitzer der Geschichte. Nutzung: [Story.GetOwner.Custom('AwrAuroraKhanDefeatedLine')]
+
+AwrAuroraKhanDefeatedLine = {
+	type = character
+	text = {
+		trigger = { has_character_flag = awr_khan_defeated }
+		localization_key = awr_aurora_line_khan_defeated_ok
+	}
+	text = {
+		trigger = { awr_horde_war_trigger = yes }
+		localization_key = awr_aurora_line_khan_defeated_war
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_khan_defeated_no
+	}
+}

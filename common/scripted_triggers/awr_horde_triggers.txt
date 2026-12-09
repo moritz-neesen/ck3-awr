@@ -1,0 +1,42 @@
+﻿# Alle Wege führen nach Rom – Krieg, Herausforderung und Zweikampf (Issue #65, Plan 2.4 Schritte 5–9).
+# Effekte: common/scripted_effects/awr_horde_effects.txt
+
+# Scope: Aurora. Hat sie Leons Lektion $N$ gelernt? (Kette in Reihenfolge, var:awr_leon_lessons = Zahl der erledigten, #55)
+awr_horde_lesson_trigger = {
+	exists = var:awr_leon_lessons
+	var:awr_leon_lessons >= $N$
+}
+
+# Scope: Aurora. Führt sie gerade den Rachekrieg gegen den Khan?
+awr_horde_war_trigger = {
+	any_character_war = { using_cb = awr_khan_vengeance_war }
+}
+
+# Scope: Aurora. Kann der Rachekrieg (wieder) beginnen? Die Stämme sind gesammelt, der Khan ist noch nicht besiegt.
+awr_horde_can_start_trigger = {
+	character:awr_aurora ?= this
+	is_alive = yes
+	is_imprisoned = no
+	awr_tribes_gathered_trigger = yes
+	NOT = { has_character_flag = awr_khan_defeated }
+	NOT = { awr_horde_war_trigger = yes }
+}
+
+# Scope: Charakter, root = Aurora. Ein Gegner für den Rachekrieg: lebt und hält Land.
+awr_horde_khan_target_trigger = {
+	is_alive = yes
+	is_landed = yes
+	NOT = { this = root }
+}
+
+# Scope: Aurora. Ausgang des Zweikampfs nach var:awr_duel_score (Lektionen und Entscheidungen)
+awr_horde_duel_clean_trigger = {
+	var:awr_duel_score >= awr_horde_duel_clean_value
+}
+awr_horde_duel_close_trigger = {
+	var:awr_duel_score >= awr_horde_duel_close_value
+	var:awr_duel_score < awr_horde_duel_clean_value
+}
+awr_horde_duel_bloody_trigger = {
+	var:awr_duel_score < awr_horde_duel_close_value
+}

@@ -108,31 +108,20 @@ awr_aurora_chapter_3_goal_trigger = {
 	}
 }
 
-# Aurora, Kapitel III – The Throne of Grass. Scope: Besitzer
-# (a) "Become a Great Conqueror" (Flag had_laamp_conq_decision) – sie oder ein Vorfahre in der Geschichte
-# (b) Titel mindestens Königsebene mit Hauptstadt in der Steppe (world_steppe)
+# Aurora, Kapitel IV – The Horde (Issue #65): die Stämme gesammelt (#64), den Mörder-Khan besiegt (Zweikampf),
+# Eroberer (Lohn des Zweikampfs, awr_horde_rewards_effect). Scope: Besitzer
 awr_aurora_chapter_4_goal_trigger = {
 	custom_tooltip = {
-		text = awr_aurora_chapter_4_goal_conqueror_tt
-		any_owned_story = {
-			story_type = awr_story_aurora
-			any_in_list = {
-				variable = awr_owners
-				has_character_flag = had_laamp_conq_decision
-			}
-		}
+		text = awr_aurora_chapter_4_goal_tribes_tt
+		awr_tribes_gathered_trigger = yes
 	}
 	custom_tooltip = {
-		text = awr_aurora_chapter_4_goal_steppe_tt
-		any_held_title = {
-			OR = {
-				tier = tier_kingdom
-				tier = tier_empire
-				tier = tier_hegemony
-			}
-			is_landless_type_title = no
-			title_capital_county.title_province ?= { geographical_region = world_steppe }
-		}
+		text = awr_aurora_chapter_4_goal_khan_tt
+		has_character_flag = awr_khan_defeated
+	}
+	custom_tooltip = {
+		text = awr_aurora_chapter_4_goal_conqueror_tt
+		has_trait = conqueror
 	}
 }
 
