@@ -330,7 +330,8 @@ awr_aurora_arrival_on_action = {
 awr_rest_on_action = {
 	trigger = { has_character_flag = awr_resting }
 	effect = {
-		delay_travel_plan = { days = 3 }
+		# delay_travel_plan needs the travel plan scope (vanilla: mp_delay_travel_plan in 00_travel_effects.txt)
+		current_travel_plan ?= { delay_travel_plan = { days = 3 } }
 		send_interface_toast = {
 			title = awr_rest_toast_t
 			left_icon = root
