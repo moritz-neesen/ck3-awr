@@ -1,0 +1,138 @@
+﻿# Alle Wege führen nach Rom – Aurora: die verschleierte Gestalt (Issue #60, Plan 2.6)
+#
+# Eine verschleierte Gestalt, nie klar zu sehen, steht bei jedem Omen da und sagt einen kurzen Satz.
+# Wer sie ist, bleibt offen; erst im Zweikampf (D5, #65) zeigt sie sich als der alte Schamane.
+# Es gibt nur EINE Gestalt im ganzen Spiel: global_var:awr_stranger.
+#
+# ===== So ruft ein anderes Paket die Gestalt auf =====
+#
+# 1) Eigenes kleines Event mit einem Satz (awr_stranger.1), Scope: Aurora:
+#
+#      awr_stranger_appear_effect = { LINE = hagia_sophia }
+#
+#    LINE = einer der Schlüssel unten. Das Event kommt sofort (trigger_event ohne Tage);
+#    wer es später will, ruft den Effekt im immediate eines eigenen, verzögerten Events auf.
+#
+# 2) Die Gestalt im EIGENEN Event zeigen (z. B. der Schamane in D4, der Zweikampf in D5):
+#
+#      immediate = { awr_stranger_ensure_effect = yes }   # setzt scope:awr_stranger
+#      right_portrait = {
+#          character = scope:awr_stranger
+#          animation = scheme                              # oder personality_rational, storyteller …
+#          outfit_tags = { western_stealth_hood }          # Kapuze mit Tuch vor dem Gesicht (wie vanilla)
+#          hide_info = yes                                 # kein Name, kein Tooltip, kein Klick
+#      }
+#      # Den Satz im eigenen desc: $awr_stranger_line_<LINE>$ in der Lokalisierung,
+#      # z. B. "... Eine Stimme unter der Kapuze: $awr_stranger_line_shaman$"
+#      # Danach das Flag setzen, wenn andere es abfragen sollen:
+#      add_character_flag = awr_stranger_seen_<LINE>
+#    Nach der Enthüllung (D5) kann das Paket outfit_tags und hide_info weglassen und
+#    awr_stranger_unveil_effect aufrufen.
+#
+# Schlüssel für LINE (Text: localization/*/awr_stranger_l_*.yml, awr_stranger_line_<LINE>):
+#   hagia_sophia  – Hagia Sophia, erste Erscheinung (A5, #48)
+#   jerusalem     – Jerusalem, vor der ersten trüben Vision (A5, #48)
+#   somnath       – Somnath, Warnung vor dem, der für sie betet und sie verkauft hat (C1, #56)
+#   dunhuang      – Dunhuang, neben der gemalten Frau aus Licht (C2, #57)
+#   massacre      – vor dem Massaker (D2, #62)
+#   shaman        – Stammessituation "Der Schamane" (D4, #64)
+#   combat        – Zweikampf, Enthüllung: der Schamane ruft das Licht der Alan Qo'a aus (D5, #65)
+#   west          – Kapitel V, "The Stranger, Once More", auf einem Hügel über dem Lager (E1, #66)
+#
+# Zustand:
+#   global_var:awr_stranger           – die Gestalt (Charakter)
+#   Flag awr_stranger                 – auf der Gestalt
+#   Flag awr_stranger_seen_<LINE>     – auf Aurora, sobald sie diesen Satz gehört hat
+#   Variable awr_stranger_count       – auf Aurora, Zahl der Erscheinungen
+#   Flag awr_stranger_unveiled        – auf der Gestalt, nach der Enthüllung (D5)
+
+# Scope: Aurora (oder jeder Charakter, an dessen Ort die Gestalt stehen soll).
+# Sorgt dafür, dass die Gestalt lebt und in der Nähe ist, und setzt scope:awr_stranger.
+# Erschafft sie beim ersten Aufruf; neu, falls sie tot ist oder ein Land hält.
+# Steht sie im Pool, bei einem fremden Hof oder im Kerker, kommt sie in den Pool an Auroras Ort.
+# Ist sie schon Höfling von Aurora (nach D5), bleibt sie, wo sie ist.
+awr_stranger_ensure_effect = {
+	save_scope_as = awr_stranger_host
+	if = {
+		limit = {
+			OR = {
+				NOT = { exists = global_var:awr_stranger }
+				global_var:awr_stranger = {
+					OR = {
+						is_alive = no
+						is_ruler = yes
+					}
+				}
+			}
+		}
+		awr_stranger_create_effect = yes
+	}
+	global_var:awr_stranger = {
+		save_scope_as = awr_stranger
+		if = {
+			limit = { NOT = { is_courtier_of = scope:awr_stranger_host } }
+			if = {
+				limit = { is_imprisoned = yes }
+				release_from_prison = yes
+			}
+			move_to_pool_at = scope:awr_stranger_host.location
+		}
+	}
+}
+
+# Scope: Aurora. Erschafft die Gestalt (intern; nur über awr_stranger_ensure_effect aufrufen).
+# Ein alter Mann aus der Steppe (Kerait, Tengri), den unter dem Schleier niemand erkennt.
+# Merkmal awr_veiled: altert nicht und stirbt keines natürlichen Todes (er muss bis Kapitel V leben).
+awr_stranger_create_effect = {
+	create_character = {
+		name = awr_stranger_name
+		age = 60
+		gender_female_chance = 0
+		culture = culture:kerait
+		faith = faith:tengri_pagan
+		dynasty = none
+		location = scope:awr_stranger_host.location
+		trait = awr_veiled
+		trait = intellect_good_3
+		trait = patient
+		trait = calm
+		learning = 18
+		diplomacy = 8
+		martial = 6
+		stewardship = 4
+		intrigue = 12
+		prowess = 6
+		health = 7
+		save_scope_as = awr_stranger_new
+	}
+	scope:awr_stranger_new = {
+		add_character_flag = awr_stranger
+		add_character_flag = use_stealth_clothes # vanilla: Kapuze und Kleidung der Heimlichkeit überall
+	}
+	set_global_variable = { name = awr_stranger value = scope:awr_stranger_new }
+	awr_log_effect = { MSG = "Stranger: Gestalt erschaffen" }
+}
+
+# Scope: Aurora. Die Gestalt erscheint und sagt einen Satz (Event awr_stranger.1).
+# $LINE$ = Schlüssel aus der Liste oben (ohne flag:).
+awr_stranger_appear_effect = {
+	awr_stranger_ensure_effect = yes
+	save_scope_value_as = { name = awr_stranger_line value = flag:$LINE$ }
+	add_character_flag = awr_stranger_seen_$LINE$
+	change_variable = { name = awr_stranger_count add = 1 }
+	awr_log_effect = { MSG = "Stranger: Erscheinung $LINE$" }
+	trigger_event = awr_stranger.1
+}
+
+# Scope: beliebig. Die Enthüllung (D5): die Gestalt legt den Schleier ab.
+# Danach zeigen Porträts ohne outfit_tags/hide_info sein Gesicht.
+awr_stranger_unveil_effect = {
+	global_var:awr_stranger ?= {
+		if = {
+			limit = { has_character_flag = use_stealth_clothes }
+			remove_character_flag = use_stealth_clothes
+		}
+		add_character_flag = awr_stranger_unveiled
+	}
+	awr_log_effect = { MSG = "Stranger: enthüllt" }
+}

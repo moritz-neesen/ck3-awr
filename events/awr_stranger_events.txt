@@ -1,0 +1,106 @@
+﻿# Alle Wege führen nach Rom – Aurora: die verschleierte Gestalt (Issue #60, Plan 2.6)
+# Aufruf nur über awr_stranger_appear_effect = { LINE = … } (common/scripted_effects/awr_stranger_effects.txt).
+namespace = awr_stranger
+
+# .1 – Die Gestalt erscheint und sagt einen Satz. scope:awr_stranger, scope:awr_stranger_line (flag)
+awr_stranger.1 = {
+	type = character_event
+	title = awr_stranger.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_stranger_line ?= flag:hagia_sophia }
+				desc = awr_stranger.1.desc_hagia_sophia
+			}
+			triggered_desc = {
+				trigger = { scope:awr_stranger_line ?= flag:jerusalem }
+				desc = awr_stranger.1.desc_jerusalem
+			}
+			triggered_desc = {
+				trigger = { scope:awr_stranger_line ?= flag:somnath }
+				desc = awr_stranger.1.desc_somnath
+			}
+			triggered_desc = {
+				trigger = { scope:awr_stranger_line ?= flag:dunhuang }
+				desc = awr_stranger.1.desc_dunhuang
+			}
+			triggered_desc = {
+				trigger = { scope:awr_stranger_line ?= flag:massacre }
+				desc = awr_stranger.1.desc_massacre
+			}
+			triggered_desc = {
+				trigger = { scope:awr_stranger_line ?= flag:shaman }
+				desc = awr_stranger.1.desc_shaman
+			}
+			triggered_desc = {
+				trigger = { scope:awr_stranger_line ?= flag:combat }
+				desc = awr_stranger.1.desc_combat
+			}
+			triggered_desc = {
+				trigger = { scope:awr_stranger_line ?= flag:west }
+				desc = awr_stranger.1.desc_west
+			}
+			desc = awr_stranger.1.desc_fallback
+		}
+	}
+	theme = faith
+	# Hintergrund je Ort; sonst die Gegend, in der Aurora steht
+	override_background = {
+		trigger = { scope:awr_stranger_line ?= flag:hagia_sophia }
+		reference = temple_church
+	}
+	override_background = {
+		trigger = { scope:awr_stranger_line ?= flag:jerusalem }
+		reference = holy_site_jerusalem
+	}
+	override_background = {
+		trigger = { scope:awr_stranger_line ?= flag:somnath }
+		reference = temple
+	}
+	override_background = {
+		trigger = { scope:awr_stranger_line ?= flag:dunhuang }
+		reference = tgp_temple_asia
+	}
+	override_background = {
+		trigger = { scope:awr_stranger_line ?= flag:shaman }
+		reference = mpo_tent_interior_mongol
+	}
+	override_background = {
+		trigger = {
+			OR = {
+				scope:awr_stranger_line ?= flag:massacre
+				scope:awr_stranger_line ?= flag:combat
+			}
+		}
+		reference = wilderness_steppe
+	}
+	override_background = {
+		trigger = { scope:awr_stranger_line ?= flag:west }
+		reference = army_camp
+	}
+	override_background = {
+		reference = wilderness
+	}
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:awr_stranger
+		animation = scheme
+		outfit_tags = { western_stealth_hood }
+		hide_info = yes
+	}
+	trigger = { character:awr_aurora ?= this }
+
+	immediate = {
+		awr_log_effect = { MSG = "Stranger: awr_stranger.1" }
+	}
+
+	option = { # Hinterher
+		name = awr_stranger.1.a
+	}
+	option = { # Gehen lassen
+		name = awr_stranger.1.b
+	}
+}

@@ -41,6 +41,7 @@ Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: n
 | `awr_aurora_kidnap` | The holder of her county starts an abduction scheme against her | any time |
 | `awr_aurora_convent` | Handover to the Pope: convent in Rome | any time |
 | `awr_aurora_follower_<key>` | The follower offers to join (his event): soldier, caravan, merchant, scholar, chaplain, smuggler, bard, huntsman | any time |
+| `awr_aurora_stranger`, `awr_aurora_stranger_west` | The veiled stranger appears where Aurora is and says one line (`awr_stranger.1`; Hagia Sophia or chapter V line). Other lines: `awr_test_aurora_stranger_effect = { LINE = <key> }` in the console (keys in `awr_stranger_effects.txt`) | any time |
 
 The flight itself: start as Sergios, `awr_naples_skip`, then play the takeover.
 

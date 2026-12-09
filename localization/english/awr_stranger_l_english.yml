@@ -1,0 +1,31 @@
+﻿l_english:
+ # The veiled stranger (events/awr_stranger_events.txt, common/scripted_effects/awr_stranger_effects.txt)
+ # The lines: other events can include them with $awr_stranger_line_<key>$
+ awr_stranger_line_hagia_sophia:0 "“The road to Rome runs through the rising sun.”"
+ awr_stranger_line_jerusalem:0 "“It will show you everything at once. Remember all of it.”"
+ awr_stranger_line_somnath:0 "“The one who prays for you every night sold you once. Ask him the price.”"
+ awr_stranger_line_dunhuang:0 "“They painted her before you were born.”"
+ awr_stranger_line_massacre:0 "“The grass will burn.”"
+ awr_stranger_line_shaman:0 "“The light came to Alan Qo'a through the smoke hole of her tent. To you it came through a roof of gold.”"
+ awr_stranger_line_combat:0 "“The light of Alan Qo'a has come back!”"
+ awr_stranger_line_west:0 "“You followed the sun east. Now it follows you west.”"
+
+ awr_stranger_name:0 "Ebügen"
+
+ awr_stranger.1.t:0 "The Veiled Stranger"
+ awr_stranger.1.desc_hagia_sophia:0 "When the light is gone, the church is full of ordinary people again: candle sellers, a priest, a woman with a crying child. One of them does not move. A veiled figure stands under the dome and looks straight at me.\n\n$awr_stranger_line_hagia_sophia$\n\nA crowd of pilgrims passes between us. When they are gone, so is the figure."
+ awr_stranger.1.desc_jerusalem:0 "At the door of the Holy Sepulchre a veiled figure waits, as if it knew I would come. The same one as under the dome in Constantinople. I would know that stillness anywhere.\n\n$awr_stranger_line_jerusalem$\n\nThen it steps aside and lets me in."
+ awr_stranger.1.desc_somnath:0 "The bells of the temple have stopped. On the steps sits a veiled figure, alone among the pilgrims, and nobody else seems to see it.\n\n$awr_stranger_line_somnath$\n\nI turn to look for Nikolaos. When I turn back, the steps are empty."
+ awr_stranger.1.desc_dunhuang:0 "In the lamplight the painted woman rides at the head of her horsemen, her face bright with gold leaf. A veiled figure stands beside the wall, so close that the cloth nearly touches the paint.\n\n$awr_stranger_line_dunhuang$\n\nThe lamp gutters. When it flares again, I am alone with the painted faces."
+ awr_stranger.1.desc_massacre:0 "At dusk a figure on foot crosses our path, veiled and leaning on a staff. The horses shy from it.\n\n$awr_stranger_line_massacre$\n\nIt walks on into the grass without looking back. Nobody in the camp wants to talk about it at supper."
+ awr_stranger.1.desc_shaman:0 "The old shaman throws juniper on the fire and sings until the smoke hangs low under the roof of the ger. Then he tells the story of Alan Qo'a, the widow whose sons were born of light. His face stays in the shadow of his hood, but I feel his eyes on me the whole time.\n\n$awr_stranger_line_shaman$"
+ awr_stranger.1.desc_combat:0 "The Khan lies in the dust, and the sun stands over the hills at my back. Into the silence an old voice cries out from among the riders. A veiled man raises his staff, and I know him: the figure under the dome, on the temple steps, beside the painted wall.\n\n#EMP $awr_stranger_line_combat$#!\n\nOne by one, the Khan's men get down from their horses."
+ awr_stranger.1.desc_west:0 "On the hill above the camp a figure stands against the evening sky, veiled and leaning on a staff. The sentries swear that nobody went up there.\n\n$awr_stranger_line_west$\n\nI ride up alone. At the top there is only grass, flattened where someone stood."
+ awr_stranger.1.desc_fallback:0 "A veiled figure stands at the edge of the crowd and watches me. When I look again, it is gone."
+ awr_stranger.1.a:0 "Wait! Who are you?"
+ awr_stranger.1.b:0 "Let it go. It always comes back."
+
+ # Trait (common/traits/awr_stranger_traits.txt)
+ trait_awr_veiled:0 "Veiled"
+ trait_awr_veiled_desc:0 "This character never shows a face and does not seem to age."
+ trait_awr_veiled_character_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] never shows a face and does not seem to age."

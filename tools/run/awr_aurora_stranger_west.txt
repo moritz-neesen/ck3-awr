@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: die verschleierte Gestalt erscheint (Satz für Kapitel V)
+awr_test_aurora_stranger_effect = { LINE = west }
