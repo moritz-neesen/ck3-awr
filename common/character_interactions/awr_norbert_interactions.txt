@@ -1,0 +1,421 @@
+﻿# Alle Wege führen nach Rom – Interaktion für Norbert (Nachtrag zu #25, docs/plan_norbert.md 7.4)
+#
+# "Dem Kardinal predigen": Norbert gewinnt Kardinäle für seinen Ritus, bevor er Erzbischof ist. Die Vanilla-
+# Interaktion sway_ruler_to_my_rite_interaction (pam_interactions.txt) erreicht ferne Kardinäle nicht
+# (pam_rite_sway_clergy_reach_trigger). Diese Kopie hat keine Reichweitengrenze und gilt nur für Kardinäle der
+# katholischen Kirche (faith:catholic, clerical_elector_title, Titel d_cd_*) eines anderen Ritus.
+# Sonst wie Vanilla 1.21.1.1: Kosten, Abklingzeit 5 Jahre je Ziel, Optionen, Annahme der KI, Wirkung
+# (pam_sway_to_rite_on_accept_effect). Bei Ablehnung zusätzlich die laute Tat (awr_norbert_loud_action_effect).
+# Die Vanilla-Interaktion bleibt unverändert.
+
+awr_norbert_preach_cardinal_interaction = {
+	category = interaction_category_religion
+	icon = icon_rite
+	interface_priority = 44
+	common_interaction = yes
+
+	use_diplomatic_range = no
+	ai_maybe = yes
+	ai_min_reply_days = 1
+	ai_max_reply_days = 5
+	popup_on_receive = yes
+	notification_text = awr_norbert_preach_cardinal_interaction_notification
+
+	desc = awr_norbert_preach_cardinal_interaction_desc
+
+	is_shown = {
+		# Nur der Spieler mit Norberts Geschichte, ab Kapitel III (dann ist er ein Kirchenfürst mit Land)
+		scope:actor = {
+			is_ai = no
+			any_owned_story = {
+				story_type = awr_story_norbert
+				var:awr_chapter >= 3
+			}
+			faith = faith:catholic
+			faith = scope:recipient.faith
+			rite != scope:recipient.rite
+			# Als Papst erreicht er mit der Vanilla-Interaktion den ganzen Glauben
+			NOT = { faith.religious_head ?= this }
+		}
+		scope:actor != scope:recipient
+		# Ziel: Inhaber eines katholischen Kardinalstitels
+		scope:recipient = {
+			exists = clerical_elector_title
+		}
+		faith:catholic = {
+			any_clerical_elector_title = { holder ?= scope:recipient }
+		}
+	}
+
+	cooldown_against_recipient = { years = 5 }
+
+	is_valid_showing_failures_only = {
+		scope:actor = {
+			custom_tooltip = {
+				text = awr_norbert_preach_cardinal_clergy_tt
+				pam_is_clergy_ruler_trigger = yes
+			}
+			NOR = {
+				is_at_war_with = scope:recipient
+				has_trait = incapable
+				is_adult = no
+			}
+		}
+		scope:recipient = {
+			NOR = {
+				is_adult = no
+				has_trait = incapable
+				custom_tooltip = {
+					text = sway_ruler_to_my_rite_interaction_hor_tt
+					rite.head_of_rite ?= this
+					NOT = { pam_sway_to_rite_head_of_faith_reclaims_trigger = { ACTOR = scope:puppet_or_actor } }
+				}
+				custom_tooltip = {
+					text = sway_ruler_to_my_rite_interaction_hof_tt
+					OR = {
+						scope:puppet_or_actor.religious_head_or_challenger ?= this
+						primary_title ?= { is_head_of_faith = yes }
+					}
+				}
+			}
+		}
+	}
+
+	cost = {
+		piety = {
+			value = pam_sway_ruler_to_my_rite_cost_value
+			if = {
+				limit = { scope:pam_sway_disputation ?= yes }
+				add = medium_piety_value
+			}
+		}
+	}
+
+	# Optionen wie Vanilla (Druckmittel, Kirche beschenken, Disputation, Gefallen versprechen)
+	#Use hook
+	send_option = {
+		is_valid = {
+			scope:puppet_or_actor = {
+				has_usable_hook = scope:recipient
+			}
+			scope:recipient = {
+				NOT = { is_imprisoned_by = scope:puppet_or_actor }
+			}
+		}
+		flag = hook
+		localization = SCHEME_HOOK
+	}
+	# Endow their church - paid to the recipient on acceptance
+	send_option = {
+		is_shown = {
+			scope:puppet_or_actor ?= {
+				pam_is_clergy_ruler_trigger = yes
+				has_treasury = yes
+			}
+			scope:puppet_or_actor = scope:actor
+			trigger_if = {
+				limit = { scope:actor = { is_ai = yes } }
+				scope:recipient = {
+					OR = {
+						is_ai = no
+						any_held_title = { has_clerical_region = yes }
+						highest_held_title_tier >= tier_kingdom
+					}
+				}
+			}
+		}
+		is_valid = {
+			scope:puppet_or_actor = {
+				treasury >= pam_sway_to_rite_endowment_cost_value
+			}
+		}
+		flag = pam_sway_endowment
+		localization = PAM_SWAY_TO_RITE_ENDOWMENT_OPTION
+	}
+	# Theological disputation - unlocked by scholarly renown, costs extra piety
+	send_option = {
+		is_shown = {
+			scope:puppet_or_actor ?= {
+				pam_is_clergy_ruler_trigger = yes
+			}
+			scope:puppet_or_actor = scope:actor
+		}
+		is_valid = {
+			custom_tooltip = {
+				text = PAM_SWAY_TO_RITE_DISPUTATION_REQUIRES_SCHOLAR
+				scope:puppet_or_actor = {
+					has_trait = lifestyle_scholar
+					has_trait_xp = {
+						trait = lifestyle_scholar
+						value >= 60
+					}
+				}
+			}
+			scope:puppet_or_actor = {
+				piety >= pam_sway_to_rite_disputation_piety_total_value
+			}
+		}
+		flag = pam_sway_disputation
+		localization = PAM_SWAY_TO_RITE_DISPUTATION_OPTION
+	}
+	# Pledge a favor - only worth anything to a prelate who can call it in against our treasury
+	send_option = {
+		is_shown = {
+			scope:puppet_or_actor ?= {
+				pam_is_clergy_ruler_trigger = yes
+				has_treasury = yes
+			}
+			scope:puppet_or_actor = scope:actor
+			trigger_if = {
+				limit = { scope:actor = { is_ai = yes } }
+				scope:actor = { has_trait = trusting }
+			}
+		}
+		is_valid = {
+			scope:recipient = {
+				can_add_hook = {
+					target = scope:puppet_or_actor
+					type = favor_hook
+				}
+			}
+		}
+		flag = pam_sway_pledge_favor
+		localization = PAM_SWAY_TO_RITE_PLEDGE_FAVOR_OPTION
+	}
+	should_use_extra_icon = {
+		scope:puppet_or_actor = { has_usable_hook = scope:recipient }
+	}
+	extra_icon = "gfx/interface/icons/character_interactions/hook_icon.dds"
+
+	send_options_exclusive = no
+
+	auto_accept = {
+		custom_description = {
+			text = "spending_hook"
+			subject = scope:puppet_or_actor
+			object = scope:recipient
+			scope:hook = yes
+			scope:puppet_or_actor = { has_strong_hook = scope:recipient }
+			NOT = { scope:recipient = { has_character_flag = ai_will_not_convert } }
+		}
+	}
+
+	on_accept = {
+		# Wie Vanilla: der Kardinal nimmt den Ritus an (set_character_rite), Toast, Katalysator der Kirche
+		pam_sway_to_rite_on_accept_effect = yes
+		scope:actor = { awr_norbert_cardinal_won_effect = yes }
+	}
+
+	on_decline = {
+		# Wie Vanilla (-10 Meinung des Kardinals), dazu die laute Tat: der Papst hört davon, die Kirche spürt einen
+		# gefährlichen Ritus (wie ein bloßgestellter Bischof oder ein bekehrter Fürst)
+		pam_sway_to_rite_on_decline_effect = yes
+		scope:actor = { awr_norbert_loud_action_effect = yes }
+	}
+
+	on_decline_summary = awr_norbert_preach_cardinal_decline_summary
+
+	# Annahme der KI: Kopie von sway_ruler_to_my_rite_interaction (Vanilla 1.21.1.1)
+	ai_accept = {
+		base = -15
+
+		celestial_hierarchy_acceptance_modifier = {
+			ACTOR = scope:puppet_or_actor
+			RECIPIENT = scope:recipient
+		}
+
+		religion_sway_to_rite_default_modifier = yes
+		modifier = { # The Head of Faith calling them back to the mainline rite eases the Head of Rite refusal
+			add = 100
+			scope:recipient.rite.head_of_rite ?= scope:recipient
+			pam_sway_to_rite_head_of_faith_reclaims_trigger = { ACTOR = scope:puppet_or_actor }
+			desc = PAM_SWAY_HEAD_OF_FAITH_REASON
+		}
+		modifier = {
+			desc = ASK_FOR_CONVERSION_RECIPIENT_WILL_NOT_ACCEPT
+			add = -1500
+			scope:recipient = {
+				has_character_flag = ai_will_not_convert
+			}
+		}
+		modifier = { # Endowing their church sweetens the petition
+			add = 25
+			scope:pam_sway_endowment ?= yes
+			desc = PAM_SWAY_ENDOWMENT_REASON
+		}
+		modifier = { # Doubly so when our rite blesses such transactions
+			add = 20
+			scope:pam_sway_endowment ?= yes
+			scope:puppet_or_actor = {
+				OR = {
+					rite = { rite_has_parameter = tenet_simony_ecclesiastical_purchase }
+					has_personal_tenet_flag = tenet_simony_ecclesiastical_purchase
+				}
+			}
+			desc = PAM_SWAY_ENDOWMENT_SIMONY_REASON
+		}
+		modifier = { # Hard to gainsay a doctor of scripture in open disputation
+			add = {
+				value = scope:puppet_or_actor.learning
+				subtract = scope:recipient.learning
+				multiply = 2
+				min = 0
+				add = 20
+			}
+			scope:pam_sway_disputation ?= yes
+			desc = PAM_SWAY_DISPUTATION_REASON
+		}
+		modifier = { # They would hold a favor over us
+			add = 30
+			scope:pam_sway_pledge_favor ?= yes
+			desc = PAM_SWAY_PLEDGE_FAVOR_REASON
+		}
+		modifier = { # Asking our own liege or above
+			add = -80
+			scope:puppet_or_actor ?= { pam_is_clergy_ruler_trigger = yes }
+			scope:recipient = {
+				is_liege_or_above_of = scope:puppet_or_actor
+			}
+			desc = PAM_SWAY_LIEGE_REASON
+		}
+		modifier = { # Prelate recipients resist; eases as their diocese converts to our rite
+			add = {
+				value = -75
+				add = pam_sway_to_rite_diocese_momentum_value
+			}
+			scope:puppet_or_actor ?= { pam_is_clergy_ruler_trigger = yes }
+			scope:recipient = {
+				any_held_title = { has_clerical_region = yes }
+			}
+			desc = PAM_SWAY_RECIPIENT_PRELATE_REASON
+		}
+		modifier = { # Mirrors the diocese-adjacency rule the AI targeting always follows
+			add = -60
+			scope:puppet_or_actor ?= { pam_is_clergy_ruler_trigger = yes }
+			scope:recipient = {
+				any_held_title = { has_clerical_region = yes }
+				NOR = {
+					superior ?= scope:puppet_or_actor
+					is_liege_or_above_of = scope:puppet_or_actor
+					capital_county.clerical_region_title.holder ?= scope:puppet_or_actor
+				}
+			}
+			NOT = {
+				pam_rite_sway_adjacent_diocese_trigger = {
+					ACTOR = scope:puppet_or_actor
+					RECIPIENT = scope:recipient
+				}
+			}
+			desc = PAM_SWAY_DISTANT_PRELATE_REASON
+		}
+		modifier = { # Independent recipient of higher rank
+			add = -60
+			scope:puppet_or_actor ?= { pam_is_clergy_ruler_trigger = yes }
+			scope:recipient = {
+				is_independent_ruler = yes
+				government_is_religious_trigger = no
+				highest_held_title_tier > scope:puppet_or_actor.highest_held_title_tier
+				NOT = { is_liege_or_above_of = scope:puppet_or_actor }
+			}
+			desc = PAM_SWAY_INDEPENDENT_SECULAR_REASON
+		}
+		modifier = { # Actor's piety level
+			add = {
+				value = scope:puppet_or_actor.piety_level
+				multiply = 5
+			}
+			scope:puppet_or_actor ?= {
+				pam_is_clergy_ruler_trigger = yes
+				piety_level >= 1
+			}
+			desc = PAM_SWAY_MY_PIETY_REASON
+		}
+		modifier = { # Their own diocese is already turning to our rite
+			add = pam_sway_to_rite_diocese_momentum_value
+			scope:puppet_or_actor ?= { pam_is_clergy_ruler_trigger = yes }
+			scope:recipient = { is_ruler = yes }
+			pam_sway_to_rite_diocese_momentum_value > 0
+			desc = PAM_SWAY_DIOCESE_MOMENTUM_REASON
+		}
+		modifier = { # More likely for secular rulers to accept during instability
+			add = 20
+			situation:the_christian_church ?= {
+				OR = {
+					situation_participant_group:christian_regular_main_power_rulers = {
+						participant_group_has_character = scope:recipient
+						has_participant_group_parameter = the_christian_church_easier_sway_to_rite
+					}
+					situation_participant_group:christian_regular_secondary_powers_rulers = {
+						participant_group_has_character = scope:recipient
+						has_participant_group_parameter = the_christian_church_easier_sway_to_rite
+					}
+				}
+			}
+			desc = CHRISTIAN_CHURCH_PHASE_REASON
+		}
+		modifier = {
+			add = 10
+			desc = SWAY_TO_RITE_CATHEDRAL_STARTED_REASON
+			scope:puppet_or_actor ?= {
+				has_character_modifier = pam_grand_cathedral_started_modifier
+			}
+		}
+		modifier = {
+			add = 20
+			desc = SWAY_TO_RITE_CATHEDRAL_COMPLETED_REASON
+			scope:puppet_or_actor ?= {
+				has_character_modifier = pam_grand_cathedral_completed_modifier
+			}
+		}
+		modifier = {
+			add = ecclesiastical_domicile_estate_easier_sway_to_rite_1
+			desc = SWAY_TO_RITE_ESTATE_REASON
+			scope:puppet_or_actor ?= {
+				domicile ?= {
+					has_domicile_parameter = estate_easier_sway_to_rite_1
+				}
+			}
+		}
+		modifier = {
+			add = ecclesiastical_domicile_estate_easier_sway_to_rite_2
+			desc = SWAY_TO_RITE_ESTATE_REASON
+			scope:puppet_or_actor ?= {
+				domicile ?= {
+					has_domicile_parameter = estate_easier_sway_to_rite_2
+				}
+			}
+		}
+		modifier = {
+			add = ecclesiastical_domicile_acceptance_minor_value_1
+			desc = ESTATE_SWAY_CHAPTER_REASON
+			scope:puppet_or_actor ?= {
+				domicile ?= {
+					has_domicile_parameter = estate_sway_chapter_1
+				}
+			}
+		}
+		modifier = {
+			add = ecclesiastical_domicile_acceptance_minor_value_2
+			desc = ESTATE_SWAY_CHAPTER_REASON
+			scope:puppet_or_actor ?= {
+				domicile ?= {
+					has_domicile_parameter = estate_sway_chapter_2
+				}
+			}
+		}
+		modifier = {
+			add = ecclesiastical_domicile_acceptance_minor_value_3
+			desc = ESTATE_SWAY_CHAPTER_REASON
+			scope:puppet_or_actor ?= {
+				domicile ?= {
+					has_domicile_parameter = estate_sway_chapter_3
+				}
+			}
+		}
+	}
+
+	# Nur für den Spieler
+	ai_will_do = {
+		base = 0
+	}
+}

@@ -1234,3 +1234,16 @@ awr_norbert_simony_reform_effect = {
 	}
 	awr_log_effect = { MSG = "Norbert: Reform gegen die Simonie" }
 }
+
+# ===== Dem Kardinal predigen (awr_norbert_interactions.txt) =====
+
+# Scope: Norbert. Ein Kardinal hat seinen Ritus angenommen: Fenster sofort neu (Zähler "Kardinäle Eures Ritus"), Log
+awr_norbert_cardinal_won_effect = {
+	hidden_effect = {
+		random_owned_story = {
+			limit = { story_type = awr_story_norbert }
+			awr_story_norbert_update_display_effect = yes
+		}
+	}
+	awr_log_effect = { MSG = "Norbert: ein Kardinal nimmt seinen Ritus an" }
+}

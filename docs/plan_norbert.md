@@ -282,11 +282,21 @@ If it is above the limit, the proposal (tenets unchanged): replace `special_doct
   prelates (actor archbishop or higher with piety level ≥ 3; recipient holds a clerical region title), his liege chain
   (piety level ≥ 4), neighbours. As Pope (Head of Faith) the whole faith.
 - Cardinals are ordinary rulers; many hold a clerical region and are reachable through the prelate lane once he holds
-  an archbishopric. Before that only neighbours and his liege chain. No AWR interaction was added; open point below.
+  an archbishopric. Before that only neighbours and his liege chain.
+- **AWR interaction "Preach to the Cardinal"** (`awr_norbert_preach_cardinal_interaction`,
+  `common/character_interactions/awr_norbert_interactions.txt`): only for the player owner of `awr_story_norbert`
+  from chapter III; targets holders of a Catholic clerical elector title (`d_cd_*`) of another rite; no diplomatic
+  range; hidden while he is Pope (the vanilla sway reaches the whole faith then); needs `pam_is_clergy_ruler_trigger`.
+  A copy of `sway_ruler_to_my_rite_interaction`: cost `pam_sway_ruler_to_my_rite_cost_value`, cooldown 5 years per
+  target, the four send options, hook auto-accept, the full vanilla `ai_accept` (so a distant prelate-cardinal still
+  gets -75 prelate and -60 distant prelate), AI reply 1–5 days, own notification letter. Accept:
+  `pam_sway_to_rite_on_accept_effect` (as vanilla) and the window refreshes. Decline: vanilla
+  (-10 opinion of the cardinal) plus `awr_norbert_loud_action_effect` (Pope -10 opinion, heresy catalyst). The vanilla
+  interaction is unchanged; a cardinal in vanilla reach shows both (separate cooldowns). Hints: chapter III and IV
+  texts, the IV vision hint and the cardinal line point to it. Test: `run awr_norbert_cardinal.txt`.
 
 ### 7.5 Open points after the build
 - `is_clergy` after Purchase Sacred Land (Request Cardinalate needs it): test in game.
-- Cardinals far away are out of reach until he is an archbishop: accept, or add an AWR sway for cardinals.
 - The gift of land calls vanilla `purchase_land_interaction_effect` directly; tiger warns about `scope:defender` and
   `scope:capital_county` in vanilla branches that do not run for a county gift. Test the government change and the camp.
 - Divergence value at start (7.3).

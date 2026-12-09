@@ -1308,3 +1308,63 @@ awr_test_norbert_divergence_effect = {
 	}
 	awr_log_effect = { MSG = "Test: Norbert Abweichung" }
 }
+
+# Scope: Spieler (Norbert). "Dem Kardinal predigen" testen (awr_norbert_interactions.txt): Kapitel IV, Frömmigkeit,
+# Abklingzeit gegen alle Kardinäle weg, ein starkes Druckmittel auf einen fernen Kardinal eines anderen Ritus
+# (Annahme sicher; die anderen zeigen die normale Annahme). Braucht Land unter einer Theokratie (nach Kapitel III).
+awr_test_norbert_cardinal_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_norbert }
+		save_scope_as = awr_test_norbert
+		random_owned_story = {
+			limit = {
+				story_type = awr_story_norbert
+				var:awr_chapter < 4
+			}
+			awr_test_story_set_chapter_effect = { N = 4 }
+		}
+		add_piety = 1000
+		faith:catholic = {
+			every_clerical_elector_title = {
+				limit = { exists = holder }
+				holder = { save_scope_as = awr_test_cardinal }
+				scope:awr_test_norbert = {
+					remove_interaction_cooldown_against = {
+						interaction = awr_norbert_preach_cardinal_interaction
+						target = scope:awr_test_cardinal
+					}
+				}
+			}
+			random_clerical_elector_title = {
+				limit = {
+					exists = holder
+					holder = {
+						NOT = { rite = scope:awr_test_norbert.rite }
+						NOT = { this = scope:awr_test_norbert }
+					}
+				}
+				holder = {
+					save_scope_as = awr_test_cardinal_hooked
+					scope:awr_test_norbert = {
+						add_hook = {
+							type = strong_test_hook
+							target = scope:awr_test_cardinal_hooked
+						}
+					}
+				}
+			}
+		}
+		random_owned_story = {
+			limit = { story_type = awr_story_norbert }
+			awr_story_norbert_update_display_effect = yes
+		}
+		if = {
+			limit = { pam_is_clergy_ruler_trigger = no }
+			awr_log_effect = { MSG = "Test: Norbert Kardinal – kein Land unter einer Theokratie; erst Kapitel III (Heiliges Land kaufen)" }
+		}
+		awr_log_effect = { MSG = "Test: Norbert Kardinal vorbereitet (awr_test_cardinal_hooked hat ein starkes Druckmittel)" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Test: Norbert Kardinal – keine Norbert-Geschichte" }
+	}
+}

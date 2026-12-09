@@ -46,6 +46,7 @@ Built 2026-12-09, **not tested in game**. Play Norbert (`awr_norbert`); host nee
 | `awr_norbert_preach_win`, `_critical` | Complete the running preaching visit: success (county or 2–4 courtiers) / exceptional (the lord converts) | during a visit |
 | `awr_norbert_heresy` | The Pope declares Pauperes Christi a heresy (vanilla effect); within a month `awr_norbert.20` (recant or defy) | rite exists |
 | `awr_norbert_divergence` | Write the rite's divergence, the heresy limit (normal and zealous Pope) and whether a bull is possible now to the log | any time |
+| `awr_norbert_cardinal` | "Preach to the Cardinal": chapter IV (if lower), +1000 piety, the cooldown against every cardinal removed, a strong hook on one Catholic cardinal of another rite (log: `awr_test_cardinal_hooked`). Open a distant cardinal: the interaction is shown without range limit; with the hook option he accepts (rite changes, counter "Cardinals of Your Rite" rises); without it vanilla acceptance; a refusal costs -10 opinion of the cardinal and -10 of the Pope | landed theocrat (after chapter III) |
 
 Scripted tests: `tests/awr_norbert_tests.txt` (read-only: rite, story, Siegfried can sell), `tests/awx_norbert_tests.txt` (creates a preaching contract).
 
