@@ -1,0 +1,15 @@
+﻿# Alle Wege führen nach Rom – Der Fall von Neapel (events/awr_naples_events.txt)
+
+# Scope: Sergios. Der Prolog läuft: Sergios lebt, Aurora lebt, der Mord ist noch nicht geschehen (Jahres-Events, Diagnose, Legat)
+awr_naples_prologue_trigger = {
+	this = character:awr_sergios
+	is_alive = yes
+	character:awr_aurora ?= { is_alive = yes }
+	NOT = { has_global_variable = awr_naples_murder_done }
+}
+
+# Scope: Sergios. Ein Jahr mit dem Vater (.20–.28): Prolog läuft, und die Diagnose ist noch nicht gestellt
+awr_naples_year_trigger = {
+	awr_naples_prologue_trigger = yes
+	NOT = { has_global_variable = awr_naples_diagnosis_done }
+}

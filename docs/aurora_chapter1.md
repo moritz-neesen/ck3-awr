@@ -2,19 +2,24 @@
 
 Plan and decisions: Claude doc "Aurora – Revised Chapter I". This file lists what is built and where.
 
-## 1. The fall of Naples (`events/awr_naples_events.txt`, `common/scripted_effects/awr_naples_effects.txt`)
+## 1. The fall of Naples (`events/awr_naples_events.txt`, `common/scripted_effects/awr_naples_effects.txt`; prologue since #44)
+The player is Sergios for about one year; he starts healthy (no `cancer`, health 7, modifier `awr_sergios_hale_modifier`). Aurora is born 1055.5.1 (11 at the start, 12 at the flight). There is no oath and no tributary: the takeover is a conspiracy.
+
 | Event | Who | Content |
 |---|---|---|
-| `awr_naples.1` The Oath | Sergios (player or AI), game start | creates Father Nikolaos (`global_var:awr_nikolaos`); Naples becomes a tributary of the Pope (`start_tributary`, `tributary_settled`) |
-| `.2` Bedridden | Sergios, 8–12 days later | trait `incapable`; text in Aurora's voice |
-| `.3` The Legate | Sergios, 6–10 days later | creates the legate Ottaviano (`global_var:awr_papal_legate`), regent via diarchy |
-| `.4` The Deathbed | Sergios, 20–28 days later | Sergios dies; the player becomes Aurora (heir) |
-| `.11` (hidden) | Aurora, 1 day later | the legate stays regent of the child heir |
-| `.5` The Takeover | Aurora, 4–6 days later | Naples to the legate (vassal of the Pope); courtiers to the legate, Nikolaos to the Pope's court, only Irene stays; camp + pressed claim + story |
-| `.6` The Flight | Aurora, 1 day later | 75 gold, Irene guardian, Hunted starts, travel pulse `awr_aurora.1` starts |
+| `awr_naples.1` (hidden) | Sergios (player or AI), game start | creates Father Nikolaos (`global_var:awr_nikolaos`); schedules `.20`–`.28` and `.2`, each in its own window from the start |
+| `.20`–`.28` A Year with Her Father | Sergios, days 20–315 (one every ~5 weeks) | The Old Map, Lux Lucit in Tenebris, The Harbour, The Judgement (var `awr_father_judgement` on Aurora: `fair`/`harsh`/`mercy`), The Falcon, The Pope's Envoy, The Priest at Dawn (flag `awr_saw_nikolaos_secret`), The Emperor's Coin (artifact for Aurora, flag `awr_emperors_coin`), The Cough |
+| `.2` The Diagnosis | Sergios, days 345–375 | trait `cancer`; `awr_physicians_care_modifier` (+6 health) keeps him alive until the murder |
+| `.3` Last Rites | Sergios, 20–30 days later | trait `incapable`; Father Nikolaos hears his confession |
+| `.4` The Legate | Sergios, 1 day later | creates the legate Ottaviano (`global_var:awr_papal_legate`) and his man Corrado (`global_var:awr_legate_man`) at Sergios' court |
+| `.5` The Murder | Sergios (text in Aurora's voice), 1–2 days later | Corrado smothers Sergios (`death_murder`, killer Corrado); Aurora is the only witness (flag `awr_witnessed_murder`); the player becomes Aurora |
+| `.6` The Tunnel | Aurora, next morning | Irene leads her out through a tunnel; sunrise, "Follow the light" |
+| `.7` The Takeover | Aurora, same day | Naples (county and duchy) to the legate, vassal of the Pope; courtiers to the legate, Nikolaos to the Pope's court, only Irene stays; camp + pressed claim + story |
+| `.9` (hidden) | Aurora, 1 day later | flight effect: 40 gold, Irene guardian, Hunted starts, travel to Benevento |
+| `.8` The Riders | Aurora, 1 day later, on the road | they hide under a bridge; always succeeds |
 
-If Sergios dies before `.4`, `on_death` (`awr_naples_sergios_died`) starts `.11` and `.5` anyway.
-Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill` (health 6).
+If Sergios dies before `.5`, `on_death` (`awr_naples_sergios_died`) starts `.7` for Aurora (the legate is created there if needed).
+Characters: `awr_irene` (history, in Sergios' court).
 
 ## 2. Hunted (`common/scripted_effects/awr_hunted_effects.txt`, `events/awr_hunted_events.txt`)
 - Monthly (story effect group, chapter I): tier by `squared_distance` from Rome: < 160000 strong, < 810000 medium, < 1690000 weak, else none.
@@ -66,7 +71,7 @@ Active while the follower holds his position and Aurora is under 16 (`awr_follow
 `awr_start.1/.2/.3/.20`, `awr_start_effects.txt` (legacy flow), `awr_follower.90`, fixed follower order and 90-day pause.
 
 ## 8. Tests
-1. New game as Sergios: `.1` → `.6` without game over; after `.6` the camp holds only Irene; the legate holds Naples as the Pope's vassal.
+1. New game as Sergios: the year events `.20`–`.28`, then `.2` → `.8` without game over; after `.9` the camp holds only Irene; the legate holds Naples as the Pope's vassal.
 2. Contracts near Rome vs. Constantinople (Hunted strong vs. weak).
 3. Each follower in his region (console `trigger_event awr_follower.N` for text checks).
 4. Gifts: gold/piety/prestige at POIs with and without the follower in position; Head Porter needs a Baggage Train.

@@ -52,14 +52,14 @@ awr_on_game_start_after_lobby = {
 		# Fatimiden-Krise: Not, Seuche, Nasir al-Dawla (common/scripted_effects/awr_fatimid_effects.txt)
 		awr_fatimid_crisis_setup_effect = yes
 
-		# Der Fall von Neapel (events/awr_naples_events.txt): Sergios schwört den Eid, Spieler oder KI
+		# Der Fall von Neapel (events/awr_naples_events.txt): ein Jahr mit Sergios, Spieler oder KI (Prolog, Issue #44)
 		character:awr_sergios ?= {
 			if = {
 				limit = {
 					is_alive = yes
 					has_title = title:c_napoli
 				}
-				awr_log_effect = { MSG = "Spielstart: awr_naples.1 (Der Eid)" }
+				awr_log_effect = { MSG = "Spielstart: awr_naples.1 (Prolog)" }
 				trigger_event = awr_naples.1
 			}
 		}
@@ -305,18 +305,17 @@ awr_nasir_removed_on_action = {
 	}
 }
 
-# Der Fall von Neapel: stirbt Sergios vor dem Sterbebett-Event, folgt die Übernahme trotzdem
+# Der Fall von Neapel: stirbt Sergios vor dem Mord (Schlacht, Duell …), folgt die Übernahme trotzdem (Legat wird dort erzeugt)
 awr_naples_sergios_died = {
 	trigger = {
 		this = character:awr_sergios
 		has_global_variable = awr_naples_started
-		NOT = { has_global_variable = awr_naples_deathbed_done }
+		NOT = { has_global_variable = awr_naples_murder_done }
 	}
 	effect = {
-		set_global_variable = awr_naples_deathbed_done
+		set_global_variable = awr_naples_murder_done
 		character:awr_aurora ?= {
-			trigger_event = { id = awr_naples.11 days = 1 }
-			trigger_event = { id = awr_naples.5 days = 4 }
+			trigger_event = { id = awr_naples.7 days = 1 }
 		}
 	}
 }

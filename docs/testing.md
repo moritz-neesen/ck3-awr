@@ -23,7 +23,7 @@ Issue 033 (base), 034 (Aurora). Built 2026-12-06, **not tested in game yet**.
 | `awr_win` / `awr_unwin` | Win at once (sets `global_var:awr_victor`) / remove the stored winner |
 | `awr_state` | Write the story state (and Aurora's flags and values) to the log |
 | `awr_refill` | +500 gold, +500 prestige, +300 piety, provisions to full |
-| `awr_naples_skip` | Naples: jump to the deathbed (player = Sergios) |
+| `awr_naples_skip` | Naples: skip the year with her father; diagnosis now, then Last Rites → Legate → Murder → Flight (player = Sergios) |
 
 Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: no story yet (025, 039).
 
