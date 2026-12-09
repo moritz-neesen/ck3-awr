@@ -1,0 +1,15 @@
+﻿l_english:
+ # The Murder-Khan (issue #61; common/scripted_effects/awr_khan_effects.txt)
+ nick_awr_murder_khan:0 "the Murder-Khan"
+ nick_awr_murder_khan_desc:0 "This character earned the name in the burned camps of the steppe."
+ game_concept_awr_murder_khan:0 "Murder-Khan"
+ game_concept_awr_murder_khan_desc:0 "The $game_concept_awr_murder_khan$ is a [nomad|E] warlord of the eastern [the_great_steppe|E] who made war on the Liao with a horde of riders.\n\nHe burns the camps he cannot use and kills the people who will not bow to him."
+ awr_khan_event_troops:0 "Horde of the Murder-Khan"
+ awr_khan_empire_name:0 "Eastern Khanate"
+ awr_khan_empire_adj:0 "Khanate"
+ # Casus belli (common/casus_belli_types/awr_khan_wars.txt)
+ awr_murder_khan_war_name:0 "War of the Murder-Khan"
+ awr_murder_khan_war:0 "$awr_murder_khan_war_name$"
+ awr_murder_khan_war_victory_desc:0 "[attacker.GetShortUIName|U] takes the steppe of the Liao and becomes an emperor. The Liao [empire|E] is destroyed."
+ awr_murder_khan_war_white_peace_desc:0 "Nobody wins. [attacker.GetShortUIName|U] will attack again."
+ awr_murder_khan_war_defeat_desc:0 "[attacker.GetShortUIName|U] is driven back into the steppe and loses [prestige|E]."

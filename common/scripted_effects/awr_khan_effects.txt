@@ -1,0 +1,285 @@
+﻿# Alle Wege führen nach Rom – Der Mörder-Khan (Issue #61, Plan 2.5)
+# Ablauf:
+#   1. Aurora erreicht Indien (common/on_action/awr_khan_on_actions.txt) → awr_khan_spawn_effect (einmal pro Spiel)
+#   2. Der Khan (erfunden, Nomade, Eroberer-Geschichte) bekommt eine Grafschaft in der östlichen Steppe
+#      und greift mit 5000 Ereignistruppen die Liao an (Kriegsgrund awr_murder_khan_war, awr_khan_wars.txt)
+#   3. Sieg: er nimmt die Steppe der Liao, das Kaiserreich der Liao wird zerstört, er bekommt e_mongolia
+#      (awr_khan_liao_falls_effect). Kein Sieg: im Jahrespuls ein neuer Versuch (höchstens drei Kriege)
+#   4. Wächter: bei Titelgewinn, Regierungswechsel und einmal im Jahr wieder nomad_government
+#      (keine Überschreibung von Vanilla-Entscheidungen)
+# Zustand: global_var:awr_murder_khan (die Figur), Flag awr_murder_khan auf ihm,
+#   global_var:awr_khan_war_started, global_var:awr_khan_liao_fallen, var:awr_khan_war_tries auf ihm.
+# Nachrichten für Aurora (Issue #58, C3): eigene On-Actions awr_khan_rises_news, awr_khan_war_news,
+#   awr_khan_liao_fallen_news (Scope Aurora, scope:awr_murder_khan gesetzt); dort Events anhängen.
+
+# Scope: Figur. Gemeinsamer Helfer (auch für Aurora, Issue #65): Eroberer-Geschichte.
+# Mit der Spielregel "Keine Eroberer" (no_conquerors_frequency) endet story_conqueror sofort und nimmt das
+# Merkmal; mit "keine Eroberer-Boni" nimmt sie es auch. Dann geben wir das Merkmal selbst.
+awr_conqueror_story_effect = {
+	if = {
+		limit = { NOT = { owns_story_of_type = story_conqueror } }
+		create_story = story_conqueror
+	}
+	if = {
+		limit = { NOT = { has_trait = conqueror } }
+		add_trait = conqueror
+		awr_log_effect = { MSG = "Eroberer-Merkmal selbst gegeben (Spielregel ohne Eroberer)" }
+	}
+}
+
+# Scope: beliebig. Erschafft den Mörder-Khan, einmal pro Spiel. Danach greift er die Liao an.
+awr_khan_spawn_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = awr_murder_khan } }
+		# Grafschaft: östliche Steppe, außerhalb des Liao-Reichs, am liebsten an der Grenze der Liao
+		random_county_in_region = {
+			region = world_steppe_east
+			limit = { awr_khan_spawn_county_trigger = yes }
+			weight = {
+				base = 1
+				modifier = {
+					add = 20
+					exists = title:e_great_liao.holder
+					any_neighboring_county = { holder.top_liege ?= title:e_great_liao.holder }
+				}
+				modifier = {
+					add = 5
+					holder = { is_independent_ruler = yes }
+				}
+			}
+			save_scope_as = awr_khan_county
+		}
+		if = {
+			limit = { NOT = { exists = scope:awr_khan_county } }
+			title:c_khentii = { save_scope_as = awr_khan_county }
+		}
+		scope:awr_khan_county.holder = { save_scope_as = awr_khan_old_holder }
+
+		create_character = {
+			gender_female_chance = 0
+			age = 32
+			culture = culture:mongol
+			faith = faith:tengri_pagan
+			dynasty = generate
+			location = scope:awr_khan_county.title_province
+			trait = education_martial_4
+			trait = arrogant # sein Stolz ist seine Schwäche (Herausforderung, Issue #65)
+			trait = wrathful
+			trait = sadistic
+			trait = aggressive_attacker
+			trait = strong
+			martial = 18
+			diplomacy = 6
+			stewardship = 7
+			intrigue = 12
+			learning = 5
+			prowess = 22
+			health = 7
+			save_scope_as = awr_murder_khan
+		}
+		set_global_variable = { name = awr_murder_khan value = scope:awr_murder_khan }
+
+		scope:awr_murder_khan = {
+			add_character_flag = awr_murder_khan
+			add_character_flag = { flag = immune_to_disease years = 15 } # wie Vanillas Temüdschin: er soll Kapitel IV erleben
+			give_nickname = nick_awr_murder_khan
+
+			# Land: die Grafschaft, unabhängig, Nomade
+			create_title_and_vassal_change = {
+				type = conquest
+				save_scope_as = awr_khan_change
+				add_claim_on_loss = no
+			}
+			scope:awr_khan_county = {
+				change_title_holder = {
+					holder = scope:awr_murder_khan
+					change = scope:awr_khan_change
+					government_base = scope:awr_khan_old_holder
+				}
+			}
+			resolve_title_and_vassal_change = scope:awr_khan_change
+			change_government = nomad_government
+			if = {
+				limit = { is_independent_ruler = no }
+				create_title_and_vassal_change = {
+					type = independency
+					save_scope_as = awr_khan_independence
+					add_claim_on_loss = no
+				}
+				becomes_independent = { change = scope:awr_khan_independence }
+				resolve_title_and_vassal_change = scope:awr_khan_independence
+			}
+			capital_county ?= { change_county_control = 100 }
+			domicile ?= { change_herd = 5000 }
+			add_gold = 1000
+			add_prestige = 2000
+			add_dread = 100
+			awr_conqueror_story_effect = yes
+			awr_log_effect = { MSG = "Mörder-Khan erschaffen (scope awr_murder_khan, Grafschaft awr_khan_county)" }
+		}
+		character:awr_aurora ?= { trigger_event = { on_action = awr_khan_rises_news } }
+		scope:awr_murder_khan = { awr_khan_attack_liao_effect = yes }
+	}
+}
+
+# Scope: der Khan. Krieg gegen den Kaiser der Liao, mit 5000 Ereignistruppen.
+# Gibt es die Liao nicht mehr, bekommt er sein Kaiserreich gleich.
+awr_khan_attack_liao_effect = {
+	save_scope_as = awr_murder_khan
+	if = {
+		limit = { awr_khan_can_attack_liao_trigger = yes }
+		title:e_great_liao.holder = { save_scope_as = awr_khan_liao_emperor }
+		start_war = {
+			cb = awr_murder_khan_war
+			target = scope:awr_khan_liao_emperor
+			target_title = title:e_great_liao
+		}
+		# Erst im Krieg erscheinen die Truppen (spawn_army). Sie bleiben nach dem Krieg (kein war-Parameter).
+		spawn_army = {
+			name = awr_khan_event_troops
+			uses_supply = no
+			inheritable = yes
+			men_at_arms = {
+				type = horse_archers
+				men = 3000
+			}
+			men_at_arms = {
+				type = light_horsemen
+				men = 1500
+			}
+			men_at_arms = {
+				type = armored_horsemen
+				men = 500
+			}
+			location = capital_province
+			origin = capital_province
+		}
+		if = {
+			limit = { NOT = { has_variable = awr_khan_war_tries } }
+			set_variable = { name = awr_khan_war_tries value = 0 }
+		}
+		change_variable = { name = awr_khan_war_tries add = 1 }
+		if = {
+			limit = { NOT = { has_global_variable = awr_khan_war_started } }
+			set_global_variable = awr_khan_war_started
+			character:awr_aurora ?= { trigger_event = { on_action = awr_khan_war_news } }
+		}
+		awr_log_effect = { MSG = "Mörder-Khan erklärt den Liao den Krieg (scope awr_khan_liao_emperor), 5000 Mann" }
+	}
+	else_if = {
+		limit = {
+			has_character_flag = awr_murder_khan
+			is_landed = yes
+			NOT = { has_global_variable = awr_khan_liao_fallen }
+			NOT = { exists = title:e_great_liao.holder }
+		}
+		awr_log_effect = { MSG = "Mörder-Khan: kein Kaiser der Liao, er bekommt sein Kaiserreich gleich" }
+		awr_khan_liao_falls_effect = yes
+	}
+}
+
+# Scope: der Khan. Die Liao fallen: ihr Kaiserreich wird zerstört, er bekommt ein eigenes (einmal).
+awr_khan_liao_falls_effect = {
+	save_scope_as = awr_murder_khan
+	if = {
+		limit = { NOT = { has_global_variable = awr_khan_liao_fallen } }
+		set_global_variable = awr_khan_liao_fallen
+		if = {
+			limit = { exists = title:e_great_liao.holder }
+			destroy_title = title:e_great_liao
+		}
+		awr_khan_grant_empire_effect = yes
+		add_prestige = 1000
+		character:awr_aurora ?= { trigger_event = { on_action = awr_khan_liao_fallen_news } }
+		awr_log_effect = { MSG = "Die Liao sind gefallen, der Mörder-Khan ist Kaiser" }
+	}
+}
+
+# Scope: der Khan (scope:awr_murder_khan gesetzt). Kaiserreich: die Mongolei, wenn sie frei ist, sonst ein neues.
+awr_khan_grant_empire_effect = {
+	if = {
+		limit = { NOT = { exists = title:e_mongolia.holder } }
+		create_title_and_vassal_change = {
+			type = created
+			save_scope_as = awr_khan_empire_change
+			add_claim_on_loss = no
+		}
+		title:e_mongolia = {
+			change_title_holder = {
+				holder = scope:awr_murder_khan
+				change = scope:awr_khan_empire_change
+			}
+		}
+		resolve_title_and_vassal_change = scope:awr_khan_empire_change
+	}
+	else_if = {
+		limit = { highest_held_title_tier < tier_empire }
+		create_dynamic_title = {
+			tier = empire
+			holder = scope:awr_murder_khan # bekommt den Titel gleich
+			name = awr_khan_empire_name
+			adj = awr_khan_empire_adj
+		}
+		random_held_title = {
+			limit = { tier = tier_empire }
+			set_capital_county = scope:awr_murder_khan.capital_county
+		}
+	}
+	awr_khan_government_guard_effect = yes
+}
+
+# Scope: Figur. Wächter: der Khan bleibt Nomade. Die KI kann die Regierung über convert_to_meritocratic_decision,
+# die Steppen-Verwaltung (tgp_steppe_decisions.txt) oder das Mandat des Himmels wechseln; wir setzen sie zurück.
+awr_khan_government_guard_effect = {
+	if = {
+		limit = {
+			has_character_flag = awr_murder_khan
+			is_landed = yes
+			NOT = { has_government = nomad_government }
+		}
+		change_government = nomad_government
+		awr_log_effect = { MSG = "Mörder-Khan: Regierung zurück auf nomad_government" }
+	}
+}
+
+# Scope: Kriegsgrund awr_murder_khan_war, Sieg (scope:attacker = Khan, scope:defender = Kaiser der Liao).
+# Der Khan nimmt alles, was der Kaiser in der Steppe hält, und die Vasallen dort; dann fallen die Liao.
+awr_khan_war_victory_effect = {
+	create_title_and_vassal_change = {
+		type = conquest
+		save_scope_as = change
+		add_claim_on_loss = yes
+	}
+	scope:defender = {
+		every_held_title = {
+			limit = {
+				tier = tier_county
+				title_province = { awr_khan_steppe_region_trigger = yes }
+			}
+			add_to_list = awr_khan_titles_taken
+		}
+		every_vassal = {
+			limit = {
+				capital_province ?= { awr_khan_steppe_region_trigger = yes }
+			}
+			add_to_list = awr_khan_vassals_taken
+		}
+	}
+	every_in_list = {
+		list = awr_khan_titles_taken
+		change_title_holder = {
+			holder = scope:attacker
+			change = scope:change
+			take_baronies = yes
+		}
+	}
+	every_in_list = {
+		list = awr_khan_vassals_taken
+		change_liege = {
+			liege = scope:attacker
+			change = scope:change
+		}
+	}
+	resolve_title_and_vassal_change = scope:change
+	scope:attacker = { awr_khan_liao_falls_effect = yes }
+}

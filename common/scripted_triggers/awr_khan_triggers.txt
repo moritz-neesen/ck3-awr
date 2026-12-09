@@ -1,0 +1,39 @@
+﻿# Alle Wege führen nach Rom – Der Mörder-Khan (Issue #61, Plan 2.5)
+# Effekte: common/scripted_effects/awr_khan_effects.txt
+
+# Scope: Provinz. Steppe der Liao und der Mongolei: diese Grafschaften nimmt der Khan, wenn die Liao fallen.
+awr_khan_steppe_region_trigger = {
+	OR = {
+		geographical_region = world_steppe_east
+		geographical_region = world_asia_khitan_steppe
+		geographical_region = world_asia_shiwei_steppe
+	}
+}
+
+# Scope: Grafschaft. Hier kann der Khan auftauchen: in der östlichen Steppe, außerhalb des Liao-Reichs,
+# bei einem KI-Herrscher.
+awr_khan_spawn_county_trigger = {
+	exists = holder
+	holder = {
+		is_ai = yes
+		trigger_if = {
+			limit = { exists = title:e_great_liao.holder }
+			NOT = { top_liege = title:e_great_liao.holder }
+		}
+	}
+}
+
+# Scope: Figur. Der Khan kann (wieder) gegen die Liao ziehen (Jahrespuls, höchstens drei Kriege).
+awr_khan_can_attack_liao_trigger = {
+	has_character_flag = awr_murder_khan
+	is_landed = yes
+	is_imprisoned = no
+	is_at_war = no
+	NOT = { has_global_variable = awr_khan_liao_fallen }
+	exists = title:e_great_liao.holder
+	NOT = { this = title:e_great_liao.holder }
+	trigger_if = {
+		limit = { has_variable = awr_khan_war_tries }
+		var:awr_khan_war_tries < 3
+	}
+}

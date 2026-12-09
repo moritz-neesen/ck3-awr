@@ -531,6 +531,26 @@ awr_test_aurora_convent_effect = {
 	awr_log_effect = { MSG = "Test: Kloster" }
 }
 
+# Scope: beliebig. Der Mörder-Khan erscheint jetzt (ohne Indien) und greift die Liao an (Issue #61)
+awr_test_murder_khan_effect = {
+	if = {
+		limit = { has_global_variable = awr_murder_khan }
+		awr_log_effect = { MSG = "Test: Mörder-Khan gibt es schon" }
+	}
+	else = {
+		awr_khan_spawn_effect = yes
+		awr_log_effect = { MSG = "Test: Mörder-Khan" }
+	}
+}
+
+# Scope: beliebig. Die Liao fallen sofort: Kaiserreich der Liao zerstört, der Khan bekommt seines (Issue #61)
+awr_test_murder_khan_liao_falls_effect = {
+	global_var:awr_murder_khan ?= {
+		awr_khan_liao_falls_effect = yes
+		awr_log_effect = { MSG = "Test: die Liao fallen" }
+	}
+}
+
 # Scope: Aurora. Werte für awr_test_state_effect
 awr_test_aurora_state_values_effect = {
 	if = { limit = { has_character_flag = awr_aurora_escaped } save_scope_value_as = { name = awr_dbg_escaped value = flag:yes } }

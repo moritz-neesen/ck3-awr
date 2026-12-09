@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: die Liao fallen sofort, der Mörder-Khan wird Kaiser (Issue #61)
+awr_test_murder_khan_liao_falls_effect = yes
