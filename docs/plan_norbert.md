@@ -137,7 +137,7 @@ Changed (small separate blocks): `awr_chapter_triggers.txt`, `awr_chapter_effect
 7. **Fix R11** (`has_playable_adventurer_dlc_trigger`). The key `d_laamp_awr_norbert_adj` (#71 comment) is now in
    `localization/*/awr_characters_l_*.yml`; check the tiger run.
 8. **Story owner after death:** as the others (`awr_story_owner_death_effect`). A celibate cleric has no player heir
-   in most cases; then the story ends.
+   in most cases. While he is AI, the story goes to his primary heir if one exists; otherwise it ends.
 
 ## 5. Open questions for the user
 
@@ -300,7 +300,7 @@ If it is above the limit, the proposal (tenets unchanged): replace `special_doct
 - AI loses his camp (lands somewhere, or the camp is destroyed): no more preaching contracts (`is_landless_adventurer`);
   the chapter goals still work, a player continues from chapter I with landed goals possibly already met (they complete
   after 60 days).
-- AI Norbert dies: `awr_story_owner_death_effect` ends the story (no player heir). The rite remains with its followers
+- AI Norbert dies: `awr_story_owner_death_effect` gives the story to his primary heir if one exists, else it ends. The rite remains with its followers
   and counties; nobody plays the story. The pulse stops (`character:awr_norbert` is dead).
 - The Pope declares the rite a heresy while Norbert is AI: he stays in the new faith; when a player takes over, the
   monthly check fires `awr_norbert.20` (recant or defy).

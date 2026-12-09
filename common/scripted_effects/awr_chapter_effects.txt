@@ -141,7 +141,7 @@ awr_story_add_owner_effect = {
 	}
 }
 
-# Scope: Geschichte. Bei Tod des Besitzers: Spieler-Erbe übernimmt, sonst endet die Geschichte.
+# Scope: Geschichte. Bei Tod des Besitzers: Spieler-Erbe übernimmt; bei einem KI-Besitzer ohne Spieler-Erben der Haupterbe; sonst endet die Geschichte.
 awr_story_owner_death_effect = {
 	if = {
 		limit = { exists = story_owner.player_heir }
@@ -149,6 +149,19 @@ awr_story_owner_death_effect = {
 		make_story_owner = scope:awr_story_heir
 		awr_story_add_owner_effect = yes
 		awr_log_effect = { MSG = "Geschichte geht an den Erben (scope awr_story_heir)" }
+	}
+	# KI-Besitzer ohne Spieler-Erben (Spieler kommt später dazu, z. B. Nikephoros am ersten Abend):
+	# Geschichte geht an den Haupterben, statt zu enden. Der Spieler übernimmt dann den Erben mit Geschichte.
+	else_if = {
+		limit = {
+			story_owner = { is_ai = yes }
+			exists = story_owner.primary_heir
+			story_owner.primary_heir = { is_alive = yes }
+		}
+		story_owner.primary_heir = { save_scope_as = awr_story_heir }
+		make_story_owner = scope:awr_story_heir
+		awr_story_add_owner_effect = yes
+		awr_log_effect = { MSG = "Geschichte geht an den Haupterben des KI-Besitzers (scope awr_story_heir)" }
 	}
 	else = {
 		end_story = yes

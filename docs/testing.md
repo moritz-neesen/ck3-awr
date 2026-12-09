@@ -28,6 +28,8 @@ Issue 033 (base), 034 (Aurora). Built 2026-12-06, **not tested in game yet**.
 
 Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4, Norbert 7.
 
+Player joins later (hot join): each story is created for the character also while it is AI; progress waits for a player. If the AI owner dies, the story goes to the player heir, else to the primary heir of the AI owner, else it ends (`awr_story_owner_death_effect`). Test: start without a player on Nikephoros, `kill` him in the console, then take over his heir: the story must be there.
+
 ## Norbert (#25)
 Built 2026-12-09, **not tested in game**. Play Norbert (`awr_norbert`); host needs Roads to Power and By God Alone.
 | Script | Effect | When |
