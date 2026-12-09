@@ -17,3 +17,7 @@ logs/
 # Lokale .mod-Datei mit absolutem Pfad gehört nicht ins Repo
 *.mod
 !descriptor.mod
+
+# Test loop trigger files (tools/awr_test_watch.sh)
+tests/.run
+tests/.done

@@ -9,7 +9,8 @@ MAX=${1:-300}
 # Game options; override with ARGS="..." tools/run_scripted_tests.sh
 # Results 2026-12-09: -handsoff starts an observer game from the bookmark; -scripted_tests runs nothing;
 # -automated_test runs a timed performance test (logs/timed_performance_test.log), no scripted tests.
-# Now: -run_console_action ("runs the console command once the game has been initialized, then exits").
+# -run_console_action=scripted_tests: "Unknown command" (it runs before a game is loaded, then exits).
+# Conclusion: CK3 runs scripted tests only from the console in a loaded game. Use tools/awr_test_watch.sh.
 ARGS=${ARGS:--debug_mode -nographics -run_console_action=scripted_tests}
 DATA="$HOME/.local/share/Steam/steamapps/compatdata/1158310/pfx/drive_c/users/steamuser/Documents/Paradox Interactive/Crusader Kings III"
 LOG="$DATA/logs/debug.log"
