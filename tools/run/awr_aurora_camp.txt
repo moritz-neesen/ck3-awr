@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: sofort ein Lager-Event (Leons Lektion oder Vardans Jagd)
+awr_test_aurora_camp_effect = yes

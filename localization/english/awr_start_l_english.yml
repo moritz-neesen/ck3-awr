@@ -2,6 +2,7 @@
  awr_aurora_camp_name:0 "Valerian Faithful"
 
  awr_start.10.t:0 "Sixteen Winters"
- awr_start.10.desc:0 "Four years have passed since Irene and I fled Naples at dawn. Today Leon places my father's sword in my hands, no longer the blunt practice blade.\n\n“You have learned to lead a camp, to hold a line, and to order a retreat without it looking like flight,” he says. “I can teach you no more. War will teach you the rest.”\n\nI have no patience for the advice of old men. But this I will take."
- awr_start.10.a:0 "“Then let war be my teacher.”"
+ awr_start.10.desc:0 "Since we fled Naples, Leon has taught me much about war and leadership: how to hold a sword, and how to make tired men march one more mile.\n\nThis morning he lays a long bundle across my knees and folds back the oilcloth. My father's sword. I thought it was lost when Naples fell.\n\n“I took it from the armoury that night,” Leon says. “I meant to keep it until you were ready. You are.”"
+ awr_start.10.desc_alone:0 "Since we fled Naples, I have learned much about war and leadership, most of it the hard way.\n\nThis morning I take my father's sword out of its oilcloth and buckle it on for the first time. The belt needs a new hole. Not for long."
+ awr_start.10.a:0 "“There is so much more to learn.”"
 

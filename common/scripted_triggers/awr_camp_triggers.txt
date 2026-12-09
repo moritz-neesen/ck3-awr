@@ -1,0 +1,176 @@
+﻿# Alle Wege führen nach Rom – Aurora: Lager-Events mit Leon (Lektionen) und Vardan (Jagden), Issue #55, Plan 3.5
+# Events: events/awr_camp_events.txt, Auswahl: awr_camp_events_check_effect (awr_camp_effects.txt)
+
+# Scope: Aurora. Lager-Events dürfen jetzt kommen: nicht gefangen, nicht im Kloster, nicht im Krieg,
+# nicht stark oder mittel gejagt (Italien, katholisches Europa), höchstens alle 30 Tage eines
+awr_camp_events_possible_trigger = {
+	character:awr_aurora ?= this
+	is_alive = yes
+	is_imprisoned = no
+	is_incapable = no
+	is_at_war = no
+	exists = location
+	NOT = { has_character_flag = awr_in_convent }
+	NOT = { has_character_flag = awr_camp_event_cooldown }
+	NOT = {
+		AND = {
+			has_character_flag = awr_hunted
+			has_variable = awr_hunted_tier
+			var:awr_hunted_tier >= 2
+		}
+	}
+}
+
+# Scope: Aurora. Leon ist im Lager und hat noch eine Lektion (12 in der Kette, Variable awr_leon_lessons = erledigte)
+awr_camp_leon_ready_trigger = {
+	any_courtier = { has_character_flag = awr_follower_soldier }
+	NOT = { has_character_flag = awr_leon_lesson_cooldown }
+	OR = {
+		NOT = { has_variable = awr_leon_lessons }
+		var:awr_leon_lessons < 12
+	}
+}
+
+# Scope: Aurora. Vardan ist im Lager
+awr_camp_vardan_ready_trigger = {
+	any_courtier = { has_character_flag = awr_follower_huntsman }
+	NOT = { has_character_flag = awr_vardan_hunt_cooldown }
+}
+
+# Scope: Aurora. Jagd $KEY$ noch nicht gelaufen und hier möglich
+awr_camp_hunt_open_trigger = {
+	NOT = { has_character_flag = awr_hunt_done_$KEY$ }
+	awr_camp_hunt_$KEY$_place_trigger = yes
+}
+
+# Scope: Aurora. Irgendeine Jagd ist hier noch offen
+awr_camp_hunt_any_open_trigger = {
+	OR = {
+		awr_camp_hunt_open_trigger = { KEY = ibex }
+		awr_camp_hunt_open_trigger = { KEY = tracks }
+		awr_camp_hunt_open_trigger = { KEY = boar }
+		awr_camp_hunt_open_trigger = { KEY = bear }
+		awr_camp_hunt_open_trigger = { KEY = gazelles }
+		awr_camp_hunt_open_trigger = { KEY = lion }
+		awr_camp_hunt_open_trigger = { KEY = asses }
+		awr_camp_hunt_open_trigger = { KEY = tiger }
+		awr_camp_hunt_open_trigger = { KEY = birds }
+		awr_camp_hunt_open_trigger = { KEY = snow }
+		awr_camp_hunt_open_trigger = { KEY = wolves }
+		awr_camp_hunt_open_trigger = { KEY = horses }
+		awr_camp_hunt_open_trigger = { KEY = empty }
+	}
+}
+
+# Ort der Jagden. Scope: Aurora (location = ihr Aufenthaltsort)
+
+# Der Steinbock auf dem Grat (awr_camp.1): Berge
+awr_camp_hunt_ibex_place_trigger = {
+	location = {
+		OR = {
+			terrain = mountains
+			terrain = desert_mountains
+		}
+	}
+}
+# Spuren im Schlamm (awr_camp.2): überall
+awr_camp_hunt_tracks_place_trigger = {
+	exists = location
+}
+# Der Keiler (awr_camp.3): Wald, Hügel
+awr_camp_hunt_boar_place_trigger = {
+	location = {
+		OR = {
+			terrain = forest
+			terrain = hills
+		}
+	}
+}
+# Der Bär (awr_camp.31): Anatolien, Kaukasus
+awr_camp_hunt_bear_place_trigger = {
+	location = { geographical_region = world_asia_minor }
+}
+# Gazellen und Falken (awr_camp.32): Arabien, Ägypten, Syrien
+awr_camp_hunt_gazelles_place_trigger = {
+	location = {
+		OR = {
+			geographical_region = world_middle_east_arabia
+			geographical_region = world_middle_east_jerusalem
+			geographical_region = world_africa_north_east
+		}
+	}
+}
+# Der Löwe im Schilf (awr_camp.33): Mesopotamien, Persien
+awr_camp_hunt_lion_place_trigger = {
+	location = {
+		OR = {
+			geographical_region = world_mesopotamia
+			geographical_region = world_persia
+		}
+	}
+}
+# Die Wildesel (awr_camp.34): iranisches Hochland (Persien, Chorasan, Transoxanien)
+awr_camp_hunt_asses_place_trigger = {
+	location = { geographical_region = world_middle_east_persia }
+}
+# Der Tiger (awr_camp.35): Indien
+awr_camp_hunt_tiger_place_trigger = {
+	location = { geographical_region = world_india }
+}
+# Vögel am Fluss (awr_camp.36): Nil, Indus, Ganges – Ägypten oder Indien, am Fluss oder in der Aue
+awr_camp_hunt_birds_place_trigger = {
+	location = {
+		OR = {
+			geographical_region = world_africa_north_east
+			geographical_region = world_india
+		}
+		OR = {
+			is_riverside_province = yes
+			terrain = floodplains
+			terrain = wetlands
+		}
+	}
+}
+# Spuren im Schnee (awr_camp.37): Winter, Berge oder Hügel
+awr_camp_hunt_snow_place_trigger = {
+	location = {
+		OR = {
+			terrain = mountains
+			terrain = hills
+		}
+		has_winter_trigger = yes
+	}
+}
+# Wölfe in der Nacht (awr_camp.38): Steppe, Nordchina
+awr_camp_hunt_wolves_place_trigger = {
+	location = {
+		OR = {
+			geographical_region = world_steppe
+			geographical_region = world_asia_khitan_steppe
+			county ?= {
+				OR = {
+					target_is_de_jure_liege_or_above = title:k_hexi
+					target_is_de_jure_liege_or_above = title:k_xia
+					target_is_de_jure_liege_or_above = title:k_guannei
+					target_is_de_jure_liege_or_above = title:k_daibei
+					target_is_de_jure_liege_or_above = title:k_hedong
+					target_is_de_jure_liege_or_above = title:k_youji
+					target_is_de_jure_liege_or_above = title:k_hebei
+				}
+			}
+		}
+	}
+}
+# Die Wildpferde (awr_camp.39): Steppe und ihr Rand bis Dunhuang (Hexi-Korridor)
+awr_camp_hunt_horses_place_trigger = {
+	location = {
+		OR = {
+			geographical_region = world_steppe
+			county ?= { target_is_de_jure_liege_or_above = title:k_hexi }
+		}
+	}
+}
+# Der leere Tag (awr_camp.40): überall
+awr_camp_hunt_empty_place_trigger = {
+	exists = location
+}

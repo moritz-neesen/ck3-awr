@@ -43,6 +43,8 @@ Characters: `awr_irene` (history, in Sergios' court).
 |---|---|---|---|
 | soldier | `awr_follower.1` Leon | Benevento (guided); otherwise castle anywhere in Italy | Second; Valerian Guard in apprehension wars; 5–10 days later `awr_camp.20` Learn to Fight: Leon or Irene as guardian (Leon unlocks Practice with Leon) |
 | caravan | `.2` Shabbetai | first stop, Bari or Ancona (guided); otherwise any holding in Italy | Caravan Master |
+| soldier | `awr_follower.1` Leon | Benevento (guided); otherwise castle anywhere in Italy | Second; Valerian Guard in apprehension wars; 5–10 days later `awr_camp.20` Learn to Fight: Leon or Irene as guardian (Leon's lessons come in either case, see "Camp events") |
+| caravan | `.2` Shabbetai | harbour (guided); otherwise any holding in Italy | Caravan Master |
 | merchant | `.3` Farrukhzad | Silk Road POI or city in k_persia / k_khorasan | Quartermaster |
 | scholar | `.4` Rodelinda | c_byzantion (POI or settlement) | Personal Physician |
 | chaplain | `.5` Nikolaos (same character if alive) | holy site or temple in k_jerusalem | Camp Priest |
@@ -126,6 +128,21 @@ delays every new travel by 3 days and shows a toast. No override. Used after Sha
   so several POIs on the same day (Constantinople) start only one offer.
 - On joining, every follower except Leon gets `awr_follower_joined_opinion` (+35) towards Aurora (`awr_follower_joined_effect`; rider in `awr_steppe.1`).
   Leon becomes her friend when she chooses him as guardian (`awr_camp.20`).
+
+## Camp events: Leon's lessons and Vardan's hunts (since 2026-12-09, #55)
+
+The decisions "Practice with Leon" and "Hunt with Vardan" are gone. The events come by themselves
+(`awr_camp_events_check_effect` in `awr_camp_effects.txt`, places in `common/scripted_triggers/awr_camp_triggers.txt`):
+- When: on arrival (50 %) and in the pulse `awr_aurora.1` (2 % every 2 days). Per follower at most every 120–180 days
+  (flags `awr_leon_lesson_cooldown`, `awr_vardan_hunt_cooldown`), together at most one every 30 days (`awr_camp_event_cooldown`).
+- Not while imprisoned, incapable, at war, in the convent, or hunted with tier 2 or 3 (Italy, Catholic Europe).
+  Weak or no hunt (Balkans, Constantinople, the East) allows them.
+- Leon: a chain of 12 lessons, in order `awr_camp.11`, `.13`, `.12`, `.21`–`.29`, no longer bound to `awr_leon_teaches`.
+  Variable `awr_leon_lessons` on Aurora = lessons done (for the single combat, #65). After 12 Leon has nothing more to teach.
+- Vardan: 13 hunts (`.1`–`.3`, `.31`–`.40`), each by place (terrain or region). Flag `awr_hunt_done_<key>` per hunt;
+  when no hunt is left for the current place, all flags are cleared and the pool starts again.
+  The Bear (`.31`) wounds Vardan (`wounded_1`, if he is not wounded yet).
+- Test: `run awr_aurora_camp.txt` clears the cooldowns and picks an event at once.
 
 ## Kidnapping, handover, convent (since 2026-11-18)
 
