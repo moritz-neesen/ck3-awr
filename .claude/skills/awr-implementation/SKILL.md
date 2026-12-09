@@ -59,11 +59,11 @@ The plan for Aurora is the Claude Doc "Aurora – Plan"; each issue #44–#68 ca
 3. **Write the script.** UTF-8 with BOM. Reuse the helpers. A comment above each new effect or trigger: `# Scope: …` and what it does. `awr_log_effect` at each important step.
 4. **Write the text.** Events with `ck3-event-writing`, the rest with `ck3-ui-text`, both languages (`docs/conventions.md`). Run `python3 tools/check_loc.py | grep -v zz_awr_diwan`: it must report no missing key; "gleich" lines for script-only values (`$…$`, `[…]`, names) are expected. Remove loc keys that the change makes unused.
 5. **Check.**
-   - ck3-tiger: compare against a run before your change; only new findings in mod files count (section 3 lists the known false alarms). In a claude.ai session, Claude runs tiger in its cloud workspace: a tiger build from the current source (the release lags behind the game) and a copy of the game's text files from `ck3_reference/<version>` (the virtual machine on the laptop has too little memory). On the laptop: `pxtk validate --baseline …`.
-   - A scripted test in `tests/awr_*.txt` for the new state, if it can be checked after game start or after an effect (`game/tests/_tests.info`). Run it in the console with `scripted_tests awr` (debug mode, a game loaded); the game writes a JUnit file `*_testoutput.xml`. The startup options `-scripted_tests` and `-automated_test` do not run them (tested 2026-12-09); `tools/run_scripted_tests.sh` tries `-run_console_action`.
+   - ck3-tiger (section 4): run it on `main` before your change and on your change, compare the two JSON reports; only new findings in files you added or changed count. Section 3 lists the known false alarms.
+   - A scripted test in `tests/` for the new state, if it can be checked after game start or after an effect (`game/tests/_tests.info`). Keys `awr_*` only check (no `effect`); keys `awx_*` change the game state and need a test save. They run only with the console command `scripted_tests <pattern>` in a loaded game with `-debug_mode`; no start option runs them. On 2026-12-09 `scripted_tests awr` froze the game (cause unknown) and the user deferred test automation: write the tests, but do not run them and do not use `tools/run_scripted_tests.sh` or `tools/awr_test_watch.sh` unless the user asks.
    - A jump script for manual tests: an `awr_test_<name>_effect` and a one-line file in `tools/run/` (`docs/testing.md`).
    - State honestly what you could not test in game.
-6. **Close.** Comment on the issue: what changed, which files, how to test, what is not tested. Update `docs/aurora_chapter1.md` or `docs/testing.md` if visible behaviour or tests changed, and `docs/override_rules.md` for a new override. Commit message: English, first line `<what> (#<issue>)`, then the details. In a claude.ai session the laptop repo is the working copy (shell in the virtual machine); the laptop has no GitHub login, so Claude pushes through its cloud clone with a git bundle (`git bundle create … origin/main..main`, stage, fetch, push) and then moves `origin/main` on the laptop.
+6. **Close.** Comment on the issue: what changed, which files, how to test, what is not tested. Update `docs/aurora_chapter1.md` or `docs/testing.md` if visible behaviour or tests changed, and `docs/override_rules.md` for a new override. Commit message: English, first line `<what> (#<issue>)`, then the details. Git: the repository is public. The laptop clone (the mod folder) can `git pull` but has no GitHub login, so it cannot push; push from a session with GitHub access, then `git pull` on the laptop (`docs/HANDOFF.md`, section 3).
 
 ## 3. Known traps
 
@@ -75,3 +75,42 @@ The plan for Aurora is the Claude Doc "Aurora – Plan"; each issue #44–#68 ca
 - **After a game patch:** compare every `zz_awr_*` copy and the Diwan merge with the new vanilla version; run `script_docs` again.
 - **ck3-tiger false alarms in AWR:** `awr_log_effect` ("does not need macro arguments": the `$MSG$` is inside a string); `awr_diwan_titles.txt` ("two definition blocks": intended date merge); 1.21 names that the tiger build does not know yet, for example `change_prosperity_level`, `prosperity_growth_factor`, `popular_opinion_add` in a county modifier, the `holder` field of `create_dynamic_title` (check them in `ck3-script-reference` before you change anything); strict-scope warnings in vanilla `01_event_backgrounds.txt` and the Diwan files (`zz_awr_diwan_iqta_overrides.txt`) that change between runs; "`on_declared_war` expects scope:target_character" in a casus belli `on_declaration` (all 125 vanilla CBs call it the same way; the effect reads `scope:target_character` only in a Guelph/Ghibelline branch that first checks `exists = scope:requesting_character`); "`secret_exposed_notification_effect` expects scope:victim" in a secret's `on_expose` (vanilla secrets call it the same way; it reads `scope:victim` only for murder secrets); "expects list `awr_byz_created` to exist" through the test menu (`awr_test_aurora_contracts_effect`): `any_in_list` on a list that has no entry yet is false, as in vanilla `pam_seeded_cardinals` (issue #71). Parallel work: one git worktree and branch per issue; scripted tests that change the game state get keys with `awx_`, so `scripted_tests awr` runs only read-only checks.
 - **Two copies of the mod:** `~/projects/alle_wege_nach_rom` is an empty old folder; the real mod is the one in the CK3 user folder.
+
+## 4. ck3-tiger
+
+The validator for CK3 script, localization and GUI (https://github.com/amtep/ck3-tiger). The release binaries lag behind the game (v1.19 refuses 1.21), so build it from `main`:
+
+```
+git clone --depth 1 https://github.com/amtep/ck3-tiger /tmp/ck3-tiger
+cd /tmp/ck3-tiger && cargo build --release -p ck3-tiger     # needs Rust (cargo); binary: target/release/ck3-tiger
+```
+
+Run it against the game folder and the mod; it needs more than 3 GB RAM (the Cowork VM on the laptop has too little):
+
+```
+TIGER=/tmp/ck3-tiger/target/release/ck3-tiger
+GAME="$HOME/.local/share/Steam/steamapps/common/Crusader Kings III/game"   # or a text copy of it
+$TIGER --game "$GAME" --json <mod folder> > /tmp/tiger_after.json
+```
+
+Without the game installed (cloud session), use a copy of the game's text files, for example from `~/ck3_reference/1.21/game` on the laptop: tiger reads only text, so `.dds`, `.mesh` and other binary files can be left out; a few files it expects must exist (empty placeholders are enough).
+It prints "If you are using a newer version of Crusader Kings 3, it may be inaccurate": expected for 1.21.
+
+Baseline and comparison: run the same command on a worktree of `main` (`git worktree add /tmp/awr-main main`) to get `/tmp/tiger_before.json`, then compare by (file of the first location, key, message) and count occurrences:
+
+```
+python3 - <<'PY'
+import json, collections
+def k(f):
+    loc = f["locations"][0] if f.get("locations") else {}
+    return (loc.get("path", ""), f.get("key"), f.get("message"))
+b = collections.Counter(map(k, json.load(open("/tmp/tiger_before.json"))))
+a = collections.Counter(map(k, json.load(open("/tmp/tiger_after.json"))))
+for key, n in sorted(a.items()):
+    if n > b.get(key, 0):
+        print(n - b.get(key, 0), *key, sep=" | ")
+PY
+```
+
+Tiger gives slightly different results between runs for some vanilla and Diwan files (strict-scope warnings); a new finding in a file you did not touch is usually this noise. Fix every new finding in your files, or name it as a false alarm with the reason (check names in `ck3-script-reference` first).
+
