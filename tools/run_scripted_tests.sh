@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Run CK3 scripted tests without the launcher (Linux, Steam with Proton).
 # Usage: tools/run_scripted_tests.sh [max_seconds]
-# Starts CK3 through Steam with -debug_mode -nographics -handsoff -scripted_tests (as pdx-test-runner does for
+# Starts ck3.exe with Proton (no launcher) and -debug_mode -nographics -handsoff -scripted_tests (as pdx-test-runner does for
 # Victoria 3), waits for the results, stops the game and prints the result lines.
 # The playset that the launcher used last is loaded; it must contain AWR.
 set -u
@@ -12,7 +12,18 @@ RES="$DATA/tests.txt"
 pgrep -f 'ck3.exe' >/dev/null && { echo "Close CK3 first."; exit 2; }
 rm -f "$RES"
 START=$(date +%s)
-steam -applaunch 1158310 -debug_mode -nographics -handsoff -scripted_tests >/dev/null 2>&1 &
+# Start ck3.exe directly with Proton; "steam -applaunch" would open the Paradox launcher.
+# Steam must run (DLC check). The enabled mods come from dlc_load.json (last launcher playset).
+STEAM_ROOT="$HOME/.local/share/Steam"
+COMPAT="$STEAM_ROOT/steamapps/compatdata/1158310"
+GAME="$STEAM_ROOT/steamapps/common/Crusader Kings III"
+PROTON_DIR=$(grep -m1 -o '^/.*/files/' "$COMPAT/config_info" 2>/dev/null | sed 's#/files/$##')
+[ -x "$PROTON_DIR/proton" ] || { echo "Proton not found (config_info: $(sed -n 2p "$COMPAT/config_info" 2>/dev/null)). Set PROTON_DIR."; exit 2; }
+pgrep -x steam >/dev/null || { echo "Start Steam first."; exit 2; }
+echo "Proton: $PROTON_DIR"
+( cd "$GAME/binaries" && SteamAppId=1158310 SteamGameId=1158310 STEAM_COMPAT_DATA_PATH="$COMPAT" \
+  STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM_ROOT" "$PROTON_DIR/proton" run ./ck3.exe \
+  -debug_mode -nographics -handsoff -scripted_tests >/tmp/awr_ck3_run.log 2>&1 & )
 echo "Started CK3, waiting up to $MAX s ..."
 while :; do
 	sleep 10
@@ -22,6 +33,7 @@ while :; do
 	[ "$T" -ge "$MAX" ] && { echo "Timeout after $T s."; break; }
 done
 pkill -f 'ck3.exe' && echo "Stopped CK3."
+echo "(Proton output: /tmp/awr_ck3_run.log)"
 echo "== tests.txt"; [ -f "$RES" ] && grep -E '^\[' "$RES" | grep -iE 'awr|FAIL' || echo "(no tests.txt)"
 echo "== debug.log"; [ -f "$LOG" ] && grep -iE 'scripted tests|ScriptedTests|awr_' "$LOG" | tail -20
 echo "== error.log (scripted_tests)"; grep -i 'scripted_tests' "$DATA/logs/error.log" 2>/dev/null | tail -10
