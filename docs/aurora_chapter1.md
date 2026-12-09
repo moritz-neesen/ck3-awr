@@ -7,14 +7,14 @@ The player is Sergios for about one year; he starts healthy (no `cancer`, health
 
 | Event | Who | Content |
 |---|---|---|
-| `awr_naples.1` (hidden) | Sergios (player or AI), game start | creates Father Nikolaos (`global_var:awr_nikolaos`); schedules `.20`–`.28` and `.2`, each in its own window from the start |
+| `awr_naples.1` (hidden) | Sergios (player or AI), game start | creates Father Nikolaos (`global_var:awr_nikolaos`) and his secret lover Agnese (`global_var:awr_nikolaos_lover`, courtier, lover relation with the vanilla `secret_lover`); schedules `.20`–`.28` and `.2`, each in its own window from the start |
 | `.20`–`.28` A Year with Her Father | Sergios, days 20–315 (one every ~5 weeks) | The Old Map, Lux Lucit in Tenebris, The Harbour, The Judgement (var `awr_father_judgement` on Aurora: `fair`/`harsh`/`mercy`), The Falcon, The Pope's Envoy, The Priest at Dawn (flag `awr_saw_nikolaos_secret`), The Emperor's Coin (artifact for Aurora, flag `awr_emperors_coin`), The Cough |
-| `.2` The Diagnosis | Sergios, days 345–375 | trait `cancer`; `awr_physicians_care_modifier` (+6 health) keeps him alive until the murder |
+| `.2` The Diagnosis | Sergios, days 345–375 | trait `cancer`; `awr_physicians_care_modifier` (+6 health) keeps him alive until the murder. Hidden: the Pope's men blackmail Nikolaos with his lover and learn that Sergios is dying (`awr_naples_nikolaos_blackmail_effect`: the Pope learns the secret and gets a `strong_blackmail_hook` on him; global var `awr_nikolaos_blackmailed`, flag `awr_nikolaos_sold_sergios`) |
 | `.3` Last Rites | Sergios, 20–30 days later | trait `incapable`; Father Nikolaos hears his confession |
 | `.4` The Legate | Sergios, 1 day later | creates the legate Ottaviano (`global_var:awr_papal_legate`) and his man Corrado (`global_var:awr_legate_man`) at Sergios' court |
-| `.5` The Murder | Sergios (text in Aurora's voice), 1–2 days later | Corrado smothers Sergios (`death_murder`, killer Corrado); Aurora is the only witness (flag `awr_witnessed_murder`); the player becomes Aurora |
+| `.5` The Murder | Sergios (text in Aurora's voice), 1–2 days later | Corrado smothers Sergios (`death_murder`, killer Corrado); Aurora is the only witness (flag `awr_witnessed_murder`); the player becomes Aurora. The same night Nikolaos vanishes: pool character in Jerusalem (flag `awr_nikolaos_penitent`, global var `awr_nikolaos_vanished`) until he joins her there (`awr_follower.5`) |
 | `.6` The Tunnel | Aurora, next morning | Irene leads her out through a tunnel; sunrise, "Follow the light" |
-| `.7` The Takeover | Aurora, same day | Naples (county and duchy) to the legate, vassal of the Pope; courtiers to the legate, Nikolaos to the Pope's court, only Irene stays; camp + pressed claim + story |
+| `.7` The Takeover | Aurora, same day | Naples (county and duchy) to the legate, vassal of the Pope; courtiers to the legate (Agnese too), Nikolaos is gone, only Irene stays; camp + pressed claim + story |
 | `.9` (hidden) | Aurora, 1 day later | flight effect: 40 gold, Irene guardian, Hunted starts, travel to Benevento |
 | `.8` The Riders | Aurora, 1 day later, on the road | they hide under a bridge; always succeeds |
 

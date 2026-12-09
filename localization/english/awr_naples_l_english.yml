@@ -2,6 +2,7 @@
  # Der Fall von Neapel (events/awr_naples_events.txt), Prolog (Issue #44)
  awr_name_ottaviano:0 "Ottaviano"
  awr_name_corrado:0 "Corrado"
+ awr_name_agnese:0 "Agnese"
  awr_naples.20.t:0 "The Old Map"
  awr_naples.20.desc:0 "Aurora finds me in the library with the old map spread across the table, the one my grandfather bought in Constantinople. She climbs onto a chair to see all of it.\n\n“Where is Naples?” I show her. “And Rome?” A finger's width away. “Then where does the empire end?”\n\nI tell her what my father told me. Rome was one city, and it became the world."
  awr_naples.20.a:0 "One day you will see it for yourself."
@@ -61,7 +62,7 @@
  awr_naples.6.a:0 "“Follow the light.”"
  awr_naples.6.b:0 "Don't look back. Keep going."
  awr_naples.7.t:0 "The Takeover"
- awr_naples.7.desc:0 "By noon we are high in the hills, in a goatherd's hut that smells of cheese and smoke. From the door I can see the whole bay, and the castello, and the banners going up on its towers: the keys of Saint Peter.\n\nThe goatherd comes back from the road with news. The legate [awr_legate.GetFirstName] rules Naples now, in the Pope's name, and the Pope's men are searching every house for the dead duke's daughter.\n\nIrene is already bargaining for his mule."
+ awr_naples.7.desc:0 "By noon we are high in the hills, in a goatherd's hut that smells of cheese and smoke. From the door I can see the whole bay, and the castello, and the banners going up on its towers: the keys of Saint Peter.\n\nThe goatherd comes back from the road with news. The legate [awr_legate.GetFirstName] rules Naples now, in the Pope's name, and the Pope's men are searching every house for the dead duke's daughter. Father Nikolaos is gone too. Nobody saw him leave.\n\nIrene is already bargaining for his mule."
  awr_naples.7.a:0 "Then we go east. Now."
  awr_naples.7.b:0 "One day I will take it back."
  awr_naples.7.tt:0 "#bold Naples goes to [awr_legate.GetFirstName], vassal of the Pope.#!\nYou keep a pressed claim on Naples.\nYou become an adventurer, with a camp of one: Irene."

@@ -2,6 +2,7 @@
  # Der Fall von Neapel (events/awr_naples_events.txt), Prolog (Issue #44)
  awr_name_ottaviano:0 "Ottaviano"
  awr_name_corrado:0 "Corrado"
+ awr_name_agnese:0 "Agnese"
  awr_naples.20.t:0 "Die alte Karte"
  awr_naples.20.desc:0 "Aurora findet mich in der Bibliothek, die alte Karte über den Tisch gebreitet, die mein Großvater in Konstantinopel gekauft hat. Sie klettert auf einen Stuhl, um alles zu sehen.\n\n»Wo ist Neapel?« Ich zeige es ihr. »Und Rom?« Einen Finger breit daneben. »Und wo hört das Reich auf?«\n\nIch sage ihr, was mein Vater mir gesagt hat. Rom war eine Stadt, und sie wurde die Welt."
  awr_naples.20.a:0 "Eines Tages wirst du es selbst sehen."
@@ -61,7 +62,7 @@
  awr_naples.6.a:0 "»Folge dem Licht.«"
  awr_naples.6.b:0 "Nicht umsehen. Weiter."
  awr_naples.7.t:0 "Die Übernahme"
- awr_naples.7.desc:0 "Am Mittag sind wir hoch oben in den Hügeln, in der Hütte eines Ziegenhirten, die nach Käse und Rauch riecht. Von der Tür aus sehe ich die ganze Bucht, das Castello und die Banner, die auf seinen Türmen hochgezogen werden: die Schlüssel des heiligen Petrus.\n\nDer Hirte kommt mit Neuigkeiten von der Straße zurück. Der Legat [awr_legate.GetFirstName] herrscht jetzt im Namen des Papstes über Neapel, und die Männer des Papstes durchsuchen jedes Haus nach der Tochter des toten Herzogs.\n\nIrene feilscht schon um sein Maultier."
+ awr_naples.7.desc:0 "Am Mittag sind wir hoch oben in den Hügeln, in der Hütte eines Ziegenhirten, die nach Käse und Rauch riecht. Von der Tür aus sehe ich die ganze Bucht, das Castello und die Banner, die auf seinen Türmen hochgezogen werden: die Schlüssel des heiligen Petrus.\n\nDer Hirte kommt mit Neuigkeiten von der Straße zurück. Der Legat [awr_legate.GetFirstName] herrscht jetzt im Namen des Papstes über Neapel, und die Männer des Papstes durchsuchen jedes Haus nach der Tochter des toten Herzogs. Auch Pater Nikolaos ist fort. Niemand hat ihn gehen sehen.\n\nIrene feilscht schon um sein Maultier."
  awr_naples.7.a:0 "Dann gehen wir nach Osten. Jetzt."
  awr_naples.7.b:0 "Eines Tages hole ich es mir zurück."
  awr_naples.7.tt:0 "#bold Neapel geht an [awr_legate.GetFirstName], einen Vasallen des Papstes.#!\nIhr behaltet einen durchgesetzten Anspruch auf Neapel.\nIhr werdet Abenteurerin, mit einem Lager aus einer einzigen Gefährtin: Irene."

@@ -1,0 +1,30 @@
+﻿# AWR tests for Nikolaos' secret (Issue #45). Format: game/tests/_tests.info. Run: console "scripted_tests awr".
+# awr_*: start state (after awr_naples.1 at game start). awx_*: change the game state; run them only in a test game
+# ("scripted_tests awx").
+
+# Nikolaos and his lover Agnese exist after the prologue start; the lover relation carries the vanilla secret_lover.
+awr_nikolaos_has_secret_lover = {
+	character_target = awr_sergios
+	assert = { exists = global_var:awr_nikolaos }
+	assert = { exists = global_var:awr_nikolaos_lover }
+	expect = { global_var:awr_nikolaos = { has_relation_lover = global_var:awr_nikolaos_lover } }
+	expect = { global_var:awr_nikolaos = { any_secret = { secret_type = secret_lover } } }
+	expect = { global_var:awr_nikolaos_lover = { is_courtier_of = character:awr_sergios } }
+}
+
+# Blackmail at the diagnosis: the Pope knows the secret and holds a strong hook; at the murder Nikolaos goes to Jerusalem.
+awx_nikolaos_blackmail_and_vanish = {
+	character_target = awr_sergios
+	assert = { exists = global_var:awr_nikolaos }
+	assert = { exists = faith:catholic.religious_head }
+	effect = { awr_naples_nikolaos_blackmail_effect = yes }
+	expect = { has_global_variable = awr_nikolaos_blackmailed }
+	expect = {
+		faith:catholic.religious_head = {
+			has_strong_hook = global_var:awr_nikolaos
+		}
+	}
+	effect = { awr_naples_nikolaos_vanish_effect = yes }
+	expect = { has_global_variable = awr_nikolaos_vanished }
+	expect = { global_var:awr_nikolaos = { location.county = title:c_jerusalem } }
+}

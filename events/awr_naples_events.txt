@@ -211,7 +211,7 @@ awr_naples.25 = {
 	}
 }
 
-# .26 – Der Priester im Morgengrauen (Saat: Nikolaos' Geheimnis, Issue #45)
+# .26 – Der Priester im Morgengrauen (Saat: Nikolaos' Geheimnis; die Frau ist Agnese, global_var:awr_nikolaos_lover, Issue #45)
 awr_naples.26 = {
 	type = character_event
 	title = awr_naples.26.t
