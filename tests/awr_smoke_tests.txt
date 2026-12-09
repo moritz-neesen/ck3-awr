@@ -40,3 +40,8 @@ awr_follower_gifts_need_a_camp = {
 		NOT = { awr_follower_perks_active_trigger = { FLAG = awr_follower_soldier POSITION = second_camp_officer } }
 	}
 }
+
+# Issue #60: the veiled stranger exists only after his first appearance (awr_stranger_appear_effect).
+awr_stranger_not_created_at_start = {
+	expect = { NOT = { exists = global_var:awr_stranger } }
+}

@@ -1,0 +1,20 @@
+﻿# Alle Wege führen nach Rom – Merkmal der verschleierten Gestalt (Issue #60, Plan 2.6)
+# Nur für global_var:awr_stranger (awr_stranger_create_effect). Er altert nicht sichtbar und stirbt
+# keines natürlichen Todes, damit dieselbe Gestalt von der Hagia Sophia bis Kapitel V da ist.
+# D5 (#65) kann das Merkmal nach der Enthüllung entfernen, wenn er als Höfling bleibt.
+awr_veiled = {
+	icon = mystic.dds
+	immortal = yes
+	shown_in_ruler_designer = no
+	shown_in_encyclopedia = no
+	opposites = { incapable }
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { exists = this } }
+				desc = trait_awr_veiled_desc
+			}
+			desc = trait_awr_veiled_character_desc
+		}
+	}
+}

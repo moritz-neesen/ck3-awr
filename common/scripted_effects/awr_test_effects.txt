@@ -547,3 +547,13 @@ awr_test_aurora_state_values_effect = {
 	save_scope_value_as = { name = awr_dbg_gold value = gold }
 	if = { limit = { exists = domicile } save_scope_value_as = { name = awr_dbg_provisions value = domicile.provisions } }
 }
+
+# ===== Aurora: die verschleierte Gestalt (#60) =====
+
+# Scope: Aurora. Die Gestalt erscheint mit dem Satz $LINE$ (Schlüssel: awr_stranger_effects.txt)
+awr_test_aurora_stranger_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_stranger_appear_effect = { LINE = $LINE$ }
+	}
+}

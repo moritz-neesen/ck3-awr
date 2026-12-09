@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: die verschleierte Gestalt erscheint (Hagia-Sophia-Satz)
+awr_test_aurora_stranger_effect = { LINE = hagia_sophia }

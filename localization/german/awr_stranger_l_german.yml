@@ -1,0 +1,31 @@
+﻿l_german:
+ # Die verschleierte Gestalt (events/awr_stranger_events.txt, common/scripted_effects/awr_stranger_effects.txt)
+ # Die Sätze: andere Events binden sie mit $awr_stranger_line_<key>$ ein
+ awr_stranger_line_hagia_sophia:0 "»Der Weg nach Rom führt durch die aufgehende Sonne.«"
+ awr_stranger_line_jerusalem:0 "»Es wird dir alles auf einmal zeigen. Behalte alles.«"
+ awr_stranger_line_somnath:0 "»Der jede Nacht für dich betet, hat dich einmal verkauft. Frag ihn nach dem Preis.«"
+ awr_stranger_line_dunhuang:0 "»Sie haben sie gemalt, bevor du geboren wurdest.«"
+ awr_stranger_line_massacre:0 "»Das Gras wird brennen.«"
+ awr_stranger_line_shaman:0 "»Zu Alan Qo'a kam das Licht durch das Rauchloch ihres Zeltes. Zu dir kam es durch ein Dach aus Gold.«"
+ awr_stranger_line_combat:0 "»Das Licht der Alan Qo'a ist zurückgekehrt!«"
+ awr_stranger_line_west:0 "»Du bist der Sonne nach Osten gefolgt. Jetzt folgt sie dir nach Westen.«"
+
+ awr_stranger_name:0 "Ebügen"
+
+ awr_stranger.1.t:0 "Die verschleierte Gestalt"
+ awr_stranger.1.desc_hagia_sophia:0 "Als das Licht vergangen ist, ist die Kirche wieder voller gewöhnlicher Leute: Kerzenhändler, ein Priester, eine Frau mit einem weinenden Kind. Einer von ihnen bewegt sich nicht. Unter der Kuppel steht eine verschleierte Gestalt und sieht mich geradewegs an.\n\n$awr_stranger_line_hagia_sophia$\n\nEine Schar Pilger drängt sich zwischen uns. Als sie vorüber ist, ist auch die Gestalt fort."
+ awr_stranger.1.desc_jerusalem:0 "An der Tür der Grabeskirche wartet eine verschleierte Gestalt, als hätte sie gewusst, dass ich komme. Dieselbe wie unter der Kuppel in Konstantinopel. Diese Ruhe würde ich überall erkennen.\n\n$awr_stranger_line_jerusalem$\n\nDann tritt sie beiseite und lässt mich ein."
+ awr_stranger.1.desc_somnath:0 "Die Glocken des Tempels schweigen. Auf den Stufen sitzt eine verschleierte Gestalt, allein unter den Pilgern, und niemand sonst scheint sie zu sehen.\n\n$awr_stranger_line_somnath$\n\nIch drehe mich nach Nikolaos um. Als ich zurückblicke, sind die Stufen leer."
+ awr_stranger.1.desc_dunhuang:0 "Im Lampenlicht reitet die gemalte Frau ihren Reitern voran, ihr Gesicht hell von Blattgold. Neben der Wand steht eine verschleierte Gestalt, so nah, dass das Tuch fast die Farbe berührt.\n\n$awr_stranger_line_dunhuang$\n\nDie Lampe flackert. Als sie wieder aufleuchtet, bin ich allein mit den gemalten Gesichtern."
+ awr_stranger.1.desc_massacre:0 "In der Dämmerung kreuzt eine Gestalt zu Fuß unseren Weg, verschleiert und auf einen Stab gestützt. Die Pferde scheuen vor ihr.\n\n$awr_stranger_line_massacre$\n\nSie geht weiter ins Gras, ohne sich umzusehen. Beim Abendessen will im Lager niemand darüber reden."
+ awr_stranger.1.desc_shaman:0 "Der alte Schamane wirft Wacholder ins Feuer und singt, bis der Rauch tief unter dem Dach der Jurte hängt. Dann erzählt er die Geschichte der Alan Qo'a, der Witwe, deren Söhne aus Licht geboren wurden. Sein Gesicht bleibt im Schatten der Kapuze, doch ich spüre die ganze Zeit seinen Blick auf mir.\n\n$awr_stranger_line_shaman$"
+ awr_stranger.1.desc_combat:0 "Der Khan liegt im Staub, und die Sonne steht über den Hügeln in meinem Rücken. In die Stille ruft eine alte Stimme aus den Reihen der Reiter. Ein verschleierter Mann hebt seinen Stab, und ich kenne ihn: die Gestalt unter der Kuppel, auf den Tempelstufen, neben der bemalten Wand.\n\n#EMP $awr_stranger_line_combat$#!\n\nEiner nach dem anderen steigen die Männer des Khans von ihren Pferden."
+ awr_stranger.1.desc_west:0 "Auf dem Hügel über dem Lager steht eine Gestalt vor dem Abendhimmel, verschleiert und auf einen Stab gestützt. Die Wachen schwören, dass niemand hinaufgegangen ist.\n\n$awr_stranger_line_west$\n\nIch reite allein hinauf. Oben ist nur Gras, niedergedrückt, wo jemand gestanden hat."
+ awr_stranger.1.desc_fallback:0 "Am Rand der Menge steht eine verschleierte Gestalt und beobachtet mich. Als ich wieder hinsehe, ist sie fort."
+ awr_stranger.1.a:0 "Wartet! Wer seid Ihr?"
+ awr_stranger.1.b:0 "Ich lasse sie gehen. Sie kommt immer wieder."
+
+ # Merkmal (common/traits/awr_stranger_traits.txt)
+ trait_awr_veiled:0 "Verschleiert"
+ trait_awr_veiled_desc:0 "Dieser Charakter zeigt nie sein Gesicht und scheint nicht zu altern."
+ trait_awr_veiled_character_desc:0 "[ROOT.GetCharacter.GetFirstNameNoTooltip] zeigt nie das Gesicht und scheint nicht zu altern."
