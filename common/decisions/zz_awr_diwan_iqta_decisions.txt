@@ -106,6 +106,7 @@ iqta_claim_hereditary_rule_decision = {
 	ai_potential = {
 		is_landed = yes
 		government_has_flag = government_is_iqta
+		NOT = { this = character:41706 } # AWR: an AI Nizar (hot join) stays a governor (issue #9, docs/diwan_merge.md)
 	}
 
 	ai_will_do = {

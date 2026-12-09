@@ -1,6 +1,6 @@
 ﻿# Research: the Diwan Caliphate and the other Diwan mechanics, against Nizar and the Fatimid crisis (#9)
 
-Status: research only, 2026-12-09. No script, event or localization was changed.
+Status: research 2026-12-09; decisions and build at the end ("Decisions (2026-12-09)").
 Sources: our merged Diwan copy (`zz_awr_diwan_iqta_*`), `docs/diwan_readme_1.21.txt` (section "THE CALIPHATE", lines 328-376),
 vanilla 1.21 text files, and the AWR files for Nizar and the Fatimid crisis.
 Related: #20 (Nizar texts when he is not Caliph), #21 (chapter II test), #22 (Fatimid crisis test).
@@ -248,6 +248,20 @@ with a small trigger change and matches the situation's own rules.
 - **#22 (Fatimid crisis test), add:** both windows (famine and Caliphate) open without errors; the revolt war does not
   call Caliphate defenders; the Caliph's gold stays at 0 or more (robes need gold; investiture gifts add gold);
   the treasury after the regency (Syphon Treasury takes from it).
+
+## Decisions (2026-12-09)
+1. **Keep the Caliphate situation unchanged** (option A1 and A3). Test points of section 6 are in
+   `docs/plan_nizar_chapter2.md` (for #21) and `docs/fatimid_crisis.md` (for #22). The Caliph's tools are in Nizar's
+   "How" texts: Demand Submission in chapter II (`awr_nizar_chapter_2_how`), heartlands war cost and the Supreme phase
+   after `e_arabia` in chapter III (new key `awr_nizar_chapter_3_how`). Titles by `GetTitleByKey(...).GetName`.
+2. **Protect an AI Nizar (hot join)** (option B2 and the own gap): one `# AWR` line in the `ai_potential` of
+   `iqta_claim_hereditary_rule_decision` (recorded in `docs/diwan_merge.md`); `awr_nizar_imamate_follows_throne` and the
+   call of `awr_nizar.36` no longer need `is_ai = no`. Option C1 ("Protector of the Imam") is not built now.
+3. **Our wars and the Diwan Authority war ban:** no change to Diwan needed. `vassal_internal_wars_banned` is not a
+   hard-coded law flag (vanilla `common/laws/_laws.info`); vanilla tests it only in `declare_war_interaction`
+   (`allows_declaring_war_against_target_trigger`, `war_declarer_needs_hook_on_liege`). Our wars start by `start_war`
+   from script and do not pass through that interaction; their CBs are `valid_to_start = { always = no }` anyway.
+   `awr_power_struggle_start_war_effect` now logs whether the war started (open point 1 below is the in-game check).
 
 ## 7. Open points (test in game)
 1. Does `vassal_internal_wars_banned` stop a scripted `start_war` between two vassals of the same liege?

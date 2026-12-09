@@ -208,6 +208,25 @@ regiments to the crusaders).
 - New regent search after `end_diarchy` (vanilla's own dismissal uses `end_diarchy` too; check that no new regent follows).
 - Own scheme type (structure as `sway_scheme`) and its interaction.
 
+### Tests from the Diwan Caliphate research (#9, for #21)
+Background: `docs/research_caliphate.md`, sections 3 and 6.
+1. The Shiite Caliphate (`iqta_caliphate_shiite`) stays in phase Ascending while Nasir is regent (a regent is not a liege).
+2. Nizar as governor gets no Caliphate intro letter and is in no participant group.
+3. After `awr_nizar.30` (abdication) Nizar holds `d_shiite`, gets the intro letter `iqta_caliphate.0010` once and is in
+   the group "The Caliph"; `k_egypt` keeps the Fatimid dynasty name.
+4. After the deposition: does a "Diwan Authority has fallen" message appear (`iqta_diwan_authority_usurped`)? Expected
+   only above level 1.
+5. Power-struggle war at Diwan Authority level 2 (`vassal_internal_wars_banned`): set the law on the Caliph
+   (console or `add_realm_law_skip_effects = diwan_authority_2`), then start the war (ouster with less than 66 %, or
+   `awr_nizar.24`). `debug.log` must show `AWR: Machtkampf-Krieg begonnen`, not `FEHLER: ...`.
+6. Watch whether AI Nasir as regent uses Syphon Treasury or Adjust Bureaucracy (Diwan versions).
+7. Chapter II "How" text: the line on Demand Submission shows the current name of `d_shiite` (flavorized).
+8. Hot join (Nizar AI): he never takes "Establish Hereditary Rule"; when he takes `k_egypt` (also as AI), he gets
+   `d_shiite` (`debug.log`: `AWR: Imamat folgt dem Thron`), and `awr_nizar.36` gives him the pressed claim on
+   `k_egypt` also as AI.
+9. Chapter III "How" text: as Caliph with `e_arabia` the phase is Supreme, and Demand Submission is offered on a
+   king of his faith.
+
 ## 12. Effort (rough)
 | Part | Files |
 |---|---|

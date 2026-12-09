@@ -37,6 +37,7 @@ lines are English (issue 010).
 | `common/on_action/awr_on_actions.txt` (AWR) | `on_game_start` -> `awr_diwan_game_start` -> `awr_diwan_setup_effect` |
 | `common/character_interactions/zz_awr_diwan_iqta_overrides.txt` (`demand_admin_interaction`) | bug fix: `is_head_of_faith = yes` is a title trigger in 1.21; replaced with `faith.religious_head ?= this` (48 errors per game start) |
 | `localization/replace/<language>/zz_awr_diwan_iqta_replace_l_<language>.yml` | `feudal_government_levy_contribution_mult` moved here from `zz_awr_diwan_iqta_l_<language>.yml`: the game reported a duplicate localization key; keys in `replace/` win without an error (issue #71) |
+| `common/decisions/zz_awr_diwan_iqta_decisions.txt` (`iqta_claim_hereditary_rule_decision`, `ai_potential`) | one `# AWR` line: `NOT = { this = character:41706 }`. Effect: an AI Nizar (hot join) never takes "Establish Hereditary Rule" and stays a governor, so the chapter I influence goal stays reachable. A player Nizar can still take it. Issue #9 (decision 2026-12-09) |
 | `common/scripted_effects/awr_diwan_effects.txt` (AWR) | noble families, governor trait, start treasury, and (new) the mark `iqta_diwan_realm` on the primary title, which Diwan's own conversion sets, so that the realm stays Diwan when its ruler changes (`iqta_diwan_realm_keep`) |
 
 The old AWR changes to the Diwan decision and to `change_to_administrative_effect` are not necessary any more: the new
@@ -45,9 +46,16 @@ The old event override file (`events/awr_diwan_event_overrides.txt`, petition ev
 copy of `gui/interaction_modify_vassal_window.gui` are removed: the new version brings its own petition events and does
 not change `diarchy.1201` or the vassal window file.
 
+Not changed (issue #9): the Diwan Authority war bans (`vassal_internal_wars_banned` at level 2,
+`vassal_all_wars_banned_permanent` at level 3, `common/laws/zz_awr_diwan_iqta_diwan_laws.txt`). They are not hard-coded
+law flags (vanilla `common/laws/_laws.info`, "Hardcoded Flags"); vanilla checks them only in the declare-war interaction
+(`allows_declaring_war_against_target_trigger`, `war_declarer_needs_hook_on_liege`). Our scripted wars (`start_war` with
+`awr_power_struggle_war`, `awr_turkish_revolt_war`) do not pass through that interaction. `awr_power_struggle_start_war_effect`
+logs whether the war started.
+
 ## After a Diwan update
 1. Download, then run `tools/diwan_copy.py` (adapt the paths at the top; rule table above).
-2. Apply the AWR line in the game rule file again.
+2. Apply the AWR lines again: the game rule file, and the `# AWR` line in `iqta_claim_hereditary_rule_decision`.
 3. Compare the full replacement files with the vanilla version of the same game patch.
 
 ## Test

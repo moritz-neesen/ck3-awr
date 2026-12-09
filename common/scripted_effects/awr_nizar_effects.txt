@@ -214,20 +214,35 @@ awr_nizar_refresh_story_effect = {
 # Scope: Angreifer. Krieg im Machtkampf gegen $TARGET$ (Nizar), Kriegsziel: dessen Haupttitel.
 # Doppelte Haftgründe vermeiden: Ist der Verteidiger zugleich der Lehnsherr des Angreifers, bekommt er von Vanilla
 # zwei Haftgründe (declared_war und declared_war_in_admin); der zweite wird entfernt.
+# Diwan-Autorität 2 (vassal_internal_wars_banned) und 3 verbieten Kriege zwischen Vasallen nur in der Kriegserklärung
+# (Vanilla declare_war_interaction, allows_declaring_war_against_target_trigger); laut _laws.info ist der Flag nicht
+# hardcodiert, start_war prüft ihn nicht. Das Protokoll zeigt, ob der Krieg wirklich begann (Issue #9).
 awr_power_struggle_start_war_effect = {
 	if = {
 		limit = {
 			exists = $TARGET$.primary_title
 			NOT = { is_at_war_with = $TARGET$ }
 		}
+		save_scope_as = awr_ps_attacker
 		start_war = {
 			cb = awr_power_struggle_war
 			target = $TARGET$
 			target_title = $TARGET$.primary_title
 		}
 		if = {
+			limit = {
+				any_character_war = {
+					using_cb = awr_power_struggle_war
+					primary_attacker = scope:awr_ps_attacker
+				}
+			}
+			awr_log_effect = { MSG = "Machtkampf-Krieg begonnen" }
+		}
+		else = {
+			awr_log_effect = { MSG = "FEHLER: Machtkampf-Krieg nicht begonnen (Diwan-Autorität des Lehnsherrn prüfen)" }
+		}
+		if = {
 			limit = { liege ?= $TARGET$ }
-			save_scope_as = awr_ps_attacker
 			$TARGET$ = {
 				remove_opinion = {
 					target = scope:awr_ps_attacker
@@ -328,11 +343,11 @@ awr_nizar_traitor_fallen_once_effect = {
 		}
 	}
 	# Ein anderer (Bruder) sitzt auf dem Thron: Nizar bekommt einen durchgesetzten Anspruch auf k_egypt (awr_nizar.36)
+	# Auch als KI (Hot Join, Issue #9): der Anspruch bleibt für den Spieler, der später übernimmt
 	else_if = {
 		limit = {
 			exists = scope:awr_caliph
 			NOT = { scope:awr_caliph = scope:awr_fallen_nizar }
-			scope:awr_fallen_nizar = { is_ai = no }
 		}
 		trigger_event = {
 			id = awr_nizar.36

@@ -231,17 +231,18 @@ on_title_gain = {
 }
 
 # Nizar nimmt Kairo mit seinem Anspruch (awr_nizar.36): das Imamat (d_shiite) folgt dem Thron.
+# Auch für einen KI-Nizar (Hot Join, Issue #9): sonst bliebe der alte Kalif Imam als sein Vasall.
 # root = neuer Inhaber, scope:title = der Titel
 awr_nizar_imamate_follows_throne = {
 	trigger = {
 		scope:title = title:k_egypt
-		is_ai = no
 		any_owned_story = { story_type = awr_story_nizar }
 		exists = title:d_shiite.holder
 		NOT = { title:d_shiite.holder = root }
 		title:d_shiite.holder = { dynasty ?= dynasty:589 }
 	}
 	effect = {
+		awr_log_effect = { MSG = "Imamat folgt dem Thron (d_shiite an Nizar)" }
 		get_title = title:d_shiite
 	}
 }

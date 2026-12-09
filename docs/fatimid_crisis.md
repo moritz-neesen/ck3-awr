@@ -54,6 +54,14 @@ Historical basis: `docs/research_diwan_realms.md`; "Mustansirite Hardship" (al-S
   army of 3000 and 50 trebuchets in Cairo; regent (power 90) one day after .3; al-Majid designated after .4; Caliph's gold ≥ 0.
 - Open points: can a landless noble family head be marshal? Does `start_war` work for him (he is a landless ruler)?
 
+### Tests from the Diwan Caliphate research (#9, for #22)
+Background: `docs/research_caliphate.md`, sections 3 and 6.
+1. Both situation windows (famine `awr_famine` and the Caliphate) open without errors in `error.log`.
+2. The revolt war (`awr_turkish_revolt_war`) does not call Caliphate defenders (the Caliph is Ascending, not Nominal).
+3. The Caliph's gold stays at 0 or more (robes of honour cost gold, investiture gifts add gold).
+4. The Caliph's treasury after the regency starts: does AI Nasir use Syphon Treasury (Diwan pays it from the treasury)?
+5. Heir petition (`iqta_heir_petition_yearly`): does not change the heir set by `awr_fatimid.4` (no consort expected).
+
 ## Test log
 - 2026-10-24, test 1: Cairo occupied, `.3` fired, but `end_war = white_peace` failed (Zanj CB forbids white peace) and `set_diarch`
   failed (diarch still at war). Fixed with own CB and `.5`. Also: no flavorization for Nasir's landless noble family title
