@@ -1,0 +1,32 @@
+﻿# Alle Wege führen nach Rom – Arbeiten, wo wir sind (Issue #52)
+
+# Scope: Aurora. Kann ihr das Angebot "Magere Tage" (awr_work.1) kommen? Nach Kapitel I, nicht in einer anderen Arbeitsphase,
+# nicht während eines Auftrags, mit Lager.
+awr_work_can_offer_trigger = {
+	character:awr_aurora ?= this
+	has_character_flag = awr_aurora_escaped
+	exists = domicile
+	NOT = { has_character_flag = awr_work } # arbeitet schon
+	NOT = { has_character_flag = awr_byz_work } # Konstantinopel (awr_road.10–.12)
+	NOT = { has_character_flag = awr_pending_road_10 } # "Ein leerer Beutel" wartet noch
+	NOT = { any_character_active_contract = { always = yes } }
+}
+
+# Scope: Aurora. Zu wenig Vorräte oder Gold
+awr_work_low_trigger = {
+	OR = {
+		gold < awr_work_gold_low_value
+		domicile ?= { provisions < awr_work_provisions_low_value }
+	}
+}
+
+# Scope: Aurora. Genug Gold und Vorräte: die Arbeit endet (awr_work.2)
+awr_work_purse_ready_trigger = {
+	gold >= awr_work_gold_goal_value
+	domicile ?= { provisions >= awr_work_provisions_goal_value }
+}
+
+# Scope: Provinz. In der Nähe des Arbeitsorts. root = Aurora (Variable awr_work_province)
+awr_work_near_trigger = {
+	squared_distance = { target = root.var:awr_work_province value < awr_work_radius_sq_value }
+}

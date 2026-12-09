@@ -40,6 +40,7 @@ Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: n
 | `awr_aurora_hunted_event` | One Hunted event now | Chapter I |
 | `awr_aurora_hunted_east` | Hunted, east tier: camp to Constantinople, tier 1, one east event now (`.40`–`.42`) (#47) | any time |
 | `awr_aurora_contracts` | Spawn contracts near Constantinople now | any time |
+| `awr_aurora_work_here` | Work where you are (#52): chapter II, provisions set to 100, "Lean Days" (`awr_work.1`) where the camp is now; log `AWR: Test: Aurora, Arbeiten, wo wir sind` | any time |
 | `awr_aurora_kidnap` | The holder of her county starts an abduction scheme against her | any time |
 | `awr_aurora_convent` | Handover to the Pope: convent in Rome | any time |
 | `awr_murder_khan` | The Murder-Khan appears now (normally when Aurora reaches India) and declares war on the Liao with 5,000 men (#61) | any time |

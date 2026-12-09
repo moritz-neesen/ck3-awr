@@ -1,0 +1,194 @@
+﻿# Alle Wege führen nach Rom – Arbeiten, wo wir sind (Issue #52; Effekte: awr_work_effects.txt)
+# Die allgemeine Fassung der Arbeit in Konstantinopel (awr_road.10–.12) an jedem Halt nach Kapitel I.
+namespace = awr_work
+
+# .1 – Magere Tage: das Lager kam mit zu wenig Vorräten oder Gold an (awr_work_check_effect),
+# oder die Reise endete mit leeren Vorräten (awr_work_abort_check_effect, Vanilla ep3_laamps_provisions.1080).
+# Erst arbeiten (Aufträge in der Nähe, awr_work.2) oder weiterziehen.
+awr_work.1 = {
+	type = character_event
+	title = awr_work.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { domicile ?= { provisions <= provisions_privation_threshold_empty } }
+				desc = awr_work.1.desc_empty
+			}
+			triggered_desc = {
+				trigger = { domicile ?= { provisions < awr_work_provisions_low_value } }
+				desc = awr_work.1.desc_low
+			}
+			desc = awr_work.1.desc_poor
+		}
+		desc = awr_work.1.desc_end
+	}
+	theme = travel
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_speaker }
+		character = scope:awr_speaker
+		animation = personality_rational
+	}
+
+	trigger = {
+		awr_work_can_offer_trigger = yes
+		awr_work_low_trigger = yes
+		is_travelling = no # schon weitergezogen (etwa von einer Station der Jagd): kein Angebot
+	}
+
+	immediate = {
+		remove_character_flag = awr_work_offer_pending
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+		location.county ?= { save_scope_as = awr_work_place }
+		awr_log_effect = { MSG = "Event awr_work.1 (Magere Tage)" }
+	}
+
+	# Erst arbeiten
+	option = {
+		name = awr_work.1.a
+		custom_tooltip = awr_work.1.a.tt
+		if = {
+			limit = { has_character_flag = awr_work_from_abort }
+			remove_character_flag = awr_work_from_abort
+		}
+		awr_work_start_effect = yes
+		ai_chance = { base = 100 }
+	}
+	# Weiterziehen
+	option = {
+		name = awr_work.1.b
+		custom_tooltip = awr_work.1.b.tt
+		add_character_flag = { flag = awr_work_declined days = awr_work_decline_days_value }
+		if = { # die Reise brach mit leeren Vorräten ab: weiter zur nächsten Station, wenn es eine gibt
+			limit = { has_character_flag = awr_work_from_abort }
+			remove_character_flag = awr_work_from_abort
+			awr_work_resume_effect = yes
+		}
+		awr_log_effect = { MSG = "Arbeiten, wo wir sind: weiterziehen" }
+		ai_chance = { base = 0 }
+	}
+}
+
+# .2 – versteckt, alle 15 Tage während der Arbeit. Der Arbeitsort folgt ihr (nach einem Auftrag arbeitet sie, wo sie ist).
+# Zieht sie ohne Auftrag weiter: Arbeit endet still. Genug Gold und Vorräte oder die Zeit um, kein Auftrag, keine Reise
+# → "Zurück auf die Straße" (.3). Sonst neue Aufträge in der Nähe.
+awr_work.2 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_work
+	}
+	immediate = {
+		if = {
+			limit = {
+				is_travelling = yes
+				NOT = { any_character_active_contract = { always = yes } }
+			}
+			awr_work_end_effect = yes
+			add_character_flag = { flag = awr_work_declined days = awr_work_decline_days_value }
+			awr_log_effect = { MSG = "Arbeiten, wo wir sind: sie zieht ohne Auftrag weiter, Arbeit endet" }
+		}
+		else = {
+			change_variable = { name = awr_work_days add = 15 }
+			if = {
+				limit = {
+					is_travelling = no
+					NOT = { any_character_active_contract = { always = yes } }
+				}
+				set_variable = { name = awr_work_province value = location }
+			}
+			if = {
+				limit = {
+					OR = {
+						awr_work_purse_ready_trigger = yes
+						var:awr_work_days >= awr_work_days_max_value
+					}
+					is_travelling = no
+					NOT = { any_character_active_contract = { always = yes } } # nie mitten in einem Auftrag
+				}
+				trigger_event = awr_work.3
+			}
+			else = {
+				if = {
+					limit = { is_travelling = no }
+					awr_work_spawn_contracts_effect = yes
+				}
+				trigger_event = { id = awr_work.2 days = 15 }
+			}
+		}
+	}
+}
+
+# .3 – Zurück auf die Straße: genug Gold und Vorräte, oder die Zeit ist um.
+awr_work.3 = {
+	type = character_event
+	title = awr_work.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_work_purse_ready_trigger = yes }
+				desc = awr_work.3.desc_ready
+			}
+			desc = awr_work.3.desc_time
+		}
+	}
+	theme = travel
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_speaker }
+		character = scope:awr_speaker
+		animation = happiness
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_work
+	}
+
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+		location.county ?= { save_scope_as = awr_work_place }
+		awr_log_effect = { MSG = "Event awr_work.3 (Zurück auf die Straße)" }
+	}
+
+	option = {
+		name = awr_work.3.a
+		awr_work_end_effect = yes
+		if = {
+			limit = {
+				NOT = {
+					AND = {
+						exists = var:awr_quest_target
+						NOT = { location.county ?= var:awr_quest_target }
+					}
+				}
+			}
+			custom_tooltip = awr_work.3.a.tt
+		}
+		awr_work_resume_effect = yes
+		ai_chance = { base = 100 }
+	}
+	option = { # Noch etwas arbeiten
+		name = awr_work.3.c
+		custom_tooltip = awr_work.3.c.tt
+		# ein halbes Jahr mehr: der Zähler steht danach awr_work_extend_days_value Tage unter der Grenze
+		set_variable = {
+			name = awr_work_days
+			value = {
+				value = awr_work_days_max_value
+				subtract = awr_work_extend_days_value
+			}
+		}
+		trigger_event = { id = awr_work.2 days = 15 }
+		ai_chance = { base = 0 }
+	}
+}

@@ -1,0 +1,26 @@
+﻿# Alle Wege führen nach Rom – Arbeiten, wo wir sind (Issue #52)
+# Eigene Datei, damit sie parallel zu awr_on_actions.txt wachsen kann. Vanilla-on_actions hier nur anhängen (on_actions-Liste).
+
+# Ankunft an einem Ziel der Reise. Scope: der Reisende
+on_travel_plan_arrival = {
+	on_actions = {
+		awr_work_arrival_on_action
+	}
+}
+
+# Reise abgebrochen (auch Vanilla ep3_laamps_provisions.1080, Option b "Rast machen"). Scope: der Reisende
+on_travel_plan_abort = {
+	on_actions = {
+		awr_work_abort_on_action
+	}
+}
+
+awr_work_arrival_on_action = {
+	trigger = { character:awr_aurora ?= this }
+	effect = { awr_work_check_effect = yes }
+}
+
+awr_work_abort_on_action = {
+	trigger = { character:awr_aurora ?= this }
+	effect = { awr_work_abort_check_effect = yes }
+}

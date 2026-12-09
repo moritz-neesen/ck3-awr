@@ -1,0 +1,11 @@
+﻿# Alle Wege führen nach Rom – Arbeiten, wo wir sind (Issue #52, awr_work_*)
+# Startwerte des Plans (3.3), im Playtest einstellen. Zahlen auch im Text (awr_work_l_*.yml: awr_work.1.a.tt, awr_work.1.b.tt, awr_work.3.c.tt)
+
+awr_work_provisions_low_value = 500 # weniger Vorräte bei der Ankunft: Angebot (Vanilla-Warnschwelle: PROVISIONS_LOW_WARNING)
+awr_work_gold_low_value = 25 # weniger Gold bei der Ankunft: Angebot
+awr_work_gold_goal_value = 100 # wie Konstantinopel (awr_byz_gold_goal_value)
+awr_work_provisions_goal_value = 2500 # wie Konstantinopel (awr_byz_provisions_goal_value)
+awr_work_days_max_value = 180 # ein halbes Jahr (Konstantinopel: ein Jahr)
+awr_work_extend_days_value = 180 # "Noch ein wenig länger": ein halbes Jahr
+awr_work_decline_days_value = 90 # nach "Wir ziehen weiter": so lange kein neues Angebot (außer bei leeren Vorräten)
+awr_work_radius_sq_value = 90000 # 300 Kartenpixel um den Arbeitsort (wie Konstantinopel)

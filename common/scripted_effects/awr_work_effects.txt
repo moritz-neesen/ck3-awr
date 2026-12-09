@@ -1,0 +1,142 @@
+﻿# Alle Wege führen nach Rom – Arbeiten, wo wir sind (Issue #52, Plan 3.3): die allgemeine Fassung der Arbeit in Konstantinopel.
+# Kommt das Lager nach Kapitel I mit zu wenig Vorräten oder Gold an (awr_work_check_effect, bei jeder Ankunft),
+# oder bricht sie die Reise mit leeren Vorräten ab (Vanilla ep3_laamps_provisions.1080, Option b: on_travel_plan_abort),
+# fragt "Magere Tage" (awr_work.1): erst arbeiten oder weiterziehen. Arbeit: Flag awr_work, Variablen awr_work_days,
+# awr_work_province; schnelle Aufträge in der Nähe (höchstens alle 60 Tage), Prüfung alle 15 Tage (awr_work.2),
+# Ende bei genug Gold und Vorräten oder nach einem halben Jahr: "Zurück auf die Straße" (awr_work.3).
+# Zieht sie ohne Auftrag weiter, endet die Arbeit still.
+
+# Scope: Aurora. Bei jeder Ankunft (awr_work_arrival_on_action): zu wenig Vorräte oder Gold → in 3 Tagen awr_work.1.
+# 3 Tage: eine Station der Jagd nach dem Licht (awr_quest_step_effect, 1 Tag) kommt zuerst; reist sie dann weiter, entfällt das Angebot.
+awr_work_check_effect = {
+	if = {
+		limit = {
+			awr_work_can_offer_trigger = yes
+			awr_work_low_trigger = yes
+			NOT = { has_character_flag = awr_work_declined }
+			NOT = { has_character_flag = awr_work_offer_pending }
+		}
+		add_character_flag = { flag = awr_work_offer_pending days = 5 }
+		trigger_event = { id = awr_work.1 days = 3 }
+		awr_log_effect = { MSG = "Arbeiten, wo wir sind: Ankunft mit wenig Vorräten oder Gold, awr_work.1 in 3 Tagen" }
+	}
+}
+
+# Scope: Aurora. Reise abgebrochen (awr_work_abort_on_action): mit leeren Vorräten, etwa nach Vanilla ep3_laamps_provisions.1080
+# Option b ("Rast machen", setzt 1080_no_provisions_stop auf der Reise). Gilt auch nach "Wir ziehen weiter" (awr_work_declined).
+awr_work_abort_check_effect = {
+	if = {
+		limit = {
+			awr_work_can_offer_trigger = yes
+			OR = {
+				current_travel_plan ?= { has_variable = 1080_no_provisions_stop }
+				domicile ?= { provisions <= provisions_privation_threshold_empty }
+			}
+			NOT = { has_character_flag = awr_work_offer_pending }
+		}
+		add_character_flag = { flag = awr_work_offer_pending days = 5 }
+		add_character_flag = { flag = awr_work_from_abort days = 10 }
+		trigger_event = { id = awr_work.1 days = 1 }
+		awr_log_effect = { MSG = "Arbeiten, wo wir sind: Reise mit leeren Vorräten abgebrochen (1080), awr_work.1 morgen" }
+	}
+}
+
+# Scope: Aurora. "Wir arbeiten zuerst" (awr_work.1.a)
+awr_work_start_effect = {
+	add_character_flag = awr_work
+	set_variable = { name = awr_work_days value = 0 }
+	set_variable = { name = awr_work_province value = location }
+	hidden_effect = { awr_work_spawn_contracts_effect = yes } # versteckt: sonst Tooltip-Fehler (wie awr_road.10)
+	trigger_event = { id = awr_work.2 days = 15 }
+	awr_log_effect = { MSG = "Arbeiten, wo wir sind: Arbeit beginnt" }
+}
+
+# Scope: Aurora. Arbeit beenden (awr_work.3 oder still, wenn sie weiterzieht)
+awr_work_end_effect = {
+	remove_character_flag = awr_work
+	remove_variable = awr_work_days
+	remove_variable = awr_work_province
+}
+
+# Scope: Aurora. Weiter zur nächsten Station der Jagd nach dem Licht, wenn es eine gibt und sie nicht schon dort ist
+# (Reise abgebrochen oder "Noch nicht" an der Station). Gerade Strecke wie awr_quest_travel_effect.
+awr_work_resume_effect = {
+	if = {
+		limit = {
+			exists = var:awr_quest_target
+			NOT = { location.county ?= var:awr_quest_target }
+		}
+		var:awr_quest_target = { save_scope_as = awr_work_next }
+		custom_tooltip = awr_work_resume_tt
+		hidden_effect = {
+			current_travel_plan ?= { abort_travel_plan = yes }
+			start_travel_plan = {
+				destination = scope:awr_work_next.title_province
+				return_trip = no
+				travel_with_domicile = yes
+			}
+		}
+		awr_log_effect = { MSG = "Arbeiten, wo wir sind: weiter zur nächsten Station" }
+	}
+}
+
+# Scope: Aurora. Wie awr_byz_spawn_contracts_effect, aber um den Arbeitsort (var:awr_work_province): sind dort weniger als
+# 3 schnelle Aufträge frei, entstehen bis zu 3 neue, von Herrschern mit Hauptstadt in der Nähe; höchstens alle 60 Tage.
+# Nutzt awr_byz_spawn_one_contract_effect (scope:awr_byz_employer, Liste awr_byz_created).
+awr_work_spawn_contracts_effect = {
+	if = {
+		limit = {
+			exists = var:awr_work_province
+			NOT = { has_character_flag = awr_work_contracts_cooldown }
+			NOT = {
+				any_available_task_contract = {
+					count >= 3
+					awr_byz_quick_contract_trigger = yes
+					task_contract_location ?= { awr_work_near_trigger = yes }
+				}
+			}
+		}
+		# Arbeitgeber über Grafenrang nur als Kontakte (Vanilla valid_laamp_basic_trigger): darum vorher Kontakt
+		every_ruler = {
+			limit = {
+				is_ai = yes
+				is_landed = yes
+				NOT = { this = root }
+				NOT = { government_has_flag = government_is_landless_adventurer }
+				highest_held_title_tier <= tier_kingdom
+				capital_province ?= { awr_work_near_trigger = yes }
+			}
+			add_to_list = awr_work_employers
+		}
+		awr_log_effect = { MSG = "Arbeiten, wo wir sind: Auftragssuche (awr_work_spawn_contracts_effect)" }
+		while = {
+			count = 12
+			if = {
+				limit = {
+					NOT = { any_in_list = { list = awr_byz_created count >= 3 } }
+					any_in_list = { list = awr_work_employers }
+				}
+				random_in_list = {
+					list = awr_work_employers
+					save_scope_as = awr_byz_employer
+				}
+				if = {
+					limit = { scope:awr_byz_employer = { NOT = { is_contact_of = root } } }
+					add_contact = scope:awr_byz_employer
+				}
+				awr_byz_spawn_one_contract_effect = yes
+			}
+		}
+		if = {
+			limit = { any_in_list = { list = awr_byz_created } }
+			add_character_flag = { flag = awr_work_contracts_cooldown days = 60 }
+			var:awr_work_province.county ?= { save_scope_as = awr_work_place }
+			send_interface_toast = {
+				type = event_toast_effect_good
+				title = awr_work_contracts_toast
+				left_icon = root
+				custom_tooltip = awr_work_contracts_toast_tt
+			}
+		}
+	}
+}
