@@ -135,7 +135,7 @@ The decisions "Practice with Leon" and "Hunt with Vardan" are gone. The events c
 (`awr_camp_events_check_effect` in `awr_camp_effects.txt`, places in `common/scripted_triggers/awr_camp_triggers.txt`):
 - When: on arrival (50 %) and in the pulse `awr_aurora.1` (2 % every 2 days). Per follower at most every 120–180 days
   (flags `awr_leon_lesson_cooldown`, `awr_vardan_hunt_cooldown`), together at most one every 30 days (`awr_camp_event_cooldown`).
-- Not while imprisoned, incapable, at war, in the convent, or hunted with tier 2 or 3 (Italy, Catholic Europe).
+- Not while imprisoned, incapable, at war, in the convent, or hunted with tier 3 or 4 (medium or strong: Italy, Catholic Europe).
   Weak or no hunt (Balkans, Constantinople, the East) allows them.
 - Leon: a chain of 12 lessons, in order `awr_camp.11`, `.13`, `.12`, `.21`–`.29`, no longer bound to `awr_leon_teaches`.
   Variable `awr_leon_lessons` on Aurora = lessons done (for the single combat, #65). After 12 Leon has nothing more to teach.

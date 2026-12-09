@@ -494,7 +494,7 @@ awr_test_aurora_capture_effect = {
 					var:awr_hunted_tier <= 0
 				}
 			}
-			set_variable = { name = awr_hunted_tier value = 1 }
+			set_variable = { name = awr_hunted_tier value = 2 } # 2 = weak (#47 tiers)
 		}
 		awr_log_effect = { MSG = "Test: Festnahmeversuch (folgt keine Zeile 'Festnahme: Herrscher gefragt', ist der Grafschaftsherr ungeeignet)" }
 		awr_hunted_apprehend_roll_effect = yes

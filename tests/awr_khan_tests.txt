@@ -1,7 +1,7 @@
-﻿# AWR tests for the Murder-Khan (issue #61; format: game/tests/_tests.info). Run: console "scripted_tests awr_khan".
-# They change the game (spawn the khan, start a war); use a test save.
+﻿# AWR tests for the Murder-Khan (issue #61; format: game/tests/_tests.info). Run: console "scripted_tests awx_khan".
+# They change the game (spawn the khan, start a war); use a test save. Keys start with awx_ (not awr_), so "scripted_tests awr" (read-only checks) does not run them.
 
-awr_khan_spawn_and_war = {
+awx_khan_spawn_and_war = {
 	effect = { awr_khan_spawn_effect = yes }
 	assert = { exists = global_var:awr_murder_khan }
 	expect = { global_var:awr_murder_khan = { is_alive = yes } }
@@ -15,7 +15,7 @@ awr_khan_spawn_and_war = {
 	expect = { has_global_variable = awr_khan_war_started }
 }
 
-awr_khan_government_guard = {
+awx_khan_government_guard = {
 	assert = { exists = global_var:awr_murder_khan }
 	effect = {
 		global_var:awr_murder_khan = {
@@ -26,7 +26,7 @@ awr_khan_government_guard = {
 	expect = { global_var:awr_murder_khan = { has_government = nomad_government } }
 }
 
-awr_khan_liao_falls = {
+awx_khan_liao_falls = {
 	assert = { exists = global_var:awr_murder_khan }
 	effect = { global_var:awr_murder_khan = { awr_khan_liao_falls_effect = yes } }
 	expect = { has_global_variable = awr_khan_liao_fallen }

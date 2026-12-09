@@ -16,7 +16,7 @@ awr_camp_events_possible_trigger = {
 		AND = {
 			has_character_flag = awr_hunted
 			has_variable = awr_hunted_tier
-			var:awr_hunted_tier >= 2
+			var:awr_hunted_tier >= 3 # 3 medium, 4 strong (#47 tiers)
 		}
 	}
 }
