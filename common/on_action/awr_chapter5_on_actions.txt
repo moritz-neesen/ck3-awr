@@ -1,0 +1,106 @@
+﻿# Alle Wege führen nach Rom – Aurora, Kapitel V: Eroberungs-Events und Schicksalsmomente (Issue #66, Plan 2.7)
+# Effekte: awr_chapter5_effects.txt. Vanilla-On-Actions werden nur über "on_actions = { ... }" ergänzt.
+
+# Besuche merken: jede Provinz ihres Lagers (auch als Kind). root = Domizil, scope:owner = Besitzer
+on_domicile_moved = {
+	on_actions = { awr_chapter5_visit_on_action }
+}
+
+awr_chapter5_visit_on_action = {
+	trigger = {
+		exists = scope:owner
+		scope:owner = { character:awr_aurora ?= this }
+	}
+	effect = {
+		scope:owner = { awr_conquest_mark_visit_effect = yes }
+	}
+}
+
+# Eroberung: eine der Grafschaften kommt in ihr Reich (an sie oder einen Vasallen).
+# root = neuer Inhaber, scope:title = der Titel
+on_title_gain = {
+	on_actions = { awr_conquest_title_gain_on_action }
+}
+
+awr_conquest_title_gain_on_action = {
+	trigger = {
+		scope:title = { awr_conquest_county_trigger = yes }
+		character:awr_aurora ?= top_liege
+		top_liege = { awr_chapter5_active_trigger = yes }
+	}
+	effect = {
+		top_liege = { awr_conquest_check_effect = yes }
+	}
+}
+
+# Vierteljahrespuls (root = Figur): Nachzügler der Eroberungen (z. B. ein Vasall schwört ihr mit der Grafschaft)
+# und höchstens ein Schicksalsmoment
+quarterly_playable_pulse = {
+	on_actions = { awr_destiny_pulse_on_action }
+}
+
+awr_destiny_pulse_on_action = {
+	trigger = { awr_chapter5_active_trigger = yes }
+	effect = {
+		awr_conquest_check_effect = yes
+		awr_destiny_pulse_effect = yes
+	}
+}
+
+# Große Schlacht (mindestens 3000 Tote auf einer Seite), Aurora führt eine der Seiten. root = Siegerseite
+on_combat_end_winner = {
+	on_actions = { awr_destiny_combat_on_action }
+}
+
+awr_destiny_combat_on_action = {
+	trigger = {
+		OR = {
+			character:awr_aurora ?= side_primary_participant
+			character:awr_aurora ?= enemy_side.side_primary_participant
+		}
+		OR = {
+			num_enemies_killed >= 3000
+			enemy_side = { num_enemies_killed >= 3000 }
+		}
+		character:awr_aurora = { awr_chapter5_active_trigger = yes }
+	}
+	effect = {
+		character:awr_aurora = { awr_destiny_great_battle_effect = yes }
+	}
+}
+
+# Der Weg nach Rom (awr_destiny.8): Aurora erklärt einen Krieg, dessen Ziel Neapel oder Rom einschließt.
+# Gleiche Scopes wie on_declaration der Kriegsgründe: scope:attacker, scope:defender, scope:war
+on_war_started = {
+	on_actions = { awr_destiny_war_on_action }
+}
+
+awr_destiny_war_on_action = {
+	trigger = {
+		exists = scope:attacker
+		scope:attacker = {
+			character:awr_aurora ?= this
+			awr_chapter5_active_trigger = yes
+			NOT = { has_character_flag = awr_destiny_road_done }
+		}
+		scope:war.casus_belli ?= {
+			any_target_title = {
+				OR = {
+					this = title:c_napoli
+					this = title:c_roma
+					this = title:c_roma_urbs
+					title:c_napoli = { target_is_de_jure_liege_or_above = prev }
+					title:c_roma_urbs = { target_is_de_jure_liege_or_above = prev }
+					title:c_roma = { target_is_de_jure_liege_or_above = prev }
+				}
+			}
+		}
+	}
+	effect = {
+		scope:attacker = {
+			add_character_flag = awr_destiny_road_done
+			trigger_event = { id = awr_destiny.8 days = 1 }
+			awr_log_effect = { MSG = "Kapitel V: Schicksalsmoment road (Krieg um Neapel oder Rom)" }
+		}
+	}
+}

@@ -1,0 +1,334 @@
+﻿# Alle Wege führen nach Rom – Aurora, Kapitel V: Eroberungs-Events und Schicksalsmomente (Issue #66, Plan 2.7)
+#
+# Eroberungs-Events (awr_conquest.1–.11): Aurora nimmt (in Kapitel V oder VI) die Grafschaft eines Ortes,
+# an dem sie auf ihrer Reise war. Das Event erinnert an den Besuch; Bauen (Wohlstand, Frömmigkeit oder Prestige,
+# Meinung des Glaubensoberhaupts dort) oder Brennen (Gold, Furcht, Plünderung). Rom braucht keinen Besuch.
+#   Besuch: Flag awr_visited_<KEY> auf Aurora (awr_conquest_mark_visit_effect, bei jeder Provinz ihres Lagers)
+#   Einmal: Flag awr_conquest_<KEY>_done auf Aurora
+#   Zähler: var:awr_conquest_builder und var:awr_conquest_burner auf Aurora (für Kapitel VI, z. B. awr_destiny.8)
+#   Rom: global_var:awr_rome_fate = flag:spared oder flag:sacked
+#
+# Schicksalsmomente (awr_destiny.1–.8): je ein Meilenstein, höchstens einer alle zwei Jahre
+# (Flag awr_destiny_cooldown, 730 Tage). Geprüft im Vierteljahrespuls (awr_destiny_pulse_effect);
+# "Der Weg nach Rom" (.8) kommt sofort bei der Kriegserklärung und ohne Abklingzeit.
+#   .1 Das stumme Licht       – Kapitel V abgeschlossen (Größte aller Khane)
+#   .2 Sergios' Geschichte    – nach .1, erstes Winterlager
+#   .3 Ein Reich              – Reich mit mindestens 250 Grafschaften
+#   .4 (Die Gestalt, noch einmal) – kein eigenes Event: awr_stranger.1 mit LINE = west (#60), sobald das Reich
+#                                im Westen ist (erste christliche Grafschaft in Europa, Anatolien, Levante)
+#   .5 Irenes Frage           – nach einer Wahl "Brennen" oder einer großen Schlacht (Flag awr_destiny_irene_pending)
+#   .6 Briefe aus Neapel      – Reich grenzt an Italien oder an das Reich des Papstes
+#   .7 Der Preis des Friedens – wieder Frieden nach mindestens 3 großen Schlachten (var:awr_destiny_great_battles)
+#   .8 Der Weg nach Rom       – Krieg um Neapel oder Rom (awr_destiny_war_on_action)
+#   Einmal: Flag awr_destiny_<KEY>_done auf Aurora
+
+# ===== Besuche =====
+
+# Scope: Aurora. Merkt sich den Besuch, wenn ihr Lager in einer der Grafschaften steht.
+awr_conquest_mark_visit_effect = {
+	awr_conquest_mark_visit_one_effect = { KEY = yazd COUNTY = c_yazd }
+	awr_conquest_mark_visit_one_effect = { KEY = baghdad COUNTY = c_baghdad }
+	awr_conquest_mark_visit_one_effect = { KEY = mecca COUNTY = c_mecca }
+	awr_conquest_mark_visit_one_effect = { KEY = jerusalem COUNTY = c_jerusalem }
+	awr_conquest_mark_visit_one_effect = { KEY = alexandria COUNTY = c_alexandria }
+	awr_conquest_mark_visit_one_effect = { KEY = constantinople COUNTY = c_byzantion }
+	awr_conquest_mark_visit_one_effect = { KEY = somnath COUNTY = c_somnath }
+	awr_conquest_mark_visit_one_effect = { KEY = kaifeng COUNTY = c_bianzhou }
+	awr_conquest_mark_visit_one_effect = { KEY = ragusa COUNTY = c_ragusa }
+	awr_conquest_mark_visit_one_effect = { KEY = benevento COUNTY = c_benevento }
+}
+
+# Scope: Aurora. $KEY$ = Ort, $COUNTY$ = Grafschaft (ohne title:)
+awr_conquest_mark_visit_one_effect = {
+	if = {
+		limit = {
+			NOT = { has_character_flag = awr_visited_$KEY$ }
+			location.county ?= title:$COUNTY$
+		}
+		add_character_flag = awr_visited_$KEY$
+		awr_log_effect = { MSG = "Kapitel V: Besuch gemerkt: $KEY$" }
+	}
+}
+
+# ===== Eroberungs-Events =====
+
+# Scope: Aurora (Kapitel V oder VI). Startet das Event jedes Ortes, den sie besucht hat und dessen Grafschaft
+# jetzt in ihrem Reich ist (einmal je Ort). Aufruf bei Titelgewinn und im Vierteljahrespuls (Nachzügler: Vasallen).
+awr_conquest_check_effect = {
+	awr_conquest_check_one_effect = { KEY = yazd COUNTY = c_yazd EVENT = awr_conquest.1 }
+	awr_conquest_check_one_effect = { KEY = baghdad COUNTY = c_baghdad EVENT = awr_conquest.2 }
+	awr_conquest_check_one_effect = { KEY = mecca COUNTY = c_mecca EVENT = awr_conquest.3 }
+	awr_conquest_check_one_effect = { KEY = jerusalem COUNTY = c_jerusalem EVENT = awr_conquest.4 }
+	awr_conquest_check_one_effect = { KEY = alexandria COUNTY = c_alexandria EVENT = awr_conquest.5 }
+	awr_conquest_check_one_effect = { KEY = constantinople COUNTY = c_byzantion EVENT = awr_conquest.6 }
+	awr_conquest_check_one_effect = { KEY = somnath COUNTY = c_somnath EVENT = awr_conquest.7 }
+	awr_conquest_check_one_effect = { KEY = kaifeng COUNTY = c_bianzhou EVENT = awr_conquest.8 }
+	awr_conquest_check_one_effect = { KEY = ragusa COUNTY = c_ragusa EVENT = awr_conquest.9 }
+	awr_conquest_check_one_effect = { KEY = benevento COUNTY = c_benevento EVENT = awr_conquest.10 }
+	# Rom: ohne Besuch; eine der beiden Grafschaften genügt
+	if = {
+		limit = {
+			NOT = { has_character_flag = awr_conquest_rome_done }
+			OR = {
+				title:c_roma_urbs.holder.top_liege ?= this
+				title:c_roma.holder.top_liege ?= this
+			}
+		}
+		add_character_flag = awr_conquest_rome_done
+		trigger_event = { id = awr_conquest.11 days = { 2 5 } }
+		awr_log_effect = { MSG = "Kapitel V: Eroberung rome" }
+	}
+}
+
+# Scope: Aurora. $KEY$ = Ort, $COUNTY$ = Grafschaft (ohne title:), $EVENT$ = Event
+awr_conquest_check_one_effect = {
+	if = {
+		limit = {
+			NOT = { has_character_flag = awr_conquest_$KEY$_done }
+			has_character_flag = awr_visited_$KEY$
+			title:$COUNTY$.holder.top_liege ?= this
+		}
+		add_character_flag = awr_conquest_$KEY$_done
+		trigger_event = { id = $EVENT$ days = { 2 5 } }
+		awr_log_effect = { MSG = "Kapitel V: Eroberung $KEY$" }
+	}
+}
+
+# Scope: Aurora. Beide Zähler anlegen (für die Vergleiche in awr_chapter5_triggers.txt)
+awr_conquest_init_counts_effect = {
+	if = {
+		limit = { NOT = { has_variable = awr_conquest_builder } }
+		set_variable = { name = awr_conquest_builder value = 0 }
+	}
+	if = {
+		limit = { NOT = { has_variable = awr_conquest_burner } }
+		set_variable = { name = awr_conquest_burner value = 0 }
+	}
+}
+
+# Scope: Aurora (Event-Option). Bauen: die Stadt verschont und geschützt.
+# $COUNTY$ = Grafschaft (ohne title:). Frömmigkeit oder Prestige gibt die Option selbst.
+awr_conquest_builder_effect = {
+	save_scope_as = awr_conquest_khan
+	title:$COUNTY$ = {
+		change_prosperity_level = 1
+		add_county_modifier = {
+			modifier = awr_conquest_spared_modifier
+			years = 20
+		}
+	}
+	title:$COUNTY$.faith.religious_head ?= {
+		if = {
+			limit = { NOT = { this = scope:awr_conquest_khan } }
+			add_opinion = {
+				target = scope:awr_conquest_khan
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+	}
+	hidden_effect = {
+		awr_conquest_init_counts_effect = yes
+		change_variable = { name = awr_conquest_builder add = 1 }
+	}
+	awr_log_effect = { MSG = "Kapitel V: Bauen ($COUNTY$)" }
+}
+
+# Scope: Aurora (Event-Option). Brennen: die Stadt geplündert.
+# $COUNTY$ = Grafschaft (ohne title:), $GOLD$ = Beute
+awr_conquest_burner_effect = {
+	save_scope_as = awr_conquest_khan
+	add_gold = $GOLD$
+	add_dread = medium_dread_gain
+	title:$COUNTY$ = {
+		change_prosperity_level = -2
+		add_county_modifier = {
+			modifier = awr_conquest_sacked_modifier
+			years = 20
+		}
+	}
+	title:$COUNTY$.faith.religious_head ?= {
+		if = {
+			limit = { NOT = { this = scope:awr_conquest_khan } }
+			add_opinion = {
+				target = scope:awr_conquest_khan
+				modifier = angry_opinion
+				opinion = -30
+			}
+		}
+	}
+	hidden_effect = {
+		awr_conquest_init_counts_effect = yes
+		change_variable = { name = awr_conquest_burner add = 1 }
+		add_character_flag = awr_destiny_irene_pending # Irenes Frage (awr_destiny.5)
+	}
+	awr_log_effect = { MSG = "Kapitel V: Brennen ($COUNTY$)" }
+}
+
+# Scope: Aurora (Option Bagdad, Bauen). Ein Gelehrter aus Bagdad kommt an ihren Hof.
+awr_conquest_baghdad_scholar_effect = {
+	custom_tooltip = awr_conquest_baghdad_scholar_tt
+	hidden_effect = {
+		create_character = {
+			template = scholar_character
+			dynasty = none
+			employer = root
+			culture = title:c_baghdad.culture
+			faith = title:c_baghdad.faith
+			save_scope_as = awr_conquest_scholar
+		}
+	}
+}
+
+# Scope: Aurora (Event awr_conquest.11). Den Papst (Oberhaupt des katholischen Glaubens) als scope:awr_pope,
+# den Papst der Bulle (global_var:awr_bull_pope, awr_hunted_bull_effect) als scope:awr_bull_pope.
+awr_conquest_rome_scopes_effect = {
+	faith:catholic.religious_head ?= {
+		if = {
+			limit = { NOT = { this = root } }
+			save_scope_as = awr_pope
+		}
+	}
+	global_var:awr_bull_pope ?= { save_scope_as = awr_bull_pope }
+}
+
+# ===== Schicksalsmomente =====
+
+# Scope: Aurora. Startet ein Schicksalsmoment und setzt die Abklingzeit. $KEY$ = Name, $EVENT$ = Event
+awr_destiny_fire_effect = {
+	add_character_flag = awr_destiny_$KEY$_done
+	add_character_flag = {
+		flag = awr_destiny_cooldown
+		days = 730
+	}
+	trigger_event = { id = $EVENT$ days = { 1 10 } }
+	awr_log_effect = { MSG = "Kapitel V: Schicksalsmoment $KEY$" }
+}
+
+# Scope: Aurora (Kapitel V oder VI). Vierteljahrespuls: höchstens ein Schicksalsmoment, wenn keine Abklingzeit läuft.
+awr_destiny_pulse_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = awr_destiny_cooldown } }
+		if = { # .1 Das stumme Licht
+			limit = {
+				NOT = { has_character_flag = awr_destiny_silent_light_done }
+				awr_chapter5_gok_trigger = yes
+			}
+			awr_destiny_fire_effect = { KEY = silent_light EVENT = awr_destiny.1 }
+		}
+		else_if = { # .2 Sergios' Geschichte
+			limit = {
+				has_character_flag = awr_destiny_silent_light_done
+				NOT = { has_character_flag = awr_destiny_sergios_done }
+				awr_destiny_winter_camp_trigger = yes
+			}
+			awr_destiny_fire_effect = { KEY = sergios EVENT = awr_destiny.2 }
+		}
+		else_if = { # .4 Die Gestalt, noch einmal (#60)
+			limit = {
+				NOT = { has_character_flag = awr_stranger_seen_west }
+				awr_destiny_west_trigger = yes
+			}
+			add_character_flag = {
+				flag = awr_destiny_cooldown
+				days = 730
+			}
+			awr_stranger_appear_effect = { LINE = west }
+		}
+		else_if = { # .6 Briefe aus Neapel
+			limit = {
+				NOT = { has_character_flag = awr_destiny_naples_done }
+				awr_destiny_italy_trigger = yes
+			}
+			awr_destiny_fire_effect = { KEY = naples EVENT = awr_destiny.6 }
+		}
+		else_if = { # .5 Irenes Frage
+			limit = {
+				has_character_flag = awr_destiny_irene_pending
+				NOT = { has_character_flag = awr_destiny_irene_done }
+				awr_destiny_irene_speaker_trigger = yes
+			}
+			remove_character_flag = awr_destiny_irene_pending
+			awr_destiny_fire_effect = { KEY = irene EVENT = awr_destiny.5 }
+		}
+		else_if = { # .7 Der Preis des Friedens
+			limit = {
+				has_character_flag = awr_destiny_price_pending
+				NOT = { has_character_flag = awr_destiny_price_done }
+				is_at_war = no
+			}
+			remove_character_flag = awr_destiny_price_pending
+			awr_destiny_fire_effect = { KEY = price EVENT = awr_destiny.7 }
+		}
+		else_if = { # .3 Ein Reich
+			limit = {
+				NOT = { has_character_flag = awr_destiny_one_realm_done }
+				realm_size >= 250
+			}
+			awr_destiny_fire_effect = { KEY = one_realm EVENT = awr_destiny.3 }
+		}
+	}
+	# Frieden: nach mindestens 3 großen Schlachten wartet "Der Preis des Friedens"; der Zähler beginnt neu
+	if = {
+		limit = {
+			is_at_war = no
+			has_variable = awr_destiny_great_battles
+		}
+		if = {
+			limit = {
+				var:awr_destiny_great_battles >= 3
+				NOT = { has_character_flag = awr_destiny_price_done }
+			}
+			add_character_flag = awr_destiny_price_pending
+		}
+		remove_variable = awr_destiny_great_battles
+	}
+}
+
+# Scope: Aurora (Kapitel V oder VI). Eine große Schlacht (mindestens 3000 Tote auf einer Seite):
+# Zähler für "Der Preis des Friedens" und Anlass für "Irenes Frage".
+awr_destiny_great_battle_effect = {
+	if = {
+		limit = { NOT = { has_variable = awr_destiny_great_battles } }
+		set_variable = { name = awr_destiny_great_battles value = 0 }
+	}
+	change_variable = { name = awr_destiny_great_battles add = 1 }
+	add_character_flag = awr_destiny_irene_pending
+	awr_log_effect = { MSG = "Kapitel V: große Schlacht" }
+}
+
+# ===== Test =====
+
+# Scope: Aurora. Alle Orte als besucht merken, dann jedes Eroberungs-Event, dessen Grafschaft schon im Reich ist.
+awr_test_aurora_conquest_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		add_character_flag = awr_visited_yazd
+		add_character_flag = awr_visited_baghdad
+		add_character_flag = awr_visited_mecca
+		add_character_flag = awr_visited_jerusalem
+		add_character_flag = awr_visited_alexandria
+		add_character_flag = awr_visited_constantinople
+		add_character_flag = awr_visited_somnath
+		add_character_flag = awr_visited_kaifeng
+		add_character_flag = awr_visited_ragusa
+		add_character_flag = awr_visited_benevento
+		awr_conquest_check_effect = yes
+	}
+}
+
+# Scope: Aurora. Ein Eroberungs-Event sofort (ohne Besitz der Grafschaft). $EVENT$ = awr_conquest.N
+awr_test_aurora_conquest_event_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		trigger_event = $EVENT$
+	}
+}
+
+# Scope: Aurora. Ein Schicksalsmoment sofort (ohne Bedingung und Abklingzeit). $EVENT$ = awr_destiny.N
+awr_test_aurora_destiny_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		trigger_event = $EVENT$
+	}
+}

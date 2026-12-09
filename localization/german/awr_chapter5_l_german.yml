@@ -1,0 +1,115 @@
+﻿l_german:
+ # Aurora, Kapitel V: Eroberungs-Events und Schicksalsmomente (events/awr_chapter5_events.txt, Issue #66)
+
+ # Eroberungs-Events: Bauen (a) oder Brennen (b)
+ awr_conquest.1.t:0 "Das Feuer von Yazd"
+ awr_conquest.1.desc:0 "Die Priester des Feuertempels sind nicht geflohen. Sie warten in Weiß an der Tür, Tücher vor dem Mund, wie damals, als ich mit ein paar müden Reitern kam und bat, die Flamme sehen zu dürfen.\n\nDer Älteste erkennt mich wieder. »Sie brennt seit sechshundert Jahren, Khan. Sie hat auch unter den Arabern gebrannt.«\n\nHinter mir zählen meine Hauptleute die silbernen Lampen."
+ awr_conquest.1.a:0 "Stellt eine Wache an die Tür. Und bringt Geschenke."
+ awr_conquest.1.b:0 "Sechshundert Jahre sind genug. Nehmt die Lampen."
+
+ awr_conquest.2.t:0 "Die runde Stadt"
+ awr_conquest.2.desc_rodelinda:0 "Bagdad öffnet die Tore, bevor die Rammböcke die Mauern erreichen. Ich reite durch die runde Stadt zum Haus der Weisheit, und [awr_rodelinda.GetFirstName] reitet wortlos neben mir. Als wir das letzte Mal hier standen, schrieb sie bei Lampenlicht Galen ab und wollte nicht zum Essen kommen.\n\nJetzt warten die Gelehrten im Hof, ihre Bücher im Arm. Meine Männer haben den Fluss schon gefunden."
+ awr_conquest.2.desc:0 "Bagdad öffnet die Tore, bevor die Rammböcke die Mauern erreichen. Ich reite durch die runde Stadt zum Haus der Weisheit, wo eine Ärztin aus Salerno einst bei Lampenlicht Galen abschrieb und nicht zum Essen kommen wollte.\n\nJetzt warten die Gelehrten im Hof, ihre Bücher im Arm. Meine Männer haben den Fluss schon gefunden."
+ awr_conquest.2.a:0 "Niemand rührt eine Seite an. Die Gelehrten kommen mit mir."
+ awr_conquest.2.b:0 "Alles in den Tigris."
+ awr_conquest_baghdad_scholar_tt:0 "Ein Gelehrter aus dem Haus der Weisheit kommt an Euren [court|E]"
+
+ awr_conquest.3.t:0 "Die Grenzsteine"
+ awr_conquest.3.desc:0 "Die Steine stehen noch am Weg, weiß und schlicht, wo die Wachen mich zurückschickten. Kein Ungläubiger geht weiter, sagten sie, und ich ging nicht weiter.\n\nHeute bewacht sie niemand. Eine Pilgerkarawane aus Ägypten hat hinter den Steinen angehalten, um zu sehen, was ich tue. Die Pilger rühren sich nicht. Ihre Beutel sind schwer; der Weg von Kairo ist lang."
+ awr_conquest.3.a:0 "Die Steine bleiben, wo sie sind. Schützt die Karawanen."
+ awr_conquest.3.b:0 "Ich habe lange genug an diesen Steinen gewartet."
+
+ awr_conquest.4.t:0 "Wieder in Jerusalem"
+ awr_conquest.4.desc:0 "Als ich das erste Mal nach Jerusalem kam, war ich eine Flüchtige mit einem Kopfgeld auf dem Kopf. Ich kniete am Heiligen Grab, und das Licht zeigte mir ein Durcheinander von Dingen, die ich nicht verstand.\n\nJetzt liegen die Schlüssel der Stadt auf einem Kissen vor meinem Zelt. Der Patriarch, der Kadi und ein Rabbiner haben sie gemeinsam gebracht. Keiner von ihnen sieht die anderen an."
+ awr_conquest.4.a:0 "Die Tore bleiben offen. Für alle."
+ awr_conquest.4.b:0 "Die Kirchen sind reich. Leert sie."
+
+ awr_conquest.5.t:0 "Der zerbrochene Leuchtturm"
+ awr_conquest.5.desc:0 "Der Pharos steht an der Hafeneinfahrt, die Spitze abgebrochen, und noch immer steigt jede Nacht jemand hinauf und zündet ein Feuer für die Schiffe an. Beim ersten Mal sah ich ihn vom Strand aus, mit Sand in den Schuhen und ohne Geld für eine Überfahrt.\n\nJetzt ist der Hafen voller Schiffe. Ihre Kapitäne warten darauf zu hören, ob sie auslaufen dürfen."
+ awr_conquest.5.a:0 "Baut den Turm wieder auf. Das Feuer soll höher brennen."
+ awr_conquest.5.b:0 "Brennt den Hafen nieder. Jeden einzelnen Rumpf."
+
+ awr_conquest.6.t:0 "Die Stadt, die mich aufnahm"
+ awr_conquest.6.desc:0 "Die Mauern von Konstantinopel stehen seit siebenhundert Jahren. Heute Morgen hat sich eines der Tore von innen geöffnet.\n\nIch reite die Mese hinauf zur Hagia Sophia. Unter dieser Kuppel kam das Licht zum ersten Mal zu mir, als ich eine Flüchtige war, die für ihr Brot arbeitete. Diese Stadt hat mich ernährt und vor den Männern des Papstes versteckt, und niemand hat je nach meinem Namen gefragt.\n\nMeine Reiter haben so etwas noch nie gesehen. Sie sehen das Gold und den Marmor an, und dann sehen sie mich an."
+ awr_conquest.6.a:0 "Kein einziges Haus brennt. Ich gehe hinein und bete."
+ awr_conquest.6.b:0 "Es ist die reichste Stadt der Welt. Plündert sie."
+
+ awr_conquest.7.t:0 "Was genommen wird"
+ awr_conquest.7.desc:0 "Die Priester von Somnath empfangen mich auf den Tempelstufen, wo die Gischt des Meeres hinreicht. »Was genommen wird, kann wieder errichtet werden«, sagte mir einer von ihnen, als ich zuletzt hier war. In derselben Nacht kniete Nikolaos im Staub und beichtete, was er den Männern des Papstes verkauft hatte.\n\nMahmud von Ghazni nahm das Gold dieses Tempels, und die Priester bauten ihn wieder auf. Jetzt sehen sie mich an und warten, ob sie es ein zweites Mal tun müssen."
+ awr_conquest.7.a:0 "Baut ihn höher, und niemand soll ihn anrühren."
+ awr_conquest.7.b:0 "Mahmud wusste, was er tat."
+
+ awr_conquest.8.t:0 "Ein Reich am Mittag"
+ awr_conquest.8.desc_rider:0 "Als ich zum ersten Mal nach Kaifeng ritt, waren die Märkte die ganze Nacht offen, und die Kanäle waren so voller Boote, dass man darüber hätte gehen können. Ein Reich am Mittag, dachte ich. Irgendwo in diesem Gedränge sah ich [awr_rider.GetFirstName] zum ersten Mal.\n\nHeute sind die Märkte geschlossen. Die Beamten, die damals kein fremdes Mädchen ansehen wollten, haben ihre beste Seide angelegt und knien in einer Reihe am Tor."
+ awr_conquest.8.desc:0 "Als ich zum ersten Mal nach Kaifeng ritt, waren die Märkte die ganze Nacht offen, und die Kanäle waren so voller Boote, dass man darüber hätte gehen können. Ein Reich am Mittag, dachte ich.\n\nHeute sind die Märkte geschlossen. Die Beamten, die damals kein fremdes Mädchen ansehen wollten, haben ihre beste Seide angelegt und knien in einer Reihe am Tor."
+ awr_conquest.8.a:0 "Lasst die Stadt, wie sie ist. Ganz ist sie mehr wert."
+ awr_conquest.8.b:0 "Beladet die Karren. Die Steppe hat lange genug auf Seide gewartet."
+
+ awr_conquest.9.t:0 "Die Stadt des Aals"
+ awr_conquest.9.desc_dobroslav:0 "Ragusa ergibt sich nach drei Tagen, zwei mehr, als [awr_dobroslav.GetFirstName] vorausgesagt hat. Er steht neben mir auf der Mauer und blickt hinab auf den Kai, an dem früher sein altes Schiff lag.\n\n»Der Rat zahlt alles, um seine Schiffe zu behalten«, sagt er. »Ich weiß das. Ich habe sie früher bestohlen.«"
+ awr_conquest.9.desc:0 "Ragusa ergibt sich nach drei Tagen. Von der Mauer aus sehe ich den Kai, an dem mich einst ein Schmuggler für eine Handvoll Münzen und ein Versprechen an Bord nahm.\n\nUnten wartet der Rat der Stadt in roten Roben. Sie werden alles zahlen, um ihre Schiffe zu behalten."
+ awr_conquest.9.a:0 "Sie sollen frei handeln, unter meinem Banner."
+ awr_conquest.9.b:0 "Ihre Schiffe und ihr Gold. Beides."
+
+ awr_conquest.10.t:0 "Die Kirchentür"
+ awr_conquest.10.desc:0 "Der Steckbrief ist von der Kirchentür verschwunden; nur die Nagellöcher sind geblieben. Ich war ein Mädchen mit einem Kopfgeld auf dem Kopf, als ich ihn las, und hier hat Leon mich gefunden.\n\nLeon ist jetzt tot, begraben weit draußen im Gras. Die Bürger, die mich für das Silber des Papstes gejagt haben, stehen auf dem Platz, die Mützen in der Hand. An einige von ihnen erinnere ich mich."
+ awr_conquest.10.desc_leon:0 "Der Steckbrief ist von der Kirchentür verschwunden; nur die Nagellöcher sind geblieben. Ich war ein Mädchen mit einem Kopfgeld auf dem Kopf, als ich ihn las, und hier hat [awr_leon.GetFirstName] mich gefunden. Jetzt reitet er neben mir und sagt nichts.\n\nDie Bürger, die mich für das Silber des Papstes gejagt haben, stehen auf dem Platz, die Mützen in der Hand. An einige von ihnen erinnere ich mich."
+ awr_conquest.10.a:0 "Setzt Leon einen Stein an dieser Kirche."
+ awr_conquest.10.b:0 "Sie wollten das Silber des Papstes. Jetzt zahlen sie meines."
+
+ awr_conquest.11.t:0 "Rom"
+ awr_conquest.11.desc_intro:0 "Rom. Mein Vater sagte, es sei eine Stadt, die zur Welt wurde. Ich habe sie in hundert Träumen gesehen, und sie ist kleiner, als ich dachte, und schmutziger, und voller Glocken.\n\n"
+ awr_conquest.11.desc_old_pope:0 "Sie bringen [awr_pope.GetTitledFirstName] zu mir in den Lateran. Er ist jetzt ein alter Mann. Er hat die Bulle unterzeichnet, die seine Jäger auf ein kleines Mädchen hetzte, und er weiß, wer ich bin, bevor ich ein Wort sage."
+ awr_conquest.11.desc_successor:0 "Der Papst, der seine Jäger auf mich hetzte, ist tot; er liegt in Sankt Peter unter einer Marmorplatte. Sie bringen mir seinen Nachfolger, [awr_pope.GetTitledFirstName]. Er fürchtet sich vor einem Khan aus dem Osten. Er hat keine Ahnung, wer ich bin."
+ awr_conquest.11.desc_other:0 "Der Mann, der die Bulle gegen mich unterzeichnet hat, sitzt nicht mehr auf dem Stuhl Petri. Der Lateran ist voller verängstigter Priester, und keiner von ihnen sieht mir in die Augen."
+ awr_conquest.11.a:0 "Ich sage ihm, wer ich bin. Dann darf er leben."
+ awr_conquest.11.b:0 "Er bezahlt für meinen Vater."
+ awr_conquest.11.b_tomb:0 "Öffnet sein Grab. Dann sucht seinem Nachfolger eine Zelle."
+
+ # Schicksalsmomente (.4 ist awr_stranger.1 mit dem Satz "west")
+ awr_destiny.1.t:0 "Das stumme Licht"
+ awr_destiny.1.desc:0 "Der Kurultai ist vorbei, und die Khane sind an ihre eigenen Feuer zurückgekehrt. Sie haben mich die Größte von allen genannt, und jeder von ihnen hat die Stirn ins Gras gedrückt.\n\nIch warte die halbe Nacht vor der Jurte auf das Licht. Früher kam es immer: in Konstantinopel, in Jerusalem, in Somnath. Heute Nacht gibt es nur den Mond und die Pferde."
+ awr_destiny.1.a:0 "Dann trage ich es eben selbst."
+ awr_destiny.1.b:0 "Es kommt wieder. Es ist immer wiedergekommen."
+
+ awr_destiny.2.t:0 "Die Geschichte meines Vaters"
+ awr_destiny.2.desc:0 "Der Schnee hat die Pässe geschlossen, und die Reiter drängen sich um das Feuer in der großen Jurte. Jemand fragt, wohin wir im Frühling reiten.\n\nAlso erzähle ich ihnen von Rom, so wie mein Vater es mir in Neapel erzählt hat: eine Stadt auf sieben Hügeln, die zur ganzen Welt wurde, mit Straßen vom Hadrianswall bis an den Euphrat.\n\nMänner mit Narben im Gesicht hören mit offenem Mund zu, wie Kinder."
+ awr_destiny.2.a:0 "Und im Frühling reiten wir dorthin."
+ awr_destiny.2.b:0 "Eines Tages zeige ich es euch."
+
+ awr_destiny.3.t:0 "Ein Banner"
+ awr_destiny.3.desc:0 "Im Traum stehe ich auf einem Hügel, und unter mir liegt die ganze Welt unter einem Banner: Steppe und Wüste, Reisfelder, die weißen Städte der Küste. Niemand marschiert. Der Rauch steigt aus Kochfeuern auf, nicht aus Dächern.\n\nIch wache vor dem Morgengrauen auf und liege lange still. Draußen streiten die Wachen über Pferde.\n\nDann stehe ich auf und lasse meine Schreiber rufen."
+ awr_destiny.3.a:0 "Ein Reich, ein Frieden."
+ awr_destiny.3.b:0 "Zuerst der nächste Fluss."
+
+ awr_destiny.5.t:0 "Das Mädchen im Tunnel"
+ awr_destiny.5.desc_irene:0 "[awr_speaker.GetFirstName] findet mich nach dem Essen allein und lässt sich langsam neben mir auf die Bank sinken; ihre Knie sind schlecht geworden. Eine Weile sieht sie auf meine Hände, bevor sie spricht.\n\n»Ich habe ein Mädchen durch einen Tunnel unter Neapel gezogen«, sagt sie. »Sie zitterte so, dass sie die Lampe nicht halten konnte. Ist dieses Mädchen noch irgendwo da drin?«"
+ awr_destiny.5.desc_follower:0 "[awr_speaker.GetFirstName] ist länger bei mir als jeder andere, der noch lebt. [awr_speaker.GetSheHe|U] findet mich nach dem Essen allein und setzt sich, ohne zu fragen.\n\n»Irene hat uns oft von dem Mädchen im Tunnel erzählt«, sagt [awr_speaker.GetSheHe]. »Das so zitterte, dass es die Lampe nicht halten konnte. Ich suche immer noch nach ihm. Ist es noch da drin?«"
+ awr_destiny.5.a:0 "Sie ist noch da. Ihretwegen tue ich das alles."
+ awr_destiny.5.b:0 "Das Mädchen ist im Tunnel gestorben."
+
+ awr_destiny.6.t:0 "Briefe aus Neapel"
+ awr_destiny.6.desc_legate:0 "Ein Händler aus Amalfi bringt mit seiner Seide Neuigkeiten. In Neapel sitzt [awr_legate.GetTitledFirstName] noch immer in der Halle meines Vaters, fett und gichtig, und lässt jedes Jahr eine Messe für die Seele des armen Sergios lesen.\n\n"
+ awr_destiny.6.desc_heirs:0 "Ein Händler aus Amalfi bringt mit seiner Seide Neuigkeiten. Der Legat, der die Halle meines Vaters genommen hat, ist tot, und seine Erben herrschen an seiner Stelle über Neapel. Sie lassen jedes Jahr eine Messe für die Seele des armen Sergios lesen.\n\n"
+ awr_destiny.6.desc_end:0 "Dort spricht niemand mehr von mir. Sie glauben, das Mädchen sei vor Jahren ertrunken oder verhungert. In Rom, sagt er, betet man gegen einen namenlosen Khan aus dem Osten.\n\nNiemand hat das eine mit dem anderen verbunden."
+ awr_destiny.6.a:0 "Kein Wort davon verlässt dieses Zelt."
+ awr_destiny.6.b:0 "Sollen sie beten. Es wird ihnen nicht helfen."
+
+ awr_destiny.7.t:0 "Der Preis des Friedens"
+ awr_destiny.7.desc:0 "Die Herolde haben Frieden geschlossen, und ich gehe über das Feld der letzten Schlacht. Die Krähen sind schon bei der Arbeit. Frauen aus den Dörfern drehen die Toten um und suchen nach Gesichtern, die sie kennen.\n\nEin Junge sitzt neben einem toten Mann in einem wattierten Rock und hält seine Hand. Er sieht nicht auf, als mein Schatten auf ihn fällt.\n\nIst das der Frieden, den mir das Licht versprochen hat?"
+ awr_destiny.7.a:0 "Begrabt sie alle. Unsere und ihre."
+ awr_destiny.7.b:0 "So viel kostet der Frieden. Ich zahle ihn."
+
+ awr_destiny.8.t:0 "Der Weg nach Rom"
+ awr_destiny.8.desc:0 "Die Herolde sind mit meinen Forderungen davongeritten. Heute Nacht schlafe ich nicht.\n\nIch denke an den Tunnel unter der Burg in Neapel: Irenes Atem hinter mir, Wasser bis an die Knie, eine Dunkelheit ohne Ende. Dann das Gitter, und die Sonne, die über dem Berg aufging. Folge dem Licht, hat mein Vater gesagt.\n\nIch bin ihm nach Osten gefolgt, bis ans Ende der Welt. Jetzt ist es in meinem Rücken, und vor mir liegt Rom."
+ awr_destiny.8.desc_builder:0 "\n\nDie Städte, die ich verschont habe, haben es den anderen erzählt. Manche werden mir vielleicht die Tore öffnen."
+ awr_destiny.8.desc_burner:0 "\n\nDie Städte, die ich verbrannt habe, haben es den anderen erzählt. Rom weiß, was kommt."
+ awr_destiny.8.desc_neutral:0 ""
+ awr_destiny.8.a:0 "Folge dem Licht."
+ awr_destiny.8.b:0 "Für meinen Vater."
+
+ # Modifier (common/modifiers/awr_chapter5_modifiers.txt)
+ awr_conquest_spared_modifier:0 "Vom Khan verschont"
+ awr_conquest_spared_modifier_desc:0 "Diese Grafschaft hat dem Khan die Tore geöffnet und wurde verschont."
+ awr_conquest_sacked_modifier:0 "Von der Horde geplündert"
+ awr_conquest_sacked_modifier_desc:0 "Die Reiter des Khans haben diese Grafschaft geplündert, und sie hat sich nicht erholt."

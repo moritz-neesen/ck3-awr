@@ -1,0 +1,714 @@
+﻿# Alle Wege führen nach Rom – Aurora, Kapitel V: Eroberungs-Events und Schicksalsmomente (Issue #66, Plan 2.7)
+# Auslöser und Zustand: common/scripted_effects/awr_chapter5_effects.txt, common/on_action/awr_chapter5_on_actions.txt
+# Eroberungen (Bauen oder Brennen): awr_conquest.1–.11. Schicksalsmomente: awr_destiny.1–.8
+# (.4 "Die Gestalt, noch einmal" ist awr_stranger.1 mit LINE = west, Issue #60).
+namespace = awr_conquest
+
+# .1 Yazd – das Feuer, das seit 600 Jahren brennt
+awr_conquest.1 = {
+	type = character_event
+	title = awr_conquest.1.t
+	desc = awr_conquest.1.desc
+	theme = faith
+	override_background = { reference = fp3_zoroastrian_temple }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_conquest.1 Yazd" } }
+
+	option = { # Bauen: Wache am Tempel, Geschenke
+		name = awr_conquest.1.a
+		awr_conquest_builder_effect = { COUNTY = c_yazd }
+		add_piety = major_piety_gain
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: der Tempelschatz
+		name = awr_conquest.1.b
+		awr_conquest_burner_effect = { COUNTY = c_yazd GOLD = 150 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# .2 Bagdad – die runde Stadt, das Haus der Weisheit (Rodelinda, falls sie noch bei ihr ist)
+awr_conquest.2 = {
+	type = character_event
+	title = awr_conquest.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:awr_rodelinda }
+				desc = awr_conquest.2.desc_rodelinda
+			}
+			desc = awr_conquest.2.desc
+		}
+	}
+	theme = learning
+	override_background = { reference = bp2_university }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_rodelinda }
+		character = scope:awr_rodelinda
+		animation = worry
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		random_courtier = {
+			limit = { has_character_flag = awr_follower_scholar }
+			save_scope_as = awr_rodelinda
+		}
+		awr_log_effect = { MSG = "awr_conquest.2 Bagdad" }
+	}
+
+	option = { # Bauen: die Bibliotheken schützen, die Gelehrten an den Hof
+		name = awr_conquest.2.a
+		awr_conquest_builder_effect = { COUNTY = c_baghdad }
+		add_prestige = major_prestige_gain
+		awr_conquest_baghdad_scholar_effect = yes
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: die Bücher in den Tigris
+		name = awr_conquest.2.b
+		awr_conquest_burner_effect = { COUNTY = c_baghdad GOLD = 400 }
+		scope:awr_rodelinda ?= {
+			add_opinion = {
+				target = root
+				modifier = disgusted_opinion
+				opinion = -30
+			}
+		}
+		ai_chance = { base = 50 }
+	}
+}
+
+# .3 Hidschas (Mekka) – die Grenzsteine, an denen sie umkehren musste
+awr_conquest.3 = {
+	type = character_event
+	title = awr_conquest.3.t
+	desc = awr_conquest.3.desc
+	theme = faith
+	override_background = { reference = holy_site_mecca }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_conquest.3 Mekka" } }
+
+	option = { # Bauen: die heilige Stadt achten, die Karawanen schützen
+		name = awr_conquest.3.a
+		awr_conquest_builder_effect = { COUNTY = c_mecca }
+		add_piety = major_piety_gain
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: über die Grenze, das Gold der Pilger
+		name = awr_conquest.3.b
+		awr_conquest_burner_effect = { COUNTY = c_mecca GOLD = 300 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# .4 Jerusalem – das Heilige Grab, die erste trübe Vision
+awr_conquest.4 = {
+	type = character_event
+	title = awr_conquest.4.t
+	desc = awr_conquest.4.desc
+	theme = faith
+	override_background = { reference = holy_site_jerusalem }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_conquest.4 Jerusalem" } }
+
+	option = { # Bauen: die Stadt für alle Pilger offen
+		name = awr_conquest.4.a
+		awr_conquest_builder_effect = { COUNTY = c_jerusalem }
+		add_piety = major_piety_gain
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: die Schatzkammern der Kirchen
+		name = awr_conquest.4.b
+		awr_conquest_burner_effect = { COUNTY = c_jerusalem GOLD = 300 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# .5 Alexandria – der zerbrochene Leuchtturm, der noch brennt
+awr_conquest.5 = {
+	type = character_event
+	title = awr_conquest.5.t
+	desc = awr_conquest.5.desc
+	theme = realm
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_conquest.5 Alexandria" } }
+
+	option = { # Bauen: den Pharos wieder aufbauen
+		name = awr_conquest.5.a
+		awr_conquest_builder_effect = { COUNTY = c_alexandria }
+		add_prestige = major_prestige_gain
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: Hafen und Flotten
+		name = awr_conquest.5.b
+		awr_conquest_burner_effect = { COUNTY = c_alexandria GOLD = 300 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# .6 Konstantinopel – die Hagia Sophia, die erste Vision; die Stadt, die sie aufnahm
+awr_conquest.6 = {
+	type = character_event
+	title = awr_conquest.6.t
+	desc = awr_conquest.6.desc
+	theme = faith
+	override_background = { reference = ep3_hagia_sophia }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_conquest.6 Konstantinopel" } }
+
+	option = { # Bauen: die Stadt verschonen, beten, wo das Licht zuerst kam
+		name = awr_conquest.6.a
+		awr_conquest_builder_effect = { COUNTY = c_byzantion }
+		add_piety = major_piety_gain
+		add_prestige = medium_prestige_gain
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: die Stadt der Kaiser plündern
+		name = awr_conquest.6.b
+		awr_conquest_burner_effect = { COUNTY = c_byzantion GOLD = 600 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# .7 Somnath – "Was genommen wird, kann wieder errichtet werden"; Nikolaos' Beichte
+awr_conquest.7 = {
+	type = character_event
+	title = awr_conquest.7.t
+	desc = awr_conquest.7.desc
+	theme = faith
+	override_background = { reference = ep2_holy_site_indian }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_nikolaos }
+		character = scope:awr_nikolaos
+		animation = shame
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		random_courtier = {
+			limit = { has_character_flag = awr_follower_chaplain }
+			save_scope_as = awr_nikolaos
+		}
+		awr_log_effect = { MSG = "awr_conquest.7 Somnath" }
+	}
+
+	option = { # Bauen: den Tempel wieder aufbauen und schützen
+		name = awr_conquest.7.a
+		awr_conquest_builder_effect = { COUNTY = c_somnath }
+		add_piety = major_piety_gain
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: das Gold, wie Ghazni vor ihr
+		name = awr_conquest.7.b
+		awr_conquest_burner_effect = { COUNTY = c_somnath GOLD = 400 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# .8 Kaifeng – "ein Reich am Mittag"; hier sah sie den Steppenreiter zum ersten Mal
+awr_conquest.8 = {
+	type = character_event
+	title = awr_conquest.8.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:awr_rider }
+				desc = awr_conquest.8.desc_rider
+			}
+			desc = awr_conquest.8.desc
+		}
+	}
+	theme = realm
+	override_background = { reference = tgp_chinese_city }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_rider }
+		character = scope:awr_rider
+		animation = happiness
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		var:awr_steppe_rider ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = awr_rider
+			}
+		}
+		awr_log_effect = { MSG = "awr_conquest.8 Kaifeng" }
+	}
+
+	option = { # Bauen: Stadt und Menschen unversehrt
+		name = awr_conquest.8.a
+		awr_conquest_builder_effect = { COUNTY = c_bianzhou }
+		add_prestige = major_prestige_gain
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: die Reichtümer in die Steppe
+		name = awr_conquest.8.b
+		awr_conquest_burner_effect = { COUNTY = c_bianzhou GOLD = 500 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# .9 Ragusa – Dobroslavs Stadt und sein Schiff
+awr_conquest.9 = {
+	type = character_event
+	title = awr_conquest.9.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:awr_dobroslav }
+				desc = awr_conquest.9.desc_dobroslav
+			}
+			desc = awr_conquest.9.desc
+		}
+	}
+	theme = realm
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = personality_rational
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_dobroslav }
+		character = scope:awr_dobroslav
+		animation = scheme
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		random_courtier = {
+			limit = { has_character_flag = awr_follower_smuggler }
+			save_scope_as = awr_dobroslav
+		}
+		awr_log_effect = { MSG = "awr_conquest.9 Ragusa" }
+	}
+
+	option = { # Bauen: freier Handel
+		name = awr_conquest.9.a
+		awr_conquest_builder_effect = { COUNTY = c_ragusa }
+		add_prestige = major_prestige_gain
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: Schiffe und Gold
+		name = awr_conquest.9.b
+		awr_conquest_burner_effect = { COUNTY = c_ragusa GOLD = 300 }
+		ai_chance = { base = 50 }
+	}
+}
+
+# .10 Benevent – der Steckbrief an der Kirchentür, Leon
+awr_conquest.10 = {
+	type = character_event
+	title = awr_conquest.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:awr_leon }
+				desc = awr_conquest.10.desc_leon
+			}
+			desc = awr_conquest.10.desc
+		}
+	}
+	theme = realm
+	override_background = { reference = pam_romanesque_church_exterior }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_leon }
+		character = scope:awr_leon
+		animation = personality_honorable
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		random_courtier = {
+			limit = { has_character_flag = awr_follower_soldier }
+			save_scope_as = awr_leon
+		}
+		awr_log_effect = { MSG = "awr_conquest.10 Benevent" }
+	}
+
+	option = { # Bauen: Leon ehren, an der Kirche, wo sie sich trafen
+		name = awr_conquest.10.a
+		awr_conquest_builder_effect = { COUNTY = c_benevento }
+		add_prestige = medium_prestige_gain
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: die Stadt bestrafen, die sie gejagt hat
+		name = awr_conquest.10.b
+		awr_conquest_burner_effect = { COUNTY = c_benevento GOLD = 100 }
+		add_dread = minor_dread_gain
+		ai_chance = { base = 50 }
+	}
+}
+
+# .11 Rom – das Schicksal des Papstes (der vielleicht nicht mehr lebt)
+# Papst der Bulle: global_var:awr_bull_pope (awr_hunted_bull_effect). Ergebnis: global_var:awr_rome_fate
+awr_conquest.11 = {
+	type = character_event
+	title = awr_conquest.11.t
+	desc = {
+		desc = awr_conquest.11.desc_intro
+		first_valid = {
+			triggered_desc = { # Der Papst der Bulle lebt und sitzt noch auf dem Thron
+				trigger = {
+					exists = scope:awr_pope
+					exists = scope:awr_bull_pope
+					scope:awr_bull_pope = {
+						is_alive = yes
+						this = scope:awr_pope
+					}
+				}
+				desc = awr_conquest.11.desc_old_pope
+			}
+			triggered_desc = { # Er ist tot; sein Nachfolger
+				trigger = {
+					exists = scope:awr_pope
+					OR = {
+						NOT = { exists = scope:awr_bull_pope }
+						scope:awr_bull_pope = { is_alive = no }
+					}
+				}
+				desc = awr_conquest.11.desc_successor
+			}
+			desc = awr_conquest.11.desc_other
+		}
+	}
+	theme = faith
+	override_background = { reference = pam_papal_throne_room_interior }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_pope }
+		character = scope:awr_pope
+		animation = fear
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_conquest_rome_scopes_effect = yes
+		awr_log_effect = { MSG = "awr_conquest.11 Rom" }
+	}
+
+	option = { # Bauen: die Stadt verschonen, dem Papst sagen, wer sie ist, und ihn leben lassen (Pax Mundi)
+		name = awr_conquest.11.a
+		awr_conquest_builder_effect = { COUNTY = c_roma_urbs }
+		add_piety = massive_piety_gain
+		add_prestige = major_prestige_gain
+		scope:awr_pope ?= {
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 50
+			}
+		}
+		hidden_effect = { set_global_variable = { name = awr_rome_fate value = flag:spared } }
+		ai_chance = { base = 50 }
+	}
+	option = { # Brennen: der Papst zahlt für ihren Vater (Kerker), Rom wird geplündert wie 1084
+		name = {
+			trigger = {
+				exists = scope:awr_bull_pope
+				scope:awr_bull_pope = { is_alive = no }
+			}
+			text = awr_conquest.11.b_tomb
+		}
+		name = {
+			trigger = {
+				NOT = {
+					exists = scope:awr_bull_pope
+					scope:awr_bull_pope = { is_alive = no }
+				}
+			}
+			text = awr_conquest.11.b
+		}
+		awr_conquest_burner_effect = { COUNTY = c_roma_urbs GOLD = 500 }
+		add_dread = major_dread_gain
+		if = {
+			limit = {
+				exists = scope:awr_pope
+				scope:awr_pope = { is_imprisoned = no }
+			}
+			imprison = {
+				target = scope:awr_pope
+				type = dungeon
+			}
+		}
+		hidden_effect = { set_global_variable = { name = awr_rome_fate value = flag:sacked } }
+		ai_chance = { base = 50 }
+	}
+}
+
+namespace = awr_destiny
+
+# .1 Das stumme Licht – sie ist die Größte aller Khane, und das Licht kommt nicht mehr
+awr_destiny.1 = {
+	type = character_event
+	title = awr_destiny.1.t
+	desc = awr_destiny.1.desc
+	theme = faith
+	override_background = { reference = mpo_steppe_evening }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_destiny.1 Das stumme Licht" } }
+
+	option = { # Sie trägt es jetzt selbst
+		name = awr_destiny.1.a
+		add_prestige = medium_prestige_gain
+	}
+	option = { # Es kommt wieder
+		name = awr_destiny.1.b
+		add_piety = medium_piety_gain
+	}
+}
+
+# .2 Sergios' Geschichte – am Feuer im ersten Winterlager erzählt sie ihren Reitern von Rom
+awr_destiny.2 = {
+	type = character_event
+	title = awr_destiny.2.t
+	desc = awr_destiny.2.desc
+	theme = diplomacy
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = {
+		character = root
+		animation = storyteller
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_destiny.2 Sergios' Geschichte" } }
+
+	option = { # Im Frühling reiten wir dorthin
+		name = awr_destiny.2.a
+		add_prestige = medium_prestige_gain
+	}
+	option = { # Eines Tages zeige ich es euch
+		name = awr_destiny.2.b
+		add_stress = medium_stress_loss
+	}
+}
+
+# .3 Ein Reich – der Traum von der ganzen Welt unter einem Banner
+awr_destiny.3 = {
+	type = character_event
+	title = awr_destiny.3.t
+	desc = awr_destiny.3.desc
+	theme = realm
+	override_background = { reference = mpo_tent_interior_mongol }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_destiny.3 Ein Reich" } }
+
+	option = { # Ein Reich, ein Frieden
+		name = awr_destiny.3.a
+		add_piety = medium_piety_gain
+	}
+	option = { # Erst der nächste Fluss
+		name = awr_destiny.3.b
+		add_prestige = medium_prestige_gain
+	}
+}
+
+# .4 ist awr_stranger.1 mit LINE = west (events/awr_stranger_events.txt)
+
+# .5 Irenes Frage – nach einer Wahl "Brennen" oder einer großen Schlacht. Irene, sonst der älteste Gefolgsmann.
+awr_destiny.5 = {
+	type = character_event
+	title = awr_destiny.5.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_speaker ?= character:awr_irene }
+				desc = awr_destiny.5.desc_irene
+			}
+			desc = awr_destiny.5.desc_follower
+		}
+	}
+	theme = family
+	override_background = { reference = mpo_tent_interior_mongol }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = sadness
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		awr_destiny_irene_speaker_trigger = yes
+	}
+	immediate = {
+		if = {
+			limit = { awr_destiny_irene_here_trigger = yes }
+			character:awr_irene = { save_scope_as = awr_speaker }
+		}
+		else = {
+			ordered_courtier = {
+				limit = {
+					awr_destiny_follower_trigger = yes
+					is_imprisoned = no
+				}
+				order_by = age
+				save_scope_as = awr_speaker
+			}
+		}
+		awr_log_effect = { MSG = "awr_destiny.5 Irenes Frage" }
+	}
+
+	option = { # Sie ist noch da
+		name = awr_destiny.5.a
+		scope:awr_speaker = {
+			add_opinion = {
+				target = root
+				modifier = pleased_opinion
+				opinion = 20
+			}
+		}
+		add_stress = minor_stress_loss
+	}
+	option = { # Das Mädchen ist im Tunnel gestorben
+		name = awr_destiny.5.b
+		add_dread = minor_dread_gain
+	}
+}
+
+# .6 Briefe aus Neapel – ihr Reich grenzt an Italien oder an den Papst; niemand weiß, wer der Khan ist
+awr_destiny.6 = {
+	type = character_event
+	title = awr_destiny.6.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:awr_legate }
+				desc = awr_destiny.6.desc_legate
+			}
+			desc = awr_destiny.6.desc_heirs
+		}
+		desc = awr_destiny.6.desc_end
+	}
+	theme = intrigue
+	override_background = { reference = mpo_nomadic_throneroom }
+	left_portrait = {
+		character = root
+		animation = scheme
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		global_var:awr_papal_legate ?= {
+			if = {
+				limit = { is_alive = yes }
+				save_scope_as = awr_legate
+			}
+		}
+		awr_log_effect = { MSG = "awr_destiny.6 Briefe aus Neapel" }
+	}
+
+	option = { # Das Geheimnis wahren, noch
+		name = awr_destiny.6.a
+		add_intrigue_lifestyle_xp = medium_lifestyle_xp
+	}
+	option = { # Sollen sie beten
+		name = awr_destiny.6.b
+		add_dread = minor_dread_gain
+	}
+}
+
+# .7 Der Preis des Friedens – nach einem Krieg mit vielen Toten geht sie über das Feld
+awr_destiny.7 = {
+	type = character_event
+	title = awr_destiny.7.t
+	desc = awr_destiny.7.desc
+	theme = war
+	override_background = { reference = battlefield }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_destiny.7 Der Preis des Friedens" } }
+
+	option = { # Alle begraben, unsere und ihre
+		name = awr_destiny.7.a
+		add_piety = medium_piety_gain
+	}
+	option = { # Das ist der Preis
+		name = awr_destiny.7.b
+		add_prestige = minor_prestige_gain
+		add_dread = minor_dread_gain
+	}
+}
+
+# .8 Der Weg nach Rom – Krieg um Neapel oder Rom: der Tunnel, der Sonnenaufgang, die Worte ihres Vaters.
+# Der letzte Absatz hängt von ihren Eroberungen ab (Bauen oder Brennen, awr_chapter5_triggers.txt).
+awr_destiny.8 = {
+	type = character_event
+	title = awr_destiny.8.t
+	desc = {
+		desc = awr_destiny.8.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_conquest_builder_leaning_trigger = yes }
+				desc = awr_destiny.8.desc_builder
+			}
+			triggered_desc = {
+				trigger = { awr_conquest_burner_leaning_trigger = yes }
+				desc = awr_destiny.8.desc_burner
+			}
+			desc = awr_destiny.8.desc_neutral
+		}
+	}
+	theme = war
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = war_attacker
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = { awr_log_effect = { MSG = "awr_destiny.8 Der Weg nach Rom" } }
+
+	option = { # Folge dem Licht
+		name = awr_destiny.8.a
+		add_piety = medium_piety_gain
+	}
+	option = { # Für meinen Vater
+		name = awr_destiny.8.b
+		add_prestige = medium_prestige_gain
+	}
+}

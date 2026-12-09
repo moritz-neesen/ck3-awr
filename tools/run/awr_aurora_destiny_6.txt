@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Schicksalsmoment awr_destiny.6 sofort (ohne Bedingung und Abklingzeit)
+awr_test_aurora_destiny_effect = { EVENT = awr_destiny.6 }

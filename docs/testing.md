@@ -51,6 +51,15 @@ Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: n
 
 The flight itself: start as Sergios, `awr_naples_skip`, then play the takeover.
 
+### Aurora, chapter V: conquest events and destiny beats (#66)
+| Script | Effect | When |
+|---|---|---|
+| `awr_aurora_conquest` | Marks all ten places as visited, then fires the conquest event of each place whose county is already in her realm (once per place) | chapter V or VI |
+| `awr_aurora_conquest_rome` | The Rome event (`awr_conquest.11`) now, without holding Rome. Other places: `awr_test_aurora_conquest_event_effect = { EVENT = awr_conquest.<1–11> }` in the console | any time |
+| `awr_aurora_destiny_1` … `_8` (no `_4`) | One destiny beat now, without its condition and cooldown. Beat 4 is the stranger: `awr_aurora_stranger_west` | any time |
+
+Normal flow: visits are flagged on each province of her camp (`awr_visited_<place>`); a conquest fires on title gain or in the quarterly pulse when the county is in her realm in chapter V or VI. Beats come from the quarterly pulse, at most one every 730 days (flag `awr_destiny_cooldown`); "The Road to Rome" comes when she declares a war that targets Naples or Rome. State in `debug.log`: `AWR: Kapitel V: …`. Scripted tests: `tests/awr_chapter5_tests.txt`.
+
 ## Old scripts (not yet in the new structure; 036, 037)
 `awr_famine_*`, `awr_fatimid_*`, `awr_nizar_ch2`, `awr_saxony`, `awr_test_guard`, `awr_test_maa`, `awr_test_war_nizar`,
 `awr_test_war_regent`. See `docs/fatimid_crisis.md` "Test (console)".

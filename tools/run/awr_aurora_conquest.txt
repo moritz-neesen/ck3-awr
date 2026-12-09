@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: alle Orte als besucht merken, dann jedes Eroberungs-Event, dessen Grafschaft schon im Reich ist (Kapitel V oder VI)
+awr_test_aurora_conquest_effect = yes
