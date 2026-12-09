@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Sprung nach Jerusalem, Ende von Kapitel I (nach der Hagia Sophia)
+awr_test_aurora_jerusalem_effect = yes

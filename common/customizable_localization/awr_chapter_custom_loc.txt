@@ -647,11 +647,16 @@ AwrNizarBaghdadLine = {
 	}
 }
 
+# Kapitel I (Issue #48): in Jerusalem erfüllt; nach der Hagia Sophia (awr_aurora_escaped) nennt die Zeile das Ziel
 AwrAuroraEscapeLine = {
 	type = character
 	text = {
-		trigger = { has_character_flag = awr_aurora_escaped }
+		trigger = { has_character_flag = awr_aurora_jerusalem }
 		localization_key = awr_aurora_line_escape_ok
+	}
+	text = {
+		trigger = { has_character_flag = awr_aurora_escaped }
+		localization_key = awr_aurora_line_escape_jerusalem
 	}
 	text = {
 		fallback = yes

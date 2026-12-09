@@ -9,15 +9,15 @@ awr_has_story_chapter_trigger = {
 	}
 }
 
-# Aurora, Kapitel I – On the Run: der Hand des Papstes entkommen (Hagia Sophia, awr_road.7). Scope: Besitzer
+# Aurora, Kapitel I – The Hunt: der Hand des Papstes entkommen und Jerusalem erreicht (awr_road.15, Issue #48). Scope: Besitzer
 awr_aurora_chapter_1_goal_trigger = {
 	custom_tooltip = {
 		text = awr_aurora_chapter_1_goal_tt
-		has_character_flag = awr_aurora_escaped
+		has_character_flag = awr_aurora_jerusalem
 	}
 }
 
-# Aurora, Kapitel II – Wandering the World: 50 POI-Punkte und alle neun Gefolgsleute. Scope: Besitzer
+# Aurora, Kapitel II – The Light: 50 POI-Punkte und alle neun Gefolgsleute. Scope: Besitzer
 awr_aurora_chapter_2_goal_trigger = {
 	awr_aurora_poi_goal_trigger = yes
 	awr_aurora_followers_goal_trigger = yes

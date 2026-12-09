@@ -72,7 +72,7 @@ awr_chapter.4 = {
 	}
 }
 
-# awr_chapter.5 – Aurora, Kapitel I (On the Run): versteckt, die Szene ist awr_road.7 (Hagia Sophia)
+# awr_chapter.5 – Aurora, Kapitel I (The Hunt): versteckt, die Szene ist awr_road.15 (Jerusalem)
 awr_chapter.5 = {
 	type = character_event
 	hidden = yes

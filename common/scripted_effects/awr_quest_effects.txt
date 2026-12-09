@@ -31,12 +31,19 @@ awr_quest_travel_effect = {
 awr_quest_step_effect = {
 	if = {
 		limit = {
-			has_character_flag = awr_aurora_escaped # erst nach Kapitel I
+			has_character_flag = awr_aurora_escaped # erst nach der Hagia Sophia (awr_road.7)
 			NOT = { has_character_flag = awr_quest_started }
 			location.county ?= title:c_jerusalem
 		}
 		add_character_flag = awr_quest_started
-		trigger_event = { id = awr_quest.1 days = 1 }
+		# Issue #48: erste Ankunft → Die Stadt auf dem Hügel (awr_road.15, Ende Kapitel I, Gestalt, dann awr_quest.1)
+		if = {
+			limit = { NOT = { has_character_flag = awr_aurora_jerusalem } }
+			trigger_event = { id = awr_road.15 days = 1 }
+		}
+		else = {
+			trigger_event = { id = awr_quest.1 days = 1 }
+		}
 	}
 	else_if = {
 		limit = {

@@ -1,7 +1,7 @@
 ﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Aurora (Moritz)
 # Muster: story_hasan (ep3_story_cycle_hasan_sabbah.txt). Siehe docs/research_chapter_system.md
-# Kapitel: 1 On the Run, 2 Wandering the World, 3 An Army to My Name, 4 The Throne of Grass,
-#          5 Now they bow to me, 6 Finale Pax Mundi, 99 = vollendet
+# Kapitel (Namen seit Issue #48): 1 The Hunt (Neapel → Jerusalem), 2 The Light, 3 The Oath, 4 The Horde,
+#          5 The Empire, 6 Finale The Dawn – Pax Mundi, 99 = vollendet
 # Variablen auf der Geschichte:
 #   awr_chapter     = aktuelles Kapitel
 #   awr_goal_days   = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
@@ -15,7 +15,7 @@
 awr_story_aurora = {
 	visible = yes
 
-	icon = { # Kapitel 1 – On the Run
+	icon = { # Kapitel 1 – The Hunt
 		trigger = { scope:story = { var:awr_chapter <= 1 } }
 		reference = "gfx/interface/icons/situation_types/christian_church.dds"
 	}

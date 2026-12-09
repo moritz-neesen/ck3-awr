@@ -17,7 +17,7 @@ Issue 033 (base), 034 (Aurora). Built 2026-12-06, **not tested in game yet**.
 ## Shared scripts (all stories: Aurora, Mathilde, Nikephoros, Otto, Nizar)
 | Script | Effect |
 |---|---|
-| `awr_goto_1` … `awr_goto_6` | Jump to chapter N of the own story (no event, no toast, counters 0). Aurora from chapter 2: state after chapter I (escaped, Hunted ended) |
+| `awr_goto_1` … `awr_goto_6` | Jump to chapter N of the own story (no event, no toast, counters 0). Aurora from chapter 2: state after chapter I (escaped, Jerusalem reached, Hunted ended) |
 | `awr_next` | Complete the current chapter (event, toast, reward). On the finale: victory |
 | `awr_hold` | Finale counter to 120 months |
 | `awr_win` / `awr_unwin` | Win at once (sets `global_var:awr_victor`) / remove the stored winner |
@@ -32,8 +32,9 @@ Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: n
 |---|---|---|
 | `awr_aurora_harbour` | Leon comes (if missing), the hunt runs (7 days head start), camp to Ancona; after 3 days `awr_road.4` (Shabbetai, then A Friend in Ragusa and the land road) | Chapter I, after the flight |
 | `awr_aurora_ragusa` | Leon and Shabbetai come (if missing; +25 gold), camp to Ragusa; after 3 days `awr_road.5` (Dobroslav, then his ship to Constantinople) | Chapter I |
-| `awr_aurora_byz` | Leon, Shabbetai, Dobroslav come (if missing; +25 gold), camp to Constantinople; after 3 days the Hagia Sophia | Chapter I |
+| `awr_aurora_byz` | Leon, Shabbetai, Dobroslav come (if missing; +25 gold), camp to Constantinople; after 3 days the Hagia Sophia (vision of Jerusalem, then the veiled stranger) | Chapter I |
 | `awr_aurora_work` | Chapter II (completes chapter I if needed), camp to Constantinople, "An Empty Purse" | any time |
+| `awr_aurora_jerusalem` | State after the Hagia Sophia (flag `awr_aurora_escaped`, no event), camp to Jerusalem: The City on the Hill (`awr_road.15`, chapter I ends), the veiled stranger, next day `awr_quest.1` (#48) | Chapter I |
 | `awr_aurora_quest_1` | Camp to Jerusalem: the chase starts (`awr_quest.1`) | any time |
 | `awr_aurora_quest_3` … `_17` | The stop is the next target, camp jumps there, the stop fires | any time |
 | `awr_aurora_capture` | Capture attempt now: no pause, certain roll (the county holder must be a valid hunter) | Chapter I |

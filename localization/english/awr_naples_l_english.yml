@@ -66,7 +66,7 @@
  awr_naples.7.a:0 "Then we go east. Now."
  awr_naples.7.b:0 "One day I will take it back."
  awr_naples.7.tt:0 "#bold Naples goes to [awr_legate.GetFirstName], vassal of the Pope.#!\nYou keep a pressed claim on Naples.\nYou become an adventurer, with a camp of one: Irene."
- awr_naples.7.tt_chapter:0 "#bold Chapter I: On the Run begins.#!\nEscape the Pope's reach. Follow the story.\nYou are #V Hunted#!: the closer you are to Rome, the harder the Pope's men look for you."
+ awr_naples.7.tt_chapter:0 "#bold Chapter I: The Hunt begins.#!\nEscape the Pope's reach. Follow the story.\nYou are #V Hunted#!: the closer you are to Rome, the harder the Pope's men look for you."
  awr_naples.8.t:0 "The Riders"
  awr_naples.8.desc:0 "Irene hears them before I do: horses, a lot of them, coming fast up the road behind us.\n\nThe only cover is the old stone bridge. We crouch in the cold water under it while the hooves thunder over our heads. A man shouts that the girl cannot have got far.\n\nIn the reeds, the mule lifts its head and snorts."
  awr_naples.8.a:0 "Hold its muzzle, Irene!"

@@ -36,7 +36,7 @@ Characters: `awr_irene` (history, in Sergios' court).
 - Event chance per month: strong 8 %, medium 4 %, weak 2 %, east 1 %; 120-day cooldown; each event once. Tiers 2–4: the 8 papal events `.1`–`.8` (`awr_hunted_pick_west_event_effect`). East tier: own events (`awr_hunted_pick_east_event_effect`): `.40` A Generous Host, `.41` A Latin in the Market, `.42` The Toll Bridge; a bad outcome ends the capture cooldown (`awr_hunted_word_spreads_effect`).
 - East tier texts: `awr_hunted.20`, `.21` and `.30` have an `_east` desc (a lord who wants the Pope's gold, not a papal hunter). A non-Catholic ruler asked in `.20` gets flag `awr_pope_gold_hunter` (5 years); with it he may also sell her to the Pope (`awr_aurora_captured_on_action`, `.30`). "Have her taken quietly" only while she is in `world_europe`.
 - `awr_hunted.8` (rumour of her death): tier −1 for a year.
-- **End (#47):** in Jerusalem (`awr_hunted_range_check_effect`, each province: county c_jerusalem → `awr_hunted_end_effect`, toast "The Hunt Is Over"); fallback with chapter II (`awr_aurora_chapter_2_complete_effect`). No longer with chapter I.
+- **End (#47):** in Jerusalem (`awr_hunted_range_check_effect`, each province: county c_jerusalem → `awr_hunted_end_effect`, toast "The Hunt Is Over"); fallback with chapter I (`awr_aurora_chapter_1_complete_effect`, which now also ends in Jerusalem, #48) and chapter II.
 
 ## 3. Followers (`awr_follower_triggers.txt`, `awr_follower_effects.txt`, `events/awr_follower_events.txt`)
 | Key | Event | Where | Position (appointed when possible) |
@@ -98,7 +98,7 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
 4. On arrival: Caravan Master Shabbetai (`awr_follower.2`), camp rests 3 days; 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`, max. 3 asks).
 5. Ship to a coastal city in Ragusa/Croatia. On arrival: Dobroslav (`awr_follower.6`, certain; 25 gold bribe; he brings 500 provisions, `awr_smuggler_provisions_value`, just enough for Constantinople). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
 6. 3–5 days later: **Beyond the Pope's Reach** (`awr_road.6`; Dobroslav, or Irene if he did not come) → travel to Constantinople. On departure the camp gets provisions up to at least 1000 (`awr_road_byz_provisions_floor_value`; playtest 2026-12-01: 0 provisions at Thessaloniki).
-7. On arrival: **The Great Church** (`awr_road.7`): prayer in the Hagia Sophia, first vision, Chapter I ends; Hunted goes on (east tier) until Jerusalem.
+7. On arrival: **The Great Church** (`awr_road.7`): prayer in the Hagia Sophia, first vision: an empty tomb in a city on a hill (Jerusalem; the option tooltip names it). Sets flag `awr_aurora_escaped` (= vision seen). Then the veiled stranger's first appearance (`awr_stranger_appear_effect = { LINE = hagia_sophia }` → `awr_stranger.1`). Chapter I goes on; Hunted goes on (east tier) until Jerusalem (#48).
    Fallback: the travel pulse fires `awr_road.7` whenever she is in Constantinople during Chapter I.
 8. 5–8 days later: **An Empty Purse** (`awr_road.10`, speaker Dobroslav, else Leon, else Irene; since 2026-11-30). The light points to Jerusalem, but gold and provisions are gone:
    - "Then we work first": flag `awr_byz_work`; if fewer than 3 contracts are free near Constantinople (`awr_byz_near_trigger`, 300 px; AI rulers up to king tier, each added to her contacts first: vanilla `valid_laamp_basic_trigger` allows employers above count tier only as contacts), up to 3 new quick contracts
@@ -106,15 +106,16 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
      Hidden check every 15 days (`awr_road.12`): 100 gold and 2500 provisions (`awr_byz_purse_ready_trigger`) or a year (365 days), and no contract active → **The Road South** (`awr_road.11`);
      else new contracts if needed (at most every 60 days; transports weight 5 each, other types 10 each). `.11`: the planner option to Jerusalem (see "Each departure" below), or "A little longer" (6 more months).
    - "We go now": the planner option to Jerusalem at once (see "Each departure" below).
-   Arrival in c_jerusalem starts the chase for the light (`awr_quest.1`), also without these events.
+9. Arrival in c_jerusalem (after `awr_road.7`, also without the events above; `awr_quest_step_effect`): Hunted ends (toast "The Hunt Is Over", #47), next day **The City on the Hill** (`awr_road.15`, speaker Leon, else Irene): flag `awr_aurora_jerusalem`, **Chapter I ends**; the veiled stranger at the door of the Holy Sepulchre (`LINE = jerusalem`), and a day later the murky vision `awr_quest.1` (chapter II, the chase).
 
 Flag `awr_road_guided` on Aurora while the chain runs. If the player cancels a travel or declines, the chain ends; Leon and Shabbetai still wait anywhere in Italy.
 
 
 ## Chapters (since 2026-10-26)
 
-1 On the Run (goal: flag `awr_aurora_escaped`, set in `awr_road.7`) · 2 Following the Light (50 POI points + 9 followers) ·
-3 An Army to My Name · 4 The Throne of Grass · 5 Now they bow to me · 6 Finale Pax Mundi.
+Names since #48 (EN / DE): 1 The Hunt / Die Jagd (goal: flag `awr_aurora_jerusalem`, set in `awr_road.15` in Jerusalem; story line names Jerusalem after the Hagia Sophia) · 2 The Light / Das Licht (50 POI points + 9 followers, until #54) ·
+3 The Oath / Der Schwur · 4 The Horde / Die Horde · 5 The Empire / Das Imperium · 6 Finale: The Dawn – Pax Mundi / Die Morgenröte – Pax Mundi. Goals of III–V are still the old ones.
+Old names: On the Run, Following the Light, An Army to My Name, The Throne of Grass, Now they bow to me, Finale: Pax Mundi.
 Hunted runs from The Flight until Jerusalem (chapters I and II). Visions (except Constantinople) and signs on the road only in Chapter II.
 
 ## Rest
@@ -160,7 +161,7 @@ The decisions "Practice with Leon" and "Hunt with Vardan" are gone. The events c
 
 `events/awr_quest_events.txt`, `common/scripted_effects/awr_quest_effects.txt`, loc `awr_quest_l_*.yml`.
 
-- Start: first time her camp enters c_jerusalem after Chapter I (`awr_quest_step_effect` in `awr_aurora_step_effect`): `awr_quest.1` murky vision
+- Start: first time her camp enters c_jerusalem after the Hagia Sophia (`awr_quest_step_effect` in `awr_aurora_step_effect`): `awr_road.15` (end of chapter I) and the stranger, then `awr_quest.1` murky vision
   (bush that burns, light over water, kings of stone, road of torches, round city, fire that never dies) → 3–5 days → `.2` Reading the Light.
 - Stops, each its own trip, decoded one image at a time: `.3` Sinai (c_sinai, vision) → `.4` Alexandria (Pharos, vision) → `.5` Giza (Pyramids, omen)
   → `.6` Hijaz (c_mecca, boundary stones, pilgrims) → `.7` Baghdad (round city, scholars) → `.8` Yazd (fire temple, vision of India)
