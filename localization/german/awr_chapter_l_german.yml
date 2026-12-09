@@ -61,6 +61,10 @@
  awr_finale_roman_emperor_tt:0 "Ihr haltet den [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#! (gleich, wer es wiederhergestellt hat)"
  awr_finale_rome_city_tt:0 "#V Rom#!, die Stadt und der Vatikan, gehört zu Eurem [realm|E]"
  awr_finale_hold_tt:0 "Das Ziel ist seit #V 10#! Jahren ununterbrochen erfüllt"
+ # Issue #70: Finale – niemand hat gewonnen, Meldung nach 10 Jahren
+ awr_finale_open_tt:0 "Noch hat niemand das Spiel gewonnen"
+ awr_finale_ready_toast:0 "Der Sieg ist nah"
+ awr_finale_ready_toast_tt:0 "Ihr habt Euer Finale-Ziel #V 10#! Jahre gehalten. Trefft die [decision|E] des Finales, um das Spiel zu gewinnen"
 
  # Aurora, Kapitel II–V
 
@@ -340,7 +344,7 @@
  awr_mathilde_chapter_4_decision_tooltip:0 "Vollendet Eure Geschichte und gewinnt die Partie."
  awr_mathilde_chapter_4_goal:0 "Ich werde Kaiserin des #V [GetTitleByKey('h_roman_empire').GetName]#! und halte die Stadt #V Rom#!, zehn Jahre ohne Unterbrechung."
  awr_mathilde_chapter_4_head:0 "#T Kapitel IV · Finale: Omnes viae Romam ducunt#!"
- awr_mathilde_chapter_4_how:0 "Gleich, wer das Reich wiederhergestellt hat: Ihr könnt es auch erobern oder erben. Und andere können es Euch nehmen.\n\n#weak Das Finale schließt Ihr immer selbst ab. Wer es zuerst schafft, gewinnt die Partie.#!"
+ awr_mathilde_chapter_4_how:0 "Gleich, wer das Reich wiederhergestellt hat: Ihr könnt es auch erobern oder erben. Und andere können es Euch nehmen.\n\n#bold Hinweis#!\nAls Kaiserin von #V [GetTitleByKey('e_italy').GetName]#! könnt Ihr das Reich mit der Entscheidung #V $restore_roman_empire_italian_decision$#! selbst wiederherstellen. Dafür braucht Ihr die höchste [prestige_level|E] und die Kernlande von Italien und Sizilien über Thrakien und Griechenland bis Syrien, Ägypten und Tunis. Nur ein Herrscher kann es je wiederherstellen.\n\n#weak Das Finale schließt Ihr immer selbst ab. Wer es zuerst schafft, gewinnt die Partie.#!"
  awr_mathilde_chapter_4_info:0 "$awr_mathilde_chapter_4_head$\n$awr_mathilde_chapter_4_goal$\n[Story.GetOwner.Custom('AwrLineRomanEmperor')]\n[Story.GetOwner.Custom('AwrLineRome')]\n\n$awr_mathilde_chapter_4_how$"
  awr_mathilde_line_heir_no:0 "@warning_icon! #X Euer [primary_heir|E] stammt nicht aus Eurer [dynasty|E]!#!"
  awr_mathilde_line_heir_none:0 "@warning_icon! #X Ihr habt keinen [primary_heir|E].#!"

@@ -15,7 +15,7 @@
  awr_victory.2.a_mathilde:0 "Canossa hat gesiegt."
 
  # Aurora – Sieger
- awr_victory.1.desc_aurora:0 "Die Glocken von Rom läuten, weil ich es befohlen habe. Auf den Straßen von Neapel stehen Reiter aus der Steppe, und über dem Fischertor, durch das ein zwölfjähriges Mädchen einst im Dunkeln floh, weht mein Banner.\n\nZehn Jahre halte ich beide Städte. Der Papst, der meinem Vater die Stadt nahm, ist Staub. Ich bin dem Licht bis ans Ende der Welt gefolgt, und es hat mich heimgeführt.\n\nLux lucit in tenebris."
+ awr_victory.1.desc_aurora:0 "Die Glocken von Rom läuten, weil ich es befohlen habe. Auf den Straßen von Neapel stehen Reiter aus der Steppe, und auf den Türmen des Castello, wo einst die Schlüssel des heiligen Petrus hingen, weht mein Banner. Darunter verläuft der Tunnel, durch den ein zwölfjähriges Mädchen einst floh, der aufgehenden Sonne entgegen.\n\nZehn Jahre halte ich beide Städte, und niemand jagt mich mehr. Ich bin dem Licht bis ans Ende der Welt gefolgt, und es hat mich heimgeführt.\n\nLux lucit in tenebris."
  awr_victory.1.a_aurora:0 "Ich bin heimgekehrt."
  awr_victory.1.desc_aurora_heir:0 "Die Glocken von Rom läuten, und in Neapel weht das Banner der aufgehenden Sonne.\n\n[awr_founder.GetFirstName] floh einst als Mädchen im Dunkeln aus Neapel, ohne Land, nur Irene an ihrer Seite, und schwor, zurückzukehren. Sie folgte dem Licht bis an das Ende der Welt. Ich habe ihren Schwur erfüllt.\n\nZehn Jahre halten wir Rom und Neapel. Das Haus Valerian ist heimgekehrt."
  awr_victory.1.a_aurora_heir:0 "Für [awr_founder.GetFirstName]. Lux lucit in tenebris."

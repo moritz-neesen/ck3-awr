@@ -950,3 +950,140 @@ awr_test_aurora_challenge_effect = {
 		awr_log_effect = { MSG = "Test: Herausforderung (awr_horde.10)" }
 	}
 }
+
+# ===== Finale-Sprünge (Issue #70) =====
+# Je Finale ein Skript tools/run/awr_finale_<figur>.txt. Stellt das Finale-Ziel her, ohne den Sieg auszulösen:
+# Finale-Kapitel, Grundstein (Titel oder globale Variable), Rom (beide Grafschaften) und ggf. Neapel im Reich,
+# Finale-Zähler auf 119. Beim nächsten Monatstick: Zähler 120, Meldung "Der Sieg ist nah", Finale-Entscheidung gültig
+# (sofort: run awr_hold.txt). Die Entscheidung löst dann den Sieg aus (awr_victory.1/.2).
+# Fehlende Titel nimmt der Spieler selbst (get_title); de-jure-Verschiebungen der Vanilla-Entscheidungen fehlen.
+
+# Scope: Spieler. Geschichte $TYPE$ ins Finale-Kapitel $N$, Zähler 119
+awr_test_finale_story_effect = {
+	random_owned_story = {
+		limit = { story_type = $TYPE$ }
+		awr_test_story_set_chapter_effect = { N = $N$ }
+		set_variable = { name = awr_hold_months value = 119 }
+	}
+	if = {
+		limit = { exists = global_var:awr_victor }
+		awr_log_effect = { MSG = "Test: Finale – ACHTUNG, es gibt schon einen Sieger (run awr_unwin.txt)" }
+	}
+}
+
+# Scope: Spieler. Rom (c_roma, c_roma_urbs) ins Reich: fehlt eine Grafschaft im Reich, nimmt er sie selbst
+awr_test_finale_rome_effect = {
+	if = {
+		limit = { NOT = { title:c_roma.holder.top_liege ?= this } }
+		get_title = title:c_roma
+	}
+	if = {
+		limit = { NOT = { title:c_roma_urbs.holder.top_liege ?= this } }
+		get_title = title:c_roma_urbs
+	}
+}
+
+# Scope: Spieler. Römisches Finale (Mathilde, Nikephoros, Otto): Kaiser von Rom
+awr_test_finale_roman_emperor_effect = {
+	if = {
+		limit = { NOT = { has_title = title:h_roman_empire } }
+		get_title = title:h_roman_empire
+	}
+}
+
+# Scope: Spieler (Aurora oder Erbe). Finale Pax Mundi (Kapitel VI): Khaganat reformiert, Rom und Neapel
+awr_test_finale_aurora_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_aurora }
+		awr_test_finale_story_effect = { TYPE = awr_story_aurora N = 6 }
+		awr_test_aurora_after_chapter_1_state_effect = yes
+		if = {
+			limit = { NOT = { exists = global_var:awr_gok_reformed } }
+			set_global_variable = { name = awr_gok_reformed value = this }
+		}
+		awr_test_finale_rome_effect = yes
+		if = {
+			limit = { NOT = { title:c_napoli.holder.top_liege ?= this } }
+			get_title = title:c_napoli
+		}
+		awr_log_effect = { MSG = "Test: Finale Aurora vorbereitet" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Test: Finale Aurora – keine Aurora-Geschichte" }
+	}
+}
+
+# Scope: Spieler. Finale Mathilde (Kapitel IV)
+awr_test_finale_mathilde_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_mathilde }
+		awr_test_finale_story_effect = { TYPE = awr_story_mathilde N = 4 }
+		random_owned_story = {
+			limit = { story_type = awr_story_mathilde }
+			awr_story_mathilde_update_display_effect = yes
+		}
+		awr_test_finale_roman_emperor_effect = yes
+		awr_test_finale_rome_effect = yes
+		awr_log_effect = { MSG = "Test: Finale Mathilde vorbereitet" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Test: Finale Mathilde – keine Mathilde-Geschichte" }
+	}
+}
+
+# Scope: Spieler. Finale Nikephoros (Kapitel IV)
+awr_test_finale_nikephoros_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_nikephoros }
+		awr_test_finale_story_effect = { TYPE = awr_story_nikephoros N = 4 }
+		random_owned_story = {
+			limit = { story_type = awr_story_nikephoros }
+			awr_story_nikephoros_update_display_effect = yes
+		}
+		awr_test_finale_roman_emperor_effect = yes
+		awr_test_finale_rome_effect = yes
+		awr_log_effect = { MSG = "Test: Finale Nikephoros vorbereitet" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Test: Finale Nikephoros – keine Nikephoros-Geschichte" }
+	}
+}
+
+# Scope: Spieler. Finale Otto (Kapitel V)
+awr_test_finale_otto_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_otto }
+		awr_test_finale_story_effect = { TYPE = awr_story_otto N = 5 }
+		random_owned_story = {
+			limit = { story_type = awr_story_otto }
+			awr_story_otto_update_display_effect = yes
+		}
+		awr_test_finale_roman_emperor_effect = yes
+		awr_test_finale_rome_effect = yes
+		awr_log_effect = { MSG = "Test: Finale Otto vorbereitet" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Test: Finale Otto – keine Otto-Geschichte" }
+	}
+}
+
+# Scope: Spieler. Finale Nizar (Kapitel IV): Dar al-Islam und Rom
+awr_test_finale_nizar_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_nizar }
+		awr_test_finale_story_effect = { TYPE = awr_story_nizar N = 4 }
+		random_owned_story = {
+			limit = { story_type = awr_story_nizar }
+			awr_story_nizar_update_display_effect = yes
+		}
+		if = {
+			limit = { NOT = { has_title = title:h_dar_al_islam } }
+			get_title = title:h_dar_al_islam
+		}
+		awr_test_finale_rome_effect = yes
+		awr_log_effect = { MSG = "Test: Finale Nizar vorbereitet" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Test: Finale Nizar – keine Nizar-Geschichte" }
+	}
+}

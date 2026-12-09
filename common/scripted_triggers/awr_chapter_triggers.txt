@@ -147,6 +147,15 @@ awr_holds_rome_trigger = {
 	}
 }
 
+# Noch hat niemand gewonnen (global_var:awr_victor fehlt). In jeder Finale-Entscheidung (Issue #70):
+# ohne diese Bedingung bliebe die Entscheidung nach dem ersten Sieg gültig und täte nichts. Scope: beliebig
+awr_finale_open_trigger = {
+	custom_tooltip = {
+		text = awr_finale_open_tt
+		NOT = { exists = global_var:awr_victor }
+	}
+}
+
 # Zähler: Ziel 10 Jahre gehalten. Scope: Besitzer
 awr_finale_hold_trigger = {
 	custom_tooltip = {

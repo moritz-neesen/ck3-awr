@@ -146,6 +146,7 @@ awr_mathilde_chapter_4_decision = {
 	}
 
 	is_valid = {
+		awr_finale_open_trigger = yes # Issue #70
 		awr_mathilde_chapter_4_goal_trigger = yes
 	}
 
@@ -250,6 +251,7 @@ awr_aurora_chapter_6_decision = {
 	}
 
 	is_valid = {
+		awr_finale_open_trigger = yes # Issue #70
 		awr_aurora_chapter_6_goal_trigger = yes
 	}
 
@@ -355,6 +357,7 @@ awr_nikephoros_chapter_4_decision = {
 	}
 
 	is_valid = {
+		awr_finale_open_trigger = yes # Issue #70
 		awr_nikephoros_chapter_4_goal_trigger = yes
 	}
 
@@ -485,6 +488,7 @@ awr_otto_chapter_5_decision = {
 	}
 
 	is_valid = {
+		awr_finale_open_trigger = yes # Issue #70
 		awr_otto_chapter_5_goal_trigger = yes
 	}
 
@@ -590,6 +594,7 @@ awr_nizar_chapter_4_decision = {
 	}
 
 	is_valid = {
+		awr_finale_open_trigger = yes # Issue #70
 		awr_nizar_chapter_4_goal_trigger = yes
 	}
 

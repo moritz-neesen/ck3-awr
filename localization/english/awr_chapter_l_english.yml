@@ -61,6 +61,10 @@
  awr_finale_roman_emperor_tt:0 "You hold the [title|E] #V [GetTitleByKey('h_roman_empire').GetName]#! (no matter who restored it)"
  awr_finale_rome_city_tt:0 "#V Rome#!, the city and the Vatican, is part of your [realm|E]"
  awr_finale_hold_tt:0 "The goal has been fulfilled without a break for #V 10#! years"
+ # Issue #70: Finale – niemand hat gewonnen, Meldung nach 10 Jahren
+ awr_finale_open_tt:0 "No one has won the game yet"
+ awr_finale_ready_toast:0 "Victory Within Reach"
+ awr_finale_ready_toast_tt:0 "You have held your finale goal for #V 10#! years. Take the finale [decision|E] to win the game"
 
  # Aurora, chapters II–V
 
@@ -340,7 +344,7 @@
  awr_mathilde_chapter_4_decision_tooltip:0 "Completes your story and wins the game."
  awr_mathilde_chapter_4_goal:0 "I become Empress of the #V [GetTitleByKey('h_roman_empire').GetName]#! and hold the city of #V Rome#!, ten years without a break."
  awr_mathilde_chapter_4_head:0 "#T Chapter IV · Finale: Omnes viae Romam ducunt#!"
- awr_mathilde_chapter_4_how:0 "No matter who restored the empire: you can also conquer or inherit it. And others can take it from you.\n\n#weak You always complete the finale yourself. Whoever does it first wins the game.#!"
+ awr_mathilde_chapter_4_how:0 "No matter who restored the empire: you can also conquer or inherit it. And others can take it from you.\n\n#bold Hint#!\nAs Empress of #V [GetTitleByKey('e_italy').GetName]#! you can restore the empire yourself with the decision #V $restore_roman_empire_italian_decision$#!. For this you need the highest [prestige_level|E] and the heartlands from Italy and Sicily across Thrace and Greece to Syria, Egypt and Tunis. Only one ruler can ever restore it.\n\n#weak You always complete the finale yourself. Whoever does it first wins the game.#!"
  awr_mathilde_chapter_4_info:0 "$awr_mathilde_chapter_4_head$\n$awr_mathilde_chapter_4_goal$\n[Story.GetOwner.Custom('AwrLineRomanEmperor')]\n[Story.GetOwner.Custom('AwrLineRome')]\n\n$awr_mathilde_chapter_4_how$"
  awr_mathilde_line_heir_no:0 "@warning_icon! #X Your [primary_heir|E] does not belong to your [dynasty|E]!#!"
  awr_mathilde_line_heir_none:0 "@warning_icon! #X You have no [primary_heir|E].#!"
