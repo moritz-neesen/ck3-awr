@@ -553,7 +553,8 @@ awr_follower.8 = {
 	}
 }
 
-# awr_follower.20 – Kontakte in Dalmatien: Shabbetai kennt zwielichtige Leute drüben (Dobroslav) und "besorgt" eine Überfahrt.
+# awr_follower.20 – Ein Freund in Ragusa: Shabbetai kennt Dobroslav in Ragusa. Die Kapitäne im Hafen kennen den Steckbrief,
+# also über Land, durch katholische Länder (mehr Würfe der Jagd; awr_road_overland_effect, Issue #46).
 # Kommt einige Tage nach .2; Annehmen startet die Reise mit dem Lager. Er fragt höchstens 3 Mal ("Noch nicht" → 30–60 Tage später wieder).
 # Ziel: Küstenstadt in Ragusa, sonst irgendwo im Königreich Kroatien (dort wartet der Schmuggler).
 # Ist Aurora gerade unterwegs, wartet .21 still 7 Tage (höchstens 6 Mal); das zählt nicht als Frage.
@@ -595,11 +596,11 @@ awr_follower.20 = {
 					has_holding_type = city_holding
 					is_coastal = yes
 				}
-				save_scope_as = awr_ship_destination
+				save_scope_as = awr_ragusa_destination
 			}
 		}
 		if = {
-			limit = { NOT = { exists = scope:awr_ship_destination } }
+			limit = { NOT = { exists = scope:awr_ragusa_destination } }
 			title:k_croatia = {
 				random_de_jure_county = {
 					limit = {
@@ -613,19 +614,20 @@ awr_follower.20 = {
 							has_holding_type = city_holding
 							is_coastal = yes
 						}
-						save_scope_as = awr_ship_destination
+						save_scope_as = awr_ragusa_destination
 					}
 				}
 			}
 		}
 	}
 
-	# Mit dem Schiff nach Dalmatien
+	# Über Land nach Ragusa
 	option = {
 		name = awr_follower.20.a
-		trigger = { exists = scope:awr_ship_destination }
+		trigger = { exists = scope:awr_ragusa_destination }
 		add_character_flag = awr_road_guided
-		awr_road_travel_effect = { DEST = scope:awr_ship_destination EVENT = awr_road.5 }
+		custom_tooltip = awr_follower.20.a.tt
+		awr_road_overland_effect = { DEST = scope:awr_ragusa_destination EVENT = awr_road.5 }
 	}
 	# Noch nicht
 	option = {

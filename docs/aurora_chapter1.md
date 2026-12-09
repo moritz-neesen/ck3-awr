@@ -35,7 +35,7 @@ Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill
 | Key | Event | Where | Position (appointed when possible) |
 |---|---|---|---|
 | soldier | `awr_follower.1` Leon | Benevento (guided); otherwise castle anywhere in Italy | Second; Valerian Guard in apprehension wars; 5–10 days later `awr_camp.20` Learn to Fight: Leon or Irene as guardian (Leon unlocks Practice with Leon) |
-| caravan | `.2` Shabbetai | harbour (guided); otherwise any holding in Italy | Caravan Master |
+| caravan | `.2` Shabbetai | first stop, Bari or Ancona (guided); otherwise any holding in Italy | Caravan Master |
 | merchant | `.3` Farrukhzad | Silk Road POI or city in k_persia / k_khorasan | Quartermaster |
 | scholar | `.4` Rodelinda | c_byzantion (POI or settlement) | Personal Physician |
 | chaplain | `.5` Nikolaos (same character if alive) | holy site or temple in k_jerusalem | Camp Priest |
@@ -79,12 +79,12 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
 1. Naples → Benevento (papal city). On arrival: **The Notice on the Church Door** (`awr_road.1`, the papal bull read aloud)
    → **Hands on Me** (`awr_road.8`, bounty hunters; a grey soldier fends them off) → Leon joins (`awr_follower.1`, Benevento text).
 2. Next day: **Which Way?** (`awr_road.9`):
-   - South: "As far from Rome as the roads go" → harbour city on Sicily (d_sicily, fallback c_messina).
-   - North: "We do what they least expect" → Ravenna (c_ravenna).
+   - South: "As far from Rome as the roads go" → Bari (c_bari); far from Rome, but the land road to Ragusa is longer.
+   - North: "We do what they least expect" → Ancona (c_ancona); close to Rome, shorter road on.
 3. (removed: castle stop and The Next Harbour)
-4. On arrival: Caravan Master Shabbetai (`awr_follower.2`), camp rests 3 days; 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`, max. 3 asks).
-5. Ship to a coastal city in Ragusa/Croatia. On arrival: Dobroslav (`awr_follower.6`, certain; 25 gold bribe; he brings 500 provisions, `awr_smuggler_provisions_value`, just enough for Constantinople). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
-6. 3–5 days later: **Beyond the Pope's Reach** (`awr_road.6`; Dobroslav, or Irene if he did not come) → travel to Constantinople. On departure the camp gets provisions up to at least 1000 (`awr_road_byz_provisions_floor_value`; playtest 2026-12-01: 0 provisions at Thessaloniki).
+4. On arrival: Caravan Master Shabbetai (`awr_follower.2`), camp rests 3 days; 4–7 days later **A Friend in Ragusa** (`awr_follower.20`, max. 3 asks). If Shabbetai is already in the camp, `awr_road.4` fires `.20` directly.
+5. **Over land** to a coastal city in Ragusa (fallback: Croatia), through Catholic lands, so the Hunted rolls run in every province (`awr_road_overland_effect`). Waypoints keep the planner off the sea (it takes a sea route only when it saves at least 45 days): from southern Italy Ancona → Treviso → Modrus → Zadar → Ragusa; from elsewhere in Italy without Ancona; outside Italy straight. On arrival: Dobroslav (`awr_follower.6`, certain; 25 gold bribe; he brings 500 provisions, `awr_smuggler_provisions_value`, just enough for Constantinople). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
+6. 3–5 days later: **Beyond the Pope's Reach** (`awr_road.6`; Dobroslav, or Irene if he did not come) → Dobroslav's ship to Constantinople by way of Corfu and Naxos (island waypoints, so the planner does not walk through Thessaloniki; `awr_road_ship_byzantion_effect`). On departure the camp gets provisions up to at least 1000 (`awr_road_byz_provisions_floor_value`; playtest 2026-12-01: 0 provisions at Thessaloniki).
 7. On arrival: **The Great Church** (`awr_road.7`): prayer in the Hagia Sophia, first vision, Chapter I ends, Hunted ends.
    Fallback: the travel pulse fires `awr_road.7` whenever she is in Constantinople during Chapter I.
 8. 5–8 days later: **An Empty Purse** (`awr_road.10`, speaker Dobroslav, else Leon, else Irene; since 2026-11-30). The light points to Jerusalem, but gold and provisions are gone:

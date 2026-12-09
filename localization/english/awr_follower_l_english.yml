@@ -45,9 +45,10 @@
  awr_follower_rider_perks_tt:0 "While he is your #V Head Groom#! (needs Ample Steeds):\n$BULLET_WITH_TAB$Wanderer and traveler experience for every province you pass"
  awr_follower_position_tt:0 "If your camp lacks the building, the follower waits in your camp until you build it and appoint him. A gift does not work while you have the same perk yourself."
 
- awr_follower.20.t:0 "Contacts in Dalmatia"
- awr_follower.20.desc:0 "Shabbetai comes back from the harbour late at night, smelling of tar and cheap wine.\n\n“I have friends on the other side of the Adriatic. Not the kind of friends you invite to Mass.” He sits down by the fire. “There is one in Ragusa, Dobroslav. They call him the Eel. He moves things past the Venetian customs, and sometimes people. If anyone can make a girl vanish from under the Pope's nose, it is him.”\n\nHe pulls a sealed paper from his coat. “A captain at the quay just found that he has room for a few more passengers. Do not ask how. He sails the day after tomorrow.”"
- awr_follower.20.a:0 "“Then we sail.”"
+ awr_follower.20.t:0 "A Friend in Ragusa"
+ awr_follower.20.desc:0 "Shabbetai comes back from the harbour late at night, smelling of tar and cheap wine.\n\n“Every captain on the quay has heard the Pope's letter. Not one of them will take you aboard.” He sits down by the fire. “But I have a friend in Ragusa. Dobroslav, they call him the Eel. He moves things past the Venetian customs, and sometimes people.”\n\nWith a stick he draws a long curve in the ashes, up the coast and round the top of the sea. “So we walk. Nobody looks twice at a merchant's caravan.”"
+ awr_follower.20.a:0 "“Then we walk.”"
+ awr_follower.20.a.tt:0 "Your camp travels #V over land#! to #V Ragusa#!, around the Adriatic by way of #V Venice#! and #V Zadar#!\n#X The road runs through Catholic lands, where the Pope's hunters look for you#!"
  awr_follower.20.b:0 "“Not yet. Italy is not done with me.”"
  awr_follower.6.b:0 "“I cannot pay that.”"
  awr_follower.6.a.tt:0 "Dobroslav serves you for money, not yet from the heart. His #V gifts#! work only once he decides to stay.\nHe brings salted fish and ship’s biscuit: enough, just, to reach #V Constantinople#!."

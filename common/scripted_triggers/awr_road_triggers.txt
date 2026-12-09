@@ -26,3 +26,17 @@ awr_byz_quick_contract_trigger = {
 		has_task_contract_type = laamp_find_secret_contract
 	}
 }
+
+# Scope: Provinz. Süditalien (Herzogtümer des Königreichs Sizilien): von hier führt der Landweg nach Ragusa über Ancona
+awr_road_south_italy_trigger = {
+	county ?= {
+		OR = {
+			target_is_de_jure_liege_or_above = title:d_benevento
+			target_is_de_jure_liege_or_above = title:d_capua
+			target_is_de_jure_liege_or_above = title:d_apulia
+			target_is_de_jure_liege_or_above = title:d_salerno
+			target_is_de_jure_liege_or_above = title:d_calabria
+			target_is_de_jure_liege_or_above = title:d_sicily
+		}
+	}
+}

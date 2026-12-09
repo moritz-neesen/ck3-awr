@@ -18,7 +18,7 @@
  awr_test.opt.win:0 "Win now (no further victory in this game!)"
  awr_test.opt.unwin:0 "Remove the stored winner"
  awr_test.opt.back:0 "« Back"
- awr_test.opt.harbour:0 "Jump to the harbour (Ravenna)"
+ awr_test.opt.harbour:0 "Jump to the first stop (Ancona)"
  awr_test.opt.byz:0 "Jump to Constantinople (Hagia Sophia)"
  awr_test.opt.work:0 "Work in Constantinople (An Empty Purse)"
  awr_test.opt.capture:0 "Capture attempt now"

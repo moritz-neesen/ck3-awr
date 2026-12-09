@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Sprung nach Ragusa (Kapitel I, Ende des Landwegs; dann Dobroslav und sein Schiff)
+awr_test_aurora_ragusa_effect = yes

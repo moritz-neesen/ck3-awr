@@ -363,8 +363,8 @@ awr_test_aurora_follower_effect = {
 	awr_log_effect = { MSG = "Test: Gefolgsmann $KEY$ (awr_follower.$N$)" }
 }
 
-# Scope: Aurora (Kapitel I, gejagt). Sprung an den Adria-Hafen: Leon kommt (falls nicht da), die Jagd läuft (7 Tage Vorsprung),
-# Lager nach Ravenna, nach 3 Tagen awr_road.4 (Shabbetai, dann Kontakte in Dalmatien – weiter wie im normalen Spiel)
+# Scope: Aurora (Kapitel I, gejagt). Sprung an den ersten Halt (Norden): Leon kommt (falls nicht da), die Jagd läuft (7 Tage Vorsprung),
+# Lager nach Ancona, nach 3 Tagen awr_road.4 (Shabbetai, dann Ein Freund in Ragusa – weiter wie im normalen Spiel)
 awr_test_aurora_harbour_effect = {
 	if = {
 		limit = {
@@ -374,11 +374,30 @@ awr_test_aurora_harbour_effect = {
 		awr_test_aurora_stop_road_effect = yes
 		awr_hunted_chase_begins_effect = yes
 		awr_test_aurora_follower_effect = { N = 1 KEY = soldier }
-		awr_test_aurora_move_effect = { PROVINCE = title:c_ravenna.title_province }
+		awr_test_aurora_move_effect = { PROVINCE = title:c_ancona.title_province }
 		trigger_event = { id = awr_test.1 days = 3 }
-		awr_log_effect = { MSG = "Test: Aurora am Hafen (Ravenna)" }
+		awr_log_effect = { MSG = "Test: Aurora am ersten Halt (Ancona)" }
 	}
 	else = { awr_log_effect = { MSG = "Test: harbour nur für Aurora in Kapitel I (nach der Flucht)" } }
+}
+
+# Scope: Aurora (Kapitel I, gejagt). Sprung nach Ragusa (Ende des Landwegs, Issue #46): Leon und Shabbetai kommen (falls nicht da),
+# +25 Gold für Dobroslav, Lager nach Ragusa, nach 3 Tagen awr_road.5 (Dobroslav, dann sein Schiff nach Konstantinopel)
+awr_test_aurora_ragusa_effect = {
+	if = {
+		limit = {
+			character:awr_aurora ?= this
+			NOT = { has_character_flag = awr_aurora_escaped }
+		}
+		awr_test_aurora_stop_road_effect = yes
+		add_gold = awr_smuggler_bribe_value
+		awr_test_aurora_follower_effect = { N = 1 KEY = soldier }
+		awr_test_aurora_follower_effect = { N = 2 KEY = caravan }
+		awr_test_aurora_move_effect = { PROVINCE = title:c_ragusa.title_province }
+		trigger_event = { id = awr_test.4 days = 3 }
+		awr_log_effect = { MSG = "Test: Aurora in Ragusa" }
+	}
+	else = { awr_log_effect = { MSG = "Test: ragusa nur für Aurora in Kapitel I" } }
 }
 
 # Scope: Aurora (Kapitel I). Sprung nach Konstantinopel: Leon, Shabbetai, Dobroslav kommen (falls nicht da; 25 Gold für Dobroslav),
