@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: der Schwur jetzt (Ende von Kapitel III, #63), ohne das Massaker
+awr_test_aurora_oath_effect = yes

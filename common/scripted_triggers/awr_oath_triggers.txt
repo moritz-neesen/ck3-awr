@@ -1,0 +1,32 @@
+﻿# Alle Wege führen nach Rom – Der Schwur (Issue #63, Plan 2.4 Schritt 3). Effekte: awr_oath_effects.txt
+# Zustand: Flag awr_oath_sworn auf Aurora (Kapitel III erfüllt), Flag awr_oath_anda auf Aurora (Blutsbrüderschaft),
+#   Flag awr_oath_follower auf jedem Gefolgsmann, der geschworen hat.
+
+# Scope: Aurora (oder ihr Erbe). Hat sie den Schwur geleistet? Ziel von Kapitel III; Bedingung für die Stammes-Aufträge (#64)
+awr_oath_sworn_trigger = {
+	has_character_flag = awr_oath_sworn
+}
+
+# Scope: Charakter. Ein Gefolgsmann Auroras, der den Schwur am Fluss leisten kann (alle außer dem Reiter, der ihr Anda ist).
+# Dazu Irene, wenn sie noch im Lager ist.
+awr_oath_follower_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	NOT = { has_character_flag = awr_steppe_rider }
+	OR = {
+		has_character_flag = awr_follower_soldier
+		has_character_flag = awr_follower_caravan
+		has_character_flag = awr_follower_smuggler
+		has_character_flag = awr_follower_huntsman
+		has_character_flag = awr_follower_scholar
+		has_character_flag = awr_follower_chaplain
+		has_character_flag = awr_follower_merchant
+		has_character_flag = awr_follower_bard
+		character:awr_irene ?= this
+	}
+}
+
+# Scope: Aurora. Ist noch ein Gefolgsmann im Lager, der schwören kann?
+awr_oath_has_followers_trigger = {
+	any_courtier = { awr_oath_follower_trigger = yes }
+}

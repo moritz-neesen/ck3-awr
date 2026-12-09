@@ -93,3 +93,11 @@ awr_physicians_care_modifier = {
 	icon = health_positive
 	health = 6
 }
+
+# ===== Der Schwur (Issue #63) =====
+# Aurora, Event awr_oath.1 bzw. Abschluss des Schwurs: Racheschwur gegen den Mörder-Khan, bis zum Zweikampf (#65 nimmt ihn)
+awr_oath_vengeance_modifier = {
+	icon = martial_positive
+	prowess = 2
+	martial = 1
+}

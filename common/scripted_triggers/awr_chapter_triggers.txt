@@ -113,11 +113,11 @@ awr_mathilde_chapter_3_goal_trigger = {
 	}
 }
 
-# Aurora, Kapitel II – An Army to My Name: Heeresstärke 4000 (wie "Great Conqueror"). Scope: Besitzer
+# Aurora, Kapitel III – The Oath: der Schwur ist geleistet (awr_oath_complete_effect, Issue #63). Scope: Besitzer
 awr_aurora_chapter_3_goal_trigger = {
 	custom_tooltip = {
 		text = awr_aurora_chapter_3_goal_tt
-		current_military_strength >= 4000
+		awr_oath_sworn_trigger = yes
 	}
 }
 

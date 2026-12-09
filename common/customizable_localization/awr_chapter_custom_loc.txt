@@ -251,17 +251,15 @@ AwrAuroraFollowersLine = {
 	}
 }
 
-AwrAuroraArmyLine = {
+AwrAuroraOathLine = {
 	type = character
 	text = {
-		trigger = {
-			awr_aurora_chapter_3_goal_trigger = yes
-		}
-		localization_key = awr_aurora_line_army_ok
+		trigger = { awr_oath_sworn_trigger = yes }
+		localization_key = awr_aurora_line_oath_ok
 	}
 	text = {
 		fallback = yes
-		localization_key = awr_aurora_line_army_no
+		localization_key = awr_aurora_line_oath_no
 	}
 }
 

@@ -114,7 +114,7 @@ Flag `awr_road_guided` on Aurora while the chain runs. If the player cancels a t
 ## Chapters (since 2026-10-26)
 
 1 On the Run (goal: flag `awr_aurora_escaped`, set in `awr_road.7`) · 2 Following the Light (50 POI points + 9 followers) ·
-3 An Army to My Name · 4 The Throne of Grass · 5 Now they bow to me · 6 Finale Pax Mundi.
+3 The Oath (goal: flag `awr_oath_sworn`, set in `awr_oath_complete_effect` after "Muddy Water", `awr_oath.2`; entry point `awr_oath_start_effect`, #63) · 4 The Throne of Grass · 5 Now they bow to me · 6 Finale Pax Mundi.
 Hunted runs from The Flight until Jerusalem (chapters I and II). Visions (except Constantinople) and signs on the road only in Chapter II.
 
 ## Rest

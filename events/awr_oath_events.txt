@@ -1,0 +1,104 @@
+﻿# Alle Wege führen nach Rom – Der Schwur (Issue #63, Plan 2.4 Schritt 3): Ende von Kapitel III
+# Kette:
+#   .1 "Anda": am Grab seiner Sippe werden Aurora und der Reiter Blutsbrüder und schwören Rache
+#   .2 "Muddy Water": die übrigen Gefolgsleute schwören ihr am Fluss (Vorbild: Baljuna); Lagerzweck Söldner, Kapitel III endet
+# Einstieg: awr_oath_start_effect (common/scripted_effects/awr_oath_effects.txt)
+namespace = awr_oath
+
+# .1 – Anda
+awr_oath.1 = {
+	type = character_event
+	title = awr_oath.1.t
+	desc = awr_oath.1.desc
+	theme = martial
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = {
+		character = root
+		animation = rage
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = grief
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		awr_steppe_rider_present_trigger = yes
+		NOT = { has_character_flag = awr_oath_anda }
+	}
+
+	immediate = {
+		var:awr_steppe_rider = { save_scope_as = awr_rider }
+		awr_log_effect = { MSG = "Event awr_oath.1 (Anda)" }
+	}
+
+	option = { # Zorn: Furcht
+		name = awr_oath.1.a
+		awr_oath_anda_effect = yes
+		add_dread = 15
+		awr_oath_followers_step_effect = yes
+	}
+
+	option = { # Geduld (Leons Lehre): Kriegserfahrung
+		name = awr_oath.1.b
+		awr_oath_anda_effect = yes
+		add_martial_lifestyle_xp = 300
+		awr_oath_followers_step_effect = yes
+	}
+}
+
+# .2 – Schlammiges Wasser: der Schwur der Gefolgsleute
+awr_oath.2 = {
+	type = character_event
+	title = awr_oath.2.t
+	desc = awr_oath.2.desc
+	theme = martial
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:awr_oath_first
+		animation = personality_honorable
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_oath_sworn }
+		awr_oath_has_followers_trigger = yes
+	}
+
+	immediate = {
+		# Wer zuerst trinkt: am liebsten Shabbetai (ihr ältester Gefährte nach Leon), sonst Irene, sonst irgendwer
+		random_courtier = {
+			limit = { awr_oath_follower_trigger = yes }
+			weight = {
+				base = 1
+				modifier = {
+					add = 100
+					has_character_flag = awr_follower_caravan
+				}
+				modifier = {
+					add = 50
+					character:awr_irene ?= this
+				}
+			}
+			save_scope_as = awr_oath_first
+		}
+		awr_log_effect = { MSG = "Event awr_oath.2 (Schwur der Gefolgsleute)" }
+	}
+
+	option = { # Großzügig: wer gehen will, darf gehen; alle bleiben
+		name = awr_oath.2.a
+		awr_oath_followers_swear_effect = { OPINION = awr_oath_freely_opinion }
+		awr_oath_complete_effect = yes
+	}
+
+	option = { # Hart: keiner kehrt um
+		name = awr_oath.2.b
+		awr_oath_followers_swear_effect = { OPINION = awr_oath_sworn_opinion }
+		add_prestige = 150
+		awr_oath_complete_effect = yes
+	}
+}

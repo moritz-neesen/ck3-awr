@@ -1,0 +1,19 @@
+﻿l_english:
+ # The oath, end of chapter III (issue #63; events/awr_oath_events.txt)
+ awr_oath.1.t:0 "Anda"
+ awr_oath.1.desc:0 "We buried them on the hill above the river, under stones, as his people do. [awr_rider.GetFirstName] has not said a word since.\n\nAt dusk he comes to my fire with a knife and a bowl of kumis. He cuts his palm, lets the blood drip into the bowl, and holds the knife out to me, handle first.\n\n“My father had an [Glossary( 'anda', 'ANDA_GLOSS' )]. He is under those stones too. I have no brother left,” he says. “Will you be one?”"
+ awr_oath.1.a:0 "We drink, and then we ride him down!"
+ awr_oath.1.b:0 "We drink. Then we wait for our hour."
+
+ awr_oath.2.t:0 "Muddy Water"
+ awr_oath.2.desc:0 "The river is low and brown from the herds. What is left of my camp stands on the bank: [awr_oath_first.GetFirstName], the others, a few riders who escaped the fire.\n\nI fill a cup with the muddy water and hold it up. “I have no gold for you and no land. Only this water and my word: what comes, bitter or sweet, we share.”\n\n[awr_oath_first.GetFirstNameNoTooltip] takes the cup first."
+ awr_oath.2.a:0 "Whoever wants to go home, go now. No shame."
+ awr_oath.2.b:0 "Nobody turns back. Not now!"
+
+ awr_blood_brother_anda:0 "[CHARACTER.GetShortUIName|U] and [TARGET_CHARACTER.GetShortUIName] mixed their blood in a bowl of kumis by the graves of [TARGET_CHARACTER.GetShortUINamePossessive] kin."
+ awr_blood_brother_anda_corresponding:0 "[TARGET_CHARACTER.GetShortUIName|U] and [CHARACTER.GetShortUIName] mixed their blood in a bowl of kumis by the graves of [CHARACTER.GetShortUINamePossessive] kin."
+
+ awr_oath_vengeance_modifier:0 "Sworn to Vengeance"
+ awr_oath_vengeance_modifier_desc:0 "This character swore at a cairn in the steppe to bring down the Murder-Khan."
+ awr_oath_sworn_opinion:0 "Swore at the River"
+ awr_oath_freely_opinion:0 "Stayed of Free Will"

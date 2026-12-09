@@ -620,3 +620,42 @@ awr_test_aurora_hunted_east_effect = {
 	}
 	else = { awr_log_effect = { MSG = "Test: hunted_east nur für Aurora" } }
 }
+
+# ===== Aurora: der Schwur (#63) =====
+
+# Scope: Aurora. Der Schwur jetzt (Ende von Kapitel III), ohne das Massaker (#62):
+# Kapitel III (falls vorher), Reiter (falls keiner da ist: neu, wie awr_steppe.1), Schwur-Flags zurück, dann awr_oath_start_effect
+awr_test_aurora_oath_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		if = {
+			limit = {
+				any_owned_story = {
+					story_type = awr_story_aurora
+					var:awr_chapter < 3
+				}
+			}
+			random_owned_story = {
+				limit = { story_type = awr_story_aurora }
+				awr_test_story_set_chapter_effect = { N = 3 }
+			}
+			awr_test_aurora_after_chapter_1_state_effect = yes
+		}
+		if = {
+			limit = { NOT = { awr_steppe_rider_present_trigger = yes } }
+			awr_steppe_create_rider_effect = yes
+			add_character_flag = awr_follower_rider_joined
+			awr_follower_count_effect = yes
+		}
+		if = {
+			limit = { has_character_flag = awr_oath_anda }
+			remove_character_flag = awr_oath_anda
+		}
+		if = {
+			limit = { has_character_flag = awr_oath_sworn }
+			remove_character_flag = awr_oath_sworn
+		}
+		awr_oath_start_effect = yes
+		awr_log_effect = { MSG = "Test: Schwur (awr_oath_start_effect)" }
+	}
+}

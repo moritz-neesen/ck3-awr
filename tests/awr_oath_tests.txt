@@ -1,0 +1,38 @@
+﻿# AWR tests for the oath, end of chapter III (issue #63; format: game/tests/_tests.info). Run: console "scripted_tests awx_oath".
+# They change the game (camp purpose, flags, chapter); use a test save with Aurora in her camp. Keys start with awx_ (not awr_).
+
+# The closing effect alone (as after "Muddy Water"): flag, camp purpose Swords-for-Hire, vengeance modifier
+awx_oath_complete = {
+	character_target = awr_aurora
+	assert = { is_alive = yes }
+	effect = {
+		if = {
+			limit = { has_character_flag = awr_oath_sworn }
+			remove_character_flag = awr_oath_sworn
+		}
+		awr_oath_complete_effect = yes
+	}
+	expect = { awr_oath_sworn_trigger = yes }
+	expect = { awr_aurora_chapter_3_goal_trigger = yes }
+	expect = { has_character_modifier = awr_oath_vengeance_modifier }
+	expect = {
+		trigger_if = {
+			limit = { realm_law_use_camp_purpose = yes }
+			has_realm_law = camp_purpose_mercenaries
+		}
+	}
+}
+
+# The followers' oath: every follower who is left gets the flag
+awx_oath_followers_swear = {
+	character_target = awr_aurora
+	assert = { awr_oath_has_followers_trigger = yes }
+	effect = { awr_oath_followers_swear_effect = { OPINION = awr_oath_sworn_opinion } }
+	expect = {
+		any_courtier = {
+			awr_oath_follower_trigger = yes
+			NOT = { has_character_flag = awr_oath_follower }
+		}
+		count = 0
+	}
+}
