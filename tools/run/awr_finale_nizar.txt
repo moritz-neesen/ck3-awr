@@ -1,0 +1,2 @@
+﻿# AWR-Test: Finale Nizar vorbereiten (Ziel erfüllt, Zähler 119; nach einem Monat Meldung und Sieg-Entscheidung)
+awr_test_finale_nizar_effect = yes

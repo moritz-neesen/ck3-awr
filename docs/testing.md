@@ -20,6 +20,7 @@ Issue 033 (base), 034 (Aurora). Built 2026-12-06, **not tested in game yet**.
 | `awr_goto_1` … `awr_goto_6` | Jump to chapter N of the own story (no event, no toast, counters 0). Aurora from chapter 2: state after chapter I (escaped, Jerusalem reached, Hunted ended) |
 | `awr_next` | Complete the current chapter (event, toast, reward). On the finale: victory |
 | `awr_hold` | Finale counter to 120 months |
+| `awr_finale_aurora`, `_mathilde`, `_nikephoros`, `_otto`, `_nizar` | Finale with its real goal (#70): finale chapter, foundation (Aurora: `global_var:awr_gok_reformed`; Mathilde, Nikephoros, Otto: `h_roman_empire`; Nizar: `h_dar_al_islam`), both Rome counties (`c_roma`, `c_roma_urbs`) and for Aurora `c_napoli` in the realm (missing titles go to the player), counter 119. Within a month: counter 120, toast "Victory Within Reach", the finale decision is valid; take it: `awr_victory.1` for you, `awr_victory.2` for the other players. At once: `awr_hold` |
 | `awr_win` / `awr_unwin` | Win at once (sets `global_var:awr_victor`) / remove the stored winner |
 | `awr_state` | Write the story state (and Aurora's flags and values) to the log |
 | `awr_refill` | +500 gold, +500 prestige, +300 piety, provisions to full |

@@ -167,6 +167,23 @@ awr_story_track_finale_effect = {
 		if = {
 			limit = { story_owner = { $GOAL$ = yes } }
 			change_variable = { name = awr_hold_months add = 1 }
+			# Issue #70: Meldung, sobald die 10 Jahre erreicht sind (das Finale schließt nie von selbst ab)
+			if = {
+				limit = {
+					var:awr_hold_months = 120
+					story_owner = { is_ai = no }
+					NOT = { exists = global_var:awr_victor }
+				}
+				story_owner = {
+					send_interface_toast = {
+						type = event_toast_effect_good
+						title = awr_finale_ready_toast
+						left_icon = this
+						custom_tooltip = awr_finale_ready_toast_tt
+					}
+				}
+				awr_log_effect = { MSG = "Finale: 10 Jahre gehalten, Sieg-Entscheidung frei" }
+			}
 		}
 		else = {
 			set_variable = { name = awr_hold_months value = 0 }

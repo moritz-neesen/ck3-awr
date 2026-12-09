@@ -15,7 +15,7 @@
  awr_victory.2.a_mathilde:0 "Canossa has won."
 
  # Aurora – victor
- awr_victory.1.desc_aurora:0 "The bells of Rome ring because I ordered it. Riders from the steppe stand in the streets of Naples, and over the fishermen's gate, through which a twelve-year-old girl once fled in the dark, my banner flies.\n\nFor ten years I have held both cities. The Pope who took the city from my father is dust. I followed the light to the end of the world, and it led me home.\n\nLux lucit in tenebris."
+ awr_victory.1.desc_aurora:0 "The bells of Rome ring because I ordered it. Riders from the steppe stand in the streets of Naples, and my banner flies from the towers of the castello, where the keys of Saint Peter once hung. Under it runs the tunnel through which a twelve-year-old girl once fled, with the sun rising ahead of her.\n\nFor ten years I have held both cities, and nobody hunts me any more. I followed the light to the end of the world, and it led me home.\n\nLux lucit in tenebris."
  awr_victory.1.a_aurora:0 "I have come home."
  awr_victory.1.desc_aurora_heir:0 "The bells of Rome ring, and over Naples flies the banner of the rising sun.\n\n[awr_founder.GetFirstName] once fled Naples in the dark, a girl without land, with only Irene at her side, and swore to return. She followed the light to the end of the world. I have kept her oath.\n\nFor ten years we have held Rome and Naples. The House of Valerian has come home."
  awr_victory.1.a_aurora_heir:0 "For [awr_founder.GetFirstName]. Lux lucit in tenebris."
