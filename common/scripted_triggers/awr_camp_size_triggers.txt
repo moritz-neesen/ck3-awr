@@ -1,0 +1,11 @@
+﻿# Alle Wege führen nach Rom – Kleines Lager, kleiner Hunger (Issue #51)
+
+# Scope: Aurora. Hat sie einen der Proviant-Modifier für ein kleines Lager?
+awr_camp_size_has_modifier_trigger = {
+	OR = {
+		has_character_modifier = awr_camp_size_1_modifier
+		has_character_modifier = awr_camp_size_2_modifier
+		has_character_modifier = awr_camp_size_3_modifier
+		has_character_modifier = awr_camp_size_4_modifier
+	}
+}

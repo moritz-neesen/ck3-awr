@@ -165,3 +165,15 @@ a follower (flags `awr_follower_*`, `awr_steppe_rider`) in the court of the owne
   route, caravan master, travel options. The scenic waypoints are added when the player confirms the journey.
 - Test 2026-12-07: a loop (`every_in_list`) inside `start_travel_plan` does not work. error.log: "Failed to read 'every_in_list'
   for 'start_travel_plan'"; the rest of the block is then read as unknown effects. More than one `destination` line works (vanilla).
+
+## Small camp, small appetite (Issue #51, since 2026-12-09)
+
+Fewer people use fewer provisions. Aurora gets one character modifier with `provisions_use_mult`, by the number of people
+in her camp (`awr_camp_size_value`: she herself, her courtiers and guests). Start values: up to 4 people −50 %
+(`awr_camp_size_1_modifier`, "Few Mouths to Feed"), 5–8 −35 % (`_2`, "A Small Camp"), 9–12 −20 % (`_3`, "A Modest Camp"),
+13–16 −10 % (`_4`, "A Growing Camp"), more: none. Without a camp (for example landed): none. All chapters.
+- Script: `awr_camp_size_update_effect` (`common/scripted_effects/awr_camp_size_effects.txt`), modifiers in
+  `common/modifiers/awr_camp_size_modifiers.txt`.
+- Recount (`common/on_action/awr_camp_size_on_actions.txt`): at travel start, in each province of a journey, and one day
+  after a courtier or guest joins or leaves (hidden event `awr_camp_size.1`). A death in the camp is counted at the next journey.
+- Not tested in game yet.

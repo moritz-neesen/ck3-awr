@@ -1,0 +1,15 @@
+﻿# Alle Wege führen nach Rom – Kleines Lager, kleiner Hunger (Issue #51, versteckt)
+namespace = awr_camp_size
+
+# Einen Tag nach einem Wechsel im Lager (awr_camp_size_schedule_effect): neu zählen
+awr_camp_size.1 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		character:awr_aurora ?= this
+		is_alive = yes
+	}
+	immediate = {
+		awr_camp_size_update_effect = yes
+	}
+}

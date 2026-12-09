@@ -1,0 +1,9 @@
+﻿# Alle Wege führen nach Rom – Kleines Lager, kleiner Hunger (Issue #51)
+
+# Scope: Lagerbesitzer (Aurora). Alle Menschen im Lager: sie selbst, ihre Höflinge und Gäste
+awr_camp_size_value = {
+	value = 1
+	every_courtier_or_guest = {
+		add = 1
+	}
+}

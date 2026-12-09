@@ -1,0 +1,87 @@
+﻿# Alle Wege führen nach Rom – Kleines Lager, kleiner Hunger (Issue #51)
+# Eigene Datei, damit sie parallel zu awr_on_actions.txt wachsen kann. Vanilla-on_actions hier nur anhängen (on_actions-Liste).
+
+# Reisebeginn: Lager vor dem ersten Schritt zählen. Scope: der Reisende
+on_travel_plan_start = {
+	on_actions = {
+		awr_camp_size_travel_on_action
+	}
+}
+
+# Jede Provinz auf der Reise (auch als Kind). root = Domizil, scope:owner = Besitzer
+on_domicile_moved = {
+	on_actions = {
+		awr_camp_size_domicile_on_action
+	}
+}
+
+# root = wer kommt, scope:new_employer = Aurora?
+on_join_court = {
+	on_actions = {
+		awr_camp_size_join_on_action
+	}
+}
+
+# root = wer geht, scope:old_employer = Aurora? (nicht beim Tod; das zählt der nächste Reisebeginn)
+on_leave_court = {
+	on_actions = {
+		awr_camp_size_leave_on_action
+	}
+}
+
+# Gäste: root = Gast, scope:host = Gastgeber
+on_guest_arrived_from_pool = {
+	on_actions = {
+		awr_camp_size_guest_on_action
+	}
+}
+on_guest_ready_to_move_to_pool = {
+	on_actions = {
+		awr_camp_size_guest_on_action
+	}
+}
+
+awr_camp_size_travel_on_action = {
+	trigger = { character:awr_aurora ?= this }
+	effect = { awr_camp_size_update_effect = yes }
+}
+
+awr_camp_size_domicile_on_action = {
+	trigger = {
+		exists = scope:owner
+		scope:owner = { character:awr_aurora ?= this }
+	}
+	effect = {
+		scope:owner = { awr_camp_size_update_effect = yes }
+	}
+}
+
+awr_camp_size_join_on_action = {
+	trigger = {
+		exists = scope:new_employer
+		scope:new_employer = { character:awr_aurora ?= this }
+	}
+	effect = {
+		scope:new_employer = { awr_camp_size_schedule_effect = yes }
+	}
+}
+
+awr_camp_size_leave_on_action = {
+	trigger = {
+		exists = scope:old_employer
+		scope:old_employer = { character:awr_aurora ?= this }
+	}
+	effect = {
+		scope:old_employer = { awr_camp_size_schedule_effect = yes }
+	}
+}
+
+awr_camp_size_guest_on_action = {
+	trigger = {
+		exists = scope:host
+		scope:host = { character:awr_aurora ?= this }
+	}
+	effect = {
+		scope:host = { awr_camp_size_schedule_effect = yes }
+	}
+}

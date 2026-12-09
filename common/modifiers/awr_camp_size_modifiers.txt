@@ -1,0 +1,24 @@
+﻿# Alle Wege führen nach Rom – Kleines Lager, kleiner Hunger (Issue #51, Plan 3.3)
+# Je nach Zahl der Menschen im Lager braucht Aurora weniger Proviant (wie laamp_provisions_forgiveness_travel_modifier).
+# Gesetzt und getauscht von awr_camp_size_update_effect (awr_camp_size_effects.txt). Startwerte, zum Abstimmen im Spiel.
+
+# bis 4 Menschen: -50 %
+awr_camp_size_1_modifier = {
+	icon = goods_positive
+	provisions_use_mult = -0.5
+}
+# 5–8 Menschen: -35 %
+awr_camp_size_2_modifier = {
+	icon = goods_positive
+	provisions_use_mult = -0.35
+}
+# 9–12 Menschen: -20 %
+awr_camp_size_3_modifier = {
+	icon = goods_positive
+	provisions_use_mult = -0.2
+}
+# 13–16 Menschen: -10 %
+awr_camp_size_4_modifier = {
+	icon = goods_positive
+	provisions_use_mult = -0.1
+}

@@ -1,0 +1,10 @@
+﻿l_english:
+ # Small camp, small appetite (Issue #51)
+ awr_camp_size_1_modifier:0 "Few Mouths to Feed"
+ awr_camp_size_1_modifier_desc:0 "This character travels with so few companions that a sack of grain lasts for weeks."
+ awr_camp_size_2_modifier:0 "A Small Camp"
+ awr_camp_size_2_modifier_desc:0 "This character's camp fits around one fire and eats from one pot."
+ awr_camp_size_3_modifier:0 "A Modest Camp"
+ awr_camp_size_3_modifier_desc:0 "This character's camp is still small enough that nobody goes hungry between markets."
+ awr_camp_size_4_modifier:0 "A Growing Camp"
+ awr_camp_size_4_modifier_desc:0 "This character's camp is growing, and the provisions no longer last as long as they used to."

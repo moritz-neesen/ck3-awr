@@ -1,0 +1,16 @@
+﻿# AWR tests for issue #51 (small camp, small appetite). Format: game/tests/_tests.info.
+
+# At game start Aurora has no camp yet, so she has no provisions modifier for a small camp.
+awr_camp_size_no_modifier_without_camp = {
+	character_target = awr_aurora
+	assert = { exists = root }
+	expect = { NOT = { domicile ?= { is_domicile_type = camp } } }
+	expect = { awr_camp_size_has_modifier_trigger = no }
+}
+
+# The count includes Aurora herself.
+awr_camp_size_counts_aurora = {
+	character_target = awr_aurora
+	assert = { exists = root }
+	expect = { awr_camp_size_value >= 1 }
+}

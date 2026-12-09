@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Lager neu zählen, Proviant-Modifier setzen, Zahl ins Log (AWR: Test: Lagergröße)
+awr_test_aurora_camp_size_effect = yes

@@ -1,0 +1,91 @@
+﻿# Alle Wege führen nach Rom – Kleines Lager, kleiner Hunger (Issue #51, Plan 3.3)
+# Wenige Menschen essen wenig: Aurora bekommt je nach Größe ihres Lagers einen Modifier mit provisions_use_mult
+# (awr_camp_size_modifiers.txt). Startwerte: bis 4 Menschen -50 %, 5–8 -35 %, 9–12 -20 %, 13–16 -10 %, mehr: normal.
+# Gezählt werden alle Menschen im Lager (awr_camp_size_value). Ohne Lager (z. B. mit Land) kein Modifier.
+# Aufruf: awr_camp_size_on_actions.txt (Reisebeginn, jede Provinz, Höflinge und Gäste kommen oder gehen).
+
+# Scope: Aurora. Setzt den passenden Modifier für die Größe ihres Lagers (oder keinen)
+awr_camp_size_update_effect = {
+	if = {
+		limit = {
+			domicile ?= { is_domicile_type = camp }
+			awr_camp_size_value <= 4
+		}
+		awr_camp_size_set_effect = { MODIFIER = awr_camp_size_1_modifier }
+	}
+	else_if = {
+		limit = {
+			domicile ?= { is_domicile_type = camp }
+			awr_camp_size_value <= 8
+		}
+		awr_camp_size_set_effect = { MODIFIER = awr_camp_size_2_modifier }
+	}
+	else_if = {
+		limit = {
+			domicile ?= { is_domicile_type = camp }
+			awr_camp_size_value <= 12
+		}
+		awr_camp_size_set_effect = { MODIFIER = awr_camp_size_3_modifier }
+	}
+	else_if = {
+		limit = {
+			domicile ?= { is_domicile_type = camp }
+			awr_camp_size_value <= 16
+		}
+		awr_camp_size_set_effect = { MODIFIER = awr_camp_size_4_modifier }
+	}
+	else_if = {
+		limit = { awr_camp_size_has_modifier_trigger = yes }
+		awr_camp_size_clear_effect = yes
+		awr_log_effect = { MSG = "Lagergröße: kein Proviant-Modifier mehr" }
+	}
+}
+
+# Scope: Aurora. Tauscht den Modifier nur, wenn sich die Stufe ändert. $MODIFIER$ = neuer Modifier
+awr_camp_size_set_effect = {
+	if = {
+		limit = { NOT = { has_character_modifier = $MODIFIER$ } }
+		awr_camp_size_clear_effect = yes
+		add_character_modifier = $MODIFIER$
+		save_temporary_scope_value_as = { name = awr_dbg_camp_size value = awr_camp_size_value }
+		awr_log_effect = { MSG = "Lagergröße: neuer Proviant-Modifier" }
+	}
+}
+
+# Scope: Aurora. Entfernt alle Stufen
+awr_camp_size_clear_effect = {
+	if = {
+		limit = { has_character_modifier = awr_camp_size_1_modifier }
+		remove_character_modifier = awr_camp_size_1_modifier
+	}
+	if = {
+		limit = { has_character_modifier = awr_camp_size_2_modifier }
+		remove_character_modifier = awr_camp_size_2_modifier
+	}
+	if = {
+		limit = { has_character_modifier = awr_camp_size_3_modifier }
+		remove_character_modifier = awr_camp_size_3_modifier
+	}
+	if = {
+		limit = { has_character_modifier = awr_camp_size_4_modifier }
+		remove_character_modifier = awr_camp_size_4_modifier
+	}
+}
+
+# Scope: Aurora. Höflinge oder Gäste kommen oder gehen: einen Tag später neu zählen
+# (on_leave_court feuert, bevor die Person das Lager verlässt). Mehrere Wechsel am selben Tag zählen einmal.
+awr_camp_size_schedule_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = awr_camp_size_pending } }
+		add_character_flag = { flag = awr_camp_size_pending days = 1 }
+		trigger_event = { id = awr_camp_size.1 days = 1 }
+	}
+}
+
+# Scope: Aurora. Test (tools/run/awr_aurora_camp_size.txt): jetzt neu zählen und die Zahl ins Log schreiben
+awr_test_aurora_camp_size_effect = {
+	awr_camp_size_update_effect = yes
+	save_scope_value_as = { name = awr_dbg_camp_size value = awr_camp_size_value }
+	if = { limit = { exists = domicile } save_scope_value_as = { name = awr_dbg_provisions value = domicile.provisions } }
+	awr_log_effect = { MSG = "Test: Lagergröße" }
+}

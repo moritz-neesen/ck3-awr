@@ -1,0 +1,10 @@
+﻿l_german:
+ # Kleines Lager, kleiner Hunger (Issue #51)
+ awr_camp_size_1_modifier:0 "Wenige Mäuler zu stopfen"
+ awr_camp_size_1_modifier_desc:0 "Dieser Charakter reist mit so wenigen Gefährten, dass ein Sack Getreide wochenlang reicht."
+ awr_camp_size_2_modifier:0 "Ein kleines Lager"
+ awr_camp_size_2_modifier_desc:0 "Das Lager dieses Charakters passt um ein einziges Feuer und isst aus einem Topf."
+ awr_camp_size_3_modifier:0 "Ein bescheidenes Lager"
+ awr_camp_size_3_modifier_desc:0 "Das Lager dieses Charakters ist noch so klein, dass zwischen zwei Märkten niemand hungert."
+ awr_camp_size_4_modifier:0 "Ein wachsendes Lager"
+ awr_camp_size_4_modifier_desc:0 "Das Lager dieses Charakters wächst, und der Proviant reicht nicht mehr so lange wie früher."
