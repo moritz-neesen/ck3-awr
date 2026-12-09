@@ -5,7 +5,10 @@
 # Victoria 3), waits for the results, stops the game and prints the result lines.
 # The playset that the launcher used last is loaded; it must contain AWR.
 set -u
-MAX=${1:-600}
+MAX=${1:-300}
+# Game options; override with ARGS="..." tools/run_scripted_tests.sh
+# Result of run 1 (2026-12-09): -handsoff starts an observer game from the bookmark, but -scripted_tests runs no tests.
+ARGS=${ARGS:--debug_mode -nographics -handsoff -automated_test}
 DATA="$HOME/.local/share/Steam/steamapps/compatdata/1158310/pfx/drive_c/users/steamuser/Documents/Paradox Interactive/Crusader Kings III"
 LOG="$DATA/logs/debug.log"
 RES="$DATA/tests.txt"
@@ -23,17 +26,20 @@ pgrep -x steam >/dev/null || { echo "Start Steam first."; exit 2; }
 echo "Proton: $PROTON_DIR"
 ( cd "$GAME/binaries" && SteamAppId=1158310 SteamGameId=1158310 STEAM_COMPAT_DATA_PATH="$COMPAT" \
   STEAM_COMPAT_CLIENT_INSTALL_PATH="$STEAM_ROOT" "$PROTON_DIR/proton" run ./ck3.exe \
-  -debug_mode -nographics -handsoff -scripted_tests >/tmp/awr_ck3_run.log 2>&1 & )
-echo "Started CK3, waiting up to $MAX s ..."
+  $ARGS >/tmp/awr_ck3_run.log 2>&1 & )
+echo "Started CK3 with: $ARGS"
+echo "Waiting up to $MAX s ..."
 while :; do
 	sleep 10
 	NOW=$(date +%s); T=$((NOW-START))
 	if [ -f "$RES" ] && grep -q '^\[' "$RES"; then sleep 10; break; fi
-	if [ -f "$LOG" ] && [ "$(stat -c %Y "$LOG")" -ge "$START" ] && grep -q 'scripted tests' "$LOG"; then sleep 5; break; fi
+	if [ -f "$LOG" ] && [ "$(stat -c %Y "$LOG")" -ge "$START" ] && grep -qiE 'Ran [0-9]+ out of|ScriptedTests\.' "$LOG"; then sleep 5; break; fi
+	pgrep -f 'ck3.exe' >/dev/null || { echo "CK3 exited after $T s."; break; }
+	[ $((T % 60)) -lt 10 ] && echo "  $T s: $(grep -c . "$LOG" 2>/dev/null) log lines$(grep -q 'generate game state' "$LOG" 2>/dev/null && echo ', game started')"
 	[ "$T" -ge "$MAX" ] && { echo "Timeout after $T s."; break; }
 done
 pkill -f 'ck3.exe' && echo "Stopped CK3."
 echo "(Proton output: /tmp/awr_ck3_run.log)"
 echo "== tests.txt"; [ -f "$RES" ] && grep -E '^\[' "$RES" | grep -iE 'awr|FAIL' || echo "(no tests.txt)"
-echo "== debug.log"; [ -f "$LOG" ] && grep -iE 'scripted tests|ScriptedTests|awr_' "$LOG" | tail -20
-echo "== error.log (scripted_tests)"; grep -i 'scripted_tests' "$DATA/logs/error.log" 2>/dev/null | tail -10
+echo "== debug.log"; [ -f "$LOG" ] && grep -iE 'Ran [0-9]+ out of|ScriptedTests|failed at|awr_(aurora|sergios|player)' "$LOG" | tail -20
+echo "== error.log (scripted_tests)"; grep -iE 'scripted_tests|ScriptedTests|failed at' "$DATA/logs/error.log" 2>/dev/null | tail -10
