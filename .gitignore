@@ -21,3 +21,6 @@ logs/
 # Test loop trigger files (tools/awr_test_watch.sh)
 tests/.run
 tests/.done
+
+# Workshop upload: local settings (STEAM_USER)
+tools/workshop.local

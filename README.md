@@ -71,7 +71,7 @@ gehört nicht ins Repo (siehe `.gitignore`), weil der Pfad bei jedem anders ist.
   Eigene Dateien bekommen das Präfix `awr_`, damit sie nicht kollidieren.
 - Möglichst keine ganzen Vanilla-Dateien kopieren. Jede Kopie blockiert
   künftige Paradox-Änderungen. Wenn doch: im Dateikopf vermerken, woher.
-- Workshop-Upload ohne `.git` und `.claude`.
+- Workshop-Upload mit `./tools/workshop_upload.sh` (auf dem Laptop, SteamCMD; einmal mit `STEAM_USER` in `tools/workshop.local` anmelden). Lädt nur den committeten Stand hoch, ohne `.git`, `.claude`, `docs`, `tools`, `tests`; nur für Freunde sichtbar. Vorschaubild: `thumbnail.png` (`tools/make_thumbnail.py`).
 - Englische Texte nach den Claude-Skills in `.claude/skills/`: `ck3-event-writing` (Events) und `ck3-ui-text` (Decisions, Tooltips, Konzepte, Modifier, Toasts, Contracts).
 - Vanilla-Inhalte ändern (Datei, Key, Priorität): Skill `ck3-overrides`; Liste unserer Overrides in `docs/override_rules.md`.
 
