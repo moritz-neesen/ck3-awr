@@ -1,0 +1,33 @@
+﻿# AWR smoke tests (format: game/tests/_tests.info). Run: console "scripted_tests awr", or tools/run_scripted_tests.sh.
+# Test keys start with awr_ so that the pattern "awr" runs only our tests. They check the 1066 start state.
+
+awr_aurora_exists_and_is_daughter_of_sergios = {
+	character_target = awr_aurora
+	assert = { exists = root }
+	expect = { is_alive = yes }
+	expect = { is_female = yes }
+	expect = { father = character:awr_sergios }
+}
+
+awr_sergios_holds_naples = {
+	title_target = c_napoli
+	assert = { exists = holder }
+	expect = { holder = character:awr_sergios }
+}
+
+awr_sergios_is_duke_of_naples = {
+	title_target = d_napoli
+	assert = { exists = holder }
+	expect = { holder = character:awr_sergios }
+}
+
+awr_player_characters_exist = {
+	target = { flag = otto character_target = 7060 }
+	target = { flag = mathilde character_target = 7757 }
+	target = { flag = nizar character_target = 41706 }
+	target = { flag = nikephoros character_target = 1740 }
+	expect = { exists = scope:otto }
+	expect = { exists = scope:mathilde }
+	expect = { exists = scope:nizar }
+	expect = { exists = scope:nikephoros }
+}
