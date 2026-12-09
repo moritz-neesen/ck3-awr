@@ -1,0 +1,15 @@
+﻿# Alle Wege führen nach Rom – Aurora, Kapitel V: Eroberungs-Events (Issue #66). Grafschafts-Modifier, 20 Jahre.
+
+# Bauen: Aurora hat die Stadt verschont und geschützt (awr_conquest_builder_effect)
+awr_conquest_spared_modifier = {
+	icon = county_modifier_opinion_positive
+	popular_opinion_add = 20
+	prosperity_growth_factor = 0.2
+}
+
+# Brennen: Aurora hat die Stadt geplündert (awr_conquest_burner_effect)
+awr_conquest_sacked_modifier = {
+	icon = county_modifier_opinion_negative
+	popular_opinion_add = -25
+	prosperity_growth_factor = -0.2
+}

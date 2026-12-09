@@ -1,0 +1,115 @@
+﻿l_english:
+ # Aurora, chapter V: conquest events and destiny beats (events/awr_chapter5_events.txt, issue #66)
+
+ # Conquest events: builder (a) or burner (b)
+ awr_conquest.1.t:0 "The Fire of Yazd"
+ awr_conquest.1.desc:0 "The priests of the fire temple have not fled. They wait at the door in white, cloths over their mouths, as they did when I came here with a few tired riders and asked to see the flame.\n\nThe oldest of them remembers me. “It has burned for six hundred years, Khan. It burned under the Arabs, too.”\n\nBehind me, my captains are counting the silver lamps."
+ awr_conquest.1.a:0 "Put a guard on the door. And bring gifts."
+ awr_conquest.1.b:0 "Six hundred years is long enough. Take the lamps."
+
+ awr_conquest.2.t:0 "The Round City"
+ awr_conquest.2.desc_rodelinda:0 "Baghdad opens its gates before the rams reach the walls. I ride through the round city to the House of Wisdom, and [awr_rodelinda.GetFirstName] rides beside me without a word. The last time we stood here, she was copying Galen by lamplight and would not come to supper.\n\nNow the scholars wait in the courtyard with their books in their arms. My men have already found the river."
+ awr_conquest.2.desc:0 "Baghdad opens its gates before the rams reach the walls. I ride through the round city to the House of Wisdom, where a physician from Salerno once copied Galen by lamplight and would not come to supper.\n\nNow the scholars wait in the courtyard with their books in their arms. My men have already found the river."
+ awr_conquest.2.a:0 "Nobody touches a page. The scholars come with me."
+ awr_conquest.2.b:0 "Into the Tigris with all of it."
+ awr_conquest_baghdad_scholar_tt:0 "A scholar from the House of Wisdom joins your [court|E]"
+
+ awr_conquest.3.t:0 "The Boundary Stones"
+ awr_conquest.3.desc:0 "The stones still stand beside the road, white and plain, where the guards turned me back. No unbeliever goes further, they said, and I did not.\n\nToday nobody guards them. A pilgrim caravan from Egypt has halted behind the stones to see what I will do. The pilgrims hold very still. Their purses are heavy; it is a long road from Cairo."
+ awr_conquest.3.a:0 "The stones stay where they are. Guard the caravans."
+ awr_conquest.3.b:0 "I have waited at these stones long enough."
+
+ awr_conquest.4.t:0 "Jerusalem Again"
+ awr_conquest.4.desc:0 "The first time I came to Jerusalem, I was a runaway with a price on my head. I knelt at the Holy Sepulchre, and the light showed me a jumble of things I did not understand.\n\nNow the keys of the city lie on a cushion before my tent. The patriarch, the qadi and a rabbi have brought them together. None of them looks at the others."
+ awr_conquest.4.a:0 "The gates stay open. To everyone."
+ awr_conquest.4.b:0 "The churches are rich. Empty them."
+
+ awr_conquest.5.t:0 "The Broken Lighthouse"
+ awr_conquest.5.desc:0 "The Pharos stands at the mouth of the harbour with its top broken off, and every night someone still climbs up to light a fire for the ships. I watched it from the beach the first time, with sand in my shoes and no money for a passage.\n\nThe harbour is full of ships now. Their captains wait to hear whether they may sail."
+ awr_conquest.5.a:0 "Rebuild the tower. Let the fire burn higher."
+ awr_conquest.5.b:0 "Burn the harbour. Every last hull."
+
+ awr_conquest.6.t:0 "The City That Took Me In"
+ awr_conquest.6.desc:0 "The walls of Constantinople have stood for seven hundred years. This morning one of the gates opened from the inside.\n\nI ride up the Mese to the Hagia Sophia. Under that dome the light came to me for the first time, when I was a runaway who worked for her bread. This city fed me and hid me from the Pope's men, and nobody ever asked my name.\n\nMy riders have never seen anything like it. They look at the gold and the marble, and then they look at me."
+ awr_conquest.6.a:0 "Not one house burns. I am going in to pray."
+ awr_conquest.6.b:0 "It is the richest city in the world. Sack it."
+
+ awr_conquest.7.t:0 "What Is Taken"
+ awr_conquest.7.desc:0 "The priests of Somnath meet me on the temple steps, where the spray from the sea reaches. “What is taken can be raised again,” one of them told me when I was last here. That same night, Nikolaos knelt in the dust and confessed what he had sold to the Pope's men.\n\nMahmud of Ghazni took this temple's gold, and the priests built it again. Now they watch me and wait to learn if they must do it twice."
+ awr_conquest.7.a:0 "Raise it higher, and let nobody touch it."
+ awr_conquest.7.b:0 "Mahmud had the right idea."
+
+ awr_conquest.8.t:0 "An Empire at Noon"
+ awr_conquest.8.desc_rider:0 "When I first rode into Kaifeng, the markets ran all night and the canals were so full of boats that you could have walked across them. An empire at noon, I thought. Somewhere in that crowd I first saw [awr_rider.GetFirstName].\n\nThe markets are shut today. The officials who would not look at a foreign girl have put on their best silk and kneel in a row at the gate."
+ awr_conquest.8.desc:0 "When I first rode into Kaifeng, the markets ran all night and the canals were so full of boats that you could have walked across them. An empire at noon, I thought.\n\nThe markets are shut today. The officials who would not look at a foreign girl have put on their best silk and kneel in a row at the gate."
+ awr_conquest.8.a:0 "Leave the city as it is. It is worth more whole."
+ awr_conquest.8.b:0 "Load the carts. The steppe has waited long enough for silk."
+
+ awr_conquest.9.t:0 "The Eel's City"
+ awr_conquest.9.desc_dobroslav:0 "Ragusa surrenders after three days, two more than [awr_dobroslav.GetFirstName] said it would take. He stands beside me on the walls and looks down at the quay where his old ship used to lie.\n\n“The council will pay anything to keep its ships,” he says. “I know. I used to steal from them.”"
+ awr_conquest.9.desc:0 "Ragusa surrenders after three days. From the walls I can see the quay where a smuggler once took me aboard his ship for a handful of coins and a promise.\n\nThe city council waits below in red robes. They will pay anything to keep their ships."
+ awr_conquest.9.a:0 "Let them trade freely, under my banner."
+ awr_conquest.9.b:0 "Their ships and their gold. Both."
+
+ awr_conquest.10.t:0 "The Church Door"
+ awr_conquest.10.desc:0 "The wanted notice is gone from the church door; only the nail holes are left. I was a girl with a price on my head when I read it, and Leon found me here.\n\nLeon is dead now, buried far out on the grass. The townsmen who hunted me for the Pope's silver stand in the square with their caps in their hands. A few of them I remember."
+ awr_conquest.10.desc_leon:0 "The wanted notice is gone from the church door; only the nail holes are left. I was a girl with a price on my head when I read it, and [awr_leon.GetFirstName] found me here. He rides beside me now and says nothing.\n\nThe townsmen who hunted me for the Pope's silver stand in the square with their caps in their hands. A few of them I remember."
+ awr_conquest.10.a:0 "Put up a stone for Leon at this church."
+ awr_conquest.10.b:0 "They wanted the Pope's silver. Now they pay mine."
+
+ awr_conquest.11.t:0 "Rome"
+ awr_conquest.11.desc_intro:0 "Rome. My father said it was one city that became the world. I have seen it in a hundred dreams, and it is smaller than I thought, and dirtier, and full of bells.\n\n"
+ awr_conquest.11.desc_old_pope:0 "They bring [awr_pope.GetTitledFirstName] to me in the Lateran. He is an old man now. He signed the bull that sent his hunters after a little girl, and he knows who I am before I say a word."
+ awr_conquest.11.desc_successor:0 "The Pope who sent his hunters after me is dead; he lies in Saint Peter's under a slab of marble. They bring me his successor, [awr_pope.GetTitledFirstName]. He is afraid of a khan from the east. He has no idea who I am."
+ awr_conquest.11.desc_other:0 "The man who signed the bull against me no longer sits on the throne of Peter. The Lateran is full of frightened priests, and none of them will look me in the eye."
+ awr_conquest.11.a:0 "I will tell him who I am. Then he may live."
+ awr_conquest.11.b:0 "He pays for my father."
+ awr_conquest.11.b_tomb:0 "Open his tomb. Then find his successor a cell."
+
+ # Destiny beats (.4 is awr_stranger.1 with the line "west")
+ awr_destiny.1.t:0 "The Silent Light"
+ awr_destiny.1.desc:0 "The kurultai is over, and the khans have gone back to their own fires. They called me the greatest of them all, and each of them touched his forehead to the grass.\n\nI wait half the night outside the ger for the light. It always came before: in Constantinople, in Jerusalem, at Somnath. Tonight there is only the moon and the horses."
+ awr_destiny.1.a:0 "Then I will carry it myself."
+ awr_destiny.1.b:0 "It will come back. It always has."
+
+ awr_destiny.2.t:0 "My Father's Story"
+ awr_destiny.2.desc:0 "Snow has closed the passes, and the riders crowd round the fire in the great ger. Somebody asks where we ride in spring.\n\nSo I tell them about Rome, the way my father told it to me in Naples: one city on seven hills that became the whole world, with roads from the Wall of Hadrian to the Euphrates.\n\nMen with scars across their faces listen with their mouths open, like children."
+ awr_destiny.2.a:0 "And in spring, we ride there."
+ awr_destiny.2.b:0 "One day I will show you."
+
+ awr_destiny.3.t:0 "One Banner"
+ awr_destiny.3.desc:0 "In the dream I stand on a hill, and the whole world lies below me under one banner: steppe and desert, rice fields, the white towns of the coast. Nobody is marching. The smoke rises from cooking fires, not from roofs.\n\nI wake before dawn and lie still a long time. Outside, the guards are arguing about horses.\n\nThen I get up and send for my scribes."
+ awr_destiny.3.a:0 "One realm, one peace."
+ awr_destiny.3.b:0 "First, the next river."
+
+ awr_destiny.5.t:0 "The Girl in the Tunnel"
+ awr_destiny.5.desc_irene:0 "[awr_speaker.GetFirstName] finds me alone after supper and lowers herself onto the bench beside me, slowly; her knees are bad now. She looks at my hands for a while before she speaks.\n\n“I pulled a girl through a tunnel under Naples,” she says. “She shook so hard she could not hold the lamp. Is that girl still in there somewhere?”"
+ awr_destiny.5.desc_follower:0 "[awr_speaker.GetFirstName] has been with me longer than anyone else still alive. [awr_speaker.GetSheHe|U] finds me alone after supper and sits down without asking.\n\n“Irene used to tell us about the girl in the tunnel,” [awr_speaker.GetSheHe] says. “The one who shook so hard she could not hold the lamp. I keep looking for her. Is she still in there?”"
+ awr_destiny.5.a:0 "She is. She is the reason I do this."
+ awr_destiny.5.b:0 "That girl died in the tunnel."
+
+ awr_destiny.6.t:0 "Letters from Naples"
+ awr_destiny.6.desc_legate:0 "A merchant from Amalfi brings news with his silks. In Naples, [awr_legate.GetTitledFirstName] still sits in my father's hall, fat and gouty, and has a mass said every year for the soul of poor Sergios.\n\n"
+ awr_destiny.6.desc_heirs:0 "A merchant from Amalfi brings news with his silks. The legate who took my father's hall is dead, and his heirs rule Naples in his place. They have a mass said every year for the soul of poor Sergios.\n\n"
+ awr_destiny.6.desc_end:0 "Nobody there speaks of me any more. They think the girl drowned or starved years ago. In Rome, he says, they pray against a nameless khan from the east.\n\nNobody has put the two together."
+ awr_destiny.6.a:0 "Not a word of this leaves the tent."
+ awr_destiny.6.b:0 "Let them pray. It will not help them."
+
+ awr_destiny.7.t:0 "The Price of Peace"
+ awr_destiny.7.desc:0 "The heralds have made peace, and I walk the field of the last battle. The crows are already busy. Women from the villages turn the bodies over, looking for faces they know.\n\nA boy sits beside a dead man in a padded coat and holds his hand. He does not look up when my shadow falls across him.\n\nIs this the peace the light promised me?"
+ awr_destiny.7.a:0 "Bury them all. Ours and theirs."
+ awr_destiny.7.b:0 "Peace costs this much. I will pay it."
+
+ awr_destiny.8.t:0 "The Road to Rome"
+ awr_destiny.8.desc:0 "The heralds have ridden off with my demands. Tonight I do not sleep.\n\nI remember the tunnel under the castle in Naples: Irene breathing behind me, water to my knees, a dark that went on and on. Then the grating, and the sun coming up over the mountain. Follow the light, my father said.\n\nI followed it east to the end of the world. Now it is at my back, and Rome is ahead."
+ awr_destiny.8.desc_builder:0 "\n\nThe cities I spared have told the others. Some of them may open their gates."
+ awr_destiny.8.desc_burner:0 "\n\nThe cities I burned have told the others. Rome knows what is coming."
+ awr_destiny.8.desc_neutral:0 ""
+ awr_destiny.8.a:0 "Follow the light."
+ awr_destiny.8.b:0 "For my father."
+
+ # Modifiers (common/modifiers/awr_chapter5_modifiers.txt)
+ awr_conquest_spared_modifier:0 "Spared by the Khan"
+ awr_conquest_spared_modifier_desc:0 "This county opened its gates to the Khan and was spared."
+ awr_conquest_sacked_modifier:0 "Sacked by the Horde"
+ awr_conquest_sacked_modifier_desc:0 "The Khan's riders sacked this county, and it has not recovered."

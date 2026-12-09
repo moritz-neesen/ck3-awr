@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Eroberungs-Event Rom sofort (ohne Besitz der Stadt)
+awr_test_aurora_conquest_event_effect = { EVENT = awr_conquest.11 }

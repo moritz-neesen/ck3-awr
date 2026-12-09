@@ -1,0 +1,59 @@
+﻿# AWR tests for chapter V: conquest events and destiny beats (issue #66; format: game/tests/_tests.info).
+# awr_ tests are read-only (start state). awx_ tests change the game; use a test save. Run: console "scripted_tests awx_chapter5".
+
+# Start: no visit, no conquest, no beat yet
+awr_chapter5_clean_start = {
+	character_target = awr_aurora
+	assert = { exists = root }
+	expect = { NOT = { has_character_flag = awr_visited_benevento } }
+	expect = { NOT = { has_character_flag = awr_conquest_rome_done } }
+	expect = { NOT = { has_variable = awr_conquest_builder } }
+	expect = { NOT = { has_character_flag = awr_destiny_cooldown } }
+}
+
+# Builder: count, county modifier and +1 prosperity level in Yazd
+awx_chapter5_builder = {
+	character_target = awr_aurora
+	assert = { exists = root }
+	effect = { awr_conquest_builder_effect = { COUNTY = c_yazd } }
+	expect = { has_variable = awr_conquest_builder }
+	expect = { has_variable = awr_conquest_burner }
+	expect = { var:awr_conquest_builder >= 1 }
+	expect = { title:c_yazd = { has_county_modifier = awr_conquest_spared_modifier } }
+}
+
+# Burner: count, Irene's question pending, county modifier in Ragusa
+awx_chapter5_burner = {
+	character_target = awr_aurora
+	assert = { exists = root }
+	effect = { awr_conquest_burner_effect = { COUNTY = c_ragusa GOLD = 100 } }
+	expect = { var:awr_conquest_burner >= 1 }
+	expect = { has_character_flag = awr_destiny_irene_pending }
+	expect = { title:c_ragusa = { has_county_modifier = awr_conquest_sacked_modifier } }
+}
+
+# Visit: the flag is set where her camp stands
+awx_chapter5_visit = {
+	character_target = awr_aurora
+	assert = { exists = root }
+	assert = { exists = location }
+	effect = {
+		location.county = { save_scope_as = awr_test_county }
+		awr_conquest_mark_visit_effect = yes
+	}
+	expect = {
+		OR = {
+			NOT = { scope:awr_test_county = { awr_conquest_county_trigger = yes } }
+			has_character_flag = awr_visited_yazd
+			has_character_flag = awr_visited_baghdad
+			has_character_flag = awr_visited_mecca
+			has_character_flag = awr_visited_jerusalem
+			has_character_flag = awr_visited_alexandria
+			has_character_flag = awr_visited_constantinople
+			has_character_flag = awr_visited_somnath
+			has_character_flag = awr_visited_kaifeng
+			has_character_flag = awr_visited_ragusa
+			has_character_flag = awr_visited_benevento
+		}
+	}
+}
