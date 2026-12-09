@@ -4,6 +4,11 @@
 # Run on the laptop (not in Claude's shell: SteamCMD needs Steam's own servers), in the mod folder:
 #   ./tools/workshop_upload.sh            # upload the committed state (HEAD)
 #   ./tools/workshop_upload.sh --dry-run  # only build the release copy and show the settings
+# Options (any order):
+#   --note-file FILE   change note from FILE (BBCode allowed) instead of the commit list
+#   --description      also send tools/workshop_description.bbcode as the Workshop description
+#   --no-prompt        fail instead of asking for the password (for agents: no saved login = stop)
+# The skill .claude/skills/ck3-release writes the note and runs this script.
 #
 # First time: the script installs SteamCMD in ~/.local/share/steamcmd and asks you to log in once
 # (password and Steam Guard code: you type them, the script never stores them; SteamCMD keeps a login token
@@ -20,7 +25,18 @@ set -euo pipefail
 
 MOD_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$MOD_DIR"
-DRY=0; [ "${1:-}" = "--dry-run" ] && DRY=1
+DRY=0; NOTE_FILE=""; SEND_DESC=0; NO_PROMPT=0
+while [ $# -gt 0 ]; do
+	case "$1" in
+		--dry-run) DRY=1 ;;
+		--note-file) NOTE_FILE="$(realpath "$2")"; shift ;;
+		--description) SEND_DESC=1 ;;
+		--no-prompt) NO_PROMPT=1 ;;
+		*) echo "Unknown option: $1"; exit 2 ;;
+	esac
+	shift
+done
+DESC_FILE=tools/workshop_description.bbcode
 [ -f tools/workshop.local ] && . tools/workshop.local
 VISIBILITY="${VISIBILITY:-1}"
 APPID=1158310
@@ -45,15 +61,17 @@ rm -rf "$STAGE/.claude" "$STAGE/docs" "$STAGE/tools" "$STAGE/tests" "$STAGE/.git
 sed -i '/^path=/d;/^remote_file_id=/d' "$STAGE/descriptor.mod"
 [ "$ITEM_ID" != "0" ] && printf 'remote_file_id="%s"\n' "$ITEM_ID" >> "$STAGE/descriptor.mod"
 
-# 3. Change note: commits since the last upload (tag workshop-last), else the last commit
-if git rev-parse -q --verify refs/tags/workshop-last >/dev/null; then
+# 3. Change note: from --note-file, else the commits since the last upload (tag workshop-last), else the last commit
+if [ -n "$NOTE_FILE" ]; then
+	NOTE="$(cat "$NOTE_FILE")"
+elif git rev-parse -q --verify refs/tags/workshop-last >/dev/null; then
 	NOTE="$(git log --format='- %s' workshop-last..HEAD | head -40)"
 else
 	NOTE="$(git log -1 --format='- %s')"
 fi
 [ -z "$NOTE" ] && NOTE="- Rebuild of $COMMIT"
-NOTE="Version $COMMIT"$'\n'"$NOTE"
-NOTE="${NOTE//\"/\'}"
+[ -z "$NOTE_FILE" ] && NOTE="Version $COMMIT"$'\n'"$NOTE"
+NOTE="${NOTE//\"/\'}"   # VDF strings: no double quotes
 
 # 4. Item settings
 mkdir -p "$(dirname "$VDF")"
@@ -68,7 +86,10 @@ mkdir -p "$(dirname "$VDF")"
 	if [ "$ITEM_ID" = "0" ]; then
 		echo "	\"visibility\"	\"$VISIBILITY\""
 		echo "	\"title\"		\"Alle Wege führen nach Rom\""
-		echo "	\"description\"	\"CK3-Szenario für unsere Multiplayer-Runde: sechs Spieler, ein Ziel – Rom.\""
+	fi
+	if [ "$ITEM_ID" = "0" ] || [ "$SEND_DESC" = 1 ]; then
+		DESC="$(cat "$DESC_FILE")"; DESC="${DESC//\"/\'}"
+		echo "	\"description\"	\"$DESC\""
 	fi
 	echo '}'
 } > "$VDF"
@@ -76,6 +97,7 @@ mkdir -p "$(dirname "$VDF")"
 echo "Release copy: $STAGE ($(find "$STAGE" -type f | wc -l) files, $(du -sh "$STAGE" | cut -f1))"
 echo "Workshop item: $ITEM_ID (0 = new item)"
 echo "Change note:"; echo "$NOTE" | sed 's/^/  /'
+[ "$SEND_DESC" = 1 ] && echo "Description: $DESC_FILE is sent too."
 [ "$DRY" = 1 ] && { echo "Dry run: nothing uploaded. Settings: $VDF"; exit 0; }
 
 # 5. SteamCMD
@@ -89,7 +111,8 @@ LOG="$(mktemp)"
 # First run: SteamCMD asks for password and Steam Guard code itself. Later runs use the cached login.
 # Own HOME for SteamCMD: otherwise it shares ~/.steam with the Steam client, and the client overwrites its login token.
 mkdir -p "$STEAMCMD_DIR/home"
-HOME="$STEAMCMD_DIR/home" "$STEAMCMD_DIR/steamcmd.sh" +login "$STEAM_USER" +workshop_build_item "$VDF" +quit | tee "$LOG"
+PROMPT_OPT=(); [ "$NO_PROMPT" = 1 ] && PROMPT_OPT=(+@NoPromptForPassword 1)
+HOME="$STEAMCMD_DIR/home" "$STEAMCMD_DIR/steamcmd.sh" "${PROMPT_OPT[@]}" +login "$STEAM_USER" +workshop_build_item "$VDF" +quit | tee "$LOG"
 
 if ! grep -qi "success" "$LOG"; then
 	echo "Upload failed (see the SteamCMD output above)."

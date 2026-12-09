@@ -67,7 +67,7 @@ Kurzüberblick; die vollständige Karte der Systeme steht im Skill `awr-implemen
   Eigene Dateien bekommen das Präfix `awr_`, damit sie nicht kollidieren.
 - Möglichst keine ganzen Vanilla-Dateien kopieren. Jede Kopie blockiert
   künftige Paradox-Änderungen. Wenn doch: im Dateikopf vermerken, woher.
-- Workshop-Upload mit `./tools/workshop_upload.sh` (auf dem Laptop, SteamCMD; einmal mit `STEAM_USER` in `tools/workshop.local` anmelden). Lädt nur den committeten Stand hoch, ohne `.git`, `.claude`, `docs`, `tools`, `tests`; nur für Freunde sichtbar. Vorschaubild: `thumbnail.png` (`tools/make_thumbnail.py`).
+- Workshop-Upload mit `./tools/workshop_upload.sh` (auf dem Laptop, SteamCMD; einmal mit `STEAM_USER` in `tools/workshop.local` anmelden). Lädt nur den committeten Stand hoch, ohne `.git`, `.claude`, `docs`, `tools`, `tests`; nur für Freunde sichtbar. Vorschaubild: `thumbnail.png` (`tools/make_thumbnail.py`), Workshop-Text: `tools/workshop_description.bbcode`. Mit Claude Code: `/ck3-release` (Prüfung, Patch Notes, Upload).
 - Englische Texte nach den Claude-Skills in `.claude/skills/`: `ck3-event-writing` (Events) und `ck3-ui-text` (Decisions, Tooltips, Konzepte, Modifier, Toasts, Contracts).
 - Effekte, Trigger, Modifier, on_actions nachschlagen: Skill `ck3-script-reference` (script_docs-Logs von 1.21 und Wiki-Seiten).
 - Vanilla-Inhalte ändern (Datei, Key, Priorität): Skill `ck3-overrides`; Liste unserer Overrides in `docs/override_rules.md`.

@@ -42,13 +42,14 @@ On 2026-12-09 the game was reinstalled and the whole CK3 user folder was deleted
 
 ## 4. Skills
 
-In the repository (`.claude/skills/`, Claude Code loads them; all five):
+In the repository (`.claude/skills/`, Claude Code loads them; all six):
 - `awr-implementation`: map of the 13 AWR systems, shared helpers, naming, work order for one issue, known traps, **tiger false alarms**. Read before any script change.
 - `ck3-event-writing`: event text (title, description, options) in vanilla style, no LLM hallmarks, no game mechanics in event text.
 - `ck3-ui-text`: decisions, tooltips, concepts, modifiers, traits, toasts, contracts.
 - `ck3-overrides`: how to change vanilla content (file vs key, LIOS/FIOS, priorities, `replace/` for loc); list of AWR overrides in `docs/override_rules.md`.
 
-- `ck3-script-reference`: the game's `script_docs` logs (effects, triggers, modifiers, on_actions, custom loc, data types) plus 53 wiki pages (CC BY-SA 3.0) and `scripts/lookup.py`. Check every effect and trigger name here. To refresh the logs after a game update: console command `script_docs`, output in `…/Crusader Kings III/logs/` (steps in its SKILL.md).
+- `ck3-script-reference`: the game's `script_docs` logs (effects, triggers, modifiers, on_actions, custom loc, data types) plus 53 wiki pages (CC BY-SA 3.0) and `scripts/lookup.py`. Check every effect and trigger name here.
+- `ck3-release` (`/ck3-release`): Workshop release – checks, German patch notes, description update, upload with `tools/workshop_upload.sh` after the user's yes. Runs only on the laptop. To refresh the logs after a game update: console command `script_docs`, output in `…/Crusader Kings III/logs/` (steps in its SKILL.md).
 
 Conventions: `docs/conventions.md`. Script and loc files are UTF-8 **with BOM**. Commit messages end with the attribution lines that the session gives.
 
@@ -92,5 +93,5 @@ Open issues on 2026-12-09 (priority 1 = first):
 ## 9. First steps for the new session
 
 1. `git pull` and read this file, `.claude/skills/awr-implementation/SKILL.md` and `docs/conventions.md`.
-2. Check that the five skills load (section 4) and that tiger can be built.
+2. Check that the six skills load (section 4) and that tiger can be built.
 3. Ask the user which item of section 8 comes first.
