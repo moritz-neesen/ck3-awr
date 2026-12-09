@@ -27,7 +27,6 @@ Follows vanilla (checked in 1.20.1.1, for example `grand_ambitions.0001`, `story
 | Story description and chapter goal (first sentence) | First person of the character | ich / mein | I / my |
 | Story window: hints, rules, status lines, labels, counter tooltips | Second person, as vanilla | Ihr / Euer / Euch (capitalised) | you / your |
 | Decisions: tooltips, goal conditions | Second person, as vanilla | Ihr / Euer / Euch (capitalised) | you / your |
-| Game concepts, modifiers, traits | Third person, as vanilla ("A … is", "This character …"); "you" only for a rule that addresses the player | er / sie / dieser Charakter | this character |
 | Direct speech in events | As the speaker would talk: servants and subjects use "Ihr" to the character, lovers may use "du" | | |
 
 Never address the player with "du" in German UI texts.
