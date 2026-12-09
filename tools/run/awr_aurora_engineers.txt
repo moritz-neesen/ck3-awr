@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Kapitel IV, sofort der Auftrag der Ingenieure in der Nähe (#64)
+awr_test_aurora_engineers_effect = yes

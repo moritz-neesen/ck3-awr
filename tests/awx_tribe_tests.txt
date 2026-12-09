@@ -1,0 +1,28 @@
+﻿# AWR tests for the tribe contracts, chapter IV (issue #64; format: game/tests/_tests.info). Run: console "scripted_tests awx_tribe".
+# They change the game (oath state, new characters, contracts, men-at-arms); use a test save with Aurora in her camp.
+# Keys start with awx_ (not awr_), so "scripted_tests awr" (read-only checks) does not run them.
+
+# After the oath, a tribe contract appears near her camp: a chief with an open contract in her list
+awx_tribe_spawn = {
+	character_target = awr_aurora
+	assert = { is_landless_adventurer = yes }
+	effect = { awr_test_aurora_tribes_effect = yes }
+	expect = { awr_tribe_gathering_trigger = yes }
+	expect = {
+		any_in_list = {
+			variable = awr_tribe_chiefs
+			has_character_flag = awr_tribe_open
+		}
+	}
+}
+
+# A tribe that joins adds a band of horse archers and counts
+awx_tribe_join = {
+	character_target = awr_aurora
+	assert = { is_landless_adventurer = yes }
+	effect = { awr_test_aurora_tribe_join_effect = yes }
+	expect = { var:awr_tribes_joined >= 1 }
+	expect = {
+		any_maa_regiment = { is_maa_type = horse_archers }
+	}
+}

@@ -1,0 +1,33 @@
+﻿# Alle Wege führen nach Rom – Stammes-Aufträge (Issue #64, Plan 3.6). Effekte: awr_tribe_effects.txt
+# Startwerte, im Playtest einstellen. Regimentsgrößen stehen als Zahl in den Aufträgen (awr_tribe_contracts.txt):
+# Stamm 3 × 100 Berittene Bogenschützen (alle Situationen auf dem guten Weg: 4 × 100), Ingenieure 3 × 10 Belagerungstürme.
+
+awr_tribe_horde_goal_value = 4000 # Ziel: so viele Berittene Bogenschützen (Basistyp archer_cavalry); dann Krieg (#65)
+awr_tribe_radius_sq_value = 22500 # neue Stämme bis 150 Kartenpixel um ihr Lager (Vanilla ADVENTURER_DISTANCE_RESTRICTION)
+awr_tribe_keep_radius_sq_value = 90000 # zieht sie weiter als 300 Pixel weg, verschwindet ein offener Auftrag
+awr_tribe_challenge_value = 10 # Fertigkeitsprobe: Fertigkeit gegen diesen Wert (scope:duel_value = Fertigkeit − 10)
+awr_tribe_helper_bonus_value = 25 # ein Gefolgsmann hilft: so viel mehr Gewicht für den Erfolg
+awr_tribe_bonus_value = 15 # passender Vorteil (Merkmal, gesehene Orte, Leons Lektionen, Taktik des Khans): mehr Gewicht
+awr_tribe_gold_value = 30 # leichter Weg: Gold
+awr_tribe_gold_large_value = 60 # Schuld der Ingenieure
+awr_tribe_provisions_value = 300 # Vorräte teilen (harter Winter, Familien der Ingenieure)
+
+# Scope: Aurora. Soldaten in ihren Regimentern Berittener Bogenschützen (nur für Tooltips; das Ziel zählt den Basistyp)
+awr_tribe_horse_archers_value = {
+	value = 0
+	every_maa_regiment = {
+		limit = { is_maa_type = horse_archers }
+		add = maa_current_troops_count
+	}
+}
+
+# Scope: Aurora. Achtung, die ein Stamm braucht: so viel wie Situationen (im Schnitt "bemerkt")
+awr_tribe_needed_value = {
+	value = var:awr_tribe_total
+}
+
+# Scope: Aurora. Volle Achtung: jede Situation auf dem guten Weg
+awr_tribe_needed_critical_value = {
+	value = var:awr_tribe_total
+	multiply = 2
+}

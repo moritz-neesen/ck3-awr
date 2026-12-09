@@ -1,0 +1,632 @@
+﻿# Alle Wege führen nach Rom – Stammes-Aufträge (Issue #64, Plan 3.6): Kapitel IV, die Stämme sammeln
+#
+# Ablauf:
+#   1. Der Schwur (#63) feuert die On-Action awr_oath_sworn → awr_tribe_on_oath → awr_tribe_start_effect
+#   2. Puls awr_tribe.100 alle 30 Tage (awr_tribe_pulse_effect): Ziel erreicht? Sonst ein neuer Stamm im Umkreis,
+#      solange keiner offen ist (awr_tribe_spawn_effect), und einmal die Ingenieure (awr_tribe_engineers_spawn_effect)
+#   3. Jeder Stamm ist ein eigener Auftrag (common/task_contracts/awr_tribe_contracts.txt) mit einem Häuptling als
+#      Auftraggeber (Pool-Figur am Lagerplatz). Sie reitet hin und nimmt an (travel = yes) → awr_tribe_begin_effect
+#   4. Ankunft awr_tribe.1, dann 2–3 Situationen aus dem Vorrat (awr_tribe.10–.23; Ingenieure: .41–.43).
+#      Jede Situation hat einen guten Weg (Achtung, +2; oft eine Fertigkeitsprobe, ein Gefolgsmann hilft),
+#      einen leichten Weg (Gold oder Gewalt; der Stamm merkt es sich, +1) und einen schlechten (Beleidigung, Ende).
+#   5. Ende: Achtung ≥ Zahl der Situationen → awr_tribe.2, der Stamm reitet mit ihr (300 Berittene Bogenschützen,
+#      alles auf dem guten Weg: 400); sonst awr_tribe.3, der Stamm bleibt fern (ein Jahr, dann kann sie wiederkommen).
+#   6. Ab awr_tribe_horde_goal_value (4000) Soldaten: Flag awr_tribes_gathered und On-Action awr_tribes_gathered (für #65).
+#
+# Zustand:
+#   Aurora: Flag awr_tribes_gathered (Ziel erreicht), Variable awr_tribes_joined (Zahl der Stämme), Variablenliste
+#     awr_tribe_chiefs (alle Häuptlinge), Flag awr_tribe_engineers_joined; während eines Besuchs: var:awr_tribe_chief,
+#     awr_tribe_score (Achtung), awr_tribe_done, awr_tribe_total (Situationen), Flag awr_tribe_offence;
+#     Flag awr_tribe_seen_<N> je gesehene Situation (seltener wiederholt; der Schamane nur einmal)
+#   Häuptling: Flags awr_tribe_chief, awr_tribe_engineer, awr_tribe_open (Auftrag da), awr_tribe_joined (reitet mit ihr),
+#     awr_tribe_away (beleidigt, 365 Tage), awr_tribe_returning, awr_tribe_sit_<N>; var:awr_tribe_kind
+#     (flag:victims = Opfer des Mörder-Khans, leichter; flag:afraid = fürchtet ihn, schwerer; flag:free)
+# Für #65: awr_tribe_horde_ready_trigger, awr_tribes_gathered_trigger, On-Action awr_tribes_gathered
+#   (common/on_action/awr_tribe_on_actions.txt), var:awr_tribes_joined.
+
+# Scope: Aurora. Einstieg nach dem Schwur (On-Action awr_tribe_on_oath; Test: awr_test_aurora_tribes_effect)
+awr_tribe_start_effect = {
+	if = {
+		limit = { awr_tribe_gathering_trigger = yes }
+		if = {
+			limit = { NOT = { has_variable = awr_tribes_joined } }
+			set_variable = { name = awr_tribes_joined value = 0 }
+		}
+		if = {
+			limit = { NOT = { has_character_flag = awr_tribe_pulse } }
+			trigger_event = { id = awr_tribe.100 days = 3 }
+		}
+		awr_log_effect = { MSG = "Stämme: Sammeln beginnt" }
+	}
+}
+
+# Scope: Aurora. Puls (awr_tribe.100), alle awr_tribe_pulse_days Tage, bis das Ziel erreicht ist.
+# Das Flag awr_tribe_pulse hält länger als der Abstand: so läuft nie mehr als eine Kette.
+awr_tribe_pulse_effect = {
+	awr_tribe_check_gathered_effect = yes
+	if = {
+		limit = { awr_tribe_gathering_trigger = yes }
+		add_character_flag = { flag = awr_tribe_pulse days = 31 }
+		awr_tribe_spawn_effect = yes
+		awr_tribe_engineers_spawn_effect = yes
+		trigger_event = { id = awr_tribe.100 days = 30 }
+	}
+}
+
+# Scope: Aurora. Ziel erreicht: Flag, Toast, On-Action awr_tribes_gathered (#65 hängt dort den Krieg an)
+awr_tribe_check_gathered_effect = {
+	if = {
+		limit = {
+			awr_tribe_gathering_trigger = yes
+			awr_tribe_horde_ready_trigger = yes
+		}
+		add_character_flag = awr_tribes_gathered
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = awr_tribe_gathered_toast
+			left_icon = root
+			custom_tooltip = awr_tribe_gathered_toast_tt
+		}
+		trigger_event = { on_action = awr_tribes_gathered }
+		awr_log_effect = { MSG = "Stämme: Ziel erreicht, awr_tribes_gathered" }
+	}
+}
+
+# --- Neue Stämme ---
+
+# Scope: Aurora. Ein neuer Stammes-Auftrag im Umkreis, wenn keiner offen ist: zuerst ein früherer Stamm,
+# der sie wieder empfängt, sonst ein neuer Häuptling in einer Grafschaft in der Nähe (Steppe bevorzugt).
+awr_tribe_spawn_effect = {
+	if = {
+		limit = {
+			awr_tribe_gathering_trigger = yes
+			is_landless_adventurer = yes
+			exists = location
+			NOT = { awr_tribe_has_open_trigger = yes }
+		}
+		if = {
+			limit = {
+				any_in_list = {
+					variable = awr_tribe_chiefs
+					awr_tribe_chief_can_return_trigger = yes
+				}
+			}
+			random_in_list = {
+				variable = awr_tribe_chiefs
+				limit = { awr_tribe_chief_can_return_trigger = yes }
+				save_scope_as = awr_tribe_new_chief
+			}
+			scope:awr_tribe_new_chief = { add_character_flag = awr_tribe_returning }
+			awr_log_effect = { MSG = "Stämme: ein früherer Stamm empfängt sie wieder" }
+		}
+		else = {
+			awr_tribe_find_place_effect = yes
+			if = {
+				limit = { exists = scope:awr_tribe_place }
+				awr_tribe_create_chief_effect = yes
+			}
+		}
+		if = {
+			limit = { exists = scope:awr_tribe_new_chief }
+			awr_tribe_create_contract_effect = { TYPE = awr_tribe_contract }
+		}
+		else = {
+			awr_log_effect = { MSG = "Stämme: kein Lagerplatz im Umkreis gefunden" }
+		}
+	}
+}
+
+# Scope: Aurora. Die Ingenieure (einmal), sobald sie können (awr_tribe_engineers_can_come_trigger)
+awr_tribe_engineers_spawn_effect = {
+	if = {
+		limit = {
+			awr_tribe_gathering_trigger = yes
+			is_landless_adventurer = yes
+			exists = location
+			awr_tribe_engineers_can_come_trigger = yes
+		}
+		if = {
+			limit = {
+				any_in_list = {
+					variable = awr_tribe_chiefs
+					has_character_flag = awr_tribe_engineer
+					is_alive = yes
+					NOT = { has_character_flag = awr_tribe_away }
+				}
+			}
+			random_in_list = {
+				variable = awr_tribe_chiefs
+				limit = {
+					has_character_flag = awr_tribe_engineer
+					is_alive = yes
+					NOT = { has_character_flag = awr_tribe_away }
+				}
+				save_scope_as = awr_tribe_new_chief
+			}
+			scope:awr_tribe_new_chief = { add_character_flag = awr_tribe_returning }
+		}
+		else_if = {
+			limit = {
+				NOT = {
+					any_in_list = {
+						variable = awr_tribe_chiefs
+						has_character_flag = awr_tribe_engineer
+						is_alive = yes
+					}
+				}
+			}
+			awr_tribe_find_place_effect = yes
+			if = {
+				limit = { exists = scope:awr_tribe_place }
+				awr_tribe_create_engineer_effect = yes
+			}
+		}
+		if = {
+			limit = { exists = scope:awr_tribe_new_chief }
+			awr_tribe_create_contract_effect = { TYPE = awr_tribe_engineers_contract }
+		}
+	}
+}
+
+# Scope: Aurora. Setzt scope:awr_tribe_place: eine Grafschaft im Umkreis, Steppe und Nomaden bevorzugt
+awr_tribe_find_place_effect = {
+	random_county = {
+		limit = { awr_tribe_county_trigger = yes }
+		weight = {
+			base = 1
+			modifier = {
+				add = 4
+				title_province = { terrain = steppe }
+			}
+			modifier = {
+				add = 2
+				holder = { government_has_flag = government_is_nomadic }
+			}
+		}
+		save_scope_as = awr_tribe_place
+	}
+}
+
+# Scope: Aurora, scope:awr_tribe_place (Grafschaft). Ein neuer Häuptling im Pool dort: Kultur und Glaube des Ortes.
+# Art des Stammes: lebt der Mörder-Khan, sind manche seine Opfer (leichter) und manche fürchten ihn (schwerer).
+awr_tribe_create_chief_effect = {
+	create_character = {
+		location = scope:awr_tribe_place.title_province
+		culture = scope:awr_tribe_place.culture
+		faith = scope:awr_tribe_place.faith
+		gender = male
+		age = { 35 60 }
+		dynasty = generate
+		martial = { 8 14 }
+		prowess = { 10 18 }
+		diplomacy = { 5 12 }
+		random_traits = yes
+		save_scope_as = awr_tribe_new_chief
+	}
+	scope:awr_tribe_new_chief = {
+		add_character_flag = awr_tribe_chief
+		if = {
+			limit = {
+				exists = global_var:awr_murder_khan
+				global_var:awr_murder_khan = { is_alive = yes }
+			}
+			random_list = {
+				35 = { set_variable = { name = awr_tribe_kind value = flag:victims } }
+				25 = {
+					modifier = { # sein eigenes Land: sie fürchten ihn eher
+						add = 25
+						scope:awr_tribe_place.holder.top_liege ?= global_var:awr_murder_khan
+					}
+					set_variable = { name = awr_tribe_kind value = flag:afraid }
+				}
+				40 = { set_variable = { name = awr_tribe_kind value = flag:free } }
+			}
+		}
+		else = {
+			set_variable = { name = awr_tribe_kind value = flag:free }
+		}
+	}
+	awr_log_effect = { MSG = "Stämme: neuer Häuptling erschaffen" }
+}
+
+# Scope: Aurora, scope:awr_tribe_place. Der Meister der Ingenieure (Han oder Kitan, geflohen vor dem Krieg des Khans)
+awr_tribe_create_engineer_effect = {
+	create_character = {
+		location = scope:awr_tribe_place.title_province
+		random_culture = {
+			culture:han = { trigger = { always = yes } }
+			culture:khitan = { trigger = { always = yes } }
+		}
+		faith = scope:awr_tribe_place.faith
+		gender = male
+		age = { 40 60 }
+		dynasty = generate
+		stewardship = { 12 18 }
+		learning = { 10 16 }
+		martial = { 6 10 }
+		random_traits = yes
+		save_scope_as = awr_tribe_new_chief
+	}
+	scope:awr_tribe_new_chief = {
+		add_character_flag = awr_tribe_chief
+		add_character_flag = awr_tribe_engineer
+		set_variable = { name = awr_tribe_kind value = flag:free }
+	}
+	awr_log_effect = { MSG = "Stämme: Meister der Ingenieure erschaffen" }
+}
+
+# Scope: Aurora, scope:awr_tribe_new_chief. Der Auftrag am Lagerplatz des Häuptlings ($TYPE$)
+awr_tribe_create_contract_effect = {
+	create_task_contract = {
+		task_contract_type = $TYPE$
+		task_contract_tier = 1
+		location = scope:awr_tribe_new_chief.location
+		task_contract_employer = scope:awr_tribe_new_chief
+		save_scope_as = awr_tribe_new_contract
+	}
+	if = {
+		limit = { exists = scope:awr_tribe_new_contract }
+		scope:awr_tribe_new_chief = { add_character_flag = awr_tribe_open }
+		if = {
+			limit = {
+				NOT = {
+					is_target_in_variable_list = {
+						name = awr_tribe_chiefs
+						target = scope:awr_tribe_new_chief
+					}
+				}
+			}
+			add_to_variable_list = {
+				name = awr_tribe_chiefs
+				target = scope:awr_tribe_new_chief
+			}
+		}
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = awr_tribe_new_toast
+			left_icon = scope:awr_tribe_new_chief
+			custom_tooltip = awr_tribe_new_toast_tt
+		}
+		awr_log_effect = { MSG = "Stämme: Auftrag erstellt: $TYPE$" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Stämme: Auftrag $TYPE$ nicht erstellt" }
+	}
+}
+
+# --- Beim Stamm ---
+
+# Scope: Aurora, scope:awr_tribe_chief. Auftrag angenommen (on_accepted): Besuch beginnt mit awr_tribe.1 (Ingenieure: .40).
+# Startwert der Achtung nach der Art des Stammes; 2–3 Situationen (Ingenieure: 3).
+awr_tribe_begin_effect = {
+	set_variable = { name = awr_tribe_chief value = scope:awr_tribe_chief }
+	set_variable = { name = awr_tribe_score value = 0 }
+	set_variable = { name = awr_tribe_done value = 0 }
+	if = {
+		limit = { has_character_flag = awr_tribe_offence }
+		remove_character_flag = awr_tribe_offence
+	}
+	if = {
+		limit = { scope:awr_tribe_chief = { has_character_flag = awr_tribe_engineer } }
+		set_variable = { name = awr_tribe_total value = 3 }
+		trigger_event = { id = awr_tribe.40 days = 1 }
+	}
+	else = {
+		random_list = {
+			50 = { set_variable = { name = awr_tribe_total value = 2 } }
+			50 = { set_variable = { name = awr_tribe_total value = 3 } }
+		}
+		if = {
+			limit = { scope:awr_tribe_chief = { var:awr_tribe_kind ?= flag:victims } }
+			set_variable = { name = awr_tribe_score value = 1 }
+		}
+		else_if = {
+			limit = { scope:awr_tribe_chief = { var:awr_tribe_kind ?= flag:afraid } }
+			set_variable = { name = awr_tribe_score value = -1 }
+		}
+		trigger_event = { id = awr_tribe.1 days = 1 }
+	}
+	awr_log_effect = { MSG = "Stämme: Auftrag angenommen, Besuch beginnt" }
+}
+
+# Scope: Aurora. Im immediate jeder Situation: Häuptling als scope:awr_tribe_chief, Situation $N$ als gesehen markieren
+awr_tribe_situation_start_effect = {
+	var:awr_tribe_chief = {
+		save_scope_as = awr_tribe_chief
+		add_character_flag = awr_tribe_sit_$N$
+	}
+	add_character_flag = awr_tribe_seen_$N$
+	awr_log_effect = { MSG = "Stämme: Situation $N$" }
+}
+
+# Scope: Aurora. Setzt scope:awr_tribe_helper auf einen Gefolgsmann mit Flag $FLAG$, wenn noch keiner gesetzt ist.
+# Mehrere Aufrufe nacheinander: der erste, der da ist, hilft.
+awr_tribe_helper_effect = {
+	if = {
+		limit = {
+			NOT = { exists = scope:awr_tribe_helper }
+			any_courtier = {
+				has_character_flag = $FLAG$
+				awr_tribe_helper_ok_trigger = yes
+			}
+		}
+		random_courtier = {
+			limit = {
+				has_character_flag = $FLAG$
+				awr_tribe_helper_ok_trigger = yes
+			}
+			save_scope_as = awr_tribe_helper
+		}
+	}
+}
+
+# Scope: Aurora. Wie awr_tribe_helper_effect, für Irene (hat kein Gefolgsmann-Flag)
+awr_tribe_helper_irene_effect = {
+	if = {
+		limit = {
+			NOT = { exists = scope:awr_tribe_helper }
+			character:awr_irene ?= {
+				is_courtier_of = root
+				awr_tribe_helper_ok_trigger = yes
+			}
+		}
+		character:awr_irene = { save_scope_as = awr_tribe_helper }
+	}
+}
+
+# Scope: Aurora. Vorteil in der nächsten Probe (+awr_tribe_bonus_value), wenn der Event-Code ihn vorher gesetzt hat:
+#   save_scope_value_as = { name = awr_tribe_bonus value = yes }
+# Der gute Weg: Fertigkeitsprobe $SKILL$ gegen awr_tribe_challenge_value. Ein Helfer (scope:awr_tribe_helper) und
+# ein Vorteil (scope:awr_tribe_bonus) machen den Erfolg wahrscheinlicher. Erfolg: Achtung; sonst $FAIL$ (none, noted, offence).
+awr_tribe_good_way_effect = {
+	if = {
+		limit = { exists = scope:awr_tribe_helper }
+		custom_tooltip = awr_tribe_helper_tt
+	}
+	duel = {
+		skill = $SKILL$
+		value = awr_tribe_challenge_value
+		50 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -45
+			}
+			modifier = {
+				add = awr_tribe_helper_bonus_value
+				exists = scope:awr_tribe_helper
+			}
+			modifier = {
+				add = awr_tribe_bonus_value
+				exists = scope:awr_tribe_bonus
+			}
+			min = 5
+			desc = awr_tribe_good_success_tt
+			awr_tribe_result_effect = { RESULT = respect }
+		}
+		50 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -45
+			}
+			min = 5
+			desc = awr_tribe_good_failure_tt
+			awr_tribe_result_effect = { RESULT = $FAIL$ }
+		}
+	}
+}
+
+# Scope: Aurora. Ausgang einer Situation ($RESULT$: respect +2, noted +1, none 0, offence = Ende), dann der nächste Schritt
+awr_tribe_result_effect = {
+	awr_tribe_result_$RESULT$_effect = yes
+	hidden_effect = {
+		change_variable = { name = awr_tribe_done add = 1 }
+		awr_tribe_next_effect = yes
+	}
+}
+
+awr_tribe_result_respect_effect = {
+	custom_tooltip = awr_tribe_respect_tt
+	hidden_effect = { change_variable = { name = awr_tribe_score add = 2 } }
+}
+
+awr_tribe_result_noted_effect = {
+	custom_tooltip = awr_tribe_noted_tt
+	hidden_effect = { change_variable = { name = awr_tribe_score add = 1 } }
+}
+
+awr_tribe_result_none_effect = {
+	custom_tooltip = awr_tribe_none_tt
+}
+
+awr_tribe_result_offence_effect = {
+	custom_tooltip = awr_tribe_offence_tt
+	hidden_effect = { add_character_flag = awr_tribe_offence }
+}
+
+# Scope: Aurora. Nach jeder Situation: Beleidigung → Ende (awr_tribe.3); alle Situationen durch → Ende nach Achtung
+# (awr_tribe.2 oder .3); sonst die nächste Situation in 3–6 Tagen.
+awr_tribe_next_effect = {
+	if = {
+		limit = { has_character_flag = awr_tribe_offence }
+		trigger_event = { id = awr_tribe.3 days = 1 }
+	}
+	else_if = {
+		limit = { var:awr_tribe_done >= var:awr_tribe_total }
+		if = {
+			limit = { var:awr_tribe_score >= awr_tribe_needed_value }
+			trigger_event = { id = awr_tribe.2 days = 1 }
+		}
+		else = {
+			trigger_event = { id = awr_tribe.3 days = 1 }
+		}
+	}
+	else_if = {
+		limit = { var:awr_tribe_chief = { has_character_flag = awr_tribe_engineer } }
+		if = {
+			limit = { var:awr_tribe_done = 0 }
+			trigger_event = { id = awr_tribe.41 days = { 3 6 } }
+		}
+		else_if = {
+			limit = { var:awr_tribe_done = 1 }
+			trigger_event = { id = awr_tribe.42 days = { 3 6 } }
+		}
+		else = {
+			trigger_event = { id = awr_tribe.43 days = { 3 6 } }
+		}
+	}
+	else = {
+		awr_tribe_situation_fire_effect = yes
+	}
+}
+
+# Scope: Aurora. Eine Situation aus dem Vorrat, die bei diesem Stamm noch nicht vorkam; schon gesehene seltener.
+# Trauer nur bei Opfern des Khans, der Schamane nur einmal im Spiel, der Antrag nur, wenn sie nicht verheiratet ist.
+awr_tribe_situation_fire_effect = {
+	random_list = {
+		10 = { # Der Gast in der Jurte
+			trigger = { awr_tribe_situation_open_trigger = { N = 10 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_10 }
+			trigger_event = { id = awr_tribe.10 days = { 3 6 } }
+		}
+		10 = { # Geschenke unter Gleichen
+			trigger = { awr_tribe_situation_open_trigger = { N = 11 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_11 }
+			trigger_event = { id = awr_tribe.11 days = { 3 6 } }
+		}
+		10 = { # Geschichten am Feuer
+			trigger = { awr_tribe_situation_open_trigger = { N = 12 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_12 }
+			trigger_event = { id = awr_tribe.12 days = { 3 6 } }
+		}
+		20 = { # Trauer (nur Opfer des Khans; dort häufig)
+			trigger = {
+				awr_tribe_situation_open_trigger = { N = 13 }
+				awr_tribe_victims_trigger = yes
+			}
+			trigger_event = { id = awr_tribe.13 days = { 3 6 } }
+		}
+		10 = { # Der Schamane (einmal im Spiel)
+			trigger = {
+				awr_tribe_situation_open_trigger = { N = 14 }
+				NOT = { has_character_flag = awr_tribe_seen_14 }
+			}
+			trigger_event = { id = awr_tribe.14 days = { 3 6 } }
+		}
+		10 = { # Das Sommerfest
+			trigger = { awr_tribe_situation_open_trigger = { N = 15 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_15 }
+			trigger_event = { id = awr_tribe.15 days = { 3 6 } }
+		}
+		10 = { # Die große Treibjagd
+			trigger = { awr_tribe_situation_open_trigger = { N = 16 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_16 }
+			trigger_event = { id = awr_tribe.16 days = { 3 6 } }
+		}
+		10 = { # Wölfe an der Herde
+			trigger = { awr_tribe_situation_open_trigger = { N = 17 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_17 }
+			trigger_event = { id = awr_tribe.17 days = { 3 6 } }
+		}
+		10 = { # Ein harter Winter
+			trigger = { awr_tribe_situation_open_trigger = { N = 18 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_18 }
+			trigger_event = { id = awr_tribe.18 days = { 3 6 } }
+		}
+		10 = { # Gestohlene Pferde (bei Angst vor dem Khan häufiger: seine Vorreiter)
+			trigger = { awr_tribe_situation_open_trigger = { N = 19 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_19 }
+			modifier = { factor = 2 var:awr_tribe_chief = { var:awr_tribe_kind ?= flag:afraid } }
+			trigger_event = { id = awr_tribe.19 days = { 3 6 } }
+		}
+		10 = { # Ein krankes Kind
+			trigger = { awr_tribe_situation_open_trigger = { N = 20 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_20 }
+			trigger_event = { id = awr_tribe.20 days = { 3 6 } }
+		}
+		10 = { # Streit um eine Weide
+			trigger = { awr_tribe_situation_open_trigger = { N = 21 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_21 }
+			trigger_event = { id = awr_tribe.21 days = { 3 6 } }
+		}
+		10 = { # Ein Pferdehandel
+			trigger = { awr_tribe_situation_open_trigger = { N = 22 } }
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_22 }
+			trigger_event = { id = awr_tribe.22 days = { 3 6 } }
+		}
+		5 = { # Ein Antrag
+			trigger = {
+				awr_tribe_situation_open_trigger = { N = 23 }
+				is_married = no
+			}
+			modifier = { factor = 0.3 has_character_flag = awr_tribe_seen_23 }
+			trigger_event = { id = awr_tribe.23 days = { 3 6 } }
+		}
+	}
+}
+
+# Scope: Aurora. Den laufenden Stammes-Auftrag abschließen ($REWARD$: success_standard, success_critical, failure_standard)
+awr_tribe_complete_effect = {
+	random_character_active_contract = {
+		limit = { awr_tribe_contract_type_trigger = yes }
+		complete_task_contract = $REWARD$
+	}
+}
+
+# Scope: Aurora. Ende des Besuchs (on_completed, on_invalidated): Variablen weg
+awr_tribe_cleanup_effect = {
+	remove_variable = awr_tribe_chief
+	remove_variable = awr_tribe_score
+	remove_variable = awr_tribe_done
+	remove_variable = awr_tribe_total
+	if = {
+		limit = { has_character_flag = awr_tribe_offence }
+		remove_character_flag = awr_tribe_offence
+	}
+}
+
+# --- Lohn (aus den Aufträgen, root = Auftrag) ---
+
+# Scope: Aurora, scope:awr_tribe_chief. Der Stamm reitet mit ihr: $SIZE$ × 100 Berittene Bogenschützen
+awr_tribe_reward_effect = {
+	create_maa_regiment = {
+		type = horse_archers
+		check_can_recruit = no
+		size = $SIZE$
+	}
+	add_prestige = medium_prestige_gain
+	hidden_effect = {
+		scope:awr_tribe_chief = { add_character_flag = awr_tribe_joined }
+		change_variable = { name = awr_tribes_joined add = 1 }
+		awr_tribe_check_gathered_effect = yes
+	}
+	awr_log_effect = { MSG = "Stämme: ein Stamm reitet mit ihr" }
+}
+
+# Scope: Aurora, scope:awr_tribe_chief. Die Ingenieure kommen: $SIZE$ × 10 Belagerungstürme
+awr_tribe_engineers_reward_effect = {
+	create_maa_regiment = {
+		type = siege_tower
+		check_can_recruit = no
+		size = $SIZE$
+	}
+	add_prestige = minor_prestige_gain
+	hidden_effect = {
+		scope:awr_tribe_chief = { add_character_flag = awr_tribe_joined }
+		add_character_flag = awr_tribe_engineers_joined
+	}
+	awr_log_effect = { MSG = "Stämme: die Ingenieure kommen" }
+}
+
+# Scope: Aurora, scope:awr_tribe_chief. Der Stamm bleibt fern; nach einem Jahr kann sie wiederkommen
+awr_tribe_failure_effect = {
+	custom_tooltip = awr_tribe_away_tt
+	add_prestige = minor_prestige_loss
+	hidden_effect = {
+		scope:awr_tribe_chief = {
+			add_character_flag = { flag = awr_tribe_away days = 365 }
+		}
+	}
+	awr_log_effect = { MSG = "Stämme: ein Stamm bleibt fern" }
+}

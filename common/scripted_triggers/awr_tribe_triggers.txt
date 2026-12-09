@@ -1,0 +1,111 @@
+﻿# Alle Wege führen nach Rom – Stammes-Aufträge (Issue #64, Plan 3.6). Effekte: awr_tribe_effects.txt
+
+# Scope: Aurora. Sammelt sie die Stämme? Nach dem Schwur, bis das Ziel erreicht ist.
+awr_tribe_gathering_trigger = {
+	character:awr_aurora ?= this
+	is_alive = yes
+	awr_oath_sworn_trigger = yes
+	NOT = { has_character_flag = awr_tribes_gathered }
+}
+
+# Scope: Aurora (oder ihr Erbe). Genug Reiter für den Krieg gegen den Mörder-Khan (für #65 D5):
+# mindestens awr_tribe_horde_goal_value Soldaten vom Basistyp Berittene Bogenschützen
+awr_tribe_horde_ready_trigger = {
+	number_maa_soldiers_of_base_type = {
+		type = archer_cavalry
+		value >= awr_tribe_horde_goal_value
+	}
+}
+
+# Scope: Aurora. Die Stämme sind gesammelt (Flag, einmal gesetzt; danach #65)
+awr_tribes_gathered_trigger = {
+	has_character_flag = awr_tribes_gathered
+}
+
+# Scope: task_contract. Ein Stammes-Auftrag oder der Auftrag der Ingenieure
+awr_tribe_contract_type_trigger = {
+	OR = {
+		has_task_contract_type = awr_tribe_contract
+		has_task_contract_type = awr_tribe_engineers_contract
+	}
+}
+
+# Scope: Aurora. Ist sie gerade bei einem Stamm (angenommener Auftrag, Situationen laufen)?
+awr_tribe_in_progress_trigger = {
+	exists = var:awr_tribe_chief
+	any_character_active_contract = { awr_tribe_contract_type_trigger = yes }
+}
+
+# Scope: Aurora. Steht schon ein Stamm offen (Auftrag da, angenommen oder nicht)? Ingenieure zählen nicht mit.
+awr_tribe_has_open_trigger = {
+	any_in_list = {
+		variable = awr_tribe_chiefs
+		has_character_flag = awr_tribe_open
+		NOT = { has_character_flag = awr_tribe_engineer }
+	}
+}
+
+# Scope: Aurora. Steht der Auftrag der Ingenieure offen?
+awr_tribe_engineers_open_trigger = {
+	any_in_list = {
+		variable = awr_tribe_chiefs
+		has_character_flag = awr_tribe_open
+		has_character_flag = awr_tribe_engineer
+	}
+}
+
+# Scope: Aurora. Können die Ingenieure kommen? Einmal; nach dem ersten Stamm; erst wenn der Krieg des Khans
+# gegen die Liao begonnen hat (sie fliehen vor ihm).
+awr_tribe_engineers_can_come_trigger = {
+	NOT = { has_character_flag = awr_tribe_engineers_joined }
+	exists = var:awr_tribes_joined
+	var:awr_tribes_joined >= 1
+	has_global_variable = awr_khan_war_started
+	NOT = { awr_tribe_engineers_open_trigger = yes }
+}
+
+# Scope: Grafschaft, root = Aurora. Hier kann ein Stamm lagern: im Umkreis ihres Lagers, nicht in ihrer eigenen Grafschaft.
+awr_tribe_county_trigger = {
+	exists = holder
+	NOT = { this = root.location.county }
+	squared_distance = {
+		target = root.location
+		value < awr_tribe_radius_sq_value
+	}
+}
+
+# Scope: Charakter (Häuptling), root = Aurora. Ein früherer Stamm, zu dem sie zurückkehren kann
+# ("Failure: … she can come back later"): lebt, ist nicht schon mit ihr geritten, keine Auszeit, in der Nähe.
+awr_tribe_chief_can_return_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	is_ruler = no
+	NOT = { has_character_flag = awr_tribe_joined }
+	NOT = { has_character_flag = awr_tribe_open }
+	NOT = { has_character_flag = awr_tribe_away }
+	NOT = { has_character_flag = awr_tribe_engineer }
+	exists = location
+	location = {
+		squared_distance = {
+			target = root.location
+			value < awr_tribe_radius_sq_value
+		}
+	}
+}
+
+# Scope: Charakter. Ein Gefolgsmann, der in einer Situation helfen kann
+awr_tribe_helper_ok_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	is_adult = yes
+}
+
+# Scope: Aurora. Ist Situation $N$ bei diesem Stamm noch nicht vorgekommen?
+awr_tribe_situation_open_trigger = {
+	var:awr_tribe_chief = { NOT = { has_character_flag = awr_tribe_sit_$N$ } }
+}
+
+# Scope: Aurora. Stamm des Mörder-Khans Opfer? (Situation "Trauer")
+awr_tribe_victims_trigger = {
+	var:awr_tribe_chief = { var:awr_tribe_kind ?= flag:victims }
+}

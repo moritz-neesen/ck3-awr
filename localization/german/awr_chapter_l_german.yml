@@ -299,7 +299,7 @@
  awr_aurora_chapter_4_goal:0 "Ich erobere ein [kingdom|E] in der [Concept('the_great_steppe','Großen Steppe')|E]."
  awr_aurora_chapter_4_head:0 "#T Kapitel IV · Die Horde#!"
  awr_aurora_chapter_4_how:0 "#bold Hinweis#!\nNehmt Ihr einem [Concept('nomad','Nomaden')|E] sein Land, übernehmt Ihr seine Lebensweise."
- awr_aurora_chapter_4_info:0 "$awr_aurora_chapter_4_head$\n$awr_aurora_chapter_4_goal$\n[Story.GetOwner.Custom('AwrAuroraConquerorLine')]\n[Story.GetOwner.Custom('AwrAuroraSteppeLine')]\n\n$awr_aurora_chapter_4_how$"
+ awr_aurora_chapter_4_info:0 "$awr_aurora_chapter_4_head$\n$awr_aurora_chapter_4_goal$\n[Story.GetOwner.Custom('AwrAuroraTribesLine')]\n[Story.GetOwner.Custom('AwrAuroraConquerorLine')]\n[Story.GetOwner.Custom('AwrAuroraSteppeLine')]\n\n$awr_aurora_chapter_4_how$"
  awr_aurora_chapter_5_decision_tooltip:0 "Schließt das vierte Kapitel Eurer Geschichte ab. Sind alle Ziele 60 Tage lang erfüllt, schließt es auch von selbst ab."
  awr_aurora_chapter_5_goal:0 "Ich werde zur Herrin der [Concept('the_great_steppe','Großen Steppe')|E]."
  awr_aurora_chapter_5_head:0 "#T Kapitel V · Das Imperium#!"

@@ -1,0 +1,17 @@
+﻿# Alle Wege führen nach Rom – Stammes-Aufträge (Issue #64, Plan 3.6). Effekte: awr_tribe_effects.txt
+# On-Actions werden nur über "on_actions = { ... }" ergänzt (Listen werden zusammengeführt).
+
+# Der Schwur ist geleistet (#63, awr_oath_complete_effect): die Stämme sammeln. Scope: Aurora
+awr_oath_sworn = {
+	on_actions = { awr_tribe_on_oath }
+}
+
+awr_tribe_on_oath = {
+	effect = { awr_tribe_start_effect = yes }
+}
+
+# Eigene On-Action für #65 (D5): Aurora hat genug Reiter (awr_tribe_horde_ready_trigger), die Stämme sind gesammelt.
+# Hier den Krieg anhängen ("she rides out in front of her horde"). Scope: Aurora
+awr_tribes_gathered = {
+	effect = { awr_log_effect = { MSG = "On-Action awr_tribes_gathered" } }
+}

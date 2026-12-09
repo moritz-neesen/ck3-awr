@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Kapitel IV, sofort ein Stammes-Auftrag in der Nähe (#64); Schwur-Zustand ohne Events, falls nötig
+awr_test_aurora_tribes_effect = yes
