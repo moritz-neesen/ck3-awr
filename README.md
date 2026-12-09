@@ -71,7 +71,8 @@ gehört nicht ins Repo (siehe `.gitignore`), weil der Pfad bei jedem anders ist.
   Eigene Dateien bekommen das Präfix `awr_`, damit sie nicht kollidieren.
 - Möglichst keine ganzen Vanilla-Dateien kopieren. Jede Kopie blockiert
   künftige Paradox-Änderungen. Wenn doch: im Dateikopf vermerken, woher.
-- Workshop-Upload ohne `.git`.
+- Workshop-Upload ohne `.git` und `.claude`.
+- Englische Texte nach den Claude-Skills in `.claude/skills/`: `ck3-event-writing` (Events) und `ck3-ui-text` (Decisions, Tooltips, Konzepte, Modifier, Toasts, Contracts).
 
 ## Enthaltene Mods
 

@@ -1,6 +1,7 @@
 ﻿# AWR conventions for texts and scripts
 
 ## Texts (localization)
+- English style rules with vanilla numbers: skills `ck3-event-writing` (events) and `ck3-ui-text` (decisions, tooltips, concepts, modifiers, toasts, contracts) in `.claude/skills/`.
 - Every key exists in German **and** English, with a real translation in each language (also titles, chapter and event names).
   Exceptions: proper names, Latin ("Pax Mundi", "Omnes viae Romam ducunt", mottos) and pure script expressions.
   Check: `python3 tools/check_loc.py`
@@ -25,7 +26,8 @@ Follows vanilla (checked in 1.20.1.1, for example `grand_ambitions.0001`, `story
 | Hints for events | In a `custom_tooltip` on the option | Ihr / Euer / Euch (capitalised) | you / your |
 | Story description and chapter goal (first sentence) | First person of the character | ich / mein | I / my |
 | Story window: hints, rules, status lines, labels, counter tooltips | Second person, as vanilla | Ihr / Euer / Euch (capitalised) | you / your |
-| Decisions: tooltips, goal conditions, game concepts, modifiers | Second person, as vanilla | Ihr / Euer / Euch (capitalised) | you / your |
+| Decisions: tooltips, goal conditions | Second person, as vanilla | Ihr / Euer / Euch (capitalised) | you / your |
+| Game concepts, modifiers, traits | Third person, as vanilla ("A … is", "This character …"); "you" only for a rule that addresses the player | er / sie / dieser Charakter | this character |
 | Direct speech in events | As the speaker would talk: servants and subjects use "Ihr" to the character, lovers may use "du" | | |
 
 Never address the player with "du" in German UI texts.
