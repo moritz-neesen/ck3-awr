@@ -598,3 +598,25 @@ awr_test_aurora_stranger_effect = {
 		awr_stranger_appear_effect = { LINE = $LINE$ }
 	}
 }
+
+# ===== Gejagt, Stufe Osten (Issue #47) =====
+
+# Scope: Aurora. Gejagt in Konstantinopel: Lager dorthin, Stufe neu (Osten), dann ein Osten-Event jetzt (ohne Abklingzeit)
+awr_test_aurora_hunted_east_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		if = {
+			limit = { NOT = { has_character_flag = awr_hunted } }
+			add_character_flag = awr_hunted
+		}
+		awr_test_aurora_move_effect = { PROVINCE = title:c_byzantion.title_province }
+		set_variable = { name = awr_hunted_tier value = 1 } # der Ort ist nach dem Umzug evtl. noch nicht neu; der Monatswurf rechnet nach
+		if = {
+			limit = { has_character_flag = awr_hunted_event_cooldown }
+			remove_character_flag = awr_hunted_event_cooldown
+		}
+		awr_hunted_pick_event_effect = yes
+		awr_log_effect = { MSG = "Test: Gejagt, Osten (Konstantinopel)" }
+	}
+	else = { awr_log_effect = { MSG = "Test: hunted_east nur für Aurora" } }
+}

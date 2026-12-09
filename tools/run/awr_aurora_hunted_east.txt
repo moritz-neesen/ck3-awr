@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Gejagt in Konstantinopel (Stufe Osten), ein Osten-Event jetzt (Issue #47)
+awr_test_aurora_hunted_east_effect = yes

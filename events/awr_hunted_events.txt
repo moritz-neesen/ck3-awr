@@ -368,7 +368,15 @@ awr_hunted.10 = {
 awr_hunted.20 = {
 	type = character_event
 	title = awr_hunted.20.t
-	desc = awr_hunted.20.desc
+	desc = {
+		first_valid = {
+			triggered_desc = { # Osten: ein Archont oder örtlicher Herr hört vom Gold des Papstes (Issue #47)
+				trigger = { scope:awr_aurora.var:awr_hunted_tier ?= 1 }
+				desc = awr_hunted.20.desc_east
+			}
+			desc = awr_hunted.20.desc
+		}
+	}
 	theme = intrigue
 	left_portrait = {
 		character = root
@@ -390,6 +398,10 @@ awr_hunted.20 = {
 
 	immediate = {
 		add_character_flag = { flag = awr_apprehend_asked years = 5 } # erst hier, sonst scheitert die Prüfung oben
+		if = { # Osten: ein Nichtkatholik darf sie dann auch an den Papst verkaufen (awr_aurora_captured_on_action, Issue #47)
+			limit = { NOT = { faith = faith:catholic } }
+			add_character_flag = { flag = awr_pope_gold_hunter years = 5 }
+		}
 		if = { # erster Versuch: die KI greift fast sicher zu
 			limit = { scope:awr_aurora = { has_character_flag = awr_apprehend_first } }
 			add_character_flag = { flag = awr_apprehend_first_asked days = 30 }
@@ -425,6 +437,7 @@ awr_hunted.20 = {
 	option = { # Heimlich entführen lassen (Komplott). KI: nur mit Ränkeschmied-Charakter, ohne anderes Komplott gegen sie
 		name = awr_hunted.20.c
 		trigger = {
+			scope:awr_aurora.location ?= { geographical_region = world_europe } # außerhalb Europas endet das Komplott sofort (awr_hunted_range_check_effect)
 			trigger_if = { # erster Versuch: die KI nimmt sicher "Festnehmen"
 				limit = { is_ai = yes }
 				NOT = { has_character_flag = awr_apprehend_first_asked }
@@ -491,7 +504,15 @@ awr_hunted.20 = {
 awr_hunted.21 = {
 	type = character_event
 	title = awr_hunted.21.t
-	desc = awr_hunted.21.desc
+	desc = {
+		first_valid = {
+			triggered_desc = { # Osten (Issue #47)
+				trigger = { var:awr_hunted_tier ?= 1 }
+				desc = awr_hunted.21.desc_east
+			}
+			desc = awr_hunted.21.desc
+		}
+	}
 	theme = martial
 	left_portrait = {
 		character = root
@@ -570,7 +591,15 @@ awr_hunted.23 = {
 awr_hunted.30 = {
 	type = character_event
 	title = awr_hunted.30.t
-	desc = awr_hunted.30.desc
+	desc = {
+		first_valid = {
+			triggered_desc = { # Osten: ein Nichtkatholik verkauft sie an den Papst der Lateiner (Issue #47)
+				trigger = { NOT = { faith = faith:catholic } }
+				desc = awr_hunted.30.desc_east
+			}
+			desc = awr_hunted.30.desc
+		}
+	}
 	theme = prison
 	left_portrait = {
 		character = root
@@ -586,7 +615,10 @@ awr_hunted.30 = {
 			is_alive = yes
 			is_imprisoned_by = root
 		}
-		faith = faith:catholic
+		OR = {
+			faith = faith:catholic
+			has_character_flag = awr_pope_gold_hunter # Osten (awr_hunted.20, Issue #47)
+		}
 	}
 
 	immediate = {
@@ -676,5 +708,188 @@ awr_hunted.34 = {
 	option = {
 		name = awr_hunted.34.a
 		add_stress = medium_stress_gain
+	}
+}
+
+# ===== Osten (Stufe 1, Issue #47): byzantinisches Reich und der Weg nach Jerusalem =====
+# Keine päpstlichen Häscher, aber Archonten und örtliche Herren, die das Gold des Papstes wollen.
+# Auswahl: awr_hunted_pick_east_event_effect. Jedes Event höchstens einmal.
+
+# .40 – Am Tisch des Archonten: der Gastgeber hat vom Gold des Papstes gehört
+awr_hunted.40 = {
+	type = character_event
+	title = awr_hunted.40.t
+	desc = awr_hunted.40.desc
+	theme = diplomacy
+	override_background = { reference = ep3_byzantine_feast }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_host
+		animation = scheme
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+		location.county.holder ?= {
+			is_ai = yes
+			NOT = { this = root }
+		}
+	}
+	immediate = {
+		add_character_flag = awr_hunted_40_done
+		awr_hunted_save_companions_effect = yes
+		location.county.holder = { save_scope_as = awr_host }
+	}
+	option = { # vor dem Nachtisch gehen
+		name = awr_hunted.40.a
+		domicile ?= { change_provisions = minor_provisions_loss }
+		add_stress = minor_stress_gain
+	}
+	option = { # an den Vater erinnern
+		name = awr_hunted.40.b
+		random_list = {
+			50 = {
+				desc = awr_hunted.40.b.ok
+				modifier = { add = root.diplomacy }
+				add_prestige = minor_prestige_gain
+				scope:awr_host = {
+					add_opinion = {
+						target = root
+						modifier = respect_opinion
+						opinion = 10
+					}
+				}
+			}
+			50 = {
+				desc = awr_hunted.40.b.fail
+				add_stress = minor_stress_gain
+				custom_tooltip = awr_hunted_word_spreads_tt
+				awr_hunted_word_spreads_effect = yes
+			}
+		}
+	}
+	option = { # das Gold des Papstes überbieten
+		name = awr_hunted.40.c
+		trigger = { gold >= 25 }
+		remove_short_term_gold = 25
+		scope:awr_host = {
+			add_opinion = {
+				target = root
+				modifier = respect_opinion
+				opinion = 10
+			}
+		}
+	}
+}
+
+# .41 – Ein Lateiner auf dem Markt erkennt die Sonne der Valerier
+awr_hunted.41 = {
+	type = character_event
+	title = awr_hunted.41.t
+	desc = awr_hunted.41.desc
+	theme = intrigue
+	override_background = { reference = ep3_medi_market }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_latin
+		animation = personality_cynical
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+		location = { has_holding = yes }
+	}
+	immediate = {
+		add_character_flag = awr_hunted_41_done
+		awr_hunted_save_companions_effect = yes
+		create_character = {
+			age = { 30 50 }
+			gender_female_chance = 0
+			culture = culture:lombard
+			faith = faith:catholic
+			dynasty = none
+			location = root.location
+			trait = greedy
+			save_scope_as = awr_latin
+		}
+	}
+	option = { # Leon bringt ihn zum Hafen
+		name = awr_hunted.41.a
+		trigger = { exists = scope:awr_leon }
+		add_stress = minor_stress_loss
+	}
+	option = { # für sein Schweigen zahlen
+		name = awr_hunted.41.b
+		trigger = { gold >= 15 }
+		remove_short_term_gold = 15
+	}
+	option = { # nach Neapel fragen
+		name = awr_hunted.41.c
+		random_list = {
+			50 = {
+				desc = awr_hunted.41.c.ok
+				modifier = { add = root.intrigue }
+				add_prestige = minor_prestige_gain
+			}
+			50 = {
+				desc = awr_hunted.41.c.fail
+				custom_tooltip = awr_hunted_word_spreads_tt
+				awr_hunted_word_spreads_effect = yes
+			}
+		}
+	}
+}
+
+# .42 – Der Zoll an der Brücke: die Männer eines örtlichen Herrn haben vom Gold gehört
+awr_hunted.42 = {
+	type = character_event
+	title = awr_hunted.42.t
+	desc = awr_hunted.42.desc
+	theme = travel
+	override_background = { reference = ep2_travel_bridge }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_hunted
+		location.county.holder ?= { NOT = { this = root } }
+	}
+	immediate = {
+		add_character_flag = awr_hunted_42_done
+		awr_hunted_save_companions_effect = yes
+		location.county.holder = { save_scope_as = awr_host }
+	}
+	option = { # den Zoll zweimal zahlen
+		name = awr_hunted.42.a
+		trigger = { gold >= 20 }
+		remove_short_term_gold = 20
+	}
+	option = { # es ist nur ein Mantel
+		name = awr_hunted.42.b
+		random_list = {
+			50 = {
+				desc = awr_hunted.42.b.ok
+				modifier = { add = root.diplomacy }
+				add_stress = minor_stress_loss
+			}
+			50 = {
+				desc = awr_hunted.42.b.fail
+				add_stress = minor_stress_gain
+				custom_tooltip = awr_hunted_word_spreads_tt
+				awr_hunted_word_spreads_effect = yes
+			}
+		}
+	}
+	option = { # umkehren, eine andere Furt suchen
+		name = awr_hunted.42.c
+		domicile ?= { change_provisions = medium_provisions_loss }
 	}
 }

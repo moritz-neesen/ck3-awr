@@ -14,7 +14,7 @@
  awr_road.7.t:0 "The Great Church"
  awr_road.7.desc:0 "I have never seen anything as large as the Hagia Sophia. The dome floats above me as if nothing holds it up, and the light falls through forty windows at once.\n\nI kneel where Irene shows me, among Greek women in dark veils, and for the first time since Naples I am not afraid. I pray for my father. I pray for Irene's tired feet. And then I stop praying, because the light is moving.\n\nIt gathers on the floor in front of me, bright as the sun over the mountains on the morning we fled. In it I see roads: east to the grass, south to the deserts, and at the end of all of them, Naples. Lux lucit in tenebris.\n\nWhen I look up, the light is only light again. But I know where I must go."
  awr_road.7.a:0 "“I will follow it.”"
- awr_road.7.a.tt:0 "#bold Chapter II: Following the Light begins.#!\nFind your nine followers on the roads of the world, and see its [awr_wonders|E]. The light will show you the way.\nThe Pope's men no longer hunt you."
+ awr_road.7.a.tt:0 "#bold Chapter II: Following the Light begins.#!\nFind your nine followers on the roads of the world, and see its [awr_wonders|E]. The light will show you the way.\nUntil you reach Jerusalem, a lord may still try to seize you for the Pope's gold."
  awr_rest_toast_t:0 "We Rest"
  awr_rest_toast_tt:0 "The camp rests for a few days before it moves on."
  awr_road.8.t:0 "Hands on Me"

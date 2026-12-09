@@ -14,7 +14,7 @@
  awr_road.7.t:0 "Die Große Kirche"
  awr_road.7.desc:0 "Nie habe ich etwas so Großes gesehen wie die Hagia Sophia. Die Kuppel schwebt über mir, als hielte sie nichts, und das Licht fällt durch vierzig Fenster zugleich.\n\nIch knie, wo Irene es mir zeigt, zwischen griechischen Frauen in dunklen Schleiern, und zum ersten Mal seit Neapel habe ich keine Angst. Ich bete für meinen Vater. Ich bete für Irenes müde Füße. Und dann höre ich auf zu beten, denn das Licht bewegt sich.\n\nEs sammelt sich vor mir auf dem Boden, hell wie die Sonne über den Bergen am Morgen unserer Flucht. Darin sehe ich Straßen: nach Osten ins Gras, nach Süden in die Wüsten, und am Ende aller Straßen Neapel. Lux lucit in tenebris.\n\nAls ich aufblicke, ist das Licht wieder nur Licht. Aber ich weiß, wohin ich gehen muss."
  awr_road.7.a:0 "»Ich werde ihm folgen.«"
- awr_road.7.a.tt:0 "#bold Kapitel II: Dem Licht folgen beginnt.#!\nFindet Eure neun Gefolgsleute auf den Straßen der Welt und seht ihre [Concept('awr_wonder','Wunder')|E]. Das Licht wird Euch den Weg zeigen.\nDie Männer des Papstes jagen Euch nicht mehr."
+ awr_road.7.a.tt:0 "#bold Kapitel II: Dem Licht folgen beginnt.#!\nFindet Eure neun Gefolgsleute auf den Straßen der Welt und seht ihre [Concept('awr_wonder','Wunder')|E]. Das Licht wird Euch den Weg zeigen.\nBis Ihr Jerusalem erreicht, könnte ein Herr noch versuchen, Euch für das Gold des Papstes festzunehmen."
  awr_rest_toast_t:0 "Rast"
  awr_rest_toast_tt:0 "Das Lager rastet ein paar Tage, bevor es weiterzieht."
  awr_road.8.t:0 "Hände an mir"

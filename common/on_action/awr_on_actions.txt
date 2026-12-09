@@ -345,7 +345,12 @@ awr_aurora_captured_on_action = {
 		character:awr_aurora ?= this
 		has_character_flag = awr_hunted
 		exists = scope:imprisoner
-		scope:imprisoner = { faith = faith:catholic } # nur Katholiken verkaufen sie an den Papst
+		scope:imprisoner = {
+			OR = {
+				faith = faith:catholic # Katholiken verkaufen sie an den Papst
+				has_character_flag = awr_pope_gold_hunter # im Osten auch ein Archont oder örtlicher Herr (awr_hunted.20, Issue #47)
+			}
+		}
 		NOT = { global_var:awr_bull_pope ?= scope:imprisoner }
 	}
 	effect = {

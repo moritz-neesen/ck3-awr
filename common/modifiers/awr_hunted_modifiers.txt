@@ -1,0 +1,4 @@
+﻿# Aurora, Gejagt – Stufe Osten (Issue #47): byzantinisches Reich und der Weg nach Jerusalem (awr_hunted_update_effect)
+awr_hunted_east_modifier = { # nur Anzeige; die Gefahr sind die Festnahmen (awr_hunted_apprehend_roll_effect)
+	icon = intrigue_negative
+}

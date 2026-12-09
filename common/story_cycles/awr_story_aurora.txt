@@ -114,12 +114,12 @@ awr_story_aurora = {
 		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
 	}
 
-	# Kapitel I (On the Run): Gejagt – Stufe nach Entfernung von Rom und seltene Ereignisse (awr_hunted_effects.txt)
+	# Gejagt – Stufe nach Entfernung von Rom und seltene Ereignisse (awr_hunted_effects.txt); bis Jerusalem, also auch in Kapitel II (Issue #47)
 	effect_group = {
 		months = 1
 		trigger = {
 			exists = story_owner
-			var:awr_chapter = 1
+			var:awr_chapter <= 2
 		}
 		triggered_effect = {
 			trigger = { story_owner = { has_character_flag = awr_hunted } }

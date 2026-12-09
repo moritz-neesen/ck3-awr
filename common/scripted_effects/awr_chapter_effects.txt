@@ -36,11 +36,12 @@ awr_chapter_complete_effect = {
 # Schließt in der Hagia Sophia ab (awr_road.7); awr_chapter.5 ist versteckt, das Event selbst ist die Szene.
 awr_aurora_chapter_1_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.5 TOAST = awr_chapter_toast_aurora_1 PRESTIGE = 200 }
-	awr_hunted_end_effect = yes # Gejagt endet mit Kapitel I
+	# Gejagt endet nicht hier, sondern in Jerusalem (awr_hunted_range_check_effect, Issue #47)
 }
 # Aurora, Kapitel II – Wandering the World
 awr_aurora_chapter_2_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.1 TOAST = awr_chapter_toast_aurora_2 PRESTIGE = 300 }
+	awr_hunted_end_effect = yes # Rückfall: Gejagt endet spätestens mit Kapitel II (Issue #47)
 }
 
 awr_aurora_chapter_3_complete_effect = {
