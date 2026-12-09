@@ -2,13 +2,17 @@
 # Vanillas Provinz-Effekte beim Reisen (on_travel_plan_movement) laufen nur für erwachsene Herrscher.
 # Darum: on_domicile_moved (jede Provinz, die das Lager durchquert, auch als Kind) → awr_aurora_step_effect.
 # Der Puls awr_aurora.1 (alle 2 Tage) prüft nur noch, was nicht an Bewegung hängt.
-# Gaben wirken nur, solange der Gefolgsmann seine Lagerposition hat und Aurora unter 16 ist (awr_follower_perks_active_trigger).
+# Gaben wirken, solange der Gefolgsmann seine Lagerposition hat und das Lager besteht (awr_follower_perks_active_trigger),
+# und nicht, wenn Aurora das gleiche Perk schon selbst hat (Issue #49).
 
 # Scope: Aurora. Alle 2 Tage (awr_aurora.1)
 awr_aurora_pulse_effect = {
 	# Been There, Done That (Gelehrte): Marker für die überschriebenen Vanilla-Werte (zz_awr_poi_values.txt)
 	if = {
-		limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_scholar POSITION = court_physician_court_position } }
+		limit = {
+			awr_follower_perks_active_trigger = { FLAG = awr_follower_scholar POSITION = court_physician_court_position }
+			NOT = { has_perk = been_there_done_that_perk }
+		}
 		if = {
 			limit = { NOT = { has_character_flag = awr_perk_been_there } }
 			add_character_flag = awr_perk_been_there
@@ -72,6 +76,7 @@ awr_aurora_province_effect = {
 	if = {
 		limit = {
 			awr_follower_perks_active_trigger = { FLAG = awr_follower_caravan POSITION = travel_leader_court_position }
+			NOT = { has_perk = far_and_wide_perk }
 			location = { has_holding = yes }
 		}
 		add_prestige_experience = 10
@@ -80,6 +85,7 @@ awr_aurora_province_effect = {
 	if = {
 		limit = {
 			awr_follower_perks_active_trigger = { FLAG = awr_follower_merchant POSITION = quartermaster_camp_officer }
+			NOT = { has_perk = fearful_troops_perk } # für Abenteurer: High-stakes Bartering
 			location.available_loot > 0
 			NOT = { is_target_in_variable_list = { name = awr_haggle_provinces target = location } }
 		}
@@ -134,9 +140,12 @@ awr_aurora_province_effect = {
 			}
 		}
 	}
-	# Alter Soldat – Just One More Hill: Kampfkraft und Reisenden-Trait für das Kind
+	# Alter Soldat – Just One More Hill: Kampfkraft und Reisenden-Trait
 	if = {
-		limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_soldier POSITION = second_camp_officer } }
+		limit = {
+			awr_follower_perks_active_trigger = { FLAG = awr_follower_soldier POSITION = second_camp_officer }
+			NOT = { has_perk = just_one_more_hill_perk }
+		}
 		random = {
 			chance = 3
 			if = {
@@ -173,7 +182,10 @@ awr_aurora_province_effect = {
 awr_aurora_arrival_effect = {
 	# Alter Soldat – Finally There
 	if = {
-		limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_soldier POSITION = second_camp_officer } }
+		limit = {
+			awr_follower_perks_active_trigger = { FLAG = awr_follower_soldier POSITION = second_camp_officer }
+			NOT = { has_perk = finally_there_perk }
+		}
 		add_prestige = minor_prestige_gain
 		add_stress = minor_stress_loss
 	}
@@ -181,6 +193,7 @@ awr_aurora_arrival_effect = {
 	if = {
 		limit = {
 			awr_follower_perks_active_trigger = { FLAG = awr_follower_bard POSITION = master_bard_camp_officer }
+			NOT = { has_perk = roaming_perk } # Storyteller
 			has_variable = awr_journey_provinces
 			var:awr_journey_provinces >= 1
 		}
@@ -205,6 +218,7 @@ awr_aurora_poi_visit_effect = {
 			limit = {
 				has_character_flag = awr_follower_smuggler_friend # erst nach awr_follower.22
 				awr_follower_perks_active_trigger = { FLAG = awr_follower_smuggler POSITION = head_porter_camp_officer }
+				NOT = { has_perk = organized_muster_rolls_perk } # für Abenteurer: See How It's Done
 			}
 			add_gold = awr_smuggler_poi_gold_value # 1.21: Vanilla-Wert fiel von 20 auf 2 (Issue 012)
 		}
@@ -212,6 +226,7 @@ awr_aurora_poi_visit_effect = {
 		if = {
 			limit = {
 				awr_follower_perks_active_trigger = { FLAG = awr_follower_chaplain POSITION = camp_priest_camp_officer }
+				NOT = { has_perk = church_and_state_perk } # Visiting Churches
 				$PROVINCE$ = {
 					OR = {
 						has_travel_point_of_interest = poi_special_buildings_religious
@@ -224,7 +239,10 @@ awr_aurora_poi_visit_effect = {
 		}
 		# Barde – Destination Focus: Prestige je Wahrzeichen
 		if = {
-			limit = { awr_follower_perks_active_trigger = { FLAG = awr_follower_bard POSITION = master_bard_camp_officer } }
+			limit = {
+				awr_follower_perks_active_trigger = { FLAG = awr_follower_bard POSITION = master_bard_camp_officer }
+				NOT = { has_focus = wanderer_destination_focus }
+			}
 			add_prestige = {
 				value = 50
 				multiply = been_there_done_that_check_multiplier_value
@@ -234,6 +252,7 @@ awr_aurora_poi_visit_effect = {
 		if = {
 			limit = {
 				awr_follower_perks_active_trigger = { FLAG = awr_follower_caravan POSITION = travel_leader_court_position }
+				NOT = { has_perk = journey_perk }
 				has_trait = lifestyle_traveler
 			}
 			add_trait_xp = { trait = lifestyle_traveler track = travel value = 2 }
@@ -242,6 +261,7 @@ awr_aurora_poi_visit_effect = {
 		if = {
 			limit = {
 				awr_follower_perks_active_trigger = { FLAG = awr_follower_scholar POSITION = court_physician_court_position }
+				NOT = { has_perk = centralization_perk } # für Abenteurer: Worldly Knowledge
 				$PROVINCE$ = {
 					OR = {
 						has_travel_point_of_interest = poi_capitals

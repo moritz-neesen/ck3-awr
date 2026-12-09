@@ -116,14 +116,8 @@ awr_follower_appoint_effect = {
 	}
 }
 
-# Scope: Aurora. Hinweis im Event: Gaben bis 16 oder nicht mehr
+# Scope: Aurora. Hinweis im Event: die Gaben des Gefolgsmanns (ohne Altersgrenze, Issue #49)
 awr_follower_perks_tooltip_effect = {
-	if = {
-		limit = { is_adult = no }
-		custom_tooltip = awr_follower_$KEY$_perks_tt
-		custom_tooltip = awr_follower_position_tt
-	}
-	else = {
-		custom_tooltip = awr_follower_no_perks_tt
-	}
+	custom_tooltip = awr_follower_$KEY$_perks_tt
+	custom_tooltip = awr_follower_position_tt
 }

@@ -122,7 +122,9 @@ awr_christian_holy_site_province_trigger = {
 
 # Scope: Aurora. Wirken die Gaben dieses Gefolgsmanns? (Er hat seine Lagerposition, sie ist unter 16)
 awr_follower_perks_active_trigger = {
-	is_adult = no
+	# Issue #49 (B1): keine Altersgrenze mehr; die Gabe wirkt, solange das Lager besteht.
+	# Hat Aurora das Perk selbst, prüft die jeweilige Gabe das an ihrer Stelle (NOT has_perk).
+	domicile ?= { is_domicile_type = camp }
 	any_courtier = {
 		has_character_flag = $FLAG$
 		has_court_position = $POSITION$

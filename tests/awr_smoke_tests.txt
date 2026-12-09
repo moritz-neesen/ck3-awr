@@ -31,3 +31,12 @@ awr_player_characters_exist = {
 	expect = { exists = scope:nizar }
 	expect = { exists = scope:nikephoros }
 }
+
+# Issue #49: follower gifts need a camp (no age limit any more). At game start Aurora has no camp yet.
+awr_follower_gifts_need_a_camp = {
+	character_target = awr_aurora
+	assert = { exists = root }
+	expect = {
+		NOT = { awr_follower_perks_active_trigger = { FLAG = awr_follower_soldier POSITION = second_camp_officer } }
+	}
+}
