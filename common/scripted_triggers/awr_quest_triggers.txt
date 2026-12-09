@@ -6,3 +6,9 @@ awr_quest_planner_can_trigger = {
 	is_alive = yes
 	is_imprisoned = no
 }
+
+# Scope: Aurora (oder ihr Erbe). Hat das Licht sie ans Ende seines Weges geführt (letzte Station, Kaifeng)?
+# Ziel von Kapitel II (awr_aurora_chapter_2_goal_trigger); gesetzt von awr_quest_end_effect (Issue #54)
+awr_quest_done_trigger = {
+	has_character_flag = awr_quest_done
+}

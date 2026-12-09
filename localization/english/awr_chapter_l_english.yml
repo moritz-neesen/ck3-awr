@@ -10,12 +10,9 @@
  awr_chapter_info_unknown:0 "The story continues …"
 
  awr_aurora_chapter_2_decision:0 "Chapter II: The Light"
- awr_aurora_chapter_2_decision_desc:0 "Under the dome of the Hagia Sophia the light showed me an empty tomb in a city on a hill, and in Jerusalem I found it. I do not know yet where the light leads, or why. But I know that I must follow it, and that Rome must wait.\n\nEvery [awr_wonder|E] I see, every follower I find on the road and every sign the light gives me brings me closer to Naples."
+ awr_aurora_chapter_2_decision_desc:0 "Under the dome of the Hagia Sophia the light showed me an empty tomb in a city on a hill, and in Jerusalem I found it. I do not know yet where the light leads, or why. But I know that I must follow it, and that Rome must wait."
  awr_aurora_chapter_2_decision_confirm:0 "The light has shown me enough"
 
- awr_chapter.1.t:0 "The World Seen"
- awr_chapter.1.desc:0 "I have seen the domes, the markets, the ruins of old emperors. I have slept in inns and under the open sky, and everywhere I have listened.\n\nThe world is larger than Naples. But it is not too large for me.\n\nWhat I lack is an army."
- awr_chapter.1.a:0 "Then I will go where the fighting is."
 
 
  awr_story_mathilde:0 "The Countess of Canossa"
@@ -269,7 +266,7 @@
  awr_nizar_chapter_4_decision_desc:0 "One faith, one Imam, one world. And Rome shall see that the light comes from the East."
  awr_nizar_chapter_4_decision_confirm:0 "One Imam for all the faithful"
 
- awr_aurora_chapter_2_goal_tt:0 "You have seen #V 50#! [awr_wonders|E] ([awr_great_wonders|E] count double)"
+ awr_aurora_chapter_2_goal_tt:0 "The light has led you to the end of its road"
  awr_mathilde_chapter_1_goal_tt:0 "Your [primary_heir|E] belongs to your own [dynasty|E]"
  awr_mathilde_chapter_3_goal_title_tt:0 "You hold the [title|E] #V [GetTitleByKey('e_italy').GetName]#!"
  awr_mathilde_chapter_3_goal_unify_tt:0 "You (or an ancestor in your story) unified Italy with the [decision|E] #V $unify_italian_empire_decision$#!"
@@ -285,10 +282,10 @@
  awr_otto_chapter_3_goal_tt:0 "You hold the [title|E] #V [GetTitleByKey('e_hre').GetName]#!"
 
  # ===== Kapiteltexte, einheitlicher Aufbau (siehe common/customizable_localization/awr_chapter_custom_loc.txt) =====
- awr_aurora_chapter_2_decision_tooltip:0 "Completes the first chapter of your story. When all goals stay fulfilled for 60 days, it also completes by itself."
- awr_aurora_chapter_2_goal:0 "I follow the light across the world, see its [awr_wonders|E] and gather the followers who will carry me back to Naples."
+ awr_aurora_chapter_2_decision_tooltip:0 "Completes in the story, when the light has led you to the end of its road."
+ awr_aurora_chapter_2_goal:0 "I let the light guide me to my destiny."
  awr_aurora_chapter_2_head:0 "#T Chapter II · The Light#!"
- awr_aurora_chapter_2_info:0 "$awr_aurora_chapter_2_head$\n$awr_aurora_chapter_2_goal$\n[Story.GetOwner.Custom('AwrAuroraPoiLine')]\n[Story.GetOwner.Custom('AwrAuroraFollowersLine')]"
+ awr_aurora_chapter_2_info:0 "$awr_aurora_chapter_2_head$\n$awr_aurora_chapter_2_goal$\n[Story.GetOwner.Custom('AwrAuroraLightLine')]"
  awr_aurora_chapter_3_decision_tooltip:0 "Completes in the story, when you swear your oath."
  awr_aurora_chapter_3_goal:0 "I ride north with the Steppe Rider to his people."
  awr_aurora_chapter_3_head:0 "#T Chapter III · The Oath#!"
@@ -315,8 +312,6 @@
  awr_aurora_line_gok_ok:0 "@check_icon! #P The Great Khaganate is reformed.#!"
  awr_aurora_line_khan_no:0 "@warning_icon! #X Take the [decision|E] #V $mpo_become_greatest_of_khans_decision$#!.#!"
  awr_aurora_line_khan_ok:0 "@check_icon! #P The steppe bows to you.#!"
- awr_aurora_line_poi_no:0 "@warning_icon! #X See #V 50#! [awr_wonders|E]. [awr_great_wonders|E] count double.#!"
- awr_aurora_line_poi_ok:0 "@check_icon! #P You have seen #V 50#! [awr_wonders|E].#!"
  awr_aurora_line_steppe_no:0 "@warning_icon! #X You hold no [kingdom|E] in [the_great_steppe|E] yet.#!"
  awr_aurora_line_steppe_ok:0 "@check_icon! #P You hold a [kingdom|E] in [the_great_steppe|E].#!"
  awr_line_dar_al_islam_no:0 "@warning_icon! #X You do not hold the [title|E] #V [GetTitleByKey('h_dar_al_islam').GetName]#!.#!"
@@ -588,9 +583,6 @@
  awr_nizar.41.desc:0 "Rome is mine. The city of the Caesars and the Popes, the city the Franks call the head of the world, now sends its taxes to Cairo.\n\nThe Romans watch my soldiers in silence. They wait to learn what kind of master they have."
  awr_nizar.41.a:0 "Their churches stay standing. Let them see what justice is."
  awr_nizar.41.b:0 "Raise a minaret over the Forum."
- awr_aurora_line_followers_no:0 "@warning_icon! #X Gather all #V 9#! followers. Each waits in a different region.#!"
- awr_aurora_line_followers_ok:0 "@check_icon! #P All #V 9#! followers are in your camp.#!"
- awr_aurora_followers_goal_tt:0 "All #V 9#! followers are in your camp"
  # Aurora, Kapitel I – The Hunt
  awr_aurora_chapter_1_decision:0 "Chapter I: The Hunt"
  awr_aurora_chapter_1_decision_desc:0 "The Pope's men ride on every road in Italy. Somewhere there must be a place where his arm does not reach."

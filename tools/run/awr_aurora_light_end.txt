@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Ende der Jagd nach dem Licht jetzt (Ende von Kapitel II, #54), ohne Kaifeng
+awr_test_aurora_light_end_effect = yes

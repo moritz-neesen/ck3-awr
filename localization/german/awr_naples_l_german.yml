@@ -158,7 +158,7 @@
  # Gaben und Geschichte
  awr_worldly_knowledge_tt:0 "Eure Gefolgsleute lernen in der großen Stadt dazu: Jeder verbessert eine Fertigkeit"
  AWR_STORY_FOLLOWERS:0 "Gefolgsleute in Eurem Lager"
- AWR_STORY_FOLLOWERS_TT:0 "Neun Gefolgsleute warten auf den Straßen der Welt, jeder in seiner eigenen Region."
+ AWR_STORY_FOLLOWERS_TT:0 "Neun Gefolgsleute schließen sich Euch unterwegs an: manche zufällig in ihrer Region, manche an einem festen Ort, manche in der Geschichte."
  awr_hunted.10.opening:0 "An alle treuen Söhne der Heiligen Kirche,"
  awr_hunted.10.desc:0 "wisset, dass das Mädchen Aurora aus dem Haus Valerian, Tochter des verstorbenen Herzogs von Neapel, sich der Obhut der Heiligen Mutter Kirche entzogen hat, unter deren Schutz sie nach dem Tod ihres Vaters gestellt wurde. Sie hat sich gegen Gott vergangen und sich mit der Sünde eingelassen, und nun führt sie eine gefährliche Bande von Landstreichern und Verbrechern durch die Länder der Christenheit.\n\nKein Christ gebe ihr Brot, Wasser oder Obdach. Jedem, der sie ergreift und in die Hände der Kirche übergibt, versprechen Wir einen Lohn, der der Tat würdig ist.\n\nMöge Gott ihrer Seele gnädig sein.\n\n[awr_pope.GetFirstName], Diener der Diener Gottes"
  awr_hunted.10.a:0 "Aufschlussreich."

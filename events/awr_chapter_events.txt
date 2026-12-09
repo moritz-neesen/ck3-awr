@@ -1,23 +1,13 @@
 ﻿# Alle Wege führen nach Rom – Kapitel-Events
 namespace = awr_chapter
 
-# awr_chapter.1 – Aurora, Kapitel I abgeschlossen (Wandering the World)
+# awr_chapter.1 – Aurora, Kapitel II abgeschlossen (The Light), still: die Szene ist Kaifeng (Issue #59, awr_quest_end_effect; #54)
 awr_chapter.1 = {
 	type = character_event
-	title = awr_chapter.1.t
-	desc = awr_chapter.1.desc
-	theme = travel
-	left_portrait = {
-		character = root
-		animation = personality_bold
-	}
+	hidden = yes
 
 	immediate = {
-		awr_log_effect = { MSG = "Event awr_chapter.1 (Aurora Kapitel I)" }
-	}
-
-	option = {
-		name = awr_chapter.1.a
+		awr_log_effect = { MSG = "Event awr_chapter.1 (Aurora Kapitel II, still)" }
 	}
 }
 

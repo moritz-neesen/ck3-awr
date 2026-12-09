@@ -747,3 +747,18 @@ awr_test_aurora_oath_effect = {
 		awr_log_effect = { MSG = "Test: Schwur (awr_oath_start_effect)" }
 	}
 }
+
+# Scope: Aurora. Ende der Jagd nach dem Licht jetzt (Issue #54): Kapitel II sicherstellen, dann awr_quest_end_effect
+# (Flag awr_quest_done, Kapitel II endet still; die Szene in Kaifeng kommt mit #59)
+awr_test_aurora_light_end_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_test_aurora_ensure_chapter_2_effect = yes
+		if = {
+			limit = { has_character_flag = awr_quest_done }
+			remove_character_flag = awr_quest_done
+		}
+		awr_quest_end_effect = yes
+		awr_log_effect = { MSG = "Test: Ende der Jagd nach dem Licht (awr_quest_end_effect)" }
+	}
+}

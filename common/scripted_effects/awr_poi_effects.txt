@@ -2,7 +2,7 @@
 # Hauptweg: on_visit der POI-Typen -> visiting_poi_effect (Override in zz_awr_visiting_poi_effect.txt)
 #           -> awr_poi_count_effect. Das Spiel erkennt dort selbst den Erstbesuch.
 # Jede Provinz zählt nur einmal (Liste awr_poi_list). Ergebnis auf der Geschichte awr_story_aurora:
-#   awr_poi_points  = Punkte für Kapitel I (major 2, mittel 1, minor 0; Ziel 50)
+#   awr_poi_points  = Punkte (major 2, mittel 1, minor 0); nur Information im Geschichtsfenster, kein Kapitelziel (Issue #54)
 #   awr_poi_visited = Anzahl besuchter POIs
 # Ausweichweg (zurzeit auskommentiert): awr_poi_tracker_effect über Reise-On-Actions und Puls awr_start.20.
 

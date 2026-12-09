@@ -69,8 +69,8 @@ Active while the follower holds his position and Aurora is under 16 (`awr_follow
 - `awr_vision.1`: first visit of any Christian holy site except Rome, chapter II. Texts for Jerusalem, Constantinople, Santiago, three general ones.
 - `awr_vision.2`: 2 % per new province in chapter I, 180-day cooldown, points to a missing follower.
 
-## 6. Chapter I goal
-`awr_aurora_chapter_1_goal_trigger` = 50 POI points (`awr_aurora_poi_goal_trigger`) and all nine followers (`awr_aurora_followers_goal_trigger`). Story window: counter "Followers in Your Camp", goal line `AwrAuroraFollowersLine`.
+## 6. Chapter II goal (#54)
+`awr_aurora_chapter_2_goal_trigger` = the light has led her to the end of its road (`awr_quest_done_trigger`, flag `awr_quest_done`), set by `awr_quest_end_effect` at the last stop (Kaifeng, #59); the effect also completes chapter II (`awr_chapter.1` is hidden, the scene is the Kaifeng event). No follower or POI goal. Story window: one line `AwrAuroraLightLine` with the next stop and the image the light showed for it (or what she heard), one text per step (`awr_aurora_light_<step>`, file `awr_quest_window_l_*.yml`); the counters "Wonders of the World Seen" and "Followers in Your Camp" stay as information.
 
 ## 7. Removed
 `awr_start.1/.2/.3/.20`, `awr_start_effects.txt` (legacy flow), `awr_follower.90`, fixed follower order and 90-day pause.

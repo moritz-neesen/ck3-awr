@@ -225,29 +225,98 @@ AwrLineSeljuk = {
 
 # ===== Aurora =====
 
-AwrAuroraPoiLine = {
+# Aurora, Kapitel II (Issue #54): nächste Station der Jagd und das Bild, das das Licht für sie zeigte.
+# Zustand auf Aurora: Flag awr_quest_started, Variablen awr_quest_step (nächste Station) und awr_quest_target
+# (Grafschaft; fällt bei der Ankunft weg), Flag awr_quest_india_done (nach Somnath), Flag awr_quest_done (Ziel).
+# Neue Stationen (China, #57) bekommen hier einen Text je Schritt: awr_aurora_light_<Schritt>.
+AwrAuroraLightLine = {
 	type = character
 	text = {
+		trigger = { awr_quest_done_trigger = yes }
+		localization_key = awr_aurora_light_done
+	}
+	text = {
+		trigger = { NOT = { has_character_flag = awr_quest_started } }
+		localization_key = awr_aurora_line_escape_jerusalem
+	}
+	text = { # Angekommen, das Event der Station kommt gleich
 		trigger = {
-			awr_aurora_poi_goal_trigger = yes
+			has_variable = awr_quest_step
+			NOT = { has_variable = awr_quest_target }
 		}
-		localization_key = awr_aurora_line_poi_ok
+		localization_key = awr_aurora_light_arrived
 	}
 	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 3 }
+		localization_key = awr_aurora_light_3
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 4 }
+		localization_key = awr_aurora_light_4
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 5 }
+		localization_key = awr_aurora_light_5
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 6 }
+		localization_key = awr_aurora_light_6
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 7 }
+		localization_key = awr_aurora_light_7
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 8 }
+		localization_key = awr_aurora_light_8
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 9 }
+		localization_key = awr_aurora_light_9
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 10 }
+		localization_key = awr_aurora_light_10
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 11 }
+		localization_key = awr_aurora_light_11
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 12 }
+		localization_key = awr_aurora_light_12
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 13 }
+		localization_key = awr_aurora_light_13
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 14 }
+		localization_key = awr_aurora_light_14
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 15 }
+		localization_key = awr_aurora_light_15
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 16 }
+		localization_key = awr_aurora_light_16
+	}
+	text = {
+		trigger = { has_variable = awr_quest_step var:awr_quest_step = 17 }
+		localization_key = awr_aurora_light_17
+	}
+	text = { # Ziel ohne eigenen Text (neue Station)
+		trigger = { has_variable = awr_quest_target }
+		localization_key = awr_aurora_light_follow
+	}
+	text = { # Jerusalem: trübe Vision gesehen, noch nicht gedeutet (awr_quest.1 → .2)
+		trigger = { NOT = { has_character_flag = awr_quest_india_done } }
+		localization_key = awr_aurora_light_vision
+	}
+	text = { # Nach Somnath: bis zur zweiten Vision (#56)
 		fallback = yes
-		localization_key = awr_aurora_line_poi_no
-	}
-}
-
-AwrAuroraFollowersLine = {
-	type = character
-	text = {
-		trigger = { awr_follower_all_joined_trigger = yes }
-		localization_key = awr_aurora_line_followers_ok
-	}
-	text = {
-		fallback = yes
-		localization_key = awr_aurora_line_followers_no
+		localization_key = awr_aurora_light_silent
 	}
 }
 

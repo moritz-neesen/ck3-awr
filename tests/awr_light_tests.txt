@@ -1,0 +1,12 @@
+﻿# AWR tests for the end of chapter II (issue #54; format: game/tests/_tests.info). Run: console "scripted_tests awx_light".
+# They change the game (flag, chapter); use a test save with Aurora in chapter II. Keys start with awx_ (not awr_).
+
+# The closing effect alone (as at the last stop, Kaifeng): flag, goal met, chapter III
+awx_light_end = {
+	character_target = awr_aurora
+	assert = { awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 2 } }
+	effect = { awr_quest_end_effect = yes }
+	expect = { awr_quest_done_trigger = yes }
+	expect = { awr_aurora_chapter_2_goal_trigger = yes }
+	expect = { awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 3 } }
+}

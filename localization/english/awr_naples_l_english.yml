@@ -158,7 +158,7 @@
  # Gaben und Geschichte
  awr_worldly_knowledge_tt:0 "Your followers learn from the great city: each improves one skill"
  AWR_STORY_FOLLOWERS:0 "Followers in Your Camp"
- AWR_STORY_FOLLOWERS_TT:0 "Nine followers wait on the roads of the world, each in his own region."
+ AWR_STORY_FOLLOWERS_TT:0 "Nine followers join you on the road: some by chance in their region, some at a fixed place, some in the story."
  awr_hunted.10.opening:0 "To all faithful sons of the Holy Church,"
  awr_hunted.10.desc:0 "Know that the girl Aurora of House Valerian, daughter of the late Duke of Naples, has fled the care of Holy Mother Church, under whose protection she was placed upon her father's death. She has transgressed against God and consorted with sin, and she now leads a dangerous band of vagabonds and criminals through the lands of Christendom.\n\nLet no Christian offer her bread, water or shelter. To any man who seizes her and delivers her into the hands of the Church, We promise a reward worthy of the deed.\n\nMay God have mercy on her soul.\n\n[awr_pope.GetFirstName], Servant of the Servants of God"
  awr_hunted.10.a:0 "Interesting."

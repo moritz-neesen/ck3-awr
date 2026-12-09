@@ -28,7 +28,7 @@ awr_aurora_chapter_1_decision = {
 	ai_will_do = { base = 0 }
 }
 
-# Aurora, Kapitel II – Wandering the World
+# Aurora, Kapitel II – The Light (schließt in der Geschichte ab, an der letzten Station: awr_quest_end_effect, Issue #54)
 awr_aurora_chapter_2_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"

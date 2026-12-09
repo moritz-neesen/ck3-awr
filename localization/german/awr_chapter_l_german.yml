@@ -10,12 +10,9 @@
  awr_chapter_info_unknown:0 "Die Geschichte geht weiter …"
 
  awr_aurora_chapter_2_decision:0 "Kapitel II: Das Licht"
- awr_aurora_chapter_2_decision_desc:0 "Unter der Kuppel der Hagia Sophia zeigte mir das Licht ein leeres Grab in einer Stadt auf einem Hügel, und in Jerusalem habe ich es gefunden. Noch weiß ich nicht, wohin das Licht führt, noch warum. Aber ich weiß, dass ich ihm folgen muss, und dass Rom warten muss.\n\nJedes [awr_wonder|E], das ich sehe, jeder Gefolgsmann, den ich unterwegs finde, und jedes Zeichen des Lichts bringt mich Neapel näher."
+ awr_aurora_chapter_2_decision_desc:0 "Unter der Kuppel der Hagia Sophia zeigte mir das Licht ein leeres Grab in einer Stadt auf einem Hügel, und in Jerusalem habe ich es gefunden. Noch weiß ich nicht, wohin das Licht führt, noch warum. Aber ich weiß, dass ich ihm folgen muss, und dass Rom warten muss."
  awr_aurora_chapter_2_decision_confirm:0 "Das Licht hat mir genug gezeigt"
 
- awr_chapter.1.t:0 "Die Welt gesehen"
- awr_chapter.1.desc:0 "Ich habe die Kuppeln gesehen, die Märkte, die Ruinen alter Kaiser. Ich habe in Herbergen geschlafen und unter freiem Himmel, und überall habe ich zugehört.\n\nDie Welt ist größer als Neapel. Aber sie ist nicht zu groß für mich.\n\nWas mir fehlt, ist ein Heer."
- awr_chapter.1.a:0 "Dann gehe ich dorthin, wo gekämpft wird."
 
 
  awr_story_mathilde:0 "Die Gräfin von Canossa"
@@ -269,7 +266,7 @@
  awr_nizar_chapter_4_decision_desc:0 "Ein Glaube, ein Imam, eine Welt. Und Rom soll sehen, dass das Licht aus dem Osten kommt."
  awr_nizar_chapter_4_decision_confirm:0 "Ein Imam für alle Gläubigen"
 
- awr_aurora_chapter_2_goal_tt:0 "Ihr habt #V 50#! [awr_wonders|E] gesehen ([awr_great_wonders|E] zählen doppelt)"
+ awr_aurora_chapter_2_goal_tt:0 "Das Licht hat Euch ans Ende seines Weges geführt"
  awr_mathilde_chapter_1_goal_tt:0 "Euer [primary_heir|E] gehört zu Eurer eigenen [dynasty|E]"
  awr_mathilde_chapter_3_goal_title_tt:0 "Ihr haltet den [title|E] #V [GetTitleByKey('e_italy').GetName]#!"
  awr_mathilde_chapter_3_goal_unify_tt:0 "Ihr (oder eine Vorfahrin in Eurer Geschichte) habt Italien mit der [decision|E] #V $unify_italian_empire_decision$#! vereint"
@@ -285,10 +282,10 @@
  awr_otto_chapter_3_goal_tt:0 "Ihr haltet den [title|E] #V [GetTitleByKey('e_hre').GetName]#!"
 
  # ===== Kapiteltexte, einheitlicher Aufbau (siehe common/customizable_localization/awr_chapter_custom_loc.txt) =====
- awr_aurora_chapter_2_decision_tooltip:0 "Schließt das erste Kapitel Eurer Geschichte ab. Sind alle Ziele 60 Tage lang erfüllt, schließt es auch von selbst ab."
- awr_aurora_chapter_2_goal:0 "Ich folge dem Licht durch die Welt, sehe ihre [Concept('awr_wonder','Wunder')|E] und sammle die Gefolgsleute, die mich nach Neapel zurückbringen."
+ awr_aurora_chapter_2_decision_tooltip:0 "Schließt in der Geschichte ab, wenn das Licht Euch ans Ende seines Weges geführt hat."
+ awr_aurora_chapter_2_goal:0 "Ich lasse mich vom Licht zu meiner Bestimmung führen."
  awr_aurora_chapter_2_head:0 "#T Kapitel II · Das Licht#!"
- awr_aurora_chapter_2_info:0 "$awr_aurora_chapter_2_head$\n$awr_aurora_chapter_2_goal$\n[Story.GetOwner.Custom('AwrAuroraPoiLine')]\n[Story.GetOwner.Custom('AwrAuroraFollowersLine')]"
+ awr_aurora_chapter_2_info:0 "$awr_aurora_chapter_2_head$\n$awr_aurora_chapter_2_goal$\n[Story.GetOwner.Custom('AwrAuroraLightLine')]"
  awr_aurora_chapter_3_decision_tooltip:0 "Schließt in der Geschichte ab, wenn Ihr Euren Schwur leistet."
  awr_aurora_chapter_3_goal:0 "Ich reite mit dem Steppenreiter nach Norden zu seinem Volk."
  awr_aurora_chapter_3_head:0 "#T Kapitel III · Der Schwur#!"
@@ -315,8 +312,6 @@
  awr_aurora_line_gok_ok:0 "@check_icon! #P Das Große Khaganat ist reformiert.#!"
  awr_aurora_line_khan_no:0 "@warning_icon! #X Nehmt die [decision|E] #V $mpo_become_greatest_of_khans_decision$#!.#!"
  awr_aurora_line_khan_ok:0 "@check_icon! #P Die Steppe kniet vor Euch.#!"
- awr_aurora_line_poi_no:0 "@warning_icon! #X Seht #V 50#! [Concept('awr_wonder','Wunder')|E]. [awr_great_wonders|E] zählen doppelt.#!"
- awr_aurora_line_poi_ok:0 "@check_icon! #P Ihr habt #V 50#! [Concept('awr_wonder','Wunder')|E] gesehen.#!"
  awr_aurora_line_steppe_no:0 "@warning_icon! #X Ihr haltet noch kein [kingdom|E] in der [Concept('the_great_steppe','Großen Steppe')|E].#!"
  awr_aurora_line_steppe_ok:0 "@check_icon! #P Ihr haltet ein [kingdom|E] in der [Concept('the_great_steppe','Großen Steppe')|E].#!"
  awr_line_dar_al_islam_no:0 "@warning_icon! #X Ihr haltet den [title|E] #V [GetTitleByKey('h_dar_al_islam').GetName]#! nicht.#!"
@@ -588,9 +583,6 @@
  awr_nizar.41.desc:0 "Rom gehört mir. Die Stadt der Cäsaren und der Päpste, die Stadt, die die Franken das Haupt der Welt nennen, schickt ihre Steuern jetzt nach Kairo.\n\nDie Römer sehen meinen Soldaten schweigend zu. Sie warten ab, was für einen Herrn sie bekommen haben."
  awr_nizar.41.a:0 "Ihre Kirchen bleiben stehen. Sie sollen sehen, was Gerechtigkeit ist."
  awr_nizar.41.b:0 "Errichtet ein Minarett über dem Forum."
- awr_aurora_line_followers_no:0 "@warning_icon! #X Sammelt alle #V 9#! Gefolgsleute. Jeder wartet in einer anderen Region.#!"
- awr_aurora_line_followers_ok:0 "@check_icon! #P Alle #V 9#! Gefolgsleute sind in Eurem Lager.#!"
- awr_aurora_followers_goal_tt:0 "Alle #V 9#! Gefolgsleute sind in Eurem Lager"
  # Aurora, Kapitel I – Die Jagd
  awr_aurora_chapter_1_decision:0 "Kapitel I: Die Jagd"
  awr_aurora_chapter_1_decision_desc:0 "Die Männer des Papstes reiten auf allen Straßen Italiens. Irgendwo muss es einen Ort geben, den sein Arm nicht erreicht."

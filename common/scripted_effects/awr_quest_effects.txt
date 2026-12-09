@@ -170,3 +170,23 @@ awr_quest_planner_effect = {
 		awr_log_effect = { MSG = "Abreise: Planer gewählt (scope:awr_planner)" }
 	}
 }
+
+# Scope: Aurora. Ende der Jagd nach dem Licht (letzte Station, Kaifeng; aufgerufen vom Kaifeng-Event, Issue #59):
+# Flag awr_quest_done (Ziel von Kapitel II), Kapitel II endet. Ist sie (noch) nicht in Kapitel II, bleibt das Flag;
+# Kapitel II schließt dann über die Entscheidung oder den Auto-Abschluss ab (Issue #54).
+awr_quest_end_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = awr_quest_done } }
+		add_character_flag = awr_quest_done
+		if = {
+			limit = { has_variable = awr_quest_step }
+			remove_variable = awr_quest_step
+		}
+		if = {
+			limit = { has_variable = awr_quest_target }
+			remove_variable = awr_quest_target
+		}
+		awr_aurora_chapter_2_complete_effect = yes
+		awr_log_effect = { MSG = "Jagd nach dem Licht beendet, Kapitel II abgeschlossen" }
+	}
+}

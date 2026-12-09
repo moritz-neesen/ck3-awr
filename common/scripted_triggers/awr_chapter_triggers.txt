@@ -17,25 +17,12 @@ awr_aurora_chapter_1_goal_trigger = {
 	}
 }
 
-# Aurora, Kapitel II – The Light: 50 POI-Punkte und alle neun Gefolgsleute. Scope: Besitzer
+# Aurora, Kapitel II – The Light: das Licht hat sie ans Ende seines Weges geführt (letzte Station der Jagd, Kaifeng;
+# awr_quest_end_effect, Issue #54/#59). Keine Gefolgsleute- oder POI-Zahl mehr. Scope: Besitzer
 awr_aurora_chapter_2_goal_trigger = {
-	awr_aurora_poi_goal_trigger = yes
-	awr_aurora_followers_goal_trigger = yes
-}
-awr_aurora_poi_goal_trigger = {
 	custom_tooltip = {
 		text = awr_aurora_chapter_2_goal_tt
-		any_owned_story = {
-			story_type = awr_story_aurora
-			has_variable = awr_poi_points
-			var:awr_poi_points >= 50
-		}
-	}
-}
-awr_aurora_followers_goal_trigger = {
-	custom_tooltip = {
-		text = awr_aurora_followers_goal_tt
-		awr_follower_all_joined_trigger = yes
+		awr_quest_done_trigger = yes
 	}
 }
 

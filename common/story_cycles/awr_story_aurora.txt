@@ -5,8 +5,8 @@
 # Variablen auf der Geschichte:
 #   awr_chapter     = aktuelles Kapitel
 #   awr_goal_days   = Tage, die das Kapitelziel schon ununterbrochen erfüllt ist (Auto-Abschluss ab 60, nicht Finale)
-#   awr_poi_points  = POI-Punkte für Kapitel II (Ziel 50), awr_poi_visited, Liste awr_poi_list
-#   awr_followers   = Gefolgsleute im Lager (Kapitel II, Ziel 9; awr_follower_count_effect)
+#   awr_poi_points  = POI-Punkte (nur Information, kein Ziel mehr seit Issue #54), awr_poi_visited, Liste awr_poi_list
+#   awr_followers   = Gefolgsleute im Lager (nur Information, max. 9; awr_follower_count_effect)
 #   awr_hold_months = Finale: Monate mit Rom und Neapel im Reich (Ziel 120)
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
 # Stirbt Aurora, übernimmt ihr Spieler-Erbe die Geschichte.
