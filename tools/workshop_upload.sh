@@ -56,7 +56,7 @@ COMMIT="$(git rev-parse --short HEAD)"
 # 2. Release copy
 rm -rf "$STAGE"; mkdir -p "$STAGE"
 git archive HEAD | tar -x -C "$STAGE"
-rm -rf "$STAGE/.claude" "$STAGE/docs" "$STAGE/tools" "$STAGE/tests" "$STAGE/.gitignore" "$STAGE/.gitattributes"
+rm -rf "$STAGE/.claude" "$STAGE/.px-toolkit" "$STAGE/docs" "$STAGE/tools" "$STAGE/tests" "$STAGE/.gitignore" "$STAGE/.gitattributes" "$STAGE/.pxignore"
 # descriptor: no path, remote_file_id once the item exists
 sed -i '/^path=/d;/^remote_file_id=/d' "$STAGE/descriptor.mod"
 [ "$ITEM_ID" != "0" ] && printf 'remote_file_id="%s"\n' "$ITEM_ID" >> "$STAGE/descriptor.mod"

@@ -61,6 +61,21 @@ Conventions: `docs/conventions.md`. Script and loc files are UTF-8 **with BOM**.
 - **Scripted tests** (`tests/`, format `game/tests/_tests.info`): they run only with the console command `scripted_tests <pattern>` in a loaded game; no start option runs them. Keys `awr_*` are read-only checks; keys `awx_*` change the game state (use a test save). On 2026-12-09 `scripted_tests awr` **froze the game** (no log line, no output); the cause is unknown. A test with one vanilla test (`scripted_tests add_character_flag`) would show whether the runner or our tests cause it. The user deferred all test automation. `tools/awr_test_watch.sh` (ydotool, console key Shift+Alt+C) exists for later.
 - **In-game jumps:** `tools/run/*.txt` (one line each, `run <file>` in the console, CK3 with `-debug_mode`). Rows in `docs/testing.md`.
 
+## 5a. Optional tools: Paradox Modding Toolkit (pxtk and VS Code)
+
+By JDeffner, GPL-3.0. Two parts:
+
+- **`pxtk` (CLI and MCP server, `pxtk-cli` 0.2.1 on npm, October 2026):** works without VS Code. Install it on the laptop itself, not in the Cowork VM (the language server indexes vanilla and needs memory): Node 22.22.2 or newer, then `npm install -g pxtk-cli@0.2.1` (or `pnpm add -g`). The repository has `.px-toolkit/pxtk.json` (game ck3; the game is found through Steam). Useful for AWR:
+  - `pxtk logs checkpoint --output .px-toolkit/before-playtest.json` before a playtest, then `pxtk logs --since .px-toolkit/before-playtest.json --json`: only the new `error.log` lines, grouped with counts and source location (for #40 and every playtest).
+  - `pxtk conflicts --json`: which files and keys of AWR collide with the other mods of the playset (Grand Journeys, Sightseer, Hearsay) and which one wins. Add them with `--input` in load order.
+  - `pxtk loc check --language german`, `pxtk loc sync --source-language english --language german`: missing German keys as empty entries with the English text as comment (#10).
+  - `pxtk search`, `pxtk inspect <name> --kind <kind> --examples`, `pxtk impact <name> --kind <kind>`: who defines and who calls a name, with vanilla examples.
+  - `pxtk image convert <png> --to dds`: icons and pictures as DDS.
+  - MCP for Claude Code, from the mod folder: `claude mcp add --transport stdio --scope local paradox-toolkit -- pxtk mcp --config "$PWD/.px-toolkit/pxtk.json"`.
+  - **Do not use `pxtk validate` for now:** with a tiger that warns about CK3 1.21 it marks the run "unsupported" and refuses baselines. Use the tiger comparison of the awr-implementation skill (section 4).
+  - Writers (`create`, `loc set`, `rename`, `edit`, `import`) preview first and apply only with `--write --expect <previewToken>`.
+- **VS Code extension "Paradox Modding Toolkit" (`JDeffner.px-toolkit`, 0.6.0 of 2026-11-25, beta, supports CK3 1.21):** scope-aware completion, diagnostics for silent failures (BOM, braces, loc headers), tiger integration, a visual GUI editor, an event graph with an inspector and an event simulator, a coat-of-arms designer, an error.log watcher, and a Workshop panel that uploads **through the running Steam client** (no password, no SteamCMD; description, visibility and change notes as files). Linux use of the Workshop panel is not tested by us. It is a tool for the user in his editor; `tools/workshop_upload.sh` stays the release way for now.
+
 ## 6. How the work was done (parallel agents)
 
 For each issue: `git worktree add -b issue-<N>-<key> <dir> main`, one sub-agent per worktree, with a brief:

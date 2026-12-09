@@ -24,3 +24,8 @@ tests/.done
 
 # Workshop upload: local settings (STEAM_USER)
 tools/workshop.local
+
+# pxtk (Paradox Modding Toolkit CLI): local paths and caches
+.px-toolkit/*.local.json
+.px-toolkit/cache/
+.px-toolkit/before-*.json

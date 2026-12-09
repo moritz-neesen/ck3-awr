@@ -114,3 +114,13 @@ PY
 
 Tiger gives slightly different results between runs for some vanilla and Diwan files (strict-scope warnings); a new finding in a file you did not touch is usually this noise. Fix every new finding in your files, or name it as a false alarm with the reason (check names in `ck3-script-reference` first).
 
+## 5. Optional: pxtk
+
+If `pxtk` (Paradox Modding Toolkit CLI) or its MCP tools (`pxtk_*`) are available, use them for lookups and logs, not for validation:
+- Before a change to a shared effect or trigger: `pxtk impact <name> --kind scripted_effect --json` (callers) and `pxtk inspect <name> --kind <kind> --examples --json`.
+- Playtest errors: `pxtk logs checkpoint --output .px-toolkit/before-playtest.json` (apply with `--write --expect <token>`), the user plays, then `pxtk logs --since .px-toolkit/before-playtest.json --json`.
+- Load-order conflicts with other mods of the playset: `pxtk conflicts --input <mod> … --json` (load order, base first).
+- Missing German keys: `pxtk loc check --language german --json`.
+- Not `pxtk validate` while tiger warns about the game version (CK3 1.21): it refuses baselines. Use section 4.
+Setup and the full list: `docs/HANDOFF.md`, section 5a.
+
