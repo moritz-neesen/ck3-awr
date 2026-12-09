@@ -62,13 +62,22 @@ awr_khan_yearly_on_action = {
 # Scope: Aurora; scope:awr_murder_khan ist gesetzt (auch global_var:awr_murder_khan).
 # Der Khan erscheint
 awr_khan_rises_news = {
-	effect = { awr_log_effect = { MSG = "On-Action awr_khan_rises_news" } }
+	effect = {
+		awr_log_effect = { MSG = "On-Action awr_khan_rises_news" }
+		awr_steppe_news_khan_rises_effect = yes # Issue #58: Gerücht (awr_steppe_news.1)
+	}
 }
 # Der Krieg gegen die Liao beginnt (nur beim ersten Krieg)
 awr_khan_war_news = {
-	effect = { awr_log_effect = { MSG = "On-Action awr_khan_war_news" } }
+	effect = {
+		awr_log_effect = { MSG = "On-Action awr_khan_war_news" }
+		awr_steppe_news_khan_war_effect = yes # Issue #58: verbrannte Städte, Flüchtlinge (awr_steppe_news.2, .9, .3)
+	}
 }
 # Die Liao sind gefallen, der Khan ist Kaiser
 awr_khan_liao_fallen_news = {
-	effect = { awr_log_effect = { MSG = "On-Action awr_khan_liao_fallen_news" } }
+	effect = {
+		awr_log_effect = { MSG = "On-Action awr_khan_liao_fallen_news" }
+		awr_steppe_news_khan_liao_fallen_effect = yes # Issue #58: die Liao sind gefallen (awr_steppe_news.4)
+	}
 }

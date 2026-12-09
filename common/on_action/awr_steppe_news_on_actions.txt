@@ -1,0 +1,18 @@
+﻿# Alle Wege führen nach Rom – Steppen-Momente (Issue #58). Effekte: awr_steppe_news_effects.txt
+# Vanilla-On-Actions werden nur über "on_actions = { ... }" ergänzt (Listen werden zusammengeführt).
+# Die Nachrichten vom Mörder-Khan hängen an den Haken in awr_khan_on_actions.txt.
+
+# Jede Provinz, die Auroras Lager durchquert (auch als Kind). root = Domizil, scope:owner = Besitzer
+on_domicile_moved = {
+	on_actions = { awr_steppe_moment_on_action }
+}
+
+awr_steppe_moment_on_action = {
+	trigger = {
+		exists = scope:owner
+		scope:owner = { character:awr_aurora ?= this }
+	}
+	effect = {
+		scope:owner = { awr_steppe_moment_check_effect = yes }
+	}
+}

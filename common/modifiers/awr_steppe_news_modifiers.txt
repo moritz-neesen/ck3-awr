@@ -1,0 +1,6 @@
+﻿# Alle Wege führen nach Rom – Steppen-Momente (Issue #58): die Stute vom persischen Pferdemarkt (awr_steppe_news.11), 10 Jahre
+awr_steppe_turkmen_mare_modifier = {
+	icon = horse_positive
+	character_travel_speed_mult = 0.1
+	prowess = 1
+}

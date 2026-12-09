@@ -1,0 +1,359 @@
+﻿# Alle Wege führen nach Rom – Steppen-Momente und Nachrichten vom Mörder-Khan (Issue #58, Plan 2.3)
+# Nachrichten (Kapitel II und III, Haken aus awr_khan_on_actions.txt → awr_steppe_news_effects.txt):
+#   .1 Gerücht: ein Khan aus dem Norden (10–20 Tage nach seinem Erscheinen)
+#   .2 Verbrannte Städte im Land der Liao (3–5 Monate nach Kriegsbeginn, nur solange die Liao stehen)
+#   .9 versteckt: Flüchtlinge erreichen sie erst im Osten (China, Steppe, Tibet); Prüfung alle 60 Tage
+#   .3 Flüchtlinge aus dem Norden
+#   .4 Die Liao sind gefallen (30–60 Tage danach)
+# Steppen-Momente (nur Kapitel II, awr_steppe_moment_check_effect):
+#   .10 Türkische Reiter (Mesopotamien, Bagdad) · .11 Pferdemarkt (Persien) · .12 Reiter der Tanguten (Dunhuang)
+namespace = awr_steppe_news
+
+# ===== Nachrichten vom Mörder-Khan =====
+
+# .1 – Gerücht aus dem Norden
+awr_steppe_news.1 = {
+	type = character_event
+	title = awr_steppe_news.1.t
+	desc = awr_steppe_news.1.desc
+	theme = travel
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = personality_rational
+	}
+
+	trigger = {
+		awr_steppe_news_aurora_trigger = yes
+		awr_steppe_news_khan_alive_trigger = yes
+		NOT = { has_character_flag = awr_steppe_news_1_done }
+	}
+
+	immediate = {
+		add_character_flag = awr_steppe_news_1_done
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+	}
+
+	option = { # weit weg
+		name = awr_steppe_news.1.a
+	}
+	option = { # mehr wissen
+		name = awr_steppe_news.1.b
+		add_intrigue_lifestyle_xp = minor_lifestyle_xp
+	}
+	option = { # beten
+		name = awr_steppe_news.1.c
+		add_piety = minor_piety_gain
+	}
+}
+
+# .2 – Verbrannte Städte
+awr_steppe_news.2 = {
+	type = character_event
+	title = awr_steppe_news.2.t
+	desc = awr_steppe_news.2.desc
+	theme = war
+	override_background = { reference = ep3_campfire }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = sadness
+	}
+
+	trigger = {
+		awr_steppe_news_aurora_trigger = yes
+		awr_steppe_news_khan_alive_trigger = yes
+		NOT = { has_global_variable = awr_khan_liao_fallen } # sonst erzählt .4 alles
+		NOT = { has_character_flag = awr_steppe_news_2_done }
+	}
+
+	immediate = {
+		add_character_flag = awr_steppe_news_2_done
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+	}
+
+	option = { # Wasser und Rast
+		name = awr_steppe_news.2.a
+		domicile ?= { change_provisions = minor_provisions_loss }
+		add_piety = minor_piety_gain
+	}
+	option = { # welche Straßen sind offen
+		name = awr_steppe_news.2.b
+		add_stewardship_lifestyle_xp = minor_lifestyle_xp
+	}
+	option = { # nicht meine Sache
+		name = awr_steppe_news.2.c
+		stress_impact = { compassionate = minor_stress_impact_gain }
+	}
+}
+
+# .9 – versteckt: Flüchtlinge erreichen sie nur im Osten. Sonst in 60 Tagen wieder (höchstens 15-mal, etwa 2,5 Jahre)
+awr_steppe_news.9 = {
+	type = character_event
+	hidden = yes
+
+	trigger = {
+		awr_steppe_news_aurora_trigger = yes
+		NOT = { has_character_flag = awr_steppe_news_3_done }
+	}
+
+	immediate = {
+		if = {
+			limit = {
+				location ?= { awr_steppe_news_east_province_trigger = yes }
+			}
+			trigger_event = awr_steppe_news.3
+		}
+		else_if = {
+			limit = { NOT = { var:awr_steppe_news_refugee_checks ?= 15 } }
+			if = {
+				limit = { NOT = { has_variable = awr_steppe_news_refugee_checks } }
+				set_variable = { name = awr_steppe_news_refugee_checks value = 0 }
+			}
+			change_variable = { name = awr_steppe_news_refugee_checks add = 1 }
+			trigger_event = { id = awr_steppe_news.9 days = 60 }
+		}
+	}
+}
+
+# .3 – Flüchtlinge aus dem Norden
+awr_steppe_news.3 = {
+	type = character_event
+	title = awr_steppe_news.3.t
+	desc = awr_steppe_news.3.desc
+	theme = travel
+	override_background = { reference = army_camp }
+	left_portrait = {
+		character = root
+		animation = sadness
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = worry
+	}
+
+	trigger = {
+		awr_steppe_news_aurora_trigger = yes
+		NOT = { has_character_flag = awr_steppe_news_3_done }
+	}
+
+	immediate = {
+		add_character_flag = awr_steppe_news_3_done
+		awr_quest_speaker_effect = { FLAG = awr_follower_soldier }
+	}
+
+	option = { # sie füttern
+		name = awr_steppe_news.3.a
+		domicile ?= { change_provisions = medium_provisions_loss }
+		add_piety = minor_piety_gain
+		stress_impact = { compassionate = minor_stress_impact_loss }
+	}
+	option = { # wie kämpft er? (Flag für Kapitel IV: Leons Lektion "Know Him", Issue #65)
+		name = awr_steppe_news.3.b
+		add_martial_lifestyle_xp = minor_lifestyle_xp
+		add_character_flag = awr_steppe_news_khan_tactics
+	}
+	option = { # wegschicken
+		name = awr_steppe_news.3.c
+		stress_impact = { compassionate = minor_stress_impact_gain }
+	}
+}
+
+# .4 – Die Liao sind gefallen
+awr_steppe_news.4 = {
+	type = character_event
+	title = awr_steppe_news.4.t
+	desc = awr_steppe_news.4.desc
+	theme = war
+	override_background = { reference = ep3_campfire }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_khan
+		animation = war_over_win
+	}
+
+	trigger = {
+		awr_steppe_news_aurora_trigger = yes
+		awr_steppe_news_khan_alive_trigger = yes
+		NOT = { has_character_flag = awr_steppe_news_4_done }
+	}
+
+	immediate = {
+		add_character_flag = awr_steppe_news_4_done
+		global_var:awr_murder_khan = { save_scope_as = awr_khan }
+	}
+
+	option = { # er hört nicht auf
+		name = awr_steppe_news.4.a
+		add_prestige = minor_prestige_gain
+	}
+	option = { # beten
+		name = awr_steppe_news.4.b
+		add_piety = minor_piety_gain
+	}
+	option = { # mein Weg
+		name = awr_steppe_news.4.c
+		add_stress = minor_stress_loss
+	}
+}
+
+# ===== Steppen-Momente (Kapitel II) =====
+
+# .10 – Türkische Reiter (Mesopotamien)
+awr_steppe_news.10 = {
+	type = character_event
+	title = awr_steppe_news.10.t
+	desc = awr_steppe_news.10.desc
+	theme = martial
+	override_background = { reference = bp3_riverside }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = personality_rational
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_steppe_moment_turks_done }
+	}
+
+	immediate = {
+		add_character_flag = awr_steppe_moment_turks_done
+		awr_quest_speaker_effect = { FLAG = awr_follower_soldier }
+	}
+
+	option = { # den Bogen probieren
+		name = awr_steppe_news.10.a
+		add_martial_lifestyle_xp = minor_lifestyle_xp
+	}
+	option = { # woher sie kommen
+		name = awr_steppe_news.10.b
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+	}
+	option = { # aus dem Weg
+		name = awr_steppe_news.10.c
+		add_stress = minor_stress_loss
+	}
+}
+
+# .11 – Der Pferdemarkt (Persien, Chorasan)
+awr_steppe_news.11 = {
+	type = character_event
+	title = awr_steppe_news.11.t
+	desc = awr_steppe_news.11.desc
+	theme = travel
+	override_background = { reference = market_east }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = scheme
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_steppe_moment_horses_done }
+	}
+
+	immediate = {
+		add_character_flag = awr_steppe_moment_horses_done
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+	}
+
+	option = { # den vollen Preis zahlen
+		name = awr_steppe_news.11.a
+		trigger = { gold >= 30 }
+		remove_short_term_gold = 30
+		add_character_modifier = {
+			modifier = awr_steppe_turkmen_mare_modifier
+			years = 10
+		}
+	}
+	option = { # Farrukhzad handelt
+		name = awr_steppe_news.11.b
+		trigger = {
+			scope:awr_speaker ?= { has_character_flag = awr_follower_merchant }
+			gold >= 15
+		}
+		remove_short_term_gold = 15
+		add_character_modifier = {
+			modifier = awr_steppe_turkmen_mare_modifier
+			years = 10
+		}
+	}
+	option = { # weitergehen
+		name = awr_steppe_news.11.c
+	}
+}
+
+# .12 – Reiter der Tanguten (Dunhuang). Zweiter Absatz nach dem Stand des Mörder-Khans.
+awr_steppe_news.12 = {
+	type = character_event
+	title = awr_steppe_news.12.t
+	desc = {
+		desc = awr_steppe_news.12.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = {
+					awr_steppe_news_khan_alive_trigger = yes
+					has_global_variable = awr_khan_liao_fallen
+				}
+				desc = awr_steppe_news.12.desc_fallen
+			}
+			triggered_desc = {
+				trigger = { awr_steppe_news_khan_alive_trigger = yes }
+				desc = awr_steppe_news.12.desc_war
+			}
+			desc = awr_steppe_news.12.desc_grass
+		}
+	}
+	theme = travel
+	override_background = { reference = wilderness_desert }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = personality_bold
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_steppe_moment_tangut_done }
+	}
+
+	immediate = {
+		add_character_flag = awr_steppe_moment_tangut_done
+		awr_quest_speaker_effect = { FLAG = awr_follower_huntsman }
+	}
+
+	option = { # nach dem Khan fragen
+		name = awr_steppe_news.12.a
+		trigger = { awr_steppe_news_khan_alive_trigger = yes }
+		add_intrigue_lifestyle_xp = minor_lifestyle_xp
+	}
+	option = { # die Pferde ansehen
+		name = awr_steppe_news.12.b
+		add_martial_lifestyle_xp = minor_lifestyle_xp
+	}
+	option = { # das Lager zusammenhalten
+		name = awr_steppe_news.12.c
+		add_stress = minor_stress_loss
+	}
+}

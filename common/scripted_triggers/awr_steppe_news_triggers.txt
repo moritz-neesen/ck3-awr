@@ -1,0 +1,31 @@
+﻿# Alle Wege führen nach Rom – Steppen-Momente und Nachrichten vom Mörder-Khan (Issue #58, Plan 2.3)
+# Events: events/awr_steppe_news_events.txt, Effekte: awr_steppe_news_effects.txt
+
+# Scope: Figur. Aurora auf der Jagd nach dem Licht oder auf dem Weg nach Norden (Kapitel II oder III):
+# nur dann kommen Nachrichten vom Khan und Steppen-Momente.
+awr_steppe_news_aurora_trigger = {
+	character:awr_aurora ?= this
+	is_alive = yes
+	any_owned_story = {
+		story_type = awr_story_aurora
+		var:awr_chapter >= 2
+		var:awr_chapter <= 3
+	}
+}
+
+# Scope: beliebig. Der Mörder-Khan lebt.
+awr_steppe_news_khan_alive_trigger = {
+	exists = global_var:awr_murder_khan
+	global_var:awr_murder_khan = { is_alive = yes }
+}
+
+# Scope: Provinz. Weit genug im Osten, dass Flüchtlinge aus dem Land der Liao sie erreichen
+awr_steppe_news_east_province_trigger = {
+	OR = {
+		geographical_region = world_asia_china
+		geographical_region = world_steppe
+		geographical_region = world_asia_khitan_steppe
+		geographical_region = world_asia_shiwei_steppe
+		geographical_region = world_tibet
+	}
+}

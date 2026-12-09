@@ -1,0 +1,93 @@
+﻿# Alle Wege führen nach Rom – Steppen-Momente und Nachrichten vom Mörder-Khan (Issue #58, Plan 2.3)
+# Steppen-Momente (einmal je Ort, nur Kapitel II): türkische Reiter in Mesopotamien (Bagdad),
+#   Pferdehändler in Persien und Chorasan, Reiter der Tanguten bei Dunhuang (Herzogtum Guasha).
+#   Am Ort der Station sicher, sonst eine kleine Chance je Provinz in der Gegend.
+#   Aufruf: on_domicile_moved (common/on_action/awr_steppe_news_on_actions.txt)
+# Nachrichten vom Khan: die Haken von Issue #61 in common/on_action/awr_khan_on_actions.txt
+#   rufen awr_steppe_news_khan_rises_effect, _war_effect und _liao_fallen_effect.
+# Events: events/awr_steppe_news_events.txt
+
+# Scope: Aurora, bei jeder Provinz, die ihr Lager durchquert
+awr_steppe_moment_check_effect = {
+	if = {
+		limit = {
+			awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 2 }
+			NOT = { has_character_flag = awr_steppe_moment_pending }
+			exists = location
+		}
+		# Türkische Reiter: Mesopotamien, sicher in Bagdad
+		if = {
+			limit = {
+				NOT = { has_character_flag = awr_steppe_moment_turks_done }
+				location = { geographical_region = world_mesopotamia }
+			}
+			if = {
+				limit = { location.county = title:c_baghdad }
+				awr_steppe_moment_fire_effect = { EVENT = awr_steppe_news.10 }
+			}
+			else = {
+				random = {
+					chance = 20
+					awr_steppe_moment_fire_effect = { EVENT = awr_steppe_news.10 }
+				}
+			}
+		}
+		# Pferdemarkt: Persien und Chorasan, sicher in Yazd
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = awr_steppe_moment_horses_done }
+				location = {
+					OR = {
+						geographical_region = world_persia
+						geographical_region = world_khorasan
+					}
+				}
+			}
+			if = {
+				limit = { location.county = title:c_yazd }
+				awr_steppe_moment_fire_effect = { EVENT = awr_steppe_news.11 }
+			}
+			else = {
+				random = {
+					chance = 15
+					awr_steppe_moment_fire_effect = { EVENT = awr_steppe_news.11 }
+				}
+			}
+		}
+		# Reiter der Tanguten: Dunhuang und das Herzogtum Guasha
+		else_if = {
+			limit = {
+				NOT = { has_character_flag = awr_steppe_moment_tangut_done }
+				location.county ?= { target_is_de_jure_liege_or_above = title:d_guasha }
+			}
+			awr_steppe_moment_fire_effect = { EVENT = awr_steppe_news.12 }
+		}
+	}
+}
+
+# Scope: Aurora. Ein Steppen-Moment in 2–4 Tagen (nicht am selben Tag wie das Event der Station)
+awr_steppe_moment_fire_effect = {
+	add_character_flag = { flag = awr_steppe_moment_pending days = 10 }
+	trigger_event = { id = $EVENT$ days = { 2 4 } }
+	awr_log_effect = { MSG = "Steppen-Moment geplant: $EVENT$" }
+}
+
+# Scope: Aurora (Haken awr_khan_rises_news). Gerücht in 10–20 Tagen
+awr_steppe_news_khan_rises_effect = {
+	trigger_event = { id = awr_steppe_news.1 days = { 10 20 } }
+	awr_log_effect = { MSG = "Nachricht geplant: der Mörder-Khan erscheint (awr_steppe_news.1)" }
+}
+
+# Scope: Aurora (Haken awr_khan_war_news, nur der erste Krieg). Verbrannte Städte in 3–5 Monaten,
+# Flüchtlinge ab 8 Monaten, sobald sie im Osten ist (awr_steppe_news.9)
+awr_steppe_news_khan_war_effect = {
+	trigger_event = { id = awr_steppe_news.2 days = { 90 150 } }
+	trigger_event = { id = awr_steppe_news.9 days = 240 }
+	awr_log_effect = { MSG = "Nachricht geplant: Krieg gegen die Liao (awr_steppe_news.2, Flüchtlinge .9)" }
+}
+
+# Scope: Aurora (Haken awr_khan_liao_fallen_news). Die Liao sind gefallen, Nachricht in 30–60 Tagen
+awr_steppe_news_khan_liao_fallen_effect = {
+	trigger_event = { id = awr_steppe_news.4 days = { 30 60 } }
+	awr_log_effect = { MSG = "Nachricht geplant: die Liao sind gefallen (awr_steppe_news.4)" }
+}
