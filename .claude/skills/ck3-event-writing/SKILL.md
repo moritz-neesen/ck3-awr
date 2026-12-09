@@ -55,6 +55,7 @@ Paragraphs are separated by `\n\n`. Short paragraphs; a one-line paragraph for e
 - **Ellipsis:** three dots `...`, for trailing speech or a sly ending (1 of 5 descriptions).
 - **Quotes:** straight double quotes inside the localization string must be escaped or use the curly `“ ”`; follow the file you edit.
 - **Chain titles:** reuse a prefix key: `$my_chain_prefix$: The Next Step`.
+- **No game mechanics in event text:** no concept links (`[x|E]`), no `#V` numbers and no hints in the title, the description or the options. A hint goes into a `custom_tooltip` on the option (skill "ck3-ui-text", section 3.1).
 - **Files:** UTF-8 with BOM; first line `l_english:`; keys indented with one space; `key:0 "text"`.
 
 ## 6. LLM hallmarks to avoid
