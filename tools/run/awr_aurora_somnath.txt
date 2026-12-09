@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Somnath, zweite Vision und Nikolaos' Beichte (Issue #56)
+awr_test_aurora_somnath_effect = yes

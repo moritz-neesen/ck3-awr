@@ -170,7 +170,14 @@ The decisions "Practice with Leon" and "Hunt with Vardan" are gone. The events c
   → `.6` Hijaz (c_mecca, boundary stones, pilgrims) → `.7` Baghdad (round city, scholars) → `.8` Yazd (fire temple, vision of India)
   → India round trip: `.9` Multan (fallen sun temple) → `.10` Varanasi (lamps on the Ganges) → `.11` Bodh Gaya (c_gaya, vision) → `.12` Nalanda (c_magadha)
   → `.13` Thanjavur (c_cholamandalam) → `.14` Adam's Peak (c_sripatha, vision at dawn) → `.15` Kollam (c_venadu, Saint Thomas Christians) → `.16` Ellora (c_devagiri)
-  → `.17` Somnath (raised again, parallel to Naples). Ends with flag `awr_quest_india_done`; the route on (Silk Road, China, steppe) is still open.
+  → `.17` Somnath (raised again, parallel to Naples; flag `awr_quest_india_done`) → next evening `.18` Bells at Sunset: the second murky vision
+  (ship with bat-wing sails, man of stone in three rivers, painted faces, stone that speaks of the light, white horse with books, city of lamps,
+  wall and sea of grass, Rome and the woman at the head of riders; speaker Farrukhzad, flag `awr_quest_second_vision`) (#56).
+  If the guilty Nikolaos is in camp (`awr_quest_nikolaos_can_confess_trigger`: `global_var:awr_nikolaos_blackmailed`, follower with flag
+  `awr_nikolaos_sold_sergios`; a replacement Nikolaos has no secret): the veiled stranger (line `somnath`), next day `.19` The Price:
+  forgive (`awr_nikolaos_forgiven`), use him (Aurora learns his secret and gets a strong hook; `awr_nikolaos_turned`) or send him away
+  (leaves the camp, loses `awr_follower_chaplain`; `awr_nikolaos_sent_away`); flag `awr_nikolaos_confessed` on Aurora.
+  Then `.20` The Road by Sea: departure to Guangzhou (`c_guangzhou_1`, `awr_quest_step` 21). The China stops (`.21`–`.26`) come with C2 (#57).
 - Each departure (since 2026-12-09, #50; plan 3.2): one option, "[planner], plan our road to [stop]", and "Not yet" (target stays; the stop fires when she gets there herself).
   The planner option opens the travel planner with the straight route; the player adds sights by hand. The automatic scenic route
   (flag `awr_quest_scenic`, `awr_quest_add_waypoints_effect`, corridor values) is removed.

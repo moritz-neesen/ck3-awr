@@ -1,7 +1,7 @@
 ﻿# Alle Wege führen nach Rom – Aurora, Kapitel II: Die Jagd nach dem Licht (events/awr_quest_events.txt)
 # Jerusalem: trübe Vision (awr_quest.1) → Das Licht deuten (.2) → Sinai (.3) → Alexandria (.4) → Gizeh (.5)
 # → Hedschas (.6) → Bagdad (.7) → Yazd (.8) → Indien-Rundreise: Multan (.9) → Varanasi (.10) → Bodh Gaya (.11)
-# → Nalanda (.12) → Thanjavur (.13) → Adams Pik (.14) → Kollam (.15) → Ellora (.16) → Somnath (.17, Ende vorerst).
+# → Nalanda (.12) → Thanjavur (.13) → Adams Pik (.14) → Kollam (.15) → Ellora (.16) → Somnath (.17) → zweite trübe Vision (.18), Nikolaos' Beichte (.19), Seeweg (.20) → Guangzhou (STEP 21, C2 #57).
 # Jede Station ist eine eigene Reise; bei jeder Abreise (Plan 3.2, Issue #50):
 # Aurora lässt den passenden Gefolgsmann die Route planen (awr_quest_planner_effect); der Reiseplaner öffnet mit der
 # geraden Strecke, Sehenswürdigkeiten fügt der Spieler selbst hinzu. Oder "Noch nicht".

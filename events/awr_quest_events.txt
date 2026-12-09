@@ -608,7 +608,7 @@ awr_quest.16 = {
 	}
 }
 
-# .17 – Somnath: zerstört und wieder errichtet (Omen, Parallele zu Neapel). Ende der Indienreise
+# .17 – Somnath: zerstört und wieder errichtet (Omen, Parallele zu Neapel). Ende der Indienreise; am nächsten Abend .18
 awr_quest.17 = {
 	type = character_event
 	title = awr_quest.17.t
@@ -633,5 +633,222 @@ awr_quest.17 = {
 		custom_tooltip = awr_quest.17.a.tt
 		remove_variable = awr_quest_step
 		add_character_flag = awr_quest_india_done
+		trigger_event = { id = awr_quest.18 days = 1 } # Issue #56: die zweite trübe Vision bei den Glocken
+	}
+}
+
+#############################################
+# Somnath: zweite trübe Vision und Nikolaos' Beichte (Issue #56, Plan 2.3, C1)
+# .17 → .18 (Vision bei Sonnenuntergang) → falls der schuldige Nikolaos im Lager ist: die Gestalt (awr_stranger.1, Satz
+# somnath), am nächsten Tag .19 (Beichte) → .20 (der Seeweg, Abreise nach Guangzhou). Sonst .18 → .20.
+# Nummern .21–.26 bleiben für die China-Stationen (C2, #57): Guangzhou ist STEP 21 (c_guangzhou_1).
+#############################################
+
+# .18 – Die zweite trübe Vision: die Glocken des Tempels, viele Bilder auf einmal (Plan 2.3). Der Kaufmann hält ihren Arm.
+awr_quest.18 = {
+	type = character_event
+	title = awr_quest.18.t
+	desc = awr_quest.18.desc
+	theme = faith
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = worry
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_quest_second_vision }
+	}
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+		awr_log_effect = { MSG = "Somnath: zweite trübe Vision (awr_quest.18)" }
+	}
+	option = {
+		name = awr_quest.18.a
+		add_piety = medium_piety_gain
+		add_character_flag = awr_quest_second_vision
+		hidden_effect = {
+			if = {
+				limit = { awr_quest_nikolaos_can_confess_trigger = yes }
+				if = {
+					limit = { NOT = { has_character_flag = awr_stranger_seen_somnath } }
+					awr_stranger_appear_effect = { LINE = somnath } # auf den Stufen, sofort
+				}
+				trigger_event = { id = awr_quest.19 days = 1 } # Nikolaos beichtet
+			}
+			else = {
+				awr_log_effect = { MSG = "Somnath: kein schuldiger Nikolaos im Lager, keine Beichte" }
+				trigger_event = { id = awr_quest.20 days = 2 }
+			}
+		}
+	}
+}
+
+# .19 – Der Preis: Nikolaos beichtet, dass er Sergios' Krankheit an die Männer des Papstes verraten hat (Issue #45, #56).
+# Nur der Nikolaos mit awr_nikolaos_sold_sergios (der ursprüngliche; ein neuer aus awr_follower.5 hat kein Geheimnis).
+# Vergeben / ihn benutzen (Druckmittel) / fortschicken. Danach .20.
+awr_quest.19 = {
+	type = character_event
+	title = awr_quest.19.t
+	desc = {
+		desc = awr_quest.19.desc_intro
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:awr_nikolaos_lover }
+				desc = awr_quest.19.desc_lover
+			}
+			desc = awr_quest.19.desc_nolover
+		}
+		triggered_desc = {
+			trigger = {
+				exists = scope:awr_nikolaos_lover
+				has_character_flag = awr_saw_nikolaos_secret
+			}
+			desc = awr_quest.19.desc_saw
+		}
+		desc = awr_quest.19.desc_end
+	}
+	theme = faith
+	override_background = { reference = temple_generic }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:awr_nikolaos
+		animation = shame
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		awr_quest_nikolaos_can_confess_trigger = yes
+	}
+	on_trigger_fail = {
+		trigger_event = { id = awr_quest.20 days = 1 } # die Kette reißt nicht ab, wenn Nikolaos fort ist
+	}
+	immediate = {
+		add_character_flag = awr_nikolaos_confessed
+		random_courtier = {
+			limit = {
+				has_character_flag = awr_follower_chaplain
+				has_character_flag = awr_nikolaos_sold_sergios
+			}
+			save_scope_as = awr_nikolaos
+		}
+		global_var:awr_nikolaos_lover ?= { save_scope_as = awr_nikolaos_lover }
+		awr_log_effect = { MSG = "Somnath: Nikolaos beichtet (awr_quest.19)" }
+	}
+
+	option = { # Vergeben
+		name = awr_quest.19.a
+		add_piety = medium_piety_gain
+		scope:awr_nikolaos = {
+			add_character_flag = awr_nikolaos_forgiven
+			add_opinion = {
+				target = root
+				modifier = grateful_opinion
+				opinion = 30
+			}
+		}
+		hidden_effect = { trigger_event = { id = awr_quest.20 days = 2 } }
+	}
+	option = { # Ihn benutzen: sein Geheimnis wird ihr Druckmittel
+		name = awr_quest.19.b
+		scope:awr_nikolaos = {
+			add_character_flag = awr_nikolaos_turned
+			random_secret = {
+				type = secret_lover
+				save_scope_as = awr_nikolaos_secret
+			}
+		}
+		if = {
+			limit = { exists = scope:awr_nikolaos_secret }
+			scope:awr_nikolaos_secret = {
+				if = {
+					limit = { NOT = { is_known_by = root } }
+					reveal_to = root
+				}
+			}
+			if = {
+				limit = {
+					can_add_hook = {
+						target = scope:awr_nikolaos
+						type = strong_blackmail_hook
+					}
+				}
+				add_hook = {
+					type = strong_blackmail_hook
+					target = scope:awr_nikolaos
+					secret = scope:awr_nikolaos_secret
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				can_add_hook = {
+					target = scope:awr_nikolaos
+					type = weak_blackmail_hook_no_secret
+				}
+			}
+			add_hook = {
+				type = weak_blackmail_hook_no_secret
+				target = scope:awr_nikolaos
+			}
+		}
+		hidden_effect = { trigger_event = { id = awr_quest.20 days = 2 } }
+	}
+	option = { # Fortschicken: er verlässt das Lager für immer
+		name = awr_quest.19.c
+		custom_tooltip = awr_quest.19.c.tt
+		add_prestige = minor_prestige_gain
+		scope:awr_nikolaos = {
+			add_character_flag = awr_nikolaos_sent_away
+			remove_character_flag = awr_follower_chaplain # keine Gabe, kein Schutz, kein Sprecher mehr
+		}
+		remove_courtier_or_guest = scope:awr_nikolaos
+		hidden_effect = { trigger_event = { id = awr_quest.20 days = 2 } }
+	}
+}
+
+# .20 – Der Seeweg: der Kaufmann (sonst Leon, Irene) kennt die Route der persischen Schiffe nach Guangzhou. Abreise (Plan 3.2).
+awr_quest.20 = {
+	type = character_event
+	title = awr_quest.20.t
+	desc = awr_quest.20.desc
+	theme = travel
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = personality_bold
+	}
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_guangzhou_1 }
+		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
+		awr_log_effect = { MSG = "Somnath: der Seeweg nach Guangzhou (awr_quest.20)" }
+	}
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 21 COUNTY = c_guangzhou_1 }
+	}
+	option = { # Noch nicht
+		name = awr_quest_depart_later
+		custom_tooltip = awr_quest_depart_later_tt
+		awr_quest_set_target_effect = { STEP = 21 COUNTY = c_guangzhou_1 }
 	}
 }

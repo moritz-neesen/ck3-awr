@@ -6,3 +6,17 @@ awr_quest_planner_can_trigger = {
 	is_alive = yes
 	is_imprisoned = no
 }
+
+# Scope: Aurora. Kann Nikolaos in Somnath beichten (awr_quest.18, .19; Issue #56)? Die Männer des Papstes haben ihn erpresst
+# (global_var:awr_nikolaos_blackmailed, Issue #45), und der Nikolaos, der Sergios verraten hat (Flag awr_nikolaos_sold_sergios),
+# ist als Gefolgsmann in ihrem Lager. Ein neuer Nikolaos (der alte starb vor Jerusalem) hat das Flag nicht.
+awr_quest_nikolaos_can_confess_trigger = {
+	has_global_variable = awr_nikolaos_blackmailed
+	NOT = { has_character_flag = awr_nikolaos_confessed }
+	any_courtier = {
+		has_character_flag = awr_follower_chaplain
+		has_character_flag = awr_nikolaos_sold_sergios
+		is_alive = yes
+		is_imprisoned = no
+	}
+}
