@@ -2,8 +2,9 @@
 # Jerusalem: trübe Vision (awr_quest.1) → Das Licht deuten (.2) → Sinai (.3) → Alexandria (.4) → Gizeh (.5)
 # → Hedschas (.6) → Bagdad (.7) → Yazd (.8) → Indien-Rundreise: Multan (.9) → Varanasi (.10) → Bodh Gaya (.11)
 # → Nalanda (.12) → Thanjavur (.13) → Adams Pik (.14) → Kollam (.15) → Ellora (.16) → Somnath (.17, Ende vorerst).
-# Jede Station ist eine eigene Reise; bei jeder Abreise:
-# eilen (direkt) oder der malerische Weg (alle Wahrzeichen ungefähr am Weg als Wegpunkte, ohne Obergrenze).
+# Jede Station ist eine eigene Reise; bei jeder Abreise (Plan 3.2, Issue #50):
+# Aurora lässt den passenden Gefolgsmann die Route planen (awr_quest_planner_effect); der Reiseplaner öffnet mit der
+# geraden Strecke, Sehenswürdigkeiten fügt der Spieler selbst hinzu. Oder "Noch nicht".
 # Variablen auf Aurora: awr_quest_step (nächste Station, Event-Nummer), awr_quest_target (Grafschaft der Station).
 # Die Station feuert, sobald ihr Lager die Grafschaft erreicht (awr_aurora_step_effect), auch ohne geführte Reise.
 
@@ -13,20 +14,16 @@ awr_quest_set_target_effect = {
 	set_variable = { name = awr_quest_target value = title:$COUNTY$ }
 }
 
-# Scope: Aurora. Reise zur nächsten Station. $SCENIC$ = yes: Wegpunkte über Wahrzeichen (awr_quest_waypoints_on_action,
-# beim Reisebeginn, also nachdem der Spieler die Reise im Planer bestätigt hat)
+# Scope: Aurora. Reise zur nächsten Station: gerade Strecke. Der Spieler sieht den Reiseplaner
+# (Route, Karawanenmeister, Optionen) und fügt Sehenswürdigkeiten selbst hinzu (Issue #50: kein automatischer malerischer Weg).
 awr_quest_travel_effect = {
 	awr_quest_set_target_effect = { STEP = $STEP$ COUNTY = $COUNTY$ }
-	if = {
-		limit = { always = $SCENIC$ }
-		add_character_flag = { flag = awr_quest_scenic days = 60 } # bis der Spieler die Reise im Planer bestätigt
-	}
+	awr_log_effect = { MSG = "Abreise zur nächsten Station (gerade Strecke, Reiseplaner)" }
 	current_travel_plan ?= { abort_travel_plan = yes }
 	start_travel_plan = {
 		destination = title:$COUNTY$.title_province
 		return_trip = no
 		travel_with_domicile = yes
-		# Spieler: der Reiseplaner öffnet sich (Route, Karawanenmeister, Optionen), wie bei der geführten Reise (awr_road_travel_effect)
 	}
 }
 
@@ -80,68 +77,89 @@ awr_quest_speaker_effect = {
 	}
 }
 
-# Scope: Aurora, kurz nach Reisebeginn (on_travel_plan_start). Malerischer Weg: alle noch nicht gesehenen Wahrzeichen
-# in einem Korridor entlang der Strecke als Wegpunkte (seit 2026-12-07; vorher Thaleskreis und "immer das nächste",
-# das gab Zickzack und Schleifen):
-#   - Fortschritt t = (d(Start,P)² − d(P,Ziel)² + D²) / (2·D²): 0 am Start, 1 am Ziel (D = Länge der Strecke). Nur 0 < t < 1.
-#   - Seitlicher Abstand² = d(Start,P)² − t²·D², höchstens awr_quest_corridor_sq_value (30 % der Strecke, mindestens 150 Pixel).
-#   - Reihenfolge nach t: die Route geht nur vorwärts. Ohne Wurzel, nur quadrierte Abstände (CK3-Skript hat keine Wurzel).
-#   - Eingehängt wird vom Ziel her (größtes t zuerst): ein neuer Wegpunkt kommt vor die anderen (wie Sightseer).
-awr_quest_add_waypoints_effect = {
-	remove_character_flag = awr_quest_scenic
+# Scope: Aurora. Vor einer Abreise (immediate der Events mit Reiseoption, Plan 3.2): wer plant die Route?
+# Setzt scope:awr_plan_dest (Grafschaft $COUNTY$) und, wenn es jemanden gibt, scope:awr_planner. Reihenfolge:
+#   1. Shabbetai, wenn er Karawanenmeister ist
+#   2. wer zum Ziel passt: Nikolaos an heiligen Stätten; Farrukhzad in Persien, Indien und auf dem Seeweg
+#      (Start und Ziel an der Küste); Peire an Höfen (Hauptstadt eines Herzogs oder Höheren)
+#   3. Leon, 4. Irene
+# Nur Text: der Planer ändert nichts an der Reise (Reiseleiter bleibt, wie der Spieler ihn im Planer wählt).
+awr_quest_planner_effect = {
+	title:$COUNTY$ = { save_scope_as = awr_plan_dest }
+	title:$COUNTY$.title_province = { save_scope_as = awr_plan_dest_province }
 	if = {
 		limit = {
-			exists = current_travel_plan
-			exists = var:awr_quest_target
-			exists = location
-		}
-		save_scope_as = awr_aurora
-		location = { save_scope_as = awr_wp_origin }
-		var:awr_quest_target.title_province = { save_scope_as = awr_wp_dest }
-		set_variable = { name = awr_wp_len value = awr_quest_route_length_value }
-		if = {
-			limit = { var:awr_wp_len > 0 }
-			random_owned_story = {
-				limit = { story_type = awr_story_aurora }
-				save_scope_as = awr_wp_story
-			}
-			every_province = {
-				limit = {
-					NOT = { this = scope:awr_wp_origin }
-					NOT = { this = scope:awr_wp_dest }
-					awr_province_is_poi_trigger = yes
-					awr_quest_progress_value > 0
-					awr_quest_progress_value < 1
-					awr_quest_lateral_sq_value <= awr_quest_corridor_sq_value
-					save_temporary_scope_as = awr_wp_cand
-					NOT = {
-						scope:awr_wp_story ?= {
-							is_target_in_variable_list = { name = awr_poi_list target = scope:awr_wp_cand }
-						}
-					}
-				}
-				add_to_list = awr_wp_route
-			}
-			# größtes t zuerst einhängen → Reihenfolge auf der Reise: kleinstes t zuerst
-			ordered_in_list = {
-				list = awr_wp_route
-				order_by = awr_quest_progress_value
-				max = 999
-				check_range_bounds = no
-				save_scope_as = awr_wp_next
-				root = {
-					current_travel_plan = { add_travel_waypoint = scope:awr_wp_next }
-				}
-			}
-			if = {
-				limit = { any_in_list = { list = awr_wp_route } }
-				send_interface_toast = {
-					title = awr_quest_scenic_toast
-					left_icon = root
-					custom_tooltip = awr_quest_scenic_toast_tt
-				}
+			any_courtier = {
+				awr_quest_planner_can_trigger = { FLAG = awr_follower_caravan }
+				has_court_position = travel_leader_court_position
 			}
 		}
-		remove_variable = awr_wp_len
+		random_courtier = {
+			limit = {
+				awr_quest_planner_can_trigger = { FLAG = awr_follower_caravan }
+				has_court_position = travel_leader_court_position
+			}
+			save_scope_as = awr_planner
+		}
+	}
+	else_if = {
+		limit = {
+			scope:awr_plan_dest_province = { barony ?= { is_holy_site = yes } }
+			any_courtier = { awr_quest_planner_can_trigger = { FLAG = awr_follower_chaplain } }
+		}
+		random_courtier = {
+			limit = { awr_quest_planner_can_trigger = { FLAG = awr_follower_chaplain } }
+			save_scope_as = awr_planner
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				scope:awr_plan_dest_province = { geographical_region = world_middle_east_persia }
+				scope:awr_plan_dest_province = { geographical_region = world_india }
+				AND = { # Seeweg
+					location ?= { is_coastal = yes }
+					scope:awr_plan_dest_province = { is_coastal = yes }
+				}
+			}
+			any_courtier = { awr_quest_planner_can_trigger = { FLAG = awr_follower_merchant } }
+		}
+		random_courtier = {
+			limit = { awr_quest_planner_can_trigger = { FLAG = awr_follower_merchant } }
+			save_scope_as = awr_planner
+		}
+	}
+	else_if = {
+		limit = {
+			scope:awr_plan_dest.holder ?= {
+				highest_held_title_tier >= tier_duchy
+				capital_province ?= scope:awr_plan_dest_province
+			}
+			any_courtier = { awr_quest_planner_can_trigger = { FLAG = awr_follower_bard } }
+		}
+		random_courtier = {
+			limit = { awr_quest_planner_can_trigger = { FLAG = awr_follower_bard } }
+			save_scope_as = awr_planner
+		}
+	}
+	else_if = {
+		limit = { any_courtier = { awr_quest_planner_can_trigger = { FLAG = awr_follower_soldier } } }
+		random_courtier = {
+			limit = { awr_quest_planner_can_trigger = { FLAG = awr_follower_soldier } }
+			save_scope_as = awr_planner
+		}
+	}
+	else_if = {
+		limit = {
+			character:awr_irene ?= {
+				is_alive = yes
+				is_imprisoned = no
+			}
+		}
+		character:awr_irene = { save_scope_as = awr_planner }
+	}
+	if = {
+		limit = { exists = scope:awr_planner }
+		awr_log_effect = { MSG = "Abreise: Planer gewählt (scope:awr_planner)" }
 	}
 }

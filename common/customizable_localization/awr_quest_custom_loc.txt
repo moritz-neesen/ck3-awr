@@ -1,0 +1,75 @@
+﻿# Alle Wege führen nach Rom – Aurora, Jagd nach dem Licht: Namen der Stationen (Issue #50)
+# Scope: Grafschaft der Station. Manche Stationen heißen anders als ihre Grafschaft (Nalanda liegt in Magadha usw.).
+# Nutzung: [awr_plan_dest.Custom('AwrQuestDestName')] (scope:awr_plan_dest aus awr_quest_planner_effect)
+
+AwrQuestDestName = {
+	type = landed_title
+	text = {
+		trigger = { this = title:c_jerusalem }
+		localization_key = awr_quest_dest_c_jerusalem
+	}
+	text = {
+		trigger = { this = title:c_sinai }
+		localization_key = awr_quest_dest_c_sinai
+	}
+	text = {
+		trigger = { this = title:c_alexandria }
+		localization_key = awr_quest_dest_c_alexandria
+	}
+	text = {
+		trigger = { this = title:c_giza }
+		localization_key = awr_quest_dest_c_giza
+	}
+	text = {
+		trigger = { this = title:c_mecca }
+		localization_key = awr_quest_dest_c_mecca
+	}
+	text = {
+		trigger = { this = title:c_baghdad }
+		localization_key = awr_quest_dest_c_baghdad
+	}
+	text = {
+		trigger = { this = title:c_yazd }
+		localization_key = awr_quest_dest_c_yazd
+	}
+	text = {
+		trigger = { this = title:c_multan }
+		localization_key = awr_quest_dest_c_multan
+	}
+	text = {
+		trigger = { this = title:c_varanasi }
+		localization_key = awr_quest_dest_c_varanasi
+	}
+	text = {
+		trigger = { this = title:c_gaya }
+		localization_key = awr_quest_dest_c_gaya
+	}
+	text = {
+		trigger = { this = title:c_magadha }
+		localization_key = awr_quest_dest_c_magadha
+	}
+	text = {
+		trigger = { this = title:c_cholamandalam }
+		localization_key = awr_quest_dest_c_cholamandalam
+	}
+	text = {
+		trigger = { this = title:c_sripatha }
+		localization_key = awr_quest_dest_c_sripatha
+	}
+	text = {
+		trigger = { this = title:c_venadu }
+		localization_key = awr_quest_dest_c_venadu
+	}
+	text = {
+		trigger = { this = title:c_devagiri }
+		localization_key = awr_quest_dest_c_devagiri
+	}
+	text = {
+		trigger = { this = title:c_somnath }
+		localization_key = awr_quest_dest_c_somnath
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_quest_dest_fallback
+	}
+}

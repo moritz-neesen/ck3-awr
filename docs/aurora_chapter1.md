@@ -102,8 +102,8 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
    - "Then we work first": flag `awr_byz_work`; if fewer than 3 contracts are free near Constantinople (`awr_byz_near_trigger`, 300 px; AI rulers up to king tier, each added to her contacts first: vanilla `valid_laamp_basic_trigger` allows employers above count tier only as contacts), up to 3 new quick contracts
      without a scheme (transports, construction, train commanders, increase control, find secret; all `laamp_base_*` are scheme contracts and take too long) from rulers with a capital near the city (`awr_byz_spawn_contracts_effect`).
      Hidden check every 15 days (`awr_road.12`): 100 gold and 2500 provisions (`awr_byz_purse_ready_trigger`) or a year (365 days), and no contract active → **The Road South** (`awr_road.11`);
-     else new contracts if needed (at most every 60 days; transports weight 5 each, other types 10 each). `.11`: make haste / scenic route to Jerusalem, or "A little longer" (6 more months).
-   - "We go now": straight or scenic route to Jerusalem at once.
+     else new contracts if needed (at most every 60 days; transports weight 5 each, other types 10 each). `.11`: the planner option to Jerusalem (see "Each departure" below), or "A little longer" (6 more months).
+   - "We go now": the planner option to Jerusalem at once (see "Each departure" below).
    Arrival in c_jerusalem starts the chase for the light (`awr_quest.1`), also without these events.
 
 Flag `awr_road_guided` on Aurora while the chain runs. If the player cancels a travel or declines, the chain ends; Leon and Shabbetai still wait anywhere in Italy.
@@ -150,10 +150,13 @@ delays every new travel by 3 days and shows a toast. No override. Used after Sha
   → India round trip: `.9` Multan (fallen sun temple) → `.10` Varanasi (lamps on the Ganges) → `.11` Bodh Gaya (c_gaya, vision) → `.12` Nalanda (c_magadha)
   → `.13` Thanjavur (c_cholamandalam) → `.14` Adam's Peak (c_sripatha, vision at dawn) → `.15` Kollam (c_venadu, Saint Thomas Christians) → `.16` Ellora (c_devagiri)
   → `.17` Somnath (raised again, parallel to Naples). Ends with flag `awr_quest_india_done`; the route on (Silk Road, China, steppe) is still open.
-- Each departure: "Make haste" (straight), "Take the scenic route" (flag `awr_quest_scenic`; `on_travel_plan_start` → `awr_quest_add_waypoints_effect`:
-  every not yet seen POI (`awr_province_is_poi_trigger`, not in `awr_poi_list`) in a corridor along the route
-  (since 2026-12-07: progress t between 0 and 1, lateral distance ≤ 30 % of the route, at least 150 px (decision 2026-12-08; tested: 10 % too narrow, 50 % too wide); order by t, so the route only goes forward;
-  before: Thales circle and nearest-next, which gave zigzags and loops), `add_travel_waypoint` from the goal backwards, no limit; technique from the mods Sightseer / Grand Journeys), or "Not yet" (target stays; the stop fires when she gets there herself).
+- Each departure (since 2026-12-09, #50; plan 3.2): one option, "[planner], plan our road to [stop]", and "Not yet" (target stays; the stop fires when she gets there herself).
+  The planner option opens the travel planner with the straight route; the player adds sights by hand. The automatic scenic route
+  (flag `awr_quest_scenic`, `awr_quest_add_waypoints_effect`, corridor values) is removed.
+  Planner (`awr_quest_planner_effect` in the event's `immediate`, scope `awr_planner`; text only, the travel leader is not changed):
+  Shabbetai if he is Caravan Master; else by the stop (`awr_plan_dest`): Nikolaos at a holy site of any faith, Farrukhzad in Persia
+  (`world_middle_east_persia`), India (`world_india`) or on the sea road (start and stop both coastal), Peire at a court (capital of a duke or higher);
+  else Leon; else Irene. Without anyone: "I will plan the road to … myself." Stop names: custom loc `AwrQuestDestName` (`awr_quest_custom_loc.txt`).
 - Vars on Aurora: `awr_quest_step` (event number of the next stop), `awr_quest_target` (county). Speakers: Nikolaos / Rodelinda / Shabbetai / Farrukhzad if in camp, else Leon, else Irene.
 - Generic visions skip Jerusalem, Sinai and Alexandria.
 
@@ -173,7 +176,7 @@ a follower (flags `awr_follower_*`, `awr_steppe_rider`) in the court of the owne
   do not fire while the camp travels: `awr_travel_event_effect` sets a flag (`awr_pending_road_10`, `_road_11`, `awr_pending_quest_2`);
   the event fires one day after the arrival (`awr_aurora_arrival_effect`) or, after a cancelled journey, at the next 2-day pulse.
 - Departures of the chase (`awr_quest_travel_effect`) open the travel planner for players, as the guided first journey does:
-  route, caravan master, travel options. The scenic waypoints are added when the player confirms the journey.
+  route, caravan master, travel options. The route starts straight; sights are added by hand (#50).
 - Test 2026-12-07: a loop (`every_in_list`) inside `start_travel_plan` does not work. error.log: "Failed to read 'every_in_list'
   for 'start_travel_plan'"; the rest of the block is then read as unknown effects. More than one `destination` line works (vanilla).
 
