@@ -1,0 +1,8 @@
+﻿# Alle Wege führen nach Rom – Aurora, Jagd nach dem Licht: Trigger (Effekte: awr_quest_effects.txt)
+
+# Scope: Höfling. Kann dieser Gefolgsmann ($FLAG$) die Route der nächsten Reise planen? (awr_quest_planner_effect)
+awr_quest_planner_can_trigger = {
+	has_character_flag = $FLAG$
+	is_alive = yes
+	is_imprisoned = no
+}

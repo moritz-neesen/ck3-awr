@@ -36,15 +36,21 @@ awr_quest.2 = {
 		animation = personality_zealous
 	}
 	trigger = { character:awr_aurora ?= this }
-	immediate = { awr_quest_speaker_effect = { FLAG = awr_follower_chaplain } }
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 3 COUNTY = c_sinai SCENIC = no }
+	immediate = {
+		awr_quest_speaker_effect = { FLAG = awr_follower_chaplain }
+		awr_quest_planner_effect = { COUNTY = c_sinai }
 	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 3 COUNTY = c_sinai SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 3 COUNTY = c_sinai }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -69,18 +75,22 @@ awr_quest.3 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_alexandria }
 		awr_quest_speaker_effect = { FLAG = awr_follower_chaplain }
 		add_piety = medium_piety_gain
 		add_stress = medium_stress_loss
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 4 COUNTY = c_alexandria SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 4 COUNTY = c_alexandria SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 4 COUNTY = c_alexandria }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -105,19 +115,23 @@ awr_quest.4 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_giza }
 		awr_quest_speaker_effect = { FLAG = awr_follower_scholar }
 		add_piety = minor_piety_gain
 		add_stress = minor_stress_loss
 		add_learning_lifestyle_xp = minor_lifestyle_xp
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 5 COUNTY = c_giza SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 5 COUNTY = c_giza SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 5 COUNTY = c_giza }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -142,17 +156,21 @@ awr_quest.5 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_mecca }
 		awr_quest_speaker_effect = { FLAG = awr_follower_caravan }
 		add_prestige = medium_prestige_gain
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 6 COUNTY = c_mecca SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 6 COUNTY = c_mecca SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 6 COUNTY = c_mecca }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -177,17 +195,21 @@ awr_quest.6 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_baghdad }
 		awr_quest_speaker_effect = { FLAG = awr_follower_caravan }
 		add_piety = minor_piety_gain
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 7 COUNTY = c_baghdad SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 7 COUNTY = c_baghdad SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 7 COUNTY = c_baghdad }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -212,17 +234,21 @@ awr_quest.7 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_yazd }
 		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
 		add_learning_lifestyle_xp = minor_lifestyle_xp
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 8 COUNTY = c_yazd SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 8 COUNTY = c_yazd SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 8 COUNTY = c_yazd }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -243,17 +269,21 @@ awr_quest.8 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_multan }
 		add_piety = major_piety_gain
 		add_stress = medium_stress_loss
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 9 COUNTY = c_multan SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 9 COUNTY = c_multan SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 9 COUNTY = c_multan }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -281,17 +311,21 @@ awr_quest.9 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_varanasi }
 		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
 		add_prestige = medium_prestige_gain
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 10 COUNTY = c_varanasi SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 10 COUNTY = c_varanasi SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 10 COUNTY = c_varanasi }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -317,17 +351,21 @@ awr_quest.10 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_gaya }
 		awr_quest_speaker_effect = { FLAG = awr_follower_caravan }
 		add_prestige = medium_prestige_gain
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 11 COUNTY = c_gaya SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 11 COUNTY = c_gaya SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 11 COUNTY = c_gaya }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -349,18 +387,22 @@ awr_quest.11 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_magadha }
 		add_piety = medium_piety_gain
 		add_stress = medium_stress_loss
 		add_learning_lifestyle_xp = minor_lifestyle_xp
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 12 COUNTY = c_magadha SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 12 COUNTY = c_magadha SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 12 COUNTY = c_magadha }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -386,18 +428,22 @@ awr_quest.12 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_cholamandalam }
 		awr_quest_speaker_effect = { FLAG = awr_follower_scholar }
 		add_learning_lifestyle_xp = minor_lifestyle_xp
 		add_piety = minor_piety_gain
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 13 COUNTY = c_cholamandalam SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 13 COUNTY = c_cholamandalam SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 13 COUNTY = c_cholamandalam }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -423,17 +469,21 @@ awr_quest.13 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_sripatha }
 		awr_quest_speaker_effect = { FLAG = awr_follower_merchant }
 		add_prestige = medium_prestige_gain
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 14 COUNTY = c_sripatha SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 14 COUNTY = c_sripatha SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 14 COUNTY = c_sripatha }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -455,17 +505,21 @@ awr_quest.14 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_venadu }
 		add_piety = major_piety_gain
 		add_stress = major_stress_loss
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 15 COUNTY = c_venadu SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 15 COUNTY = c_venadu SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 15 COUNTY = c_venadu }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -491,17 +545,21 @@ awr_quest.15 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_devagiri }
 		awr_quest_speaker_effect = { FLAG = awr_follower_chaplain }
 		add_piety = medium_piety_gain
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 16 COUNTY = c_devagiri SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 16 COUNTY = c_devagiri SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 16 COUNTY = c_devagiri }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later
@@ -527,17 +585,21 @@ awr_quest.16 = {
 	}
 	trigger = { character:awr_aurora ?= this }
 	immediate = {
+		awr_quest_planner_effect = { COUNTY = c_somnath }
 		awr_quest_speaker_effect = { FLAG = awr_follower_scholar }
 		add_prestige = medium_prestige_gain
 	}
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 17 COUNTY = c_somnath SCENIC = no }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 17 COUNTY = c_somnath SCENIC = yes }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 17 COUNTY = c_somnath }
 	}
 	option = { # Noch nicht
 		name = awr_quest_depart_later

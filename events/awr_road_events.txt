@@ -238,7 +238,7 @@ awr_road.7 = {
 }
 
 # .10 – Leerer Beutel: 5–8 Tage nach der Hagia Sophia. Das Licht weist nach Jerusalem, aber Gold und Vorräte fehlen.
-# Arbeiten (Aufträge um Konstantinopel, Prüfung alle 15 Tage: awr_road.12) oder gleich aufbrechen (eilen / malerisch).
+# Arbeiten (Aufträge um Konstantinopel, Prüfung alle 15 Tage: awr_road.12) oder gleich aufbrechen (Planer, gerade Strecke).
 # Die Jagd nach dem Licht beginnt, wenn das Lager Jerusalem erreicht (awr_quest_step_effect → awr_quest.1).
 awr_road.10 = {
 	type = character_event
@@ -263,6 +263,7 @@ awr_road.10 = {
 
 	immediate = {
 		awr_quest_speaker_effect = { FLAG = awr_follower_smuggler }
+		awr_quest_planner_effect = { COUNTY = c_jerusalem }
 		awr_log_effect = { MSG = "Event awr_road.10 (Leerer Beutel)" }
 	}
 
@@ -276,18 +277,19 @@ awr_road.10 = {
 		trigger_event = { id = awr_road.12 days = 15 }
 		ai_chance = { base = 100 }
 	}
-	# Gleich los, gerade Strecke
-	option = {
-		name = awr_road.10.b
+	# Gleich los
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2, Issue #50)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
 		custom_tooltip = awr_road.10.b.tt
-		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem SCENIC = no }
-		ai_chance = { base = 0 }
-	}
-	# Gleich los, malerischer Weg
-	option = {
-		name = awr_road.10.c
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem SCENIC = yes }
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem }
 		ai_chance = { base = 0 }
 	}
 }
@@ -324,19 +326,22 @@ awr_road.11 = {
 
 	immediate = {
 		awr_quest_speaker_effect = { FLAG = awr_follower_smuggler }
+		awr_quest_planner_effect = { COUNTY = c_jerusalem }
 		remove_character_flag = awr_byz_work
 	}
 
-	option = { # Eilen
-		name = awr_quest_depart_haste
-		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem SCENIC = no }
+	option = { # Route planen lassen: gerade Strecke, Sehenswürdigkeiten von Hand (Plan 3.2, Issue #50)
+		name = {
+			trigger = { exists = scope:awr_planner }
+			text = awr_quest_depart_plan
+		}
+		name = {
+			trigger = { NOT = { exists = scope:awr_planner } }
+			text = awr_quest_depart_plan_self
+		}
+		custom_tooltip = awr_quest_depart_plan_tt
+		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem }
 		ai_chance = { base = 100 }
-	}
-	option = { # Malerischer Weg
-		name = awr_quest_depart_scenic
-		custom_tooltip = awr_quest_depart_scenic_tt
-		awr_quest_travel_effect = { STEP = 1 COUNTY = c_jerusalem SCENIC = yes }
-		ai_chance = { base = 50 }
 	}
 	option = { # Noch etwas arbeiten
 		name = awr_road.11.c
