@@ -210,3 +210,25 @@ in her camp (`awr_camp_size_value`: she herself, her courtiers and guests). Star
 - Recount (`common/on_action/awr_camp_size_on_actions.txt`): at travel start, in each province of a journey, and one day
   after a courtier or guest joins or leaves (hidden event `awr_camp_size.1`). A death in the camp is counted at the next journey.
 - Not tested in game yet.
+
+## Work where you are (Issue #52, since 2026-12-09)
+
+The general version of the work phase in Constantinople, at any stop after chapter I (flag `awr_aurora_escaped`).
+- Offer: when the camp arrives at a destination (`on_travel_plan_arrival`, also a stop inside a journey) with less than
+  500 provisions or less than 25 gold (`awr_work_provisions_low_value`, `awr_work_gold_low_value`), **Lean Days**
+  (`awr_work.1`) comes 3 days later, only if the camp has not moved on (so a station of the chase fires first).
+  Not during the Constantinople phase (`awr_byz_work`), not during a contract, not within 90 days after "We press on"
+  (`awr_work_declined`).
+- Vanilla `ep3_laamps_provisions.1080` ("zero provisions"): option **b** (take a break, land only) aborts the journey;
+  `on_travel_plan_abort` with the plan variable `1080_no_provisions_stop` or empty provisions → `awr_work.1` the next day,
+  also within the 90 days. Option **c** (at sea, to the nearest coast) ends in an arrival → the normal check.
+  No override of the vanilla event.
+- "We stay and earn our bread": flag `awr_work`, variables `awr_work_days`, `awr_work_province`. Quick contracts within
+  300 px of the camp (`awr_work_spawn_contracts_effect`, same types and employers as Constantinople, at most every 60 days).
+  Hidden check every 15 days (`awr_work.2`): the work place follows the camp when it is not travelling and has no contract;
+  100 gold and 2500 provisions or half a year (180 days), no contract, not travelling → **Back on the Road** (`awr_work.3`):
+  go (on to the next station of the chase if one is set and the camp is not there) or "A little longer" (6 more months).
+  If the camp travels without a contract, the work ends silently (and no offer for 90 days).
+- "We press on with what we have": no offer for 90 days; after the 1080 abort the camp travels on to the next station
+  (`var:awr_quest_target`), if there is one.
+- Values: `common/script_values/awr_work_values.txt` (numbers also in `awr_work_l_*.yml`). Not tested in game yet.

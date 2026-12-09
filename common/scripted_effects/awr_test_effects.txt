@@ -653,3 +653,32 @@ awr_test_aurora_hunted_east_effect = {
 	}
 	else = { awr_log_effect = { MSG = "Test: hunted_east nur für Aurora" } }
 }
+
+# Scope: Aurora. Arbeiten, wo wir sind (#52): Kapitel II, Vorräte auf 100, Abklingzeiten weg, "Magere Tage" (awr_work.1) dort, wo sie ist
+awr_test_aurora_work_here_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_test_aurora_ensure_chapter_2_effect = yes
+		current_travel_plan ?= { abort_travel_plan = yes }
+		if = {
+			limit = { has_character_flag = awr_work_declined }
+			remove_character_flag = awr_work_declined
+		}
+		if = {
+			limit = { has_character_flag = awr_work_offer_pending }
+			remove_character_flag = awr_work_offer_pending
+		}
+		if = {
+			limit = { has_character_flag = awr_work_contracts_cooldown }
+			remove_character_flag = awr_work_contracts_cooldown
+		}
+		domicile ?= {
+			change_provisions = {
+				value = 100
+				subtract = root.domicile.provisions
+			}
+		}
+		trigger_event = { id = awr_work.1 days = 1 }
+		awr_log_effect = { MSG = "Test: Aurora, Arbeiten, wo wir sind" }
+	}
+}
