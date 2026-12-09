@@ -127,8 +127,7 @@ on_travel_plan_arrival = {
 awr_nomad_check_on_action = {
 	trigger = {
 		character:awr_aurora ?= this
-		NOT = { has_character_flag = awr_met_the_steppe }
-		location.county.holder ?= { government_has_flag = government_is_nomadic }
+		awr_steppe_nomad_meeting_trigger = yes # Reiter zuerst in Kaifeng (#59), hier nur Ersatzweg
 	}
 	effect = {
 		add_character_flag = awr_met_the_steppe

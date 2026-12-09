@@ -1,0 +1,15 @@
+﻿# Alle Wege führen nach Rom – Aurora, Kapitel III: der Weg nach Norden (Plan 2.4 Schritt 1)
+# Einstieg: awr_quest.28 (Kaifeng, #59) am Ende von Kapitel II, nach awr_quest_end_effect.
+# D2 (#62, Weg nach Norden und Massaker) ersetzt den Inhalt von awr_road_north_start_effect: Sprache und Nähe auf dem Weg,
+# der Stamm des Reiters, der Überfall; an seinem Ende ruft D2 awr_oath_start_effect auf (#63).
+
+# Scope: Aurora, scope:awr_rider gesetzt (der Steppenreiter, var:awr_steppe_rider). Der Weg nach Norden beginnt (einmal).
+# Bis D2 da ist: nur das Sprach-Komplott gegen den Reiter wie früher nach awr_steppe.1 (awr_steppe.2 in 21–35 Tagen).
+awr_road_north_start_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = awr_road_north } }
+		add_character_flag = awr_road_north
+		trigger_event = { id = awr_steppe.2 days = { 21 35 } }
+		awr_log_effect = { MSG = "Weg nach Norden beginnt (Übergabe an D2, #62); awr_steppe.2 in 21-35 Tagen" }
+	}
+}

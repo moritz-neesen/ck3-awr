@@ -859,7 +859,7 @@ awr_quest.20 = {
 # die Gestalt, Satz dunhuang) → Chang'an (.24, c_jingzhao) → Luoyang (.25, c_henan) → Kaifeng (.26, c_bianzhou).
 # Sprecher (Anhang A): Farrukhzad, Rodelinda, Farrukhzad oder Vardan, Nikolaos, Rodelinda oder Nikolaos, Peire;
 # sonst Leon, sonst Irene (ein fortgeschickter Nikolaos spricht nicht mehr, #56).
-# Kaifeng: awr_quest_kaifeng_effect (awr_quest_effects.txt) ist die Übergabe an C4 (#59, Steppenreiter, Ende Kapitel II).
+# Kaifeng: awr_quest_kaifeng_effect (awr_quest_effects.txt) → .27 Steppenreiter → .28 Einladung in den Norden, Ende Kapitel II (C4, #59).
 #############################################
 
 # .21 – Guangzhou: Segel wie Fledermausflügel (Kaufmann). Hinweis auf den Buddha so groß wie ein Berg → Leshan
@@ -1084,7 +1084,7 @@ awr_quest.25 = {
 }
 
 # .26 – Kaifeng: die Stadt mit mehr Lampen als Sternen, "ein Reich am Mittag" (Barde). Letzte Station der China-Reise.
-# Übergabe an C4 (#59): awr_quest_kaifeng_effect (dort das Treffen mit dem Steppenreiter und awr_quest_end_effect)
+# Dann awr_quest_kaifeng_effect: Treffen mit dem Steppenreiter (.27, .28; C4, #59)
 awr_quest.26 = {
 	type = character_event
 	title = awr_quest.26.t
@@ -1109,6 +1109,112 @@ awr_quest.26 = {
 		name = awr_quest.26.a
 		custom_tooltip = awr_quest.26.a.tt
 		add_character_flag = awr_quest_china_done
-		awr_quest_kaifeng_effect = yes # C4 (#59): Steppenreiter; bis dahin Ende der Jagd
+		awr_quest_kaifeng_effect = yes # C4 (#59): Steppenreiter (.27, .28)
+	}
+}
+
+# .27 – Kaifeng: Pferde aus dem Norden. Sie fragt nach der Mauer und dem Gras und trifft den Steppenreiter (C4, #59).
+# Der Reiter: awr_steppe_find_or_create_rider_effect (gibt es ihn schon, kommt er wieder; sonst neu, mongolisch).
+awr_quest.27 = {
+	type = character_event
+	title = awr_quest.27.t
+	desc = {
+		desc = awr_quest.27.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { exists = scope:awr_rider_known }
+				desc = awr_quest.27.desc_known
+			}
+			desc = awr_quest.27.desc_new
+		}
+	}
+	theme = travel
+	override_background = { reference = tgp_market_asia }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = personality_bold
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_quest_done }
+	}
+	immediate = {
+		awr_steppe_find_or_create_rider_effect = yes
+		awr_log_effect = { MSG = "Kaifeng: der Steppenreiter (awr_quest.27)" }
+	}
+	option = { # neugierig: wo das Gras beginnt
+		name = awr_quest.27.a
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+		awr_steppe_rider_join_effect = yes
+		trigger_event = { id = awr_quest.28 days = { 3 7 } }
+	}
+	option = { # stolz: sein bestes Pferd reiten
+		name = awr_quest.27.b
+		add_martial_lifestyle_xp = minor_lifestyle_xp
+		awr_steppe_rider_join_effect = yes
+		trigger_event = { id = awr_quest.28 days = { 3 7 } }
+	}
+}
+
+# .28 – Das Meer aus Gras: der Reiter will sie zu seinem Stamm bringen. Ende der Jagd und von Kapitel II.
+# Übergabe an D2 (#62): awr_road_north_start_effect (awr_road_north_effects.txt). Ist der Reiter fort (tot, gefangen),
+# endet die Jagd still (on_trigger_fail), damit Kapitel II nicht hängen bleibt.
+awr_quest.28 = {
+	type = character_event
+	title = awr_quest.28.t
+	desc = {
+		desc = awr_quest.28.desc
+		triggered_desc = {
+			trigger = { awr_steppe_news_khan_alive_trigger = yes }
+			desc = awr_quest.28.desc_khan
+		}
+		desc = awr_quest.28.desc_end
+	}
+	theme = travel
+	override_background = { reference = tgp_camp_asia }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_rider
+		animation = happiness
+	}
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_quest_done }
+		awr_steppe_rider_present_trigger = yes
+	}
+	on_trigger_fail = {
+		if = {
+			limit = {
+				character:awr_aurora ?= this
+				NOT = { has_character_flag = awr_quest_done }
+			}
+			awr_quest_end_effect = yes
+			awr_log_effect = { MSG = "awr_quest.28 entfällt (kein Reiter): Jagd endet still" }
+		}
+	}
+	immediate = {
+		var:awr_steppe_rider = { save_scope_as = awr_rider }
+		awr_log_effect = { MSG = "Kaifeng: das Meer aus Gras (awr_quest.28)" }
+	}
+	option = { # ernst: zeig es mir
+		name = awr_quest.28.a
+		add_diplomacy_lifestyle_xp = minor_lifestyle_xp
+		custom_tooltip = awr_quest.28.tt
+		awr_quest_end_effect = yes
+		awr_road_north_start_effect = yes
+	}
+	option = { # lachend: seine Mutter soll kochen
+		name = awr_quest.28.b
+		add_stress = minor_stress_loss
+		custom_tooltip = awr_quest.28.tt
+		awr_quest_end_effect = yes
+		awr_road_north_start_effect = yes
 	}
 }

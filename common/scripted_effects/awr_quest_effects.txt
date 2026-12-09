@@ -3,6 +3,7 @@
 # → Hedschas (.6) → Bagdad (.7) → Yazd (.8) → Indien-Rundreise: Multan (.9) → Varanasi (.10) → Bodh Gaya (.11)
 # → Nalanda (.12) → Thanjavur (.13) → Adams Pik (.14) → Kollam (.15) → Ellora (.16) → Somnath (.17) → zweite trübe Vision (.18), Nikolaos' Beichte (.19), Seeweg (.20) → Guangzhou (STEP 21, C2 #57).
 # China (C2, #57): Guangzhou (.21) → Leshan (.22) → Dunhuang (.23, Gestalt) → Chang'an (.24) → Luoyang (.25) → Kaifeng (.26) → awr_quest_kaifeng_effect (C4, #59).
+# Kaifeng (C4, #59): der Steppenreiter (.27), seine Einladung in den Norden (.28) → awr_quest_end_effect, Ende Kapitel II.
 # Jede Station ist eine eigene Reise; bei jeder Abreise (Plan 3.2, Issue #50):
 # Aurora lässt den passenden Gefolgsmann die Route planen (awr_quest_planner_effect); der Reiseplaner öffnet mit der
 # geraden Strecke, Sehenswürdigkeiten fügt der Spieler selbst hinzu. Oder "Noch nicht".
@@ -211,12 +212,11 @@ awr_quest_end_effect = {
 	}
 }
 
-# Scope: Aurora. Kaifeng (awr_quest.26, letzte Station der China-Reise, Issue #57): Übergabe an C4 (#59).
-# C4 ersetzt NUR den Inhalt dieses Effekts: das Treffen mit dem Steppenreiter auslösen (eigenes Event, z. B. awr_quest.27);
-# das letzte Event dieses Treffens ruft awr_quest_end_effect auf. Zustand beim Aufruf: awr_quest_step = 26,
-# awr_quest_target ist schon weg, Aurora steht in c_bianzhou.
-# Bis C4 da ist, endet die Jagd hier direkt (Kapitel II wird abgeschlossen), damit die Kette nicht hängen bleibt.
+# Scope: Aurora. Kaifeng (awr_quest.26, letzte Station der China-Reise, Issue #57): das Treffen mit dem Steppenreiter (C4, #59).
+# Zustand beim Aufruf: awr_quest_step = 26, awr_quest_target ist schon weg, Aurora steht in c_bianzhou.
+# Kette: awr_quest.27 (Pferdemarkt, der Reiter kommt) → awr_quest.28 (er will sie zu seinem Stamm bringen)
+# → awr_quest_end_effect (Ende Kapitel II) und awr_road_north_start_effect (Übergabe an D2, #62).
 awr_quest_kaifeng_effect = {
-	awr_log_effect = { MSG = "Kaifeng: Übergabe an das Treffen mit dem Steppenreiter (C4, #59; bis dahin Ende der Jagd)" }
-	awr_quest_end_effect = yes
+	trigger_event = { id = awr_quest.27 days = { 3 5 } }
+	awr_log_effect = { MSG = "Kaifeng: Treffen mit dem Steppenreiter (awr_quest.27 in 3-5 Tagen)" }
 }

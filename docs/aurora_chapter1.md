@@ -51,7 +51,7 @@ Characters: `awr_irene` (history, in Sergios' court).
 | smuggler | `.6` Dobroslav | coastal city in k_croatia, 50 % | Head Porter |
 | bard | `.7` Peire | road (#53): 15 % per new province from Jerusalem to Egypt (`ghw_region_jerusalem`, `ghw_region_egypt`); certain in Alexandria | Master Bard |
 | huntsman | `.8` Vardan (Armenian, akritas) | road (#53): 15 % per new province in Anatolia (`ghw_region_anatolia`) and Syria (7 duchies); certain in Antioch (`c_antiocheia`) | Huntsman |
-| rider | `awr_steppe.1` | first nomad county | Head Groom |
+| rider | `awr_quest.27` (Kaifeng, #59); fallback `awr_steppe.1` | always last: Kaifeng, after the China tour. Fallback: first nomad county, only after the chase (`awr_quest_done`) and only if no Rider exists (`awr_steppe_nomad_meeting_trigger`) | Head Groom |
 
 Flags on Aurora: `awr_follower_<key>_joined`; story counter `awr_followers` (0–9).
 Hooks: settlement visit (`zz_awr_laamp_decisions.txt`), first POI visit (`zz_awr_visiting_poi_effect.txt`).
@@ -130,7 +130,7 @@ delays every new travel by 3 days and shows a toast. No override. Used after Sha
 
 - Each follower event (`awr_follower.1`–`.8`) sets `awr_follower_<key>_offered` for 30 days in `immediate` and checks it in `trigger`,
   so several POIs on the same day (Constantinople) start only one offer.
-- On joining, every follower except Leon gets `awr_follower_joined_opinion` (+35) towards Aurora (`awr_follower_joined_effect`; rider in `awr_steppe.1`).
+- On joining, every follower except Leon gets `awr_follower_joined_opinion` (+35) towards Aurora (`awr_follower_joined_effect`; the rider through `awr_steppe_rider_join_effect` in Kaifeng, or in `awr_steppe.1`).
   Leon becomes her friend when she chooses him as guardian (`awr_camp.20`).
 
 ## Camp events: Leon's lessons and Vardan's hunts (since 2026-12-09, #55)
@@ -184,8 +184,13 @@ The decisions "Practice with Leon" and "Hunt with Vardan" are gone. The events c
   flag `awr_stranger_seen_dunhuang`; Farrukhzad, else Vardan) → `.24` Chang'an (c_jingzhao, the stele of the Luminous Religion; Nikolaos)
   → `.25` Luoyang (c_henan, White Horse Temple, Longmen, the leaf from Bodh Gaya; Rodelinda, else Nikolaos) → `.26` Kaifeng (c_bianzhou,
   the city of lamps, "an empire at noon"; Peire; flag `awr_quest_china_done`). Each stop except Kaifeng has the departure options (#50).
-  Hand-off to C4 (#59): the option of `.26` calls `awr_quest_kaifeng_effect` (`awr_quest_effects.txt`). Until #59 it calls `awr_quest_end_effect`
-  at once; #59 replaces its body with the meeting with the Steppe Rider, whose last event calls `awr_quest_end_effect`.
+  Kaifeng, the Steppe Rider (C4, #59): the option of `.26` calls `awr_quest_kaifeng_effect` → 3–5 days → `.27` Horses from the North
+  (she asks about the wall; a young horse dealer at the north gate is the Rider; `awr_steppe_find_or_create_rider_effect` reuses
+  `var:awr_steppe_rider` if he is alive and free, else creates him, Mongol and Tengri outside nomad land; he joins as follower,
+  `awr_steppe_rider_join_effect`) → 3–7 days → `.28` The Sea of Grass (he asks her to come north to his father's camp; one line about the
+  Murder-Khan if he lives) → `awr_quest_end_effect` (chapter II ends) and `awr_road_north_start_effect` (`awr_road_north_effects.txt`,
+  flag `awr_road_north`): hand-off to D2 (#62), which replaces its body; until then it starts the old language scheme (`awr_steppe.2` in
+  21–35 days). If the Rider is gone before `.28`, the chase ends quietly (`on_trigger_fail`).
   Story window: `awr_aurora_light_21`–`_26`.
 - Each departure (since 2026-12-09, #50; plan 3.2): one option, "[planner], plan our road to [stop]", and "Not yet" (target stays; the stop fires when she gets there herself).
   The planner option opens the travel planner with the straight route; the player adds sights by hand. The automatic scenic route

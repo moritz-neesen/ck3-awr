@@ -1,12 +1,22 @@
 ﻿# Alle Wege führen nach Rom – Steppen-Romanze
 
-# Scope: Aurora. Erschafft den jungen Steppenreiter (gleich alt, Kultur und Glaube der Grafschaft).
+# Scope: Aurora. Erschafft den jungen Steppenreiter (gleich alt). Kultur und Glaube der Grafschaft, wenn ihr Herr
+# Nomade ist; sonst (Kaifeng, awr_quest.27, #59) mongolisch und Tengri.
 awr_steppe_create_rider_effect = {
+	if = {
+		limit = { location.county.holder ?= { government_has_flag = government_is_nomadic } }
+		location.county.culture = { save_scope_as = awr_rider_culture }
+		location.county.faith = { save_scope_as = awr_rider_faith }
+	}
+	else = {
+		culture:mongol = { save_scope_as = awr_rider_culture }
+		faith:tengri_pagan = { save_scope_as = awr_rider_faith }
+	}
 	create_character = {
 		gender_female_chance = 0
 		age = root.age
-		culture = root.location.county.culture
-		faith = root.location.county.faith
+		culture = scope:awr_rider_culture
+		faith = scope:awr_rider_faith
 		dynasty = generate
 		location = root.location
 		trait = intellect_good_2 # Intelligent
@@ -58,5 +68,35 @@ awr_steppe_start_language_effect = {
 			add_scheme_modifier = { type = awr_nomadic_fascination_modifier }
 		}
 		awr_log_effect = { MSG = "Sprach-Komplott gegen den Reiter gestartet" }
+	}
+}
+
+# Scope: Aurora. Der Steppenreiter für das Treffen in Kaifeng (awr_quest.27, #59): gibt es ihn schon (lebt, nicht gefangen),
+# wird er wiederverwendet (scope:awr_rider_known = yes), sonst neu erschaffen. Es gibt nie zwei Reiter (Variable awr_steppe_rider).
+awr_steppe_find_or_create_rider_effect = {
+	if = {
+		limit = { awr_steppe_rider_present_trigger = yes }
+		var:awr_steppe_rider = { save_scope_as = awr_rider }
+		save_scope_value_as = { name = awr_rider_known value = yes }
+		awr_log_effect = { MSG = "Steppenreiter schon da, wird wiederverwendet" }
+	}
+	else = {
+		awr_steppe_create_rider_effect = yes
+	}
+	add_character_flag = awr_met_the_steppe # kein zweites Treffen in einer Nomaden-Grafschaft (awr_steppe.1)
+}
+
+# Scope: Aurora, scope:awr_rider gesetzt. Der Reiter schließt sich ihr als Gefolgsmann an (Head Groom, sobald das Lager
+# Ample Steeds hat), wie in awr_steppe.1. Ist er schon Gefolgsmann, geschieht nichts.
+awr_steppe_rider_join_effect = {
+	if = {
+		limit = { NOT = { has_character_flag = awr_follower_rider_joined } }
+		scope:awr_rider = { save_scope_as = awr_follower }
+		if = {
+			limit = { domicile ?= { has_domicile_parameter = camp_unlocks_head_groom_officer } }
+			awr_follower_appoint_effect = { POSITION = head_groom_camp_officer }
+		}
+		awr_follower_perks_tooltip_effect = { KEY = rider }
+		awr_follower_joined_effect = { KEY = rider }
 	}
 }

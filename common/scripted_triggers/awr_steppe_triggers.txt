@@ -25,3 +25,13 @@ awr_steppe_lover_ready_trigger = {
 		NOT = { is_spouse_of = root }
 	}
 }
+
+# Scope: Aurora. Erste Nomaden-Grafschaft: Begegnung mit dem Reiter dort (awr_steppe.1, Ersatzweg).
+# Plan 3.4: der Reiter kommt immer zuletzt, in Kaifeng (awr_quest.27, #59). Darum hier erst nach der Jagd nach dem Licht
+# (Flag awr_quest_done) und nur, wenn es noch keinen Reiter gibt (z. B. nach dem Test-Sprung awr_aurora_light_end).
+awr_steppe_nomad_meeting_trigger = {
+	NOT = { has_character_flag = awr_met_the_steppe }
+	NOT = { exists = var:awr_steppe_rider }
+	has_character_flag = awr_quest_done
+	location.county.holder ?= { government_has_flag = government_is_nomadic }
+}

@@ -36,12 +36,9 @@ awr_aurora_pulse_effect = {
 
 # Scope: Aurora. Bei jeder Provinz, die ihr Lager durchquert (on_domicile_moved → awr_domicile_moved_on_action)
 awr_aurora_step_effect = {
-	# Erste Nomaden-Grafschaft: Steppen-Romanze (auch als Kind)
+	# Erste Nomaden-Grafschaft: Steppen-Romanze (Ersatzweg; der Reiter kommt zuerst in Kaifeng, #59)
 	if = {
-		limit = {
-			NOT = { has_character_flag = awr_met_the_steppe }
-			location.county.holder ?= { government_has_flag = government_is_nomadic }
-		}
+		limit = { awr_steppe_nomad_meeting_trigger = yes }
 		add_character_flag = awr_met_the_steppe
 		trigger_event = awr_steppe.1
 	}

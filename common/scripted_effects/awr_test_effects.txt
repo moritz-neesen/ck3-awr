@@ -749,7 +749,7 @@ awr_test_aurora_oath_effect = {
 }
 
 # Scope: Aurora. Ende der Jagd nach dem Licht jetzt (Issue #54): Kapitel II sicherstellen, dann awr_quest_end_effect
-# (Flag awr_quest_done, Kapitel II endet still; die Szene in Kaifeng kommt mit #59)
+# (Flag awr_quest_done, Kapitel II endet still; ohne die Szene in Kaifeng und ohne Reiter, #59: dafür awr_aurora_quest_26)
 awr_test_aurora_light_end_effect = {
 	if = {
 		limit = { character:awr_aurora ?= this }
