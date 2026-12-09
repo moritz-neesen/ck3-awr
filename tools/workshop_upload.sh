@@ -96,7 +96,10 @@ git tag -f workshop-last HEAD >/dev/null
 
 # 6. First upload: save the new ID
 if [ "$ITEM_ID" = "0" ]; then
-	NEW_ID="$(grep -oiE 'PublishedFileId[^0-9]*[0-9]+' "$LOG" | grep -oE '[0-9]+$' | tail -1 || true)"
+	# SteamCMD writes the new ID back into the item file; the console output does not always show it
+	NEW_ID="$(grep -oE '"publishedfileid"[[:space:]]+"[0-9]+"' "$VDF" | grep -oE '[0-9]+' | tail -1 || true)"
+	[ "$NEW_ID" = "0" ] && NEW_ID=""
+	[ -z "$NEW_ID" ] && NEW_ID="$(grep -oiE 'PublishedFileId[^0-9]*[0-9]+' "$LOG" | grep -oE '[0-9]+$' | tail -1 || true)"
 	if [ -n "$NEW_ID" ]; then
 		echo "$NEW_ID" > "$ID_FILE"
 		sed -i '/^remote_file_id=/d' descriptor.mod
@@ -104,7 +107,7 @@ if [ "$ITEM_ID" = "0" ]; then
 		echo "New Workshop item: https://steamcommunity.com/sharedfiles/filedetails/?id=$NEW_ID"
 		echo "Commit tools/workshop_id.txt and descriptor.mod now."
 	else
-		echo "Uploaded, but the new item ID was not found in the output. Write it into $ID_FILE."
+		echo "Uploaded, but the new item ID was not found. Look in $VDF or on your Workshop page, and write it into $ID_FILE."
 	fi
 fi
 
