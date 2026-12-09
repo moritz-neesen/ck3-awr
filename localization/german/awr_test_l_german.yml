@@ -18,7 +18,7 @@
  awr_test.opt.win:0 "Sofort gewinnen (danach kein weiterer Sieg!)"
  awr_test.opt.unwin:0 "Gespeicherten Sieger entfernen"
  awr_test.opt.back:0 "« Zurück"
- awr_test.opt.harbour:0 "Sprung an den Hafen (Ravenna)"
+ awr_test.opt.harbour:0 "Sprung an den ersten Halt (Ancona)"
  awr_test.opt.byz:0 "Sprung nach Konstantinopel (Hagia Sophia)"
  awr_test.opt.work:0 "Arbeit in Konstantinopel (Ein leerer Beutel)"
  awr_test.opt.capture:0 "Festnahmeversuch jetzt"

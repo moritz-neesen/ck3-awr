@@ -1,7 +1,7 @@
 ﻿# Alle Wege führen nach Rom – Hilfs-Events für die Test-Effekte (common/scripted_effects/awr_test_effects.txt, Issue 033/034)
 namespace = awr_test
 
-# .1 – Hafen-Sprung: drei Tage nach awr_test_aurora_harbour_effect weiter wie die geführte Reise (awr_road.4)
+# .1 – Sprung an den ersten Halt: drei Tage nach awr_test_aurora_harbour_effect weiter wie die geführte Reise (awr_road.4)
 awr_test.1 = {
 	type = character_event
 	hidden = yes
@@ -21,6 +21,20 @@ awr_test.2 = {
 		NOT = { has_character_flag = awr_aurora_escaped }
 	}
 	immediate = { trigger_event = awr_road.7 }
+}
+
+# .4 – Ragusa-Sprung: drei Tage nach awr_test_aurora_ragusa_effect weiter wie die geführte Reise (awr_road.5, Dobroslav)
+awr_test.4 = {
+	type = character_event
+	hidden = yes
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_aurora_escaped }
+	}
+	immediate = {
+		add_character_flag = awr_road_guided
+		trigger_event = awr_road.5
+	}
 }
 
 # .3 – Stations-Sprung: die Station prüfen, falls on_domicile_moved sie nicht schon ausgelöst hat

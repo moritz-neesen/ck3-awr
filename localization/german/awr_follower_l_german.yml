@@ -45,9 +45,10 @@
  awr_follower_rider_perks_tt:0 "Solange er Euer #V Oberstallmeister#! ist (braucht Reichlich Pferde):\n$BULLET_WITH_TAB$Wanderer- und Reisenden-Erfahrung für jede Provinz, durch die Ihr zieht"
  awr_follower_position_tt:0 "Fehlt Eurem Lager das Gebäude, wartet der Gefolgsmann im Lager, bis Ihr es baut und ihn ernennt. Eine Gabe wirkt nicht, solange Ihr das gleiche Perk selbst habt."
 
- awr_follower.20.t:0 "Kontakte in Dalmatien"
- awr_follower.20.desc:0 "Schabbetai kommt spät in der Nacht vom Hafen zurück, er riecht nach Teer und billigem Wein.\n\n»Ich habe Freunde auf der anderen Seite der Adria. Nicht die Art Freunde, die man zur Messe einlädt.« Er setzt sich ans Feuer. »Einer sitzt in Ragusa, Dobroslav. Man nennt ihn den Aal. Er bringt Waren an den venezianischen Zöllnern vorbei, und manchmal auch Menschen. Wenn jemand Euch vor dem Papst verschwinden lassen kann, dann er.«\n\nEr zieht ein gesiegeltes Papier aus dem Mantel. »Ein Kapitän am Kai hat eben festgestellt, dass er noch Platz für ein paar Reisende hat. Fragt nicht, wie. Er läuft übermorgen aus.«"
- awr_follower.20.a:0 "»Dann segeln wir.«"
+ awr_follower.20.t:0 "Ein Freund in Ragusa"
+ awr_follower.20.desc:0 "Schabbetai kommt spät in der Nacht vom Hafen zurück, er riecht nach Teer und billigem Wein.\n\n»Jeder Kapitän am Kai hat den Brief des Papstes gehört. Keiner nimmt Euch an Bord.« Er setzt sich ans Feuer. »Aber ich habe einen Freund in Ragusa. Dobroslav, man nennt ihn den Aal. Er bringt Waren an den venezianischen Zöllnern vorbei, und manchmal auch Menschen.«\n\nMit einem Stock zieht er einen langen Bogen in die Asche, die Küste hinauf und oben um das Meer herum. »Also gehen wir zu Fuß. Nach einer Händlerkarawane dreht sich niemand um.«"
+ awr_follower.20.a:0 "»Dann gehen wir.«"
+ awr_follower.20.a.tt:0 "Euer Lager reist #V über Land#! nach #V Ragusa#!, rund um die Adria über #V Venedig#! und #V Zara#!\n#X Der Weg führt durch katholische Länder, wo die Jäger des Papstes nach Euch suchen#!"
  awr_follower.20.b:0 "»Noch nicht. Italien ist noch nicht fertig mit mir.«"
  awr_follower.6.b:0 "»Das kann ich nicht bezahlen.«"
  awr_follower.6.a.tt:0 "Dobroslav dient Euch für Geld, noch nicht von Herzen. Seine #V Gaben#! wirken erst, wenn er sich entscheidet zu bleiben.\nEr bringt Pökelfisch und Schiffszwieback mit: genug, gerade so, bis #V Konstantinopel#!."

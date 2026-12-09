@@ -57,7 +57,8 @@ awr_road.8 = {
 	}
 }
 
-# .9 – Welcher Weg? So weit weg von Rom wie möglich (Süden) oder das, womit sie am wenigsten rechnen (Norden)
+# .9 – Welcher Weg? So weit weg von Rom wie möglich (Süden: Bari) oder das, womit sie am wenigsten rechnen (Norden: Ancona).
+# Dort wartet Shabbetai (.4). Bari ist weiter von Rom, aber der Landweg nach Ragusa (awr_follower.20) ist von dort länger.
 awr_road.9 = {
 	type = character_event
 	title = awr_road.9.t
@@ -88,22 +89,23 @@ awr_road.9 = {
 	# So weit weg von Rom wie möglich
 	option = {
 		name = awr_road.9.a
-		awr_road_harbour_south_effect = yes
 		awr_hunted_chase_begins_effect = yes # Startpause endet: 7 Tage Vorsprung, dann der erste sichere Festnahmeversuch
 		custom_tooltip = awr_road.9.a.tt
-		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.4 }
+		awr_road_travel_effect = { DEST = title:c_bari.title_province EVENT = awr_road.4 }
+		awr_log_effect = { MSG = "Welcher Weg? Süden (Bari)" }
 	}
 	# Das, womit sie am wenigsten rechnen
 	option = {
 		name = awr_road.9.b
-		awr_road_harbour_north_effect = yes
 		awr_hunted_chase_begins_effect = yes # Startpause endet: 7 Tage Vorsprung, dann der erste sichere Festnahmeversuch
 		custom_tooltip = awr_road.9.b.tt
-		awr_road_travel_effect = { DEST = scope:awr_road_dest EVENT = awr_road.4 }
+		awr_road_travel_effect = { DEST = title:c_ancona.title_province EVENT = awr_road.4 }
+		awr_log_effect = { MSG = "Welcher Weg? Norden (Ancona)" }
 	}
 }
 
-# .4 – versteckt, Ankunft im Hafen: Shabbetai (awr_follower.2); der löst nach einigen Tagen „Kontakte in Dalmatien" aus
+# .4 – versteckt, Ankunft am ersten Halt (Bari oder Ancona): Shabbetai (awr_follower.2); der löst nach einigen Tagen
+# „Ein Freund in Ragusa" (awr_follower.20) aus. Ist er schon im Lager, kommt .20 direkt (über .21).
 awr_road.4 = {
 	type = character_event
 	hidden = yes
@@ -117,10 +119,14 @@ awr_road.4 = {
 			limit = { NOT = { has_character_flag = awr_follower_caravan_joined } }
 			trigger_event = awr_follower.2
 		}
+		else_if = {
+			limit = { NOT = { has_character_flag = awr_follower_smuggler_joined } }
+			trigger_event = { id = awr_follower.21 days = { 2 4 } }
+		}
 	}
 }
 
-# .5 – versteckt, Ankunft in Dalmatien (Kontakte in Dalmatien, awr_follower.20): Dobroslav, sicher
+# .5 – versteckt, Ankunft in Ragusa nach dem Landweg (Ein Freund in Ragusa, awr_follower.20): Dobroslav, sicher
 awr_road.5 = {
 	type = character_event
 	hidden = yes
@@ -137,7 +143,8 @@ awr_road.5 = {
 	}
 }
 
-# .6 – Jenseits der Hand des Papstes: Dobroslav (oder Irene, wenn er nicht mitkam) rät zur Flucht nach Konstantinopel
+# .6 – Jenseits der Hand des Papstes: Dobroslav (oder Irene, wenn er nicht mitkam) rät zur Flucht nach Konstantinopel,
+# mit seinem Schiff (über Korfu und Naxos, awr_road_ship_byzantion_effect)
 awr_road.6 = {
 	type = character_event
 	title = awr_road.6.t
@@ -194,7 +201,8 @@ awr_road.6 = {
 				}
 			}
 		}
-		awr_road_travel_effect = { DEST = title:c_byzantion.title_province EVENT = awr_road.7 }
+		custom_tooltip = awr_road.6.a.ship_tt
+		awr_road_ship_byzantion_effect = yes
 	}
 	option = {
 		name = awr_road.6.b

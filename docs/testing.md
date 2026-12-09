@@ -30,7 +30,8 @@ Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: n
 ## Aurora
 | Script | Effect | When |
 |---|---|---|
-| `awr_aurora_harbour` | Leon comes (if missing), the hunt runs (7 days head start), camp to Ravenna; after 3 days `awr_road.4` (Shabbetai, then the normal chain) | Chapter I, after the flight |
+| `awr_aurora_harbour` | Leon comes (if missing), the hunt runs (7 days head start), camp to Ancona; after 3 days `awr_road.4` (Shabbetai, then A Friend in Ragusa and the land road) | Chapter I, after the flight |
+| `awr_aurora_ragusa` | Leon and Shabbetai come (if missing; +25 gold), camp to Ragusa; after 3 days `awr_road.5` (Dobroslav, then his ship to Constantinople) | Chapter I |
 | `awr_aurora_byz` | Leon, Shabbetai, Dobroslav come (if missing; +25 gold), camp to Constantinople; after 3 days the Hagia Sophia | Chapter I |
 | `awr_aurora_work` | Chapter II (completes chapter I if needed), camp to Constantinople, "An Empty Purse" | any time |
 | `awr_aurora_quest_1` | Camp to Jerusalem: the chase starts (`awr_quest.1`) | any time |
