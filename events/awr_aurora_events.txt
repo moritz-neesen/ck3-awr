@@ -14,7 +14,7 @@ awr_aurora.1 = {
 		awr_aurora_pulse_effect = yes
 		awr_hunted_escape_check_effect = yes # Krieg endet nach 30 Tagen in einem sicheren Hafen außerhalb seines Reichs
 		awr_back_roads_check_effect = yes # Reisemalus endet in byzantinischem Land
-		# Kapitel I endet in Konstantinopel, auch wenn sie ohne die geführte Reise dorthin kommt
+		# Die Hagia Sophia (awr_road.7) kommt in Konstantinopel, auch wenn sie ohne die geführte Reise dorthin kommt
 		if = {
 			limit = {
 				awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }

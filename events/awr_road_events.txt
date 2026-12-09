@@ -211,7 +211,9 @@ awr_road.6 = {
 	}
 }
 
-# .7 – Die Hagia Sophia: Gebet und erste Vision. Schließt Kapitel I (On the Run) ab.
+# .7 – Die Hagia Sophia: Gebet und erste Vision. Das Licht zeigt ein leeres Grab in einer Stadt auf einem Hügel: Jerusalem.
+# Danach erscheint zum ersten Mal die verschleierte Gestalt (awr_stranger.1, Satz hagia_sophia; Issue #48).
+# Kapitel I (The Hunt) endet erst in Jerusalem (.15). Flag awr_aurora_escaped = "Vision in der Hagia Sophia gesehen".
 # Kommt über die geführte Reise (.6) oder, ohne sie, über den Reise-Puls in Konstantinopel (awr_aurora.1).
 awr_road.7 = {
 	type = character_event
@@ -240,7 +242,12 @@ awr_road.7 = {
 		add_piety = medium_piety_gain
 		add_stress = medium_stress_loss
 		custom_tooltip = awr_road.7.a.tt
-		awr_aurora_chapter_1_complete_effect = yes
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_character_flag = awr_stranger_seen_hagia_sophia } }
+				awr_stranger_appear_effect = { LINE = hagia_sophia } # erste Erscheinung der Gestalt, sofort danach
+			}
+		}
 		trigger_event = { id = awr_road.13 days = { 5 8 } } # Leerer Beutel (awr_road.10), nicht mitten in einer Reise
 	}
 }
@@ -414,4 +421,47 @@ awr_road.14 = {
 	hidden = yes
 	trigger = { character:awr_aurora ?= this }
 	immediate = { awr_travel_event_effect = { EVENT = awr_quest.2 FLAG = awr_pending_quest_2 } }
+}
+
+# .15 – Die Stadt auf dem Hügel: das Lager erreicht Jerusalem nach der Hagia Sophia. Kapitel I (The Hunt) endet hier (Issue #48).
+# Danach die verschleierte Gestalt an der Tür der Grabeskirche (awr_stranger.1, Satz jerusalem), am nächsten Tag die trübe Vision (awr_quest.1).
+# Ausgelöst von awr_quest_step_effect (erste Ankunft in c_jerusalem mit awr_aurora_escaped).
+awr_road.15 = {
+	type = character_event
+	title = awr_road.15.t
+	desc = awr_road.15.desc
+	theme = travel
+	override_background = { reference = holy_site_jerusalem }
+	left_portrait = {
+		character = root
+		animation = admiration
+	}
+	right_portrait = {
+		character = scope:awr_speaker
+		animation = personality_rational
+	}
+
+	trigger = {
+		character:awr_aurora ?= this
+		NOT = { has_character_flag = awr_aurora_jerusalem }
+	}
+
+	immediate = {
+		add_character_flag = awr_aurora_jerusalem
+		awr_quest_speaker_effect = { FLAG = awr_follower_soldier }
+		awr_log_effect = { MSG = "Event awr_road.15 (Jerusalem, Ende Kapitel I)" }
+	}
+
+	option = {
+		name = awr_road.15.a
+		custom_tooltip = awr_road.15.a.tt
+		awr_aurora_chapter_1_complete_effect = yes
+		hidden_effect = {
+			if = {
+				limit = { NOT = { has_character_flag = awr_stranger_seen_jerusalem } }
+				awr_stranger_appear_effect = { LINE = jerusalem } # an der Tür der Grabeskirche, sofort
+			}
+			trigger_event = { id = awr_quest.1 days = 1 } # die trübe Vision
+		}
+	}
 }

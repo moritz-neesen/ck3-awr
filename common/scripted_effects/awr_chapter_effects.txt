@@ -32,13 +32,14 @@ awr_chapter_complete_effect = {
 	}
 }
 
-# Aurora, Kapitel I – On the Run. Scope: Besitzer (Aurora oder ihr Erbe)
-# Schließt in der Hagia Sophia ab (awr_road.7); awr_chapter.5 ist versteckt, das Event selbst ist die Szene.
+# Aurora, Kapitel I – The Hunt. Scope: Besitzer (Aurora oder ihr Erbe)
+# Schließt in Jerusalem ab (awr_road.15, Issue #48); awr_chapter.5 ist versteckt, das Event selbst ist die Szene.
 awr_aurora_chapter_1_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 1 NEXT = 2 EVENT = awr_chapter.5 TOAST = awr_chapter_toast_aurora_1 PRESTIGE = 200 }
-	# Gejagt endet nicht hier, sondern in Jerusalem (awr_hunted_range_check_effect, Issue #47)
+	# Gejagt endet in Jerusalem (awr_hunted_range_check_effect, Issue #47); hier nur als Rückfall
+	awr_hunted_end_effect = yes
 }
-# Aurora, Kapitel II – Wandering the World
+# Aurora, Kapitel II – The Light
 awr_aurora_chapter_2_complete_effect = {
 	awr_chapter_complete_effect = { TYPE = awr_story_aurora CHAPTER = 2 NEXT = 3 EVENT = awr_chapter.1 TOAST = awr_chapter_toast_aurora_2 PRESTIGE = 300 }
 	awr_hunted_end_effect = yes # Rückfall: Gejagt endet spätestens mit Kapitel II (Issue #47)

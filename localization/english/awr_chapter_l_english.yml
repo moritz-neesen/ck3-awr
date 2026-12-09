@@ -9,8 +9,8 @@
 
  awr_chapter_info_unknown:0 "The story continues …"
 
- awr_aurora_chapter_2_decision:0 "Chapter II: Following the Light"
- awr_aurora_chapter_2_decision_desc:0 "Under the dome of the Hagia Sophia the light came to me, as Father said it would. It showed me roads: east to the grass, south to the deserts, and at the end of all of them, Naples. I do not know yet where it leads, or why. But I know that I must follow it, and that Rome must wait.\n\nEvery [awr_wonder|E] I see, every follower I find on the road and every sign the light gives me brings me closer to Naples."
+ awr_aurora_chapter_2_decision:0 "Chapter II: The Light"
+ awr_aurora_chapter_2_decision_desc:0 "Under the dome of the Hagia Sophia the light showed me an empty tomb in a city on a hill, and in Jerusalem I found it. I do not know yet where the light leads, or why. But I know that I must follow it, and that Rome must wait.\n\nEvery [awr_wonder|E] I see, every follower I find on the road and every sign the light gives me brings me closer to Naples."
  awr_aurora_chapter_2_decision_confirm:0 "The light has shown me enough"
 
  awr_chapter.1.t:0 "The World Seen"
@@ -55,7 +55,7 @@
  awr_mathilde_chapter_4_decision_confirm:0 "All roads lead to Rome"
 
  awr_chapter_toast_who:0 "[awr_chapter_owner.PlayerName] ([awr_chapter_owner.GetShortUIName])"
- awr_chapter_toast_aurora_2:0 "$awr_chapter_toast_who$ has completed Chapter II: Following the Light"
+ awr_chapter_toast_aurora_2:0 "$awr_chapter_toast_who$ has completed Chapter II: The Light"
  awr_chapter_toast_mathilde_1:0 "$awr_chapter_toast_who$ has completed Chapter I: The Heiress"
  awr_chapter_toast_mathilde_2:0 "$awr_chapter_toast_who$ has completed Chapter II: Canossa"
  awr_chapter_toast_mathilde_3:0 "$awr_chapter_toast_who$ has completed Chapter III: Italia"
@@ -67,19 +67,19 @@
 
  # Aurora, chapters II–V
 
- awr_aurora_chapter_3_decision:0 "Chapter III: An Army to My Name"
+ awr_aurora_chapter_3_decision:0 "Chapter III: The Oath"
  awr_aurora_chapter_3_decision_desc:0 "A name without swords is only a word. I need an army that follows me, not the Pope and not his legate."
  awr_aurora_chapter_3_decision_confirm:0 "They follow me"
 
- awr_aurora_chapter_4_decision:0 "Chapter IV: The Throne of Grass"
+ awr_aurora_chapter_4_decision:0 "Chapter IV: The Horde"
  awr_aurora_chapter_4_decision_desc:0 "No throne of stone, no palace. A tent, a horse, and grass to the horizon. Here nobody asks the Pope's leave."
  awr_aurora_chapter_4_decision_confirm:0 "The grass is mine"
 
- awr_aurora_chapter_5_decision:0 "Chapter V: Now they bow to me"
+ awr_aurora_chapter_5_decision:0 "Chapter V: The Empire"
  awr_aurora_chapter_5_decision_desc:0 "Khans, lords and princes kneel before my tent. The girl who fled Naples in the dark is the mistress of the steppe."
  awr_aurora_chapter_5_decision_confirm:0 "They kneel"
 
- awr_aurora_chapter_6_decision:0 "Finale: Pax Mundi"
+ awr_aurora_chapter_6_decision:0 "Finale: The Dawn – Pax Mundi"
  awr_aurora_chapter_6_decision_desc:0 "I swore to return to Naples. I return, with the whole steppe behind me. And Rome will learn what it means to bow."
  awr_aurora_chapter_6_decision_confirm:0 "Pax Mundi"
  awr_aurora_finale_reform_tt:0 "You (or an ancestor in your story) took the [decision|E] #V $mpo_gok_world_conquest_decision$#!"
@@ -93,9 +93,9 @@
  awr_chapter.3.desc:0 "The wind comes over the grass, and it smells of horses and smoke. The chieftains sit around my fire and wait for what I say.\n\nThey have never heard of Naples. They know only what they see: a woman who has beaten them.\n\nThat is enough."
  awr_chapter.3.a:0 "The steppe is mine."
 
- awr_chapter_toast_aurora_3:0 "$awr_chapter_toast_who$ has completed Chapter III: An Army to My Name"
- awr_chapter_toast_aurora_4:0 "$awr_chapter_toast_who$ has completed Chapter IV: The Throne of Grass"
- awr_chapter_toast_aurora_5:0 "$awr_chapter_toast_who$ has completed Chapter V: Now they bow to me"
+ awr_chapter_toast_aurora_3:0 "$awr_chapter_toast_who$ has completed Chapter III: The Oath"
+ awr_chapter_toast_aurora_4:0 "$awr_chapter_toast_who$ has completed Chapter IV: The Horde"
+ awr_chapter_toast_aurora_5:0 "$awr_chapter_toast_who$ has completed Chapter V: The Empire"
 
  # Begriffe (Game Concepts)
  game_concept_awr_wonder:0 "Wonder of the World"
@@ -290,25 +290,25 @@
  # ===== Kapiteltexte, einheitlicher Aufbau (siehe common/customizable_localization/awr_chapter_custom_loc.txt) =====
  awr_aurora_chapter_2_decision_tooltip:0 "Completes the first chapter of your story. When all goals stay fulfilled for 60 days, it also completes by itself."
  awr_aurora_chapter_2_goal:0 "I follow the light across the world, see its [awr_wonders|E] and gather the followers who will carry me back to Naples."
- awr_aurora_chapter_2_head:0 "#T Chapter II · Following the Light#!"
+ awr_aurora_chapter_2_head:0 "#T Chapter II · The Light#!"
  awr_aurora_chapter_2_info:0 "$awr_aurora_chapter_2_head$\n$awr_aurora_chapter_2_goal$\n[Story.GetOwner.Custom('AwrAuroraPoiLine')]\n[Story.GetOwner.Custom('AwrAuroraFollowersLine')]"
  awr_aurora_chapter_3_decision_tooltip:0 "Completes the second chapter of your story. When all goals stay fulfilled for 60 days, it also completes by itself."
  awr_aurora_chapter_3_goal:0 "I raise an army."
- awr_aurora_chapter_3_head:0 "#T Chapter III · An Army to My Name#!"
+ awr_aurora_chapter_3_head:0 "#T Chapter III · The Oath#!"
  awr_aurora_chapter_3_how:0 "#bold Hint#!\nThe [decision|E] #V Become a Great Conqueror#! asks for the same strength."
  awr_aurora_chapter_3_info:0 "$awr_aurora_chapter_3_head$\n$awr_aurora_chapter_3_goal$\n[Story.GetOwner.Custom('AwrAuroraArmyLine')]\n\n$awr_aurora_chapter_3_how$"
  awr_aurora_chapter_4_decision_tooltip:0 "Completes the third chapter of your story. When all goals stay fulfilled for 60 days, it also completes by itself."
  awr_aurora_chapter_4_goal:0 "I conquer a [kingdom|E] in [the_great_steppe|E]."
- awr_aurora_chapter_4_head:0 "#T Chapter IV · The Throne of Grass#!"
+ awr_aurora_chapter_4_head:0 "#T Chapter IV · The Horde#!"
  awr_aurora_chapter_4_how:0 "#bold Hint#!\nIf you take the land of a [nomad|E], you take on their way of life."
  awr_aurora_chapter_4_info:0 "$awr_aurora_chapter_4_head$\n$awr_aurora_chapter_4_goal$\n[Story.GetOwner.Custom('AwrAuroraConquerorLine')]\n[Story.GetOwner.Custom('AwrAuroraSteppeLine')]\n\n$awr_aurora_chapter_4_how$"
  awr_aurora_chapter_5_decision_tooltip:0 "Completes the fourth chapter of your story. When all goals stay fulfilled for 60 days, it also completes by itself."
  awr_aurora_chapter_5_goal:0 "I become the mistress of [the_great_steppe|E]."
- awr_aurora_chapter_5_head:0 "#T Chapter V · Now they bow to me#!"
+ awr_aurora_chapter_5_head:0 "#T Chapter V · The Empire#!"
  awr_aurora_chapter_5_info:0 "$awr_aurora_chapter_5_head$\n$awr_aurora_chapter_5_goal$\n[Story.GetOwner.Custom('AwrAuroraKhanLine')]"
  awr_aurora_chapter_6_decision_tooltip:0 "Completes your story and wins the game."
  awr_aurora_chapter_6_goal:0 "I reform the Great Khaganate and hold #V Rome#! and #V [GetTitleByKey('c_napoli').GetName]#!, ten years without a break."
- awr_aurora_chapter_6_head:0 "#T Chapter VI · Finale: Pax Mundi#!"
+ awr_aurora_chapter_6_head:0 "#T Chapter VI · Finale: The Dawn – Pax Mundi#!"
  awr_aurora_chapter_6_how:0 "Others can take the cities from you.\n\n#weak You always complete the finale yourself. Whoever does it first wins the game.#!"
  awr_aurora_chapter_6_info:0 "$awr_aurora_chapter_6_head$\n$awr_aurora_chapter_6_goal$\n[Story.GetOwner.Custom('AwrAuroraGokLine')]\n[Story.GetOwner.Custom('AwrLineRome')]\n[Story.GetOwner.Custom('AwrLineNaples')]\n\n$awr_aurora_chapter_6_how$"
  awr_aurora_line_army_no:0 "@warning_icon! #X Your [Concept('army','armies')|E] need a strength of #V 4000#!.#!"
@@ -595,16 +595,17 @@
  awr_aurora_line_followers_no:0 "@warning_icon! #X Gather all #V 9#! followers. Each waits in a different region.#!"
  awr_aurora_line_followers_ok:0 "@check_icon! #P All #V 9#! followers are in your camp.#!"
  awr_aurora_followers_goal_tt:0 "All #V 9#! followers are in your camp"
- # Aurora, Kapitel I – On the Run
- awr_aurora_chapter_1_decision:0 "Chapter I: On the Run"
+ # Aurora, Kapitel I – The Hunt
+ awr_aurora_chapter_1_decision:0 "Chapter I: The Hunt"
  awr_aurora_chapter_1_decision_desc:0 "The Pope's men ride on every road in Italy. Somewhere there must be a place where his arm does not reach."
  awr_aurora_chapter_1_decision_confirm:0 "I am free"
- awr_aurora_chapter_1_decision_tooltip:0 "Completes in the story, when you reach safety."
+ awr_aurora_chapter_1_decision_tooltip:0 "Completes in the story, when you reach the city that the light shows you."
  awr_aurora_chapter_1_goal:0 "I follow the road and escape the Pope's reach."
- awr_aurora_chapter_1_goal_tt:0 "You have escaped the Pope's reach"
- awr_aurora_chapter_1_head:0 "#T Chapter I · On the Run#!"
+ awr_aurora_chapter_1_goal_tt:0 "You have reached [GetTitleByKey('c_jerusalem').GetName]"
+ awr_aurora_chapter_1_head:0 "#T Chapter I · The Hunt#!"
  awr_aurora_chapter_1_info:0 "$awr_aurora_chapter_1_head$\n$awr_aurora_chapter_1_goal$\n[Story.GetOwner.Custom('AwrAuroraEscapeLine')]"
  awr_aurora_line_escape_no:0 "@warning_icon! #X Follow the story. The Pope's arm does not reach everywhere.#!"
- awr_aurora_line_escape_ok:0 "@check_icon! #P You have escaped the Pope's reach.#!"
- awr_chapter_toast_aurora_1:0 "$awr_chapter_toast_who$ has completed Chapter I: On the Run"
+ awr_aurora_line_escape_ok:0 "@check_icon! #P You have reached [GetTitleByKey('c_jerusalem').GetName].#!"
+ awr_aurora_line_escape_jerusalem:0 "@warning_icon! #X Follow the light to [GetTitleByKey('c_jerusalem').GetName].#!"
+ awr_chapter_toast_aurora_1:0 "$awr_chapter_toast_who$ has completed Chapter I: The Hunt"
  awr_truce_nizar_time:0 "Bought Time"

@@ -331,11 +331,16 @@ awr_test_aurora_move_effect = {
 	domicile ?= { move_domicile = $PROVINCE$ }
 }
 
-# Scope: Aurora. Zustand nach Kapitel I (wie awr_road.7): entkommen, Gejagt vorbei, geführte Reise beendet
+# Scope: Aurora. Zustand nach Kapitel I (wie awr_road.7 und awr_road.15): Hagia Sophia und Jerusalem gesehen,
+# Gejagt vorbei, geführte Reise beendet
 awr_test_aurora_after_chapter_1_state_effect = {
 	if = {
 		limit = { NOT = { has_character_flag = awr_aurora_escaped } }
 		add_character_flag = awr_aurora_escaped
+	}
+	if = {
+		limit = { NOT = { has_character_flag = awr_aurora_jerusalem } }
+		add_character_flag = awr_aurora_jerusalem
 	}
 	awr_test_aurora_stop_road_effect = yes
 	awr_hunted_end_effect = yes
@@ -348,6 +353,34 @@ awr_test_aurora_ensure_chapter_2_effect = {
 		awr_aurora_chapter_1_complete_effect = yes
 	}
 	awr_test_aurora_after_chapter_1_state_effect = yes
+}
+
+# Scope: Aurora (Kapitel I). Sprung nach Jerusalem, Ende von Kapitel I (Issue #48): Zustand nach der Hagia Sophia
+# (ohne das Event), Lager nach Jerusalem, dann Die Stadt auf dem Hügel (awr_road.15) → Gestalt → awr_quest.1
+awr_test_aurora_jerusalem_effect = {
+	if = {
+		limit = {
+			character:awr_aurora ?= this
+			awr_has_story_chapter_trigger = { TYPE = awr_story_aurora CHAPTER = 1 }
+		}
+		awr_test_aurora_stop_road_effect = yes
+		if = {
+			limit = { NOT = { has_character_flag = awr_aurora_escaped } }
+			add_character_flag = awr_aurora_escaped
+		}
+		if = {
+			limit = { has_character_flag = awr_byz_work }
+			remove_character_flag = awr_byz_work
+		}
+		if = {
+			limit = { has_character_flag = awr_quest_started }
+			remove_character_flag = awr_quest_started
+		}
+		awr_test_aurora_move_effect = { PROVINCE = title:c_jerusalem.title_province }
+		trigger_event = { id = awr_test.3 days = 1 } # falls on_domicile_moved Jerusalem nicht schon ausgelöst hat
+		awr_log_effect = { MSG = "Test: Aurora nach Jerusalem (Ende Kapitel I)" }
+	}
+	else = { awr_log_effect = { MSG = "Test: jerusalem nur für Aurora in Kapitel I" } }
 }
 
 # Scope: Aurora. Ein Gefolgsmann bietet sich jetzt an (Event awr_follower.$N$, Schlüssel $KEY$), wenn er noch nicht da ist

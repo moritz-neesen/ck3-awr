@@ -2,7 +2,7 @@
 # Gruppe awr_chapters. Nur für Spieler, nur das aktuelle Kapitel ist sichtbar.
 # Ziele in common/scripted_triggers/awr_chapter_triggers.txt, Abschluss in awr_chapter_effects.txt
 
-# Aurora, Kapitel I – On the Run (schließt in der Geschichte ab, awr_road.7)
+# Aurora, Kapitel I – The Hunt (schließt in der Geschichte ab, in Jerusalem: awr_road.15)
 awr_aurora_chapter_1_decision = {
 	picture = {
 		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
