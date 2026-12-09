@@ -13,7 +13,7 @@ Getestet gegen CK3 **1.20.x** (By God Alone, "Crozier").
 
 Alle brauchen **exakt dieselbe Version** der Mod und dieselbe
 Ladereihenfolge. Sonst gibt es beim Beitreten einen Checksummen-Fehler.
-Am einfachsten: Workshop-Version abonnieren (kommt in Schritt 12).
+Am einfachsten: Workshop-Version abonnieren: https://steamcommunity.com/sharedfiles/filedetails/?id=3853569229 (nur für Steam-Freunde sichtbar).
 
 ---
 
