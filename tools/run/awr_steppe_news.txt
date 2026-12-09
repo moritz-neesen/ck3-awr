@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: alle Steppen-Momente und Nachrichten vom Mörder-Khan nacheinander (Issue #58)
+awr_test_steppe_news_effect = yes

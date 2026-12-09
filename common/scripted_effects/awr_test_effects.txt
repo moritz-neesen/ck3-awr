@@ -572,6 +572,32 @@ awr_test_murder_khan_liao_falls_effect = {
 	}
 }
 
+# Scope: beliebig. Alle Steppen-Momente und Nachrichten vom Mörder-Khan nacheinander, je ein Tag Abstand (Issue #58).
+# Ohne Khan erscheint er zuerst. Die Nachrichten (.1–.4) kommen nur in Kapitel II oder III, .2 nur, solange die Liao stehen.
+awr_test_steppe_news_effect = {
+	if = {
+		limit = { NOT = { has_global_variable = awr_murder_khan } }
+		awr_khan_spawn_effect = yes
+	}
+	character:awr_aurora ?= {
+		remove_character_flag = awr_steppe_news_1_done
+		remove_character_flag = awr_steppe_news_2_done
+		remove_character_flag = awr_steppe_news_3_done
+		remove_character_flag = awr_steppe_news_4_done
+		remove_character_flag = awr_steppe_moment_turks_done
+		remove_character_flag = awr_steppe_moment_horses_done
+		remove_character_flag = awr_steppe_moment_tangut_done
+		trigger_event = { id = awr_steppe_news.10 days = 1 }
+		trigger_event = { id = awr_steppe_news.11 days = 2 }
+		trigger_event = { id = awr_steppe_news.12 days = 3 }
+		trigger_event = { id = awr_steppe_news.1 days = 4 }
+		trigger_event = { id = awr_steppe_news.2 days = 5 }
+		trigger_event = { id = awr_steppe_news.3 days = 6 }
+		trigger_event = { id = awr_steppe_news.4 days = 7 }
+	}
+	awr_log_effect = { MSG = "Test: Steppen-Momente und Nachrichten vom Mörder-Khan (7 Events in 7 Tagen)" }
+}
+
 # Scope: Aurora. Werte für awr_test_state_effect
 awr_test_aurora_state_values_effect = {
 	if = { limit = { has_character_flag = awr_aurora_escaped } save_scope_value_as = { name = awr_dbg_escaped value = flag:yes } }
