@@ -1,0 +1,29 @@
+﻿# AWR tests for Norbert (issue #25; format: game/tests/_tests.info). Read-only checks of the 1066 start state.
+# Run: console "scripted_tests awr" (debug mode, a game loaded).
+
+# His rite exists, he founded it and follows it, and it is a rite of the Catholic faith
+awr_norbert_rite_exists = {
+	character_target = awr_norbert
+	assert = { exists = root }
+	expect = { exists = global_var:awr_pauperes_rite }
+	expect = { awr_norbert_in_rite_trigger = yes }
+	expect = { faith = faith:catholic }
+	expect = { global_var:awr_pauperes_rite = { faith = faith:catholic } }
+	expect = { is_landless_adventurer = yes }
+}
+
+# His story runs (chapter I or later)
+awr_norbert_story_exists = {
+	character_target = awr_norbert
+	assert = { exists = root }
+	expect = { owns_story_of_type = awr_story_norbert }
+}
+
+# Siegfried of Mainz can sell Sacred Land (two counties, temple at Wied outside his capital)
+awr_norbert_siegfried_can_sell = {
+	character_target = awr_norbert
+	target = { flag = siegfried character_target = 20256 }
+	assert = { exists = scope:siegfried }
+	effect = { save_scope_as = awr_norbert_buyer }
+	expect = { scope:siegfried = { awr_norbert_sacred_seller_trigger = yes } }
+}

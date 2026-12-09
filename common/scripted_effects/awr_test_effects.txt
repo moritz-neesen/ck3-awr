@@ -57,6 +57,15 @@ awr_test_goto_effect = {
 			awr_story_nizar_update_display_effect = yes
 		}
 	}
+	if = { # Norbert (#25)
+		limit = { owns_story_of_type = awr_story_norbert }
+		random_owned_story = {
+			limit = { story_type = awr_story_norbert }
+			awr_test_story_set_chapter_effect = { N = $N$ }
+			set_variable = { name = awr_stuck_months value = 0 }
+			awr_story_norbert_update_display_effect = yes
+		}
+	}
 	if = {
 		limit = {
 			any_owned_story = {
@@ -178,6 +187,37 @@ awr_test_next_effect = {
 			awr_nizar_chapter_4_complete_effect = yes
 		}
 	}
+	if = { # Norbert (#25)
+		limit = { owns_story_of_type = awr_story_norbert }
+		if = {
+			limit = { any_owned_story = { story_type = awr_story_norbert var:awr_chapter = 1 } }
+			awr_norbert_chapter_1_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_norbert var:awr_chapter = 2 } }
+			awr_norbert_chapter_2_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_norbert var:awr_chapter = 3 } }
+			awr_norbert_chapter_3_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_norbert var:awr_chapter = 4 } }
+			awr_norbert_chapter_4_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_norbert var:awr_chapter = 5 } }
+			awr_norbert_chapter_5_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_norbert var:awr_chapter = 6 } }
+			awr_norbert_chapter_6_complete_effect = yes
+		}
+		else_if = {
+			limit = { any_owned_story = { story_type = awr_story_norbert var:awr_chapter = 7 } }
+			awr_norbert_chapter_7_complete_effect = yes
+		}
+	}
 	awr_log_effect = { MSG = "Test: next (Kapitel abgeschlossen)" }
 }
 
@@ -191,6 +231,7 @@ awr_test_hold_effect = {
 				story_type = awr_story_nikephoros
 				story_type = awr_story_otto
 				story_type = awr_story_nizar
+				story_type = awr_story_norbert
 			}
 		}
 		set_variable = { name = awr_hold_months value = 120 }
@@ -240,6 +281,14 @@ awr_test_win_effect = {
 			set_variable = { name = awr_chapter value = 4 }
 		}
 		awr_nizar_chapter_4_complete_effect = yes
+	}
+	if = { # Norbert (#25)
+		limit = { owns_story_of_type = awr_story_norbert }
+		random_owned_story = {
+			limit = { story_type = awr_story_norbert }
+			set_variable = { name = awr_chapter value = 7 }
+		}
+		awr_norbert_chapter_7_complete_effect = yes
 	}
 	awr_log_effect = { MSG = "Test: win" }
 }
@@ -1086,4 +1135,176 @@ awr_test_finale_nizar_effect = {
 	else = {
 		awr_log_effect = { MSG = "Test: Finale Nizar – keine Nizar-Geschichte" }
 	}
+}
+
+# ===== Norbert (Issue #25) =====
+# Skripte tools/run/awr_norbert_*.txt; Liste: docs/testing.md
+
+# Scope: Spieler (Norbert). Sprung in Kapitel $N$ und Zustand, in dem das Ziel erfüllbar ist (siehe docs/testing.md).
+awr_test_norbert_goal_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_norbert }
+		awr_test_goto_effect = { N = $N$ }
+		awr_test_norbert_goal_$N$_effect = yes
+		random_owned_story = {
+			limit = { story_type = awr_story_norbert }
+			awr_story_norbert_update_display_effect = yes
+		}
+		awr_log_effect = { MSG = "Test: Norbert Kapitel $N$ vorbereitet" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Test: Norbert – keine Norbert-Geschichte" }
+	}
+}
+
+# Kapitel I: Frömmigkeitsstufe 3 und zwei Predigten
+awr_test_norbert_goal_1_effect = {
+	add_piety_experience = 3000
+	add_piety = 500
+	random_owned_story = {
+		limit = { story_type = awr_story_norbert }
+		set_variable = { name = awr_sermons value = 2 }
+	}
+}
+# Kapitel II: Siegfried von Mainz in der Gönnerliste
+awr_test_norbert_goal_2_effect = {
+	character:20256 ?= {
+		save_scope_as = awr_test_siegfried
+		root = { add_contact = scope:awr_test_siegfried }
+	}
+}
+# Kapitel III: Voraussetzungen für "Heiliges Land kaufen" (Kauf selbst über die Interaktion bei Siegfried)
+awr_test_norbert_goal_3_effect = {
+	awr_test_norbert_goal_1_effect = yes
+	awr_test_norbert_goal_2_effect = yes
+	add_piety = 300
+	add_gold = 250
+}
+# Kapitel IV: Druckmittel auf den Papst und Frömmigkeit für "Kardinalswürde erbitten"
+awr_test_norbert_goal_4_effect = {
+	add_piety = 1500
+	faith.religious_head ?= {
+		save_scope_as = awr_test_pope
+		root = {
+			add_hook = {
+				type = favor_hook
+				target = scope:awr_test_pope
+			}
+		}
+	}
+}
+# Kapitel V: Kardinal (Vanilla grant_cardinal_title_effect), damit er bei der nächsten Papstwahl kandidiert
+awr_test_norbert_goal_5_effect = {
+	if = {
+		limit = {
+			is_landed = yes
+			NOT = { exists = clerical_elector_title }
+		}
+		grant_cardinal_title_effect = { CARDINAL_COUNTY = capital_county }
+	}
+}
+# Kapitel VI: Papst (Titel direkt), Kirche in der Kreuzzugs-Phase, Frömmigkeit
+awr_test_norbert_goal_6_effect = {
+	if = {
+		limit = { NOT = { has_title = title:k_papal_state } }
+		get_title = title:k_papal_state
+	}
+	situation:the_christian_church ?= { change_top_phase = { phase = crusade_phase } }
+	add_piety_experience = 10000
+	add_piety = 2000
+}
+# Finale: siehe awr_test_finale_norbert_effect
+awr_test_norbert_goal_7_effect = {
+	awr_test_finale_norbert_effect = yes
+}
+
+# Scope: Spieler. Finale Norbert (Kapitel VII): Schisma geheilt und Himmelreich (Haus-Modifikatoren wie Vanilla),
+# Jerusalem und Rom im Reich, Zähler 119
+awr_test_finale_norbert_effect = {
+	if = {
+		limit = { owns_story_of_type = awr_story_norbert }
+		awr_test_finale_story_effect = { TYPE = awr_story_norbert N = 7 }
+		if = {
+			limit = { NOT = { awr_norbert_mended_trigger = yes } }
+			add_character_modifier = pam_mended_great_schism_diplomatic_character_modifier
+		}
+		if = {
+			limit = { NOT = { awr_norbert_koh_trigger = yes } }
+			add_character_modifier = pam_founded_kingdom_of_heaven_modifier
+		}
+		if = {
+			limit = { NOT = { title:c_jerusalem.holder.top_liege ?= this } }
+			get_title = title:c_jerusalem
+		}
+		awr_test_finale_rome_effect = yes
+		random_owned_story = {
+			limit = { story_type = awr_story_norbert }
+			awr_story_norbert_update_display_effect = yes
+		}
+		awr_log_effect = { MSG = "Test: Finale Norbert vorbereitet" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Test: Finale Norbert – keine Norbert-Geschichte" }
+	}
+}
+
+# Scope: Spieler. Vision $N$ jetzt (1–7 Kapitel, 10 klarere Vision)
+awr_test_norbert_vision_effect = {
+	trigger_event = awr_norbert.$N$
+	awr_log_effect = { MSG = "Test: Norbert Vision $N$" }
+}
+
+# Scope: beliebig. Der Papst erklärt den Ritus zur Häresie (Vanilla pam_declare_rite_heresy_effect); in einem Monat awr_norbert.20
+awr_test_norbert_heresy_effect = {
+	if = {
+		limit = {
+			exists = global_var:awr_pauperes_rite
+			exists = faith:catholic.religious_head
+		}
+		global_var:awr_pauperes_rite = { save_scope_as = heresy_rite }
+		faith:catholic.religious_head = {
+			save_scope_as = bull_issuer
+			pam_declare_rite_heresy_effect = yes
+		}
+		awr_log_effect = { MSG = "Test: Norbert – Ritus zur Häresie erklärt" }
+	}
+}
+
+# Scope: Spieler (Norbert). Ein Predigt-Auftrag jetzt in der Nähe (wie der Puls awr_norbert.100)
+awr_test_norbert_preach_effect = {
+	awr_norbert_preach_spawn_effect = yes
+	awr_log_effect = { MSG = "Test: Norbert – Predigt-Auftrag" }
+}
+
+# Scope: Spieler (Norbert). Den laufenden Predigt-Besuch sofort erfolgreich abschließen ($REWARD$ success_standard/critical)
+awr_test_norbert_preach_win_effect = {
+	if = {
+		limit = { awr_norbert_preach_in_progress_trigger = yes }
+		awr_norbert_preach_complete_effect = { REWARD = $REWARD$ }
+	}
+}
+
+# Scope: beliebig. Abweichung des Ritus vom Hauptritus, Schwelle der Häresie, eifriger Papst, Meinung des Papstes ins Log
+# (debug.log "AWR: Test: Norbert Abweichung"; Werte unter "Saved event targets": awr_dbg_div, awr_dbg_limit, awr_dbg_limit_zealous)
+awr_test_norbert_divergence_effect = {
+	if = {
+		limit = { exists = global_var:awr_pauperes_rite }
+		global_var:awr_pauperes_rite = {
+			save_scope_value_as = { name = awr_dbg_div value = "divergence(faith.main_rite)" }
+			save_scope_value_as = { name = awr_dbg_limit value = faith.heresy_threshold }
+			save_scope_value_as = { name = awr_dbg_limit_zealous value = faith_heresy_threshold_times_4_over_5 }
+			if = {
+				limit = { pam_rite_can_be_declared_heresy_trigger = yes }
+				save_scope_value_as = { name = awr_dbg_can_be_declared value = flag:yes }
+			}
+		}
+		faith:catholic.religious_head ?= {
+			save_scope_as = awr_dbg_pope
+			if = {
+				limit = { has_trait = zealous }
+				save_scope_value_as = { name = awr_dbg_pope_zealous value = flag:yes }
+			}
+		}
+	}
+	awr_log_effect = { MSG = "Test: Norbert Abweichung" }
 }

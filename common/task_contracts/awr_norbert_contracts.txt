@@ -1,0 +1,100 @@
+﻿# Alle Wege führen nach Rom – Predigt-Aufträge für Norbert (Issue #25). Nur für ihn, nur per Skript erstellt
+# (awr_norbert_preach_create_contract_effect); Gewicht 0 und eigene Gruppe: Vanilla verteilt sie nie.
+# Muster: awr_tribe_contracts.txt (#64). Auftraggeber: ein Pfarrer des Ortes (neue Figur). Das Lager zieht hin und nimmt
+# dort an (travel = yes); dann laufen die Situationen als Events (events/awr_norbert_events.txt .30–.39).
+# Lohn: success_critical (alles auf dem guten Weg: der Herr tritt über), success_standard (zufällig die Grafschaft
+# oder 2–4 Höflinge des Herrn), failure_standard (keiner tritt über).
+
+awr_norbert_preach_contract = {
+	group = awr_norbert_contracts_group
+	icon = "gfx/interface/icons/scheme_types/learning.dds"
+	travel = yes
+	use_diplomatic_range = no
+
+	weight = { value = 0 }
+
+	valid_to_create = {
+		character:awr_norbert ?= root
+		awr_norbert_preaching_trigger = yes
+		scope:employer ?= { has_character_flag = awr_preach_host }
+	}
+	valid_to_accept = {
+		awr_norbert_preaching_trigger = yes
+		is_imprisoned = no
+		custom_description = {
+			text = awr_preach_not_busy_trigger_tt
+			NOT = { awr_norbert_preach_in_progress_trigger = yes }
+		}
+	}
+	# Nicht angenommen: verschwindet, wenn der Gastgeber stirbt oder er nicht mehr predigen kann. Kein Umkreis:
+	# der Ort liegt im Gebiet des Kapitels (Süddeutschland, Bistum Mainz, Land des Fürsten), das Lager zieht hin.
+	valid_to_keep = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		character:awr_norbert ?= { awr_norbert_preaching_trigger = yes }
+	}
+	# Angenommen: bis die Situationen durch sind
+	valid_to_continue = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		task_contract_taker ?= { is_alive = yes }
+	}
+
+	on_accepted = {
+		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
+		task_contract_employer = { save_scope_as = awr_preach_host }
+		task_contract_taker = { awr_norbert_preach_begin_effect = yes }
+	}
+	on_completed = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= { awr_norbert_preach_cleanup_effect = yes }
+	}
+	on_invalidated = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_preach_open }
+				remove_character_flag = awr_preach_open
+			}
+		}
+		task_contract_taker ?= {
+			if = {
+				limit = { exists = var:awr_preach_host }
+				awr_norbert_preach_cleanup_effect = yes
+			}
+		}
+		awr_log_effect = { MSG = "Norbert: Predigt-Auftrag verfallen" }
+	}
+
+	task_contract_reward = {
+		success_critical = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_preach_reward_critical_effect = yes }
+			}
+		}
+		success_standard = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_preach_reward_standard_effect = yes }
+			}
+		}
+		failure_standard = {
+			positive = no
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_failure_on_contract" }
+				task_contract_employer = { save_scope_as = awr_preach_host }
+				task_contract_taker = { awr_norbert_preach_failure_effect = yes }
+			}
+		}
+	}
+}

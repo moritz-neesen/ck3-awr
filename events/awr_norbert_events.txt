@@ -1,0 +1,1051 @@
+﻿# Alle Wege führen nach Rom – Norbert von Salm (Lukas), Issue #25. Plan: docs/plan_norbert.md
+#   .1–.7  Vision zu Beginn jedes Kapitels (I–VI, Finale). Der Text bleibt in Bildern; das Porträt zeigt die echte Person,
+#          die gemeint ist (Ziele: awr_norbert_target_*_effect). Wahnsinn: ein wilderer Satz. Geißler: Option Buße (Stress).
+#          Der Hinweis steht im Tooltip der Option und der Kapitel-Entscheidung.
+#   .10    Klarere Vision nach 5 Jahren ohne Fortschritt (einmal je Kapitel; awr_story_norbert_monthly_effect)
+#   .20    Sein Ritus ist zur Häresie erklärt: widerrufen oder trotzen · .21 trotzend Rom genommen: der Ritus kehrt zurück
+#   .30    Predigt-Auftrag: Ankunft · .31–.36 Situationen · .38 Erfolg · .39 Misserfolg · .100 versteckt: Puls
+namespace = awr_norbert
+
+# ===== Visionen =====
+
+# .1 – Vision zu Beginn von Kapitel 1 (Exi de terra tua)
+awr_norbert.1 = {
+	type = character_event
+	title = awr_norbert.1.t
+	desc = {
+		desc = awr_norbert.1.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { awr_norbert_lunatic_trigger = yes } }
+				desc = awr_norbert_line_empty
+			}
+			random_valid = {
+				desc = awr_norbert_vision_lunatic_a
+				desc = awr_norbert_vision_lunatic_b
+				desc = awr_norbert_vision_lunatic_c
+			}
+		}
+	}
+	theme = faith
+	override_background = { reference = wilderness }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_norbert.1 (Vision Kapitel 1)" }
+	}
+
+	option = { # Folgen
+		name = awr_norbert.1.a
+		custom_tooltip = awr_norbert_hint_1_tt
+		add_piety = minor_piety_gain
+		custom_tooltip = awr_norbert_vision_place_tt
+		hidden_effect = { awr_norbert_preach_spawn_effect = yes } # Idee 2: die Vision zeigt den Ort, dort wartet ein Auftrag
+	}
+	option = { # Zweifeln
+		name = awr_norbert.1.b
+		custom_tooltip = awr_norbert_hint_1_tt
+		add_stress = minor_stress_gain
+		add_prestige = minor_prestige_gain
+	}
+	option = { # Geißler: Buße gegen den Stress
+		name = awr_norbert_vision_scourge
+		trigger = { has_trait = flagellant }
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+	}
+}
+
+# .2 – Vision zu Beginn von Kapitel 2 (Die Stimme im Dom)
+awr_norbert.2 = {
+	type = character_event
+	title = awr_norbert.2.t
+	desc = {
+		desc = awr_norbert.2.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { awr_norbert_lunatic_trigger = yes } }
+				desc = awr_norbert_line_empty
+			}
+			random_valid = {
+				desc = awr_norbert_vision_lunatic_a
+				desc = awr_norbert_vision_lunatic_b
+				desc = awr_norbert_vision_lunatic_c
+			}
+		}
+	}
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_vision_target }
+		character = scope:awr_vision_target
+		animation = personality_rational
+	}
+
+	immediate = {
+		awr_norbert_target_seller_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.2 (Vision Kapitel 2)" }
+	}
+
+	option = { # Folgen
+		name = awr_norbert.2.a
+		custom_tooltip = awr_norbert_hint_2_tt
+		add_piety = minor_piety_gain
+		custom_tooltip = awr_norbert_vision_place_tt
+		hidden_effect = { awr_norbert_preach_spawn_effect = yes } # Idee 2: die Vision zeigt den Ort, dort wartet ein Auftrag
+	}
+	option = { # Zweifeln
+		name = awr_norbert.2.b
+		custom_tooltip = awr_norbert_hint_2_tt
+		add_stress = minor_stress_gain
+		add_prestige = minor_prestige_gain
+	}
+	option = { # Geißler: Buße gegen den Stress
+		name = awr_norbert_vision_scourge
+		trigger = { has_trait = flagellant }
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+	}
+}
+
+# .3 – Vision zu Beginn von Kapitel 3 (Das Land der Heiligen)
+awr_norbert.3 = {
+	type = character_event
+	title = awr_norbert.3.t
+	desc = {
+		desc = awr_norbert.3.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { awr_norbert_lunatic_trigger = yes } }
+				desc = awr_norbert_line_empty
+			}
+			random_valid = {
+				desc = awr_norbert_vision_lunatic_a
+				desc = awr_norbert_vision_lunatic_b
+				desc = awr_norbert_vision_lunatic_c
+			}
+		}
+	}
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_vision_target }
+		character = scope:awr_vision_target
+		animation = personality_greedy
+	}
+
+	immediate = {
+		awr_norbert_target_seller_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.3 (Vision Kapitel 3)" }
+	}
+
+	option = { # Folgen
+		name = awr_norbert.3.a
+		custom_tooltip = awr_norbert_hint_3_tt
+		add_piety = minor_piety_gain
+	}
+	option = { # Zweifeln
+		name = awr_norbert.3.b
+		custom_tooltip = awr_norbert_hint_3_tt
+		add_stress = minor_stress_gain
+		add_prestige = minor_prestige_gain
+	}
+	option = { # Geißler: Buße gegen den Stress
+		name = awr_norbert_vision_scourge
+		trigger = { has_trait = flagellant }
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+	}
+}
+
+# .4 – Vision zu Beginn von Kapitel 4 (Der rote Hut)
+awr_norbert.4 = {
+	type = character_event
+	title = awr_norbert.4.t
+	desc = {
+		desc = awr_norbert.4.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { awr_norbert_lunatic_trigger = yes } }
+				desc = awr_norbert_line_empty
+			}
+			random_valid = {
+				desc = awr_norbert_vision_lunatic_a
+				desc = awr_norbert_vision_lunatic_b
+				desc = awr_norbert_vision_lunatic_c
+			}
+		}
+	}
+	theme = faith
+	override_background = { reference = throne_room_west }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_vision_target }
+		character = scope:awr_vision_target
+		animation = personality_callous
+	}
+
+	immediate = {
+		awr_norbert_target_pope_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.4 (Vision Kapitel 4)" }
+	}
+
+	option = { # Folgen
+		name = awr_norbert.4.a
+		custom_tooltip = awr_norbert_hint_4_tt
+		add_piety = minor_piety_gain
+	}
+	option = { # Zweifeln
+		name = awr_norbert.4.b
+		custom_tooltip = awr_norbert_hint_4_tt
+		add_stress = minor_stress_gain
+		add_prestige = minor_prestige_gain
+	}
+	option = { # Geißler: Buße gegen den Stress
+		name = awr_norbert_vision_scourge
+		trigger = { has_trait = flagellant }
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+	}
+}
+
+# .5 – Vision zu Beginn von Kapitel 5 (Servus Servorum Dei)
+awr_norbert.5 = {
+	type = character_event
+	title = awr_norbert.5.t
+	desc = {
+		desc = awr_norbert.5.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { awr_norbert_lunatic_trigger = yes } }
+				desc = awr_norbert_line_empty
+			}
+			random_valid = {
+				desc = awr_norbert_vision_lunatic_a
+				desc = awr_norbert_vision_lunatic_b
+				desc = awr_norbert_vision_lunatic_c
+			}
+		}
+	}
+	theme = faith
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_vision_target }
+		character = scope:awr_vision_target
+		animation = personality_cynical
+	}
+
+	immediate = {
+		awr_norbert_target_cardinal_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.5 (Vision Kapitel 5)" }
+	}
+
+	option = { # Folgen
+		name = awr_norbert.5.a
+		custom_tooltip = awr_norbert_hint_5_tt
+		add_piety = minor_piety_gain
+	}
+	option = { # Zweifeln
+		name = awr_norbert.5.b
+		custom_tooltip = awr_norbert_hint_5_tt
+		add_stress = minor_stress_gain
+		add_prestige = minor_prestige_gain
+	}
+	option = { # Geißler: Buße gegen den Stress
+		name = awr_norbert_vision_scourge
+		trigger = { has_trait = flagellant }
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+	}
+}
+
+# .6 – Vision zu Beginn von Kapitel 6 (Die zwei Lungen)
+awr_norbert.6 = {
+	type = character_event
+	title = awr_norbert.6.t
+	desc = {
+		desc = awr_norbert.6.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { awr_norbert_lunatic_trigger = yes } }
+				desc = awr_norbert_line_empty
+			}
+			random_valid = {
+				desc = awr_norbert_vision_lunatic_a
+				desc = awr_norbert_vision_lunatic_b
+				desc = awr_norbert_vision_lunatic_c
+			}
+		}
+	}
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_vision_target }
+		character = scope:awr_vision_target
+		animation = personality_honorable
+	}
+
+	immediate = {
+		awr_norbert_target_orthodox_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.6 (Vision Kapitel 6)" }
+	}
+
+	option = { # Folgen
+		name = awr_norbert.6.a
+		custom_tooltip = awr_norbert_hint_6_tt
+		add_piety = minor_piety_gain
+	}
+	option = { # Zweifeln
+		name = awr_norbert.6.b
+		custom_tooltip = awr_norbert_hint_6_tt
+		add_stress = minor_stress_gain
+		add_prestige = minor_prestige_gain
+	}
+	option = { # Geißler: Buße gegen den Stress
+		name = awr_norbert_vision_scourge
+		trigger = { has_trait = flagellant }
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+	}
+}
+
+# .7 – Vision zu Beginn von Kapitel 7 (Regnum Dei)
+awr_norbert.7 = {
+	type = character_event
+	title = awr_norbert.7.t
+	desc = {
+		desc = awr_norbert.7.desc
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_vision_target ?= { is_ai = no } }
+				desc = awr_norbert.7.desc_player
+			}
+			desc = awr_norbert_line_empty
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { awr_norbert_lunatic_trigger = yes } }
+				desc = awr_norbert_line_empty
+			}
+			random_valid = {
+				desc = awr_norbert_vision_lunatic_a
+				desc = awr_norbert_vision_lunatic_b
+				desc = awr_norbert_vision_lunatic_c
+			}
+		}
+	}
+	theme = faith
+	override_background = { reference = holy_site_jerusalem }
+	left_portrait = {
+		character = root
+		animation = ecstasy
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_vision_target }
+		character = scope:awr_vision_target
+		animation = personality_bold
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_vision_target_2 }
+		character = scope:awr_vision_target_2
+	}
+
+	immediate = {
+		awr_norbert_target_jerusalem_effect = yes
+		awr_log_effect = { MSG = "Event awr_norbert.7 (Vision Kapitel 7)" }
+	}
+
+	option = { # Folgen
+		name = awr_norbert.7.a
+		custom_tooltip = awr_norbert_hint_7_tt
+		add_piety = minor_piety_gain
+	}
+	option = { # Zweifeln
+		name = awr_norbert.7.b
+		custom_tooltip = awr_norbert_hint_7_tt
+		add_stress = minor_stress_gain
+		add_prestige = minor_prestige_gain
+	}
+	option = { # Geißler: Buße gegen den Stress
+		name = awr_norbert_vision_scourge
+		trigger = { has_trait = flagellant }
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+	}
+}
+
+# .10 – Klarere Vision: 5 Jahre ohne Fortschritt im Kapitel (einmal je Kapitel)
+awr_norbert.10 = {
+	type = character_event
+	title = awr_norbert.10.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 1 } }
+				desc = awr_norbert.10.desc_1
+			}
+			triggered_desc = {
+				trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 2 } }
+				desc = awr_norbert.10.desc_2
+			}
+			triggered_desc = {
+				trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 3 } }
+				desc = awr_norbert.10.desc_3
+			}
+			triggered_desc = {
+				trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 4 } }
+				desc = awr_norbert.10.desc_4
+			}
+			triggered_desc = {
+				trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 5 } }
+				desc = awr_norbert.10.desc_5
+			}
+			triggered_desc = {
+				trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 6 } }
+				desc = awr_norbert.10.desc_6
+			}
+			triggered_desc = {
+				trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 7 } }
+				desc = awr_norbert.10.desc_7
+			}
+			desc = awr_norbert.10.desc_1
+		}
+		first_valid = {
+			triggered_desc = {
+				trigger = { NOT = { awr_norbert_lunatic_trigger = yes } }
+				desc = awr_norbert_line_empty
+			}
+			random_valid = {
+				desc = awr_norbert_vision_lunatic_a
+				desc = awr_norbert_vision_lunatic_b
+				desc = awr_norbert_vision_lunatic_c
+			}
+		}
+	}
+	theme = faith
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_vision_target }
+		character = scope:awr_vision_target
+		animation = personality_rational
+	}
+
+	immediate = {
+		if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 2 } }
+			awr_norbert_target_seller_effect = yes
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 3 } }
+			awr_norbert_target_seller_effect = yes
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 4 } }
+			awr_norbert_target_pope_effect = yes
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 5 } }
+			awr_norbert_target_cardinal_effect = yes
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 6 } }
+			awr_norbert_target_orthodox_effect = yes
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 7 } }
+			awr_norbert_target_jerusalem_effect = yes
+		}
+		awr_log_effect = { MSG = "Event awr_norbert.10 (klarere Vision)" }
+	}
+
+	option = {
+		name = awr_norbert.10.a
+		if = {
+			limit = {
+				OR = {
+					awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 1 }
+					awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 2 }
+				}
+			}
+			custom_tooltip = awr_norbert_vision_place_tt
+			hidden_effect = { awr_norbert_preach_spawn_effect = yes }
+		}
+		if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 1 } }
+			custom_tooltip = awr_norbert_hint_1_tt
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 2 } }
+			custom_tooltip = awr_norbert_hint_2_tt
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 3 } }
+			custom_tooltip = awr_norbert_hint_3_tt
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 4 } }
+			custom_tooltip = awr_norbert_hint_4_tt
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 5 } }
+			custom_tooltip = awr_norbert_hint_5_tt
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 6 } }
+			custom_tooltip = awr_norbert_hint_6_tt
+		}
+		else_if = {
+			limit = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 7 } }
+			custom_tooltip = awr_norbert_hint_7_tt
+		}
+		add_piety = minor_piety_gain
+	}
+	option = { # Geißler: Buße gegen den Stress
+		name = awr_norbert_vision_scourge
+		trigger = { has_trait = flagellant }
+		add_stress = major_stress_loss
+		add_piety = minor_piety_gain
+	}
+}
+
+# ===== Häresie =====
+
+# .20 – Der Papst erklärt seinen Ritus zur Häresie (der Ritus ist ein eigener Glaube geworden)
+awr_norbert.20 = {
+	type = character_event
+	title = awr_norbert.20.t
+	desc = awr_norbert.20.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_bull_pope }
+		character = scope:awr_bull_pope
+		animation = anger
+	}
+
+	immediate = {
+		faith:catholic.religious_head ?= { save_scope_as = awr_bull_pope }
+		awr_log_effect = { MSG = "Event awr_norbert.20 (Häresie)" }
+	}
+
+	option = { # Widerrufen
+		name = awr_norbert.20.a
+		custom_tooltip = awr_norbert_recant_tt
+		awr_norbert_recant_effect = yes
+		add_stress = medium_stress_gain
+	}
+	option = { # Trotzen
+		name = awr_norbert.20.b
+		custom_tooltip = awr_norbert_defy_tt
+		awr_norbert_defy_effect = yes
+	}
+}
+
+# .21 – Trotzend hat er Rom genommen: sein Ritus kehrt in den katholischen Glauben zurück
+awr_norbert.21 = {
+	type = character_event
+	title = awr_norbert.21.t
+	desc = awr_norbert.21.desc
+	theme = faith
+	override_background = { reference = throne_room_west }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+
+	immediate = {
+		awr_log_effect = { MSG = "Event awr_norbert.21 (Rom genommen)" }
+	}
+
+	option = {
+		name = awr_norbert.21.a
+		custom_tooltip = awr_norbert_vindicated_tt
+		awr_norbert_vindicated_effect = yes
+	}
+}
+
+# ===== Predigt-Aufträge =====
+
+# .30 – Ankunft beim Gastgeber
+awr_norbert.30 = {
+	type = character_event
+	title = awr_norbert.30.t
+	desc = awr_norbert.30.desc
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = personality_zealous
+	}
+	right_portrait = {
+		character = scope:awr_preach_host
+		animation = happiness
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		var:awr_preach_host = { save_scope_as = awr_preach_host }
+		var:awr_preach_place = { save_scope_as = awr_preach_place }
+		awr_log_effect = { MSG = "Event awr_norbert.30 (Ankunft, Predigt)" }
+	}
+
+	option = {
+		name = awr_norbert.30.a
+		custom_tooltip = awr_preach_how_tt
+		custom_tooltip = awr_preach_outcomes_tt
+		hidden_effect = { awr_norbert_preach_next_effect = yes }
+	}
+}
+
+# .31 – Predigt auf dem Markt (Fertigkeit diplomacy)
+awr_norbert.31 = {
+	type = character_event
+	title = awr_norbert.31.t
+	desc = {
+		desc = awr_norbert.31.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.31.help
+		}
+	}
+	theme = faith
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_host }
+		character = scope:awr_preach_host
+		animation = personality_rational
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 31 }
+		awr_norbert_helper_effect = { SKILL = diplomacy FOLLOWER = knight }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.31.a
+		if = {
+			limit = { has_trait = zealous }
+			save_scope_value_as = { name = awr_preach_bonus value = yes }
+			custom_tooltip = awr_preach_bonus_zealous_tt
+		}
+		awr_norbert_good_way_effect = { SKILL = diplomacy FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.31.b
+		add_prestige = medium_prestige_loss
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.31.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .32 – Der Abt, der Ämter verkauft (Fertigkeit intrigue)
+awr_norbert.32 = {
+	type = character_event
+	title = awr_norbert.32.t
+	desc = {
+		desc = awr_norbert.32.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.32.help
+		}
+	}
+	theme = intrigue
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_lord }
+		character = scope:awr_preach_lord
+		animation = personality_cynical
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 32 }
+		awr_norbert_helper_effect = { SKILL = intrigue FOLLOWER = canon }
+	}
+
+	option = { # gut: Probe; Erfolg entlarvt den Käufer (awr_norbert_simony_exposed_effect)
+		name = awr_norbert.32.a
+		save_scope_value_as = { name = awr_preach_simony value = yes }
+		custom_tooltip = awr_preach_simony_tt
+		if = {
+			limit = { has_trait = lifestyle_mystic }
+			save_scope_value_as = { name = awr_preach_bonus value = yes }
+			custom_tooltip = awr_preach_bonus_mystic_tt
+		}
+		awr_norbert_good_way_effect = { SKILL = intrigue FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.32.b
+		trigger = { piety >= medium_piety_value }
+		show_as_unavailable = { always = yes }
+		add_piety = medium_piety_loss
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.32.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .33 – Die Bußprozession (Fertigkeit learning)
+awr_norbert.33 = {
+	type = character_event
+	title = awr_norbert.33.t
+	desc = {
+		desc = awr_norbert.33.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.33.help
+		}
+	}
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_host }
+		character = scope:awr_preach_host
+		animation = worry
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 33 }
+		awr_norbert_helper_effect = { SKILL = learning FOLLOWER = knight }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.33.a
+		if = {
+			limit = { has_trait = flagellant }
+			save_scope_value_as = { name = awr_preach_bonus value = yes }
+			custom_tooltip = awr_preach_bonus_flagellant_tt
+		}
+		awr_norbert_good_way_effect = { SKILL = learning FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.33.b
+		trigger = { piety >= medium_piety_value }
+		show_as_unavailable = { always = yes }
+		add_piety = medium_piety_loss
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.33.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .34 – Brot für die Armen (Fertigkeit stewardship)
+awr_norbert.34 = {
+	type = character_event
+	title = awr_norbert.34.t
+	desc = {
+		desc = awr_norbert.34.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.34.help
+		}
+	}
+	theme = stewardship
+	override_background = { reference = market }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_host }
+		character = scope:awr_preach_host
+		animation = happiness
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 34 }
+		awr_norbert_helper_effect = { SKILL = stewardship FOLLOWER = merchant }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.34.a
+		awr_norbert_good_way_effect = { SKILL = stewardship FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.34.b
+		trigger = { gold >= awr_norbert_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_norbert_gold_value
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.34.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .35 – Ein Haus für Brüder (Fertigkeit stewardship)
+awr_norbert.35 = {
+	type = character_event
+	title = awr_norbert.35.t
+	desc = {
+		desc = awr_norbert.35.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.35.help
+		}
+	}
+	theme = stewardship
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_lord }
+		character = scope:awr_preach_lord
+		animation = personality_rational
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 35 }
+		awr_norbert_helper_effect = { SKILL = stewardship FOLLOWER = merchant }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.35.a
+		awr_norbert_good_way_effect = { SKILL = stewardship FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.35.b
+		trigger = { gold >= awr_norbert_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_norbert_gold_value
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.35.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .36 – Das Streitgespräch (Fertigkeit learning)
+awr_norbert.36 = {
+	type = character_event
+	title = awr_norbert.36.t
+	desc = {
+		desc = awr_norbert.36.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_preach_helper }
+			desc = awr_norbert.36.help
+		}
+	}
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		trigger = { exists = scope:awr_preach_lord }
+		character = scope:awr_preach_lord
+		animation = personality_callous
+	}
+	lower_right_portrait = {
+		trigger = { exists = scope:awr_preach_helper }
+		character = scope:awr_preach_helper
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		awr_norbert_situation_start_effect = { N = 36 }
+		awr_norbert_helper_effect = { SKILL = learning FOLLOWER = canon }
+	}
+
+	option = { # gut: Probe
+		name = awr_norbert.36.a
+		if = {
+			limit = { has_trait = lifestyle_scholar }
+			save_scope_value_as = { name = awr_preach_bonus value = yes }
+			custom_tooltip = awr_preach_bonus_scholar_tt
+		}
+		awr_norbert_good_way_effect = { SKILL = learning FAIL = none }
+	}
+	option = { # leicht
+		name = awr_norbert.36.b
+		add_prestige = medium_prestige_loss
+		awr_norbert_result_effect = { RESULT = heard }
+	}
+	option = { # schlecht: Anstoß, Ende
+		name = awr_norbert.36.c
+		add_stress = minor_stress_loss
+		awr_norbert_result_effect = { RESULT = offence }
+	}
+}
+
+# .38 – Erfolg: der Ort hört ihm zu (außergewöhnlich: alles auf dem guten Weg)
+awr_norbert.38 = {
+	type = character_event
+	title = awr_norbert.38.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { var:awr_preach_score >= awr_norbert_preach_needed_critical_value }
+				desc = awr_norbert.38.desc_critical
+			}
+			desc = awr_norbert.38.desc
+		}
+	}
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:awr_preach_host
+		animation = personality_zealous
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		var:awr_preach_host = { save_scope_as = awr_preach_host }
+		awr_log_effect = { MSG = "Event awr_norbert.38 (Predigt erfolgreich)" }
+	}
+
+	option = {
+		name = awr_norbert.38.a
+		if = {
+			limit = { var:awr_preach_score >= awr_norbert_preach_needed_critical_value }
+			awr_norbert_preach_complete_effect = { REWARD = success_critical }
+		}
+		else = {
+			awr_norbert_preach_complete_effect = { REWARD = success_standard }
+		}
+	}
+}
+
+# .39 – Misserfolg: niemand tritt über
+awr_norbert.39 = {
+	type = character_event
+	title = awr_norbert.39.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { has_character_flag = awr_preach_offence }
+				desc = awr_norbert.39.desc_offence
+			}
+			desc = awr_norbert.39.desc
+		}
+	}
+	theme = faith
+	override_background = { reference = temple_church }
+	left_portrait = {
+		character = root
+		animation = disappointed
+	}
+	right_portrait = {
+		character = scope:awr_preach_host
+		animation = worry
+	}
+
+	trigger = { awr_norbert_preach_in_progress_trigger = yes }
+
+	immediate = {
+		var:awr_preach_host = { save_scope_as = awr_preach_host }
+		awr_log_effect = { MSG = "Event awr_norbert.39 (Predigt gescheitert)" }
+	}
+
+	option = {
+		name = awr_norbert.39.a
+		awr_norbert_preach_complete_effect = { REWARD = failure_standard }
+	}
+}
+
+# .100 – versteckt: Puls der Predigt-Aufträge (alle 30 Tage)
+awr_norbert.100 = {
+	type = character_event
+	hidden = yes
+
+	trigger = { character:awr_norbert ?= this }
+
+	immediate = {
+		awr_norbert_preach_pulse_effect = yes
+	}
+}

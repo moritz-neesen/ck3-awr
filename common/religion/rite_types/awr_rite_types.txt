@@ -1,0 +1,37 @@
+﻿# Alle Wege führen nach Rom – eigener Ritus für Norbert (Issue #25, Entscheidung 5)
+# "Pauperes Christi": Ritus des katholischen Glaubens. create = no: nicht aus der Geschichte erzeugt, sondern beim
+# Spielstart mit create_rite_from_type von Norbert (Gründer = Oberhaupt des Ritus), siehe awr_norbert_rite_setup_effect.
+# Muster: daoxue (faith + create = no + create_rite_from_type), Lehren wie ambrosian_rite (tenet_selection_pair).
+# Erklärt der Papst den Ritus zur Häresie (pam_declare_rite_heresy_decision), wird er ein eigener Glaube:
+# awr_norbert.20 (widerrufen oder trotzen).
+
+awr_pauperes_christi = {
+	name = awr_pauperes_christi
+	desc = awr_pauperes_christi_desc
+	faith = catholic
+	create = no
+	convert = yes
+
+	color = { 0.55 0.42 0.28 }
+	icon = christianity_ladder_01
+
+	tenets = {
+		tenet_mendicant_preachers
+		tenet_vows_of_poverty
+	}
+	tenet_selection_pair = {
+		requires_dlc_flag = by_god_alone
+		tenet = tenet_mortification_of_the_flesh
+		fallback_tenet = tenet_asceticism
+	}
+
+	doctrines = {
+		special_doctrine_meat_forbidden
+		special_doctrine_alcohol_forbidden
+		special_doctrine_is_western_christian_faith
+		doctrine_clerical_marriage_disallowed
+		doctrine_monasticism_encouraged
+	}
+
+	cultures = { franconian }
+}

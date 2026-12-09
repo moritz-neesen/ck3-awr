@@ -1,0 +1,2 @@
+﻿# AWR-Test: der Papst erklärt den Ritus Pauperes Christi zur Häresie (nach einem Monat awr_norbert.20)
+awr_test_norbert_heresy_effect = yes

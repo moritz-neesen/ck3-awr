@@ -1,0 +1,229 @@
+﻿# Alle Wege führen nach Rom – Kapitel-Geschichte für Norbert von Salm (Lukas), Issue #25
+# Kapitel: 1 Exi de terra tua, 2 Die Stimme im Dom, 3 Das Land der Heiligen, 4 Der rote Hut, 5 Servus Servorum Dei,
+#          6 Die zwei Lungen, 7 Finale Regnum Dei, 99 = vollendet
+# Plan: docs/plan_norbert.md. Variablen: siehe common/scripted_effects/awr_norbert_effects.txt
+# Jede Kapitel-Vision kommt zu Beginn des Kapitels (awr_norbert.1–.7); nach 5 Jahren ohne Fortschritt die klarere (.10).
+# Stirbt Norbert, übernimmt sein Spieler-Erbe die Geschichte. Erstellt in awr_on_game_start_after_lobby.
+
+awr_story_norbert = {
+	visible = yes
+
+	icon = { # Kapitel I und II: Wanderprediger
+		trigger = { scope:story = { var:awr_chapter <= 2 } }
+		reference = "gfx/interface/icons/artifact/pilgrim_rome.dds"
+	}
+	icon = { # Kapitel III und IV: Bischof, Kardinal
+		trigger = { scope:story = { var:awr_chapter <= 4 } }
+		reference = "gfx/interface/icons/artifact/pam_artifact_crozier_catholic_ornate.dds"
+	}
+	icon = { # Kapitel V und VI: Papst, die Kirche
+		trigger = { scope:story = { var:awr_chapter <= 6 } }
+		reference = "gfx/interface/icons/situation_types/christian_church.dds"
+	}
+	icon = { # Finale
+		reference = "gfx/interface/icons/splash_icons/splash_legends.dds"
+	}
+
+	background = {
+		trigger = { scope:story = { var:awr_chapter <= 2 } }
+		reference = "gfx/interface/illustrations/event_scenes/ep2_travel_hills.dds"
+	}
+	background = {
+		trigger = { scope:story = { var:awr_chapter <= 4 } }
+		reference = "gfx/interface/illustrations/event_scenes/church.dds"
+	}
+	background = {
+		trigger = { scope:story = { var:awr_chapter <= 6 } }
+		reference = "gfx/interface/illustrations/event_scenes/pam_papal_throne_room.dds"
+	}
+	background = {
+		reference = "gfx/interface/illustrations/event_scenes/ep2_holysite_jerusalem.dds"
+	}
+
+	visualization = {
+		custom_string_key = "AWR_STORY_NORBERT_INFO"
+		basic_counter = {
+			variable_name = "awr_sermons_shown"
+			min = 0
+			max = 2 # awr_norbert_sermons_goal_value; hier ist keine Variable möglich
+			label = "AWR_STORY_SERMONS"
+			tooltip = "AWR_STORY_SERMONS_TT"
+		}
+		basic_counter = {
+			variable_name = "awr_canons_shown"
+			min = 0
+			max = 5
+			label = "AWR_STORY_CANONS"
+			tooltip = "AWR_STORY_CANONS_TT"
+		}
+		basic_counter = {
+			variable_name = "awr_cardinals_rite"
+			min = 0
+			max = 70 # höchstens 70 Kardinäle (Vanilla)
+			label = "AWR_STORY_CARDINALS"
+			tooltip = "AWR_STORY_CARDINALS_TT"
+		}
+		basic_counter = {
+			variable_name = "awr_divergence"
+			min = 0
+			max = 100
+			label = "AWR_STORY_DIVERGENCE"
+			tooltip = "AWR_STORY_DIVERGENCE_TT"
+		}
+		character = {
+			variable_name = "awr_target"
+			label = "AWR_STORY_VISION"
+		}
+		character = {
+			variable_name = "awr_target_2"
+			label = "AWR_STORY_VISION_EMPEROR"
+		}
+		decisions = {
+			awr_norbert_chapter_1_decision
+			awr_norbert_chapter_2_decision
+			awr_norbert_chapter_3_decision
+			awr_norbert_chapter_4_decision
+			awr_norbert_chapter_5_decision
+			awr_norbert_chapter_6_decision
+			awr_norbert_chapter_7_decision
+			awr_norbert_land_gift_decision
+			awr_norbert_obedience_decision
+			awr_norbert_simony_reform_decision
+		}
+		basic_counter = {
+			variable_name = "awr_hold_months"
+			min = 0
+			max = 120
+			label = "AWR_STORY_HOLD_MONTHS"
+			tooltip = "AWR_STORY_HOLD_MONTHS_TT_NORBERT"
+		}
+	}
+
+	on_setup = {
+		set_variable = { name = awr_chapter value = 1 }
+		set_variable = { name = awr_goal_days value = 0 }
+		set_variable = { name = awr_sermons value = 0 }
+		set_variable = { name = awr_stuck_months value = 0 }
+		awr_story_add_owner_effect = yes # awr_founder, Liste awr_owners
+		awr_story_norbert_update_display_effect = yes
+		awr_log_effect = { MSG = "Geschichte Norbert erstellt" }
+	}
+
+	on_end = {
+		awr_log_effect = { MSG = "Geschichte Norbert beendet" }
+	}
+
+	on_owner_death = {
+		awr_story_owner_death_effect = yes # Spieler-Erbe übernimmt, sonst Ende
+	}
+
+	# Monatlich: Häresie, Rom (trotzend), klarere Vision, Anzeige
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_norbert_monthly_effect = yes }
+		}
+	}
+
+	# Finale: Monate zählen, in denen Grundstein (Schisma geheilt, Himmelreich ausgerufen), Jerusalem und Rom erfüllt sind
+	effect_group = {
+		months = 1
+		triggered_effect = {
+			trigger = { exists = story_owner }
+			effect = { awr_story_track_finale_effect = { FINALE = 7 GOAL = awr_norbert_finale_goal_trigger } }
+		}
+	}
+
+	# Automatischer Kapitelabschluss (Kapitel I–VI): Ziel 60 Tage am Stück erfüllt (geprüft alle 30 Tage)
+	effect_group = {
+		days = 30
+		trigger = {
+			exists = story_owner
+			story_owner = { is_ai = no } # Kapitel nur für Spieler
+		}
+		first_valid = {
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 1
+					story_owner = { awr_norbert_chapter_1_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_norbert_chapter_1_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 2
+					story_owner = { awr_norbert_chapter_2_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_norbert_chapter_2_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 3
+					story_owner = { awr_norbert_chapter_3_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_norbert_chapter_3_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 4
+					story_owner = { awr_norbert_chapter_4_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_norbert_chapter_4_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 5
+					story_owner = { awr_norbert_chapter_5_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_norbert_chapter_5_complete_effect = yes }
+					}
+				}
+			}
+			triggered_effect = {
+				trigger = {
+					var:awr_chapter = 6
+					story_owner = { awr_norbert_chapter_6_goal_trigger = yes }
+				}
+				effect = {
+					change_variable = { name = awr_goal_days add = 30 }
+					if = {
+						limit = { var:awr_goal_days >= 60 }
+						story_owner = { awr_norbert_chapter_6_complete_effect = yes }
+					}
+				}
+			}
+		}
+		fallback = {
+			set_variable = { name = awr_goal_days value = 0 }
+		}
+	}
+}

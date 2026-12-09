@@ -1,0 +1,369 @@
+﻿# Alle Wege führen nach Rom – Norbert von Salm (Lukas), Issue #25. Plan: docs/plan_norbert.md
+# Kapitelziele (Entscheidung und automatische Prüfung nutzen dieselbe Bedingung), Visionen, Ritus, Predigt-Aufträge.
+
+# ===== Allgemein =====
+
+# Scope: beliebig. Gibt es seinen Ritus (beim Spielstart erzeugt, awr_norbert_rite_setup_effect)?
+awr_norbert_rite_exists_trigger = {
+	exists = global_var:awr_pauperes_rite
+}
+
+# Scope: Charakter. Folgt er dem Ritus der Pauperes Christi?
+awr_norbert_in_rite_trigger = {
+	awr_norbert_rite_exists_trigger = yes
+	rite = global_var:awr_pauperes_rite
+}
+
+# Scope: beliebig. Ist der Ritus zur Häresie erklärt worden (eigener Glaube, nicht mehr katholisch)?
+# Nicht, wenn die Kirchen vereint wurden und der Ritus unter dem orthodoxen Glauben steht (Schisma von Osten geheilt).
+awr_norbert_rite_heretical_trigger = {
+	awr_norbert_rite_exists_trigger = yes
+	global_var:awr_pauperes_rite = {
+		NOT = { faith = faith:catholic }
+		NOT = { faith = faith:orthodox }
+	}
+}
+
+# Scope: Charakter. Wahnsinnig (Visionen werden wilder)?
+awr_norbert_lunatic_trigger = {
+	OR = {
+		has_trait = lunatic_1
+		has_trait = lunatic_genetic
+	}
+}
+
+# Scope: Charakter. Ist er katholisch (noch in der Kirche)?
+awr_norbert_catholic_trigger = {
+	custom_tooltip = {
+		text = awr_norbert_catholic_tt
+		faith = faith:catholic
+	}
+}
+
+# Scope: Charakter (möglicher Verkäufer). Erfüllt er die Bedingungen von "Heiliges Land kaufen" als Verkäufer
+# (Vanilla purchase_sacred_land_interaction, 06_ep3_laamp_interactions.txt:651)? scope:awr_norbert_buyer = Norbert.
+# KI, Land, gleicher Glaube, keine Adelsfamilien, mindestens zwei Grafschaften, eine mit Tempel außerhalb der Hauptstadt.
+awr_norbert_sacred_seller_trigger = {
+	is_ai = yes
+	is_landed = yes
+	faith = scope:awr_norbert_buyer.faith
+	NOT = { government_allows = noble_families }
+	any_held_county = { count >= 2 }
+	any_held_county = {
+		NOT = { this = holder.capital_county }
+		any_county_province = { holding_is_church = yes }
+	}
+}
+
+# ===== Kapitelziele. Scope: Besitzer der Geschichte =====
+
+# Kapitel I – Exi de terra tua: Frömmigkeitsstufe 3 und zwei Predigt-Aufträge erfüllt
+awr_norbert_chapter_1_goal_trigger = {
+	custom_tooltip = {
+		text = awr_norbert_chapter_1_goal_piety_tt
+		piety_level >= 3
+	}
+	custom_tooltip = {
+		text = awr_norbert_chapter_1_goal_sermons_tt
+		any_owned_story = {
+			story_type = awr_story_norbert
+			has_variable = awr_sermons
+			var:awr_sermons >= awr_norbert_sermons_goal_value
+		}
+	}
+}
+
+# Kapitel II – Die Stimme im Dom: ein Bischof, der "Heiliges Land kaufen" erlaubt, steht in seiner Gönnerliste
+awr_norbert_chapter_2_goal_trigger = {
+	save_temporary_scope_as = awr_norbert_buyer
+	custom_tooltip = {
+		text = awr_norbert_chapter_2_goal_tt
+		any_contact = { awr_norbert_sacred_seller_trigger = yes }
+	}
+}
+
+# Kapitel III – Das Land der Heiligen: landed theokratischer Herrscher, katholisch (Entscheidung 7: nicht unabhängig nötig)
+awr_norbert_chapter_3_goal_trigger = {
+	custom_tooltip = {
+		text = awr_norbert_chapter_3_goal_tt
+		is_landed = yes
+		government_has_flag = government_is_theocracy
+	}
+	awr_norbert_catholic_trigger = yes
+}
+
+# Kapitel IV – Der rote Hut: Kardinal (oder schon Papst)
+awr_norbert_chapter_4_goal_trigger = {
+	custom_tooltip = {
+		text = awr_norbert_chapter_4_goal_tt
+		OR = {
+			exists = clerical_elector_title
+			has_title = title:k_papal_state
+		}
+	}
+}
+
+# Kapitel V – Servus Servorum Dei: Papst
+awr_norbert_chapter_5_goal_trigger = {
+	custom_tooltip = {
+		text = awr_norbert_chapter_5_goal_tt
+		has_title = title:k_papal_state
+	}
+}
+
+# Hat seine Geschichte (er, ein Vorgänger oder sein Haus) das Schisma geheilt? Vanilla: Haus-Modifikator
+# (pam_mend_great_schism_reward_effect), ohne Dynastie ein Charakter-Modifikator. Scope: Besitzer
+awr_norbert_mended_trigger = {
+	OR = {
+		dynasty ?= {
+			OR = {
+				has_dynasty_modifier = pam_mended_great_schism_diplomatic_dynasty_modifier
+				has_dynasty_modifier = pam_mended_great_schism_military_dynasty_modifier
+			}
+		}
+		has_character_modifier = pam_mended_great_schism_diplomatic_character_modifier
+		has_character_modifier = pam_mended_great_schism_military_character_modifier
+	}
+}
+
+# Hat seine Geschichte das Himmelreich ausgerufen? Vanilla: pam_founded_kingdom_of_heaven_modifier (Haus oder Charakter)
+awr_norbert_koh_trigger = {
+	OR = {
+		dynasty ?= { has_dynasty_modifier = pam_founded_kingdom_of_heaven_modifier }
+		has_character_modifier = pam_founded_kingdom_of_heaven_modifier
+	}
+}
+
+# Kapitel VI – Die zwei Lungen: eines von beiden (Entscheidung 4)
+awr_norbert_chapter_6_goal_trigger = {
+	custom_tooltip = {
+		text = awr_norbert_chapter_6_goal_tt
+		OR = {
+			awr_norbert_mended_trigger = yes
+			awr_norbert_koh_trigger = yes
+		}
+	}
+}
+
+# Scope: Charakter. Gehört Jerusalem zu seinem Reich?
+awr_holds_jerusalem_trigger = {
+	custom_tooltip = {
+		text = awr_finale_jerusalem_tt
+		title:c_jerusalem.holder.top_liege ?= this
+	}
+}
+
+# Finale Regnum Dei: Grundstein (beides) und Halten (Jerusalem, Rom). Scope: Besitzer
+awr_norbert_finale_goal_trigger = {
+	custom_tooltip = {
+		text = awr_norbert_finale_mended_tt
+		awr_norbert_mended_trigger = yes
+	}
+	custom_tooltip = {
+		text = awr_norbert_finale_koh_tt
+		awr_norbert_koh_trigger = yes
+	}
+	awr_holds_jerusalem_trigger = yes
+	awr_holds_rome_trigger = yes
+}
+
+# Finale (Kapitel VII). Scope: Besitzer
+awr_norbert_chapter_7_goal_trigger = {
+	awr_norbert_finale_goal_trigger = yes
+	awr_finale_hold_trigger = { TYPE = awr_story_norbert }
+}
+
+# Scope: Geschichte. Ziel des aktuellen Kapitels schon erfüllt? (für den Zähler "ohne Fortschritt")
+awr_norbert_story_goal_met_trigger = {
+	OR = {
+		AND = { var:awr_chapter = 1 story_owner = { awr_norbert_chapter_1_goal_trigger = yes } }
+		AND = { var:awr_chapter = 2 story_owner = { awr_norbert_chapter_2_goal_trigger = yes } }
+		AND = { var:awr_chapter = 3 story_owner = { awr_norbert_chapter_3_goal_trigger = yes } }
+		AND = { var:awr_chapter = 4 story_owner = { awr_norbert_chapter_4_goal_trigger = yes } }
+		AND = { var:awr_chapter = 5 story_owner = { awr_norbert_chapter_5_goal_trigger = yes } }
+		AND = { var:awr_chapter = 6 story_owner = { awr_norbert_chapter_6_goal_trigger = yes } }
+		AND = { var:awr_chapter = 7 story_owner = { awr_norbert_finale_goal_trigger = yes } }
+	}
+}
+
+# ===== Kirche (Situation the_christian_church) =====
+
+# Scope: beliebig. Phase der Kirche, die "Das Schisma heilen" erlaubt (Bekehrung, Kreuzzug, Übereinkunft)
+awr_norbert_phase_mend_trigger = {
+	situation:the_christian_church ?= {
+		OR = {
+			situation_current_phase = conversion_phase
+			situation_current_phase = crusade_phase
+			situation_current_phase = concord
+		}
+	}
+}
+
+# Scope: beliebig. Phase der Kirche, die "Das Himmelreich ausrufen" erlaubt (nur Kreuzzug)
+awr_norbert_phase_koh_trigger = {
+	situation:the_christian_church ?= { situation_current_phase = crusade_phase }
+}
+
+# ===== Predigt-Aufträge (common/task_contracts/awr_norbert_contracts.txt) =====
+
+# Scope: Norbert. Kann er predigen gehen? Landloser Abenteurer, im eigenen Ritus, katholisch, Spieler.
+# Ab Kapitel III ist er landbesitzend: dann breitet sich sein Ritus über die Vanilla-Interaktionen aus
+# (sway_*_to_my_rite_interaction, pam_interactions.txt).
+awr_norbert_preaching_trigger = {
+	character:awr_norbert ?= this
+	is_alive = yes
+	is_ai = no
+	is_landless_adventurer = yes
+	awr_norbert_in_rite_trigger = yes
+	faith = faith:catholic
+}
+
+# Scope: task_contract
+awr_norbert_contract_type_trigger = {
+	has_task_contract_type = awr_norbert_preach_contract
+}
+
+# Scope: Norbert. Läuft gerade ein Predigt-Besuch?
+awr_norbert_preach_in_progress_trigger = {
+	exists = var:awr_preach_host
+	any_character_active_contract = { awr_norbert_contract_type_trigger = yes }
+}
+
+# Scope: Norbert. Steht schon ein Predigt-Auftrag offen?
+awr_norbert_preach_has_open_trigger = {
+	any_in_list = {
+		variable = awr_preach_hosts
+		has_character_flag = awr_preach_open
+	}
+}
+
+# Scope: Grafschaft, scope:awr_norbert_buyer = Norbert. Hier kann er predigen: katholisch, noch nicht sein Ritus,
+# noch nicht besucht, nicht seine eigene Grafschaft. Wo, hängt vom Kapitel ab (awr_norbert_preach_area_trigger).
+awr_norbert_preach_county_trigger = {
+	exists = holder
+	faith = faith:catholic
+	NOT = { rite = global_var:awr_pauperes_rite }
+	NOT = { has_variable = awr_preached_here }
+	NOT = { holder = scope:awr_norbert_buyer }
+	NOT = { scope:awr_norbert_buyer.location.county ?= this }
+}
+
+# Scope: Grafschaft. Gebiet der Predigt-Aufträge je Kapitel (scope:awr_norbert_chapter = Kapitel):
+#   I   Dörfer in Süddeutschland (de jure Schwaben, Bayern, Franken) – seine Hauptquelle für Frömmigkeit
+#   II  das Bistum Mainz (Region et_1066_mainz_region) – jeder Erfolg gewinnt einen Domherrn
+#   III das Land des Fürsten aus der Vision (scope:awr_vision_target und seine Vasallen)
+awr_norbert_preach_area_trigger = {
+	trigger_if = {
+		limit = { scope:awr_norbert_chapter = 1 }
+		duchy ?= {
+			OR = {
+				this = title:d_swabia
+				this = title:d_bavaria
+				this = title:d_east_franconia
+			}
+		}
+	}
+	trigger_else_if = {
+		limit = { scope:awr_norbert_chapter = 2 }
+		title_province = { geographical_region = et_1066_mainz_region }
+	}
+	trigger_else_if = {
+		limit = {
+			scope:awr_norbert_chapter = 3
+			exists = scope:awr_vision_target
+		}
+		holder = {
+			OR = {
+				this = scope:awr_vision_target
+				liege ?= scope:awr_vision_target
+			}
+		}
+	}
+	trigger_else = { always = no }
+}
+
+# Scope: Charakter (Fürst), scope:awr_norbert_buyer = Norbert. Schenkt er ihm Kirchenland (Kapitel III, ohne Gold)?
+# Wie der Verkäufer von "Heiliges Land kaufen", dazu: in seinem Ritus, in seiner Gönnerliste, ihm nicht feind.
+awr_norbert_land_giver_trigger = {
+	awr_norbert_sacred_seller_trigger = yes
+	awr_norbert_in_rite_trigger = yes
+	is_contact_of = scope:awr_norbert_buyer
+	opinion = {
+		target = scope:awr_norbert_buyer
+		value >= 0
+	}
+	is_at_war = no
+}
+
+# Scope: Charakter. Ein Bruder aus dem Lager, der in einer Situation helfen kann
+awr_norbert_helper_ok_trigger = {
+	is_alive = yes
+	is_imprisoned = no
+	is_adult = yes
+}
+
+# Scope: Norbert. Ist Situation $N$ bei diesem Besuch noch nicht vorgekommen?
+awr_norbert_situation_open_trigger = {
+	NOT = { has_character_flag = awr_preach_sit_$N$ }
+}
+
+# ===== Druck der Häresie (Vanilla-Regeln von By God Alone) =====
+# Ein KI-Papst erklärt einen Ritus per Bulle zur Häresie (pam_declare_rite_heresy_bull_decision), wenn
+#   (1) der Ritus die Bedingung pam_rite_can_be_declared_heresy_trigger erfüllt (nicht Hauptritus, kein Gegenpapst,
+#       Abweichung vom Hauptritus über der Schwelle des Glaubens; bei einem eifrigen Papst über 4/5 davon) und
+#   (2) der Papst das Oberhaupt des Ritus nicht mag (dislikes_character_trigger: Meinung ≤ 25, Rivale, Groll …).
+# Laute Taten senken die Meinung des Papstes, Gesten des Gehorsams heben sie (awr_norbert_obedience_decision).
+
+# Scope: beliebig. Bedingung (1): Abweichung über der Schwelle
+awr_norbert_rite_divergent_trigger = {
+	awr_norbert_rite_exists_trigger = yes
+	global_var:awr_pauperes_rite = { pam_rite_can_be_declared_heresy_trigger = yes }
+}
+
+# Scope: Norbert (Oberhaupt seines Ritus). Bedingung (2): der Papst mag ihn nicht
+awr_norbert_pope_dislikes_trigger = {
+	save_temporary_scope_as = awr_norbert_heretic
+	faith:catholic.religious_head ?= {
+		NOT = { this = scope:awr_norbert_heretic }
+		dislikes_character_trigger = { CHARACTER = scope:awr_norbert_heretic }
+	}
+}
+
+# Scope: Norbert. Könnte der Papst seinen Ritus jetzt zur Häresie erklären?
+awr_norbert_heresy_risk_trigger = {
+	awr_norbert_in_rite_trigger = yes
+	awr_norbert_rite_divergent_trigger = yes
+	awr_norbert_pope_dislikes_trigger = yes
+}
+
+# ===== Gefolgsleute aus den Bekehrten (Muster: Auroras Gefolgsleute, awr_follower_*) =====
+# Schlüssel: knight (ein früherer Ritter, hilft bei Markt und Prozession), canon (ein gelehrter Domherr, hilft beim
+# Abt und im Streitgespräch), merchant (ein reicher Kaufmann, der alles hergab, hilft bei Brot und Haus).
+# Flags: awr_nfollower_<key> auf ihm, awr_nfollower_<key>_joined auf Norbert.
+
+# Scope: Norbert. Fehlt noch ein Gefolgsmann?
+awr_norbert_follower_missing_trigger = {
+	OR = {
+		NOT = { has_character_flag = awr_nfollower_knight_joined }
+		NOT = { has_character_flag = awr_nfollower_canon_joined }
+		NOT = { has_character_flag = awr_nfollower_merchant_joined }
+	}
+}
+
+# ===== Entscheidungen =====
+
+# Scope: Norbert. Geschenk des Kirchenlands (Kapitel III, ohne Gold): ein übergetretener Fürst in der Gönnerliste
+awr_norbert_land_gift_possible_trigger = {
+	save_temporary_scope_as = awr_norbert_buyer
+	any_contact = { awr_norbert_land_giver_trigger = yes }
+}
+
+# Scope: Charakter (Bischof). Ein Käufer von Kirchenämtern: Simonie als persönliche Lehre (pam_actor_has_simony_trigger
+# ohne scope:actor) und katholischer theokratischer Herrscher
+awr_norbert_simoniac_trigger = {
+	is_ai = yes
+	is_ruler = yes
+	government_has_flag = government_is_theocracy
+	faith = faith:catholic
+	has_personal_tenet_flag = tenet_simony_ecclesiastical_purchase
+}

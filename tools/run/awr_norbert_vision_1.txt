@@ -1,0 +1,2 @@
+﻿# AWR-Test: Norbert, Vision awr_norbert.1 jetzt
+awr_test_norbert_vision_effect = { N = 1 }

@@ -17,16 +17,35 @@ Issue 033 (base), 034 (Aurora). Built 2026-12-06, **not tested in game yet**.
 ## Shared scripts (all stories: Aurora, Mathilde, Nikephoros, Otto, Nizar)
 | Script | Effect |
 |---|---|
-| `awr_goto_1` … `awr_goto_6` | Jump to chapter N of the own story (no event, no toast, counters 0). Aurora from chapter 2: state after chapter I (escaped, Jerusalem reached, Hunted ended) |
+| `awr_goto_1` … `awr_goto_7` | Jump to chapter N of the own story (no event, no toast, counters 0). Aurora from chapter 2: state after chapter I (escaped, Jerusalem reached, Hunted ended) |
 | `awr_next` | Complete the current chapter (event, toast, reward). On the finale: victory |
 | `awr_hold` | Finale counter to 120 months |
-| `awr_finale_aurora`, `_mathilde`, `_nikephoros`, `_otto`, `_nizar` | Finale with its real goal (#70): finale chapter, foundation (Aurora: `global_var:awr_gok_reformed`; Mathilde, Nikephoros, Otto: `h_roman_empire`; Nizar: `h_dar_al_islam`), both Rome counties (`c_roma`, `c_roma_urbs`) and for Aurora `c_napoli` in the realm (missing titles go to the player), counter 119. Within a month: counter 120, toast "Victory Within Reach", the finale decision is valid; take it: `awr_victory.1` for you, `awr_victory.2` for the other players. At once: `awr_hold` |
+| `awr_finale_aurora`, `_mathilde`, `_nikephoros`, `_otto`, `_nizar`, `_norbert` | Finale with its real goal (#70): finale chapter, foundation (Aurora: `global_var:awr_gok_reformed`; Mathilde, Nikephoros, Otto: `h_roman_empire`; Nizar: `h_dar_al_islam`; Norbert: the vanilla modifiers for the mended schism and the Kingdom of Heaven, plus `c_jerusalem`), both Rome counties (`c_roma`, `c_roma_urbs`) and for Aurora `c_napoli` in the realm (missing titles go to the player), counter 119. Within a month: counter 120, toast "Victory Within Reach", the finale decision is valid; take it: `awr_victory.1` for you, `awr_victory.2` for the other players. At once: `awr_hold` |
 | `awr_win` / `awr_unwin` | Win at once (sets `global_var:awr_victor`) / remove the stored winner |
 | `awr_state` | Write the story state (and Aurora's flags and values) to the log |
 | `awr_refill` | +500 gold, +500 prestige, +300 piety, provisions to full |
 | `awr_naples_skip` | Naples: skip the year with her father; diagnosis now, then Last Rites → Legate → Murder → Flight (player = Sergios) |
 
-Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4. Norbert: no story yet (025, 039).
+Finale chapters: Aurora 6, Mathilde 4, Nikephoros 4, Otto 5, Nizar 4, Norbert 7.
+
+## Norbert (#25)
+Built 2026-12-09, **not tested in game**. Play Norbert (`awr_norbert`); host needs Roads to Power and By God Alone.
+| Script | Effect | When |
+|---|---|---|
+| `awr_norbert_goal_1` | Chapter I; piety level 3 (piety experience) and 2 sermons: completes within 60 days, or take the decision | any time |
+| `awr_norbert_goal_2` | Chapter II; Siegfried of Mainz (20256) in the Roll of Patrons | any time |
+| `awr_norbert_goal_3` | Chapter III; piety level 3, +300 piety, +250 gold, Siegfried in the Roll of Patrons. Then use "Purchase Sacred Land" on Siegfried (county Sayn, temple at Wied). For the gift of land: spend the gold below 100 and convert a contact lord first | as adventurer |
+| `awr_norbert_goal_4` | Chapter IV; +1500 piety and a favour hook on the Pope. Then "Request Cardinalate" (needs a theocratic government) | after chapter III |
+| `awr_norbert_goal_5` | Chapter V; makes him a cardinal (vanilla `grant_cardinal_title_effect`) | landed |
+| `awr_norbert_goal_6` | Chapter VI; makes him Pope (title only, no election), the Christian Church to the Crusade phase, piety | any time |
+| `awr_norbert_goal_7` / `awr_finale_norbert` | Finale: modifiers for both deeds, Jerusalem and both Rome counties, counter 119 | any time |
+| `awr_norbert_vision_1` … `_7`, `_10` | The chapter vision N now; 10 = the clearer vision of the current chapter | any time |
+| `awr_norbert_preach` | A preaching contract now, in the area of the chapter (I Swabia/Bavaria/Franconia, II Diocese of Mainz, III the vision prince's land) | chapters I–III, adventurer |
+| `awr_norbert_preach_win`, `_critical` | Complete the running preaching visit: success (county or 2–4 courtiers) / exceptional (the lord converts) | during a visit |
+| `awr_norbert_heresy` | The Pope declares Pauperes Christi a heresy (vanilla effect); within a month `awr_norbert.20` (recant or defy) | rite exists |
+| `awr_norbert_divergence` | Write the rite's divergence, the heresy limit (normal and zealous Pope) and whether a bull is possible now to the log | any time |
+
+Scripted tests: `tests/awr_norbert_tests.txt` (read-only: rite, story, Siegfried can sell), `tests/awx_norbert_tests.txt` (creates a preaching contract).
 
 ## Aurora
 | Script | Effect | When |

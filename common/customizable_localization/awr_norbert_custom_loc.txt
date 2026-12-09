@@ -1,0 +1,246 @@
+﻿# Alle Wege führen nach Rom – Texte der Geschichte Norberts (Issue #25). Scope: Besitzer der Geschichte
+# Aufbau wie awr_chapter_custom_loc.txt: Kapiteltext awr_norbert_chapter_<n>_info, je Ziel eine Zeile ✔/⚠.
+# Nutzung: [Story.GetOwner.Custom('AwrNorbertChapterGoal')]
+
+AwrNorbertChapterGoal = {
+	type = character
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 1 } }
+		localization_key = awr_norbert_chapter_1_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 2 } }
+		localization_key = awr_norbert_chapter_2_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 3 } }
+		localization_key = awr_norbert_chapter_3_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 4 } }
+		localization_key = awr_norbert_chapter_4_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 5 } }
+		localization_key = awr_norbert_chapter_5_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 6 } }
+		localization_key = awr_norbert_chapter_6_info
+	}
+	text = {
+		trigger = { awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 7 } }
+		localization_key = awr_norbert_chapter_7_info
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_chapter_info_unknown
+	}
+}
+
+AwrNorbertPietyLine = {
+	type = character
+	text = {
+		trigger = { piety_level >= 3 }
+		localization_key = awr_norbert_line_piety_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_piety_no
+	}
+}
+
+AwrNorbertSermonsLine = {
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				story_type = awr_story_norbert
+				var:awr_sermons >= awr_norbert_sermons_goal_value
+			}
+		}
+		localization_key = awr_norbert_line_sermons_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_sermons_no
+	}
+}
+
+AwrNorbertPatronLine = {
+	type = character
+	text = {
+		trigger = { awr_norbert_chapter_2_goal_trigger = yes }
+		localization_key = awr_norbert_line_patron_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_patron_no
+	}
+}
+
+AwrNorbertLandLine = {
+	type = character
+	text = {
+		trigger = {
+			is_landed = yes
+			government_has_flag = government_is_theocracy
+		}
+		localization_key = awr_norbert_line_land_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_land_no
+	}
+}
+
+AwrNorbertCardinalLine = {
+	type = character
+	text = {
+		trigger = { awr_norbert_chapter_4_goal_trigger = yes }
+		localization_key = awr_norbert_line_cardinal_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_cardinal_no
+	}
+}
+
+AwrNorbertPopeLine = {
+	type = character
+	text = {
+		trigger = { has_title = title:k_papal_state }
+		localization_key = awr_norbert_line_pope_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_pope_no
+	}
+}
+
+AwrNorbertMendLine = {
+	type = character
+	text = {
+		trigger = { awr_norbert_mended_trigger = yes }
+		localization_key = awr_norbert_line_mend_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_mend_no
+	}
+}
+
+AwrNorbertKohLine = {
+	type = character
+	text = {
+		trigger = { awr_norbert_koh_trigger = yes }
+		localization_key = awr_norbert_line_koh_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_koh_no
+	}
+}
+
+AwrLineJerusalem = {
+	type = character
+	text = {
+		trigger = { awr_holds_jerusalem_trigger = yes }
+		localization_key = awr_line_jerusalem_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_line_jerusalem_no
+	}
+}
+
+AwrNorbertChurchPhaseLine = { # Phase der Kirche und worauf er wartet (Kapitel VI und Finale)
+	type = character
+	text = {
+		trigger = { NOT = { exists = situation:the_christian_church } }
+		localization_key = awr_norbert_phase_none
+	}
+	text = {
+		trigger = { situation:the_christian_church = { situation_current_phase = crusade_phase } }
+		localization_key = awr_norbert_phase_crusade_phase
+	}
+	text = {
+		trigger = { situation:the_christian_church = { situation_current_phase = concord } }
+		localization_key = awr_norbert_phase_concord
+	}
+	text = {
+		trigger = { situation:the_christian_church = { situation_current_phase = conversion_phase } }
+		localization_key = awr_norbert_phase_conversion_phase
+	}
+	text = {
+		trigger = { situation:the_christian_church = { situation_current_phase = reform_phase } }
+		localization_key = awr_norbert_phase_reform_phase
+	}
+	text = {
+		trigger = { situation:the_christian_church = { situation_current_phase = investiture_crisis } }
+		localization_key = awr_norbert_phase_investiture_crisis
+	}
+	text = {
+		trigger = { situation:the_christian_church = { situation_current_phase = saeculum_obscurum } }
+		localization_key = awr_norbert_phase_saeculum_obscurum
+	}
+	text = {
+		trigger = { situation:the_christian_church = { situation_current_phase = fragile_unity } }
+		localization_key = awr_norbert_phase_fragile_unity
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_phase_other
+	}
+}
+
+AwrNorbertHeresyLine = { # Nur, wenn sein Ritus zur Häresie erklärt ist und er trotzt (sonst leer)
+	type = character
+	text = {
+		trigger = {
+			any_owned_story = {
+				story_type = awr_story_norbert
+				OR = { var:awr_heresy ?= 1 var:awr_heresy ?= 2 }
+			}
+		}
+		localization_key = awr_norbert_line_heresy
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_empty
+	}
+}
+
+# Druck der Häresie (Kapitel I–V): könnte der Papst seinen Ritus jetzt zur Häresie erklären? Leer ohne Ritus.
+AwrNorbertPressureLine = {
+	type = character
+	text = {
+		trigger = { NOT = { awr_norbert_in_rite_trigger = yes } }
+		localization_key = awr_norbert_line_empty
+	}
+	text = {
+		trigger = { awr_norbert_heresy_risk_trigger = yes }
+		localization_key = awr_norbert_line_pressure_danger
+	}
+	text = {
+		trigger = { awr_norbert_rite_divergent_trigger = yes }
+		localization_key = awr_norbert_line_pressure_favour
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_pressure_ok
+	}
+}
+
+# Kardinäle seines Ritus (Kapitel IV und V)
+AwrNorbertCardinalsRiteLine = {
+	type = character
+	text = {
+		trigger = { NOT = { awr_norbert_in_rite_trigger = yes } }
+		localization_key = awr_norbert_line_empty
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_norbert_line_cardinals_rite
+	}
+}

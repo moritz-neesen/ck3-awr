@@ -1,0 +1,11 @@
+﻿# AWR tests for Norbert's preaching contracts (issue #25; format: game/tests/_tests.info). Run: console "scripted_tests awx_norbert".
+# They change the game (new host character, contract); use a test save with Norbert as a player in his camp.
+# Keys start with awx_ (not awr_), so "scripted_tests awr" (read-only checks) does not run them.
+
+# A preaching contract appears near his camp: a host with an open contract in his list
+awx_norbert_preach_spawn = {
+	character_target = awr_norbert
+	assert = { awr_norbert_preaching_trigger = yes }
+	effect = { awr_test_norbert_preach_effect = yes }
+	expect = { awr_norbert_preach_has_open_trigger = yes }
+}

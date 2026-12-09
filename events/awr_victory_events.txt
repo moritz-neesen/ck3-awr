@@ -64,6 +64,18 @@ awr_victory.1 = {
 				trigger = { scope:awr_victory_story = { story_type = awr_story_nizar } }
 				desc = awr_victory.1.desc_nizar_heir
 			}
+			# Norbert
+			triggered_desc = {
+				trigger = {
+					scope:awr_victory_story = { story_type = awr_story_norbert }
+					scope:awr_founder ?= scope:awr_victor
+				}
+				desc = awr_victory.1.desc_norbert
+			}
+			triggered_desc = {
+				trigger = { scope:awr_victory_story = { story_type = awr_story_norbert } }
+				desc = awr_victory.1.desc_norbert_heir
+			}
 			# Otto
 			triggered_desc = {
 				trigger = {
@@ -152,6 +164,21 @@ awr_victory.1 = {
 			text = awr_victory.1.a_nizar_heir
 		}
 		# Otto
+		# Norbert
+		name = {
+			trigger = {
+				scope:awr_victory_story = { story_type = awr_story_norbert }
+				scope:awr_founder ?= scope:awr_victor
+			}
+			text = awr_victory.1.a_norbert
+		}
+		name = {
+			trigger = {
+				scope:awr_victory_story = { story_type = awr_story_norbert }
+				NOT = { scope:awr_founder ?= scope:awr_victor }
+			}
+			text = awr_victory.1.a_norbert_heir
+		}
 		name = {
 			trigger = {
 				scope:awr_victory_story = { story_type = awr_story_otto }
@@ -225,6 +252,18 @@ awr_victory.2 = {
 				trigger = { scope:awr_victory_story = { story_type = awr_story_nizar } }
 				desc = awr_victory.2.desc_nizar_heir
 			}
+			# Norbert
+			triggered_desc = {
+				trigger = {
+					scope:awr_victory_story = { story_type = awr_story_norbert }
+					scope:awr_founder ?= scope:awr_victor
+				}
+				desc = awr_victory.2.desc_norbert
+			}
+			triggered_desc = {
+				trigger = { scope:awr_victory_story = { story_type = awr_story_norbert } }
+				desc = awr_victory.2.desc_norbert_heir
+			}
 			# Otto
 			triggered_desc = {
 				trigger = {
@@ -275,6 +314,11 @@ awr_victory.2 = {
 		name = {
 			trigger = { scope:awr_victory_story = { story_type = awr_story_nizar } }
 			text = awr_victory.2.a_nizar
+		}
+		# Norbert
+		name = {
+			trigger = { scope:awr_victory_story = { story_type = awr_story_norbert } }
+			text = awr_victory.2.a_norbert
 		}
 		# Otto
 		name = {

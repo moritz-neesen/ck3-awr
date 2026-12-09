@@ -5,7 +5,14 @@
 # Diwan (Plan B): Adelsfamilien, Statthalter-Merkmal, Startkasse und Diwan-Markierung für die Diwan-Reiche
 # aus history/titles/awr_diwan_titles.txt. Vor on_game_start_after_lobby, damit die Diwan-Startaktionen sie sehen.
 on_game_start = {
-	on_actions = { awr_diwan_game_start }
+	on_actions = {
+		awr_diwan_game_start
+		awr_norbert_game_start # Norbert (#25): Ritus Pauperes Christi vor der Lobby, damit die Auswahl ihn zeigt
+	}
+}
+
+awr_norbert_game_start = {
+	effect = { awr_norbert_rite_setup_effect = yes }
 }
 
 awr_diwan_game_start = {
@@ -39,6 +46,10 @@ awr_on_game_start_after_lobby = {
 				limit = { is_alive = yes }
 				awr_create_chapter_story_effect = { TYPE = awr_story_nizar }
 			}
+		}
+
+		character:awr_norbert ?= { # Norbert von Salm (Lukas), Issue #25: Geschichte, erste Vision, Predigt-Puls
+			awr_norbert_game_start_effect = yes
 		}
 
 		character:7060 ?= { # Otto von Meißen (Robert): nur Männer erben (Kapitel I: ein eigener Sohn)

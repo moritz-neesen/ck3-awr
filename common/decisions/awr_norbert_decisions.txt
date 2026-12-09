@@ -1,0 +1,309 @@
+﻿# Alle Wege führen nach Rom – Kapitel-Entscheidungen für Norbert (Issue #25)
+# Gruppe awr_chapters wie alle Figuren (awr_chapter_decisions.txt). Nur für Spieler, nur das aktuelle Kapitel ist sichtbar.
+# Ziele: common/scripted_triggers/awr_norbert_triggers.txt, Abschluss: common/scripted_effects/awr_norbert_effects.txt
+
+# Norbert, Kapitel 1 – Exi de terra tua
+awr_norbert_chapter_1_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/ep3_decision_laamp_neutral_mountain.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 1 }
+	}
+
+	is_valid = {
+		awr_norbert_chapter_1_goal_trigger = yes
+	}
+
+	effect = {
+		awr_norbert_chapter_1_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Norbert, Kapitel 2 – Die Stimme im Dom
+awr_norbert_chapter_2_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_papal_petition.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 2 }
+	}
+
+	is_valid = {
+		awr_norbert_chapter_2_goal_trigger = yes
+	}
+
+	effect = {
+		awr_norbert_chapter_2_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Norbert, Kapitel 3 – Das Land der Heiligen
+awr_norbert_chapter_3_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_shape_the_christian_church.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 3 }
+	}
+
+	is_valid = {
+		awr_norbert_chapter_3_goal_trigger = yes
+	}
+
+	effect = {
+		awr_norbert_chapter_3_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Norbert, Kapitel 4 – Der rote Hut
+awr_norbert_chapter_4_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_papal_petition.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 4 }
+	}
+
+	is_valid = {
+		awr_norbert_chapter_4_goal_trigger = yes
+	}
+
+	effect = {
+		awr_norbert_chapter_4_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Norbert, Kapitel 5 – Servus Servorum Dei
+awr_norbert_chapter_5_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_major_religion.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 5 }
+	}
+
+	is_valid = {
+		awr_norbert_chapter_5_goal_trigger = yes
+	}
+
+	effect = {
+		awr_norbert_chapter_5_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Norbert, Kapitel 6 – Die zwei Lungen
+awr_norbert_chapter_6_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_shape_the_christian_church.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 6 }
+	}
+
+	is_valid = {
+		awr_norbert_chapter_6_goal_trigger = yes
+	}
+
+	effect = {
+		awr_norbert_chapter_6_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Norbert, Kapitel 7 – Finale Regnum Dei
+awr_norbert_chapter_7_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/decision_golden_age.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 100
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 7 }
+	}
+
+	is_valid = {
+		awr_finale_open_trigger = yes # Issue #70
+		awr_norbert_chapter_7_goal_trigger = yes
+	}
+
+	effect = {
+		awr_norbert_chapter_7_complete_effect = yes
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+# ===== Weitere Entscheidungen Norberts =====
+
+# Kapitel III – Geschenk des Kirchenlands: hat er das Gold für "Heiliges Land kaufen" nicht, schenkt ihm ein
+# übergetretener Fürst aus der Gönnerliste eine Grafschaft mit Tempel (wie der Kauf, ohne Gold und Frömmigkeit).
+awr_norbert_land_gift_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_papal_petition.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 90
+
+	is_shown = {
+		is_ai = no
+		awr_has_story_chapter_trigger = { TYPE = awr_story_norbert CHAPTER = 3 }
+		is_landless_adventurer = yes
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = awr_norbert_land_gift_gold_tt
+			gold < 100
+		}
+		piety_level >= 3
+		custom_tooltip = {
+			text = awr_norbert_land_gift_giver_tt
+			awr_norbert_land_gift_possible_trigger = yes
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		is_at_war = no
+		top_liege = this
+		NOT = { has_trait = gallowsbait }
+	}
+
+	effect = {
+		custom_tooltip = awr_norbert_land_gift_decision_effect_tt
+		hidden_effect = { awr_norbert_land_gift_effect = yes }
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Geste des Gehorsams: ein Geschenk an den Papst (solange er nicht selbst Papst ist und seinem Ritus folgt).
+# Ein KI-Papst erklärt nur den Ritus eines Oberhaupts zur Häresie, das er nicht mag (Meinung ≤ 25).
+awr_norbert_obedience_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_papal_petition.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 80
+	cooldown = { years = 3 }
+
+	is_shown = {
+		is_ai = no
+		owns_story_of_type = awr_story_norbert
+		awr_norbert_in_rite_trigger = yes
+		exists = faith:catholic.religious_head
+		NOT = { faith:catholic.religious_head = this }
+		faith = faith:catholic
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+		NOT = { is_at_war_with = faith:catholic.religious_head }
+	}
+
+	cost = {
+		piety = medium_piety_value
+		gold = awr_norbert_gold_value
+	}
+
+	effect = {
+		custom_tooltip = awr_norbert_obedience_decision_effect_tt
+		hidden_effect = { awr_norbert_obedience_effect = yes }
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}
+
+# Ab Kapitel V, als Papst – Reform gegen die Simonie: käufliche Bischöfe (persönliche Lehre Simonie) bloßstellen.
+awr_norbert_simony_reform_decision = {
+	picture = {
+		reference = "gfx/interface/illustrations/decisions/pam_decision_shape_the_christian_church.dds"
+	}
+	decision_group_type = awr_chapters
+	sort_order = 80
+	cooldown = { years = 5 }
+
+	is_shown = {
+		is_ai = no
+		any_owned_story = {
+			story_type = awr_story_norbert
+			var:awr_chapter >= 5
+		}
+		has_title = title:k_papal_state
+	}
+
+	is_valid = {
+		custom_tooltip = {
+			text = awr_norbert_simony_reform_valid_tt
+			any_ruler = { awr_norbert_simoniac_trigger = yes }
+		}
+	}
+
+	is_valid_showing_failures_only = {
+		is_imprisoned = no
+	}
+
+	effect = {
+		custom_tooltip = awr_norbert_simony_reform_decision_effect_tt
+		hidden_effect = { awr_norbert_simony_reform_effect = yes }
+	}
+
+	ai_check_interval = 0
+	ai_potential = { always = no }
+	ai_will_do = { base = 0 }
+}

@@ -1,0 +1,1236 @@
+﻿# Alle Wege führen nach Rom – Norbert von Salm (Lukas), Issue #25. Plan: docs/plan_norbert.md
+#
+# Geschichte awr_story_norbert (common/story_cycles/awr_story_norbert.txt), Variablen auf der Geschichte:
+#   awr_chapter (1–6, 7 = Finale Regnum Dei, 99 = vollendet), awr_goal_days, awr_hold_months (wie alle Figuren)
+#   awr_sermons          = erfüllte Predigt-Aufträge (Kapitel I braucht awr_norbert_sermons_goal_value)
+#   awr_sermons_shown    = Anzeige des Zählers (nur Kapitel I und II)
+#   awr_stuck_months     = Monate im Kapitel ohne erfülltes Ziel; ab awr_norbert_stuck_months_value die klarere Vision
+#   awr_clear_vision_chapter = Kapitel, für das die klarere Vision schon kam
+#   awr_target, awr_target_2 = Porträts im Fenster (wer in der Vision gemeint ist)
+#   awr_heresy           = 1 erklärt (awr_norbert.20 offen), 2 trotzt (Rom nehmen), 3 widerrufen, 4 Rom genommen
+# Global: global_var:awr_pauperes_rite = sein Ritus (Pauperes Christi), beim Spielstart erzeugt.
+#
+# Predigt-Aufträge (Muster: Stammes-Aufträge #64, awr_tribe_effects.txt):
+#   1. Puls awr_norbert.100 alle 30 Tage: solange er predigen kann (awr_norbert_preaching_trigger) und kein Auftrag
+#      offen ist, ein Gastgeber (Pfarrer, neue Figur) in einer katholischen Grafschaft in der Nähe (awr_norbert_preach_spawn_effect)
+#   2. Auftrag awr_norbert_preach_contract (travel = yes): das Lager zieht hin, nimmt an → awr_norbert_preach_begin_effect
+#   3. Ankunft awr_norbert.30, dann 2–3 Situationen (awr_norbert.31–.36): guter Weg (+2, Fertigkeitsprobe, ein Bruder
+#      hilft), leichter Weg (+1, Gold, Frömmigkeit oder Ansehen), schlechter Weg (Ende)
+#   4. Ende: Zustimmung ≥ Zahl der Situationen → awr_norbert.38 (Erfolg; alles auf dem guten Weg: außergewöhnlich),
+#      sonst awr_norbert.39. Lohn: außergewöhnlich = der Herr der Grafschaft tritt über; Erfolg = zufällig die Grafschaft
+#      oder 2–4 Höflinge des Herrn; Misserfolg = keiner. Der Gastgeber zieht bei Erfolg mit (Gefolge im Ritus).
+#   Zustand auf Norbert: var:awr_preach_host, awr_preach_place (Grafschaft), awr_preach_score, awr_preach_done,
+#   awr_preach_total, Flags awr_preach_offence, awr_preach_sit_<N>; Liste awr_preach_hosts.
+#   Gastgeber: Flags awr_preach_host, awr_preach_open; var:awr_preach_county. Grafschaft: var:awr_preached_here.
+
+# ===== Spielstart =====
+
+# Scope: beliebig. Ritus Pauperes Christi erzeugen (on_game_start, vor der Lobby, damit die Auswahl ihn zeigt).
+# Gründer und Oberhaupt: Norbert; sein Lager folgt dem Ritus.
+awr_norbert_rite_setup_effect = {
+	character:awr_norbert ?= {
+		if = {
+			limit = {
+				is_alive = yes
+				faith = faith:catholic
+				NOT = { exists = global_var:awr_pauperes_rite }
+			}
+			create_rite_from_type = {
+				type = awr_pauperes_christi
+				save_scope_as = awr_new_rite
+				convert = yes
+			}
+			if = {
+				limit = { exists = scope:awr_new_rite }
+				set_global_variable = { name = awr_pauperes_rite value = scope:awr_new_rite }
+				every_courtier = { set_character_rite = scope:awr_new_rite }
+				domicile ?= { set_domicile_rite = scope:awr_new_rite }
+				awr_log_effect = { MSG = "Norbert: Ritus Pauperes Christi erzeugt" }
+			}
+		}
+	}
+}
+
+# Scope: Norbert. Nach der Lobby: Geschichte, erste Vision (nur Spieler), Predigt-Puls
+awr_norbert_game_start_effect = {
+	if = {
+		limit = { is_alive = yes }
+		awr_create_chapter_story_effect = { TYPE = awr_story_norbert }
+		if = { # Als KI: die Vision kommt, wenn ein Spieler ihn übernimmt (awr_story_norbert_monthly_effect)
+			limit = { is_ai = no }
+			random_owned_story = {
+				limit = { story_type = awr_story_norbert }
+				set_variable = awr_vision_1_shown
+			}
+			trigger_event = { id = awr_norbert.1 days = 3 }
+		}
+		trigger_event = { id = awr_norbert.100 days = 10 }
+	}
+}
+
+# ===== Geschichte =====
+
+# Scope: Geschichte. Porträts und Zähler je Kapitel. Das GUI zeigt ein Element nur, wenn die Variable existiert.
+awr_story_norbert_update_display_effect = {
+	save_scope_as = awr_norbert_story
+	if = {
+		limit = { has_variable = awr_target }
+		remove_variable = awr_target
+	}
+	if = {
+		limit = { has_variable = awr_target_2 }
+		remove_variable = awr_target_2
+	}
+	story_owner ?= {
+		if = {
+			limit = { scope:awr_norbert_story = { OR = { var:awr_chapter = 2 var:awr_chapter = 3 } } }
+			awr_norbert_target_seller_effect = yes
+		}
+		else_if = {
+			limit = { scope:awr_norbert_story = { var:awr_chapter = 4 } }
+			awr_norbert_target_pope_effect = yes
+		}
+		else_if = {
+			limit = { scope:awr_norbert_story = { var:awr_chapter = 5 } }
+			awr_norbert_target_cardinal_effect = yes
+		}
+		else_if = {
+			limit = { scope:awr_norbert_story = { var:awr_chapter = 6 } }
+			awr_norbert_target_orthodox_effect = yes
+		}
+		else_if = {
+			limit = { scope:awr_norbert_story = { var:awr_chapter = 7 } }
+			awr_norbert_target_jerusalem_effect = yes
+		}
+	}
+	if = {
+		limit = { exists = scope:awr_vision_target }
+		set_variable = { name = awr_target value = scope:awr_vision_target }
+	}
+	if = {
+		limit = { exists = scope:awr_vision_target_2 }
+		set_variable = { name = awr_target_2 value = scope:awr_vision_target_2 }
+	}
+	# Druck der Häresie: Abweichung des Ritus, Schwelle (eifriger Papst: 4/5), Meinung des Papstes
+	if = {
+		limit = {
+			awr_norbert_rite_exists_trigger = yes
+			global_var:awr_pauperes_rite = { faith = faith:catholic }
+		}
+		global_var:awr_pauperes_rite = {
+			save_scope_value_as = { name = awr_norbert_div value = "divergence(faith.main_rite)" }
+			if = {
+				limit = { faith.religious_head ?= { has_trait = zealous } }
+				save_scope_value_as = { name = awr_norbert_limit value = faith_heresy_threshold_times_4_over_5 }
+			}
+			else = {
+				save_scope_value_as = { name = awr_norbert_limit value = faith.heresy_threshold }
+			}
+		}
+		set_variable = { name = awr_divergence value = scope:awr_norbert_div }
+		set_variable = { name = awr_heresy_limit value = scope:awr_norbert_limit }
+		if = {
+			limit = {
+				exists = faith:catholic.religious_head
+				exists = story_owner
+			}
+			story_owner = { save_scope_as = awr_norbert_owner_s }
+			faith:catholic.religious_head = {
+				save_scope_value_as = {
+					name = awr_norbert_pope_opinion
+					value = "opinion(scope:awr_norbert_owner_s)"
+				}
+			}
+			set_variable = { name = awr_pope_opinion value = scope:awr_norbert_pope_opinion }
+		}
+	}
+	else_if = {
+		limit = { has_variable = awr_divergence }
+		remove_variable = awr_divergence
+	}
+	# Kardinäle seines Ritus (Kapitel IV und V: ohne sie stimmen die anderen gegen ihn, je -75)
+	if = {
+		limit = {
+			OR = { var:awr_chapter = 4 var:awr_chapter = 5 }
+			awr_norbert_rite_exists_trigger = yes
+		}
+		set_variable = { name = awr_cardinals_rite value = 0 }
+		set_variable = { name = awr_cardinals_total value = 0 }
+		faith:catholic = {
+			every_clerical_elector_title = {
+				limit = { exists = holder }
+				scope:awr_norbert_story = { change_variable = { name = awr_cardinals_total add = 1 } }
+				if = {
+					limit = { holder = { awr_norbert_in_rite_trigger = yes } }
+					scope:awr_norbert_story = { change_variable = { name = awr_cardinals_rite add = 1 } }
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = { has_variable = awr_cardinals_rite }
+		remove_variable = awr_cardinals_rite
+		remove_variable = awr_cardinals_total
+	}
+	# Domherren (Kapitel II)
+	if = {
+		limit = { NOT = { has_variable = awr_canons } }
+		set_variable = { name = awr_canons value = 0 }
+	}
+	if = {
+		limit = { var:awr_chapter = 2 }
+		set_variable = { name = awr_canons_shown value = var:awr_canons }
+	}
+	else_if = {
+		limit = { has_variable = awr_canons_shown }
+		remove_variable = awr_canons_shown
+	}
+	# Predigten: Zähler nur in Kapitel I und II
+	if = {
+		limit = { NOT = { has_variable = awr_sermons } }
+		set_variable = { name = awr_sermons value = 0 }
+	}
+	if = {
+		limit = { var:awr_chapter <= 2 }
+		set_variable = { name = awr_sermons_shown value = var:awr_sermons }
+	}
+	else_if = {
+		limit = { has_variable = awr_sermons_shown }
+		remove_variable = awr_sermons_shown
+	}
+}
+
+# Scope: Geschichte. Monatlich: Häresie, Rom (trotzend), Monate ohne Fortschritt (klarere Vision), Anzeige
+awr_story_norbert_monthly_effect = {
+	# Späterer Beitritt (hot join): war Norbert beim Start KI, kommt die Vision von Kapitel I, sobald ein Spieler ihn übernimmt
+	if = {
+		limit = {
+			NOT = { has_variable = awr_vision_1_shown }
+			var:awr_chapter = 1
+			story_owner = { is_ai = no }
+		}
+		set_variable = awr_vision_1_shown
+		story_owner = { trigger_event = { id = awr_norbert.1 days = 3 } }
+	}
+	# Der Ritus wurde zur Häresie erklärt (awr_norbert.20: widerrufen oder trotzen). Nur für einen Spieler: als KI bleibt
+	# er im neuen Glauben; übernimmt ein Spieler, kommt das Event dann.
+	if = {
+		limit = {
+			story_owner = { is_ai = no }
+			NOT = { has_variable = awr_heresy }
+			awr_norbert_rite_heretical_trigger = yes
+			story_owner = { awr_norbert_in_rite_trigger = yes }
+		}
+		set_variable = { name = awr_heresy value = 1 }
+		story_owner = { trigger_event = awr_norbert.20 }
+		awr_log_effect = { MSG = "Norbert: Ritus zur Häresie erklärt, awr_norbert.20" }
+	}
+	# Trotzend: Rom genommen (awr_norbert.21)
+	else_if = {
+		limit = {
+			story_owner = { is_ai = no }
+			var:awr_heresy ?= 2
+			story_owner = { awr_holds_rome_trigger = yes }
+		}
+		set_variable = { name = awr_heresy value = 4 }
+		story_owner = { trigger_event = awr_norbert.21 }
+		awr_log_effect = { MSG = "Norbert: Rom genommen, awr_norbert.21" }
+	}
+	# Ohne Fortschritt: nach 5 Jahren die klarere Vision (einmal je Kapitel)
+	if = {
+		limit = {
+			var:awr_chapter <= 7
+			story_owner = { is_ai = no }
+			NOT = { awr_norbert_story_goal_met_trigger = yes }
+		}
+		change_variable = { name = awr_stuck_months add = 1 }
+		if = {
+			limit = {
+				var:awr_stuck_months >= awr_norbert_stuck_months_value
+				NOT = { var:awr_clear_vision_chapter ?= var:awr_chapter }
+			}
+			set_variable = { name = awr_clear_vision_chapter value = var:awr_chapter }
+			story_owner = { trigger_event = awr_norbert.10 }
+			awr_log_effect = { MSG = "Norbert: 5 Jahre ohne Fortschritt, klarere Vision" }
+		}
+	}
+	awr_story_norbert_update_display_effect = yes
+}
+
+# ===== Ziele der Visionen. Scope: Norbert; setzen scope:awr_vision_target (und _2) =====
+
+# Kapitel II und III: der Bischof, der verkaufen kann. Siegfried von Mainz zuerst, dann ein Kontakt, dann einer in der Nähe.
+awr_norbert_target_seller_effect = {
+	save_scope_as = awr_norbert_buyer
+	location ?= { save_scope_as = awr_norbert_here }
+	if = {
+		limit = {
+			character:20256 ?= {
+				is_alive = yes
+				awr_norbert_sacred_seller_trigger = yes
+			}
+		}
+		character:20256 = { save_scope_as = awr_vision_target }
+	}
+	else_if = {
+		limit = { any_contact = { awr_norbert_sacred_seller_trigger = yes } }
+		random_contact = {
+			limit = { awr_norbert_sacred_seller_trigger = yes }
+			save_scope_as = awr_vision_target
+		}
+	}
+	else_if = {
+		limit = { exists = scope:awr_norbert_here }
+		random_ruler = {
+			limit = {
+				awr_norbert_sacred_seller_trigger = yes
+				capital_province ?= {
+					squared_distance = {
+						target = scope:awr_norbert_here
+						value < awr_norbert_preach_keep_radius_sq_value
+					}
+				}
+			}
+			save_scope_as = awr_vision_target
+		}
+	}
+}
+
+# Kapitel IV: der Papst
+awr_norbert_target_pope_effect = {
+	faith.religious_head ?= { save_scope_as = awr_vision_target }
+}
+
+# Kapitel V: der älteste Kardinal seines Glaubens (der Dekan des Kollegiums)
+awr_norbert_target_cardinal_effect = {
+	save_scope_as = awr_norbert_buyer
+	ordered_ruler = {
+		limit = {
+			exists = clerical_elector_title
+			faith = scope:awr_norbert_buyer.faith
+			NOT = { this = scope:awr_norbert_buyer }
+		}
+		order_by = age
+		save_scope_as = awr_vision_target
+	}
+}
+
+# Kapitel VI: der Patriarch der Orthodoxen (gibt es keinen mehr, der Herr Jerusalems)
+awr_norbert_target_orthodox_effect = {
+	if = {
+		limit = { exists = faith:orthodox.religious_head }
+		faith:orthodox.religious_head = { save_scope_as = awr_vision_target }
+	}
+	else = {
+		title:c_jerusalem.holder ?= { save_scope_as = awr_vision_target }
+	}
+}
+
+# Finale: der Herr Jerusalems (zu Beginn Nizar, ein Spieler) und der Kaiser
+awr_norbert_target_jerusalem_effect = {
+	title:c_jerusalem.holder ?= { save_scope_as = awr_vision_target }
+	title:e_hre.holder ?= { save_scope_as = awr_vision_target_2 }
+}
+
+# ===== Kapitel abschließen. Scope: Besitzer (Norbert oder sein Erbe) =====
+
+# Wie awr_chapter_complete_effect; danach Zähler "ohne Fortschritt" auf 0 und Anzeige. $EVENT$ = Vision des nächsten Kapitels.
+awr_norbert_chapter_complete_effect = {
+	awr_chapter_complete_effect = { TYPE = awr_story_norbert CHAPTER = $CHAPTER$ NEXT = $NEXT$ EVENT = $EVENT$ TOAST = $TOAST$ PRESTIGE = $PRESTIGE$ }
+	random_owned_story = {
+		limit = { story_type = awr_story_norbert }
+		set_variable = { name = awr_stuck_months value = 0 }
+		awr_story_norbert_update_display_effect = yes
+	}
+}
+
+awr_norbert_chapter_1_complete_effect = {
+	awr_norbert_chapter_complete_effect = { CHAPTER = 1 NEXT = 2 EVENT = awr_norbert.2 TOAST = awr_chapter_toast_norbert_1 PRESTIGE = 200 }
+	awr_norbert_siegfried_contract_effect = yes
+}
+awr_norbert_chapter_2_complete_effect = {
+	awr_norbert_chapter_complete_effect = { CHAPTER = 2 NEXT = 3 EVENT = awr_norbert.3 TOAST = awr_chapter_toast_norbert_2 PRESTIGE = 300 }
+}
+awr_norbert_chapter_3_complete_effect = {
+	awr_norbert_chapter_complete_effect = { CHAPTER = 3 NEXT = 4 EVENT = awr_norbert.4 TOAST = awr_chapter_toast_norbert_3 PRESTIGE = 400 }
+}
+awr_norbert_chapter_4_complete_effect = {
+	awr_norbert_chapter_complete_effect = { CHAPTER = 4 NEXT = 5 EVENT = awr_norbert.5 TOAST = awr_chapter_toast_norbert_4 PRESTIGE = 500 }
+}
+awr_norbert_chapter_5_complete_effect = {
+	awr_norbert_chapter_complete_effect = { CHAPTER = 5 NEXT = 6 EVENT = awr_norbert.6 TOAST = awr_chapter_toast_norbert_5 PRESTIGE = 600 }
+}
+awr_norbert_chapter_6_complete_effect = {
+	awr_norbert_chapter_complete_effect = { CHAPTER = 6 NEXT = 7 EVENT = awr_norbert.7 TOAST = awr_chapter_toast_norbert_6 PRESTIGE = 700 }
+}
+# Finale = Sieg
+awr_norbert_chapter_7_complete_effect = {
+	awr_finale_complete_effect = { TYPE = awr_story_norbert CHAPTER = 7 }
+}
+
+# Scope: Norbert. Kapitel II beginnt: Siegfried von Mainz bietet einen Auftrag an, wenn er verkaufen kann und noch
+# nicht in der Gönnerliste steht (Aufträge mit CONTACT = yes: der Auftraggeber kommt nach Erfolg in die Liste).
+awr_norbert_siegfried_contract_effect = {
+	save_scope_as = awr_norbert_buyer
+	if = {
+		limit = {
+			character:20256 ?= {
+				is_alive = yes
+				awr_norbert_sacred_seller_trigger = yes
+				NOT = { is_contact_of = scope:awr_norbert_buyer }
+			}
+		}
+		character:20256 = { save_scope_as = awr_norbert_employer }
+		random_list = {
+			10 = {
+				trigger = { can_create_task_contract = { type_name = laamp_help_faith_conversion_contract employer = scope:awr_norbert_employer } }
+				awr_norbert_create_patron_contract_effect = { TYPE = laamp_help_faith_conversion_contract }
+			}
+			10 = {
+				trigger = { can_create_task_contract = { type_name = laamp_help_increase_control_contract employer = scope:awr_norbert_employer } }
+				awr_norbert_create_patron_contract_effect = { TYPE = laamp_help_increase_control_contract }
+			}
+			10 = {
+				trigger = { can_create_task_contract = { type_name = laamp_help_train_commanders_contract employer = scope:awr_norbert_employer } }
+				awr_norbert_create_patron_contract_effect = { TYPE = laamp_help_train_commanders_contract }
+			}
+		}
+	}
+}
+
+# Scope: Norbert, scope:awr_norbert_employer. Ein Vanilla-Auftrag des Bischofs ($TYPE$)
+awr_norbert_create_patron_contract_effect = {
+	create_task_contract = {
+		task_contract_type = $TYPE$
+		task_contract_tier = scope:awr_norbert_employer.task_contract_tier_value
+		location = scope:awr_norbert_employer.capital_province
+		task_contract_employer = scope:awr_norbert_employer
+		save_scope_as = awr_norbert_new_contract
+	}
+	if = {
+		limit = { exists = scope:awr_norbert_new_contract }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = awr_norbert_patron_toast
+			left_icon = scope:awr_norbert_employer
+			custom_tooltip = awr_norbert_patron_toast_tt
+		}
+	}
+	awr_log_effect = { MSG = "Norbert: Auftrag Siegfrieds erstellt: $TYPE$" }
+}
+
+# ===== Häresie (awr_norbert.20, .21) =====
+
+# Scope: Norbert. Widerrufen: zurück zum römischen Ritus, sein Ritus endet (niemand kann mehr übertreten)
+awr_norbert_recant_effect = {
+	global_var:awr_pauperes_rite = { set_can_convert_to_rite = no }
+	every_courtier = {
+		limit = { awr_norbert_in_rite_trigger = yes }
+		set_character_rite = faith:catholic.main_rite
+	}
+	domicile ?= { set_domicile_rite = faith:catholic.main_rite }
+	set_character_rite_with_conversion = faith:catholic.main_rite
+	if = {
+		limit = { has_trait = heresiarch }
+		remove_trait = heresiarch
+	}
+	random_owned_story = {
+		limit = { story_type = awr_story_norbert }
+		set_variable = { name = awr_heresy value = 3 }
+	}
+	awr_log_effect = { MSG = "Norbert: widerrufen, römischer Ritus" }
+}
+
+# Scope: Norbert. Trotzen: Erzketzer; der Weg zurück führt nur über Rom (beide Grafschaften im Reich)
+awr_norbert_defy_effect = {
+	if = {
+		limit = { NOT = { has_trait = heresiarch } }
+		add_trait = heresiarch
+	}
+	random_owned_story = {
+		limit = { story_type = awr_story_norbert }
+		set_variable = { name = awr_heresy value = 2 }
+	}
+	awr_log_effect = { MSG = "Norbert: trotzt, muss Rom nehmen" }
+}
+
+# Scope: Norbert. Rom genommen: sein Ritus kehrt in den katholischen Glauben zurück (mit allen Anhängern und Grafschaften)
+awr_norbert_vindicated_effect = {
+	global_var:awr_pauperes_rite = {
+		set_parent_faith = {
+			target = faith:catholic
+			main = no
+			include_derived = no
+		}
+	}
+	if = {
+		limit = { has_trait = heresiarch }
+		remove_trait = heresiarch
+	}
+	add_piety = major_piety_gain
+	awr_log_effect = { MSG = "Norbert: Ritus wieder katholisch" }
+}
+
+# ===== Predigt-Aufträge =====
+
+# Scope: Norbert. Puls (awr_norbert.100), alle awr_norbert_preach_pulse_days_value Tage; läuft solange er lebt.
+awr_norbert_preach_pulse_effect = {
+	if = {
+		limit = { is_alive = yes }
+		awr_norbert_preach_spawn_effect = yes
+		trigger_event = { id = awr_norbert.100 days = 30 } # awr_norbert_preach_pulse_days_value
+	}
+}
+
+# Scope: Norbert. Ein neuer Predigt-Auftrag, wenn er predigen kann und keiner offen ist. Gebiet je Kapitel
+# (awr_norbert_preach_area_trigger): I Süddeutschland, II Bistum Mainz, III Land des Fürsten aus der Vision. Städte zuerst.
+awr_norbert_preach_spawn_effect = {
+	if = {
+		limit = {
+			awr_norbert_preaching_trigger = yes
+			exists = location
+			NOT = { awr_norbert_preach_has_open_trigger = yes }
+			NOT = { awr_norbert_preach_in_progress_trigger = yes }
+			any_owned_story = {
+				story_type = awr_story_norbert
+				var:awr_chapter <= 3
+			}
+		}
+		save_scope_as = awr_norbert_buyer
+		random_owned_story = {
+			limit = { story_type = awr_story_norbert }
+			save_scope_value_as = { name = awr_norbert_chapter value = var:awr_chapter }
+		}
+		if = {
+			limit = { scope:awr_norbert_chapter = 3 }
+			awr_norbert_target_seller_effect = yes
+		}
+		random_county = {
+			limit = {
+				awr_norbert_preach_county_trigger = yes
+				awr_norbert_preach_area_trigger = yes
+			}
+			weight = {
+				base = 1
+				modifier = {
+					add = 2
+					any_county_province = { has_holding_type = city_holding }
+				}
+			}
+			save_scope_as = awr_preach_place
+		}
+		if = {
+			limit = { exists = scope:awr_preach_place }
+			awr_norbert_preach_create_host_effect = yes
+			awr_norbert_preach_create_contract_effect = yes
+		}
+		else = {
+			awr_log_effect = { MSG = "Norbert: keine Grafschaft zum Predigen im Gebiet des Kapitels" }
+		}
+	}
+}
+
+# Scope: Norbert, scope:awr_preach_place. Der Gastgeber: ein Pfarrer des Ortes, der ihn einlädt
+awr_norbert_preach_create_host_effect = {
+	create_character = {
+		location = scope:awr_preach_place.title_province
+		culture = scope:awr_preach_place.culture
+		faith = scope:awr_preach_place.faith
+		gender = male
+		age = { 25 55 }
+		learning = { 8 14 }
+		diplomacy = { 5 10 }
+		random_traits = yes
+		save_scope_as = awr_preach_new_host
+	}
+	scope:awr_preach_new_host = {
+		add_character_flag = awr_preach_host
+		set_variable = { name = awr_preach_county value = scope:awr_preach_place }
+	}
+}
+
+# Scope: Norbert, scope:awr_preach_new_host. Der Auftrag am Ort des Gastgebers
+awr_norbert_preach_create_contract_effect = {
+	create_task_contract = {
+		task_contract_type = awr_norbert_preach_contract
+		task_contract_tier = 1
+		location = scope:awr_preach_new_host.location
+		task_contract_employer = scope:awr_preach_new_host
+		save_scope_as = awr_preach_new_contract
+	}
+	if = {
+		limit = { exists = scope:awr_preach_new_contract }
+		scope:awr_preach_new_host = { add_character_flag = awr_preach_open }
+		add_to_variable_list = { name = awr_preach_hosts target = scope:awr_preach_new_host }
+		send_interface_toast = {
+			type = event_toast_effect_neutral
+			title = awr_preach_new_toast
+			left_icon = scope:awr_preach_new_host
+			custom_tooltip = awr_preach_new_toast_tt
+		}
+		awr_log_effect = { MSG = "Norbert: Predigt-Auftrag erstellt" }
+	}
+	else = {
+		awr_log_effect = { MSG = "Norbert: Predigt-Auftrag nicht erstellt" }
+	}
+}
+
+# Scope: Norbert, scope:awr_preach_host. Auftrag angenommen: Besuch beginnt mit awr_norbert.30; 2–3 Situationen
+awr_norbert_preach_begin_effect = {
+	set_variable = { name = awr_preach_host value = scope:awr_preach_host }
+	set_variable = { name = awr_preach_place value = scope:awr_preach_host.var:awr_preach_county }
+	set_variable = { name = awr_preach_score value = 0 }
+	set_variable = { name = awr_preach_done value = 0 }
+	random_owned_story = { # Kapitel beim Besuch (Lohn je Kapitel)
+		limit = { story_type = awr_story_norbert }
+		save_scope_value_as = { name = awr_norbert_chapter value = var:awr_chapter }
+	}
+	if = {
+		limit = { exists = scope:awr_norbert_chapter }
+		set_variable = { name = awr_preach_chapter value = scope:awr_norbert_chapter }
+	}
+	random_list = {
+		50 = { set_variable = { name = awr_preach_total value = 2 } }
+		50 = { set_variable = { name = awr_preach_total value = 3 } }
+	}
+	if = {
+		limit = { has_character_flag = awr_preach_offence }
+		remove_character_flag = awr_preach_offence
+	}
+	trigger_event = { id = awr_norbert.30 days = 1 }
+	awr_log_effect = { MSG = "Norbert: Predigt-Auftrag angenommen" }
+}
+
+# Scope: Norbert. Im immediate jeder Situation: Gastgeber und Ort als Scopes, Situation $N$ als gesehen markieren
+awr_norbert_situation_start_effect = {
+	var:awr_preach_host = { save_scope_as = awr_preach_host }
+	var:awr_preach_place = {
+		save_scope_as = awr_preach_place
+		holder ?= { save_scope_as = awr_preach_lord }
+	}
+	add_character_flag = awr_preach_sit_$N$
+	awr_log_effect = { MSG = "Norbert: Predigt, Situation $N$" }
+}
+
+# Scope: Norbert. Setzt scope:awr_preach_helper: zuerst der passende Gefolgsmann ($FOLLOWER$: knight, canon, merchant),
+# sonst ein Bruder aus dem Lager (Höfling seines Ritus) mit $SKILL$ ≥ 10
+awr_norbert_helper_effect = {
+	if = {
+		limit = {
+			any_courtier = {
+				has_character_flag = awr_nfollower_$FOLLOWER$
+				awr_norbert_helper_ok_trigger = yes
+			}
+		}
+		random_courtier = {
+			limit = {
+				has_character_flag = awr_nfollower_$FOLLOWER$
+				awr_norbert_helper_ok_trigger = yes
+			}
+			save_scope_as = awr_preach_helper
+		}
+	}
+	if = {
+		limit = {
+			NOT = { exists = scope:awr_preach_helper }
+			any_courtier = {
+				awr_norbert_helper_ok_trigger = yes
+				awr_norbert_in_rite_trigger = yes
+				$SKILL$ >= 10
+			}
+		}
+		random_courtier = {
+			limit = {
+				awr_norbert_helper_ok_trigger = yes
+				awr_norbert_in_rite_trigger = yes
+				$SKILL$ >= 10
+			}
+			save_scope_as = awr_preach_helper
+		}
+	}
+}
+
+# Scope: Norbert. Guter Weg: Fertigkeitsprobe $SKILL$ gegen awr_norbert_challenge_value. Ein Bruder (scope:awr_preach_helper)
+# und ein Vorteil (scope:awr_preach_bonus, vorher gesetzt) machen den Erfolg wahrscheinlicher. Sonst $FAIL$.
+awr_norbert_good_way_effect = {
+	if = {
+		limit = { exists = scope:awr_preach_helper }
+		custom_tooltip = awr_preach_helper_tt
+	}
+	duel = {
+		skill = $SKILL$
+		value = awr_norbert_challenge_value
+		50 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = 3.5
+				min = -45
+			}
+			modifier = {
+				add = awr_norbert_helper_bonus_value
+				exists = scope:awr_preach_helper
+			}
+			modifier = {
+				add = awr_norbert_bonus_value
+				exists = scope:awr_preach_bonus
+			}
+			min = 5
+			desc = awr_preach_good_success_tt
+			awr_norbert_result_effect = { RESULT = moved }
+		}
+		50 = {
+			compare_modifier = {
+				value = scope:duel_value
+				multiplier = -3.5
+				min = -45
+			}
+			min = 5
+			desc = awr_preach_good_failure_tt
+			awr_norbert_result_effect = { RESULT = $FAIL$ }
+		}
+	}
+}
+
+# Scope: Norbert. Ausgang einer Situation ($RESULT$: moved +2, heard +1, none 0, offence = Ende), dann der nächste Schritt
+awr_norbert_result_effect = {
+	awr_norbert_result_$RESULT$_effect = yes
+	hidden_effect = {
+		change_variable = { name = awr_preach_done add = 1 }
+		awr_norbert_preach_next_effect = yes
+	}
+}
+
+awr_norbert_result_moved_effect = {
+	custom_tooltip = awr_preach_moved_tt
+	hidden_effect = { change_variable = { name = awr_preach_score add = 2 } }
+	if = { # .32: der käufliche Domherr ist entlarvt
+		limit = { exists = scope:awr_preach_simony }
+		awr_norbert_simony_exposed_effect = yes
+	}
+}
+
+# Scope: Norbert. Einen Käufer von Kirchenämtern entlarvt (awr_norbert.32, guter Weg mit Erfolg):
+#   Kapitel II: der Bischof (Ziel der Vision) braucht ihn: er kommt in die Gönnerliste
+#   Kapitel III: der Herr des Ortes ist bloßgestellt: er kommt in die Gönnerliste und verkauft eher
+#   sonst: Frömmigkeit
+awr_norbert_simony_exposed_effect = {
+	save_scope_as = awr_preach_preacher
+	awr_norbert_loud_action_effect = yes
+	if = {
+		limit = { var:awr_preach_chapter ?= 2 }
+		awr_norbert_target_seller_effect = yes
+		if = {
+			limit = {
+				exists = scope:awr_vision_target
+				NOT = { scope:awr_vision_target = { is_contact_of = scope:awr_preach_preacher } }
+			}
+			custom_tooltip = awr_preach_simony_bishop_tt
+			hidden_effect = {
+				add_contact = scope:awr_vision_target
+				scope:awr_vision_target = {
+					add_opinion = {
+						target = scope:awr_preach_preacher
+						modifier = respect_opinion
+						opinion = 20
+					}
+				}
+			}
+		}
+	}
+	else_if = {
+		limit = {
+			var:awr_preach_chapter ?= 3
+			exists = scope:awr_preach_lord
+		}
+		custom_tooltip = awr_preach_simony_lord_tt
+		hidden_effect = {
+			if = {
+				limit = { NOT = { scope:awr_preach_lord = { is_contact_of = scope:awr_preach_preacher } } }
+				add_contact = scope:awr_preach_lord
+			}
+			scope:awr_preach_lord = {
+				add_opinion = {
+					target = scope:awr_preach_preacher
+					modifier = respect_opinion
+					opinion = 20
+				}
+			}
+		}
+	}
+	else = {
+		add_piety = minor_piety_gain
+	}
+}
+
+awr_norbert_result_heard_effect = {
+	custom_tooltip = awr_preach_heard_tt
+	hidden_effect = { change_variable = { name = awr_preach_score add = 1 } }
+}
+
+awr_norbert_result_none_effect = {
+	custom_tooltip = awr_preach_none_tt
+}
+
+awr_norbert_result_offence_effect = {
+	custom_tooltip = awr_preach_offence_tt
+	hidden_effect = { add_character_flag = awr_preach_offence }
+}
+
+# Scope: Norbert. Nach jeder Situation: Anstoß → Ende (.39); alle durch → Ende nach Zustimmung (.38 oder .39); sonst die nächste
+awr_norbert_preach_next_effect = {
+	if = {
+		limit = { has_character_flag = awr_preach_offence }
+		trigger_event = { id = awr_norbert.39 days = 1 }
+	}
+	else_if = {
+		limit = { var:awr_preach_done >= var:awr_preach_total }
+		if = {
+			limit = { var:awr_preach_score >= awr_norbert_preach_needed_value }
+			trigger_event = { id = awr_norbert.38 days = 1 }
+		}
+		else = {
+			trigger_event = { id = awr_norbert.39 days = 1 }
+		}
+	}
+	else = {
+		awr_norbert_situation_fire_effect = yes
+	}
+}
+
+# Scope: Norbert. Eine Situation, die bei diesem Besuch noch nicht vorkam
+awr_norbert_situation_fire_effect = {
+	random_list = {
+		10 = { # Predigt auf dem Markt
+			trigger = { awr_norbert_situation_open_trigger = { N = 31 } }
+			trigger_event = { id = awr_norbert.31 days = { 2 5 } }
+		}
+		10 = { # Der Abt, der Ämter verkauft
+			trigger = { awr_norbert_situation_open_trigger = { N = 32 } }
+			trigger_event = { id = awr_norbert.32 days = { 2 5 } }
+		}
+		10 = { # Die Bußprozession
+			trigger = { awr_norbert_situation_open_trigger = { N = 33 } }
+			modifier = { factor = 2 has_trait = flagellant }
+			trigger_event = { id = awr_norbert.33 days = { 2 5 } }
+		}
+		10 = { # Brot für die Armen
+			trigger = { awr_norbert_situation_open_trigger = { N = 34 } }
+			trigger_event = { id = awr_norbert.34 days = { 2 5 } }
+		}
+		10 = { # Ein Haus für Brüder
+			trigger = { awr_norbert_situation_open_trigger = { N = 35 } }
+			trigger_event = { id = awr_norbert.35 days = { 2 5 } }
+		}
+		10 = { # Das Streitgespräch
+			trigger = { awr_norbert_situation_open_trigger = { N = 36 } }
+			trigger_event = { id = awr_norbert.36 days = { 2 5 } }
+		}
+	}
+}
+
+# Scope: Norbert. Den laufenden Predigt-Auftrag abschließen ($REWARD$: success_standard, success_critical, failure_standard)
+awr_norbert_preach_complete_effect = {
+	random_character_active_contract = {
+		limit = { awr_norbert_contract_type_trigger = yes }
+		complete_task_contract = $REWARD$
+	}
+}
+
+# Scope: Norbert. Ende des Besuchs (on_completed, on_invalidated): Variablen und Situations-Flags weg
+awr_norbert_preach_cleanup_effect = {
+	if = {
+		limit = { exists = var:awr_preach_place }
+		var:awr_preach_place = { set_variable = awr_preached_here }
+	}
+	remove_variable = awr_preach_host
+	remove_variable = awr_preach_place
+	remove_variable = awr_preach_score
+	remove_variable = awr_preach_done
+	remove_variable = awr_preach_total
+	if = { limit = { has_variable = awr_preach_chapter } remove_variable = awr_preach_chapter }
+	if = { limit = { has_character_flag = awr_preach_offence } remove_character_flag = awr_preach_offence }
+	if = { limit = { has_character_flag = awr_preach_sit_31 } remove_character_flag = awr_preach_sit_31 }
+	if = { limit = { has_character_flag = awr_preach_sit_32 } remove_character_flag = awr_preach_sit_32 }
+	if = { limit = { has_character_flag = awr_preach_sit_33 } remove_character_flag = awr_preach_sit_33 }
+	if = { limit = { has_character_flag = awr_preach_sit_34 } remove_character_flag = awr_preach_sit_34 }
+	if = { limit = { has_character_flag = awr_preach_sit_35 } remove_character_flag = awr_preach_sit_35 }
+	if = { limit = { has_character_flag = awr_preach_sit_36 } remove_character_flag = awr_preach_sit_36 }
+}
+
+# --- Lohn (aus dem Auftrag; Scope: Norbert, scope:awr_preach_host) ---
+
+# Scope: Norbert. Erfolg zählt für Kapitel I (Zähler awr_sermons auf der Geschichte); der Gastgeber zieht mit
+awr_norbert_preach_success_common_effect = {
+	save_scope_as = awr_preach_preacher
+	add_piety = medium_piety_gain
+	# Kapitel I: die Dorfpredigten sind seine Hauptquelle für Frömmigkeit
+	if = {
+		limit = { var:awr_preach_chapter ?= 1 }
+		add_piety = medium_piety_gain
+		add_piety_experience = major_piety_value
+	}
+	# Kapitel II: jeder Erfolg im Bistum Mainz gewinnt einen Domherrn
+	if = {
+		limit = { var:awr_preach_chapter ?= 2 }
+		custom_tooltip = awr_preach_canon_tt
+	}
+	hidden_effect = {
+		random_owned_story = {
+			limit = { story_type = awr_story_norbert }
+			change_variable = { name = awr_sermons add = 1 }
+			if = {
+				limit = { scope:awr_preach_preacher.var:awr_preach_chapter ?= 2 }
+				change_variable = { name = awr_canons add = 1 }
+			}
+			awr_story_norbert_update_display_effect = yes
+		}
+	}
+	# Ein Gefolgsmann aus den Bekehrten (Erfolg: halbe Chance, außergewöhnlich: sicher), solange einer fehlt
+	if = {
+		limit = { awr_norbert_follower_missing_trigger = yes }
+		custom_tooltip = awr_preach_follower_maybe_tt
+		hidden_effect = {
+			random = {
+				chance = 50
+				modifier = {
+					add = 50
+					exists = scope:awr_preach_critical
+				}
+				awr_norbert_follower_join_effect = yes
+			}
+		}
+	}
+	scope:awr_preach_host = {
+		if = {
+			limit = { is_alive = yes }
+			custom_tooltip = awr_preach_host_joins_tt
+			hidden_effect = {
+				set_character_rite = global_var:awr_pauperes_rite
+				scope:awr_preach_preacher = { add_courtier = scope:awr_preach_host }
+			}
+		}
+	}
+}
+
+# Scope: Norbert, var:awr_preach_place. Außergewöhnlicher Erfolg: der Herr der Grafschaft tritt über
+# (ein Spieler nicht: dann die Grafschaft)
+awr_norbert_preach_reward_critical_effect = {
+	save_scope_value_as = { name = awr_preach_critical value = yes }
+	awr_norbert_preach_success_common_effect = yes
+	var:awr_preach_place ?= {
+		save_scope_as = awr_preach_place
+		holder ?= { save_scope_as = awr_preach_lord }
+	}
+	if = {
+		limit = {
+			scope:awr_preach_lord ?= {
+				is_ai = yes
+				faith = faith:catholic
+				NOT = { awr_norbert_in_rite_trigger = yes }
+			}
+		}
+		custom_tooltip = awr_preach_lord_converts_tt
+		hidden_effect = {
+			scope:awr_preach_lord = { set_character_rite_with_conversion = global_var:awr_pauperes_rite }
+		}
+		awr_norbert_loud_action_effect = yes
+		# Kapitel III: wer übertritt, kommt in seine Gönnerliste
+		if = {
+			limit = {
+				var:awr_preach_chapter ?= 3
+				NOT = { scope:awr_preach_lord = { is_contact_of = scope:awr_preach_preacher } }
+			}
+			custom_tooltip = awr_preach_lord_contact_tt
+			hidden_effect = { add_contact = scope:awr_preach_lord }
+		}
+	}
+	else = {
+		awr_norbert_preach_convert_county_effect = yes
+	}
+	add_prestige = minor_prestige_gain
+	awr_log_effect = { MSG = "Norbert: Predigt außergewöhnlich, der Herr tritt über" }
+}
+
+# Scope: Norbert. Erfolg: zufällig die Grafschaft oder 2–4 Höflinge des Herrn (gibt es keine, die Grafschaft)
+awr_norbert_preach_reward_standard_effect = {
+	awr_norbert_preach_success_common_effect = yes
+	var:awr_preach_place ?= {
+		save_scope_as = awr_preach_place
+		holder ?= { save_scope_as = awr_preach_lord }
+	}
+	custom_tooltip = awr_preach_standard_outcome_tt
+	hidden_effect = {
+		random_list = {
+			50 = { awr_norbert_preach_convert_county_effect = yes }
+			50 = {
+				trigger = {
+					scope:awr_preach_lord ?= {
+						any_courtier = {
+							count >= 2
+							faith = faith:catholic
+							is_adult = yes
+							NOT = { awr_norbert_in_rite_trigger = yes }
+						}
+					}
+				}
+				awr_norbert_preach_convert_courtiers_effect = yes
+			}
+		}
+	}
+	awr_log_effect = { MSG = "Norbert: Predigt erfolgreich" }
+}
+
+# Scope: Norbert, scope:awr_preach_place. Die Grafschaft nimmt seinen Ritus an
+awr_norbert_preach_convert_county_effect = {
+	scope:awr_preach_place ?= {
+		if = {
+			limit = { faith = faith:catholic }
+			set_county_rite = global_var:awr_pauperes_rite
+			save_scope_as = awr_preach_converted_county
+		}
+	}
+	if = {
+		limit = { exists = scope:awr_preach_converted_county }
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = awr_preach_county_toast
+			left_icon = scope:awr_preach_place.holder
+			custom_tooltip = awr_preach_county_toast_tt
+		}
+	}
+}
+
+# Scope: Norbert, scope:awr_preach_lord. 2–4 Höflinge des Herrn nehmen seinen Ritus an
+awr_norbert_preach_convert_courtiers_effect = {
+	random_list = {
+		40 = { save_scope_value_as = { name = awr_preach_converts value = 2 } }
+		40 = { save_scope_value_as = { name = awr_preach_converts value = 3 } }
+		20 = { save_scope_value_as = { name = awr_preach_converts value = 4 } }
+	}
+	scope:awr_preach_lord = {
+		ordered_courtier = {
+			limit = {
+				faith = faith:catholic
+				is_adult = yes
+				NOT = { awr_norbert_in_rite_trigger = yes }
+			}
+			order_by = learning
+			max = scope:awr_preach_converts
+			set_character_rite = global_var:awr_pauperes_rite
+		}
+	}
+	send_interface_toast = {
+		type = event_toast_effect_good
+		title = awr_preach_courtiers_toast
+		left_icon = scope:awr_preach_lord
+		custom_tooltip = awr_preach_courtiers_toast_tt
+	}
+}
+
+# Scope: Norbert. Misserfolg: keiner tritt über; Stress, der Herr des Ortes ist verärgert
+awr_norbert_preach_failure_effect = {
+	save_scope_as = awr_preach_preacher
+	custom_tooltip = awr_preach_no_conversion_tt
+	add_stress = medium_stress_gain
+	var:awr_preach_place ?= {
+		holder ?= {
+			add_opinion = {
+				target = scope:awr_preach_preacher
+				modifier = angry_opinion
+				opinion = -20
+			}
+		}
+	}
+	awr_log_effect = { MSG = "Norbert: Predigt gescheitert" }
+}
+
+# ===== Druck der Häresie =====
+
+# Scope: Norbert. Laute Tat (Bischof bloßgestellt, ein Fürst tritt über): der Papst mag ihn weniger, und die Kirche
+# spürt einen gefährlichen Ritus (Vanilla-Katalysator catalyst_heresy_dangerous_rite der Situation the_christian_church)
+awr_norbert_loud_action_effect = {
+	save_scope_as = awr_norbert_heretic
+	custom_tooltip = awr_norbert_loud_action_tt
+	hidden_effect = {
+		faith:catholic.religious_head ?= {
+			if = {
+				limit = { NOT = { this = scope:awr_norbert_heretic } }
+				add_opinion = {
+					target = scope:awr_norbert_heretic
+					modifier = annoyed_opinion
+					opinion = -10
+				}
+			}
+		}
+		pam_heresy_push_catalyst_effect = { CATALYST = catalyst_heresy_dangerous_rite }
+	}
+}
+
+# ===== Gefolgsleute aus den Bekehrten =====
+
+# Scope: Norbert. Der nächste fehlende Gefolgsmann zieht mit (Reihenfolge: Ritter, Domherr, Kaufmann). Kultur des Ortes.
+awr_norbert_follower_join_effect = {
+	save_scope_as = awr_norbert_preacher_scope
+	var:awr_preach_place ?= { save_scope_as = awr_norbert_follower_place }
+	if = {
+		limit = { NOT = { exists = scope:awr_norbert_follower_place } }
+		location.county ?= { save_scope_as = awr_norbert_follower_place }
+	}
+	if = {
+		limit = { exists = scope:awr_norbert_follower_place }
+		if = {
+			limit = { NOT = { has_character_flag = awr_nfollower_knight_joined } }
+			create_character = {
+				location = scope:awr_norbert_preacher_scope.location
+				culture = scope:awr_norbert_follower_place.culture
+				faith = faith:catholic
+				gender = male
+				age = { 30 45 }
+				martial = { 8 12 }
+				prowess = { 14 20 }
+				trait = education_martial_2
+				random_traits = yes
+				save_scope_as = awr_norbert_new_follower
+			}
+			scope:awr_norbert_new_follower = { add_character_flag = awr_nfollower_knight }
+			add_character_flag = awr_nfollower_knight_joined
+		}
+		else_if = {
+			limit = { NOT = { has_character_flag = awr_nfollower_canon_joined } }
+			create_character = {
+				location = scope:awr_norbert_preacher_scope.location
+				culture = scope:awr_norbert_follower_place.culture
+				faith = faith:catholic
+				gender = male
+				age = { 35 55 }
+				learning = { 14 18 }
+				trait = education_learning_3
+				random_traits = yes
+				save_scope_as = awr_norbert_new_follower
+			}
+			scope:awr_norbert_new_follower = { add_character_flag = awr_nfollower_canon }
+			add_character_flag = awr_nfollower_canon_joined
+		}
+		else_if = {
+			limit = { NOT = { has_character_flag = awr_nfollower_merchant_joined } }
+			create_character = {
+				location = scope:awr_norbert_preacher_scope.location
+				culture = scope:awr_norbert_follower_place.culture
+				faith = faith:catholic
+				gender = male
+				age = { 40 60 }
+				stewardship = { 13 18 }
+				trait = education_stewardship_3
+				trait = generous
+				save_scope_as = awr_norbert_new_follower
+			}
+			scope:awr_norbert_new_follower = { add_character_flag = awr_nfollower_merchant }
+			add_character_flag = awr_nfollower_merchant_joined
+		}
+	}
+	if = {
+		limit = { exists = scope:awr_norbert_new_follower }
+		scope:awr_norbert_new_follower = { set_character_rite = global_var:awr_pauperes_rite }
+		add_courtier = scope:awr_norbert_new_follower
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = awr_norbert_follower_toast
+			left_icon = scope:awr_norbert_new_follower
+			custom_tooltip = awr_norbert_follower_toast_tt
+		}
+		awr_log_effect = { MSG = "Norbert: ein Gefolgsmann zieht mit (scope awr_norbert_new_follower)" }
+	}
+}
+
+# ===== Entscheidungen (common/decisions/awr_norbert_decisions.txt) =====
+
+# Scope: Norbert. Geschenk des Kirchenlands: wie "Heiliges Land kaufen" (Vanilla purchase_land_interaction_effect und
+# ep3_laamps.0103), aber ohne Gold und Frömmigkeit. Geber: ein übergetretener Fürst aus der Gönnerliste.
+awr_norbert_land_gift_effect = {
+	save_scope_as = awr_norbert_buyer
+	random_contact = {
+		limit = { awr_norbert_land_giver_trigger = yes }
+		save_scope_as = awr_norbert_giver
+	}
+	scope:awr_norbert_giver ?= {
+		random_held_county = {
+			limit = {
+				NOT = { this = holder.capital_county }
+				any_county_province = { holding_is_church = yes }
+			}
+			save_scope_as = target
+		}
+	}
+	if = {
+		limit = { exists = scope:target }
+		save_scope_as = actor
+		save_scope_as = adventurer
+		scope:awr_norbert_giver = { save_scope_as = recipient }
+		scope:target = {
+			save_scope_as = purchase_land_target
+			add_to_list = purchased_titles
+		}
+		ordered_in_list = {
+			list = purchased_titles
+			order_by = tier
+			save_scope_as = new_primary_title
+		}
+		save_scope_value_as = { name = purchase_land_cost value = 0 }
+		save_scope_value_as = { name = purchase_land_legitimacy_cost value = 0 }
+		save_scope_value_as = { name = independent value = no }
+		save_scope_value_as = { name = forgive_loan value = no }
+		save_scope_value_as = { name = offer_hook value = no }
+		purchase_land_interaction_effect = {
+			TITLE_RECEIVER = scope:awr_norbert_buyer
+			TITLE_GIVER = scope:awr_norbert_giver
+		}
+		change_government = faith.faith_theocratic_goverment_type
+		scope:awr_norbert_giver = {
+			add_opinion = {
+				target = scope:awr_norbert_buyer
+				modifier = grateful_opinion
+				opinion = 10
+			}
+		}
+		awr_log_effect = { MSG = "Norbert: Kirchenland geschenkt (scope target, awr_norbert_giver)" }
+	}
+}
+
+# Scope: Norbert. Geste des Gehorsams: ein Geschenk an den Papst. Der Papst mag ihn mehr (über 25: keine Bulle)
+awr_norbert_obedience_effect = {
+	save_scope_as = awr_norbert_heretic
+	faith:catholic.religious_head ?= {
+		add_opinion = {
+			target = scope:awr_norbert_heretic
+			modifier = grateful_opinion
+			opinion = 30
+		}
+	}
+	awr_log_effect = { MSG = "Norbert: Geste des Gehorsams" }
+}
+
+# Scope: Norbert (Papst). Reform gegen die Simonie: jeder käufliche Bischof wird bloßgestellt (das Vanilla-Geheimnis
+# "verbotene persönliche Lehre", secret_forbidden_personal_tenet, wenn er eines hat; sonst eine Rüge). Frömmigkeit je Fall.
+awr_norbert_simony_reform_effect = {
+	save_scope_as = awr_norbert_reformer
+	every_ruler = {
+		limit = { awr_norbert_simoniac_trigger = yes }
+		if = {
+			limit = { any_secret = { secret_type = secret_forbidden_personal_tenet } }
+			random_secret = {
+				limit = { secret_type = secret_forbidden_personal_tenet }
+				expose_secret = scope:awr_norbert_reformer
+			}
+		}
+		else = {
+			add_opinion = {
+				target = scope:awr_norbert_reformer
+				modifier = angry_opinion
+				opinion = -20
+			}
+			add_piety = medium_piety_loss
+		}
+		scope:awr_norbert_reformer = { add_piety = minor_piety_gain }
+	}
+	awr_log_effect = { MSG = "Norbert: Reform gegen die Simonie" }
+}

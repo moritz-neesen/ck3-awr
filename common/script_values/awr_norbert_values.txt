@@ -1,0 +1,20 @@
+﻿# Alle Wege führen nach Rom – Norbert (Issue #25). Startwerte, im Playtest einstellen.
+
+awr_norbert_sermons_goal_value = 2 # Kapitel I: so viele erfüllte Predigt-Aufträge (dazu Frömmigkeitsstufe 3)
+awr_norbert_stuck_months_value = 60 # nach so vielen Monaten ohne Fortschritt in einem Kapitel: klarere Vision
+awr_norbert_preach_keep_radius_sq_value = 90000 # Kapitel III: Fürst aus der Vision bis 300 Kartenpixel um sein Lager
+awr_norbert_challenge_value = 10 # Fertigkeitsprobe: Fertigkeit gegen diesen Wert (scope:duel_value = Fertigkeit − 10)
+awr_norbert_helper_bonus_value = 25 # ein Bruder aus dem Lager hilft: so viel mehr Gewicht für den Erfolg
+awr_norbert_bonus_value = 15 # passender Vorteil (Geißler, Eiferer, Gelehrter): mehr Gewicht
+awr_norbert_gold_value = 15 # leichter Weg: Gold (1.21: Abenteurer-Gold etwa ein Viertel von 1.20)
+
+# Scope: Norbert. Zustimmung, die ein Ort braucht: so viel wie Situationen
+awr_norbert_preach_needed_value = {
+	value = var:awr_preach_total
+}
+
+# Scope: Norbert. Volle Zustimmung: jede Situation auf dem guten Weg
+awr_norbert_preach_needed_critical_value = {
+	value = var:awr_preach_total
+	multiply = 2
+}

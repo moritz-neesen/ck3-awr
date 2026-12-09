@@ -42,7 +42,7 @@ awr_norbert = {
 		# Titel: d_laamp_awr_norbert in history/titles/awr_laamp_titles.txt. Muster: Henry of Skalitz.
 		effect = {
 			if = {
-				limit = { has_dlc_feature = roads_to_power }
+				limit = { has_playable_adventurer_dlc_trigger = yes } # 1.21: Abenteurer sind Grundspiel (#25, R11)
 				change_government = landless_adventurer_government
 			}
 			add_character_flag = special_laamp_char
