@@ -2,10 +2,12 @@
 # Stufe nach Entfernung ihres Aufenthaltsorts von Rom (squared_distance, Kartenpixel²):
 #   stark  < 160000  (400 px: Italien, Dalmatien, Tunis)
 #   mittel < 810000  (900 px: übriges katholisches Europa)
-#   schwach < 1690000 (1300 px: Balkan, Konstantinopel, Iberien, Kiew)
-#   keine  darüber (Levante, Orient, Steppe)
+#   schwach < 1690000 (1300 px: Balkan, Iberien, Kiew)
+#   Osten  sonst, und im byzantinischen Reich außerhalb von "stark" (Issue #47): keine päpstlichen Häscher,
+#          aber ein Archont oder ein örtlicher Herr will das Gold des Papstes. Halbe Chance von "schwach", eigene Events.
 # Gerücht über ihren Tod (awr_hunted.8): ein Jahr lang eine Stufe schwächer.
-# Variable awr_hunted_tier auf Aurora: 3 stark, 2 mittel, 1 schwach, 0 keine. Ende mit Kapitel I.
+# Variable awr_hunted_tier auf Aurora: 4 stark, 3 mittel, 2 schwach, 1 Osten, 0 keine (nur mit dem Gerücht).
+# Ende: in Jerusalem (awr_hunted_range_check_effect), spätestens mit Kapitel II (awr_hunted_end_effect).
 
 awr_hunted_start_effect = {
 	add_character_flag = awr_hunted
@@ -38,6 +40,10 @@ awr_hunted_remove_modifiers_effect = {
 		limit = { has_character_modifier = awr_hunted_weak_modifier }
 		remove_character_modifier = awr_hunted_weak_modifier
 	}
+	if = {
+		limit = { has_character_modifier = awr_hunted_east_modifier }
+		remove_character_modifier = awr_hunted_east_modifier
+	}
 }
 
 # Scope: Aurora. Monatlich (Geschichte awr_story_aurora) und nach awr_hunted.8
@@ -47,21 +53,25 @@ awr_hunted_update_effect = {
 			has_character_flag = awr_hunted
 			exists = location
 		}
-		# Stufe nach Entfernung
+		# Stufe nach Entfernung; im byzantinischen Reich (außer nahe Rom) und jenseits von 1300 px: Osten
 		if = {
 			limit = { location = { squared_distance = { target = title:c_roma.title_province value < 160000 } } }
-			set_variable = { name = awr_hunted_tier value = 3 }
+			set_variable = { name = awr_hunted_tier value = 4 }
+		}
+		else_if = {
+			limit = { awr_hunted_in_byzantium_trigger = yes }
+			set_variable = { name = awr_hunted_tier value = 1 }
 		}
 		else_if = {
 			limit = { location = { squared_distance = { target = title:c_roma.title_province value < 810000 } } }
-			set_variable = { name = awr_hunted_tier value = 2 }
+			set_variable = { name = awr_hunted_tier value = 3 }
 		}
 		else_if = {
 			limit = { location = { squared_distance = { target = title:c_roma.title_province value < 1690000 } } }
-			set_variable = { name = awr_hunted_tier value = 1 }
+			set_variable = { name = awr_hunted_tier value = 2 }
 		}
 		else = {
-			set_variable = { name = awr_hunted_tier value = 0 }
+			set_variable = { name = awr_hunted_tier value = 1 }
 		}
 		if = {
 			limit = {
@@ -73,21 +83,25 @@ awr_hunted_update_effect = {
 		# Modifikator
 		awr_hunted_remove_modifiers_effect = yes
 		if = {
-			limit = { var:awr_hunted_tier = 3 }
+			limit = { var:awr_hunted_tier = 4 }
 			add_character_modifier = awr_hunted_strong_modifier
 		}
 		else_if = {
-			limit = { var:awr_hunted_tier = 2 }
+			limit = { var:awr_hunted_tier = 3 }
 			add_character_modifier = awr_hunted_medium_modifier
 		}
 		else_if = {
-			limit = { var:awr_hunted_tier = 1 }
+			limit = { var:awr_hunted_tier = 2 }
 			add_character_modifier = awr_hunted_weak_modifier
+		}
+		else_if = {
+			limit = { var:awr_hunted_tier = 1 }
+			add_character_modifier = awr_hunted_east_modifier
 		}
 	}
 }
 
-# Scope: Aurora. Monatlicher Wurf auf ein Gejagt-Event (stark 8 %, mittel 4 %, schwach 2 %)
+# Scope: Aurora. Monatlicher Wurf auf ein Gejagt-Event (stark 8 %, mittel 4 %, schwach 2 %, Osten 1 %)
 awr_hunted_event_roll_effect = {
 	if = {
 		limit = {
@@ -95,7 +109,7 @@ awr_hunted_event_roll_effect = {
 			var:awr_hunted_tier ?= 1
 			NOT = { has_character_flag = awr_hunted_event_cooldown }
 		}
-		random = { chance = 2 awr_hunted_pick_event_effect = yes }
+		random = { chance = 1 awr_hunted_pick_event_effect = yes }
 	}
 	else_if = {
 		limit = {
@@ -103,7 +117,7 @@ awr_hunted_event_roll_effect = {
 			var:awr_hunted_tier ?= 2
 			NOT = { has_character_flag = awr_hunted_event_cooldown }
 		}
-		random = { chance = 4 awr_hunted_pick_event_effect = yes }
+		random = { chance = 2 awr_hunted_pick_event_effect = yes }
 	}
 	else_if = {
 		limit = {
@@ -111,12 +125,62 @@ awr_hunted_event_roll_effect = {
 			var:awr_hunted_tier ?= 3
 			NOT = { has_character_flag = awr_hunted_event_cooldown }
 		}
+		random = { chance = 4 awr_hunted_pick_event_effect = yes }
+	}
+	else_if = {
+		limit = {
+			has_character_flag = awr_hunted
+			var:awr_hunted_tier ?= 4
+			NOT = { has_character_flag = awr_hunted_event_cooldown }
+		}
 		random = { chance = 8 awr_hunted_pick_event_effect = yes }
 	}
 }
 
-# Scope: Aurora. Wählt ein noch nicht gesehenes Event, passend zu Ort und Stufe
+# Scope: Aurora. Wählt ein noch nicht gesehenes Event, passend zu Ort und Stufe. Osten: eigene Events (.40–.42)
 awr_hunted_pick_event_effect = {
+	if = {
+		limit = { var:awr_hunted_tier ?= 1 }
+		awr_hunted_pick_east_event_effect = yes
+	}
+	else = {
+		awr_hunted_pick_west_event_effect = yes
+	}
+	add_character_flag = { flag = awr_hunted_event_cooldown days = 120 }
+}
+
+# Scope: Aurora. Osten (Stufe 1): byzantinisches Reich und der Weg nach Jerusalem
+awr_hunted_pick_east_event_effect = {
+	random_list = {
+		10 = { # Am Tisch des Archonten
+			trigger = {
+				NOT = { has_character_flag = awr_hunted_40_done }
+				location.county.holder ?= {
+					is_ai = yes
+					NOT = { this = root }
+				}
+			}
+			trigger_event = awr_hunted.40
+		}
+		10 = { # Ein Lateiner auf dem Markt
+			trigger = {
+				NOT = { has_character_flag = awr_hunted_41_done }
+				location = { has_holding = yes }
+			}
+			trigger_event = awr_hunted.41
+		}
+		10 = { # Der Zoll an der Brücke
+			trigger = {
+				NOT = { has_character_flag = awr_hunted_42_done }
+				location.county.holder ?= { NOT = { this = root } }
+			}
+			trigger_event = awr_hunted.42
+		}
+	}
+}
+
+# Scope: Aurora. Stufen 2–4: die päpstlichen Events (.1–.8)
+awr_hunted_pick_west_event_effect = {
 	random_list = {
 		10 = { # Steckbrief
 			trigger = {
@@ -140,7 +204,7 @@ awr_hunted_pick_event_effect = {
 		10 = { # Die Äbtissin (nur nahe Rom oder im katholischen Europa)
 			trigger = {
 				NOT = { has_character_flag = awr_hunted_4_done }
-				var:awr_hunted_tier >= 2
+				var:awr_hunted_tier >= 3
 			}
 			trigger_event = awr_hunted.4
 		}
@@ -182,7 +246,15 @@ awr_hunted_pick_event_effect = {
 			trigger_event = awr_hunted.8
 		}
 	}
-	add_character_flag = { flag = awr_hunted_event_cooldown days = 120 }
+}
+
+# Scope: Aurora. Osten-Events (.40–.42): ihr Name geht herum – die Festnahme-Pause endet, die nächste Provinz würfelt wieder
+awr_hunted_word_spreads_effect = {
+	if = {
+		limit = { has_character_flag = awr_apprehend_cooldown }
+		remove_character_flag = awr_apprehend_cooldown
+	}
+	awr_log_effect = { MSG = "Gejagt: Festnahme-Pause beendet (Osten-Event)" }
 }
 
 # Scope: Aurora. Begleiter für die Gejagt-Events
@@ -230,7 +302,7 @@ awr_hunted_bull_effect = {
 	}
 }
 
-# Scope: Aurora. Wurf je Puls: stark 12 %, mittel 6 %, schwach 2 % (Spielerreich: immer); Grafen voll, Herzöge 3/4, Könige 1/2, Kaiser 1/4
+# Scope: Aurora. Wurf je Provinz: stark 12 %, mittel 6 %, schwach 2 %, Osten 1 % (Spielerreich: immer); Grafen voll, Herzöge 3/4, Könige 1/2, Kaiser 1/4
 awr_hunted_apprehend_roll_effect = {
 	if = {
 		limit = {
@@ -257,9 +329,10 @@ awr_hunted_apprehend_roll_effect = {
 			random = {
 				chance = {
 					value = 0
-					if = { limit = { var:awr_hunted_tier = 3 } add = 12 }
-					else_if = { limit = { var:awr_hunted_tier = 2 } add = 6 }
-					else = { add = 2 }
+					if = { limit = { var:awr_hunted_tier = 4 } add = 12 }
+					else_if = { limit = { var:awr_hunted_tier = 3 } add = 6 }
+					else_if = { limit = { var:awr_hunted_tier = 2 } add = 2 }
+					else = { add = 1 } # Osten
 					if = { limit = { scope:awr_apprehender.highest_held_title_tier = tier_duchy } multiply = 0.75 }
 					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier = tier_kingdom } multiply = 0.5 }
 					else_if = { limit = { scope:awr_apprehender.highest_held_title_tier >= tier_empire } multiply = 0.25 }
@@ -357,8 +430,22 @@ awr_back_roads_check_effect = {
 # ===== Entführung, Übergabe an den Papst, Kloster =====
 
 # Scope: Aurora. Je Provinz (awr_aurora_step_effect): außerhalb Europas enden Entführungs-Komplotte aus awr_hunted.20,
-# außerhalb christlicher Länder legt sie den Schleier ab.
+# außerhalb christlicher Länder legt sie den Schleier ab, in Jerusalem endet Gejagt (Issue #47).
 awr_hunted_range_check_effect = {
+	if = {
+		limit = {
+			has_character_flag = awr_hunted
+			location.county ?= title:c_jerusalem
+		}
+		awr_log_effect = { MSG = "Gejagt endet in Jerusalem" }
+		awr_hunted_end_effect = yes
+		send_interface_toast = {
+			type = event_toast_effect_good
+			title = awr_hunted_end_toast
+			left_icon = root
+			custom_tooltip = awr_hunted_end_toast_tt
+		}
+	}
 	if = {
 		limit = {
 			has_character_flag = awr_kidnap_target # nur, wenn ein Entführungs-Komplott aus awr_hunted.20 läuft

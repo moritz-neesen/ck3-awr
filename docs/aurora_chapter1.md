@@ -17,19 +17,21 @@ If Sergios dies before `.4`, `on_death` (`awr_naples_sergios_died`) starts `.11`
 Characters: `awr_irene` (history, in Sergios' court), Sergios without trait `ill` (health 6).
 
 ## 2. Hunted (`common/scripted_effects/awr_hunted_effects.txt`, `events/awr_hunted_events.txt`)
-- Monthly (story effect group, chapter I): tier by `squared_distance` from Rome: < 160000 strong, < 810000 medium, < 1690000 weak, else none.
-- Modifiers `awr_hunted_strong/medium/weak_modifier`: display only (no contract penalties since 2026-10-26; `zz_awr_laamp_triggers.txt` removed).
+- Monthly (story effect group, chapters I and II while flag `awr_hunted`): tier `var:awr_hunted_tier` by `squared_distance` from Rome: < 160000 strong (4), < 810000 medium (3), < 1690000 weak (2), else east (1). In the realm of the holder of e_byzantium (`awr_hunted_in_byzantium_trigger`) the tier is east (1) unless she is in the strong band (#47). 0 only with the rumour (`awr_hunted.8`).
+- Modifiers `awr_hunted_strong/medium/weak_modifier`, `awr_hunted_east_modifier` ("Hunted: The Pope's Gold", `common/modifiers/awr_hunted_modifiers.txt`): display only (no contract penalties since 2026-10-26; `zz_awr_laamp_triggers.txt` removed).
 - **Papal bull** (`awr_hunted_bull_effect`, at The Flight): letter `awr_hunted.10` to every Catholic player ruler.
 - **Apprehension** (`awr_hunted_apprehend_roll_effect`, each province her camp passes through (`on_domicile_moved`), after a start pause: 20 days from The Flight, or 7 days from **Which Way?** (`awr_road.9`, `awr_hunted_chase_begins_effect`). No roll at sea (no county). The **first** attempt is certain (flag `awr_apprehend_first` → 100 %; the AI ruler gets +200 on "Seize her!"), since 2026-11-30):
-  county holder of her location, Catholic, landed, adult, not at war with her (may be at war elsewhere), no truce/family/friend/lover, AI needs opinion of the Pope ≥ 0,
-  each ruler once per 5 years. Chance per province: strong 12 %, medium 6 %, weak 2 %; if the top liege of the county is a player, he is asked, always (100 %); ×0.75 duke, ×0.5 king, ×0.25 emperor.
+  county holder of her location, Catholic (east tier: any faith, #47), landed, adult, not at war with her (may be at war elsewhere), no truce/family/friend/lover, a Catholic AI needs opinion of the Pope ≥ 0,
+  each ruler once per 5 years. Chance per province: strong 12 %, medium 6 %, weak 2 %, east 1 %; if the top liege of the county is a player, he is asked, always (100 %); ×0.75 duke, ×0.5 king, ×0.25 emperor.
   90-day cooldown on Aurora. Ruler gets `awr_hunted.20` (players too); "Seize her!" → Aurora starts vanilla
   `ep3_laamp_apprehend_adventurer_cb` against him (as with vanilla eviction; defeat = imprisoned). Var `awr_apprehender` on Aurora.
 - `awr_hunted.21` (Aurora): if Leon is in camp, `spawn_army` of `awr_valerian_guard` (10 men, `common/men_at_arms_types/awr_maa_types.txt`), tied to the war.
 - **Off the Main Roads** (`awr_back_roads_modifier`): travel speed −25 %, camp travel speed −25 %, from The Flight until her location is in the realm of the holder of e_byzantium (pulse) or Hunted ends.
 - **Escape** (`awr_hunted_escape_check_effect`, 2-day pulse): she must stay 30 days in a row outside the realm of the hunter's top liege (`var:awr_apprehend_realm`, set at war start) in a safe haven (`awr_hunted_safe_haven_trigger`: top liege of her location not Catholic, or opinion of the Pope < 20). Counter `var:awr_escape_days`, reset on return or in a Pope-friendly realm (toasts). Then `end_war = invalidated`, `awr_hunted.22` (Aurora), `awr_hunted.23` ("Escaped", ruler).
-- Event chance per month: strong 8 %, medium 4 %, weak 2 %; 120-day cooldown; each of the 8 events once.
-- `awr_hunted.8` (rumour of her death): tier −1 for a year. Hunted ends with chapter I (`awr_hunted_end_effect`).
+- Event chance per month: strong 8 %, medium 4 %, weak 2 %, east 1 %; 120-day cooldown; each event once. Tiers 2–4: the 8 papal events `.1`–`.8` (`awr_hunted_pick_west_event_effect`). East tier: own events (`awr_hunted_pick_east_event_effect`): `.40` A Generous Host, `.41` A Latin in the Market, `.42` The Toll Bridge; a bad outcome ends the capture cooldown (`awr_hunted_word_spreads_effect`).
+- East tier texts: `awr_hunted.20`, `.21` and `.30` have an `_east` desc (a lord who wants the Pope's gold, not a papal hunter). A non-Catholic ruler asked in `.20` gets flag `awr_pope_gold_hunter` (5 years); with it he may also sell her to the Pope (`awr_aurora_captured_on_action`, `.30`). "Have her taken quietly" only while she is in `world_europe`.
+- `awr_hunted.8` (rumour of her death): tier −1 for a year.
+- **End (#47):** in Jerusalem (`awr_hunted_range_check_effect`, each province: county c_jerusalem → `awr_hunted_end_effect`, toast "The Hunt Is Over"); fallback with chapter II (`awr_aurora_chapter_2_complete_effect`). No longer with chapter I.
 
 ## 3. Followers (`awr_follower_triggers.txt`, `awr_follower_effects.txt`, `events/awr_follower_events.txt`)
 | Key | Event | Where | Position (appointed when possible) |
@@ -85,7 +87,7 @@ After The Flight the camp travels by itself (`events/awr_road_events.txt`, `comm
 4. On arrival: Caravan Master Shabbetai (`awr_follower.2`), camp rests 3 days; 4–7 days later **Contacts in Dalmatia** (`awr_follower.20`, max. 3 asks).
 5. Ship to a coastal city in Ragusa/Croatia. On arrival: Dobroslav (`awr_follower.6`, certain; 25 gold bribe; he brings 500 provisions, `awr_smuggler_provisions_value`, just enough for Constantinople). His gift works only after **Tales by the Fire** (`awr_follower.22`, 60–120 days).
 6. 3–5 days later: **Beyond the Pope's Reach** (`awr_road.6`; Dobroslav, or Irene if he did not come) → travel to Constantinople. On departure the camp gets provisions up to at least 1000 (`awr_road_byz_provisions_floor_value`; playtest 2026-12-01: 0 provisions at Thessaloniki).
-7. On arrival: **The Great Church** (`awr_road.7`): prayer in the Hagia Sophia, first vision, Chapter I ends, Hunted ends.
+7. On arrival: **The Great Church** (`awr_road.7`): prayer in the Hagia Sophia, first vision, Chapter I ends; Hunted goes on (east tier) until Jerusalem.
    Fallback: the travel pulse fires `awr_road.7` whenever she is in Constantinople during Chapter I.
 8. 5–8 days later: **An Empty Purse** (`awr_road.10`, speaker Dobroslav, else Leon, else Irene; since 2026-11-30). The light points to Jerusalem, but gold and provisions are gone:
    - "Then we work first": flag `awr_byz_work`; if fewer than 3 contracts are free near Constantinople (`awr_byz_near_trigger`, 300 px; AI rulers up to king tier, each added to her contacts first: vanilla `valid_laamp_basic_trigger` allows employers above count tier only as contacts), up to 3 new quick contracts
@@ -102,7 +104,7 @@ Flag `awr_road_guided` on Aurora while the chain runs. If the player cancels a t
 
 1 On the Run (goal: flag `awr_aurora_escaped`, set in `awr_road.7`) · 2 Following the Light (50 POI points + 9 followers) ·
 3 An Army to My Name · 4 The Throne of Grass · 5 Now they bow to me · 6 Finale Pax Mundi.
-Hunted runs only in Chapter I. Visions (except Constantinople) and signs on the road only in Chapter II.
+Hunted runs from The Flight until Jerusalem (chapters I and II). Visions (except Constantinople) and signs on the road only in Chapter II.
 
 ## Rest
 

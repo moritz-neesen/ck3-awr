@@ -1,0 +1,9 @@
+﻿# AWR tests for Hunted, east tier (Issue #47). Format: game/tests/_tests.info. Run: console "scripted_tests awr".
+
+# The east tier depends on Constantinople being in the realm of the holder of e_byzantium (awr_hunted_in_byzantium_trigger).
+awr_hunted_east_byzantion_in_byzantine_realm = {
+	title_target = c_byzantion
+	assert = { exists = holder }
+	assert = { exists = title:e_byzantium.holder }
+	expect = { holder.top_liege = title:e_byzantium.holder }
+}
