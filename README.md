@@ -5,7 +5,7 @@ ein Ziel: Rom. Jeder Spieler hat eine Kette von Kapiteln (Decisions), das
 letzte Kapitel ist der Sieg. Die Planung steht im Szenario-Dokument:
 https://claude.ai/code/artifact/d21ea77d-85e1-4458-9b3c-bacfaa03ed12
 
-Getestet gegen CK3 **1.20.x** (By God Alone, "Crozier").
+Für CK3 **1.21.1.1**. Alle Spieler brauchen die DLCs **Roads to Power** und **By God Alone** (Norberts Geschichte).
 
 ---
 
@@ -19,35 +19,31 @@ Am einfachsten: Workshop-Version abonnieren: https://steamcommunity.com/sharedfi
 
 ## Lokale Entwicklung
 
-Das Repo liegt unter `~/projects/alle_wege_nach_rom`. Der Launcher findet
-es über eine `.mod`-Datei im Mod-Ordner des Proton-Präfix:
+Das Repo ist direkt in den Mod-Ordner des Proton-Präfix geklont (seit dem Neuinstallieren am 09.12.2026):
 
 ```
-~/.local/share/Steam/steamapps/compatdata/1158310/pfx/drive_c/users/steamuser/Documents/Paradox Interactive/Crusader Kings III/mod/alle_wege_nach_rom.mod
+~/.local/share/Steam/steamapps/compatdata/1158310/pfx/drive_c/users/steamuser/Documents/Paradox Interactive/Crusader Kings III/mod/alle_wege_nach_rom
 ```
 
-Inhalt:
+Daneben liegt die Launcher-Datei `mod/alle_wege_nach_rom.mod` mit dem Inhalt von `descriptor.mod` plus
 
 ```
-version="0.1.0"
-tags={
-	"Historical"
-	"Events"
-	"Decisions"
-}
-name="Alle Wege führen nach Rom"
-supported_version="1.20.*"
-path="Z:/var/home/mneesen/projects/alle_wege_nach_rom"
+path="C:/users/steamuser/Documents/Paradox Interactive/Crusader Kings III/mod/alle_wege_nach_rom"
 ```
 
-`Z:` ist in Wine/Proton die Wurzel `/` des Linux-Systems. Die `.mod`-Datei
-gehört nicht ins Repo (siehe `.gitignore`), weil der Pfad bei jedem anders ist.
+Der Launcher schreibt den Pfad selbst in diese Form. Nach dem ersten Workshop-Upload heißt der Eintrag
+„Alle Wege führen nach Rom (dev)“. Für Multiplayer-Abende immer die **Workshop-Version** nehmen, nie beide in einer Playlist.
+Die `.mod`-Datei gehört nicht ins Repo (siehe `.gitignore`).
 
-**Windows:** `path="C:/Users/<NAME>/.../alle_wege_nach_rom"` (Vorwärts-Schrägstriche).
+Aktualisieren: `git pull` im Mod-Ordner (das Repo ist öffentlich; Pushen geht vom Laptop aus nicht, siehe `docs/HANDOFF.md`).
+Test-Skripte für die Konsole: `./tools/sync_run.sh` kopiert `tools/run/*.txt` nach `…/Crusader Kings III/run/` (Konsole: `run <datei>`).
+Übersicht für die Arbeit mit Claude: `docs/HANDOFF.md`, Skills in `.claude/skills/`.
 
 ---
 
 ## Struktur
+
+Kurzüberblick; die vollständige Karte der Systeme steht im Skill `awr-implementation`.
 
 | Ordner | Inhalt | Checkliste |
 |---|---|---|
@@ -73,6 +69,7 @@ gehört nicht ins Repo (siehe `.gitignore`), weil der Pfad bei jedem anders ist.
   künftige Paradox-Änderungen. Wenn doch: im Dateikopf vermerken, woher.
 - Workshop-Upload mit `./tools/workshop_upload.sh` (auf dem Laptop, SteamCMD; einmal mit `STEAM_USER` in `tools/workshop.local` anmelden). Lädt nur den committeten Stand hoch, ohne `.git`, `.claude`, `docs`, `tools`, `tests`; nur für Freunde sichtbar. Vorschaubild: `thumbnail.png` (`tools/make_thumbnail.py`).
 - Englische Texte nach den Claude-Skills in `.claude/skills/`: `ck3-event-writing` (Events) und `ck3-ui-text` (Decisions, Tooltips, Konzepte, Modifier, Toasts, Contracts).
+- Effekte, Trigger, Modifier, on_actions nachschlagen: Skill `ck3-script-reference` (script_docs-Logs von 1.21 und Wiki-Seiten).
 - Vanilla-Inhalte ändern (Datei, Key, Priorität): Skill `ck3-overrides`; Liste unserer Overrides in `docs/override_rules.md`.
 
 ## Enthaltene Mods

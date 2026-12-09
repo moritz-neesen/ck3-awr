@@ -15,7 +15,7 @@ Read this file first, then `.claude/skills/awr-implementation/SKILL.md`.
 
 - CK3 multiplayer scenario, start 15.09.1066, six players, one goal: Rome. Each player has a chapter story (story cycle, chapter decisions, goals, finale; the first to finish the finale wins).
 - Characters: Aurora (Moritz, custom character, daughter of Count Sergios of Naples), Mathilde (7757), Otto of Meissen (7060), Nikephoros Botaneiates (1740), Nizar (41706, Fatimid prince, Diwan governor of Jerusalem), Norbert von Salm (custom, adventurer, `awr_norbert`).
-- Game version: **CK3 1.21.1.1**. The README still says 1.20 and an old repository path (`~/projects/...`); both are out of date.
+- Game version: **CK3 1.21.1.1**. 
 - Planning documents (claude.ai, not in the repository):
   - Aurora plan (Claude Doc "Aurora – Plan"): https://claude.ai/artifact/NPWXvk3zLMuPDZ58GsnVr4
   - Scenario document: https://claude.ai/code/artifact/d21ea77d-85e1-4458-9b3c-bacfaa03ed12
@@ -42,13 +42,13 @@ On 2026-12-09 the game was reinstalled and the whole CK3 user folder was deleted
 
 ## 4. Skills
 
-In the repository (`.claude/skills/`, Claude Code loads them):
+In the repository (`.claude/skills/`, Claude Code loads them; all five):
 - `awr-implementation`: map of the 13 AWR systems, shared helpers, naming, work order for one issue, known traps, **tiger false alarms**. Read before any script change.
 - `ck3-event-writing`: event text (title, description, options) in vanilla style, no LLM hallmarks, no game mechanics in event text.
 - `ck3-ui-text`: decisions, tooltips, concepts, modifiers, traits, toasts, contracts.
 - `ck3-overrides`: how to change vanilla content (file vs key, LIOS/FIOS, priorities, `replace/` for loc); list of AWR overrides in `docs/override_rules.md`.
 
-Not in the repository: `ck3-script-reference` (the game's `script_docs` logs for effects, triggers, modifiers, on_actions, custom loc, data types, plus 53 wiki pages and `scripts/lookup.py`; about 6 MB). It is a claude.ai skill of the user. If this session does not list it, ask the user to install it, or regenerate the logs in the game with the console command `script_docs` (output in `…/Crusader Kings III/logs/`).
+- `ck3-script-reference`: the game's `script_docs` logs (effects, triggers, modifiers, on_actions, custom loc, data types) plus 53 wiki pages (CC BY-SA 3.0) and `scripts/lookup.py`. Check every effect and trigger name here. To refresh the logs after a game update: console command `script_docs`, output in `…/Crusader Kings III/logs/` (steps in its SKILL.md).
 
 Conventions: `docs/conventions.md`. Script and loc files are UTF-8 **with BOM**. Commit messages end with the attribution lines that the session gives.
 
@@ -92,5 +92,5 @@ Open issues on 2026-12-09 (priority 1 = first):
 ## 9. First steps for the new session
 
 1. `git pull` and read this file, `.claude/skills/awr-implementation/SKILL.md` and `docs/conventions.md`.
-2. Check that the skills load (section 4) and that tiger can be built.
+2. Check that the five skills load (section 4) and that tiger can be built.
 3. Ask the user which item of section 8 comes first.
