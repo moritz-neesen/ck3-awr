@@ -1,0 +1,1115 @@
+﻿# Alle Wege führen nach Rom – Stammes-Aufträge (Issue #64, Plan 3.6): Kapitel IV, die Stämme sammeln
+# Ablauf und Zustand: common/scripted_effects/awr_tribe_effects.txt
+#   .1   Ankunft beim Stamm (Text nach Art: frei, Opfer des Khans, fürchtet ihn, Rückkehr)
+#   .2   Der Stamm reitet mit ihr (Auftrag erfüllt) · .3 Der Stamm bleibt fern (Auftrag gescheitert)
+#   .10–.23 Situationen aus dem Vorrat (Plan 3.6): je guter Weg (Achtung), leichter Weg (Gold oder Gewalt, "bemerkt"),
+#        schlechter Weg (Beleidigung). Helfer aus dem Gefolge in scope:awr_tribe_helper.
+#   .40  Ankunft bei den Ingenieuren · .41–.43 ihre drei Situationen (Familien, Schuld, Schwur wegen der Song)
+#   .100 versteckt: Puls (neuer Stamm, Ziel erreicht)
+namespace = awr_tribe
+
+# ===== Ankunft, Ende =====
+
+# .1 – Ankunft beim Stamm
+awr_tribe.1 = {
+	type = character_event
+	title = awr_tribe.1.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_tribe_chief = { has_character_flag = awr_tribe_returning } }
+				desc = awr_tribe.1.desc_return
+			}
+			triggered_desc = {
+				trigger = { scope:awr_tribe_chief = { var:awr_tribe_kind ?= flag:victims } }
+				desc = awr_tribe.1.desc_victims
+			}
+			triggered_desc = {
+				trigger = { scope:awr_tribe_chief = { var:awr_tribe_kind ?= flag:afraid } }
+				desc = awr_tribe.1.desc_afraid
+			}
+			desc = awr_tribe.1.desc_free
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = personality_rational
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		var:awr_tribe_chief = { save_scope_as = awr_tribe_chief }
+		awr_log_effect = { MSG = "Event awr_tribe.1 (Ankunft beim Stamm)" }
+	}
+
+	option = {
+		name = awr_tribe.1.a
+		custom_tooltip = awr_tribe_how_tt
+		custom_tooltip = awr_tribe_count_tt
+		hidden_effect = { awr_tribe_next_effect = yes }
+	}
+}
+
+# .2 – Der Stamm reitet mit ihr
+awr_tribe.2 = {
+	type = character_event
+	title = awr_tribe.2.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_tribe_chief = { has_character_flag = awr_tribe_engineer } }
+				desc = awr_tribe.2.desc_engineers
+			}
+			triggered_desc = {
+				trigger = { var:awr_tribe_score >= awr_tribe_needed_critical_value }
+				desc = awr_tribe.2.desc_critical
+			}
+			desc = awr_tribe.2.desc
+		}
+	}
+	theme = martial
+	override_background = { reference = mpo_steppe_evening }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = personality_honorable
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		var:awr_tribe_chief = { save_scope_as = awr_tribe_chief }
+		awr_log_effect = { MSG = "Event awr_tribe.2 (Stamm reitet mit ihr)" }
+	}
+
+	option = {
+		name = awr_tribe.2.a
+		if = {
+			limit = { scope:awr_tribe_chief = { has_character_flag = awr_tribe_engineer } }
+			awr_tribe_complete_effect = { REWARD = success_standard }
+		}
+		else_if = {
+			limit = { var:awr_tribe_score >= awr_tribe_needed_critical_value }
+			awr_tribe_complete_effect = { REWARD = success_critical }
+		}
+		else = {
+			awr_tribe_complete_effect = { REWARD = success_standard }
+		}
+	}
+}
+
+# .3 – Der Stamm bleibt fern
+awr_tribe.3 = {
+	type = character_event
+	title = awr_tribe.3.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_tribe_chief = { has_character_flag = awr_tribe_engineer } }
+				desc = awr_tribe.3.desc_engineers
+			}
+			triggered_desc = {
+				trigger = { has_character_flag = awr_tribe_offence }
+				desc = awr_tribe.3.desc_offence
+			}
+			desc = awr_tribe.3.desc
+		}
+	}
+	theme = unfriendly
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = disappointed
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = dismissal
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		var:awr_tribe_chief = { save_scope_as = awr_tribe_chief }
+		awr_log_effect = { MSG = "Event awr_tribe.3 (Stamm bleibt fern)" }
+	}
+
+	option = {
+		name = awr_tribe.3.a
+		awr_tribe_complete_effect = { REWARD = failure_standard }
+	}
+}
+
+# ===== Situationen (Vorrat, Plan 3.6) =====
+
+# .10 – Der Gast in der Jurte (Achtung; Diplomatie; Helfer: der Reiter)
+awr_tribe.10 = {
+	type = character_event
+	title = awr_tribe.10.t
+	desc = {
+		desc = awr_tribe.10.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.10.help
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = mpo_tent_interior_mongol }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = personality_honorable
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 10 }
+		awr_tribe_helper_effect = { FLAG = awr_steppe_rider }
+	}
+
+	option = { # gut: über die Schwelle, Platz nach Weisung
+		name = awr_tribe.10.a
+		awr_tribe_good_way_effect = { SKILL = diplomacy FAIL = none }
+	}
+	option = { # leicht: Seide zuerst
+		name = awr_tribe.10.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: wie in jede Halle
+		name = awr_tribe.10.c
+		add_prestige = minor_prestige_gain
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .11 – Geschenke unter Gleichen (Achtung; Verwaltung; Helfer: Farrukhzad)
+awr_tribe.11 = {
+	type = character_event
+	title = awr_tribe.11.t
+	desc = {
+		desc = awr_tribe.11.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.11.help
+		}
+	}
+	theme = stewardship
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = personality_bold
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 11 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_merchant }
+	}
+
+	option = { # gut: das Richtige aus den Wagen
+		name = awr_tribe.11.a
+		awr_tribe_good_way_effect = { SKILL = stewardship FAIL = none }
+	}
+	option = { # leicht: Silber
+		name = awr_tribe.11.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: danken und behalten
+		name = awr_tribe.11.c
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .12 – Geschichten am Feuer (Achtung; Gelehrsamkeit; Helfer: Peire; Vorteil: viele gesehene Orte)
+awr_tribe.12 = {
+	type = character_event
+	title = awr_tribe.12.t
+	desc = {
+		desc = awr_tribe.12.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.12.help
+		}
+	}
+	theme = learning
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = {
+		character = root
+		animation = storyteller
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = interested
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 12 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_bard }
+	}
+
+	option = { # gut: vom Licht erzählen
+		name = awr_tribe.12.a
+		if = {
+			limit = {
+				exists = var:awr_poi_visited
+				var:awr_poi_visited >= 15
+			}
+			save_scope_value_as = { name = awr_tribe_bonus value = yes }
+			custom_tooltip = awr_tribe_bonus_poi_tt
+		}
+		awr_tribe_good_way_effect = { SKILL = learning FAIL = none }
+	}
+	option = { # leicht: ein Fest ausgeben
+		name = awr_tribe.12.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: müde
+		name = awr_tribe.12.c
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .13 – Trauer (nur Opfer des Khans; Achtung ohne Probe; Helfer: der Reiter, Nikolaos)
+awr_tribe.13 = {
+	type = character_event
+	title = awr_tribe.13.t
+	desc = {
+		desc = awr_tribe.13.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.13.help
+		}
+	}
+	theme = death
+	override_background = { reference = mpo_steppe_evening }
+	left_portrait = {
+		character = root
+		animation = grief
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = sadness
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 13 }
+		awr_tribe_helper_effect = { FLAG = awr_steppe_rider }
+		awr_tribe_helper_effect = { FLAG = awr_follower_chaplain }
+	}
+
+	option = { # gut: ein Stein für Leon, einer für ihre Toten
+		name = awr_tribe.13.a
+		add_piety = minor_piety_gain
+		stress_impact = {
+			compassionate = minor_stress_impact_loss
+		}
+		awr_tribe_result_effect = { RESULT = respect }
+	}
+	option = { # leicht: Pferde für die Witwen
+		name = awr_tribe.13.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: Trauer hält den Khan nicht auf
+		name = awr_tribe.13.c
+		add_martial_lifestyle_xp = minor_lifestyle_xp
+		stress_impact = {
+			compassionate = minor_stress_impact_gain
+		}
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .14 – Der Schamane (einmal im Spiel; die verschleierte Gestalt, Linie "shaman"; Achtung ohne Probe)
+awr_tribe.14 = {
+	type = character_event
+	title = awr_tribe.14.t
+	desc = awr_tribe.14.desc
+	theme = faith
+	override_background = { reference = mpo_tent_interior_mongol }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:awr_stranger
+		animation = storyteller
+		outfit_tags = { western_stealth_hood }
+		hide_info = yes
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 14 }
+		awr_stranger_ensure_effect = yes
+		add_character_flag = awr_stranger_seen_shaman
+		change_variable = { name = awr_stranger_count add = 1 }
+	}
+
+	option = { # gut: bleiben, bis das Feuer herunterbrennt
+		name = awr_tribe.14.a
+		add_learning_lifestyle_xp = minor_lifestyle_xp
+		awr_tribe_result_effect = { RESULT = respect }
+	}
+	option = { # leicht: höflich zuhören, bald gehen
+		name = awr_tribe.14.b
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: kein heidnischer Rauch
+		name = awr_tribe.14.c
+		add_piety = minor_piety_gain
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .15 – Das Sommerfest (Mitmachen; Kampfkraft; Helfer: Vardan, der Reiter; Leons Lektion 6 zum Ringen).
+# Wer mitmacht und verliert, wird trotzdem "bemerkt": mit Ehre zu versuchen zählt mehr als zu siegen.
+awr_tribe.15 = {
+	type = character_event
+	title = awr_tribe.15.t
+	desc = {
+		desc = awr_tribe.15.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.15.help
+		}
+	}
+	theme = martial
+	override_background = { reference = mpo_steppe_evening }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = laugh
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 15 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_huntsman }
+		awr_tribe_helper_effect = { FLAG = awr_steppe_rider }
+	}
+
+	option = { # gut: selbst schießen
+		name = awr_tribe.15.a
+		awr_tribe_good_way_effect = { SKILL = prowess FAIL = noted }
+	}
+	option = { # gut: ringen wie Leon es lehrte (ab Lektion 6, "The Bigger Man")
+		name = awr_tribe.15.b
+		trigger = {
+			exists = var:awr_leon_lessons
+			var:awr_leon_lessons >= 6
+		}
+		save_scope_value_as = { name = awr_tribe_bonus value = yes }
+		custom_tooltip = awr_tribe_bonus_leon_tt
+		awr_tribe_good_way_effect = { SKILL = prowess FAIL = noted }
+	}
+	option = { # leicht: Preise stiften
+		name = awr_tribe.15.c
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: aus dem Zelt zusehen
+		name = awr_tribe.15.d
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .16 – Die große Treibjagd (Mitmachen; Kriegsführung; Helfer: Vardan)
+awr_tribe.16 = {
+	type = character_event
+	title = awr_tribe.16.t
+	desc = {
+		desc = awr_tribe.16.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.16.help
+		}
+	}
+	theme = hunt_activity
+	override_background = { reference = mpo_hunt_steppe }
+	left_portrait = {
+		character = root
+		animation = marshal
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = personality_bold
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 16 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_huntsman }
+	}
+
+	option = { # gut: die Linie halten
+		name = awr_tribe.16.a
+		awr_tribe_good_way_effect = { SKILL = martial FAIL = none }
+	}
+	option = { # leicht: Treiber bezahlen
+		name = awr_tribe.16.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: der Hirsch gehört mir
+		name = awr_tribe.16.c
+		add_prestige = minor_prestige_gain
+		add_prowess_skill = 1
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .17 – Wölfe an der Herde (ihre Sorgen; Kampfkraft; Helfer: Vardan)
+awr_tribe.17 = {
+	type = character_event
+	title = awr_tribe.17.t
+	desc = {
+		desc = awr_tribe.17.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.17.help
+		}
+	}
+	theme = hunt_activity
+	override_background = { reference = wilderness_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_bold
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = worry
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 17 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_huntsman }
+	}
+
+	option = { # gut: nach Monduntergang auf sie warten
+		name = awr_tribe.17.a
+		awr_tribe_good_way_effect = { SKILL = prowess FAIL = none }
+	}
+	option = { # leicht: Hirten für Fackelwachen bezahlen
+		name = awr_tribe.17.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: Sache der Hirten
+		name = awr_tribe.17.c
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .18 – Ein harter Winter (ihre Sorgen; Vorräte teilen; Helfer: Dobroslav, Shabbetai)
+awr_tribe.18 = {
+	type = character_event
+	title = awr_tribe.18.t
+	desc = {
+		desc = awr_tribe.18.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.18.help
+		}
+	}
+	theme = stewardship
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = sadness
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 18 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_smuggler }
+		awr_tribe_helper_effect = { FLAG = awr_follower_caravan }
+	}
+
+	option = { # gut: die Vorräte teilen
+		name = awr_tribe.18.a
+		trigger = { domicile ?= { provisions >= awr_tribe_provisions_value } }
+		show_as_unavailable = { always = yes }
+		domicile ?= {
+			change_provisions = {
+				value = awr_tribe_provisions_value
+				multiply = -1
+			}
+		}
+		awr_tribe_result_effect = { RESULT = respect }
+	}
+	option = { # gut, mit Helfer: Heu finden
+		name = awr_tribe.18.b
+		trigger = { exists = scope:awr_tribe_helper }
+		awr_tribe_good_way_effect = { SKILL = stewardship FAIL = none }
+	}
+	option = { # leicht: Heu kaufen
+		name = awr_tribe.18.c
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: unsere Vorräte für unsere Reiter
+		name = awr_tribe.18.d
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .19 – Gestohlene Pferde (ihre Sorgen; Kriegsführung; Helfer: Vardan, Dobroslav;
+# Vorteil: sie weiß, wie der Khan kämpft, Flag awr_steppe_news_khan_tactics aus #58)
+awr_tribe.19 = {
+	type = character_event
+	title = awr_tribe.19.t
+	desc = {
+		desc = awr_tribe.19.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.19.help
+		}
+	}
+	theme = martial
+	override_background = { reference = wilderness_steppe }
+	left_portrait = {
+		character = root
+		animation = anger
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = rage
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 19 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_huntsman }
+		awr_tribe_helper_effect = { FLAG = awr_follower_smuggler }
+	}
+
+	option = { # gut: hinterher, jetzt
+		name = awr_tribe.19.a
+		if = {
+			limit = { has_character_flag = awr_steppe_news_khan_tactics }
+			save_scope_value_as = { name = awr_tribe_bonus value = yes }
+			custom_tooltip = awr_tribe_bonus_khan_tt
+		}
+		awr_tribe_good_way_effect = { SKILL = martial FAIL = none }
+	}
+	option = { # leicht: die Herde zurückkaufen
+		name = awr_tribe.19.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: Pferde lassen sich ersetzen
+		name = awr_tribe.19.c
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .20 – Ein krankes Kind (ihre Sorgen; Gelehrsamkeit; Helfer: Rodelinda)
+awr_tribe.20 = {
+	type = character_event
+	title = awr_tribe.20.t
+	desc = {
+		desc = awr_tribe.20.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.20.help
+		}
+	}
+	theme = medicine
+	override_background = { reference = mpo_tent_interior_mongol }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = beg
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 20 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_scholar }
+	}
+
+	option = { # gut: das Kind ansehen
+		name = awr_tribe.20.a
+		awr_tribe_good_way_effect = { SKILL = learning FAIL = none }
+	}
+	option = { # leicht: einen Heiler holen lassen
+		name = awr_tribe.20.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: Angst um das eigene Lager
+		name = awr_tribe.20.c
+		stress_impact = {
+			compassionate = minor_stress_impact_gain
+		}
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .21 – Streit um einen Brunnen (ihre Sorgen; Diplomatie; Helfer: Nikolaos; Vorteil: gerecht)
+awr_tribe.21 = {
+	type = character_event
+	title = awr_tribe.21.t
+	desc = {
+		desc = awr_tribe.21.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.21.help
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = debating
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = worry
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 21 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_chaplain }
+	}
+
+	option = { # gut: beide hören, dann urteilen
+		name = awr_tribe.21.a
+		if = {
+			limit = { has_trait = just }
+			save_scope_value_as = { name = awr_tribe_bonus value = yes }
+			custom_tooltip = awr_tribe_bonus_just_tt
+		}
+		awr_tribe_good_way_effect = { SKILL = diplomacy FAIL = none }
+	}
+	option = { # leicht (Gewalt): wer das Messer zieht, bekommt es mit mir zu tun
+		name = awr_tribe.21.b
+		add_dread = miniscule_dread_gain
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: die stärkere Sippe zahlt
+		name = awr_tribe.21.c
+		add_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .22 – Ein Pferdehandel geht schief (ihre Sorgen; Verwaltung; Helfer: Shabbetai)
+awr_tribe.22 = {
+	type = character_event
+	title = awr_tribe.22.t
+	desc = {
+		desc = awr_tribe.22.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.22.help
+		}
+	}
+	theme = stewardship
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = anger
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 22 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_caravan }
+	}
+
+	option = { # gut: ein Preis für beide
+		name = awr_tribe.22.a
+		awr_tribe_good_way_effect = { SKILL = stewardship FAIL = none }
+	}
+	option = { # leicht: den Unterschied selbst zahlen
+		name = awr_tribe.22.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: nicht mein Streit
+		name = awr_tribe.22.c
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .23 – Ein Antrag (ihre Sorgen; Diplomatie; Helferin: Irene). Ungeschickt abgelehnt ist auch eine Beleidigung.
+awr_tribe.23 = {
+	type = character_event
+	title = awr_tribe.23.t
+	desc = {
+		desc = awr_tribe.23.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.23.help
+		}
+	}
+	theme = marriage
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = happiness
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = {
+		awr_tribe_in_progress_trigger = yes
+		is_married = no
+	}
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 23 }
+		awr_tribe_helper_irene_effect = yes
+	}
+
+	option = { # gut: danken und behutsam ablehnen
+		name = awr_tribe.23.a
+		awr_tribe_good_way_effect = { SKILL = diplomacy FAIL = offence }
+	}
+	option = { # leicht: ablehnen und dem Jungen ihr bestes Pferd schenken
+		name = awr_tribe.23.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: lachen
+		name = awr_tribe.23.c
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# ===== Die Ingenieure =====
+
+# .40 – Ankunft bei den Ingenieuren
+awr_tribe.40 = {
+	type = character_event
+	title = awr_tribe.40.t
+	desc = {
+		first_valid = {
+			triggered_desc = {
+				trigger = { scope:awr_tribe_chief = { has_character_flag = awr_tribe_returning } }
+				desc = awr_tribe.40.desc_return
+			}
+			desc = awr_tribe.40.desc
+		}
+	}
+	theme = stewardship
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = interested
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = personality_rational
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		var:awr_tribe_chief = { save_scope_as = awr_tribe_chief }
+		awr_log_effect = { MSG = "Event awr_tribe.40 (Ankunft bei den Ingenieuren)" }
+	}
+
+	option = {
+		name = awr_tribe.40.a
+		custom_tooltip = awr_tribe_how_tt
+		hidden_effect = { awr_tribe_next_effect = yes }
+	}
+}
+
+# .41 – Brot für die Familien
+awr_tribe.41 = {
+	type = character_event
+	title = awr_tribe.41.t
+	desc = awr_tribe.41.desc
+	theme = stewardship
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = worry
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = personality_rational
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 41 }
+	}
+
+	option = { # gut: sie essen mit uns
+		name = awr_tribe.41.a
+		trigger = { domicile ?= { provisions >= awr_tribe_provisions_value } }
+		show_as_unavailable = { always = yes }
+		domicile ?= {
+			change_provisions = {
+				value = awr_tribe_provisions_value
+				multiply = -1
+			}
+		}
+		awr_tribe_result_effect = { RESULT = respect }
+	}
+	option = { # leicht: Korn und Filz kaufen
+		name = awr_tribe.41.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: Ingenieure, nicht ihre Großmütter
+		name = awr_tribe.41.c
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .42 – Eine Schuld bei einem Herrn der Liao (Helfer: Dobroslav)
+awr_tribe.42 = {
+	type = character_event
+	title = awr_tribe.42.t
+	desc = {
+		desc = awr_tribe.42.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.42.help
+		}
+	}
+	theme = intrigue
+	override_background = { reference = mpo_camp_steppe }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = worry
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 42 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_smuggler }
+	}
+
+	option = { # gut: zahlen, was sie schulden
+		name = awr_tribe.42.a
+		trigger = { gold >= awr_tribe_gold_large_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_large_value
+		awr_tribe_result_effect = { RESULT = respect }
+	}
+	option = { # gut, mit Helfer: herausfinden, was der Herr wirklich will
+		name = awr_tribe.42.b
+		trigger = { exists = scope:awr_tribe_helper }
+		awr_tribe_good_way_effect = { SKILL = intrigue FAIL = none }
+	}
+	option = { # leicht (Gewalt): ein ruhiges Wort mit meinen Reitern
+		name = awr_tribe.42.c
+		add_dread = miniscule_dread_gain
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: das tote Reich soll selbst eintreiben
+		name = awr_tribe.42.d
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# .43 – Nicht gegen die Song (Helfer: Nikolaos als Zeuge)
+awr_tribe.43 = {
+	type = character_event
+	title = awr_tribe.43.t
+	desc = {
+		desc = awr_tribe.43.desc
+		triggered_desc = {
+			trigger = { exists = scope:awr_tribe_helper }
+			desc = awr_tribe.43.help
+		}
+	}
+	theme = diplomacy
+	override_background = { reference = mpo_campfire_steppe }
+	left_portrait = {
+		character = root
+		animation = personality_honorable
+	}
+	right_portrait = {
+		character = scope:awr_tribe_chief
+		animation = worry
+	}
+	lower_right_portrait = {
+		character = scope:awr_tribe_helper
+		trigger = { exists = scope:awr_tribe_helper }
+	}
+
+	trigger = { awr_tribe_in_progress_trigger = yes }
+
+	immediate = {
+		awr_tribe_situation_start_effect = { N = 43 }
+		awr_tribe_helper_effect = { FLAG = awr_follower_chaplain }
+	}
+
+	option = { # gut: schwören auf das Schwert des Vaters
+		name = awr_tribe.43.a
+		awr_tribe_good_way_effect = { SKILL = diplomacy FAIL = none }
+	}
+	option = { # leicht: ein Pfand in Silber
+		name = awr_tribe.43.b
+		trigger = { gold >= awr_tribe_gold_value }
+		show_as_unavailable = { always = yes }
+		remove_short_term_gold = awr_tribe_gold_value
+		awr_tribe_result_effect = { RESULT = noted }
+	}
+	option = { # schlecht: keine Versprechen
+		name = awr_tribe.43.c
+		awr_tribe_result_effect = { RESULT = offence }
+	}
+}
+
+# ===== Puls =====
+
+# .100 – versteckt: Ziel erreicht? Neuer Stamm, Ingenieure (awr_tribe_pulse_effect)
+awr_tribe.100 = {
+	type = character_event
+	hidden = yes
+
+	trigger = { awr_tribe_gathering_trigger = yes }
+
+	immediate = {
+		awr_tribe_pulse_effect = yes
+	}
+}

@@ -1,0 +1,206 @@
+﻿# Alle Wege führen nach Rom – Stammes-Aufträge (Issue #64, Plan 3.6). Nur für Aurora, nur per Skript erstellt
+# (awr_tribe_create_contract_effect); Gewicht 0 und eigene Gruppe: Vanilla verteilt sie nie.
+# Auftraggeber: der Häuptling (Pool-Figur am Lagerplatz). Sie reitet hin und nimmt dort an (travel = yes);
+# dann laufen die Situationen als Events (events/awr_tribe_events.txt), das letzte Event schließt den Auftrag ab.
+# Lohn: success_standard (Achtung reicht), success_critical (alles auf dem guten Weg), failure_standard (bleibt fern).
+
+awr_tribe_contract = {
+	group = awr_tribe_contracts_group
+	icon = "gfx/interface/icons/regimenttypes/horse_archers.dds"
+	travel = yes
+	use_diplomatic_range = no
+
+	weight = { value = 0 }
+
+	valid_to_create = {
+		character:awr_aurora ?= root
+		awr_tribe_gathering_trigger = yes
+		scope:employer ?= { has_character_flag = awr_tribe_chief }
+	}
+	valid_to_accept = {
+		character:awr_aurora ?= root
+		awr_tribe_gathering_trigger = yes
+		is_imprisoned = no
+		custom_description = {
+			text = awr_tribe_not_busy_trigger_tt
+			NOT = { awr_tribe_in_progress_trigger = yes }
+		}
+	}
+	# Nicht angenommen: verschwindet, wenn der Häuptling stirbt, das Ziel erreicht ist oder sie weit weg zieht
+	valid_to_keep = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		character:awr_aurora ?= { awr_tribe_gathering_trigger = yes }
+		task_contract_location = {
+			squared_distance = {
+				target = character:awr_aurora.location
+				value < awr_tribe_keep_radius_sq_value
+			}
+		}
+	}
+	# Angenommen: bis die Situationen durch sind
+	valid_to_continue = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		task_contract_taker ?= { is_alive = yes }
+	}
+
+	on_accepted = {
+		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
+		task_contract_employer = { save_scope_as = awr_tribe_chief }
+		task_contract_taker = { awr_tribe_begin_effect = yes }
+	}
+	on_completed = {
+		task_contract_employer ?= {
+			remove_character_flag = awr_tribe_open
+			if = {
+				limit = { has_character_flag = awr_tribe_returning }
+				remove_character_flag = awr_tribe_returning
+			}
+		}
+		task_contract_taker ?= { awr_tribe_cleanup_effect = yes }
+	}
+	on_invalidated = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_tribe_open }
+				remove_character_flag = awr_tribe_open
+			}
+			if = {
+				limit = { has_character_flag = awr_tribe_returning }
+				remove_character_flag = awr_tribe_returning
+			}
+		}
+		task_contract_taker ?= {
+			if = {
+				limit = { exists = var:awr_tribe_chief }
+				awr_tribe_cleanup_effect = yes
+			}
+		}
+		awr_log_effect = { MSG = "Stämme: Auftrag verfallen" }
+	}
+
+	task_contract_reward = {
+		success_standard = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_tribe_chief }
+				task_contract_taker = { awr_tribe_reward_effect = { SIZE = 3 } }
+			}
+		}
+		success_critical = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_tribe_chief }
+				task_contract_taker = { awr_tribe_reward_effect = { SIZE = 4 } }
+			}
+		}
+		failure_standard = {
+			positive = no
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_failure_on_contract" }
+				task_contract_employer = { save_scope_as = awr_tribe_chief }
+				task_contract_taker = { awr_tribe_failure_effect = yes }
+			}
+		}
+	}
+}
+
+# "Die Ingenieure": Han- und Kitan-Belagerungsingenieure auf der Flucht vor dem Krieg des Khans (einmal im Spiel)
+awr_tribe_engineers_contract = {
+	group = awr_tribe_contracts_group
+	icon = "gfx/interface/icons/regimenttypes/siege_tower.dds"
+	travel = yes
+	use_diplomatic_range = no
+
+	weight = { value = 0 }
+
+	valid_to_create = {
+		character:awr_aurora ?= root
+		awr_tribe_gathering_trigger = yes
+		scope:employer ?= { has_character_flag = awr_tribe_engineer }
+	}
+	valid_to_accept = {
+		character:awr_aurora ?= root
+		awr_tribe_gathering_trigger = yes
+		is_imprisoned = no
+		custom_description = {
+			text = awr_tribe_not_busy_trigger_tt
+			NOT = { awr_tribe_in_progress_trigger = yes }
+		}
+	}
+	valid_to_keep = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		character:awr_aurora ?= { awr_tribe_gathering_trigger = yes }
+		task_contract_location = {
+			squared_distance = {
+				target = character:awr_aurora.location
+				value < awr_tribe_keep_radius_sq_value
+			}
+		}
+	}
+	valid_to_continue = {
+		exists = task_contract_employer
+		task_contract_employer = { is_alive = yes }
+		task_contract_taker ?= { is_alive = yes }
+	}
+
+	on_accepted = {
+		task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_accept_contract" }
+		task_contract_employer = { save_scope_as = awr_tribe_chief }
+		task_contract_taker = { awr_tribe_begin_effect = yes }
+	}
+	on_completed = {
+		task_contract_employer ?= {
+			remove_character_flag = awr_tribe_open
+			if = {
+				limit = { has_character_flag = awr_tribe_returning }
+				remove_character_flag = awr_tribe_returning
+			}
+		}
+		task_contract_taker ?= { awr_tribe_cleanup_effect = yes }
+	}
+	on_invalidated = {
+		task_contract_employer ?= {
+			if = {
+				limit = { has_character_flag = awr_tribe_open }
+				remove_character_flag = awr_tribe_open
+			}
+			if = {
+				limit = { has_character_flag = awr_tribe_returning }
+				remove_character_flag = awr_tribe_returning
+			}
+		}
+		task_contract_taker ?= {
+			if = {
+				limit = { exists = var:awr_tribe_chief }
+				awr_tribe_cleanup_effect = yes
+			}
+		}
+		awr_log_effect = { MSG = "Stämme: Auftrag der Ingenieure verfallen" }
+	}
+
+	task_contract_reward = {
+		success_standard = {
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_success_on_contract" }
+				task_contract_employer = { save_scope_as = awr_tribe_chief }
+				task_contract_taker = { awr_tribe_engineers_reward_effect = { SIZE = 3 } }
+			}
+		}
+		failure_standard = {
+			positive = no
+			should_print_on_complete = yes
+			effect = {
+				task_contract_taker = { play_sound_effect = "event:/DLC/EP3/SFX/UI/Contracts/ep3_ui_contracts_failure_on_contract" }
+				task_contract_employer = { save_scope_as = awr_tribe_chief }
+				task_contract_taker = { awr_tribe_failure_effect = yes }
+			}
+		}
+	}
+}

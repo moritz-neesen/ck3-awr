@@ -1,0 +1,2 @@
+﻿# AWR-Test Aurora: Kapitel IV, ein Stamm reitet sofort mit ihr: 300 Berittene Bogenschützen (#64)
+awr_test_aurora_tribe_join_effect = yes

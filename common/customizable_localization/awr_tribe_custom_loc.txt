@@ -1,0 +1,14 @@
+﻿# Alle Wege führen nach Rom – Stammes-Aufträge (Issue #64): Zeile im Geschichtsfenster, Kapitel IV.
+# Scope: Besitzer der Geschichte. Nutzung: [Story.GetOwner.Custom('AwrAuroraTribesLine')]
+
+AwrAuroraTribesLine = {
+	type = character
+	text = {
+		trigger = { awr_tribes_gathered_trigger = yes }
+		localization_key = awr_aurora_line_tribes_ok
+	}
+	text = {
+		fallback = yes
+		localization_key = awr_aurora_line_tribes_no
+	}
+}

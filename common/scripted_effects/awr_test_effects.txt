@@ -808,3 +808,79 @@ awr_test_aurora_somnath_effect = {
 		awr_log_effect = { MSG = "Test: Aurora, Somnath mit Beichte" }
 	}
 }
+
+# --- Stammes-Aufträge (#64) ---
+
+# Scope: Aurora. Zustand nach dem Schwur ohne Events (falls nötig): Flag, Lagerzweck Söldner, Kapitel IV; Sammeln an
+awr_test_aurora_tribes_prepare_effect = {
+	if = {
+		limit = { NOT = { awr_oath_sworn_trigger = yes } }
+		if = {
+			limit = {
+				any_owned_story = {
+					story_type = awr_story_aurora
+					var:awr_chapter < 4
+				}
+			}
+			random_owned_story = {
+				limit = { story_type = awr_story_aurora }
+				awr_test_story_set_chapter_effect = { N = 4 }
+			}
+			awr_test_aurora_after_chapter_1_state_effect = yes
+		}
+		add_character_flag = awr_oath_sworn
+		awr_oath_camp_purpose_effect = yes
+	}
+	if = {
+		limit = { has_character_flag = awr_tribes_gathered }
+		remove_character_flag = awr_tribes_gathered
+	}
+	awr_tribe_start_effect = yes
+}
+
+# Scope: Aurora. Sofort ein Stammes-Auftrag in der Nähe (wenn keiner offen ist)
+awr_test_aurora_tribes_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_test_aurora_tribes_prepare_effect = yes
+		awr_tribe_spawn_effect = yes
+		awr_log_effect = { MSG = "Test: Stammes-Auftrag (awr_tribe_spawn_effect)" }
+	}
+}
+
+# Scope: Aurora. Sofort der Auftrag der Ingenieure in der Nähe (ohne Krieg des Khans und ohne ersten Stamm)
+awr_test_aurora_engineers_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_test_aurora_tribes_prepare_effect = yes
+		if = {
+			limit = {
+				NOT = { has_character_flag = awr_tribe_engineers_joined }
+				NOT = { awr_tribe_engineers_open_trigger = yes }
+			}
+			awr_tribe_find_place_effect = yes
+			if = {
+				limit = { exists = scope:awr_tribe_place }
+				awr_tribe_create_engineer_effect = yes
+				awr_tribe_create_contract_effect = { TYPE = awr_tribe_engineers_contract }
+			}
+		}
+		awr_log_effect = { MSG = "Test: Auftrag der Ingenieure" }
+	}
+}
+
+# Scope: Aurora. Ein Stamm reitet sofort mit ihr (Lohn ohne Auftrag), z. B. um schnell auf 4000 zu kommen
+awr_test_aurora_tribe_join_effect = {
+	if = {
+		limit = { character:awr_aurora ?= this }
+		awr_test_aurora_tribes_prepare_effect = yes
+		awr_tribe_find_place_effect = yes
+		if = {
+			limit = { exists = scope:awr_tribe_place }
+			awr_tribe_create_chief_effect = yes
+			scope:awr_tribe_new_chief = { save_scope_as = awr_tribe_chief }
+			awr_tribe_reward_effect = { SIZE = 3 }
+		}
+		awr_log_effect = { MSG = "Test: ein Stamm reitet mit ihr" }
+	}
+}

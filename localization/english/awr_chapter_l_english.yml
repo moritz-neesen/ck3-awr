@@ -296,7 +296,7 @@
  awr_aurora_chapter_4_goal:0 "I conquer a [kingdom|E] in [the_great_steppe|E]."
  awr_aurora_chapter_4_head:0 "#T Chapter IV · The Horde#!"
  awr_aurora_chapter_4_how:0 "#bold Hint#!\nIf you take the land of a [nomad|E], you take on their way of life."
- awr_aurora_chapter_4_info:0 "$awr_aurora_chapter_4_head$\n$awr_aurora_chapter_4_goal$\n[Story.GetOwner.Custom('AwrAuroraConquerorLine')]\n[Story.GetOwner.Custom('AwrAuroraSteppeLine')]\n\n$awr_aurora_chapter_4_how$"
+ awr_aurora_chapter_4_info:0 "$awr_aurora_chapter_4_head$\n$awr_aurora_chapter_4_goal$\n[Story.GetOwner.Custom('AwrAuroraTribesLine')]\n[Story.GetOwner.Custom('AwrAuroraConquerorLine')]\n[Story.GetOwner.Custom('AwrAuroraSteppeLine')]\n\n$awr_aurora_chapter_4_how$"
  awr_aurora_chapter_5_decision_tooltip:0 "Completes the fourth chapter of your story. When all goals stay fulfilled for 60 days, it also completes by itself."
  awr_aurora_chapter_5_goal:0 "I become the mistress of [the_great_steppe|E]."
  awr_aurora_chapter_5_head:0 "#T Chapter V · The Empire#!"
