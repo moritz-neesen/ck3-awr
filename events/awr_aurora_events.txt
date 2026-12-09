@@ -1,5 +1,5 @@
 ﻿# Alle Wege führen nach Rom – Aurora, Kapitel I: Reise-Puls (versteckt)
-# Läuft ab der Flucht (awr_naples.6) alle 2 Tage, solange Aurora unter 16 ist oder Kapitel I oder II läuft.
+# Läuft ab der Flucht (awr_naples.9) alle 2 Tage, solange Aurora unter 16 ist oder Kapitel I oder II läuft.
 # Alles, was an Bewegung hängt (Gefolgsleute unterwegs, Festnahme, Provinz-Gaben), läuft je Provinz: awr_aurora_step_effect.
 namespace = awr_aurora
 

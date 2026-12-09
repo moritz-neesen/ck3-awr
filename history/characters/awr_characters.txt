@@ -73,8 +73,7 @@ awr_sergios = {
 	trait = content
 	trait = erudite
 	trait = education_martial_3
-	trait = cancer
-	health = 6 # AWR: lebt meist noch einige Wochen (Kette awr_naples bis zum Sterbebett)
+	health = 7 # AWR: gesund im Prolog (Issue #44); Krebs erst mit der Diagnose (awr_naples.2), Tod durch Mord (awr_naples.5)
 
 	1006.1.1 = {
 		birth = yes
@@ -118,6 +117,7 @@ awr_aurora = {
 
 	# Je +2 gegenüber dem Ruler Designer: Das Spiel zieht bei der 12-Jährigen am Start 2 Punkte
 	# vom Grundwert ab (Test 18.10.: 7/10/6/7/7/10 ergab Grundwerte 5/8/5/5/5/8).
+	# Issue #44: am Start jetzt 11 Jahre alt (geboren 1055) – den Abzug im Spiel neu prüfen.
 	# Ziel im Spiel: Grundwerte 7/10/6/7/7/10, mit Traits 11/15/11/11/11/11.
 	diplomacy = 9
 	martial = 13 # Test 19.10.: hier zieht das Spiel 3 ab
@@ -130,7 +130,7 @@ awr_aurora = {
 	trait = intellect_good_2
 	trait = ambitious
 
-	1054.5.1 = {
+	1055.5.1 = { # AWR: ein Jahr später (Issue #44): ein Jahr Prolog mit Sergios, bei der Flucht wieder zwölf
 		birth = yes
 	}
 }
@@ -195,7 +195,7 @@ awr_irene = {
 	1026.4.2 = {
 		birth = yes
 	}
-	1054.5.1 = {
+	1055.5.1 = { # Amme seit Auroras Geburt
 		employer = awr_sergios
 	}
 }

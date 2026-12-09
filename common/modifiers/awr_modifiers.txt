@@ -81,3 +81,15 @@ awr_hunt_good_day_modifier = {
 	prowess = 2
 	stress_gain_mult = -0.1
 }
+
+# ===== Prolog Neapel (Issue #44) =====
+# Sergios im Jahr vor der Diagnose: kein natürlicher Tod vor dem Mord (awr_naples_prologue_start_effect)
+awr_sergios_hale_modifier = {
+	icon = health_positive
+	health = 2
+}
+# Sergios nach der Diagnose: gleicht Krebs (-3, im Alter -1) und Bettlägerig (-2) aus, bis zum Mord (awr_naples_diagnosis_effect)
+awr_physicians_care_modifier = {
+	icon = health_positive
+	health = 6
+}

@@ -300,11 +300,13 @@ awr_test_state_effect = {
 
 # ===== Naples (Spielstart) =====
 
-# Scope: Spieler (Sergios). Sprung zum Sterbebett: Legat als Regent, dann awr_naples.4 (früher run/awr_naples_skip.txt)
+# Scope: Spieler (Sergios). Sprung zum Sterbebett: Diagnose ohne Event, dann die letzte Ölung (awr_naples.3)
+# -> Legat -> Mord -> Flucht (früher run/awr_naples_skip.txt). Die Jahres-Events kommen danach nicht mehr.
 awr_test_naples_skip_effect = {
 	set_global_variable = awr_naples_started
-	awr_naples_create_legate_effect = yes
-	trigger_event = awr_naples.4
+	set_global_variable = awr_naples_diagnosis_done
+	awr_naples_diagnosis_effect = yes
+	trigger_event = awr_naples.3
 	awr_log_effect = { MSG = "Test: Neapel, Sterbebett" }
 }
 

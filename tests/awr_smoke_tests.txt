@@ -44,4 +44,17 @@ awr_follower_gifts_need_a_camp = {
 # Issue #60: the veiled stranger exists only after his first appearance (awr_stranger_appear_effect).
 awr_stranger_not_created_at_start = {
 	expect = { NOT = { exists = global_var:awr_stranger } }
+# Issue #44: the prologue starts with a healthy Sergios (cancer only from the diagnosis, awr_naples.2) and Aurora aged 11
+awr_sergios_starts_healthy = {
+	character_target = awr_sergios
+	assert = { exists = root }
+	expect = { is_alive = yes }
+	expect = { NOT = { has_trait = cancer } }
+	expect = { NOT = { has_trait = incapable } }
+}
+
+awr_aurora_is_eleven_at_start = {
+	character_target = awr_aurora
+	assert = { exists = root }
+	expect = { age = 11 }
 }

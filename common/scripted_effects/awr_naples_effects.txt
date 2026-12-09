@@ -1,13 +1,130 @@
 ﻿# Alle Wege führen nach Rom – Der Fall von Neapel (Auroras Start, events/awr_naples_events.txt)
-# Ablauf: .1 Der Eid (Sergios) -> .2 Bettlägerig -> .3 Der Legat -> .4 Das Sterbebett -> .5 Die Übernahme (Aurora)
-#         -> .6 Die Flucht. Globale Variablen: awr_papal_legate, awr_nikolaos (Pater Nikolaos), awr_naples_deathbed_done
+# Ablauf (Issue #44): .1 Start -> .20–.28 Ein Jahr mit dem Vater -> .2 Diagnose -> .3 Letzte Ölung -> .4 Der Legat
+#         -> .5 Der Mord -> .6 Der Tunnel (Aurora) -> .7 Die Übernahme -> .9 Flucht (versteckt) -> .8 Die Reiter -> Benevento.
+# Globale Variablen: awr_naples_started, awr_naples_diagnosis_done, awr_naples_murder_done, awr_nikolaos (Pater Nikolaos),
+#         awr_papal_legate (der Legat), awr_legate_man (der Mann des Legaten, der Sergios tötet und Aurora sieht).
+
+# Scope: Sergios, Spielstart. Pater Nikolaos, Schutz vor natürlichem Tod im Prolog, die Events des Jahres.
+# Etwa ein Event alle 4–6 Wochen; jedes hat sein eigenes Zeitfenster ab Spielstart, damit die Diagnose um Tag 360 bleibt.
+awr_naples_prologue_start_effect = {
+	set_global_variable = awr_naples_started
+	awr_naples_create_nikolaos_effect = yes
+	add_character_modifier = awr_sergios_hale_modifier
+	trigger_event = { id = awr_naples.20 days = { 20 35 } }   # Die alte Karte
+	trigger_event = { id = awr_naples.21 days = { 55 70 } }   # Lux lucit in tenebris
+	trigger_event = { id = awr_naples.22 days = { 90 105 } }  # Der Hafen
+	trigger_event = { id = awr_naples.23 days = { 125 140 } } # Das Urteil
+	trigger_event = { id = awr_naples.24 days = { 160 175 } } # Der Falke
+	trigger_event = { id = awr_naples.25 days = { 195 210 } } # Der Gesandte des Papstes
+	trigger_event = { id = awr_naples.26 days = { 230 245 } } # Der Priester im Morgengrauen
+	trigger_event = { id = awr_naples.27 days = { 265 280 } } # Die Münze des Kaisers
+	trigger_event = { id = awr_naples.28 days = { 300 315 } } # Der Husten
+	trigger_event = { id = awr_naples.2 days = { 345 375 } }  # Die Diagnose
+	awr_log_effect = { MSG = "Prolog: Sergios gesund, Jahres-Events geplant" }
+}
+
+# Scope: Sergios. Aurora mag ihren Vater ein wenig mehr (Jahres-Events)
+awr_naples_aurora_fond_effect = {
+	character:awr_aurora ?= {
+		add_opinion = { target = root modifier = love_opinion opinion = 5 }
+	}
+}
+
+# Scope: Sergios. Die Münze des Kaisers: ein altes römisches Goldstück für Aurora (Artefakt ohne Verfall).
+# Flag awr_emperors_coin auf Aurora, Variable awr_emperors_coin am Artefakt (Rom-Event in Kapitel VI).
+awr_naples_give_coin_effect = {
+	character:awr_aurora ?= {
+		create_artifact = {
+			name = awr_emperors_coin
+			description = awr_emperors_coin_desc
+			type = miscellaneous
+			visuals = medallion
+			modifier = artifact_monthly_prestige_1_modifier
+			wealth = 40
+			quality = 40
+			decaying = no
+			generate_history = no
+			save_scope_as = awr_coin
+		}
+		scope:awr_coin ?= { set_variable = awr_emperors_coin }
+		add_character_flag = awr_emperors_coin
+	}
+}
+
+# Scope: Sergios. Die Diagnose: Krebs, viel zu spät entdeckt. Die Ärzte halten ihn am Leben, bis der Legat kommt.
+awr_naples_diagnosis_effect = {
+	if = {
+		limit = { has_character_modifier = awr_sergios_hale_modifier }
+		remove_character_modifier = awr_sergios_hale_modifier
+	}
+	if = {
+		limit = { NOT = { has_trait = cancer } }
+		add_trait = cancer
+	}
+	add_character_modifier = awr_physicians_care_modifier
+	awr_log_effect = { MSG = "Prolog: Diagnose, Letzte Ölung in 20–30 Tagen" }
+}
+
+# Scope: Sergios. Speichert Pater Nikolaos als scope:awr_nikolaos (erzeugt ihn, falls er fehlt oder tot ist)
+awr_naples_ensure_nikolaos_effect = {
+	global_var:awr_nikolaos ?= {
+		if = {
+			limit = { is_alive = yes }
+			save_scope_as = awr_nikolaos
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:awr_nikolaos } }
+		awr_naples_create_nikolaos_effect = yes
+	}
+}
+
+# Scope: Sergios oder Aurora. Speichert den Legaten (scope:awr_legate) und seinen Mann (scope:awr_killer);
+# erzeugt beide, falls sie fehlen (z. B. stirbt Sergios vor dem Legaten-Event: awr_naples_sergios_died)
+awr_naples_ensure_legate_effect = {
+	global_var:awr_papal_legate ?= {
+		if = {
+			limit = { is_alive = yes }
+			save_scope_as = awr_legate
+		}
+	}
+	if = {
+		limit = { NOT = { exists = scope:awr_legate } }
+		awr_naples_create_legate_effect = yes
+	}
+	global_var:awr_legate_man ?= {
+		if = {
+			limit = { is_alive = yes }
+			save_scope_as = awr_killer
+		}
+	}
+}
+
+# Scope: Sergios. Der Mord: die Männer des Legaten ersticken ihn; Aurora erbt und flieht mit Irene (.6 am nächsten Morgen)
+awr_naples_murder_effect = {
+	character:awr_aurora ?= {
+		add_character_flag = awr_witnessed_murder # sie weiß es, und sie wissen, dass sie es weiß
+		trigger_event = { id = awr_naples.6 days = 1 }
+	}
+	awr_log_effect = { MSG = "Prolog: Mord an Sergios, Aurora flieht (awr_naples.6)" }
+	if = {
+		limit = { exists = scope:awr_killer }
+		death = {
+			death_reason = death_murder
+			killer = scope:awr_killer
+		}
+	}
+	else = {
+		death = { death_reason = death_murder }
+	}
+}
 
 # Scope: beliebig. Speichert den Papst (Oberhaupt des katholischen Glaubens) als scope:awr_pope
 awr_naples_save_pope_effect = {
 	faith:catholic.religious_head ?= { save_scope_as = awr_pope }
 }
 
-# Scope: Sergios. Pater Nikolaos (Hofkaplan, Zeuge des Eids). Kehrt später als Gefolgsmann zurück (awr_follower.5)
+# Scope: Sergios. Pater Nikolaos (Hofkaplan; letzte Ölung, .3). Kehrt später als Gefolgsmann zurück (awr_follower.5)
 awr_naples_create_nikolaos_effect = {
 	create_character = {
 		name = awr_name_nikolaos
@@ -34,7 +151,8 @@ awr_naples_create_nikolaos_effect = {
 	set_global_variable = { name = awr_nikolaos value = scope:awr_nikolaos }
 }
 
-# Scope: Sergios. Der päpstliche Legat: Höfling bei Sergios, Regent (Diarchie wie bei Nasir)
+# Scope: Sergios (oder Aurora, wenn Sergios vorher starb). Der päpstliche Legat kommt mit Bewaffneten an den Hof,
+# dazu sein Mann (awr_legate_man), der Sergios tötet (.5). Beide bleiben Höflinge, bis die Übernahme sie verteilt.
 awr_naples_create_legate_effect = {
 	awr_naples_save_pope_effect = yes
 	create_character = {
@@ -60,31 +178,30 @@ awr_naples_create_legate_effect = {
 		save_scope_as = awr_legate
 	}
 	set_global_variable = { name = awr_papal_legate value = scope:awr_legate }
-	awr_naples_legate_regent_effect = yes
-}
-
-# Scope: der Herrscher von Neapel (Sergios oder Aurora). Macht den Legaten zum Regenten.
-awr_naples_legate_regent_effect = {
-	if = {
-		limit = {
-			exists = global_var:awr_papal_legate
-			global_var:awr_papal_legate = { is_alive = yes }
-		}
-		global_var:awr_papal_legate = { save_scope_as = awr_legate }
-		if = {
-			limit = { NOT = { scope:awr_legate.liege ?= this } }
-			add_courtier = scope:awr_legate
-		}
-		if = {
-			limit = { has_active_diarchy = yes }
-			set_diarchy_type = regency
-		}
-		else = {
-			try_start_diarchy = regency
-		}
-		set_diarch = scope:awr_legate
-		set_diarchy_swing = 80
+	create_character = {
+		name = awr_name_corrado
+		age = 34
+		gender = male
+		culture = culture:italian
+		faith = faith:catholic
+		dynasty = none
+		employer = root
+		random_traits = no
+		health = 7
+		diplomacy = 3
+		martial = 9
+		stewardship = 4
+		intrigue = 10
+		learning = 3
+		prowess = 14
+		trait = education_martial_2
+		trait = callous
+		trait = brave
+		trait = zealous
+		save_scope_as = awr_killer
 	}
+	set_global_variable = { name = awr_legate_man value = scope:awr_killer }
+	awr_log_effect = { MSG = "Prolog: Legat und sein Mann am Hof" }
 }
 
 # Scope: Aurora. Die Übernahme: Neapel an den Legaten (Vasall des Papstes), Hof geräumt, Lager erstellt.
@@ -149,7 +266,7 @@ awr_naples_takeover_effect = {
 		else = { move_to_pool = yes }
 	}
 	# Irene kommt erst mit der Flucht ins Lager (awr_naples_camp_cleanup_effect); vorher hat Aurora keinen Hof
-	# 3. Pater Nikolaos protestiert und wird an den Hof des Papstes beordert (Buße, später Pilgerfahrt)
+	# 3. Pater Nikolaos geht an den Hof des Papstes (Buße, später Pilgerfahrt; sein Verschwinden nach dem Mord: Issue #45)
 	global_var:awr_nikolaos ?= {
 		if = {
 			limit = {

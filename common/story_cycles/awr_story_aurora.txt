@@ -10,7 +10,7 @@
 #   awr_hold_months = Finale: Monate mit Rom und Neapel im Reich (Ziel 120)
 #   awr_founder, Liste awr_owners = Startfigur und alle Besitzer
 # Stirbt Aurora, übernimmt ihr Spieler-Erbe die Geschichte.
-# Erstellt in awr_naples_takeover_effect (Die Übernahme, awr_naples.5).
+# Erstellt in awr_naples_takeover_effect (Die Übernahme, awr_naples.7).
 
 awr_story_aurora = {
 	visible = yes

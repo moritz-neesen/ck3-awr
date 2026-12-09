@@ -1,154 +1,499 @@
-﻿# Alle Wege führen nach Rom – Der Fall von Neapel (Auroras Start)
-# Effekte: common/scripted_effects/awr_naples_effects.txt. Ab .2 in Auroras Stimme (Spieler ist bis zum Tod noch Sergios).
+﻿# Alle Wege führen nach Rom – Der Fall von Neapel (Auroras Start, Prolog)
+# Effekte: common/scripted_effects/awr_naples_effects.txt, Trigger: common/scripted_triggers/awr_naples_triggers.txt.
+# Ablauf (Issue #44): .1 Start (versteckt) -> .20–.28 Ein Jahr mit dem Vater (Sergios ist gesund, etwa alle 4–6 Wochen)
+#   -> .2 Die Diagnose (etwa Tag 360) -> .3 Die letzte Ölung -> .4 Der Legat (am Tag danach) -> .5 Der Mord
+#   -> .6 Der Tunnel (Aurora) -> .7 Die Übernahme (Aurora; Lager, Anspruch) -> .9 Flucht (versteckt) -> .8 Die Reiter
+#   -> Benevento (awr_road.1). Bis zum Mord ist der Spieler Sergios; ab dem Mord sprechen die Texte in Auroras Stimme.
 namespace = awr_naples
 
-# .1 – Der Eid (Sergios, eine Option). Neapel wird Tributstaat des Papstes.
+# .1 – versteckt, Spielstart (Sergios, Spieler oder KI): Pater Nikolaos, Schutz vor natürlichem Tod, Jahres-Events
 awr_naples.1 = {
 	type = character_event
-	title = awr_naples.1.t
-	desc = awr_naples.1.desc
-	theme = faith
+	hidden = yes
+	trigger = { character:awr_sergios ?= this }
+
+	immediate = {
+		awr_naples_prologue_start_effect = yes
+	}
+}
+
+#############################################
+# Ein Jahr mit dem Vater (Sergios' Stimme, Aurora durch seine Augen)
+#############################################
+
+# .20 – Die alte Karte
+awr_naples.20 = {
+	type = character_event
+	title = awr_naples.20.t
+	desc = awr_naples.20.desc
+	theme = learning
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = storyteller
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = interested
+	}
+	trigger = { awr_naples_year_trigger = yes }
+
+	immediate = { awr_naples_aurora_fond_effect = yes }
+
+	option = {
+		name = awr_naples.20.a
+		add_stress = minor_stress_loss
+	}
+	option = {
+		name = awr_naples.20.b
+		add_prestige = miniscule_prestige_gain
+	}
+}
+
+# .21 – Lux lucit in tenebris (Hauswort; „Folge dem Licht")
+awr_naples.21 = {
+	type = character_event
+	title = awr_naples.21.t
+	desc = awr_naples.21.desc
+	theme = family
+	override_background = { reference = sitting_room }
+	left_portrait = {
+		character = root
+		animation = storyteller
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = thinking
+	}
+	trigger = { awr_naples_year_trigger = yes }
+
+	immediate = {
+		awr_naples_aurora_fond_effect = yes
+		character:awr_aurora = { add_character_flag = awr_father_follow_the_light }
+	}
+
+	option = {
+		name = awr_naples.21.a
+		add_prestige = miniscule_prestige_gain
+	}
+	option = {
+		name = awr_naples.21.b
+		add_piety = miniscule_piety_gain
+	}
+}
+
+# .22 – Der Hafen
+awr_naples.22 = {
+	type = character_event
+	title = awr_naples.22.t
+	desc = awr_naples.22.desc
+	theme = family
+	override_background = { reference = docks }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = interested
+	}
+	trigger = { awr_naples_year_trigger = yes }
+
+	immediate = { awr_naples_aurora_fond_effect = yes }
+
+	option = {
+		name = awr_naples.22.a
+		add_prestige = miniscule_prestige_gain
+	}
+	option = {
+		name = awr_naples.22.b
+		add_stress = minor_stress_loss
+	}
+}
+
+# .23 – Das Urteil (Saat für „Erbauerin oder Brandstifterin": Variable awr_father_judgement auf Aurora)
+awr_naples.23 = {
+	type = character_event
+	title = awr_naples.23.t
+	desc = awr_naples.23.desc
+	theme = stewardship
 	override_background = { reference = throne_room_west }
+	left_portrait = {
+		character = root
+		animation = thinking
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = pondering
+	}
+	trigger = { awr_naples_year_trigger = yes }
+
+	option = { # ihr Urteil
+		name = awr_naples.23.a
+		add_prestige = miniscule_prestige_gain
+		character:awr_aurora = {
+			set_variable = { name = awr_father_judgement value = flag:fair }
+			add_opinion = { target = root modifier = respect_opinion opinion = 10 }
+		}
+	}
+	option = { # das Gesetz: der Bauer hängt
+		name = awr_naples.23.b
+		add_dread = minor_dread_gain
+		character:awr_aurora = {
+			set_variable = { name = awr_father_judgement value = flag:harsh }
+			add_opinion = { target = root modifier = disappointed_opinion opinion = -10 }
+		}
+	}
+	option = { # Gnade: der Ritter zahlt alles
+		name = awr_naples.23.c
+		add_piety = miniscule_piety_gain
+		character:awr_aurora = {
+			set_variable = { name = awr_father_judgement value = flag:mercy }
+		}
+	}
+}
+
+# .24 – Der Falke (Saat: die Treue der Gefolgsleute)
+awr_naples.24 = {
+	type = character_event
+	title = awr_naples.24.t
+	desc = awr_naples.24.desc
+	theme = hunting
+	override_background = { reference = hills }
+	left_portrait = {
+		character = root
+		animation = happiness
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = laugh
+	}
+	trigger = { awr_naples_year_trigger = yes }
+
+	immediate = { awr_naples_aurora_fond_effect = yes }
+
+	option = {
+		name = awr_naples.24.a
+		add_prestige = miniscule_prestige_gain
+	}
+	option = {
+		name = awr_naples.24.b
+		add_stress = minor_stress_loss
+	}
+}
+
+# .25 – Der Gesandte des Papstes (Saat: die Verschwörung)
+awr_naples.25 = {
+	type = character_event
+	title = awr_naples.25.t
+	desc = awr_naples.25.desc
+	theme = diplomacy
+	override_background = { reference = feast }
+	left_portrait = {
+		character = root
+		animation = personality_cynical
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = disapproval
+	}
+	trigger = { awr_naples_year_trigger = yes }
+
+	immediate = { set_global_variable = awr_naples_envoy_came }
+
+	option = {
+		name = awr_naples.25.a
+		character:awr_aurora = { add_opinion = { target = root modifier = respect_opinion opinion = 10 } }
+	}
+	option = {
+		name = awr_naples.25.b
+		add_prestige = miniscule_prestige_gain
+	}
+}
+
+# .26 – Der Priester im Morgengrauen (Saat: Nikolaos' Geheimnis, Issue #45)
+awr_naples.26 = {
+	type = character_event
+	title = awr_naples.26.t
+	desc = awr_naples.26.desc
+	theme = faith
+	override_background = { reference = bedchamber }
+	left_portrait = {
+		character = root
+		animation = personality_content
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = worry
+	}
+	lower_right_portrait = scope:awr_nikolaos
+	trigger = {
+		awr_naples_year_trigger = yes
+		global_var:awr_nikolaos ?= { is_alive = yes }
+	}
+
+	immediate = {
+		global_var:awr_nikolaos = { save_scope_as = awr_nikolaos }
+		character:awr_aurora = { add_character_flag = awr_saw_nikolaos_secret }
+	}
+
+	option = {
+		name = awr_naples.26.a
+		add_stress = minor_stress_loss
+	}
+	option = {
+		name = awr_naples.26.b
+		add_piety = miniscule_piety_gain
+	}
+}
+
+# .27 – Die Münze des Kaisers (Artefakt für Aurora; Saat: Rom, Kapitel VI)
+awr_naples.27 = {
+	type = character_event
+	title = awr_naples.27.t
+	desc = awr_naples.27.desc
+	theme = family
+	override_background = { reference = study }
+	left_portrait = {
+		character = root
+		animation = storyteller
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = admiration
+	}
+	trigger = { awr_naples_year_trigger = yes }
+
+	option = {
+		name = awr_naples.27.a
+		awr_naples_give_coin_effect = yes
+	}
+	option = {
+		name = awr_naples.27.b
+		awr_naples_give_coin_effect = yes
+		add_stress = minor_stress_loss
+	}
+}
+
+# .28 – Der Husten (erste Zeichen; er verbirgt sie)
+awr_naples.28 = {
+	type = character_event
+	title = awr_naples.28.t
+	desc = awr_naples.28.desc
+	theme = physical_health
+	override_background = { reference = corridor_day }
+	left_portrait = {
+		character = root
+		animation = pain
+	}
+	right_portrait = {
+		character = character:awr_aurora
+		animation = worry
+	}
+	trigger = { awr_naples_year_trigger = yes }
+
+	option = {
+		name = awr_naples.28.a
+		add_stress = minor_stress_gain
+	}
+	option = {
+		name = awr_naples.28.b
+		character:awr_aurora = { add_opinion = { target = root modifier = disappointed_opinion opinion = -5 } }
+	}
+}
+
+#############################################
+# Krankheit und Mord
+#############################################
+
+# .2 – Die Diagnose (etwa Tag 360). Krebs, viel zu spät entdeckt; die Ärzte halten ihn bis zum Mord am Leben.
+awr_naples.2 = {
+	type = character_event
+	title = awr_naples.2.t
+	desc = awr_naples.2.desc
+	theme = physical_health
+	override_background = { reference = physicians_study }
+	left_portrait = {
+		character = root
+		animation = shock
+	}
+	trigger = {
+		awr_naples_prologue_trigger = yes
+		NOT = { has_global_variable = awr_naples_diagnosis_done }
+	}
+
+	immediate = {
+		set_global_variable = awr_naples_diagnosis_done
+		awr_naples_diagnosis_effect = yes
+	}
+
+	option = {
+		name = awr_naples.2.a
+		add_stress = minor_stress_gain
+	}
+	option = {
+		name = awr_naples.2.b
+		character:awr_aurora = { add_opinion = { target = root modifier = love_opinion opinion = 10 } }
+	}
+	after = {
+		trigger_event = { id = awr_naples.3 days = { 20 30 } }
+	}
+}
+
+# .3 – Die letzte Ölung: Sergios ruft Pater Nikolaos
+awr_naples.3 = {
+	type = character_event
+	title = awr_naples.3.t
+	desc = awr_naples.3.desc
+	theme = faith
+	override_background = { reference = bedchamber }
 	left_portrait = {
 		character = root
 		animation = sick
 	}
 	right_portrait = {
 		character = scope:awr_nikolaos
-		animation = prayer
+		animation = shame
 	}
-	lower_right_portrait = character:awr_aurora
+	trigger = { awr_naples_prologue_trigger = yes }
 
 	immediate = {
-		set_global_variable = awr_naples_started
-		awr_naples_create_nikolaos_effect = yes
-		awr_naples_save_pope_effect = yes
+		if = {
+			limit = { NOT = { has_trait = incapable } }
+			add_trait = incapable
+		}
+		awr_naples_ensure_nikolaos_effect = yes
 	}
 
 	option = {
-		name = awr_naples.1.a
-		if = {
-			limit = {
-				exists = scope:awr_pope
-				is_independent_ruler = yes
-			}
-			start_tributary = {
-				contract_group = tributary_settled
-				suzerain = scope:awr_pope
-			}
-		}
-		custom_tooltip = awr_naples.1.tt
-		trigger_event = { id = awr_naples.2 days = { 8 12 } }
+		name = awr_naples.3.a
+		add_piety = minor_piety_gain
+	}
+	option = {
+		name = awr_naples.3.b
+		add_piety = minor_piety_gain
+		scope:awr_nikolaos = { add_opinion = { target = root modifier = grateful_opinion opinion = 10 } }
+	}
+	after = {
+		trigger_event = { id = awr_naples.4 days = 1 }
 	}
 }
 
-# .2 – Bettlägerig (Auroras Stimme)
-awr_naples.2 = {
+# .4 – Der Legat: am Tag danach, mit Bewaffneten. Niemand weiß, warum.
+awr_naples.4 = {
 	type = character_event
-	title = awr_naples.2.t
-	desc = awr_naples.2.desc
-	theme = family
+	title = awr_naples.4.t
+	desc = awr_naples.4.desc
+	theme = intrigue
 	override_background = { reference = bedchamber }
 	left_portrait = {
-		character = character:awr_aurora
-		animation = worry
-	}
-	right_portrait = {
 		character = root
 		animation = sick
-	}
-	trigger = { is_alive = yes }
-
-	immediate = {
-		add_trait = incapable
-	}
-
-	option = {
-		name = awr_naples.2.a
-		trigger_event = { id = awr_naples.3 days = { 6 10 } }
-	}
-}
-
-# .3 – Der Legat (Auroras Stimme)
-awr_naples.3 = {
-	type = character_event
-	title = awr_naples.3.t
-	desc = awr_naples.3.desc
-	theme = intrigue
-	override_background = { reference = throne_room_west }
-	left_portrait = {
-		character = character:awr_aurora
-		animation = anger
 	}
 	right_portrait = {
 		character = scope:awr_legate
 		animation = personality_cynical
 	}
-	trigger = { is_alive = yes }
+	trigger = { awr_naples_prologue_trigger = yes }
 
 	immediate = {
 		awr_naples_create_legate_effect = yes
 	}
 
 	option = {
-		name = awr_naples.3.a
-		custom_tooltip = awr_naples.3.tt
-		trigger_event = { id = awr_naples.4 days = { 20 28 } }
-	}
-}
-
-# .4 – Das Sterbebett (Auroras Stimme). Sergios stirbt; der Spieler wird Aurora.
-awr_naples.4 = {
-	type = character_event
-	title = awr_naples.4.t
-	desc = awr_naples.4.desc
-	theme = death
-	override_background = { reference = bedchamber }
-	left_portrait = {
-		character = character:awr_aurora
-		animation = grief
-	}
-	right_portrait = {
-		character = root
-		animation = sick
-	}
-	trigger = {
-		is_alive = yes
-		NOT = { has_global_variable = awr_naples_deathbed_done }
-	}
-
-	immediate = {
-		set_global_variable = awr_naples_deathbed_done
-		character:awr_aurora = {
-			trigger_event = { id = awr_naples.11 days = 1 }
-			trigger_event = { id = awr_naples.5 days = { 4 6 } }
-		}
-	}
-
-	option = {
 		name = awr_naples.4.a
-		death = { death_reason = death_cancer }
+		custom_tooltip = awr_naples.4.tt
+	}
+	option = {
+		name = awr_naples.4.b
+		custom_tooltip = awr_naples.4.tt
+		add_piety = miniscule_piety_gain
+	}
+	after = {
+		trigger_event = { id = awr_naples.5 days = { 1 2 } }
 	}
 }
 
-# .11 – versteckt, Tag nach dem Tod: der Legat bleibt Regent der minderjährigen Erbin
-awr_naples.11 = {
-	type = character_event
-	hidden = yes
-	trigger = { has_title = title:c_napoli }
-	immediate = { awr_naples_legate_regent_effect = yes }
-}
-
-# .5 – Die Übernahme (Aurora)
+# .5 – Der Mord (Auroras Stimme). Die Männer des Legaten ersticken Sergios; einer sieht Aurora. Der Spieler wird Aurora.
 awr_naples.5 = {
 	type = character_event
 	title = awr_naples.5.t
 	desc = awr_naples.5.desc
-	theme = war
-	override_background = { reference = throne_room_west }
+	theme = death
+	override_background = { reference = corridor_night }
+	left_portrait = {
+		character = character:awr_aurora
+		animation = shock
+	}
+	right_portrait = {
+		character = scope:awr_killer
+		animation = personality_callous
+	}
+	trigger = {
+		is_alive = yes
+		character:awr_aurora ?= { is_alive = yes }
+		NOT = { has_global_variable = awr_naples_murder_done }
+	}
+
+	immediate = {
+		set_global_variable = awr_naples_murder_done
+		awr_naples_ensure_legate_effect = yes
+		global_var:awr_legate_man ?= { save_scope_as = awr_killer }
+	}
+
+	option = {
+		name = awr_naples.5.a
+		awr_naples_murder_effect = yes
+	}
+	option = {
+		name = awr_naples.5.b
+		character:awr_aurora = { add_character_flag = awr_remembers_killer }
+		awr_naples_murder_effect = yes
+	}
+}
+
+#############################################
+# Die Flucht (Aurora)
+#############################################
+
+# .6 – Der Tunnel: Irene führt sie hinaus; am Ende geht die Sonne auf. „Folge dem Licht."
+awr_naples.6 = {
+	type = character_event
+	title = awr_naples.6.t
+	desc = awr_naples.6.desc
+	theme = travel
+	override_background = { reference = dungeon }
 	left_portrait = {
 		character = root
 		animation = fear
+	}
+	right_portrait = {
+		character = character:awr_irene
+		animation = worry
+	}
+	trigger = { character:awr_aurora ?= this }
+
+	option = {
+		name = awr_naples.6.a
+		trigger_event = awr_naples.7
+	}
+	option = {
+		name = awr_naples.6.b
+		trigger_event = awr_naples.7
+	}
+}
+
+# .7 – Die Übernahme (am Tag nach dem Mord): Neapel wird Vasall unter dem Legaten, der Graf von Neapel wird.
+# Aurora wird Abenteurerin (Lager mit Irene). Einen Tag später die eigentliche Flucht (.9).
+awr_naples.7 = {
+	type = character_event
+	title = awr_naples.7.t
+	desc = awr_naples.7.desc
+	theme = intrigue
+	override_background = { reference = hills }
+	left_portrait = {
+		character = root
+		animation = anger
 	}
 	right_portrait = {
 		character = scope:awr_legate
@@ -161,37 +506,69 @@ awr_naples.5 = {
 	}
 
 	immediate = {
-		global_var:awr_papal_legate ?= { save_scope_as = awr_legate }
+		awr_naples_ensure_legate_effect = yes
 	}
 
 	option = {
-		name = awr_naples.5.a
-		custom_tooltip = awr_naples.5.tt
+		name = awr_naples.7.a
+		custom_tooltip = awr_naples.7.tt
+		custom_tooltip = awr_naples.7.tt_chapter
 		awr_naples_takeover_effect = yes
-		trigger_event = { id = awr_naples.6 days = 1 }
+		trigger_event = { id = awr_naples.9 days = 1 }
+	}
+	option = {
+		name = awr_naples.7.b
+		custom_tooltip = awr_naples.7.tt
+		custom_tooltip = awr_naples.7.tt_chapter
+		awr_naples_takeover_effect = yes
+		trigger_event = { id = awr_naples.9 days = 1 }
 	}
 }
 
-# .6 – Die Flucht (Aurora). Kapitel I beginnt.
-awr_naples.6 = {
+# .9 – versteckt, Tag nach der Übernahme: Startgold, Irene als Vormund, Gejagt, Reise nach Benevento, dann die Reiter
+awr_naples.9 = {
 	type = character_event
-	title = awr_naples.6.t
-	desc = awr_naples.6.desc
-	theme = travel
-	override_background = { reference = ep3_city_gate }
+	hidden = yes
+	trigger = { character:awr_aurora ?= this }
+	immediate = {
+		awr_naples_flight_effect = yes
+		trigger_event = { id = awr_naples.8 days = 1 }
+	}
+}
+
+# .8 – Die Reiter: auf der Straße nach Benevento verstecken sie sich einmal (immer erfolgreich)
+awr_naples.8 = {
+	type = character_event
+	title = awr_naples.8.t
+	desc = awr_naples.8.desc
+	theme = travel_danger
+	override_background = { reference = ep2_travel_bridge }
 	left_portrait = {
 		character = root
-		animation = personality_bold
+		animation = fear
 	}
 	right_portrait = {
 		character = character:awr_irene
 		animation = worry
 	}
+	trigger = {
+		character:awr_aurora ?= this
+		has_character_flag = awr_road_guided
+		NOT = { has_character_flag = awr_hunted_1_done } # noch nicht in Benevento (awr_road.1)
+	}
 
 	option = {
-		name = awr_naples.6.a
-		custom_tooltip = awr_naples.6.tt
-		awr_naples_flight_effect = yes
+		name = awr_naples.8.a
+		custom_tooltip = awr_naples.8.tt
+	}
+	option = {
+		name = awr_naples.8.b
+		custom_tooltip = awr_naples.8.tt
+	}
+	option = {
+		name = awr_naples.8.c
+		custom_tooltip = awr_naples.8.tt
+		add_piety = miniscule_piety_gain
 	}
 }
 
