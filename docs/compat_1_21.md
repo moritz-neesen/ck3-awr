@@ -9,7 +9,7 @@ The new Diwan download (Workshop 3822970988, "for CK3 1.21", 326 files) was comp
 Numbers: vanilla `common/` 1431 files changed, 346 added, 19 removed; `events/` 350 changed, 34 added;
 `gui/` 107 changed; `history/` 585 changed; 2114 English loc keys removed.
 
-The work is split into issues in `docs/issues/` (001-019). This file stays the report of the scan.
+The work is split into GitHub issues #1–#19 (parent issue #42). This file stays the report of the scan.
 
 Legend: **BREAK** = error or wrong behaviour in 1.21. **MERGE** = our copy of a vanilla object is out of date.
 **DESIGN** = works, but a decision is necessary. **OK** = checked, no action.
